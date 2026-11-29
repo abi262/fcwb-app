@@ -57,6 +57,7 @@ src/
     trainer/[id]/bearbeiten/   # edit unit, action "speichern"
     +error.svelte              # friendly error page (404, database errors)
 scripts/seed.js                # sample data
+scripts/*.bat                  # Windows helper scripts (no terminal needed): 0 install tools, 1 setup, 2 commit & push
 docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
 ```
 
@@ -84,6 +85,8 @@ docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
 - Accounts, logins and passwords (GitHub, Netlify, MongoDB Atlas) are handled by the project owner only.
 - Implement step by step: main workflow first, then validation/error messages, UI polish last.
 - After each working step: `npm run build` must succeed, then commit with a meaningful message
-  (`feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`).
+  (`feat: ...`, `fix: ...`, `refactor: ...`, `docs: ...`, `chore: ...`). One commit per step (small commits),
+  so the work process stays visible in the history.
+- Dates/weekdays: always compute "today" in the time zone Europe/Zurich (the Netlify server runs in UTC).
 - Keep `README.md` and `docs/ki-einsatz.md` up to date when something relevant changes.
 - Stay close to the reference mockup; document deviations in README chapter 3.4.1.
