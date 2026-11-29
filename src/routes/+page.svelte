@@ -1,0 +1,91 @@
+<script>
+	import AppHeader from '#lib/components/AppHeader.svelte';
+	import FokusKarte from '#lib/components/FokusKarte.svelte';
+	import Wochenstand from '#lib/components/Wochenstand.svelte';
+	import EinheitKarte from '#lib/components/EinheitKarte.svelte';
+	import Meldung from '#lib/components/Meldung.svelte';
+	import { STATUS } from '#lib/status.js';
+
+	let { data, form } = $props();
+
+	let anzahlErledigt = $derived(data.einheiten.filter((e) => e.status === STATUS.ERLEDIGT).length);
+</script>
+
+<svelte:head>
+	<title>Meine Woche · FCWB Rückrunde</title>
+</svelte:head>
+
+<AppHeader titel="Meine Woche" untertitel={`Hallo ${data.spieler.name}`} />
+
+<main class="inhalt">
+	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} />
+
+	<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
+
+	<section aria-labelledby="einheiten-titel">
+		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
+		{#if data.einheiten.length === 0}
+			<p class="leise">Für diese Woche sind noch keine Einheiten geplant.</p>
+		{:else}
+			<ul class="karten-liste">
+				{#each data.einheiten as einheit (einheit._id)}
+					<li>
+						<EinheitKarte {einheit} istHeute={einheit._id === data.naechsteId} />
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if data.einheiten.length > 0 && !data.naechsteId}
+			<p class="alles-erledigt">Stark! Für diese Woche ist keine Einheit mehr offen.</p>
+		{/if}
+	</section>
+
+	<!-- Message directly below the list (learning from the mockup tests, Übung 10, round 1) -->
+	{#if form?.fehler}
+		<Meldung typ="fehler" text={form.fehler} />
+	{:else if data.meldung}
+		<Meldung
+			text={data.meldung.text}
+			rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
+			schliessenHref="/"
+		/>
+	{/if}
+
+	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
+
+	<footer class="fuss">
+		<a href="/trainer">Zum Trainer-Bereich</a>
+	</footer>
+</main>
+
+<style>
+	.karten-liste {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.alles-erledigt {
+		margin: 0.75rem 0 0;
+		color: var(--gruen);
+		font-weight: 600;
+	}
+	.teamziel {
+		margin: 0;
+		padding: 0.6rem 0.9rem;
+		background: var(--blau-hell);
+		border-radius: var(--radius);
+		font-size: 0.95rem;
+	}
+	.fuss {
+		text-align: center;
+		font-size: 0.9rem;
+		padding-top: 0.5rem;
+	}
+	.fuss a {
+		display: inline-block;
+		padding: 0.6rem;
+	}
+</style>

@@ -1,0 +1,82 @@
+<script>
+	// Feedback message after an action. Success messages can offer "Rückgängig" (undo),
+	// which sends a form to the given action and sets the unit back to "offen".
+	let {
+		text,
+		typ = 'erfolg', // "erfolg" | "fehler"
+		rueckgaengigId = null,
+		rueckgaengigAction = '?/rueckgaengig',
+		schliessenHref = null
+	} = $props();
+</script>
+
+<div class="meldung meldung-{typ}" role={typ === 'fehler' ? 'alert' : 'status'}>
+	<p class="text">
+		<span aria-hidden="true">{typ === 'fehler' ? '⚠️' : '✓'}</span>
+		{text}
+	</p>
+	<div class="aktionen-zeile">
+		{#if rueckgaengigId}
+			<form method="POST" action={rueckgaengigAction}>
+				<input type="hidden" name="id" value={rueckgaengigId} />
+				<button type="submit" class="link-button">Rückgängig</button>
+			</form>
+		{/if}
+		{#if schliessenHref}
+			<a class="schliessen" href={schliessenHref} aria-label="Meldung schliessen">✕</a>
+		{/if}
+	</div>
+</div>
+
+<style>
+	.meldung {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius);
+		border: 1px solid;
+	}
+	.meldung-erfolg {
+		background: var(--gruen-hell);
+		border-color: var(--gruen);
+	}
+	.meldung-fehler {
+		background: var(--rot-hell);
+		border-color: var(--rot);
+		color: var(--rot);
+	}
+	.text {
+		margin: 0;
+	}
+	.aktionen-zeile {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-shrink: 0;
+	}
+	form {
+		margin: 0;
+	}
+	.link-button {
+		min-height: 44px;
+		padding: 0 0.75rem;
+		background: var(--weiss);
+		border: 2px solid var(--blau);
+		border-radius: 8px;
+		color: var(--blau-dunkel);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.schliessen {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		color: var(--text-leise);
+		text-decoration: none;
+	}
+</style>
