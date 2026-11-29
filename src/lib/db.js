@@ -1,0 +1,175 @@
+import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/docs/drivers/node/current/quick-start/
+import { DB_URI } from '$app/env/private';
+import { building } from '$app/env';
+import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
+
+// Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
+const uri = (DB_URI ?? '').trim().replace(/^["'<]+|["'>]+$/g, '').replace(/^(DB_URI\s*=\s*)+/i, '').trim();
+
+const client = new MongoClient(uri);
+
+if (!building) await client.connect();
+const db = client.db('fcwbDB'); // select database
+
+// Convert a MongoDB document into a plain object (ObjectId -> string), so it can be sent to the browser
+function toPlain(doc) {
+	if (!doc) return null;
+	return { ...doc, _id: doc._id.toString() };
+}
+
+// Returns an ObjectId or null if the id is not valid (e.g. someone types a wrong URL)
+function toObjectId(id) {
+	return typeof id === 'string' && ObjectId.isValid(id) ? new ObjectId(id) : null;
+}
+
+// Sort units by weekday (Mo..So), then by their order within the day
+function sortByWeekday(a, b) {
+	const day = WOCHENTAGE.indexOf(a.wochentag) - WOCHENTAGE.indexOf(b.wochentag);
+	return day !== 0 ? day : (a.reihenfolge ?? 0) - (b.reihenfolge ?? 0);
+}
+
+//////////////////////////////////////////
+// Spieler (player) – one player in the prototype, no login
+//////////////////////////////////////////
+
+// returns: player object or null (not found or database error)
+async function getSpieler() {
+	try {
+		const spieler = await db.collection('spieler').findOne({});
+		return toPlain(spieler);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+//////////////////////////////////////////
+// Team (team goal, trainer name)
+//////////////////////////////////////////
+
+// returns: team object or null
+async function getTeam() {
+	try {
+		const team = await db.collection('team').findOne({});
+		return toPlain(team);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+//////////////////////////////////////////
+// Einheiten (training units)
+//////////////////////////////////////////
+
+// Example unit:
+/*
+{
+  titel: "Stabilität für Richtungswechsel",
+  wochentag: "Mi",
+  reihenfolge: 2,
+  dauer: 15,                       // minutes
+  ort: "Zuhause",
+  material: "Matte",
+  ziel: "...",
+  schritte: ["...", "...", "..."],
+  hinweis: "...",
+  status: "offen"                  // "offen" | "erledigt" | "ausgelassen"
+}
+*/
+
+// returns: array of units (sorted by weekday) or null on database error
+async function getEinheiten() {
+	try {
+		const einheiten = await db.collection('einheiten').find({}).toArray();
+		return einheiten.map(toPlain).sort(sortByWeekday);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// returns: unit or null (invalid id, not found or database error)
+async function getEinheit(id) {
+	const objectId = toObjectId(id);
+	if (!objectId) return null;
+	try {
+		const einheit = await db.collection('einheiten').findOne({ _id: objectId });
+		if (!einheit) console.log('No unit with id ' + id);
+		return toPlain(einheit);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Create a new unit (status is always "offen" at the beginning)
+// returns: id of the new unit or null
+async function createEinheit(einheit) {
+	try {
+		const collection = db.collection('einheiten');
+		const anzahl = await collection.countDocuments({ wochentag: einheit.wochentag });
+		const result = await collection.insertOne({
+			...einheit,
+			reihenfolge: anzahl + 1,
+			status: STATUS.OFFEN,
+			erstelltAm: new Date()
+		});
+		return result.insertedId.toString();
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Update the content of a unit (not the status)
+// returns: id of the updated unit or null
+async function updateEinheit(id, felder) {
+	const objectId = toObjectId(id);
+	if (!objectId) return null;
+	try {
+		const { _id, status, ...erlaubt } = felder; // _id and status cannot be changed here
+		const result = await db
+			.collection('einheiten')
+			.updateOne({ _id: objectId }, { $set: { ...erlaubt, geaendertAm: new Date() } });
+		if (result.matchedCount === 0) {
+			console.log('No unit with id ' + id);
+			return null;
+		}
+		return id;
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Change the status of a unit ("offen", "erledigt" or "ausgelassen")
+// returns: true if the status was saved, otherwise false
+async function updateStatus(id, status) {
+	const objectId = toObjectId(id);
+	if (!objectId || !STATUS_WERTE.includes(status)) return false;
+	try {
+		const result = await db
+			.collection('einheiten')
+			.updateOne({ _id: objectId }, { $set: { status, statusGeaendertAm: new Date() } });
+		if (result.matchedCount === 0) {
+			console.log('No unit with id ' + id);
+			return false;
+		}
+		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// export all functions so that they can be used in other files
+export default {
+	getSpieler,
+	getTeam,
+	getEinheiten,
+	getEinheit,
+	createEinheit,
+	updateEinheit,
+	updateStatus
+};
