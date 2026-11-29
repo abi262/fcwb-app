@@ -30,7 +30,7 @@
 			<ul class="karten-liste">
 				{#each data.einheiten as einheit (einheit._id)}
 					<li>
-						<EinheitKarte {einheit} istHeute={einheit._id === data.naechsteId} />
+						<EinheitKarte {einheit} istNaechste={einheit._id === data.naechsteId} heute={data.heute} />
 					</li>
 				{/each}
 			</ul>

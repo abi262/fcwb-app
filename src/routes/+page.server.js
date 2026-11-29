@@ -1,6 +1,6 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { STATUS } from '#lib/status.js';
+import { STATUS, heutigerWochentag, naechsteOffeneEinheit } from '#lib/status.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 
 // Weekly overview (start page of the player)
@@ -15,13 +15,16 @@ export async function load({ url }) {
 		error(503, 'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.');
 	}
 
-	// The next open unit is highlighted as "Heute" (decision: independent of the real date, see README 3.4.1)
-	const naechste = einheiten.find((e) => e.status === STATUS.OFFEN);
+	// Highlight the next open unit. It is labelled "Heute" only if it is planned for today,
+	// otherwise "Nächste · <weekday>" (see README 3.4.1)
+	const heute = heutigerWochentag();
+	const naechste = naechsteOffeneEinheit(einheiten, heute);
 
 	return {
 		spieler,
 		team,
 		einheiten,
+		heute,
 		naechsteId: naechste?._id ?? null,
 		meldung: meldungAusUrl(url, einheiten)
 	};

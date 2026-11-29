@@ -1,6 +1,6 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { STATUS } from '#lib/status.js';
+import { STATUS, heutigerWochentag } from '#lib/status.js';
 
 // Detail page of a unit
 export async function load({ params }) {
@@ -9,7 +9,7 @@ export async function load({ params }) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
 	const team = await db.getTeam();
-	return { einheit, trainer: team?.trainer ?? 'Trainer' };
+	return { einheit, trainer: team?.trainer ?? 'Trainer', istHeute: einheit.wochentag === heutigerWochentag() };
 }
 
 // Only these explicit actions change the status. Opening the page or going back is navigation only.

@@ -6,7 +6,7 @@ export function meldungText(art, titel) {
 		case 'erledigt':
 			return `«${titel}» ist als erledigt markiert.`;
 		case 'ausgelassen':
-			return `«${titel}» ist für heute ausgelassen.`;
+			return `«${titel}» ist ausgelassen.`;
 		case 'rueckgaengig':
 			return `Rückgängig gemacht: «${titel}» ist wieder offen.`;
 		case 'offen':

@@ -68,14 +68,14 @@
 				<button type="submit" class="btn btn-primaer">Als erledigt markieren</button>
 			</form>
 			<form method="POST" action="?/auslassen">
-				<button type="submit" class="btn btn-sekundaer">Heute auslassen</button>
+				<button type="submit" class="btn btn-sekundaer">{data.istHeute ? 'Heute auslassen' : 'Auslassen'}</button>
 			</form>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
 					<span aria-hidden="true">✓</span> Als erledigt markiert
 				{:else}
-					<span aria-hidden="true">–</span> Für heute ausgelassen
+					<span aria-hidden="true">–</span> Ausgelassen
 				{/if}
 			</p>
 			<form method="POST" action="?/offen">
