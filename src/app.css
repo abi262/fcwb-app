@@ -1,0 +1,150 @@
+/* Global styles – mobile first, colours from the reference mockup (Übung 10) */
+
+:root {
+	--blau: #2f74c0; /* FCWB blue: header and primary action */
+	--blau-dunkel: #245c99;
+	--blau-hell: #e8f0fa;
+	--gelb: #f2c200; /* highlight: today's unit */
+	--gelb-hell: #fff8db;
+	--gruen: #2e7d32; /* status "erledigt" */
+	--gruen-hell: #e7f4e8;
+	--grau-status: #5f6670; /* status "ausgelassen" */
+	--grau-status-hell: #eceef1;
+	--rot: #b3261e; /* errors */
+	--rot-hell: #fdecea;
+	--text: #1f2328;
+	--text-leise: #555d66;
+	--rand: #d8dde3;
+	--hintergrund: #f4f6f9;
+	--weiss: #ffffff;
+	--radius: 12px;
+	--schatten: 0 2px 6px rgba(20, 40, 70, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--hintergrund);
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.25;
+	margin: 0;
+}
+
+h2 {
+	font-size: 1.1rem;
+	margin-bottom: 0.5rem;
+}
+
+a {
+	color: var(--blau-dunkel);
+}
+
+:focus-visible {
+	outline: 3px solid var(--gelb);
+	outline-offset: 2px;
+}
+
+/* One column, centred on larger screens */
+.inhalt {
+	max-width: 520px;
+	margin: 0 auto;
+	padding: 1rem 1rem 2.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+/* Cards */
+.karte {
+	background: var(--weiss);
+	border: 1px solid var(--rand);
+	border-radius: var(--radius);
+	padding: 1rem;
+}
+
+.label-klein {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--text-leise);
+	margin: 0 0 0.25rem;
+}
+
+/* Buttons: large touch targets */
+.btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 48px;
+	padding: 0.75rem 1rem;
+	border-radius: 10px;
+	border: 2px solid var(--blau);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn-primaer {
+	background: var(--blau);
+	color: var(--weiss);
+}
+
+.btn-primaer:hover {
+	background: var(--blau-dunkel);
+	border-color: var(--blau-dunkel);
+}
+
+.btn-sekundaer {
+	background: var(--weiss);
+	color: var(--blau-dunkel);
+}
+
+.btn-sekundaer:hover {
+	background: var(--blau-hell);
+}
+
+.aktionen {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.aktionen form {
+	margin: 0;
+}
+
+.leise {
+	color: var(--text-leise);
+	font-size: 0.9rem;
+}
+
+/* Visually hidden, but readable for screen readers */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
