@@ -1,0 +1,225 @@
+# Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
+
+> **Stand:** Zwischenabgabe Übung 11 (SW11). Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
+
+## Projektübersicht & Zugänge
+
+| Angabe | Inhalt |
+|---|---|
+| Projekttitel | FCWB Rückrunde – individuelle Vorbereitung für die 2. Mannschaft |
+| Verfasser/in | Abilasan Somasuntharam, W.BA.WIN.25HS.VZBISb |
+| GitHub-Repository | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) |
+| Aktuelle App | 🔲 _[Netlify-Link eintragen]_ |
+| Getestete Version | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_ |
+| Testzugänge | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar) |
+| Figma / Referenz-Mockup | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
+| Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+
+> **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
+
+> **Testzugänge:** Verwendet eigens eingerichtete Testkonten mit unkritischen Daten. Bei einem öffentlichen Repository gebt ihr hier nur den vereinbarten Bereitstellungsweg an. Persönliche Passwörter, API-Schlüssel und andere Geheimnisse dürfen nicht im Repository stehen.
+
+<!-- Zentrale Projektlinks ausschliesslich in der Projektübersicht pflegen. Spezifische Nachweise wie Codestellen oder Testprotokolle direkt im jeweiligen Fachkapitel verlinken. -->
+
+## Inhaltsverzeichnis
+
+[Projektübersicht & Zugänge](#projektübersicht--zugänge)
+
+1. [Ausgangslage](#1-ausgangslage)
+2. [Lösungsidee](#2-lösungsidee)
+3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
+    1. [Understand & Define](#31-understand--define)
+    2. [Sketch](#32-sketch)
+    3. [Decide](#33-decide)
+    4. [Prototype](#34-prototype)
+    5. [Validate](#35-validate)
+4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
+5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
+6. [KI-Deklaration](#6-ki-deklaration)
+7. [Anhang [Optional]](#7-anhang-optional)
+
+> **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
+
+## 1. Ausgangslage
+
+- **Problem:** In der Winterpause trainieren viele Spieler der 2. Mannschaft des FCWB (4. Liga) nicht gezielt. In den Befragungen (Übung 9) zeigte sich: Spieler wissen nicht, was sie trainieren sollen («kennt nur Joggen und ein paar Stabi-Übungen»), es fehlen Struktur, Erinnerungen und ein gemeinsames Ziel. Der Trainer hat das Wissen, aber keinen passenden Kanal: Pläne per WhatsApp würden «sowieso nicht eingehalten», und er sieht nicht, wer etwas gemacht hat.
+- **Ziele:**
+  - Jeder Spieler sieht auf einen Blick seinen persönlichen Fokus und die wenigen Einheiten der Woche.
+  - Jede Einheit ist konkret und kurz beschrieben (Dauer, Ort, Material, Ziel, 3 Schritte), damit sie ohne Vorwissen machbar ist.
+  - Spieler können Einheiten als erledigt markieren oder bewusst auslassen und Fehler einfach korrigieren.
+  - Der Trainer kann mit wenig Aufwand (Ziel: 5–10 Min. pro Spieler) Einheiten erfassen und sieht den Status.
+- **Primäre Zielgruppe:** Spieler der 2. Mannschaft des FCWB, vor allem ambitionierte Spieler, die sich vor allem abends und auf dem Smartphone vorbereiten.
+- **Weitere Stakeholder [Optional]:** Trainer der 2. Mannschaft (erstellt die Inhalte, möchte Fortschritt sehen), Spielerrat (erfahrene Spieler, wünscht ein gemeinsames Ziel).
+
+## 2. Lösungsidee
+
+- **Kernfunktionalität:**
+  - **Workflow A – Einheit erledigen und korrigieren:** Wochenübersicht → nächste Einheit («Heute») antippen → Einheit lesen und ausserhalb der App durchführen → «Als erledigt markieren» → zurück zur Wochenübersicht mit aktualisiertem Wochenstand und Meldung mit «Rückgängig». Später lässt sich der Status in der Detailansicht über «Wieder als offen markieren» korrigieren.
+  - **Workflow B – Einheit auslassen:** Wochenübersicht → Einheit antippen → «Heute auslassen» (ohne Pflichtbegründung) → Status «Ausgelassen», Wochenstand bleibt gleich, Meldung mit «Rückgängig». Korrektur analog zu A.
+  - **Workflow C – Einheit erfassen/bearbeiten (Trainer):** Trainer-Bereich → «Neue Einheit erfassen» bzw. «Bearbeiten» → Formular mit Validierung → zurück zur Liste mit Erfolgsmeldung.
+- **Annahmen [Optional]:**
+  - Spieler finden die heutige Einheit ohne Erklärung und können den Status ohne Hilfe ändern und korrigieren.
+  - Ein persönlicher Wochenstand motiviert ohne Punkte oder Ranglisten.
+  - Wenige, konkret beschriebene Einheiten pro Woche werden eher gemacht als ein umfangreicher Plan.
+- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (ein Beispielspieler), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Punkte/Ranglisten, keine Planung über mehrere Wochen.
+
+## 3. Vorgehen & Artefakte
+
+### 3.1 Understand & Define
+
+- **Zielgruppenverständnis:** Ausgehend von drei Problemräumen (individuelle Vorbereitung im Amateurfussball, Trainervertretung, Wochenplanung neben Studium) habe ich Problemraum A gewählt, weil ich selbst in der 2. Mannschaft spiele und Mitspieler sowie Trainer befragen kann (Übung 8). Daraus entstanden drei Proto-Personas: Subi (Spieler), Aaron (Trainer) und Ramon (Führungsspieler/Spielerrat). Diese habe ich mit kurzen Fragebogen per WhatsApp bei den echten Personen überprüft (Übung 9). Bestehende Lösungen (Gespräch und Notiz, Coaching-Plattformen wie CoachNow, Reflexions-Apps) habe ich verglichen; eine Marktlücke behaupte ich nicht.
+- **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
+
+  | App | Was sie bietet | Was wir übernehmen | Grenze für die 2. Mannschaft |
+  |---|---|---|---|
+  | B42 | Über 470 Workouts, individueller Plan, Performance-Tests, Comeback-Programme nach Verletzungen | Konkrete, fussballspezifische Einheiten; Idee «Ersatz bei Verletzung» | Plan und Comeback nur im Premium-Abo; kein eigener Trainer |
+  | Trainsolo | Persönliche Pläne mit Fokus auf Schwächen; Trainer teilen Einheiten für ausserhalb des Teamtrainings (Saisonpause) | Ein Fokus pro Spieler; Trainer gibt Einheiten für die Pause vor | Abo, englisch, US-Markt |
+  | drillstars | Trainer erstellen und teilen Team- und Einzelworkouts | Trainer weist Einheiten zu | Volle Trainingsplattform, für unseren Zweck zu umfangreich |
+  | coachbetter / playbetter (CH) | Trainingseinheiten und Inhalte direkt im persönlichen Spielerprofil | Inhalte im persönlichen Profil statt im Gruppenchat | Fokus auf Trainingsplanung des Trainers; kostenpflichtig |
+  | foomla | Trainingsvorschläge nach Position und Niveau | Idee «Inhalte nach Position» | Generierte Vorschläge statt Hinweis vom eigenen Trainer |
+  | Footy Training | Video-Challenges, Spieler-Ratings, Leaderboards | Bewusst nicht: Rankings widersprechen «jeder soll Stammspieler werden können» | Vergleich statt persönlicher Entwicklung |
+  | SpielerPlus (beim FCWB im Einsatz) | Zu-/Absagen in Echtzeit, Statistik zur Trainingsbeteiligung | Ergänzen statt ersetzen | Keine individuellen Schwerpunkte |
+  | Kitman Labs (Profi) | Spieler-App für Wellness-Meldungen, Coach-App mit Spielerstatus | Zwei Sichten: Spieler meldet, Trainer sieht Status | Profi-System mit Staff, für Amateure zu schwer |
+
+  **Positionierung:** Personalisierte Pläne, Trainer-Zuweisung und Comeback-Programme gibt es bereits, meist im Abo und mit grossem Funktionsumfang. Unsere App ist bewusst einfacher: ein Fokus, max. 3 Einheiten pro Woche, Hinweis vom eigenen Trainer, kein Ranking, Auslassen ohne Rechtfertigung, 5–10 Min. Aufwand pro Spieler für den Trainer. Eine Marktlücke behaupte ich nicht.
+- **Wesentliche Erkenntnisse:**
+  - Bestätigt: Spieler wissen in der Pause nicht, was sie gezielt trainieren sollen.
+  - Neu: Es fehlen vor allem Motivation, Struktur und ein gemeinsames Ziel, nicht nur Wissen.
+  - Fairness («jeder soll die Chance haben, Stammspieler zu werden») ist ein starker Motivator.
+  - Inhalte müssen kurz und gut erklärt sein; die App richtet sich vor allem an ambitionierte Spieler.
+  - Trainer: würde die App nutzen, wenn der Aufwand bei 5–10 Min. pro Spieler bleibt; wichtig sind Übungen nach Position und ein Nachweis, dass trainiert wurde.
+
+### 3.2 Sketch
+
+- **Variantenüberblick:** Mit der Methode Crazy 8s habe ich acht Varianten der Startseite skizziert, u. a. Fortschrittsbalken mit Leitsatz (1), Team-Ziel mit Checkliste der Übungen (2), Countdown mit Übung des Tages (3), Motivations-Startbildschirm (5), persönlicher Tipp des Trainers (7) und Wochenplan (8).
+- **Skizzen:** Beim Dot-Voting (Mitstudierende per WhatsApp, je 3 Punkte) erhielt Idee 2 fünf von sechs Punkten («guter Überblick, gut für den Fokus»), Idee 8 einen Punkt. Die einfachste Variante mit wenig Informationen gewann, nicht die mit den meisten Funktionen. Idee 2 wurde als Happy Path über vier Screens ausgearbeitet (Startseite → Übungsdetail → Erfolgsmeldung → aktualisierte Startseite). Skizzen und Voting: siehe Abgabe Übung 9. 🔲 _[Fotos der Skizzen in `docs/artefakte/` ablegen und hier verlinken]_
+
+### 3.3 Decide
+
+- **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
+- **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart der Abgabe Übung 10 dargestellt. 🔲 _[Journey Map und Flowchart als Bild in `docs/artefakte/` ablegen und hier einbinden]_
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das klickbare Mockup (Figma, ohne KI-Funktionen) umfasst 6 Screens: Woche/Einheit jeweils im Zustand offen, erledigt und ausgelassen. Es wurde in drei Kurztests mit zwei Personen überarbeitet: Aktionen stehen direkt unter dem Inhalt statt am unteren Rand (Runde 1); ausgelassene Einheiten sind antippbar und lassen sich wieder auf «offen» setzen (Runde 2). 🔲 _[Screenshots der 6 Screens mit kurzer Beschreibung einfügen]_
+
+### 3.4 Prototype
+
+#### 3.4.1. Entwurf (Design)
+
+- **Informationsarchitektur:**
+
+  | Seite | Route | Erreichbar über |
+  |---|---|---|
+  | Wochenübersicht (Start) | `/` | Einstieg, «← Zur Wochenübersicht» |
+  | Detail einer Einheit | `/einheiten/[id]` | Antippen einer Einheitskarte |
+  | Trainer-Bereich (Liste) | `/trainer` | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht |
+  | Einheit erfassen | `/trainer/neu` | Button «+ Neue Einheit erfassen» |
+  | Einheit bearbeiten | `/trainer/[id]/bearbeiten` | Link «Bearbeiten» in der Liste |
+
+  Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
+- **User Interface Design:** 🔲 _[Screenshots der wichtigsten Screens (Wochenübersicht, Detail offen/erledigt, Meldung mit «Rückgängig», Formular mit Fehlermeldungen) mit kurzen Erläuterungen einfügen]_
+- **Designentscheidungen:**
+  - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
+  - **«Heute» = nächste offene Einheit:** Die gelb markierte Einheit ist die erste offene Einheit der Woche, nicht das echte Kalenderdatum. So funktionieren der Prototyp und die Usability-Tests an jedem Tag gleich. Mit echten Wochenplänen müsste das Datum berücksichtigt werden.
+  - **Neu gegenüber dem Mockup – Trainer-Bereich:** Die Anforderung «Daten erfassen und bearbeiten» und der wichtigste Wunsch des Trainers (sehen, wer was gemacht hat; Einheiten zuweisen) führten zu einer einfachen Trainer-Seite. Sie ist bewusst schlicht gehalten und nicht durch ein Login geschützt (Prototyp).
+  - **Fehlermeldungen:** Das Formular prüft alle Eingaben auf dem Server und zeigt pro Feld eine verständliche Meldung; die Eingaben bleiben erhalten. Ist die Datenbank nicht erreichbar, erscheint eine freundliche Fehlerseite mit Weg zurück.
+
+#### 3.4.2. Umsetzung (Technik)
+
+- **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript; MongoDB Atlas mit dem offiziellen Treiber `mongodb`; `@sveltejs/adapter-netlify` für das Deployment. Kein UI-Framework, eigenes CSS mit CSS-Variablen.
+- **Tooling:** Visual Studio Code, Node.js 22, Git & GitHub, MongoDB Atlas, Netlify. Den Einsatz von KI beschreibe ich im Kapitel [KI-Deklaration](#6-ki-deklaration).
+- **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Jeden Schritt habe ich lokal mit `npm run dev` geprüft und anschliessend committet. Details zur Arbeitsteilung mit der KI: Kapitel 6.
+- **Struktur & Komponenten:**
+  - Routen: siehe Tabelle in 3.4.1. Datenladen in `+page.server.js` (`load`), Änderungen ausschliesslich über **Form Actions** (wie in Übung 6), danach `redirect(303)` mit der Meldung in der URL (`/?meldung=erledigt&id=…`).
+  - Komponenten in [`src/lib/components`](src/lib/components): `AppHeader`, `FokusKarte`, `Wochenstand`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten).
+  - Hilfsmodule: [`status.js`](src/lib/status.js) (Status und Wochentage), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen).
+  - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
+- **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
+
+  | Collection | Inhalt |
+  |---|---|
+  | `spieler` | Name und persönlicher Fokus (Titel, Tipp des Trainers) – ein Dokument im Prototyp |
+  | `team` | Teamziel, Name des Trainers |
+  | `einheiten` | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`) |
+
+  Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
+- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut die App bei jedem Push auf `main` automatisch (Einstellungen in [`netlify.toml`](netlify.toml) und [`vite.config.js`](vite.config.js)).
+- **Besondere Entscheidungen:**
+  - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
+  - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
+  - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
+
+### 3.5 Validate
+
+> **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
+
+🔲 Wird nach der Usability-Evaluation in SW14 (Übung 12) ausgefüllt. Geplant (Learning aus den Kurztests in Übung 10): 3–5 Spieler, Szenarien ohne Button-Namen (z. B. «Du hast heute Abend zehn Minuten Zeit. Finde heraus, was für dich vorgesehen ist.», «Heute passt es nicht – zeig, wie du vorgehst.»), pro Aufgabe Weg, Erfolg und «Hilfe nötig ja/nein» festhalten. Vor jedem Test `npm run seed`, damit alle mit demselben Stand starten.
+
+- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** 🔲
+- **Vorgehen:** 🔲
+- **Stichprobe:** 🔲
+- **Aufgaben/Szenarien:** 🔲
+- **Kennzahlen & Beobachtungen:** 🔲
+- **Nachweise:** 🔲
+- **Zusammenfassung der Resultate:** 🔲
+- **Abgeleitete Verbesserungen:** 🔲
+
+## 4. Erweiterungen [Optional]
+
+🔲 Wird bis zur finalen Abgabe nach dem vorgegebenen Schema ergänzt (erst wenn der Mindestumfang stabil läuft und getestet ist). Geplant und freigegeben (abgeleitet aus Personas und Benchmark): Ersatz-Einheit bei Verletzung, mehrere Spieler mit Trainer-Übersicht, Inhalte nach Position.
+
+### 4.1 Software-Erweiterungen
+
+#### 4.1.1 [Titel der Erweiterung]
+- **Beschreibung & Nutzen:** 🔲
+- **Abgrenzung zum Mindestumfang:** 🔲
+- **Umsetzung:** 🔲
+- **Nachweise:** 🔲
+- **Bezug zur Evaluation:** 🔲
+
+### 4.2 Weitere Erweiterungen
+
+#### 4.2.1 [Titel der Erweiterung]
+- **Beschreibung & Nutzen:** 🔲
+- **Abgrenzung zum Mindestumfang:** 🔲
+- **Umsetzung:** 🔲
+- **Nachweise:** 🔲
+- **Bezug zur Evaluation:** 🔲
+
+## 5. Projektorganisation [Optional]
+
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
+- **Issue-Management:** 🔲 _[z. B. GitHub Issues für Findings aus der Usability-Evaluation]_
+- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `docs:`, `chore:`; Commit nach jedem funktionierenden Schritt.
+
+## 6. KI-Deklaration
+Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
+
+> **Stand Zwischenabgabe:** Entwurf. Das laufende Logbuch steht in [docs/ki-einsatz.md](docs/ki-einsatz.md) und wird bis zur finalen Abgabe hier zusammengefasst und reflektiert.
+
+### 6.1 KI-Tools
+- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); ChatGPT und Claude in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Im Figma-Mockup wurden keine KI-Funktionen verwendet.
+- **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent den Code der App (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration) sowie Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs geschrieben. Grundlage waren meine Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben).
+- **Eigene Leistung (Abgrenzung):** Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests (Übungen 8–10) stammen von mir. In Übung 11: Vorgaben und Plan-Freigabe, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify), Ausführen und Testen der App, Commits, Deployment. 🔲 _[Ergänzen, was ich nach dem Review selbst geändert habe]_
+
+### 6.2 Vorgehen mit KI
+- **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben.
+- **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10).
+- **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln; [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen.
+- **Prüfung & Überarbeitung:** 🔲 _[Beschreiben, wie ich geprüft habe: lokales Durchspielen der Workflows A–C, Test der Fehlermeldungen mit leeren/falschen Eingaben, Kontrolle von `.gitignore`/Secrets, Test auf dem Handy, Code-Review der Dateien]_
+
+### 6.3 Reflexion
+🔲 _[Bis zur finalen Abgabe: Nutzen, Grenzen, Risiken; eine Situation, in der der KI-Einsatz gut funktioniert hat, und eine, in der er nicht funktioniert hat – siehe docs/ki-einsatz.md]_
+
+## 7. Anhang [Optional]
+
+> **Hinweis zu Quellen und Urheberrecht:** Bei Verwendung fremder Inhalte (z. B. Code, Texte, Bilder, Icons, Vorlagen oder Modelle) sind die Quellen und die geltenden Lizenzen bzw. Nutzungsbedingungen anzugeben und einzuhalten. Diese Angaben sind verpflichtend, auch wenn der Anhang weggelassen wird. Sie können alternativ an den betreffenden Stellen der Dokumentation oder in einer verlinkten Quellenübersicht im Repository stehen. Erforderliche Hinweise direkt im Code oder bei verwendeten Inhalten bleiben zusätzlich bestehen.
+
+- **Quellen:**
+  - Struktur von `db.js`, `env.js` und Form Actions angelehnt an die Kurslösung «Movie Watchlist» (Übung 6, Prototyping ZHAW).
+  - Netlify-Konfiguration nach dem Kurs-Tutorial «Deployment auf Netlify» (SW07) und der [SvelteKit-Dokumentation zu adapter-netlify](https://svelte.dev/docs/kit/adapter-netlify).
+  - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
+  - Kein Vereinslogo und keine fremden Bilder verwendet; das Favicon ist ein eigenes, einfaches SVG.
+  - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
+  - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
+- **Testskript & Materialien:** 🔲
+- **Rohdaten/Auswertung:** 🔲
