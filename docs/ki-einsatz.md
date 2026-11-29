@@ -49,13 +49,26 @@ Am Schluss lässt sich das kaum noch rekonstruieren.
 - **Lösung:** Der Agent hat zwei kommentierte Skripte geschrieben (`1_setup.bat`, `2_git_push.bat`), die ich per Doppelklick starte. Den Connection-String gebe ich selbst ein (er landet nur in `.env`). Die Skripte schreiben ihre Ausgabe in Log-Dateien (`setup-log.txt`, `git-log.txt`, nicht im Repo), die der Agent lesen und auswerten kann. `2_git_push.bat` bricht ab, falls `.env` im Repo landen würde.
 - **Was ich daraus mitnehme:** 🔲
 
+### 29.11.2026 – Setup, Deployment und Live-Test
+
+- **Probleme und wie sie gelöst wurden (Agent und ich gemeinsam):**
+  - Auf meinem Laptop fehlten Node.js und Git. Die normale Installation scheiterte an der Windows-Admin-Abfrage. Der Agent hat das Skript auf portable Versionen umgestellt (ohne Admin-Rechte).
+  - Das Einfügen des Connection-Strings ins Konsolenfenster klappte nicht. Lösung: `.env` mit dem Editor bearbeiten. Der Agent darf `.env` aus Sicherheitsgründen nicht selbst schreiben.
+  - `ETIMEDOUT :27017`: Das WLAN am Arbeitsplatz blockiert den MongoDB-Port. Lösung: Handy-Hotspot.
+  - `bad auth`: falsches Passwort in `.env`. Ich habe das Passwort in Atlas neu generiert und eingetragen.
+  - Ich hatte den Connection-String mit Passwort versehentlich in den Chat kopiert. Der Agent hat ihn nicht verwendet und mir geraten, das Passwort zu ändern – habe ich gemacht.
+- **Was der Agent im Browser gemacht hat (nach meinem Login):** Atlas-Einstellungen geprüft (Network Access, DB-User), GitHub-Repo angelegt, Netlify-Projekt eingerichtet (Name, Build-Einstellungen, Variablenname `DB_URI`). Den Wert von `DB_URI` habe ich selbst eingetragen.
+- **Live-Test durch den Agenten (Handy-Format 375 × 812):** Wochenübersicht lädt Daten aus MongoDB ✔ · Workflow A: erledigt → Meldung → Rückgängig ✔ · Workflow B: auslassen → Stand bleibt → über Detail «Wieder als offen markieren» ✔ · Formular leer abschicken → 6 Fehlermeldungen am Feld ✔ · Einheit bearbeiten und speichern → Erfolgsmeldung ✔.
+- **Beobachtung:** Die Netlify-Werkzeugleiste (nur für eingeloggte Netlify-Nutzer sichtbar) verdeckte einen Button. Für normale Nutzer kein Problem.
+- **Was ich selbst geprüft habe:** 🔲 _[App auf dem eigenen Handy öffnen und Workflow A/B durchklicken]_
+
 ## Situationen für die Reflexion
 
 ### Gut funktioniert
-🔲 _[Beispiel ausformulieren, z. B.: Plan-first mit den Kursunterlagen als Kontext – der Agent hat sich am Stil von Übung 6 orientiert und die Learnings aus den Mockup-Tests (Aktionen direkt unter dem Inhalt, ausgelassene Einheit wieder öffnen) umgesetzt.]_
+🔲 _[Beispiel ausformulieren, z. B.: Fehlersuche über Log-Dateien – der Agent konnte jeden Fehler (fehlendes Node, blockierter Port, falsches Passwort) aus dem Log erkennen und eine Lösung vorschlagen. Oder: Plan-first mit den Kursunterlagen als Kontext – der Agent hat sich am Stil von Übung 6 orientiert und die Learnings aus den Mockup-Tests (Aktionen direkt unter dem Inhalt, ausgelassene Einheit wieder öffnen) umgesetzt.]_
 
 ### Nicht gut funktioniert / Grenzen
-🔲 _[Konkret festhalten, was beim ersten Start nicht lief und wie ich reagiert habe. Grenze: Der Agent konnte den Code nicht selbst ausführen; Fehler kamen erst bei meinem Test ans Licht.]_
+🔲 _[Z. B.: Die Computersteuerung durfte weder ins Terminal tippen noch Installer bestätigen – ich musste mehr selbst machen als geplant, und das Setup dauerte ca. 1,5 h statt 30 Min. Grenze: Der Agent konnte den Code nicht selbst ausführen; Fehler kamen erst bei meinem Test ans Licht.]_
 
 ### Was ich nächstes Mal anders machen würde
 🔲

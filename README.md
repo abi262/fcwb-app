@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** Zwischenabgabe Übung 11 (SW11). Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
+> **Stand:** Zwischenabgabe Übung 11 (SW11), 29.11.2026: App deployt, Workflows A–C live getestet. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
 
 ## Projektübersicht & Zugänge
 
@@ -9,7 +9,7 @@
 | Projekttitel | FCWB Rückrunde – individuelle Vorbereitung für die 2. Mannschaft |
 | Verfasser/in | Abilasan Somasuntharam, W.BA.WIN.25HS.VZBISb |
 | GitHub-Repository | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) |
-| Aktuelle App | 🔲 _[Netlify-Link eintragen]_ |
+| Aktuelle App | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) |
 | Getestete Version | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_ |
 | Testzugänge | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar) |
 | Figma / Referenz-Mockup | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
