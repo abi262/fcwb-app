@@ -70,6 +70,33 @@ Am Schluss lässt sich das kaum noch rekonstruieren.
 
 - **Panne beim Committen:** Ich habe versehentlich das alte Skript `2_git_push.bat` im Hauptordner gestartet statt `scripts/2_commit_und_push.bat`. Dadurch tragen die Commits `1af8807`, `822f374`, `d9e10d0` und `ae8dc52` die Messages der ersten Commits, obwohl sie die Korrekturen vom 30.11. enthalten (Skripte nach `scripts/`, Wochentag-Logik, Anzeige «Heute/Nächste/Nachholen», Doku). Ich habe die Git-Historie bewusst nicht mit einem Force-Push umgeschrieben (Risiko), sondern halte die Zuordnung hier fest. Danach wurden die alten Skripte aus dem Hauptordner entfernt, damit das nicht nochmals passiert.
 
+### 30.11.2026 – Review durch einen zweiten Claude-Chat und 10 Arbeitspakete
+
+- **Vorgehen:** Ich habe den Stand (Repo, Code, Live-App) in einem separaten Claude-Chat gegen die Bewertungsgrundlagen prüfen lassen. Das Review ergab eine Einschätzung, eine Liste mit Befunden (🔴/🟠/🟢) und einen Auftrag mit 10 Arbeitspaketen, den ich hier dem Entwickler-Agenten gegeben habe. Regel ab jetzt: Der Agent ändert die Dateien und schlägt pro Paket eine Commit-Message vor; **ich committe jedes Paket selbst in VS Code** und gebe erst danach das nächste frei.
+- **Wichtigste Befunde des Reviews:** irreführende Commit-Historie (per Skript, teils falsche Messages); leere Selbstprüfung im KI-Logbuch; Meldung aus der URL konnte dem echten Status widersprechen; englische 404-Seite; «Stark!» auch bei nur ausgelassenen Einheiten; «ausgelassen» grün wie ein Erfolg; Fokusring kaum sichtbar (Kontrast 1.55:1); keine Löschfunktion; keine Tests; Skripte unaufgeräumt im Hauptordner.
+- **Umsetzung (je ein Commit):**
+
+  | Paket | Commit | Änderung |
+  |---|---|---|
+  | 1 | `900954e` | Alte Skripte aus dem Hauptordner gelöscht, keine fest eingetragenen Commit-Messages mehr |
+  | 2 | `ed144c8` | Meldung nur, wenn sie zum aktuellen Status passt |
+  | 3 | `7d7c5ae` | Deutsche Texte für 404 und Serverfehler |
+  | 4 | `6419cbc` | «Stark!» nur, wenn alles erledigt ist; sonst neutral |
+  | 5 | `119721b` | Neuer Meldungstyp `info` (grau, ohne ✓) nach «ausgelassen» |
+  | 6 | `4549c57` | Fokusring dunkelblau (6.3:1), im Header weiss (4.8:1) |
+  | 7 | `c197729` | Ausgeschriebene Wochentage («Nächste · Mittwoch») |
+  | 8 | `a76afa5` | Einheit löschen mit Bestätigungsschritt (Action `loeschen`) |
+  | 9 | `5e3927b` | Vitest eingerichtet, 20 Unit-Tests (Vitest als neue devDependency mit meiner Zustimmung) |
+  | 10 | (dieser Commit) | Doku: AGENTS.md, README, dieses Logbuch |
+
+- **Prüfungen durch den Agenten:** Tests vorab im Agenten-Workspace mit einem Vitest-Ersatz laufen lassen, danach auf meinem PC mit echtem Vitest: «Tests 20 passed». Nach Paket 8 live getestet: Testeinheit erfasst → Bestätigung → gelöscht → Datenbank wieder bei 3 Einheiten. Deutsche 404-Seite live geprüft. Nach jedem Schreiben hat der Agent kontrolliert, ob die Datei auf meinem PC wirklich angekommen ist.
+- **Pannen (ehrlich festgehalten):**
+  - Beim ersten Commit-Versuch in VS Code entstand ein Commit mit der Platzhalter-Message «Message». Er war noch nicht gepusht; ich habe ihn mit «Undo Last Commit» rückgängig gemacht und korrekt neu committet.
+  - Die README-Änderung zur Commit-Praxis ist versehentlich im Commit `6419cbc` (Paket 4) mitgekommen.
+  - Einmal kam eine Datei-Änderung des Agenten nicht an, weil VS Code die Datei offen hatte; der Agent hat es durch Nachprüfen bemerkt und die Datei erneut geschrieben. Seither schliesse ich die Tabs vor einer Änderung.
+  - VS Code fand das portable Git zuerst nicht: `git.path` wirkt nur in den Benutzer-Einstellungen, nicht in den Workspace-Einstellungen (Fehler des Agenten in der ersten Anleitung).
+- **Was ich selbst geprüft habe:** 🔲 _[selbst ausfüllen]_
+
 ## Situationen für die Reflexion
 
 ### Gut funktioniert

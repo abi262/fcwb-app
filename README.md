@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** Zwischenabgabe Übung 11 (SW11), 29.11.2026: App deployt, Workflows A–C live getestet. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
+> **Stand:** Zwischenabgabe Übung 11 (SW11), 30.11.2026: App deployt, Workflows A–C live getestet, Korrekturen aus einem Review umgesetzt (Kap. 6 und KI-Logbuch), 20 Unit-Tests. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
 
 ## Projektübersicht & Zugänge
 
@@ -113,23 +113,28 @@
   | Trainer-Bereich (Liste) | `/trainer` | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht |
   | Einheit erfassen | `/trainer/neu` | Button «+ Neue Einheit erfassen» |
   | Einheit bearbeiten | `/trainer/[id]/bearbeiten` | Link «Bearbeiten» in der Liste |
+  | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite |
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
 - **User Interface Design:** 🔲 _[Screenshots der wichtigsten Screens (Wochenübersicht, Detail offen/erledigt, Meldung mit «Rückgängig», Formular mit Fehlermeldungen) mit kurzen Erläuterungen einfügen]_
 - **Designentscheidungen:**
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
-  - **Hervorhebung der nächsten Einheit:** Gelb markiert ist die nächste offene Einheit ab heute. Sie trägt die Beschriftung «Heute» nur, wenn sie wirklich für den heutigen Wochentag geplant ist, sonst «Nächste · Mi». Ist der geplante Tag schon vorbei, steht «Nachholen · Mo». Der Button heisst entsprechend «Heute auslassen» oder «Auslassen». Der Wochentag wird in der Zeitzone Europe/Zurich berechnet, weil der Netlify-Server in UTC läuft. (Korrigiert nach einem Review am 30.11.: In der ersten Version hiess die nächste offene Einheit immer «Heute», auch wenn sie für einen anderen Tag geplant war – das hätte in der Usability-Evaluation verwirrt.)
+  - **Hervorhebung der nächsten Einheit:** Gelb markiert ist die nächste offene Einheit ab heute. Sie trägt die Beschriftung «Heute» nur, wenn sie wirklich für den heutigen Wochentag geplant ist, sonst «Nächste · Mittwoch». Ist der geplante Tag schon vorbei, steht «Nachholen · Montag». Der Button heisst entsprechend «Heute auslassen» oder «Auslassen». Der Wochentag wird in der Zeitzone Europe/Zurich berechnet, weil der Netlify-Server in UTC läuft. (Korrigiert nach einem Review am 30.11.: In der ersten Version hiess die nächste offene Einheit immer «Heute», auch wenn sie für einen anderen Tag geplant war – das hätte in der Usability-Evaluation verwirrt.)
   - **Neu gegenüber dem Mockup – Trainer-Bereich:** Die Anforderung «Daten erfassen und bearbeiten» und der wichtigste Wunsch des Trainers (sehen, wer was gemacht hat; Einheiten zuweisen) führten zu einer einfachen Trainer-Seite. Sie ist bewusst schlicht gehalten und nicht durch ein Login geschützt (Prototyp).
-  - **Fehlermeldungen:** Das Formular prüft alle Eingaben auf dem Server und zeigt pro Feld eine verständliche Meldung; die Eingaben bleiben erhalten. Ist die Datenbank nicht erreichbar, erscheint eine freundliche Fehlerseite mit Weg zurück.
+  - **Fehlermeldungen:** Das Formular prüft alle Eingaben auf dem Server und zeigt pro Feld eine verständliche Meldung; die Eingaben bleiben erhalten. Ist die Datenbank nicht erreichbar oder die Seite unbekannt, erscheint eine deutsche Fehlerseite mit Weg zurück (auch statt der SvelteKit-Standardtexte «Not Found»/«Internal Error»).
+  - **Rückmeldungen ehrlich halten:** Eine Meldung aus der Adresse (z. B. nach «Zurück» oder Neuladen) erscheint nur, wenn sie zum aktuellen Status passt. «Ausgelassen» erscheint als neutrale graue Info ohne ✓, und «Stark!» gibt es nur, wenn wirklich alle Einheiten erledigt sind – passend zum Entscheid aus Übung 10, kein Druck und keine Belohnung fürs blosse Abhaken.
+  - **Löschen mit Bestätigungsschritt:** Falsch erfasste Einheiten kann der Trainer löschen. Weil das nicht rückgängig zu machen ist, kommt zuerst eine Bestätigungsseite («… wirklich löschen?»), ohne Pop-up und ohne JavaScript.
+  - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
 
 #### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript; MongoDB Atlas mit dem offiziellen Treiber `mongodb`; `@sveltejs/adapter-netlify` für das Deployment. Kein UI-Framework, eigenes CSS mit CSS-Variablen.
 - **Tooling:** Visual Studio Code, Node.js 22, Git & GitHub, MongoDB Atlas, Netlify. Den Einsatz von KI beschreibe ich im Kapitel [KI-Deklaration](#6-ki-deklaration).
-- **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Jeden Schritt habe ich lokal mit `npm run dev` geprüft und anschliessend committet. Details zur Arbeitsteilung mit der KI: Kapitel 6.
+- **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Der Agent hat den Code geschrieben; ich habe gestartet, getestet und deployt. Die ersten Commits (29.11.) wurden nicht nach jedem Schritt gemacht, sondern nachträglich per Skript in Gruppen aufgeteilt. Nach einem Review (30.11.) habe ich die Korrekturen in kleinen Arbeitspaketen umgesetzt und jedes Paket selbst in VS Code committet (siehe Kap. 5). Details zur Arbeitsteilung mit der KI: Kapitel 6.
 - **Struktur & Komponenten:**
   - Routen: siehe Tabelle in 3.4.1. Datenladen in `+page.server.js` (`load`), Änderungen ausschliesslich über **Form Actions** (wie in Übung 6), danach `redirect(303)` mit der Meldung in der URL (`/?meldung=erledigt&id=…`).
   - Komponenten in [`src/lib/components`](src/lib/components): `AppHeader`, `FokusKarte`, `Wochenstand`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten).
+  - Löschen: Action `loeschen` in [`trainer/[id]/bearbeiten/+page.server.js`](src/routes/trainer/%5Bid%5D/bearbeiten/+page.server.js) prüft serverseitig, ob die Einheit existiert, und ruft `db.deleteEinheit(id)` auf.
   - Hilfsmodule: [`status.js`](src/lib/status.js) (Status und Wochentage), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen).
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
 - **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
@@ -146,6 +151,8 @@
   - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
+  - **Unit-Tests mit Vitest:** 20 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` (unter Windows ohne Terminal: `scripts/3_tests.bat`). Siehe Kap. 4.2.1.
+  - Vereinfachung: Die Status werden nicht automatisch wöchentlich zurückgesetzt; für die Evaluation setzt `npm run seed` die Daten zurück.
 
 ### 3.5 Validate
 
@@ -178,18 +185,18 @@
 
 ### 4.2 Weitere Erweiterungen
 
-#### 4.2.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:** 🔲
-- **Abgrenzung zum Mindestumfang:** 🔲
-- **Umsetzung:** 🔲
-- **Nachweise:** 🔲
-- **Bezug zur Evaluation:** 🔲
+#### 4.2.1 Automatisierte Unit-Tests (Vitest)
+- **Beschreibung & Nutzen:** 20 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
+- **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
+- **Nachweise:** Testlauf vom 30.11.2026: «Test Files 3 passed, Tests 20 passed». 🔲 _[Screenshot des Testlaufs einfügen]_
+- **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
 - **Issue-Management:** 🔲 _[z. B. GitHub Issues für Findings aus der Usability-Evaluation]_
-- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`; ab 30.11. ein Commit pro Arbeitsschritt. Bekannte Ausnahme: vier Commits vom 30.11. tragen wegen eines falsch gestarteten Skripts alte Messages – Zuordnung siehe [docs/ki-einsatz.md](docs/ki-einsatz.md).
+- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Ehrlich zum Verlauf: Die initialen Commits (29.11.) wurden per Skript nachträglich in Gruppen aufgeteilt, nicht nach jedem einzelnen Schritt. Vier Commits vom 30.11. (`1af8807`–`ae8dc52`) tragen wegen eines falsch gestarteten Skripts alte Messages (Zuordnung siehe [docs/ki-einsatz.md](docs/ki-einsatz.md)). Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (`900954e` bis heute); die Skripte mit fest eingetragenen Messages sind gelöscht.
 
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
@@ -202,7 +209,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Eigene Leistung (Abgrenzung):** Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests (Übungen 8–10) stammen von mir. In Übung 11: Vorgaben und Plan-Freigabe, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify), Ausführen und Testen der App, Commits, Deployment. 🔲 _[Ergänzen, was ich nach dem Review selbst geändert habe]_
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben.
+- **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben. Am 30.11. habe ich den Stand zusätzlich von einem zweiten Claude-Chat reviewen lassen (Befunde in 10 Arbeitspaketen); der Agent hat pro Paket die Änderung und eine Commit-Message vorgeschlagen, ich habe jedes Paket selbst committet.
 - **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10).
 - **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln; [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen.
 - **Prüfung & Überarbeitung:** 🔲 _[Beschreiben, wie ich geprüft habe: lokales Durchspielen der Workflows A–C, Test der Fehlermeldungen mit leeren/falschen Eingaben, Kontrolle von `.gitignore`/Secrets, Test auf dem Handy, Code-Review der Dateien]_
