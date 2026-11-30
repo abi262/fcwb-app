@@ -50,6 +50,7 @@
 		<Meldung typ="fehler" text={form.fehler} />
 	{:else if data.meldung}
 		<Meldung
+			typ={data.meldung.typ}
 			text={data.meldung.text}
 			rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
 			schliessenHref="/"

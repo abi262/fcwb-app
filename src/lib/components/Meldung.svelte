@@ -3,7 +3,7 @@
 	// which sends a form to the given action and sets the unit back to "offen".
 	let {
 		text,
-		typ = 'erfolg', // "erfolg" | "fehler"
+		typ = 'erfolg', // "erfolg" | "info" (neutral, e.g. after skipping) | "fehler"
 		rueckgaengigId = null,
 		rueckgaengigAction = '?/rueckgaengig',
 		schliessenHref = null
@@ -12,7 +12,11 @@
 
 <div class="meldung meldung-{typ}" role={typ === 'fehler' ? 'alert' : 'status'}>
 	<p class="text">
-		<span aria-hidden="true">{typ === 'fehler' ? '⚠️' : '✓'}</span>
+		{#if typ === 'fehler'}
+			<span aria-hidden="true">⚠️</span>
+		{:else if typ === 'erfolg'}
+			<span aria-hidden="true">✓</span>
+		{/if}
 		{text}
 	</p>
 	<div class="aktionen-zeile">
@@ -41,6 +45,10 @@
 	.meldung-erfolg {
 		background: var(--gruen-hell);
 		border-color: var(--gruen);
+	}
+	.meldung-info {
+		background: var(--grau-status-hell);
+		border-color: var(--grau-status);
 	}
 	.meldung-fehler {
 		background: var(--rot-hell);

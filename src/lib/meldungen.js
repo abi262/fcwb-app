@@ -47,5 +47,7 @@ export function meldungAusUrl(url, einheiten) {
 	if (erwartet && einheit.status !== erwartet) return null;
 	const text = meldungText(art, einheit.titel);
 	if (!text) return null;
-	return { text, einheitId: id, rueckgaengig: mitRueckgaengig(art) };
+	// Skipping is not an achievement: show it as neutral info, not as green success
+	const typ = art === 'ausgelassen' ? 'info' : 'erfolg';
+	return { text, typ, einheitId: id, rueckgaengig: mitRueckgaengig(art) };
 }
