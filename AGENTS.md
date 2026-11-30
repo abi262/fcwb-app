@@ -57,7 +57,8 @@ src/
     trainer/[id]/bearbeiten/   # edit unit, action "speichern"
     +error.svelte              # friendly error page (404, database errors)
 scripts/seed.js                # sample data
-scripts/*.bat                  # Windows helper scripts (no terminal needed): 0 install tools, 1 setup, 2 commit & push
+scripts/*.bat                  # Windows helper scripts (no terminal needed): 0 install tools, 1 setup,
+                               # 2 optional fallback: build check + commit with YOUR message + push (default: commit in VS Code)
 docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
 ```
 

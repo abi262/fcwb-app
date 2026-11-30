@@ -26,3 +26,6 @@ setup-log.txt
 git-log.txt
 install-log.txt
 build-log.txt
+
+# Local editor settings (contain machine-specific paths)
+.vscode/

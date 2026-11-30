@@ -46,7 +46,7 @@ Am Schluss lässt sich das kaum noch rekonstruieren.
 ### 29.11.2026 – Grenze der Computersteuerung
 
 - **Situation:** Ich wollte, dass der Agent `npm` und `git` per Computersteuerung im VS-Code-Terminal ausführt. Die Computersteuerung erlaubt in Terminals und IDEs aber nur Klicks, kein Tippen (Sicherheitsgrenze).
-- **Lösung:** Der Agent hat zwei kommentierte Skripte geschrieben (`scripts/1_setup.bat`, `2_git_push.bat`), die ich per Doppelklick starte. Den Connection-String gebe ich selbst ein (er landet nur in `.env`). Die Skripte schreiben ihre Ausgabe in Log-Dateien (`setup-log.txt`, `git-log.txt`, nicht im Repo), die der Agent lesen und auswerten kann. `2_git_push.bat` bricht ab, falls `.env` im Repo landen würde.
+- **Lösung:** Der Agent hat zwei kommentierte Skripte geschrieben (`1_setup.bat`, `2_git_push.bat`; ursprünglich im Hauptordner, seit 30.11. in `scripts/`), die ich per Doppelklick starte. Den Connection-String gebe ich selbst ein (er landet nur in `.env`). Die Skripte schreiben ihre Ausgabe in Log-Dateien (`setup-log.txt`, `git-log.txt`, nicht im Repo), die der Agent lesen und auswerten kann. `2_git_push.bat` bricht ab, falls `.env` im Repo landen würde.
 - **Was ich daraus mitnehme:** 🔲
 
 ### 29.11.2026 – Setup, Deployment und Live-Test
@@ -67,6 +67,8 @@ Am Schluss lässt sich das kaum noch rekonstruieren.
 - **Review-Feedback (von mir, mit Hilfe eines zweiten Claude-Chats):** 1) «Heute» stand bei einer Einheit, die für Mittwoch geplant war, obwohl Montag war. 2) Die .bat-Hilfsskripte lagen unaufgeräumt im Hauptordner. 3) Mehr kleine Commits, damit der Arbeitsprozess sichtbar ist.
 - **Was der Agent geändert hat:** Wochentag wird in Europe/Zurich berechnet; «Heute» nur am geplanten Tag, sonst «Nächste · Mi» bzw. «Nachholen · Mo»; Button «Heute auslassen» nur am geplanten Tag. Skripte nach `scripts/` verschoben. Regel «ein Commit pro Arbeitsschritt» in `AGENTS.md` ergänzt.
 - **Lerneffekt:** Die vereinfachende Annahme aus dem Plan («Heute = nächste offene Einheit», damit die Demo an jedem Tag gleich aussieht) war ein Fehler des Agenten, den ich mitgetragen habe. Erst der Blick von aussen hat gezeigt, dass das Nutzende verwirrt. → Gutes Beispiel für die Reflexion «nicht gut funktioniert».
+
+- **Panne beim Committen:** Ich habe versehentlich das alte Skript `2_git_push.bat` im Hauptordner gestartet statt `scripts/2_commit_und_push.bat`. Dadurch tragen die Commits `1af8807`, `822f374`, `d9e10d0` und `ae8dc52` die Messages der ersten Commits, obwohl sie die Korrekturen vom 30.11. enthalten (Skripte nach `scripts/`, Wochentag-Logik, Anzeige «Heute/Nächste/Nachholen», Doku). Ich habe die Git-Historie bewusst nicht mit einem Force-Push umgeschrieben (Risiko), sondern halte die Zuordnung hier fest. Danach wurden die alten Skripte aus dem Hauptordner entfernt, damit das nicht nochmals passiert.
 
 ## Situationen für die Reflexion
 
