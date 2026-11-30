@@ -25,13 +25,26 @@ export function mitRueckgaengig(art) {
 	return art === 'erledigt' || art === 'ausgelassen';
 }
 
-// Build the message object for a page, or null if there is nothing to show
+// Status a unit must currently have for a status message to still be true.
+// Messages not listed here (erstellt, gespeichert) do not depend on the status.
+const ERWARTETER_STATUS = {
+	erledigt: 'erledigt',
+	ausgelassen: 'ausgelassen',
+	rueckgaengig: 'offen',
+	offen: 'offen'
+};
+
+// Build the message object for a page, or null if there is nothing to show.
+// The message comes from the URL, so after "back" or a reload it could be outdated:
+// it is only shown if the unit's current status still matches the message.
 export function meldungAusUrl(url, einheiten) {
 	const art = url.searchParams.get('meldung');
 	const id = url.searchParams.get('id');
 	if (!art || !id) return null;
 	const einheit = einheiten.find((e) => e._id === id);
 	if (!einheit) return null;
+	const erwartet = ERWARTETER_STATUS[art];
+	if (erwartet && einheit.status !== erwartet) return null;
 	const text = meldungText(art, einheit.titel);
 	if (!text) return null;
 	return { text, einheitId: id, rueckgaengig: mitRueckgaengig(art) };
