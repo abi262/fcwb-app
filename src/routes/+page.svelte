@@ -9,6 +9,9 @@
 	let { data, form } = $props();
 
 	let anzahlErledigt = $derived(data.einheiten.filter((e) => e.status === STATUS.ERLEDIGT).length);
+	let keineOffen = $derived(data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN));
+	// Praise only if everything was really done; skipped units do not count as done
+	let alleErledigt = $derived(data.einheiten.length > 0 && anzahlErledigt === data.einheiten.length);
 </script>
 
 <svelte:head>
@@ -35,8 +38,10 @@
 				{/each}
 			</ul>
 		{/if}
-		{#if data.einheiten.length > 0 && !data.naechsteId}
-			<p class="alles-erledigt">Stark! Für diese Woche ist keine Einheit mehr offen.</p>
+		{#if alleErledigt}
+			<p class="alles-erledigt">Stark! Du hast alle Einheiten dieser Woche erledigt.</p>
+		{:else if keineOffen}
+			<p class="keine-offen">Für diese Woche ist keine Einheit mehr offen.</p>
 		{/if}
 	</section>
 
@@ -66,6 +71,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
+	}
+	.keine-offen {
+		margin: 0.75rem 0 0;
+		color: var(--text-leise);
 	}
 	.alles-erledigt {
 		margin: 0.75rem 0 0;

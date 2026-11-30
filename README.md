@@ -189,7 +189,7 @@
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
 - **Issue-Management:** 🔲 _[z. B. GitHub Issues für Findings aus der Usability-Evaluation]_
-- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `docs:`, `chore:`; Commit nach jedem funktionierenden Schritt.
+- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`; ab 30.11. ein Commit pro Arbeitsschritt. Bekannte Ausnahme: vier Commits vom 30.11. tragen wegen eines falsch gestarteten Skripts alte Messages – Zuordnung siehe [docs/ki-einsatz.md](docs/ki-einsatz.md).
 
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
