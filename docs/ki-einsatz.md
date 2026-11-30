@@ -96,6 +96,13 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Workflows A und B, Formular-Fehlermeldungen und Erfassen einer Einheit: funktionieren (Details in der Checkliste oben). `npm run test`: 21 Tests bestanden.
   - Neue Beobachtungen: Nach einem Formularfehler springt der Fokus auf dem Handy nicht zum ersten fehlerhaften Feld (Verbesserungsvorschlag). Während meines Tests wechselte «Antritt und Sprint» auf «Ausgelassen», ohne dass ich sie angetippt hatte – vermutlich hat gleichzeitig jemand anderes die App benutzt. Ohne Login teilen sich alle dieselben Daten: eine bewusste Einschränkung des Prototyps, die ich vor Tests mit `npm run seed` zurücksetze.
 
+### 30.11.2026 – Passwort, Netlify-Credits und Abo
+
+- **Was passiert ist:** Auf einem Screenshot an den Agenten war ein Teil meines Datenbank-Passworts aus der `.env` sichtbar. Der Agent riet mir, das Passwort zu ändern, ohne vorher zu prüfen, ob Netlify noch deployen kann. Nach dem Wechsel zeigte sich: Durch die vielen kleinen Commits hatte das Projekt alle 300 Gratis-Credits des Monats verbraucht (20 Deploys × 15 Credits). Neue Deploys waren bis 6.12. gesperrt, die Live-App hatte aber noch das alte Passwort gespeichert und zeigte deshalb «500 Internal Error» (Netlify-Log: `bad auth`). Ein Zurücksetzen auf das alte Passwort klappte nicht, weil es nicht mehr auffindbar war.
+- **Lösung:** Ich habe den Netlify-Plan für einen Monat auf «Personal» erhöht, in Atlas ein neues Passwort gesetzt und es selbst in `.env` und Netlify eingetragen. Nach einem neuen Deploy lief die App wieder. Das Abo habe ich gleich wieder gekündigt (Wechsel zurück auf Free nach Ablauf des Monats).
+- **Aufräumen vor der Abgabe:** Testeinheit gelöscht und «Antritt und Sprint» wieder auf «Offen» gesetzt (Ausgangslage: 3 Einheiten, 1 erledigt).
+- **Lerneffekt:** Passwörter gehören weder in den Chat noch auf Screenshots, auch nicht teilweise. Vor einer Änderung an Zugangsdaten zuerst prüfen, ob ein Deploy möglich ist. Und: Jeder Push löst auf Netlify einen Build aus, der Credits kostet. Viele kleine Commits sind gut für Git, Doku-Änderungen fasse ich deshalb künftig in einem Commit zusammen.
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
