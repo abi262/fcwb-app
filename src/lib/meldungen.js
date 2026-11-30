@@ -1,5 +1,6 @@
 // Feedback messages shown after an action (success messages with optional "Rückgängig")
 // The type of message comes from the URL, e.g. /?meldung=erledigt&id=...
+// (the delete message additionally needs a cookie, see meldungAusUrl)
 
 export function meldungText(art, titel) {
 	switch (art) {
@@ -39,13 +40,15 @@ const ERWARTETER_STATUS = {
 // Build the message object for a page, or null if there is nothing to show.
 // The message comes from the URL, so after "back" or a reload it could be outdated:
 // it is only shown if the unit's current status still matches the message.
-export function meldungAusUrl(url, einheiten) {
+// geloeschtTitel: title of a really deleted unit, read on the server from a short-lived cookie
+// that only the delete action sets (the URL alone cannot prove that something was deleted).
+export function meldungAusUrl(url, einheiten, geloeschtTitel = null) {
 	const art = url.searchParams.get('meldung');
 	const id = url.searchParams.get('id');
 
-	// A deleted unit is no longer in the list: take the title from the URL (shortened, shown as plain text)
+	// A deleted unit is no longer in the list: the title comes from the cookie, never from the URL
 	if (art === 'geloescht') {
-		const titel = (url.searchParams.get('titel') ?? '').slice(0, 60);
+		const titel = (geloeschtTitel ?? '').slice(0, 60);
 		return titel ? { text: meldungText(art, titel), typ: 'erfolg', einheitId: null, rueckgaengig: false } : null;
 	}
 

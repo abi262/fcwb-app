@@ -75,9 +75,9 @@
 	</div>
 
 	<fieldset class="feld">
-		<legend>Schritte <span class="leise">(mind. 1, max. 3)</span></legend>
+		<legend>Schritte <span class="pflicht">*</span> <span class="leise">(mind. 1, max. 3)</span></legend>
 		{#each ['schritt1', 'schritt2', 'schritt3'] as feld, i}
-			<label class="sr-only" for={feld}>Schritt {i + 1}</label>
+			<label class="sr-only" for={feld}>Schritt {i + 1}{i === 0 ? ' (Pflichtfeld)' : ' (optional)'}</label>
 			<div class="schritt">
 				<span class="nummer" aria-hidden="true">{i + 1}</span>
 				<input id={feld} name={feld} type="text" value={werte[feld]} maxlength="150"

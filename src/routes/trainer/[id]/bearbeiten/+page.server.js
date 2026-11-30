@@ -1,6 +1,7 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { einheitZuWerten, pruefeEinheit } from '#lib/validation.js';
+import { GELOESCHT_COOKIE } from '#lib/cookies.js';
 
 // Edit an existing unit (content only; the status is changed by the player)
 // ?loeschen=1 shows the confirmation step before deleting
@@ -37,7 +38,7 @@ export const actions = {
 	},
 
 	// Delete the unit (only reachable via the confirmation step). The id is checked on the server.
-	loeschen: async ({ params }) => {
+	loeschen: async ({ params, cookies }) => {
 		const einheit = await db.getEinheit(params.id);
 		if (!einheit) {
 			error(404, 'Diese Einheit gibt es nicht (mehr).');
@@ -50,6 +51,8 @@ export const actions = {
 			});
 		}
 
-		redirect(303, `/trainer?meldung=geloescht&titel=${encodeURIComponent(einheit.titel)}`);
+		// Short-lived cookie: only this action can trigger the delete message (see #lib/meldungen.js)
+		cookies.set(GELOESCHT_COOKIE, einheit.titel, { path: '/trainer', maxAge: 60, httpOnly: true, sameSite: 'lax' });
+		redirect(303, '/trainer?meldung=geloescht');
 	}
 };

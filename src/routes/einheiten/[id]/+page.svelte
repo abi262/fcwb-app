@@ -61,8 +61,10 @@
 		<Meldung typ="fehler" text={form.fehler} />
 	{/if}
 
-	<!-- Actions directly below the content (learning from the mockup tests, Übung 10) -->
-	<section class="aktionen" aria-label="Status ändern">
+	<!-- Actions directly below the content (learning from the mockup tests, Übung 10).
+	     On small screens they stay visible at the bottom while scrolling (sticky) and sit
+	     side by side, so "Als erledigt markieren" can be reached without scrolling. -->
+	<section class="aktionen aktionen-fix" class:nebeneinander={einheit.status === STATUS.OFFEN} aria-label="Status ändern">
 		{#if einheit.status === STATUS.OFFEN}
 			<form method="POST" action="?/erledigt">
 				<button type="submit" class="btn btn-primaer">Als erledigt markieren</button>
@@ -137,5 +139,29 @@
 	.status-info-ausgelassen {
 		background: var(--grau-status-hell);
 		color: var(--grau-status);
+	}
+	/* Sticky action bar: stays at the bottom of the screen while the content is longer than
+	   the screen; at the end of the page it sits directly below the content as in the mockup */
+	.aktionen-fix {
+		position: sticky;
+		bottom: 0;
+		z-index: 1;
+		margin: 0 -1rem -2.5rem;
+		padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+		background: var(--hintergrund);
+		border-top: 1px solid var(--rand);
+	}
+	.nebeneinander {
+		display: grid;
+		grid-template-columns: 3fr 2fr;
+		gap: 0.6rem;
+	}
+	.nebeneinander form {
+		display: flex;
+	}
+	.nebeneinander .btn {
+		height: 100%;
+		padding: 0.6rem 0.5rem;
+		line-height: 1.25;
 	}
 </style>

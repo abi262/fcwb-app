@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** Zwischenabgabe Übung 11 (SW11), 30.11.2026: App deployt, Workflows A–C live getestet, Korrekturen aus einem Review umgesetzt (Kap. 6 und KI-Logbuch), 20 Unit-Tests. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
+> **Stand:** Zwischenabgabe Übung 11 (SW11), 30.11.2026: App deployt, Workflows A–C live getestet, Korrekturen aus einem Review umgesetzt (Kap. 6 und KI-Logbuch), 21 Unit-Tests. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
 
 ## Projektübersicht & Zugänge
 
@@ -123,14 +123,16 @@
   - **Neu gegenüber dem Mockup – Trainer-Bereich:** Die Anforderung «Daten erfassen und bearbeiten» und der wichtigste Wunsch des Trainers (sehen, wer was gemacht hat; Einheiten zuweisen) führten zu einer einfachen Trainer-Seite. Sie ist bewusst schlicht gehalten und nicht durch ein Login geschützt (Prototyp).
   - **Fehlermeldungen:** Das Formular prüft alle Eingaben auf dem Server und zeigt pro Feld eine verständliche Meldung; die Eingaben bleiben erhalten. Ist die Datenbank nicht erreichbar oder die Seite unbekannt, erscheint eine deutsche Fehlerseite mit Weg zurück (auch statt der SvelteKit-Standardtexte «Not Found»/«Internal Error»).
   - **Rückmeldungen ehrlich halten:** Eine Meldung aus der Adresse (z. B. nach «Zurück» oder Neuladen) erscheint nur, wenn sie zum aktuellen Status passt. «Ausgelassen» erscheint als neutrale graue Info ohne ✓, und «Stark!» gibt es nur, wenn wirklich alle Einheiten erledigt sind – passend zum Entscheid aus Übung 10, kein Druck und keine Belohnung fürs blosse Abhaken.
-  - **Löschen mit Bestätigungsschritt:** Falsch erfasste Einheiten kann der Trainer löschen. Weil das nicht rückgängig zu machen ist, kommt zuerst eine Bestätigungsseite («… wirklich löschen?»), ohne Pop-up und ohne JavaScript.
+  - **Löschen mit Bestätigungsschritt:** Falsch erfasste Einheiten kann der Trainer löschen. Weil das nicht rückgängig zu machen ist, kommt zuerst eine Bestätigungsseite («… wirklich löschen?»), ohne Pop-up und ohne JavaScript. Die Meldung «… wurde gelöscht» erscheint nur nach einer echten Löschung: Die Lösch-Aktion setzt dafür ein Cookie mit 60 Sekunden Laufzeit, das die Trainer-Seite einmal liest und entfernt. Eine von Hand eingetippte Adresse zeigt deshalb keine falsche Meldung (Befund aus meinem Selbsttest vom 30.11.).
+  - **Aktionen auf kleinen Handys erreichbar:** Im Selbsttest lag «Als erledigt markieren» auf einem kleinen Bildschirm unterhalb des sichtbaren Bereichs. Die Aktionsleiste auf der Detailseite bleibt deshalb beim Scrollen am unteren Rand sichtbar, und die zwei Buttons stehen nebeneinander. Am Ende der Seite steht sie wie im Mockup direkt unter dem Inhalt.
+  - **Prüfung der Eingaben auf dem Server:** Das Formular hat bewusst `novalidate`: Statt der Browser-Hinweise (je nach Browser unterschiedlich, teils englisch) prüft der Server alle Felder und zeigt einheitliche deutsche Meldungen am Feld. Pflichtfelder sind mit * markiert, auch die Schritte (mind. 1).
   - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
 
 #### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript; MongoDB Atlas mit dem offiziellen Treiber `mongodb`; `@sveltejs/adapter-netlify` für das Deployment. Kein UI-Framework, eigenes CSS mit CSS-Variablen.
 - **Tooling:** Visual Studio Code, Node.js 22, Git & GitHub, MongoDB Atlas, Netlify. Den Einsatz von KI beschreibe ich im Kapitel [KI-Deklaration](#6-ki-deklaration).
-- **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Der Agent hat den Code geschrieben; ich habe gestartet, getestet und deployt. Die ersten Commits (29.11.) wurden nicht nach jedem Schritt gemacht, sondern nachträglich per Skript in Gruppen aufgeteilt. Nach einem Review (30.11.) habe ich die Korrekturen in kleinen Arbeitspaketen umgesetzt und jedes Paket selbst in VS Code committet (siehe Kap. 5). Details zur Arbeitsteilung mit der KI: Kapitel 6.
+- **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Der Agent hat den Code geschrieben; ich habe gestartet, getestet und deployt. Nach einem Review (30.11.) habe ich die Verbesserungen in 10 kleinen Arbeitspaketen umgesetzt und jedes Paket selbst in VS Code committet (siehe Kap. 5). Details zur Arbeitsteilung mit der KI: Kapitel 6.
 - **Struktur & Komponenten:**
   - Routen: siehe Tabelle in 3.4.1. Datenladen in `+page.server.js` (`load`), Änderungen ausschliesslich über **Form Actions** (wie in Übung 6), danach `redirect(303)` mit der Meldung in der URL (`/?meldung=erledigt&id=…`).
   - Komponenten in [`src/lib/components`](src/lib/components): `AppHeader`, `FokusKarte`, `Wochenstand`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten).
@@ -151,7 +153,7 @@
   - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
-  - **Unit-Tests mit Vitest:** 20 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` (unter Windows ohne Terminal: `scripts/3_tests.bat`). Siehe Kap. 4.2.1.
+  - **Unit-Tests mit Vitest:** 21 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` (unter Windows ohne Terminal: `scripts/3_tests.bat`). Siehe Kap. 4.2.1.
   - Vereinfachung: Die Status werden nicht automatisch wöchentlich zurückgesetzt; für die Evaluation setzt `npm run seed` die Daten zurück.
 
 ### 3.5 Validate
@@ -186,17 +188,17 @@
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
-- **Beschreibung & Nutzen:** 20 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 21 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 30.11.2026: «Test Files 3 passed, Tests 20 passed». 🔲 _[Screenshot des Testlaufs einfügen]_
+- **Nachweise:** Testlauf vom 30.11.2026: «Test Files 3 passed, Tests 21 passed». 🔲 _[Screenshot des Testlaufs einfügen]_
 - **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
 - **Issue-Management:** 🔲 _[z. B. GitHub Issues für Findings aus der Usability-Evaluation]_
-- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Ehrlich zum Verlauf: Die initialen Commits (29.11.) wurden per Skript nachträglich in Gruppen aufgeteilt, nicht nach jedem einzelnen Schritt. Vier Commits vom 30.11. (`1af8807`–`ae8dc52`) tragen wegen eines falsch gestarteten Skripts alte Messages (Zuordnung siehe [docs/ki-einsatz.md](docs/ki-einsatz.md)). Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (`900954e` bis heute); die Skripte mit fest eingetragenen Messages sind gelöscht.
+- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben.
 
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.

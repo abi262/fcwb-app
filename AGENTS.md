@@ -53,6 +53,7 @@ src/
     status.js                  # status constants, labels, weekdays
     validation.js              # server-side validation of the unit form
     meldungen.js               # feedback messages ("Rückgängig" etc.), only shown if they match the status
+    cookies.js                 # cookie names (short-lived delete message, set only by the delete action)
     *.test.js                  # Vitest unit tests for status.js, validation.js, meldungen.js
     components/                # AppHeader, FokusKarte, Wochenstand, EinheitKarte,
                                # StatusBadge, Meldung, EinheitFormular

@@ -30,8 +30,12 @@ describe('meldungAusUrl', () => {
 		expect(meldungAusUrl(url('meldung=erledigt&id=999'), einheiten)).toBeNull();
 	});
 
-	it('shows the deleted message with the title from the URL', () => {
-		const m = meldungAusUrl(url('meldung=geloescht&titel=Sprint'), []);
+	it('shows the deleted message only with the title from the delete cookie', () => {
+		const m = meldungAusUrl(url('meldung=geloescht'), [], 'Sprint');
 		expect(m.text).toBe('Die Einheit «Sprint» wurde gelöscht.');
+	});
+
+	it('ignores a delete message typed into the URL (no cookie)', () => {
+		expect(meldungAusUrl(url('meldung=geloescht&titel=Fake'), [])).toBeNull();
 	});
 });
