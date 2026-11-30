@@ -206,7 +206,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 > **Stand 30.11.2026 (Zwischenabgabe Übung 11).** Alle Schritte sind mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md) nachvollziehbar; dieses Kapitel fasst sie zusammen.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); ChatGPT und Claude in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Im Figma-Mockup wurden keine KI-Funktionen verwendet.
+- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); Claude auch in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
 - **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben). Jede Änderung habe ich geprüft, getestet und selbst committet; die Texte der Dokumentation habe ich gelesen und, wo nötig, angepasst.
 - **Eigene Leistung (Abgrenzung):**
   - *Übungen 8–10:* Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.

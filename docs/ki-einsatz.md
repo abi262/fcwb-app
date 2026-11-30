@@ -7,7 +7,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 | Tool / Modell | Wo eingesetzt | Wofür |
 |---|---|---|
 | Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen |
-| ChatGPT, Claude | Übungen 8–10 | Ideen vergleichen, Texte überarbeiten, Flowchart |
+| Claude | Übungen 8–10 | Ideen vergleichen, Texte überarbeiten, Flowchart |
 | Figma | Übung 10 | Mockup, **ohne** KI-Funktionen |
 
 ## Logbuch
