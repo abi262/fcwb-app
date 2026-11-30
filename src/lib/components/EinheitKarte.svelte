@@ -4,7 +4,7 @@
 
 	// Clickable card of a unit in the weekly overview.
 	// The next open unit is highlighted in yellow: "Heute" if it is planned for today,
-	// otherwise "Nächste · Mi" (later this week) or "Nachholen · Mo" (day already passed).
+	// otherwise "Nächste · Mittwoch" (later this week) or "Nachholen · Montag" (day already passed).
 	let { einheit, istNaechste = false, heute = '' } = $props();
 
 	let istHeute = $derived(istNaechste && einheit.wochentag === heute);
@@ -21,7 +21,7 @@
 		{#if istHeute}
 			<strong class="label">Heute</strong>
 		{:else if istNaechste}
-			<strong class="label">{istVorbei ? 'Nachholen' : 'Nächste'} · {einheit.wochentag}</strong>
+			<strong class="label">{istVorbei ? 'Nachholen' : 'Nächste'} · {tag}</strong>
 		{:else}
 			{tag}
 		{/if}
