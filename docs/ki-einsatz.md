@@ -33,7 +33,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - [x] Workflow B durchgespielt (auslassen → Rückgängig; auslassen → Karte antippen → wieder offen): «Stabilität» danach wieder «Offen».
   - [x] Formular mit leeren und falschen Eingaben getestet: leer → «Bitte prüfe die markierten Felder (6)» plus Meldung am Feld; zu kurzer Titel, Dauer 200, ungültiges Ziel → passende Fehler; Eingaben bleiben erhalten; nur Schritt 2 ausgefüllt wird akzeptiert (mind. 1 Schritt).
   - [x] Einheit erfasst: «Testeinheit Koordination» (Samstag, 10 Min., Zuhause) erscheint im Trainer-Bereich und in der Wochenübersicht, Zähler «1 von 4». Bearbeiten-Seite zeigt die Werte richtig vorausgefüllt.
-  - [ ] `.env` taucht in `git status` **nicht** auf – `.gitignore` geprüft (`.env` und `.env.*` ignoriert, `.env.example` ausgenommen); Kontrolle im Projektordner in VS Code noch offen
+  - [x] `.env` taucht nicht im Repo auf – `.gitignore` geprüft (`.env` und `.env.*` ignoriert, `.env.example` ausgenommen); `.env` erscheint nicht unter Source Control und ist auf GitHub nicht vorhanden (404)
   - [x] Deployt und auf Handy und Computer angeschaut (Befunde siehe «Verbesserungen aus meinem Selbsttest»)
   - [ ] Code gelesen: Welche Stellen verstehe ich noch nicht? (→ im Lernchat nachholen)
 
