@@ -27,14 +27,14 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - 7 Komponenten und 5 Seiten (Wochenübersicht, Detail, Trainer-Liste, Erfassen, Bearbeiten) plus Fehlerseite.
   - `scripts/seed.js` mit Beispieldaten, `AGENTS.md`, `CLAUDE.md`, README-Entwurf.
 - **Einschränkung:** Der Agent hatte kein Terminal auf meinem PC und konnte den Code nicht selbst ausführen. Das Grundgerüst entstand deshalb nicht mit `npx sv create`, sondern nach dem Muster der Kurslösung (Übung 6). Fehler zeigten sich erst bei meinen Tests und wurden dann gemeinsam behoben.
-- **Was ich selbst gemacht/geprüft habe:** 🔲
-  - [ ] `npm install`, `npm run seed`, `npm run dev` ausgeführt – Fehler? Welche?
+- **Was ich selbst gemacht/geprüft habe:**
+  - [x] `npm install`, `npm run seed`, `npm run dev` über die Setup-Skripte ausgeführt. Fehler: Node.js/Git fehlten, MongoDB-Port im WLAN blockiert (`ETIMEDOUT`), falsches Passwort (`bad auth`); alle gelöst (siehe «Setup, Deployment und Live-Test»).
   - [ ] Workflow A durchgespielt (erledigt → Rückgängig → erledigt → «Wieder als offen markieren»)
   - [ ] Workflow B durchgespielt (auslassen → Rückgängig; auslassen → Karte antippen → wieder offen)
-  - [ ] Formular mit leeren und falschen Eingaben getestet (z. B. Dauer 200)
-  - [ ] Einheit erfasst und bearbeitet, erscheint in der Wochenübersicht
+  - [ ] Formular mit leeren und falschen Eingaben getestet (z. B. Dauer 200) – geplant als nächster Schritt
+  - [ ] Einheit erfasst und bearbeitet, erscheint in der Wochenübersicht – Bearbeiten-Seite angeschaut (Werte richtig vorausgefüllt), aber bewusst nichts abgeschickt
   - [ ] `.env` taucht in `git status` **nicht** auf
-  - [ ] Deployt und auf dem Handy getestet
+  - [x] Deployt und auf Handy und Computer angeschaut (Befunde siehe «Verbesserungen aus meinem Selbsttest»)
   - [ ] Code gelesen: Welche Stellen verstehe ich noch nicht? (→ im Lernchat nachholen)
 
 ### 29.11.2026 – Benchmark und Entscheide
@@ -51,7 +51,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - `bad auth`: Zugangsdaten passten nicht → Datenbank-Passwort in Atlas neu gesetzt.
 - **Browser (nach meinem Login):** Der Agent hat Atlas-Einstellungen geprüft, das GitHub-Repo angelegt und das Netlify-Projekt eingerichtet (Build-Einstellungen, Variablenname `DB_URI`). Den geheimen Wert von `DB_URI` habe ich selbst eingetragen.
 - **Live-Test durch den Agenten (Handy-Format 375 × 812):** Daten aus MongoDB ✔ · Workflow A ✔ · Workflow B ✔ · leeres Formular → 6 Fehlermeldungen am Feld ✔ · Einheit bearbeiten → Erfolgsmeldung ✔.
-- **Was ich selbst geprüft habe:** 🔲 _[App auf dem eigenen Handy öffnen und Workflow A/B durchklicken]_
+- **Was ich selbst geprüft habe:** Atlas, GitHub und Netlify selbst eingeloggt und den Wert von `DB_URI` selbst eingetragen. Live-App am 30.11. auf Handy und Computer angeschaut (siehe Selbsttest unten). 🔲 _[Workflow A/B auf dem Handy durchklicken]_
 
 ### 30.11.2026 – Korrekturen nach erstem Review
 
@@ -79,16 +79,21 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   | 10 | `30f8229` | Doku: AGENTS.md, README, Logbuch |
 
 - **Prüfungen:** `npm run test` auf meinem PC: 20 Tests bestanden. Löschen live geprüft (Testeinheit erfasst, bestätigt, gelöscht). Deutsche 404-Seite live geprüft.
-- **Was ich selbst geprüft habe:** 🔲 _[selbst ausfüllen]_
+- **Was ich selbst geprüft habe:** Jedes Paket vor dem Commit in VS Code angeschaut und selbst committet. `npm run test` auf meinem PC: 20 Tests bestanden. Beim Löschen erscheint zuerst die Sicherheitsabfrage.
 
 ### 30.11.2026 – Verbesserungen aus meinem Selbsttest
 
 - **Mein Selbsttest (Handy und Computer):** Hinweistext im Trainer-Bereich ohne «löschen»; Löschmeldung liess sich über eine eingetippte URL vortäuschen; auf kleinen Handys lag «Als erledigt markieren» unter dem sichtbaren Bereich; Stern bei den Schritten fehlte; Netlify-Badge verdeckt Buttons.
 - **Was der Agent geändert hat:** Hinweistext ergänzt; Löschmeldung nur noch über ein kurzlebiges Cookie der echten Lösch-Aktion (plus Unit-Test, jetzt 21 Tests); Aktionsleiste auf der Detailseite bleibt unten sichtbar, Buttons nebeneinander; Stern bei «Schritte».
 - **Commits:** `44cc5c3` (Hinweistext). Die übrigen Änderungen (Formular, Löschmeldung, Detailseite, Doku) sind gemeinsam im Commit `c02a81e` gelandet, weil beim Committen noch alle Dateien vorgemerkt waren; die Message nennt nur den Stern bei den Schritten. Bereits gepusht, deshalb nicht umgeschrieben.
-- **Live geprüft (360 × 640):** Eingetippte Lösch-URL zeigt keine Meldung ✔ · neuer Hinweistext ✔ · Aktionsleiste unten sichtbar ✔.
-- **Netlify-Badge:** Wird von Netlify bei neuen Gratis-Projekten allen Besuchenden angezeigt (nicht nur eingeloggten). Abschaltbar unter Project configuration → General → Powered by Netlify badge.
-- **Was ich selbst geprüft habe:** 🔲
+- **Live geprüft durch den Agenten (360 × 640):** Eingetippte Lösch-URL zeigt keine Meldung ✔ · neuer Hinweistext ✔ · Aktionsleiste unten sichtbar ✔.
+- **Netlify-Badge:** Netlify zeigt es bei neuen Gratis-Projekten allen Besuchenden; ausblenden geht nur mit bezahltem Plan. Lösung: unten 64 px frei (`--platz-unten` in `app.css`), Commit `8cb771f`.
+- **Was ich selbst geprüft habe (Startseite, Formular, Bearbeiten-Seite, Fehlerseite; Handy und Computer; nichts gelöscht oder abgeschickt, damit die Daten unverändert bleiben):**
+  - Funktioniert: falsche URL → passende Fehlerseite; Bearbeiten-Seite mit richtig vorausgefüllten Werten; Sicherheitsabfrage vor dem Löschen; Sprache Deutsch (Schweiz); Beschriftungen korrekt den Feldern zugeordnet; keine Fehler in der Browser-Konsole.
+  - Gefunden und behoben: Hinweistext ohne «löschen»; Löschmeldung per URL vortäuschbar; Buttons auf kleinem Handy nicht sichtbar; Netlify-Badge verdeckt Buttons und den Link «Zum Trainer-Bereich»; Stern bei Schritt 1 fehlte.
+  - Kein Fehler: Pflichtfelder werden nicht vom Browser geprüft – das ist Absicht (`novalidate`, Prüfung auf dem Server mit deutschen Meldungen).
+  - Als Verbesserungsvorschläge für die Evaluation festgehalten: Pfeil auf den Karten wirkt wie Teil des Status (besser separat rechts); Datum der Woche fehlt (z. B. 30.11.–06.12.); persönlicher Fokus wiederholt den Titel der nächsten Einheit; «Hallo Abilasan» passt nicht zum «Beispielspieler» im Trainer-Bereich.
+  - Noch offen: Fehlermeldungen im Formular mit leeren und falschen Eingaben selbst testen.
 
 ## Situationen für die Reflexion
 
