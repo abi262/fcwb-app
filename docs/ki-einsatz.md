@@ -81,6 +81,15 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Prüfungen:** `npm run test` auf meinem PC: 20 Tests bestanden. Löschen live geprüft (Testeinheit erfasst, bestätigt, gelöscht). Deutsche 404-Seite live geprüft.
 - **Was ich selbst geprüft habe:** 🔲 _[selbst ausfüllen]_
 
+### 30.11.2026 – Verbesserungen aus meinem Selbsttest
+
+- **Mein Selbsttest (Handy und Computer):** Hinweistext im Trainer-Bereich ohne «löschen»; Löschmeldung liess sich über eine eingetippte URL vortäuschen; auf kleinen Handys lag «Als erledigt markieren» unter dem sichtbaren Bereich; Stern bei den Schritten fehlte; Netlify-Badge verdeckt Buttons.
+- **Was der Agent geändert hat:** Hinweistext ergänzt; Löschmeldung nur noch über ein kurzlebiges Cookie der echten Lösch-Aktion (plus Unit-Test, jetzt 21 Tests); Aktionsleiste auf der Detailseite bleibt unten sichtbar, Buttons nebeneinander; Stern bei «Schritte».
+- **Commits:** `44cc5c3` (Hinweistext). Die übrigen Änderungen (Formular, Löschmeldung, Detailseite, Doku) sind gemeinsam im Commit `c02a81e` gelandet, weil beim Committen noch alle Dateien vorgemerkt waren; die Message nennt nur den Stern bei den Schritten. Bereits gepusht, deshalb nicht umgeschrieben.
+- **Live geprüft (360 × 640):** Eingetippte Lösch-URL zeigt keine Meldung ✔ · neuer Hinweistext ✔ · Aktionsleiste unten sichtbar ✔.
+- **Netlify-Badge:** Wird von Netlify bei neuen Gratis-Projekten allen Besuchenden angezeigt (nicht nur eingeloggten). Abschaltbar unter Project configuration → General → Powered by Netlify badge.
+- **Was ich selbst geprüft habe:** 🔲
+
 ## Situationen für die Reflexion
 
 ### Gut funktioniert
