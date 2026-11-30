@@ -203,12 +203,16 @@
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
-> **Stand Zwischenabgabe:** Entwurf. Das laufende Logbuch steht in [docs/ki-einsatz.md](docs/ki-einsatz.md) und wird bis zur finalen Abgabe hier zusammengefasst und reflektiert.
+> **Stand 30.11.2026 (Zwischenabgabe Übung 11).** Alle Schritte sind mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md) nachvollziehbar; dieses Kapitel fasst sie zusammen.
 
 ### 6.1 KI-Tools
 - **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); ChatGPT und Claude in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Im Figma-Mockup wurden keine KI-Funktionen verwendet.
-- **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent den Code der App (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration) sowie Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs geschrieben. Grundlage waren meine Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben).
-- **Eigene Leistung (Abgrenzung):** Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests (Übungen 8–10) stammen von mir. In Übung 11: Vorgaben und Plan-Freigabe, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify), Ausführen und Testen der App, Commits, Deployment. 🔲 _[Ergänzen, was ich nach dem Review selbst geändert habe]_
+- **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben). Jede Änderung habe ich geprüft, getestet und selbst committet; die Texte der Dokumentation habe ich gelesen und, wo nötig, angepasst.
+- **Eigene Leistung (Abgrenzung):**
+  - *Übungen 8–10:* Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.
+  - *Übung 11:* Vorgaben und Freigabe des Plans, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify, Zugangsdaten), Ausführen und Testen der App, Commits und Deployment.
+  - *Nach dem Review:* eigener Test der Live-App auf Handy und Computer (Workflows A/B, Formular mit Fehleingaben, Erfassen, manipulierte URL, kleiner Bildschirm). Daraus stammen die letzten Verbesserungen (Hinweistext, Löschmeldung, Buttons auf kleinen Handys, Pflichtfeld-Stern, Platz für das Netlify-Badge) sowie vier Verbesserungsvorschläge für die Evaluation.
+  - *Eigene Entscheide:* Commit-Historie nicht umschreiben, sondern dokumentieren; Netlify-Badge nicht verstecken, sondern Platz schaffen; Datenbank-Passwort erneuern und Netlify-Plan anpassen, als die Gratis-Credits aufgebraucht waren; Reflexion in Kapitel 6.3.
 
 ### 6.2 Vorgehen mit KI
 - **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben. Am 30.11. habe ich den Stand zusätzlich von einem zweiten Claude-Chat reviewen lassen (Befunde in 10 Arbeitspaketen); der Agent hat pro Paket die Änderung und eine Commit-Message vorgeschlagen, ich habe jedes Paket selbst committet.
