@@ -44,6 +44,10 @@
 	.zurueck:hover {
 		text-decoration: underline;
 	}
+	/* On the blue header the dark blue focus ring would be invisible: use white */
+	.zurueck:focus-visible {
+		outline-color: var(--weiss);
+	}
 	h1 {
 		font-size: 1.5rem;
 	}

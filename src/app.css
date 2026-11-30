@@ -56,7 +56,8 @@ a {
 }
 
 :focus-visible {
-	outline: 3px solid var(--gelb);
+	/* dark blue on light background: contrast > 3:1 (yellow had only 1.55:1) */
+	outline: 3px solid var(--blau-dunkel);
 	outline-offset: 2px;
 }
 
