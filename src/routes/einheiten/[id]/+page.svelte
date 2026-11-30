@@ -146,8 +146,9 @@
 		position: sticky;
 		bottom: 0;
 		z-index: 1;
-		margin: 0 -1rem -2.5rem;
-		padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+		margin: 0 -1rem calc(-2.5rem - var(--platz-unten));
+		/* extra space below the buttons for the Netlify badge (see --platz-unten in app.css) */
+		padding: 0.75rem 1rem calc(0.75rem + var(--platz-unten) + env(safe-area-inset-bottom));
 		background: var(--hintergrund);
 		border-top: 1px solid var(--rand);
 	}

@@ -19,6 +19,9 @@
 	--weiss: #ffffff;
 	--radius: 12px;
 	--schatten: 0 2px 6px rgba(20, 40, 70, 0.12);
+	/* Free space at the bottom: Netlify shows a fixed "Powered by Netlify" badge (64 px high,
+	   bottom right) to all visitors on the free plan; it must not cover buttons or links */
+	--platz-unten: 64px;
 }
 
 * {
@@ -65,7 +68,7 @@ a {
 .inhalt {
 	max-width: 520px;
 	margin: 0 auto;
-	padding: 1rem 1rem 2.5rem;
+	padding: 1rem 1rem calc(2.5rem + var(--platz-unten));
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
