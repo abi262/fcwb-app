@@ -1,6 +1,19 @@
 <script>
 	import { page } from '$app/state';
 	import AppHeader from '#lib/components/AppHeader.svelte';
+
+	// Our own errors (e.g. "Diese Einheit gibt es nicht (mehr).") are already German.
+	// SvelteKit's default texts ("Not Found", "Internal Error") are replaced with German ones.
+	let text = $derived.by(() => {
+		const meldung = page.error?.message;
+		if (page.status === 404 && (!meldung || meldung === 'Not Found')) {
+			return 'Diese Seite gibt es nicht. Vielleicht ist der Link veraltet oder falsch geschrieben.';
+		}
+		if (!meldung || meldung === 'Internal Error') {
+			return 'Es ist ein unerwarteter Fehler aufgetreten. Bitte versuche es in einem Moment nochmals.';
+		}
+		return meldung;
+	});
 </script>
 
 <svelte:head>
@@ -15,7 +28,7 @@
 
 <main class="inhalt">
 	<div class="karte">
-		<p class="ohne-abstand">{page.error?.message ?? 'Unbekannter Fehler.'}</p>
+		<p class="ohne-abstand">{text}</p>
 	</div>
 	<a class="btn btn-primaer" href="/">Zur Wochenübersicht</a>
 </main>
