@@ -3,12 +3,17 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { einheitZuWerten, pruefeEinheit } from '#lib/validation.js';
 
 // Edit an existing unit (content only; the status is changed by the player)
-export async function load({ params }) {
+// ?loeschen=1 shows the confirmation step before deleting
+export async function load({ params, url }) {
 	const einheit = await db.getEinheit(params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
-	return { einheit, werte: einheitZuWerten(einheit) };
+	return {
+		einheit,
+		werte: einheitZuWerten(einheit),
+		loeschenBestaetigen: url.searchParams.get('loeschen') === '1'
+	};
 }
 
 export const actions = {
@@ -29,5 +34,22 @@ export const actions = {
 		}
 
 		redirect(303, `/trainer?meldung=gespeichert&id=${id}`);
+	},
+
+	// Delete the unit (only reachable via the confirmation step). The id is checked on the server.
+	loeschen: async ({ params }) => {
+		const einheit = await db.getEinheit(params.id);
+		if (!einheit) {
+			error(404, 'Diese Einheit gibt es nicht (mehr).');
+		}
+
+		const ok = await db.deleteEinheit(params.id);
+		if (!ok) {
+			return fail(500, {
+				allgemein: 'Die Einheit konnte nicht gelöscht werden. Bitte versuche es nochmals.'
+			});
+		}
+
+		redirect(303, `/trainer?meldung=geloescht&titel=${encodeURIComponent(einheit.titel)}`);
 	}
 };

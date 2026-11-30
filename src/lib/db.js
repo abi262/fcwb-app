@@ -163,6 +163,21 @@ async function updateStatus(id, status) {
 	}
 }
 
+// Delete a unit permanently (trainer area, after a confirmation step)
+// returns: true if exactly one unit was deleted, otherwise false
+async function deleteEinheit(id) {
+	const objectId = toObjectId(id);
+	if (!objectId) return false;
+	try {
+		const result = await db.collection('einheiten').deleteOne({ _id: objectId });
+		if (result.deletedCount === 0) console.log('No unit with id ' + id);
+		return result.deletedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
 // export all functions so that they can be used in other files
 export default {
 	getSpieler,
@@ -171,5 +186,6 @@ export default {
 	getEinheit,
 	createEinheit,
 	updateEinheit,
-	updateStatus
+	updateStatus,
+	deleteEinheit
 };

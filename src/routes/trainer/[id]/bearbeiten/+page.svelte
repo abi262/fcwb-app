@@ -26,5 +26,51 @@
 		<Meldung typ="fehler" text={form.allgemein} />
 	{/if}
 
-	<EinheitFormular {werte} {fehler} action="?/speichern" submitText="Änderungen speichern" />
+	{#if data.loeschenBestaetigen}
+		<!-- Confirmation step: deleting cannot be undone -->
+		<section class="karte loeschen-bestaetigen" aria-labelledby="loeschen-titel">
+			<h2 id="loeschen-titel">«{data.einheit.titel}» wirklich löschen?</h2>
+			<p>Das kann nicht rückgängig gemacht werden. Der Status der Einheit geht ebenfalls verloren.</p>
+			<div class="aktionen">
+				<form method="POST" action="?/loeschen">
+					<button type="submit" class="btn btn-gefahr">Ja, endgültig löschen</button>
+				</form>
+				<a class="btn btn-sekundaer" href="?">Abbrechen</a>
+			</div>
+		</section>
+	{:else}
+		<EinheitFormular {werte} {fehler} action="?/speichern" submitText="Änderungen speichern" />
+
+		<section class="loeschen-bereich" aria-labelledby="loeschen-bereich-titel">
+			<h2 id="loeschen-bereich-titel">Einheit entfernen</h2>
+			<a class="btn btn-gefahr-sekundaer" href="?loeschen=1">Einheit löschen …</a>
+		</section>
+	{/if}
 </main>
+
+<style>
+	.loeschen-bestaetigen {
+		border: 2px solid var(--rot);
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.loeschen-bestaetigen p {
+		margin: 0;
+	}
+	.loeschen-bereich {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rand);
+	}
+	.btn-gefahr {
+		background: var(--rot);
+		border-color: var(--rot);
+		color: var(--weiss);
+	}
+	.btn-gefahr-sekundaer {
+		background: var(--weiss);
+		border-color: var(--rot);
+		color: var(--rot);
+	}
+</style>

@@ -15,6 +15,8 @@ export function meldungText(art, titel) {
 			return `Die Einheit «${titel}» wurde erfasst.`;
 		case 'gespeichert':
 			return `Die Änderungen an «${titel}» wurden gespeichert.`;
+		case 'geloescht':
+			return `Die Einheit «${titel}» wurde gelöscht.`;
 		default:
 			return null;
 	}
@@ -40,6 +42,13 @@ const ERWARTETER_STATUS = {
 export function meldungAusUrl(url, einheiten) {
 	const art = url.searchParams.get('meldung');
 	const id = url.searchParams.get('id');
+
+	// A deleted unit is no longer in the list: take the title from the URL (shortened, shown as plain text)
+	if (art === 'geloescht') {
+		const titel = (url.searchParams.get('titel') ?? '').slice(0, 60);
+		return titel ? { text: meldungText(art, titel), typ: 'erfolg', einheitId: null, rueckgaengig: false } : null;
+	}
+
 	if (!art || !id) return null;
 	const einheit = einheiten.find((e) => e._id === id);
 	if (!einheit) return null;
