@@ -29,11 +29,11 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Einschränkung:** Der Agent hatte kein Terminal auf meinem PC und konnte den Code nicht selbst ausführen. Das Grundgerüst entstand deshalb nicht mit `npx sv create`, sondern nach dem Muster der Kurslösung (Übung 6). Fehler zeigten sich erst bei meinen Tests und wurden dann gemeinsam behoben.
 - **Was ich selbst gemacht/geprüft habe:**
   - [x] `npm install`, `npm run seed`, `npm run dev` über die Setup-Skripte ausgeführt. Fehler: Node.js/Git fehlten, MongoDB-Port im WLAN blockiert (`ETIMEDOUT`), falsches Passwort (`bad auth`); alle gelöst (siehe «Setup, Deployment und Live-Test»).
-  - [ ] Workflow A durchgespielt (erledigt → Rückgängig → erledigt → «Wieder als offen markieren»)
-  - [ ] Workflow B durchgespielt (auslassen → Rückgängig; auslassen → Karte antippen → wieder offen)
-  - [ ] Formular mit leeren und falschen Eingaben getestet (z. B. Dauer 200) – geplant als nächster Schritt
-  - [ ] Einheit erfasst und bearbeitet, erscheint in der Wochenübersicht – Bearbeiten-Seite angeschaut (Werte richtig vorausgefüllt), aber bewusst nichts abgeschickt
-  - [ ] `.env` taucht in `git status` **nicht** auf
+  - [x] Workflow A durchgespielt (erledigt → Rückgängig → erledigt → «Wieder als offen markieren»): Meldungen korrekt, Zähler 1 → 2 → 1 von 3, nächste Einheit wird aktualisiert.
+  - [x] Workflow B durchgespielt (auslassen → Rückgängig; auslassen → Karte antippen → wieder offen): «Stabilität» danach wieder «Offen».
+  - [x] Formular mit leeren und falschen Eingaben getestet: leer → «Bitte prüfe die markierten Felder (6)» plus Meldung am Feld; zu kurzer Titel, Dauer 200, ungültiges Ziel → passende Fehler; Eingaben bleiben erhalten; nur Schritt 2 ausgefüllt wird akzeptiert (mind. 1 Schritt).
+  - [x] Einheit erfasst: «Testeinheit Koordination» (Samstag, 10 Min., Zuhause) erscheint im Trainer-Bereich und in der Wochenübersicht, Zähler «1 von 4». Bearbeiten-Seite zeigt die Werte richtig vorausgefüllt.
+  - [ ] `.env` taucht in `git status` **nicht** auf – `.gitignore` geprüft (`.env` und `.env.*` ignoriert, `.env.example` ausgenommen); Kontrolle im Projektordner in VS Code noch offen
   - [x] Deployt und auf Handy und Computer angeschaut (Befunde siehe «Verbesserungen aus meinem Selbsttest»)
   - [ ] Code gelesen: Welche Stellen verstehe ich noch nicht? (→ im Lernchat nachholen)
 
@@ -93,7 +93,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Gefunden und behoben: Hinweistext ohne «löschen»; Löschmeldung per URL vortäuschbar; Buttons auf kleinem Handy nicht sichtbar; Netlify-Badge verdeckt Buttons und den Link «Zum Trainer-Bereich»; Stern bei Schritt 1 fehlte.
   - Kein Fehler: Pflichtfelder werden nicht vom Browser geprüft – das ist Absicht (`novalidate`, Prüfung auf dem Server mit deutschen Meldungen).
   - Als Verbesserungsvorschläge für die Evaluation festgehalten: Pfeil auf den Karten wirkt wie Teil des Status (besser separat rechts); Datum der Woche fehlt (z. B. 30.11.–06.12.); persönlicher Fokus wiederholt den Titel der nächsten Einheit; «Hallo Abilasan» passt nicht zum «Beispielspieler» im Trainer-Bereich.
-  - Noch offen: Fehlermeldungen im Formular mit leeren und falschen Eingaben selbst testen.
+  - Workflows A und B, Formular-Fehlermeldungen und Erfassen einer Einheit: funktionieren (Details in der Checkliste oben). `npm run test`: 21 Tests bestanden.
+  - Neue Beobachtungen: Nach einem Formularfehler springt der Fokus auf dem Handy nicht zum ersten fehlerhaften Feld (Verbesserungsvorschlag). Während meines Tests wechselte «Antritt und Sprint» auf «Ausgelassen», ohne dass ich sie angetippt hatte – vermutlich hat gleichzeitig jemand anderes die App benutzt. Ohne Login teilen sich alle dieselben Daten: eine bewusste Einschränkung des Prototyps, die ich vor Tests mit `npm run seed` zurücksetze.
 
 ## Situationen für die Reflexion
 
