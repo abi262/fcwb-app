@@ -29,3 +29,4 @@ build-log.txt
 
 # Local editor settings (contain machine-specific paths)
 .vscode/
+test-log.txt

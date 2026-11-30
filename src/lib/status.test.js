@@ -1,0 +1,56 @@
+import { describe, it, expect } from 'vitest';
+import { heutigerWochentag, naechsteOffeneEinheit } from '#lib/status.js';
+
+describe('heutigerWochentag (time zone Europe/Zurich)', () => {
+	it('returns the weekday at noon', () => {
+		expect(heutigerWochentag(new Date('2026-11-30T12:00:00+01:00'))).toBe('Mo');
+	});
+
+	it('is already Monday in Zurich while it is still Sunday in UTC (winter time)', () => {
+		// 23:30 UTC on Sunday = 00:30 on Monday in Zurich (UTC+1)
+		expect(heutigerWochentag(new Date('2026-11-29T23:30:00Z'))).toBe('Mo');
+	});
+
+	it('is still Sunday one minute before midnight in Zurich', () => {
+		// 22:59 UTC = 23:59 in Zurich
+		expect(heutigerWochentag(new Date('2026-11-29T22:59:00Z'))).toBe('So');
+	});
+
+	it('handles summer time (UTC+2)', () => {
+		// 22:30 UTC on Sunday = 00:30 on Monday in Zurich (CEST)
+		expect(heutigerWochentag(new Date('2026-07-05T22:30:00Z'))).toBe('Mo');
+	});
+});
+
+describe('naechsteOffeneEinheit', () => {
+	const einheiten = [
+		{ _id: 'mo', wochentag: 'Mo', status: 'erledigt' },
+		{ _id: 'mi', wochentag: 'Mi', status: 'offen' },
+		{ _id: 'fr', wochentag: 'Fr', status: 'offen' }
+	];
+
+	it('returns the open unit planned for today', () => {
+		expect(naechsteOffeneEinheit(einheiten, 'Mi')?._id).toBe('mi');
+	});
+
+	it('returns the next open unit later in the week', () => {
+		expect(naechsteOffeneEinheit(einheiten, 'Mo')?._id).toBe('mi');
+		expect(naechsteOffeneEinheit(einheiten, 'Do')?._id).toBe('fr');
+	});
+
+	it('falls back to the first open unit of the week when all open days are over', () => {
+		expect(naechsteOffeneEinheit(einheiten, 'Sa')?._id).toBe('mi');
+	});
+
+	it('ignores skipped and done units', () => {
+		const alle = [
+			{ _id: 'a', wochentag: 'Di', status: 'ausgelassen' },
+			{ _id: 'b', wochentag: 'Do', status: 'erledigt' }
+		];
+		expect(naechsteOffeneEinheit(alle, 'Mo')).toBeNull();
+	});
+
+	it('returns null for an empty week', () => {
+		expect(naechsteOffeneEinheit([], 'Mo')).toBeNull();
+	});
+});
