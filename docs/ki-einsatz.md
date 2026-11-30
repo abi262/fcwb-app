@@ -96,13 +96,6 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Workflows A und B, Formular-Fehlermeldungen und Erfassen einer Einheit: funktionieren (Details in der Checkliste oben). `npm run test`: 21 Tests bestanden.
   - Neue Beobachtungen: Nach einem Formularfehler springt der Fokus auf dem Handy nicht zum ersten fehlerhaften Feld (Verbesserungsvorschlag). Während meines Tests wechselte «Antritt und Sprint» auf «Ausgelassen», ohne dass ich sie angetippt hatte – vermutlich hat gleichzeitig jemand anderes die App benutzt. Ohne Login teilen sich alle dieselben Daten: eine bewusste Einschränkung des Prototyps, die ich vor Tests mit `npm run seed` zurücksetze.
 
-## Situationen für die Reflexion
+## Reflexion
 
-### Gut funktioniert
-🔲 _[Beispiel ausformulieren, z. B.: Plan-first mit den Kursunterlagen als Kontext – der Agent hat sich am Stil von Übung 6 orientiert und die Learnings aus den Mockup-Tests umgesetzt. Oder: Fehlersuche über Log-Dateien. Oder: Review durch einen zweiten Chat hat Schwächen gezeigt, die ich übersehen hatte.]_
-
-### Nicht gut funktioniert / Grenzen
-🔲 _[Z. B.: Der Agent konnte den Code nicht selbst ausführen, Fehler kamen erst bei meinem Test ans Licht; das Setup dauerte deutlich länger als geplant. Eine vereinfachende Annahme im Plan («Heute») wurde erst im Review als Fehler erkannt.]_
-
-### Was ich nächstes Mal anders machen würde
-🔲
+Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
