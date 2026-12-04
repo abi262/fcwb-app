@@ -27,10 +27,17 @@ Cumulative Layout Shift 0.003.
 
 Die Deploy Preview (PR #7, 04.12.2026) läuft und zeigt die Beispieldaten aus `fcwbDB_preview`. Für Lighthouse
 eignet sie sich aber nicht: Netlify schützt Deploy Previews, nicht eingeloggte Besucher erhalten HTTP 401 und
-Lighthouse würde nur die Login-Seite messen. Deshalb messe ich nach dem Merge nochmals auf der Live-App
-(gleiche Einstellungen wie Messung 1).
+Lighthouse würde nur die Login-Seite messen. Deshalb habe ich nach dem Merge nochmals auf der Live-App gemessen
+(04.12.2026, gleiche Einstellungen wie Messung 1).
 
-🔲 Nach dem Merge ergänzen (Seiten `/` und `/trainer/neu`, Befehl wie oben, Berichte `live-<datum>-nachher-*.html`).
+| Seite                   | Performance | Accessibility | Best Practices | SEO | Bericht                                                                        |
+| ----------------------- | ----------- | ------------- | -------------- | --- | ------------------------------------------------------------------------------ |
+| Wochenübersicht `/`     | 100         | 100           | 100            | 100 | [live-2026-12-04-nachher-start.html](live-2026-12-04-nachher-start.html)       |
+| Formular `/trainer/neu` | 100         | 100           | 100            | 100 | [live-2026-12-04-nachher-formular.html](live-2026-12-04-nachher-formular.html) |
+
+Kennzahlen Wochenübersicht: First Contentful Paint 1.3 s, Largest Contentful Paint 1.5 s, Total Blocking Time 0 ms,
+Cumulative Layout Shift 0.003. Accessibility steigt dank besserem Kontrast im Header von 95 auf 100, SEO dank
+Meta-Beschreibung von 90 auf 100. Performance hängt vom Kaltstart der Netlify-Funktion ab und schwankt etwas.
 
 ## Manuelle Prüfung Barrierefreiheit (04.12.2026)
 

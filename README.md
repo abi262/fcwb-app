@@ -224,7 +224,7 @@ npm run dev                # http://localhost:5173
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
-**Lighthouse (mobil, Live-App 04.12.):** Performance 94, Accessibility 95, Best Practices 100, SEO 90. Kontrast und Meta-Beschreibung sind inzwischen korrigiert. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md).
+**Lighthouse (mobil, Live-App 04.12.):** vor den Verbesserungen Performance 94, Accessibility 95, Best Practices 100, SEO 90; nach dem Merge (Kontrast und Meta-Beschreibung korrigiert) in allen vier Kategorien 100. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md).
 
 ### 3.5 Validate
 
