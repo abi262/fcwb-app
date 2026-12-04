@@ -1,14 +1,12 @@
 <script>
 	import StatusBadge from './StatusBadge.svelte';
-	import { WOCHENTAG_LANG, WOCHENTAGE } from '#lib/status.js';
+	import { WOCHENTAG_LANG, hervorhebungLabel } from '#lib/status.js';
 
 	// Clickable card of a unit in the weekly overview.
 	// The next open unit is highlighted in yellow: "Heute" if it is planned for today,
 	// otherwise "Nächste · Mittwoch" (later this week) or "Nachholen · Montag" (day already passed).
 	let { einheit, istNaechste = false, heute = '' } = $props();
 
-	let istHeute = $derived(istNaechste && einheit.wochentag === heute);
-	let istVorbei = $derived(WOCHENTAGE.indexOf(einheit.wochentag) < WOCHENTAGE.indexOf(heute));
 	let tag = $derived(WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag);
 </script>
 
@@ -18,10 +16,8 @@
 		<StatusBadge status={einheit.status} pfeil />
 	</div>
 	<p class="details">
-		{#if istHeute}
-			<strong class="label">Heute</strong>
-		{:else if istNaechste}
-			<strong class="label">{istVorbei ? 'Nachholen' : 'Nächste'} · {tag}</strong>
+		{#if istNaechste}
+			<strong class="label">{hervorhebungLabel(einheit.wochentag, heute)}</strong>
 		{:else}
 			{tag}
 		{/if}

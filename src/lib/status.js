@@ -35,6 +35,15 @@ export function naechsteOffeneEinheit(einheiten, heute) {
 	return offene.find((e) => WOCHENTAGE.indexOf(e.wochentag) >= heuteIndex) ?? offene[0] ?? null;
 }
 
+// Label of the highlighted (next open) unit in the weekly overview:
+// "Heute" only if it is planned for today's weekday, otherwise
+// "Nächste · Mittwoch" (later this week) or "Nachholen · Montag" (day already passed).
+export function hervorhebungLabel(wochentag, heute) {
+	if (wochentag === heute) return 'Heute';
+	const vorbei = WOCHENTAGE.indexOf(wochentag) < WOCHENTAGE.indexOf(heute);
+	return `${vorbei ? 'Nachholen' : 'Nächste'} · ${WOCHENTAG_LANG[wochentag] ?? wochentag}`;
+}
+
 export const WOCHENTAG_LANG = {
 	Mo: 'Montag',
 	Di: 'Dienstag',
