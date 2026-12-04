@@ -16,7 +16,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 
 - **Mein Auftrag:** Ausführlicher Prompt mit App-Idee, Mindestumfang aus Übung 11, Regeln (Secrets nie ins Repo, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen.
 - **Was die KI gemacht hat:** Übung 11, Folien SW11, Netlify-Tutorial, Code von Übung 6 und meine Abgaben (Übungen 8–10) gelesen. Plan mit Routen, Komponenten, Datenmodell und Arbeitspaketen vorgeschlagen und drei offene Entscheide gestellt.
-- **Was ich entschieden habe:** Plan freigegeben, offene Entscheide beantwortet. 🔲 _[bestätigen/anpassen]_
+- **Was ich entschieden habe:** Plan freigegeben und die drei offenen Entscheide beantwortet (Vorschlag 1 übernommen, Punkt 3 zugestimmt, Arbeiten mit Computersteuerung statt Terminal).
 
 ### 29.11.2026 – Umsetzung durch den Agenten
 
@@ -51,7 +51,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - `bad auth`: Zugangsdaten passten nicht → Datenbank-Passwort in Atlas neu gesetzt.
 - **Browser (nach meinem Login):** Der Agent hat Atlas-Einstellungen geprüft, das GitHub-Repo angelegt und das Netlify-Projekt eingerichtet (Build-Einstellungen, Variablenname `DB_URI`). Den geheimen Wert von `DB_URI` habe ich selbst eingetragen.
 - **Live-Test durch den Agenten (Handy-Format 375 × 812):** Daten aus MongoDB ✔ · Workflow A ✔ · Workflow B ✔ · leeres Formular → 6 Fehlermeldungen am Feld ✔ · Einheit bearbeiten → Erfolgsmeldung ✔.
-- **Was ich selbst geprüft habe:** Atlas, GitHub und Netlify selbst eingeloggt und den Wert von `DB_URI` selbst eingetragen. Live-App am 30.11. auf Handy und Computer angeschaut (siehe Selbsttest unten). 🔲 _[Workflow A/B auf dem Handy durchklicken]_
+- **Was ich selbst geprüft habe:** Atlas, GitHub und Netlify selbst eingeloggt und den Wert von `DB_URI` selbst eingetragen. Live-App am 30.11. auf Handy und Computer angeschaut und Workflow A und B auf dem Handy durchgeklickt (siehe Selbsttest unten).
 
 ### 30.11.2026 – Korrekturen nach erstem Review
 
@@ -127,7 +127,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Schlechte Situation:**
   - Der erste Testlauf hing 3 Minuten, weil Playwright auf die Startseite wartete, die mit der noch leeren Test-DB einen Fehler 503 lieferte. Lösung: Auf das Favicon warten.
   - Der erste Plan sah vor, `DB_NAME` für Deploy Previews in `netlify.toml` zu setzen. Beim Umsetzen fiel auf, dass Netlify diese Werte nur beim Build kennt, nicht zur Laufzeit der Server-Funktion: Die Preview hätte in die **Live-DB** geschrieben. Lösung: `DB_NAME` wird beim Build fest eingebaut. Das hat der Agent im Build-Output nachgeprüft (`fcwbDB` bzw. `fcwbDB_preview`).
-- **Was ich selbst geprüft habe:** 🔲 _[GitHub-Login für `gh`, Netlify-Login für Deploy Previews, Diff im Pull Request gelesen, Deploy Preview auf dem Handy getestet, CI grün gesehen, gemergt]_
+- **Was ich selbst geprüft habe:** Bei Netlify selbst eingeloggt (Deploy Previews), den Diff in den Pull Requests #7 und #8 auf GitHub gelesen, das grüne Ergebnis der GitHub Actions (CI) gesehen, die Deploy Preview getestet und beide Pull Requests selbst gemergt.
 
 ## Reflexion
 
