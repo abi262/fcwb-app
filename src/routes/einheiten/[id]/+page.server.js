@@ -21,6 +21,10 @@ export async function load({ params }) {
 async function setzeStatus(id, status, meldung) {
 	const ok = await db.updateStatus(id, status);
 	if (!ok) {
+		// Deleted in the meantime (e.g. by the trainer) or invalid id: say so instead of "try again"
+		if (!(await db.getEinheit(id))) {
+			error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
+		}
 		return fail(500, {
 			fehler: 'Der Status konnte nicht gespeichert werden. Bitte versuche es nochmals.'
 		});

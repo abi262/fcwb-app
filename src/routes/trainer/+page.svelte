@@ -38,7 +38,9 @@
 	<section aria-labelledby="liste-titel">
 		<h2 id="liste-titel">Alle Einheiten dieser Woche</h2>
 		{#if data.einheiten.length === 0}
-			<p class="leise">Noch keine Einheiten erfasst.</p>
+			<p class="leise">
+				Noch keine Einheiten erfasst. Lege mit «+ Neue Einheit erfassen» die erste Einheit an.
+			</p>
 		{:else}
 			<ul class="liste">
 				{#each data.einheiten as einheit (einheit._id)}

@@ -32,7 +32,10 @@
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
 		{#if data.einheiten.length === 0}
-			<p class="leise">Für diese Woche sind noch keine Einheiten geplant.</p>
+			<p class="leise">
+				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst,
+				erscheinen sie hier.
+			</p>
 		{:else}
 			<ul class="karten-liste">
 				{#each data.einheiten as einheit (einheit._id)}

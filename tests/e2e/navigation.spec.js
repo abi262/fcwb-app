@@ -46,6 +46,16 @@ test('Ungültige Einheit-ID zeigt eine verständliche Meldung', async ({ page })
 	await expect(page.getByText('Diese Einheit gibt es nicht (mehr).')).toBeVisible();
 });
 
+test('Status einer gelöschten Einheit ändern ergibt eine klare Meldung', async ({ page }) => {
+	// Valid id format, but no such unit (e.g. deleted by the trainer while the page was open)
+	const antwort = await page.request.post('/einheiten/0123456789abcdef01234567?/erledigt', {
+		form: {},
+		headers: { origin: 'http://localhost:4173' }
+	});
+	expect(antwort.status()).toBe(404);
+	expect(await antwort.text()).toContain('Diese Einheit gibt es nicht (mehr).');
+});
+
 test('Keine automatisch erkennbaren Barrierefreiheits-Fehler', async ({ page, startseite }) => {
 	for (const pfad of ['/', '/trainer', '/trainer/neu']) {
 		if (pfad === '/') await startseite();

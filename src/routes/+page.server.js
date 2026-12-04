@@ -42,6 +42,11 @@ export const actions = {
 
 		const ok = await db.updateStatus(id, STATUS.OFFEN);
 		if (!ok) {
+			if (!(await db.getEinheit(id))) {
+				return fail(404, {
+					fehler: 'Diese Einheit gibt es nicht mehr. Rückgängig machen ist nicht möglich.'
+				});
+			}
 			return fail(500, {
 				fehler: 'Rückgängig machen hat nicht geklappt. Bitte versuche es nochmals.'
 			});

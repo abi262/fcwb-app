@@ -16,8 +16,9 @@ test('Leeres Formular zeigt verständliche Fehlermeldungen', async ({ page }) =>
 	await expect(page.getByText('Bitte gib einen Titel mit mindestens 3 Zeichen ein.')).toBeVisible();
 	await expect(page.getByText('Bitte wähle einen Wochentag.')).toBeVisible();
 	await expect(page.getByText('Bitte gib mindestens einen Schritt an.')).toBeVisible();
-	// The error is linked to the field for screen readers
+	// The error is linked to the field for screen readers, and the focus is on the first wrong field
 	await expect(page.getByLabel(/Titel/)).toHaveAttribute('aria-invalid', 'true');
+	await expect(page.getByLabel(/Titel/)).toBeFocused();
 });
 
 test('Fehleingaben bleiben erhalten', async ({ page }) => {
