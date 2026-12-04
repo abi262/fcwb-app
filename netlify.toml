@@ -2,6 +2,16 @@
 [build]
   command = "npm run build"
   publish = "build"
+  # Save build credits: skip the build if only documentation changed (exit code 0 = skip).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src static scripts package.json package-lock.json vite.config.js netlify.toml"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Deploy previews (one per pull request) use their own database with sample data,
+# so testing a preview never changes the live data. DB_NAME is inlined at build time (src/env.js).
+[context.deploy-preview]
+  command = "node scripts/seed.js && npm run build"
+
+[context.deploy-preview.environment]
+  DB_NAME = "fcwbDB_preview"

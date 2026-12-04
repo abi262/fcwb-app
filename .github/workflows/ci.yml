@@ -1,0 +1,67 @@
+# Continuous Integration: runs on every push and every pull request.
+# Steps: install → lint → check → unit tests → build → E2E tests (Playwright, iPhone + Desktop).
+# The E2E tests use an empty MongoDB in a container (not Atlas), so no secret is needed here.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Cancel an older run of the same branch when a new commit arrives
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualitaet-und-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+
+    env:
+      DB_URI: mongodb://localhost:27017
+      DB_NAME: fcwbDB_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Lint (Prettier + ESLint)
+        run: npm run lint
+
+      - name: Check (svelte-check)
+        run: npm run check
+
+      - name: Unit-Tests (Vitest)
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
+      - name: Playwright-Browser installieren
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: E2E-Tests (Playwright)
+        run: npm run test:e2e
+
+      - name: Testbericht hochladen (bei Fehlern)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
