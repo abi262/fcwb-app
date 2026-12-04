@@ -1,15 +1,20 @@
 import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/docs/drivers/node/current/quick-start/
-import { DB_URI } from '$app/env/private';
+import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
-const uri = (DB_URI ?? '').trim().replace(/^["'<]+|["'>]+$/g, '').replace(/^(DB_URI\s*=\s*)+/i, '').trim();
+const uri = (DB_URI ?? '')
+	.trim()
+	.replace(/^["'<]+|["'>]+$/g, '')
+	.replace(/^(DB_URI\s*=\s*)+/i, '')
+	.trim();
 
 const client = new MongoClient(uri);
 
 if (!building) await client.connect();
-const db = client.db('fcwbDB'); // select database
+// select database: "fcwbDB" (live) by default, a separate one for tests and deploy previews
+const db = client.db(DB_NAME);
 
 // Convert a MongoDB document into a plain object (ObjectId -> string), so it can be sent to the browser
 function toPlain(doc) {

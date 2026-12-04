@@ -29,7 +29,7 @@
 	.marke {
 		margin: 0 0 0.35rem;
 		font-size: 0.8rem;
-		opacity: 0.9;
+		/* full white: with opacity 0.9 the small text only reached 4.2:1 on the blue (axe check) */
 		letter-spacing: 0.03em;
 	}
 	.zurueck {
@@ -53,6 +53,5 @@
 	}
 	.untertitel {
 		margin: 0.25rem 0 0;
-		opacity: 0.95;
 	}
 </style>

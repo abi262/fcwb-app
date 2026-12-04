@@ -1,6 +1,7 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { STATUS, heutigerWochentag } from '#lib/status.js';
+import { STATUS } from '#lib/status.js';
+import { heute } from '#lib/server/heute.js';
 
 // Detail page of a unit
 export async function load({ params }) {
@@ -9,14 +10,20 @@ export async function load({ params }) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
 	const team = await db.getTeam();
-	return { einheit, trainer: team?.trainer ?? 'Trainer', istHeute: einheit.wochentag === heutigerWochentag() };
+	return {
+		einheit,
+		trainer: team?.trainer ?? 'Trainer',
+		istHeute: einheit.wochentag === heute()
+	};
 }
 
 // Only these explicit actions change the status. Opening the page or going back is navigation only.
 async function setzeStatus(id, status, meldung) {
 	const ok = await db.updateStatus(id, status);
 	if (!ok) {
-		return fail(500, { fehler: 'Der Status konnte nicht gespeichert werden. Bitte versuche es nochmals.' });
+		return fail(500, {
+			fehler: 'Der Status konnte nicht gespeichert werden. Bitte versuche es nochmals.'
+		});
 	}
 	// Back to the weekly overview with a message (incl. "Rückgängig")
 	redirect(303, `/?meldung=${meldung}&id=${id}`);

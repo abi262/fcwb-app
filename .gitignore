@@ -15,7 +15,11 @@ Thumbs.db
 .env
 .env.*
 !.env.example
-!.env.test
+
+# Playwright (reports and screenshots of failed tests)
+/playwright-report
+/test-results
+/blob-report
 
 # Vite
 vite.config.js.timestamp-*
