@@ -1,4 +1,5 @@
 <script>
+	import { sperreBeimSenden } from '#lib/formular.js';
 	// Feedback message after an action. Success messages can offer "Rückgängig" (undo),
 	// which sends a form to the given action and sets the unit back to "offen".
 	let {
@@ -21,7 +22,7 @@
 	</p>
 	<div class="aktionen-zeile">
 		{#if rueckgaengigId}
-			<form method="POST" action={rueckgaengigAction}>
+			<form method="POST" action={rueckgaengigAction} {@attach sperreBeimSenden('Bitte warten …')}>
 				<input type="hidden" name="id" value={rueckgaengigId} />
 				<button type="submit" class="link-button">Rückgängig</button>
 			</form>

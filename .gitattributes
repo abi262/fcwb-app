@@ -1,0 +1,5 @@
+# Always use LF line endings in the repository and the working copy (Prettier expects LF, also on Windows)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary

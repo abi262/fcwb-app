@@ -9,9 +9,13 @@
 	let { data, form } = $props();
 
 	let anzahlErledigt = $derived(data.einheiten.filter((e) => e.status === STATUS.ERLEDIGT).length);
-	let keineOffen = $derived(data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN));
+	let keineOffen = $derived(
+		data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN)
+	);
 	// Praise only if everything was really done; skipped units do not count as done
-	let alleErledigt = $derived(data.einheiten.length > 0 && anzahlErledigt === data.einheiten.length);
+	let alleErledigt = $derived(
+		data.einheiten.length > 0 && anzahlErledigt === data.einheiten.length
+	);
 </script>
 
 <svelte:head>
@@ -28,12 +32,19 @@
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
 		{#if data.einheiten.length === 0}
-			<p class="leise">Für diese Woche sind noch keine Einheiten geplant.</p>
+			<p class="leise">
+				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst,
+				erscheinen sie hier.
+			</p>
 		{:else}
 			<ul class="karten-liste">
 				{#each data.einheiten as einheit (einheit._id)}
 					<li>
-						<EinheitKarte {einheit} istNaechste={einheit._id === data.naechsteId} heute={data.heute} />
+						<EinheitKarte
+							{einheit}
+							istNaechste={einheit._id === data.naechsteId}
+							heute={data.heute}
+						/>
 					</li>
 				{/each}
 			</ul>
@@ -95,7 +106,10 @@
 		padding-top: 0.5rem;
 	}
 	.fuss a {
-		display: inline-block;
-		padding: 0.6rem;
+		/* touch target at least 44 px high (was about 41 px) */
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.6rem;
 	}
 </style>

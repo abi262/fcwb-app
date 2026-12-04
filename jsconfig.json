@@ -1,10 +1,11 @@
 {
 	"extends": "$app/tsconfig",
-	"include": ["src", "*"],
+	"include": ["src", "*", "eslint.config.js", "prettier.config.js"],
 	"exclude": ["src/service-worker"],
 	"compilerOptions": {
 		"allowJs": true,
 		"checkJs": false,
-		"moduleResolution": "bundler"
+		"moduleResolution": "bundler",
+		"types": ["$app/types", "node"]
 	}
 }

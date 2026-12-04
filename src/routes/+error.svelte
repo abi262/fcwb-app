@@ -30,7 +30,17 @@
 	<div class="karte">
 		<p class="ohne-abstand">{text}</p>
 	</div>
-	<a class="btn btn-primaer" href="/">Zur Wochenübersicht</a>
+	{#if page.status >= 500}
+		<!-- e.g. 503: database not reachable – often it works again a moment later -->
+		<div class="aktionen">
+			<a class="btn btn-primaer" href={page.url.pathname} data-sveltekit-reload>
+				Nochmals versuchen
+			</a>
+			<a class="btn btn-sekundaer" href="/">Zur Wochenübersicht</a>
+		</div>
+	{:else}
+		<a class="btn btn-primaer" href="/">Zur Wochenübersicht</a>
+	{/if}
 </main>
 
 <style>

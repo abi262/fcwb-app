@@ -53,7 +53,9 @@ describe('pruefeEinheit', () => {
 
 	it('accepts a title with 60 characters but not with 61', () => {
 		expect(pruefeEinheit(formular({ ...gueltigeWerte, titel: 'a'.repeat(60) })).gueltig).toBe(true);
-		expect(pruefeEinheit(formular({ ...gueltigeWerte, titel: 'a'.repeat(61) })).fehler.titel).toBeDefined();
+		expect(
+			pruefeEinheit(formular({ ...gueltigeWerte, titel: 'a'.repeat(61) })).fehler.titel
+		).toBeDefined();
 	});
 
 	it('keeps the entered values after an error', () => {

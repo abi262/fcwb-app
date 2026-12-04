@@ -19,7 +19,10 @@ export const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
 // Today's weekday in Switzerland as "Mo".."So" (the server on Netlify runs in UTC)
 export function heutigerWochentag(datum = new Date()) {
-	const englisch = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Zurich' }).format(datum);
+	const englisch = new Intl.DateTimeFormat('en-US', {
+		weekday: 'short',
+		timeZone: 'Europe/Zurich'
+	}).format(datum);
 	const map = { Mon: 'Mo', Tue: 'Di', Wed: 'Mi', Thu: 'Do', Fri: 'Fr', Sat: 'Sa', Sun: 'So' };
 	return map[englisch];
 }
@@ -30,6 +33,15 @@ export function naechsteOffeneEinheit(einheiten, heute) {
 	const offene = einheiten.filter((e) => e.status === STATUS.OFFEN);
 	const heuteIndex = WOCHENTAGE.indexOf(heute);
 	return offene.find((e) => WOCHENTAGE.indexOf(e.wochentag) >= heuteIndex) ?? offene[0] ?? null;
+}
+
+// Label of the highlighted (next open) unit in the weekly overview:
+// "Heute" only if it is planned for today's weekday, otherwise
+// "Nächste · Mittwoch" (later this week) or "Nachholen · Montag" (day already passed).
+export function hervorhebungLabel(wochentag, heute) {
+	if (wochentag === heute) return 'Heute';
+	const vorbei = WOCHENTAGE.indexOf(wochentag) < WOCHENTAGE.indexOf(heute);
+	return `${vorbei ? 'Nachholen' : 'Nächste'} · ${WOCHENTAG_LANG[wochentag] ?? wochentag}`;
 }
 
 export const WOCHENTAG_LANG = {

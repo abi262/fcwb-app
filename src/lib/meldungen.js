@@ -49,7 +49,9 @@ export function meldungAusUrl(url, einheiten, geloeschtTitel = null) {
 	// A deleted unit is no longer in the list: the title comes from the cookie, never from the URL
 	if (art === 'geloescht') {
 		const titel = (geloeschtTitel ?? '').slice(0, 60);
-		return titel ? { text: meldungText(art, titel), typ: 'erfolg', einheitId: null, rueckgaengig: false } : null;
+		return titel
+			? { text: meldungText(art, titel), typ: 'erfolg', einheitId: null, rueckgaengig: false }
+			: null;
 	}
 
 	if (!art || !id) return null;

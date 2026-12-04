@@ -1,5 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { heutigerWochentag, naechsteOffeneEinheit } from '#lib/status.js';
+import { heutigerWochentag, hervorhebungLabel, naechsteOffeneEinheit } from '#lib/status.js';
+
+describe('hervorhebungLabel', () => {
+	it('says "Heute" only on the planned weekday', () => {
+		expect(hervorhebungLabel('Mi', 'Mi')).toBe('Heute');
+	});
+
+	it('says "Nächste" with the full weekday for a later day', () => {
+		expect(hervorhebungLabel('Mi', 'Mo')).toBe('Nächste · Mittwoch');
+	});
+
+	it('says "Nachholen" when the planned day has passed', () => {
+		expect(hervorhebungLabel('Mo', 'Do')).toBe('Nachholen · Montag');
+	});
+
+	it('handles Sunday as the last day of the week', () => {
+		expect(hervorhebungLabel('Fr', 'So')).toBe('Nachholen · Freitag');
+		expect(hervorhebungLabel('So', 'Sa')).toBe('Nächste · Sonntag');
+	});
+});
 
 describe('heutigerWochentag (time zone Europe/Zurich)', () => {
 	it('returns the weekday at noon', () => {

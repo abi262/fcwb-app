@@ -1,6 +1,7 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { STATUS, heutigerWochentag, naechsteOffeneEinheit } from '#lib/status.js';
+import { STATUS, naechsteOffeneEinheit } from '#lib/status.js';
+import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 
 // Weekly overview (start page of the player)
@@ -12,12 +13,15 @@ export async function load({ url }) {
 	]);
 
 	if (!spieler || !team || !einheiten) {
-		error(503, 'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.');
+		error(
+			503,
+			'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.'
+		);
 	}
 
 	// Highlight the next open unit. It is labelled "Heute" only if it is planned for today,
 	// otherwise "Nächste · <weekday>" (see README 3.4.1)
-	const heute = heutigerWochentag();
+	const heute = heuteInZuerich();
 	const naechste = naechsteOffeneEinheit(einheiten, heute);
 
 	return {
@@ -38,7 +42,14 @@ export const actions = {
 
 		const ok = await db.updateStatus(id, STATUS.OFFEN);
 		if (!ok) {
-			return fail(500, { fehler: 'Rückgängig machen hat nicht geklappt. Bitte versuche es nochmals.' });
+			if (!(await db.getEinheit(id))) {
+				return fail(404, {
+					fehler: 'Diese Einheit gibt es nicht mehr. Rückgängig machen ist nicht möglich.'
+				});
+			}
+			return fail(500, {
+				fehler: 'Rückgängig machen hat nicht geklappt. Bitte versuche es nochmals.'
+			});
 		}
 		redirect(303, `/?meldung=rueckgaengig&id=${id}`);
 	}
