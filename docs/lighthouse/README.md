@@ -23,9 +23,14 @@ Cumulative Layout Shift 0.003.
 | Serverantwort 3.4 s auf `/`             | «Kaltstart»: Die Netlify-Funktion startet nach einer Pause neu und verbindet sich mit MongoDB Atlas | Bewusst belassen (Gratis-Plan). Bei weiteren Aufrufen antwortet der Server schnell.              |
 | Cache-Dauer statischer Dateien (11 KiB) | Netlify-Standard                                                                                    | Vernachlässigbar, keine Massnahme                                                                |
 
-## Messung 2 – Deploy Preview nach den Verbesserungen
+## Messung 2 – Live-App nach dem Merge der Verbesserungen
 
-🔲 Wird nach dem ersten Deploy Preview des Pull Requests ergänzt.
+Die Deploy Preview (PR #7, 04.12.2026) läuft und zeigt die Beispieldaten aus `fcwbDB_preview`. Für Lighthouse
+eignet sie sich aber nicht: Netlify schützt Deploy Previews, nicht eingeloggte Besucher erhalten HTTP 401 und
+Lighthouse würde nur die Login-Seite messen. Deshalb messe ich nach dem Merge nochmals auf der Live-App
+(gleiche Einstellungen wie Messung 1).
+
+🔲 Nach dem Merge ergänzen (Seiten `/` und `/trainer/neu`, Befehl wie oben, Berichte `live-<datum>-nachher-*.html`).
 
 ## Manuelle Prüfung Barrierefreiheit (04.12.2026)
 
