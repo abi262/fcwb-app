@@ -27,7 +27,7 @@ for the second half of the season ("Rückrunde").
 ## Stack
 
 - SvelteKit 3 with Svelte 5 (runes mode is forced in `vite.config.js`), JavaScript (no TypeScript)
-- MongoDB Atlas via the official `mongodb` driver (database `fcwbDB`)
+- MongoDB Atlas via the official `mongodb` driver (database `fcwbDB`; `DB_NAME` selects another one: `fcwbDB_test` for E2E tests, `fcwbDB_preview` for Netlify deploy previews)
 - Deployment: Netlify (`@sveltejs/adapter-netlify`, configured in `vite.config.js` and `netlify.toml`)
 - Plain CSS with CSS variables (`src/app.css`), no UI framework
 
@@ -38,19 +38,25 @@ npm install          # install dependencies
 npm run dev          # start dev server (http://localhost:5173)
 npm run build        # production build (also run before every push)
 npm run preview      # preview the production build
-npm run seed         # reset the database with sample data (reads DB_URI from .env)
-npm run test         # run the unit tests (Vitest, src/lib/*.test.js)
+npm run seed         # reset the database with sample data (reads DB_URI and optional DB_NAME from .env)
+npm run test         # unit tests (Vitest, src/lib/*.test.js)
+npm run test:e2e     # end-to-end tests (Playwright, iPhone + Desktop), always against fcwbDB_test
+npm run lint         # Prettier check + ESLint
+npm run format       # format all files with Prettier
+npm run check        # svelte-check (types and Svelte warnings, must be 0)
 ```
 
 ## Structure
 
 ```
 src/
-  env.js                       # declares the env variable DB_URI
+  env.js                       # declares DB_URI, DB_NAME (static, default fcwbDB), FCWB_HEUTE (tests only)
   app.html, app.css            # HTML shell, global styles (colours = mockup)
   lib/
     db.js                      # ALL database access (one function per operation)
-    status.js                  # status constants, labels, weekdays
+    status.js                  # status constants, labels, weekdays, hervorhebungLabel() ("Heute" / "Nächste · …")
+    formular.js                # attachment sperreBeimSenden(): lock the submit button while saving
+    server/heute.js            # today's weekday (Europe/Zurich, or FCWB_HEUTE in tests)
     validation.js              # server-side validation of the unit form
     meldungen.js               # feedback messages ("Rückgängig" etc.), only shown if they match the status
     cookies.js                 # cookie names (short-lived delete message, set only by the delete action)
@@ -65,11 +71,14 @@ src/
     trainer/[id]/bearbeiten/   # edit unit, actions "speichern" and "loeschen" (after confirmation ?loeschen=1)
     +error.svelte              # friendly German error page (404, database errors)
 vitest.config.js               # test config (plain JS helpers only, no SvelteKit plugin)
-scripts/seed.js                # sample data
-scripts/*.bat                  # Windows helper scripts (no terminal needed): 0 install tools, 1 setup,
-                               # 2 optional fallback: build check + commit with YOUR message + push (default: commit in VS Code)
-                               # 3 install Vitest once and run the unit tests
+scripts/seed.js                # CLI: reset a database with the sample data
+scripts/seed-data.js           # sample data + seedDatabase() (used by seed.js, E2E tests, deploy previews)
+tests/e2e/                     # Playwright tests; fixtures.js resets fcwbDB_test before every test
+playwright.config.js           # iPhone 13 + Desktop Chrome, fixed weekday FCWB_HEUTE=Mi, production build
+.github/workflows/ci.yml       # CI on every push/PR: lint, check, unit tests, build, E2E (MongoDB container)
 docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
+docs/usability-test.md         # test plan and evaluation template for the usability test (SW14)
+docs/lighthouse/               # Lighthouse reports and accessibility check
 ```
 
 ## Conventions
@@ -97,11 +106,13 @@ docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
 - **No new dependencies** without asking the project owner first.
 - Accounts, logins and passwords (GitHub, Netlify, MongoDB Atlas) are handled by the project owner only.
 - Implement step by step: main workflow first, then validation/error messages, UI polish last.
-- **The project owner commits himself** (VS Code → Source Control). After each work package the agent
-  lists the changed files, proposes ONE matching commit message (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`,
-  `chore:`) and waits until the owner has committed before continuing. No scripts with hard-coded commit
-  messages. One commit per work package, so the work process stays visible in the history.
-- Before a commit: `npm run test` and `npm run build` must succeed.
+- **Workflow since 04.12.2026:** one GitHub issue per work package; work on a feature branch, never directly on
+  `main`. The agent commits small, meaningful steps after each working change and references the issue
+  (e.g. `fix: heute label #3`, prefixes `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`, `style:`).
+  The project owner reviews the pull request (CI + Netlify deploy preview) and merges it.
+- Before a commit: `npm run lint`, `npm run check`, `npm run test` must succeed; before a push also
+  `npm run test:e2e`.
+- Push rarely: every Netlify build costs credits (docs-only changes are skipped via `netlify.toml`).
 - Dates/weekdays: always compute "today" in the time zone Europe/Zurich (the Netlify server runs in UTC).
 - Keep `README.md` and `docs/ki-einsatz.md` up to date when something relevant changes.
 - Stay close to the reference mockup; document deviations in README chapter 3.4.1.
