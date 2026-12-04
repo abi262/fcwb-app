@@ -30,7 +30,9 @@
 		<!-- Confirmation step: deleting cannot be undone -->
 		<section class="karte loeschen-bestaetigen" aria-labelledby="loeschen-titel">
 			<h2 id="loeschen-titel">«{data.einheit.titel}» wirklich löschen?</h2>
-			<p>Das kann nicht rückgängig gemacht werden. Der Status der Einheit geht ebenfalls verloren.</p>
+			<p>
+				Das kann nicht rückgängig gemacht werden. Der Status der Einheit geht ebenfalls verloren.
+			</p>
 			<div class="aktionen">
 				<form method="POST" action="?/loeschen">
 					<button type="submit" class="btn btn-gefahr">Ja, endgültig löschen</button>

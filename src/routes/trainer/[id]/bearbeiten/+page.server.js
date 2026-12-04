@@ -52,7 +52,12 @@ export const actions = {
 		}
 
 		// Short-lived cookie: only this action can trigger the delete message (see #lib/meldungen.js)
-		cookies.set(GELOESCHT_COOKIE, einheit.titel, { path: '/trainer', maxAge: 60, httpOnly: true, sameSite: 'lax' });
+		cookies.set(GELOESCHT_COOKIE, einheit.titel, {
+			path: '/trainer',
+			maxAge: 60,
+			httpOnly: true,
+			sameSite: 'lax'
+		});
 		redirect(303, '/trainer?meldung=geloescht');
 	}
 };

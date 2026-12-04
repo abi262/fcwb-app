@@ -23,7 +23,8 @@
 
 <main class="inhalt">
 	<p class="leise hinweis-prototyp">
-		Prototyp: ohne Login, mit einem Beispielspieler. Hier erfasst, bearbeitet und löscht der Trainer die Einheiten.
+		Prototyp: ohne Login, mit einem Beispielspieler. Hier erfasst, bearbeitet und löscht der Trainer
+		die Einheiten.
 	</p>
 
 	{#if data.meldung}

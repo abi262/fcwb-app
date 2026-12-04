@@ -4,16 +4,16 @@
 
 ## Projektübersicht & Zugänge
 
-| Angabe | Inhalt |
-|---|---|
-| Projekttitel | FCWB Rückrunde – individuelle Vorbereitung für die 2. Mannschaft |
-| Verfasser/in | Abilasan Somasuntharam, W.BA.WIN.25HS.VZBISb |
-| GitHub-Repository | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) |
-| Aktuelle App | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) |
-| Getestete Version | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_ |
-| Testzugänge | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar) |
-| Figma / Referenz-Mockup | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
-| Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) |
+| Angabe                       | Inhalt                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Projekttitel                 | FCWB Rückrunde – individuelle Vorbereitung für die 2. Mannschaft                                                                                                                                                                                                                                                                                                  |
+| Verfasser/in                 | Abilasan Somasuntharam, W.BA.WIN.25HS.VZBISb                                                                                                                                                                                                                                                                                                                      |
+| GitHub-Repository            | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app)                                                                                                                                                                                                                                                                                                  |
+| Aktuelle App                 | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app)                                                                                                                                                                                                                                                                                                |
+| Getestete Version            | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_                                                                                                                                                                                                                                                                                          |
+| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                 |
+| Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
+| Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md)                                                                                                                                                                                                                                                                |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -28,11 +28,11 @@
 1. [Ausgangslage](#1-ausgangslage)
 2. [Lösungsidee](#2-lösungsidee)
 3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
-    1. [Understand & Define](#31-understand--define)
-    2. [Sketch](#32-sketch)
-    3. [Decide](#33-decide)
-    4. [Prototype](#34-prototype)
-    5. [Validate](#35-validate)
+   1. [Understand & Define](#31-understand--define)
+   2. [Sketch](#32-sketch)
+   3. [Decide](#33-decide)
+   4. [Prototype](#34-prototype)
+   5. [Validate](#35-validate)
 4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
 5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
 6. [KI-Deklaration](#6-ki-deklaration)
@@ -70,18 +70,19 @@
 - **Zielgruppenverständnis:** Ausgehend von drei Problemräumen (individuelle Vorbereitung im Amateurfussball, Trainervertretung, Wochenplanung neben Studium) habe ich Problemraum A gewählt, weil ich selbst in der 2. Mannschaft spiele und Mitspieler sowie Trainer befragen kann (Übung 8). Daraus entstanden drei Proto-Personas: Subi (Spieler), Aaron (Trainer) und Ramon (Führungsspieler/Spielerrat). Diese habe ich mit kurzen Fragebogen per WhatsApp bei den echten Personen überprüft (Übung 9). Bestehende Lösungen (Gespräch und Notiz, Coaching-Plattformen wie CoachNow, Reflexions-Apps) habe ich verglichen; eine Marktlücke behaupte ich nicht.
 - **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
 
-  | App | Was sie bietet | Was wir übernehmen | Grenze für die 2. Mannschaft |
-  |---|---|---|---|
-  | B42 | Über 470 Workouts, individueller Plan, Performance-Tests, Comeback-Programme nach Verletzungen | Konkrete, fussballspezifische Einheiten; Idee «Ersatz bei Verletzung» | Plan und Comeback nur im Premium-Abo; kein eigener Trainer |
-  | Trainsolo | Persönliche Pläne mit Fokus auf Schwächen; Trainer teilen Einheiten für ausserhalb des Teamtrainings (Saisonpause) | Ein Fokus pro Spieler; Trainer gibt Einheiten für die Pause vor | Abo, englisch, US-Markt |
-  | drillstars | Trainer erstellen und teilen Team- und Einzelworkouts | Trainer weist Einheiten zu | Volle Trainingsplattform, für unseren Zweck zu umfangreich |
-  | coachbetter / playbetter (CH) | Trainingseinheiten und Inhalte direkt im persönlichen Spielerprofil | Inhalte im persönlichen Profil statt im Gruppenchat | Fokus auf Trainingsplanung des Trainers; kostenpflichtig |
-  | foomla | Trainingsvorschläge nach Position und Niveau | Idee «Inhalte nach Position» | Generierte Vorschläge statt Hinweis vom eigenen Trainer |
-  | Footy Training | Video-Challenges, Spieler-Ratings, Leaderboards | Bewusst nicht: Rankings widersprechen «jeder soll Stammspieler werden können» | Vergleich statt persönlicher Entwicklung |
-  | SpielerPlus (beim FCWB im Einsatz) | Zu-/Absagen in Echtzeit, Statistik zur Trainingsbeteiligung | Ergänzen statt ersetzen | Keine individuellen Schwerpunkte |
-  | Kitman Labs (Profi) | Spieler-App für Wellness-Meldungen, Coach-App mit Spielerstatus | Zwei Sichten: Spieler meldet, Trainer sieht Status | Profi-System mit Staff, für Amateure zu schwer |
+  | App                                | Was sie bietet                                                                                                     | Was wir übernehmen                                                            | Grenze für die 2. Mannschaft                               |
+  | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+  | B42                                | Über 470 Workouts, individueller Plan, Performance-Tests, Comeback-Programme nach Verletzungen                     | Konkrete, fussballspezifische Einheiten; Idee «Ersatz bei Verletzung»         | Plan und Comeback nur im Premium-Abo; kein eigener Trainer |
+  | Trainsolo                          | Persönliche Pläne mit Fokus auf Schwächen; Trainer teilen Einheiten für ausserhalb des Teamtrainings (Saisonpause) | Ein Fokus pro Spieler; Trainer gibt Einheiten für die Pause vor               | Abo, englisch, US-Markt                                    |
+  | drillstars                         | Trainer erstellen und teilen Team- und Einzelworkouts                                                              | Trainer weist Einheiten zu                                                    | Volle Trainingsplattform, für unseren Zweck zu umfangreich |
+  | coachbetter / playbetter (CH)      | Trainingseinheiten und Inhalte direkt im persönlichen Spielerprofil                                                | Inhalte im persönlichen Profil statt im Gruppenchat                           | Fokus auf Trainingsplanung des Trainers; kostenpflichtig   |
+  | foomla                             | Trainingsvorschläge nach Position und Niveau                                                                       | Idee «Inhalte nach Position»                                                  | Generierte Vorschläge statt Hinweis vom eigenen Trainer    |
+  | Footy Training                     | Video-Challenges, Spieler-Ratings, Leaderboards                                                                    | Bewusst nicht: Rankings widersprechen «jeder soll Stammspieler werden können» | Vergleich statt persönlicher Entwicklung                   |
+  | SpielerPlus (beim FCWB im Einsatz) | Zu-/Absagen in Echtzeit, Statistik zur Trainingsbeteiligung                                                        | Ergänzen statt ersetzen                                                       | Keine individuellen Schwerpunkte                           |
+  | Kitman Labs (Profi)                | Spieler-App für Wellness-Meldungen, Coach-App mit Spielerstatus                                                    | Zwei Sichten: Spieler meldet, Trainer sieht Status                            | Profi-System mit Staff, für Amateure zu schwer             |
 
   **Positionierung:** Personalisierte Pläne, Trainer-Zuweisung und Comeback-Programme gibt es bereits, meist im Abo und mit grossem Funktionsumfang. Unsere App ist bewusst einfacher: ein Fokus, max. 3 Einheiten pro Woche, Hinweis vom eigenen Trainer, kein Ranking, Auslassen ohne Rechtfertigung, 5–10 Min. Aufwand pro Spieler für den Trainer. Eine Marktlücke behaupte ich nicht.
+
 - **Wesentliche Erkenntnisse:**
   - Bestätigt: Spieler wissen in der Pause nicht, was sie gezielt trainieren sollen.
   - Neu: Es fehlen vor allem Motivation, Struktur und ein gemeinsames Ziel, nicht nur Wissen.
@@ -106,16 +107,17 @@
 
 - **Informationsarchitektur:**
 
-  | Seite | Route | Erreichbar über |
-  |---|---|---|
-  | Wochenübersicht (Start) | `/` | Einstieg, «← Zur Wochenübersicht» |
-  | Detail einer Einheit | `/einheiten/[id]` | Antippen einer Einheitskarte |
-  | Trainer-Bereich (Liste) | `/trainer` | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht |
-  | Einheit erfassen | `/trainer/neu` | Button «+ Neue Einheit erfassen» |
-  | Einheit bearbeiten | `/trainer/[id]/bearbeiten` | Link «Bearbeiten» in der Liste |
+  | Seite                         | Route                                 | Erreichbar über                                           |
+  | ----------------------------- | ------------------------------------- | --------------------------------------------------------- |
+  | Wochenübersicht (Start)       | `/`                                   | Einstieg, «← Zur Wochenübersicht»                         |
+  | Detail einer Einheit          | `/einheiten/[id]`                     | Antippen einer Einheitskarte                              |
+  | Trainer-Bereich (Liste)       | `/trainer`                            | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht  |
+  | Einheit erfassen              | `/trainer/neu`                        | Button «+ Neue Einheit erfassen»                          |
+  | Einheit bearbeiten            | `/trainer/[id]/bearbeiten`            | Link «Bearbeiten» in der Liste                            |
   | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite |
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
+
 - **User Interface Design:** 🔲 _[Screenshots der wichtigsten Screens (Wochenübersicht, Detail offen/erledigt, Meldung mit «Rückgängig», Formular mit Fehlermeldungen) mit kurzen Erläuterungen einfügen]_
 - **Designentscheidungen:**
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
@@ -141,13 +143,14 @@
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
 - **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
 
-  | Collection | Inhalt |
-  |---|---|
-  | `spieler` | Name und persönlicher Fokus (Titel, Tipp des Trainers) – ein Dokument im Prototyp |
-  | `team` | Teamziel, Name des Trainers |
+  | Collection  | Inhalt                                                                                                                        |
+  | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+  | `spieler`   | Name und persönlicher Fokus (Titel, Tipp des Trainers) – ein Dokument im Prototyp                                             |
+  | `team`      | Teamziel, Name des Trainers                                                                                                   |
   | `einheiten` | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`) |
 
   Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
+
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut die App bei jedem Push auf `main` automatisch (Einstellungen in [`netlify.toml`](netlify.toml) und [`vite.config.js`](vite.config.js)).
 - **Besondere Entscheidungen:**
   - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
@@ -179,6 +182,7 @@
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 [Titel der Erweiterung]
+
 - **Beschreibung & Nutzen:** 🔲
 - **Abgrenzung zum Mindestumfang:** 🔲
 - **Umsetzung:** 🔲
@@ -188,6 +192,7 @@
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
+
 - **Beschreibung & Nutzen:** 21 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
@@ -201,35 +206,39 @@
 - **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben.
 
 ## 6. KI-Deklaration
+
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
 > **Stand 30.11.2026 (Zwischenabgabe Übung 11).** Alle Schritte sind mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md) nachvollziehbar; dieses Kapitel fasst sie zusammen.
 
 ### 6.1 KI-Tools
+
 - **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); Claude auch in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
 - **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben). Jede Änderung habe ich geprüft, getestet und selbst committet; die Texte der Dokumentation habe ich gelesen und, wo nötig, angepasst.
 - **Eigene Leistung (Abgrenzung):**
-  - *Übungen 8–10:* Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.
-  - *Übung 11:* Vorgaben und Freigabe des Plans, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify, Zugangsdaten), Ausführen und Testen der App, Commits und Deployment.
-  - *Nach dem Review:* eigener Test der Live-App auf Handy und Computer (Workflows A/B, Formular mit Fehleingaben, Erfassen, manipulierte URL, kleiner Bildschirm). Daraus stammen die letzten Verbesserungen (Hinweistext, Löschmeldung, Buttons auf kleinen Handys, Pflichtfeld-Stern, Platz für das Netlify-Badge) sowie vier Verbesserungsvorschläge für die Evaluation.
-  - *Eigene Entscheide:* Commit-Historie nicht umschreiben, sondern dokumentieren; Netlify-Badge nicht verstecken, sondern Platz schaffen; Datenbank-Passwort erneuern und Netlify-Plan anpassen, als die Gratis-Credits aufgebraucht waren; Reflexion in Kapitel 6.3.
+  - _Übungen 8–10:_ Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.
+  - _Übung 11:_ Vorgaben und Freigabe des Plans, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify, Zugangsdaten), Ausführen und Testen der App, Commits und Deployment.
+  - _Nach dem Review:_ eigener Test der Live-App auf Handy und Computer (Workflows A/B, Formular mit Fehleingaben, Erfassen, manipulierte URL, kleiner Bildschirm). Daraus stammen die letzten Verbesserungen (Hinweistext, Löschmeldung, Buttons auf kleinen Handys, Pflichtfeld-Stern, Platz für das Netlify-Badge) sowie vier Verbesserungsvorschläge für die Evaluation.
+  - _Eigene Entscheide:_ Commit-Historie nicht umschreiben, sondern dokumentieren; Netlify-Badge nicht verstecken, sondern Platz schaffen; Datenbank-Passwort erneuern und Netlify-Plan anpassen, als die Gratis-Credits aufgebraucht waren; Reflexion in Kapitel 6.3.
 
 ### 6.2 Vorgehen mit KI
+
 - **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben. Am 30.11. habe ich den Stand zusätzlich von einem zweiten Claude-Chat reviewen lassen (Befunde in 10 Arbeitspaketen); der Agent hat pro Paket die Änderung und eine Commit-Message vorgeschlagen, ich habe jedes Paket selbst committet.
 - **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10).
 - **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln; [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen.
 - **Prüfung & Überarbeitung:** Ich habe die App lokal gestartet, die Unit-Tests auf meinem PC laufen lassen und jede Änderung vor dem Commit in VS Code angeschaut. Am 30.11. habe ich die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm). Dabei habe ich Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst; alles funktionierte. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben; Details im [KI-Logbuch](docs/ki-einsatz.md).
 
 ### 6.3 Reflexion
-| Bereich | Meine Reflexion |
-|---|---|
-| **Mehrwert der KI** | Die KI hat den Code nach meinen Vorgaben geschrieben; ich habe geplant, entschieden, getestet und deployt. So konnte ich relativ schnell eine funktionsfähige Anwendung entwickeln. Besonders hilfreich war, dass ich meine Aufgaben und Unterlagen als Grundlage verwenden konnte. Dadurch konnte ich mich stärker auf die Anforderungen und die Umsetzung konzentrieren. Innerhalb von zwei Tagen lief die App mit Datenbank, Formular und Deployment auf Netlify. |
-| **Was gut funktioniert hat** | Die KI war besonders bei der Entwicklung der einzelnen Funktionen und bei der Suche nach Fehlern hilfreich. Durch die Analyse von Fehlermeldungen und Logs konnten verschiedene technische Probleme schneller gefunden werden. Beispiel: Beim Setup konnte die KI aus den Log-Dateien erkennen, dass Node.js fehlte, das WLAN den Datenbank-Port blockierte und das Passwort falsch war. Auch eine zusätzliche Überprüfung durch eine zweite KI hat mir geholfen, Fehler und Schwachstellen zu erkennen. |
-| **Was weniger gut funktioniert hat** | Nicht alle Vorschläge der KI waren von Anfang an richtig. Teilweise wurden Anforderungen falsch interpretiert oder Annahmen getroffen, die nicht zur gewünschten Funktion passten. Beispiel: Im Plan stand die Annahme, die nächste offene Einheit heisse immer «Heute». Dadurch stand am Montag «Heute» bei einer Einheit für Mittwoch. Das fiel erst im Review auf. Einige Probleme wurden erst sichtbar, als ich die Anwendung selbst getestet habe. |
-| **Grenzen der KI** | Obwohl die KI viele Aufgaben übernehmen konnte, konnte sie nicht alle Funktionen direkt in meiner tatsächlichen Umgebung überprüfen. Besonders das Testen auf verschiedenen Bildschirmgrössen und das Überprüfen des tatsächlichen Nutzerverhaltens musste ich selbst durchführen. Beispiel: Erst in meinem eigenen Test fiel auf, dass auf einem kleinen Handy der Button «Als erledigt markieren» nicht sichtbar war und dass sich eine Löschmeldung über die URL vortäuschen liess. Ausserdem benötigt man ein gewisses technisches Verständnis, um die Vorschläge der KI richtig beurteilen zu können. |
-| **Mögliche Risiken** | Ein Risiko besteht darin, dass man Code übernimmt, ohne genau zu verstehen, wie er funktioniert. Dadurch können Fehler entstehen, die man später nur schwer findet. Ausserdem können falsche oder unvollständige Informationen der KI zu schlechten Entscheidungen führen. Auch vertrauliche Daten oder Zugangsdaten sollten niemals unüberlegt an eine KI weitergegeben werden. Im Projekt habe ich einmal versehentlich meinen Connection-String in den Chat kopiert und das Passwort danach sofort geändert. Später war auf einem Screenshot ein Teil des Passworts zu sehen. Beim erneuten Wechsel zeigte sich, dass Netlify wegen aufgebrauchter Gratis-Credits nicht mehr deployen konnte, und die Live-App fiel kurz aus, bis ich den Plan für einen Monat erhöht hatte. |
-| **Was ich daraus gelernt habe** | Ich habe gemerkt, dass KI ein sehr hilfreiches Werkzeug ist, aber nicht jede Entscheidung selbstständig treffen sollte. Es ist wichtig, die Ergebnisse kritisch zu hinterfragen und Funktionen eigenständig zu testen. Nur weil etwas auf den ersten Blick funktioniert, bedeutet das nicht automatisch, dass es auch fehlerfrei ist. Auch meine Beobachtung, dass sich eine Einheit ohne mein Zutun änderte, hat mir gezeigt, dass ein Prototyp ohne Login für echte Tests Grenzen hat. |
-| **Was ich nächstes Mal anders machen würde** | Beim nächsten Projekt würde ich die Entwicklung noch stärker in einzelne Schritte aufteilen und jede Funktion direkt nach der Umsetzung testen. Ausserdem würde ich von Anfang an selbst in kleinen Commits arbeiten und Änderungen dokumentieren. Ich würde auch früher mit Tests auf dem Handy beginnen und die Anforderungen vor der Umsetzung genauer überprüfen. Ausserdem würde ich die Kosten der Plattform im Blick behalten (jeder Push kostet auf Netlify Credits) und vor Änderungen an Zugangsdaten prüfen, ob ein neuer Deploy möglich ist. |
+
+| Bereich                                      | Meine Reflexion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mehrwert der KI**                          | Die KI hat den Code nach meinen Vorgaben geschrieben; ich habe geplant, entschieden, getestet und deployt. So konnte ich relativ schnell eine funktionsfähige Anwendung entwickeln. Besonders hilfreich war, dass ich meine Aufgaben und Unterlagen als Grundlage verwenden konnte. Dadurch konnte ich mich stärker auf die Anforderungen und die Umsetzung konzentrieren. Innerhalb von zwei Tagen lief die App mit Datenbank, Formular und Deployment auf Netlify.                                                                                                                                                                                                                                                                                                            |
+| **Was gut funktioniert hat**                 | Die KI war besonders bei der Entwicklung der einzelnen Funktionen und bei der Suche nach Fehlern hilfreich. Durch die Analyse von Fehlermeldungen und Logs konnten verschiedene technische Probleme schneller gefunden werden. Beispiel: Beim Setup konnte die KI aus den Log-Dateien erkennen, dass Node.js fehlte, das WLAN den Datenbank-Port blockierte und das Passwort falsch war. Auch eine zusätzliche Überprüfung durch eine zweite KI hat mir geholfen, Fehler und Schwachstellen zu erkennen.                                                                                                                                                                                                                                                                        |
+| **Was weniger gut funktioniert hat**         | Nicht alle Vorschläge der KI waren von Anfang an richtig. Teilweise wurden Anforderungen falsch interpretiert oder Annahmen getroffen, die nicht zur gewünschten Funktion passten. Beispiel: Im Plan stand die Annahme, die nächste offene Einheit heisse immer «Heute». Dadurch stand am Montag «Heute» bei einer Einheit für Mittwoch. Das fiel erst im Review auf. Einige Probleme wurden erst sichtbar, als ich die Anwendung selbst getestet habe.                                                                                                                                                                                                                                                                                                                         |
+| **Grenzen der KI**                           | Obwohl die KI viele Aufgaben übernehmen konnte, konnte sie nicht alle Funktionen direkt in meiner tatsächlichen Umgebung überprüfen. Besonders das Testen auf verschiedenen Bildschirmgrössen und das Überprüfen des tatsächlichen Nutzerverhaltens musste ich selbst durchführen. Beispiel: Erst in meinem eigenen Test fiel auf, dass auf einem kleinen Handy der Button «Als erledigt markieren» nicht sichtbar war und dass sich eine Löschmeldung über die URL vortäuschen liess. Ausserdem benötigt man ein gewisses technisches Verständnis, um die Vorschläge der KI richtig beurteilen zu können.                                                                                                                                                                      |
+| **Mögliche Risiken**                         | Ein Risiko besteht darin, dass man Code übernimmt, ohne genau zu verstehen, wie er funktioniert. Dadurch können Fehler entstehen, die man später nur schwer findet. Ausserdem können falsche oder unvollständige Informationen der KI zu schlechten Entscheidungen führen. Auch vertrauliche Daten oder Zugangsdaten sollten niemals unüberlegt an eine KI weitergegeben werden. Im Projekt habe ich einmal versehentlich meinen Connection-String in den Chat kopiert und das Passwort danach sofort geändert. Später war auf einem Screenshot ein Teil des Passworts zu sehen. Beim erneuten Wechsel zeigte sich, dass Netlify wegen aufgebrauchter Gratis-Credits nicht mehr deployen konnte, und die Live-App fiel kurz aus, bis ich den Plan für einen Monat erhöht hatte. |
+| **Was ich daraus gelernt habe**              | Ich habe gemerkt, dass KI ein sehr hilfreiches Werkzeug ist, aber nicht jede Entscheidung selbstständig treffen sollte. Es ist wichtig, die Ergebnisse kritisch zu hinterfragen und Funktionen eigenständig zu testen. Nur weil etwas auf den ersten Blick funktioniert, bedeutet das nicht automatisch, dass es auch fehlerfrei ist. Auch meine Beobachtung, dass sich eine Einheit ohne mein Zutun änderte, hat mir gezeigt, dass ein Prototyp ohne Login für echte Tests Grenzen hat.                                                                                                                                                                                                                                                                                        |
+| **Was ich nächstes Mal anders machen würde** | Beim nächsten Projekt würde ich die Entwicklung noch stärker in einzelne Schritte aufteilen und jede Funktion direkt nach der Umsetzung testen. Ausserdem würde ich von Anfang an selbst in kleinen Commits arbeiten und Änderungen dokumentieren. Ich würde auch früher mit Tests auf dem Handy beginnen und die Anforderungen vor der Umsetzung genauer überprüfen. Ausserdem würde ich die Kosten der Plattform im Blick behalten (jeder Push kostet auf Netlify Credits) und vor Änderungen an Zugangsdaten prüfen, ob ein neuer Deploy möglich ist.                                                                                                                                                                                                                        |
 
 **Mein persönliches Fazit:** Durch das Projekt habe ich gelernt, dass KI die Entwicklung einer Anwendung deutlich erleichtern und beschleunigen kann. Gleichzeitig habe ich festgestellt, dass man sich nicht vollständig auf die Ergebnisse verlassen darf. Die eigene Kontrolle, das Verständnis des Codes und das selbstständige Testen bleiben sehr wichtig. Für mich ist KI deshalb vor allem ein unterstützendes Werkzeug und kein Ersatz für das eigene Verständnis und die eigene Arbeit.
 

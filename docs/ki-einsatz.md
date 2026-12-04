@@ -4,11 +4,11 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 
 ## Eingesetzte Tools
 
-| Tool / Modell | Wo eingesetzt | Wofür |
-|---|---|---|
-| Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen |
-| Claude | Übungen 8–10 | Ideen vergleichen, Texte überarbeiten, Flowchart |
-| Figma | Übung 10 | Mockup, **ohne** KI-Funktionen |
+| Tool / Modell                                                            | Wo eingesetzt              | Wofür                                            |
+| ------------------------------------------------------------------------ | -------------------------- | ------------------------------------------------ |
+| Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen           |
+| Claude                                                                   | Übungen 8–10               | Ideen vergleichen, Texte überarbeiten, Flowchart |
+| Figma                                                                    | Übung 10                   | Mockup, **ohne** KI-Funktionen                   |
 
 ## Logbuch
 
@@ -65,18 +65,18 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Vorgehen:** Ich habe Repo, Code und Live-App in einem separaten Claude-Chat gegen die Bewertungsgrundlagen prüfen lassen. Daraus entstanden 10 Arbeitspakete. Der Agent hat jeweils die Änderung umgesetzt und eine Commit-Message vorgeschlagen; **ich habe jedes Paket selbst geprüft und in VS Code committet**.
 - **Wichtigste Befunde:** Commit-Historie; Meldung aus der URL konnte dem echten Status widersprechen; englische 404-Seite; «Stark!» auch ohne erledigte Einheiten; «ausgelassen» grün wie ein Erfolg; schwacher Fokusring; keine Löschfunktion; keine Tests.
 
-  | Paket | Commit | Änderung |
-  |---|---|---|
-  | 1 | `900954e` | Alte Hilfsskripte entfernt |
-  | 2 | `ed144c8` | Meldung nur, wenn sie zum aktuellen Status passt |
-  | 3 | `7d7c5ae` | Deutsche Texte für 404 und Serverfehler |
-  | 4 | `6419cbc` | «Stark!» nur, wenn alles erledigt ist (enthält auch eine README-Anpassung) |
-  | 5 | `119721b` | Neuer Meldungstyp `info` (grau) nach «ausgelassen» |
-  | 6 | `4549c57` | Fokusring mit genügend Kontrast (6.3:1, im Header 4.8:1) |
-  | 7 | `c197729` | Ausgeschriebene Wochentage («Nächste · Mittwoch») |
-  | 8 | `a76afa5` | Einheit löschen mit Bestätigungsschritt |
-  | 9 | `5e3927b` | Vitest mit 20 Unit-Tests (neue devDependency mit meiner Zustimmung) |
-  | 10 | `30f8229` | Doku: AGENTS.md, README, Logbuch |
+  | Paket | Commit    | Änderung                                                                   |
+  | ----- | --------- | -------------------------------------------------------------------------- |
+  | 1     | `900954e` | Alte Hilfsskripte entfernt                                                 |
+  | 2     | `ed144c8` | Meldung nur, wenn sie zum aktuellen Status passt                           |
+  | 3     | `7d7c5ae` | Deutsche Texte für 404 und Serverfehler                                    |
+  | 4     | `6419cbc` | «Stark!» nur, wenn alles erledigt ist (enthält auch eine README-Anpassung) |
+  | 5     | `119721b` | Neuer Meldungstyp `info` (grau) nach «ausgelassen»                         |
+  | 6     | `4549c57` | Fokusring mit genügend Kontrast (6.3:1, im Header 4.8:1)                   |
+  | 7     | `c197729` | Ausgeschriebene Wochentage («Nächste · Mittwoch»)                          |
+  | 8     | `a76afa5` | Einheit löschen mit Bestätigungsschritt                                    |
+  | 9     | `5e3927b` | Vitest mit 20 Unit-Tests (neue devDependency mit meiner Zustimmung)        |
+  | 10    | `30f8229` | Doku: AGENTS.md, README, Logbuch                                           |
 
 - **Prüfungen:** `npm run test` auf meinem PC: 20 Tests bestanden. Löschen live geprüft (Testeinheit erfasst, bestätigt, gelöscht). Deutsche 404-Seite live geprüft.
 - **Was ich selbst geprüft habe:** Jedes Paket vor dem Commit in VS Code angeschaut und selbst committet. `npm run test` auf meinem PC: 20 Tests bestanden. Beim Löschen erscheint zuerst die Sicherheitsabfrage.

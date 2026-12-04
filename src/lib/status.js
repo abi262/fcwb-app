@@ -19,7 +19,10 @@ export const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
 // Today's weekday in Switzerland as "Mo".."So" (the server on Netlify runs in UTC)
 export function heutigerWochentag(datum = new Date()) {
-	const englisch = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Zurich' }).format(datum);
+	const englisch = new Intl.DateTimeFormat('en-US', {
+		weekday: 'short',
+		timeZone: 'Europe/Zurich'
+	}).format(datum);
 	const map = { Mon: 'Mo', Tue: 'Di', Wed: 'Mi', Thu: 'Do', Fri: 'Fr', Sat: 'Sa', Sun: 'So' };
 	return map[englisch];
 }

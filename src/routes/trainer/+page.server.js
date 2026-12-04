@@ -8,7 +8,10 @@ export async function load({ url, cookies }) {
 	const [spieler, einheiten] = await Promise.all([db.getSpieler(), db.getEinheiten()]);
 
 	if (!spieler || !einheiten) {
-		error(503, 'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.');
+		error(
+			503,
+			'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.'
+		);
 	}
 
 	// Title of a unit that was really deleted (set by the delete action). Read once, then removed,
