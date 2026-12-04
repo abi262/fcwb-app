@@ -25,12 +25,9 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Local logs of the setup scripts
-setup-log.txt
-git-log.txt
-install-log.txt
-build-log.txt
+# Local logs
+*.log
+*-log.txt
 
 # Local editor settings (contain machine-specific paths)
 .vscode/
-test-log.txt
