@@ -1,6 +1,8 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** Zwischenabgabe Übung 11 (SW11), 30.11.2026: App deployt, Workflows A–C live getestet, Korrekturen aus einem Review umgesetzt (Kap. 6 und KI-Logbuch), 21 Unit-Tests. Mit 🔲 markierte Stellen werden bis zur finalen Abgabe ergänzt.
+> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 25 Unit-Tests, 14 E2E-Tests (iPhone + Desktop), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+
+[![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
 ## Projektübersicht & Zugänge
 
@@ -13,7 +15,7 @@
 | Getestete Version            | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_                                                                                                                                                                                                                                                                                          |
 | Testzugänge                  | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                 |
 | Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
-| Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md)                                                                                                                                                                                                                                                                |
+| Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) · Usability-Testplan: [docs/usability-test.md](docs/usability-test.md) · Lighthouse/A11y: [docs/lighthouse](docs/lighthouse/README.md) · CI: [GitHub Actions](https://github.com/abi262/fcwb-app/actions)                                                      |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -118,7 +120,18 @@
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
 
-- **User Interface Design:** 🔲 _[Screenshots der wichtigsten Screens (Wochenübersicht, Detail offen/erledigt, Meldung mit «Rückgängig», Formular mit Fehlermeldungen) mit kurzen Erläuterungen einfügen]_
+- **User Interface Design:** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
+
+  | Wochenübersicht                                                                                                                                          | Detail (offen)                                                                                                            | Meldung mit «Rückgängig»                                                                                                                   |
+  | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+  | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Wochenübersicht mit Fokus, Wochenstand 1 von 3 und gelb markierter Einheit «Heute»"> | <img src="docs/screenshots/2-detail-offen.png" width="220" alt="Detailseite einer offenen Einheit mit Aktionen unten">    | <img src="docs/screenshots/3-meldung-rueckgaengig.png" width="220" alt="Wochenübersicht nach «erledigt»: 2 von 3, Meldung mit Rückgängig"> |
+  | Gelb = nächste offene Einheit; «Heute» nur am geplanten Tag, sonst «Nächste · Freitag».                                                                  | Ziel, 3 Schritte, Hinweis; Aktionen bleiben am unteren Rand sichtbar.                                                     | Wochenstand steigt, die nächste Einheit rückt nach, Fehler lassen sich sofort korrigieren.                                                 |
+  | **Detail (ausgelassen)**                                                                                                                                 | **Trainer-Bereich**                                                                                                       | **Formular mit Fehlern**                                                                                                                   |
+  | <img src="docs/screenshots/4-detail-ausgelassen.png" width="220" alt="Ausgelassene Einheit, neutral grau, mit «Wieder als offen markieren»">             | <img src="docs/screenshots/5-trainer-bereich.png" width="220" alt="Liste aller Einheiten mit Status und Bearbeiten-Link"> | <img src="docs/screenshots/6-formular-fehler.png" width="220" alt="Leeres Formular mit Fehlermeldungen an den Feldern">                    |
+  | Neutral grau, kein Lob – «ausgelassen» zählt nicht als erledigt.                                                                                         | Status aller Einheiten, Erfassen und Bearbeiten.                                                                          | Serverseitige Prüfung, Meldung pro Feld, Fokus springt aufs erste Fehlerfeld.                                                              |
+
+  Fehlerseite (404/503): [docs/screenshots/7-fehlerseite.png](docs/screenshots/7-fehlerseite.png).
+
 - **Designentscheidungen:**
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
   - **Hervorhebung der nächsten Einheit:** Gelb markiert ist die nächste offene Einheit ab heute. Sie trägt die Beschriftung «Heute» nur, wenn sie wirklich für den heutigen Wochentag geplant ist, sonst «Nächste · Mittwoch». Ist der geplante Tag schon vorbei, steht «Nachholen · Montag». Der Button heisst entsprechend «Heute auslassen» oder «Auslassen». Der Wochentag wird in der Zeitzone Europe/Zurich berechnet, weil der Netlify-Server in UTC läuft. (Korrigiert nach einem Review am 30.11.: In der ersten Version hiess die nächste offene Einheit immer «Heute», auch wenn sie für einen anderen Tag geplant war – das hätte in der Usability-Evaluation verwirrt.)
@@ -133,13 +146,13 @@
 #### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript; MongoDB Atlas mit dem offiziellen Treiber `mongodb`; `@sveltejs/adapter-netlify` für das Deployment. Kein UI-Framework, eigenes CSS mit CSS-Variablen.
-- **Tooling:** Visual Studio Code, Node.js 22, Git & GitHub, MongoDB Atlas, Netlify. Den Einsatz von KI beschreibe ich im Kapitel [KI-Deklaration](#6-ki-deklaration).
+- **Tooling:** Visual Studio Code, Node.js (lokal 26 LTS, auf Netlify und in CI 22), Git & GitHub (Issues, Pull Requests, GitHub Actions), MongoDB Atlas, Netlify (inkl. Deploy Previews). Qualität: ESLint, Prettier, svelte-check; Tests: Vitest (Unit), Playwright + axe-core (E2E, Barrierefreiheit); Lighthouse. Den Einsatz von KI beschreibe ich im Kapitel [KI-Deklaration](#6-ki-deklaration).
 - **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Der Agent hat den Code geschrieben; ich habe gestartet, getestet und deployt. Nach einem Review (30.11.) habe ich die Verbesserungen in 10 kleinen Arbeitspaketen umgesetzt und jedes Paket selbst in VS Code committet (siehe Kap. 5). Details zur Arbeitsteilung mit der KI: Kapitel 6.
 - **Struktur & Komponenten:**
   - Routen: siehe Tabelle in 3.4.1. Datenladen in `+page.server.js` (`load`), Änderungen ausschliesslich über **Form Actions** (wie in Übung 6), danach `redirect(303)` mit der Meldung in der URL (`/?meldung=erledigt&id=…`).
   - Komponenten in [`src/lib/components`](src/lib/components): `AppHeader`, `FokusKarte`, `Wochenstand`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten).
   - Löschen: Action `loeschen` in [`trainer/[id]/bearbeiten/+page.server.js`](src/routes/trainer/%5Bid%5D/bearbeiten/+page.server.js) prüft serverseitig, ob die Einheit existiert, und ruft `db.deleteEinheit(id)` auf.
-  - Hilfsmodule: [`status.js`](src/lib/status.js) (Status und Wochentage), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen).
+  - Hilfsmodule: [`status.js`](src/lib/status.js) (Status, Wochentage, Beschriftung «Heute»/«Nächste»), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen), [`formular.js`](src/lib/formular.js) (Button beim Speichern sperren), [`server/heute.js`](src/lib/server/heute.js) (heutiger Wochentag in Europe/Zurich).
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
 - **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
 
@@ -151,19 +164,73 @@
 
   Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
 
-- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut die App bei jedem Push auf `main` automatisch (Einstellungen in [`netlify.toml`](netlify.toml) und [`vite.config.js`](vite.config.js)).
+  **Drei getrennte Datenbanken** (Variable `DB_NAME`, wird beim Build fest eingebaut):
+
+  | Datenbank        | Verwendet von                                                 | Inhalt                                        |
+  | ---------------- | ------------------------------------------------------------- | --------------------------------------------- |
+  | `fcwbDB`         | Live-App (Standard)                                           | echte Daten                                   |
+  | `fcwbDB_test`    | E2E-Tests (lokal auf Atlas, in CI in einem MongoDB-Container) | vor jedem Test neu mit Beispieldaten          |
+  | `fcwbDB_preview` | Netlify Deploy Previews                                       | bei jedem Preview-Build neu mit Beispieldaten |
+
+  ```mermaid
+  erDiagram
+    SPIELER { string name  object fokus "titel, tipp" }
+    TEAM { string teamziel  string trainer }
+    EINHEIT { string titel  string wochentag "Mo..So"  int reihenfolge  int dauer  string ort  string material  string ziel  array schritte "1-3"  string hinweis  string status "offen | erledigt | ausgelassen" }
+    SPIELER ||..o{ EINHEIT : "sieht (Prototyp: 1 Spieler)"
+  ```
+
+- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut die App bei jedem Push auf `main` automatisch (Einstellungen in [`netlify.toml`](netlify.toml) und [`vite.config.js`](vite.config.js)). Für jeden Pull Request entsteht eine **Deploy Preview** mit eigener Datenbank; reine Doku-Änderungen lösen keinen Build aus (spart Netlify-Credits).
 - **Besondere Entscheidungen:**
   - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
-  - **Unit-Tests mit Vitest:** 21 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` (unter Windows ohne Terminal: `scripts/3_tests.bat`). Siehe Kap. 4.2.1.
+  - **Unit-Tests mit Vitest:** 25 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` Siehe Kap. 4.2.1.
   - Vereinfachung: Die Status werden nicht automatisch wöchentlich zurückgesetzt; für die Evaluation setzt `npm run seed` die Daten zurück.
+  - Ladezustand ohne fetch: Beim Seitenwechsel erscheint oben ein gelber Ladebalken; beim Speichern wird der Button gesperrt und zeigt «Wird gespeichert …» (verhindert doppeltes Absenden bei schlechtem Empfang).
+
+#### 3.4.3. Setup, Tests und Qualitätssicherung
+
+**Lokal einrichten** (Node.js ≥ 22, Git):
+
+```powershell
+git clone https://github.com/abi262/fcwb-app.git
+cd fcwb-app
+npm install
+copy .env.example .env     # danach eigenen Connection-String bei DB_URI eintragen
+npm run seed               # Beispieldaten in fcwbDB
+npm run dev                # http://localhost:5173
+```
+
+**Prüfen und testen:**
+
+| Befehl                | Was es prüft                                                                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
+| `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
+| `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
+| `npm run test`        | 25 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
+| `npm run test:e2e`    | 14 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
+
+**E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
+
+| Test-Datei                                           | Abgedeckt                                                                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [`erledigt.spec.js`](tests/e2e/erledigt.spec.js)     | Workflow A: öffnen → «Als erledigt markieren» → Wochenstand 1 → 2 → «Rückgängig»; später «Wieder als offen markieren»           |
+| [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)   | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                       |
+| [`trainer.spec.js`](tests/e2e/trainer.spec.js)       | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung |
+| [`navigation.spec.js`](tests/e2e/navigation.spec.js) | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, axe-Barrierefreiheit auf 3 Seiten                       |
+
+**Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
+
+**Lighthouse (mobil, Live-App 04.12.):** Performance 94, Accessibility 95, Best Practices 100, SEO 90. Kontrast und Meta-Beschreibung sind inzwischen korrigiert. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md).
 
 ### 3.5 Validate
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-🔲 Wird nach der Usability-Evaluation in SW14 (Übung 12) ausgefüllt. Geplant (Learning aus den Kurztests in Übung 10): 3–5 Spieler, Szenarien ohne Button-Namen (z. B. «Du hast heute Abend zehn Minuten Zeit. Finde heraus, was für dich vorgesehen ist.», «Heute passt es nicht – zeig, wie du vorgehst.»), pro Aufgabe Weg, Erfolg und «Hilfe nötig ja/nein» festhalten. Vor jedem Test `npm run seed`, damit alle mit demselben Stand starten.
+🔲 Wird nach der Usability-Evaluation in SW14 (14.–20.12.) ausgefüllt. **Testplan, Protokoll- und Auswertungsvorlage: [docs/usability-test.md](docs/usability-test.md).** Geplant (Learning aus den Kurztests in Übung 10): 3–5 Spieler, Szenarien ohne Button-Namen (z. B. «Du hast heute Abend zehn Minuten Zeit. Finde heraus, was für dich vorgesehen ist.», «Heute passt es nicht – zeig, wie du vorgehst.»), pro Aufgabe Weg, Erfolg und «Hilfe nötig ja/nein» festhalten. Vor jedem Test `npm run seed`, damit alle mit demselben Stand starten.
 
 - **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** 🔲
@@ -193,17 +260,26 @@
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 21 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 25 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 30.11.2026: «Test Files 3 passed, Tests 21 passed». 🔲 _[Screenshot des Testlaufs einfügen]_
 - **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
+#### 4.2.2 End-to-End-Tests und Continuous Integration
+
+- **Beschreibung & Nutzen:** 14 Playwright-Tests klicken die drei Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
+- **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
+- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
+- **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
+
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
-- **Issue-Management:** 🔲 _[z. B. GitHub Issues für Findings aus der Usability-Evaluation]_
-- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben.
+- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
+- **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben. Seit 04.12. committet der KI-Agent kleine Schritte mit Issue-Nummer (z. B. `fix: clear messages for empty states … #4`); ich prüfe den Pull Request und merge ihn.
 
 ## 6. KI-Deklaration
 
@@ -213,7 +289,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 
 ### 6.1 KI-Tools
 
-- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); Claude auch in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
+- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); ab 04.12. Claude Code (Desktop-App, gleiches Modell) mit Terminal für Tooling, Tests, CI und Commits; Claude auch in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
 - **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben). Jede Änderung habe ich geprüft, getestet und selbst committet; die Texte der Dokumentation habe ich gelesen und, wo nötig, angepasst.
 - **Eigene Leistung (Abgrenzung):**
   - _Übungen 8–10:_ Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.

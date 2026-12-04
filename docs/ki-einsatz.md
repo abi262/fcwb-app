@@ -103,6 +103,32 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Aufräumen vor der Abgabe:** Testeinheit gelöscht und «Antritt und Sprint» wieder auf «Offen» gesetzt (Ausgangslage: 3 Einheiten, 1 erledigt).
 - **Lerneffekt:** Passwörter gehören weder in den Chat noch auf Screenshots, auch nicht teilweise. Vor einer Änderung an Zugangsdaten zuerst prüfen, ob ein Deploy möglich ist. Und: Jeder Push löst auf Netlify einen Build aus, der Credits kostet. Viele kleine Commits sind gut für Git, Doku-Änderungen fasse ich deshalb künftig in einem Commit zusammen.
 
+### 04.12.2026 – Profi-Werkzeuge: Lint, E2E-Tests, CI, Robustheit
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, diesmal **mit Terminal** auf meinem PC (Node.js, Git, npm, Playwright selbst ausgeführt).
+- **Mein Auftrag:** Projekt für die finale Abgabe stabil, testbar und dokumentiert machen (ESLint/Prettier, Playwright-E2E mit eigener Test-DB, GitHub Actions, Netlify Deploy Previews, Robustheit/A11y/Lighthouse, Issues pro Arbeitspaket, Doku, Usability-Testplan).
+- **Vorgehen:** Plan-first. Der Agent las `AGENTS.md`, README und Logbuch und zeigte einen Plan. Vor dem Umsetzen hat er mir vier Entscheide vorgelegt.
+- **Was ich entschieden habe:**
+  - Der Agent committet selbst kleine Schritte mit Issue-Nummer. Die Regel in `AGENTS.md` wurde angepasst; ich prüfe und merge den Pull Request.
+  - GitHub-CLI installieren, Issues per Befehl.
+  - Alles auf dem Branch `chore/profi-tooling` mit **einem** Pull Request, wegen der Netlify-Credits (siehe 30.11.).
+  - E2E-Tests in GitHub Actions gegen einen MongoDB-Container statt Atlas, also ohne Secret.
+  - Neue devDependencies freigegeben: ESLint, Prettier, svelte-check, Playwright, axe.
+- **Was die KI gemacht hat:**
+  - ESLint/Prettier via `npx sv add`, `svelte-check`, Scripts `lint`/`format`/`check`; 15 Lint-Befunde behoben bzw. begründet abgeschaltet.
+  - Neue Variable `DB_NAME` (Standard `fcwbDB`). Die E2E-Tests setzen `fcwbDB_test` vor **jedem** Test zurück. Schutz: Der Testspieler heisst «Testspieler»; zeigt die App «Hallo Abilasan», bricht der Test vor dem ersten Klick ab. Die Live-Daten bleiben so unberührt.
+  - 14 Playwright-Tests (Workflows A–C, Navigation, Fehlerseiten, «Heute»-Label mit festem Wochentag, axe-Barrierefreiheit), je auf iPhone 13 und Desktop.
+  - GitHub-Actions-Workflow; `netlify.toml` mit eigener Preview-Datenbank und ohne Build bei reinen Doku-Änderungen.
+  - Robustheit: Ladebalken, gesperrte Buttons beim Speichern, Fokus aufs erste fehlerhafte Feld, klarere Leer- und Fehlerzustände, 404 statt 500 bei gelöschten Einheiten.
+  - Lighthouse-Messung (`docs/lighthouse/`), Screenshots per Playwright, Usability-Testplan, README/AGENTS.md aktualisiert. `.bat`-Skripte entfernt.
+- **Gute Situation:** Die automatischen Tests fanden echte Probleme, die beim Durchklicken nicht auffielen:
+  - Die kleine Zeile im blauen Header hatte zu wenig Kontrast (4.2:1, nötig 4.5:1).
+  - Auf dem iPhone (WebKit) gehen Eingaben verloren, wenn man tippt, bevor die Seite ganz geladen ist.
+- **Schlechte Situation:**
+  - Der erste Testlauf hing 3 Minuten, weil Playwright auf die Startseite wartete, die mit der noch leeren Test-DB einen Fehler 503 lieferte. Lösung: Auf das Favicon warten.
+  - Der erste Plan sah vor, `DB_NAME` für Deploy Previews in `netlify.toml` zu setzen. Beim Umsetzen fiel auf, dass Netlify diese Werte nur beim Build kennt, nicht zur Laufzeit der Server-Funktion: Die Preview hätte in die **Live-DB** geschrieben. Lösung: `DB_NAME` wird beim Build fest eingebaut. Das hat der Agent im Build-Output nachgeprüft (`fcwbDB` bzw. `fcwbDB_preview`).
+- **Was ich selbst geprüft habe:** 🔲 _[GitHub-Login für `gh`, Netlify-Login für Deploy Previews, Diff im Pull Request gelesen, Deploy Preview auf dem Handy getestet, CI grün gesehen, gemergt]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
