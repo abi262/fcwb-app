@@ -3,6 +3,7 @@
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { STATUS, WOCHENTAG_LANG } from '#lib/status.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 
@@ -70,10 +71,10 @@
 		aria-label="Status ändern"
 	>
 		{#if einheit.status === STATUS.OFFEN}
-			<form method="POST" action="?/erledigt">
+			<form method="POST" action="?/erledigt" {@attach sperreBeimSenden()}>
 				<button type="submit" class="btn btn-primaer">Als erledigt markieren</button>
 			</form>
-			<form method="POST" action="?/auslassen">
+			<form method="POST" action="?/auslassen" {@attach sperreBeimSenden()}>
 				<button type="submit" class="btn btn-sekundaer">
 					{data.istHeute ? 'Heute auslassen' : 'Auslassen'}
 				</button>
@@ -86,7 +87,7 @@
 					<span aria-hidden="true">–</span> Ausgelassen
 				{/if}
 			</p>
-			<form method="POST" action="?/offen">
+			<form method="POST" action="?/offen" {@attach sperreBeimSenden()}>
 				<button type="submit" class="btn btn-sekundaer">Wieder als offen markieren</button>
 			</form>
 		{/if}

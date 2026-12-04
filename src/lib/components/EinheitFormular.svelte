@@ -1,14 +1,29 @@
 <script>
 	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
 	// Form to create or edit a unit. Validation happens on the server (see #lib/validation.js);
 	// error messages are shown below the fields, entered values are kept.
 	let { werte, fehler = {}, action, submitText, abbrechenHref = '/trainer' } = $props();
 
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
+
+	// After a validation error, put the focus on the first invalid field, so the user
+	// (and a screen reader) lands directly where something has to be fixed (finding of 30.11.)
+	let formular;
+	$effect(() => {
+		if (hatFehler) formular?.querySelector('[aria-invalid="true"]')?.focus();
+	});
 </script>
 
-<form method="POST" {action} novalidate class="formular">
+<form
+	method="POST"
+	{action}
+	novalidate
+	class="formular"
+	bind:this={formular}
+	{@attach sperreBeimSenden()}
+>
 	{#if hatFehler}
 		<p class="fehler-zusammenfassung" role="alert">
 			Bitte prüfe die markierten Felder ({Object.keys(fehler).length}).

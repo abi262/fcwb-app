@@ -1,6 +1,50 @@
 <script>
 	import '../app.css';
+	import { navigating } from '$app/state';
+
 	let { children } = $props();
 </script>
 
+<!-- Loading state: thin bar at the top while the next page loads (only visible after 150 ms,
+     so fast page changes do not flicker) -->
+{#if navigating.to}
+	<!-- Visual only: screen readers announce the new page title anyway -->
+	<div class="ladebalken" aria-hidden="true"></div>
+{/if}
+
 {@render children()}
+
+<style>
+	.ladebalken {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 10;
+		height: 4px;
+		background: var(--gelb);
+		transform-origin: left;
+		opacity: 0;
+		animation:
+			einblenden 0s linear 150ms forwards,
+			laden 1.5s ease-out 150ms forwards;
+	}
+	@keyframes einblenden {
+		to {
+			opacity: 1;
+		}
+	}
+	@keyframes laden {
+		from {
+			transform: scaleX(0.1);
+		}
+		to {
+			transform: scaleX(0.9);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ladebalken {
+			animation: einblenden 0s linear 150ms forwards;
+		}
+	}
+</style>

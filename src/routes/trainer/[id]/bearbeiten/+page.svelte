@@ -2,6 +2,7 @@
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import EinheitFormular from '#lib/components/EinheitFormular.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 
@@ -34,7 +35,7 @@
 				Das kann nicht rückgängig gemacht werden. Der Status der Einheit geht ebenfalls verloren.
 			</p>
 			<div class="aktionen">
-				<form method="POST" action="?/loeschen">
+				<form method="POST" action="?/loeschen" {@attach sperreBeimSenden('Wird gelöscht …')}>
 					<button type="submit" class="btn btn-gefahr">Ja, endgültig löschen</button>
 				</form>
 				<a class="btn btn-sekundaer" href="?">Abbrechen</a>
