@@ -106,7 +106,10 @@
 		padding-top: 0.5rem;
 	}
 	.fuss a {
-		display: inline-block;
-		padding: 0.6rem;
+		/* touch target at least 44 px high (was about 41 px) */
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.6rem;
 	}
 </style>
