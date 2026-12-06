@@ -146,6 +146,23 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – u. a. Erweiterung vor dem Usability-Test, eigene Aktivität ersetzt eine Einheit, Wochen-Serie mit Pause, Level-Namen/XP-Regeln geprüft?]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy getestet, Diff im PR gelesen, Quellen stichprobenartig geöffnet]_
 
+### 06.12.2026 – Erweiterung «Trainingspläne nach Profil und Position» (README 4.1.2, Phase 1)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal, Websuche und Browser-Fenster.
+- **Mein Auftrag:** Spielerauswahl und Profil, Übungsbibliothek mit Quellen, Planvorlagen über 10 Wochen, automatische Auswahl nach Ort, Niveau und Position, Trainer weist Pläne zu und tauscht Übungen, Gesundheitshinweis; Recherche, Tests, Doku nach Schema, neue Szenarien und SUS für den Usability-Test. Regeln: Issue pro Arbeitspaket, Feature-Branch, kleine Commits, keine neuen Dependencies, Logins mache ich selbst.
+- **Vorgehen:** Plan-Modus. Der Agent fragte mich nach Entscheiden: Phase 1 schlank vor dem Test, Spielerauswahl ohne Passwort, erfundene Rollen-Namen im Seed, zuerst PR #13 mergen, mein Profil für den Seed, Planstart ab Zuweisung. Er legte die Liste der Übungen und Vorlagen zur Freigabe vor. Ich legte die Issues #14–#17 an.
+- **Was die KI gemacht hat:**
+  - Recherche per Websuche (u. a. FIFA 11+, Nordic Hamstring, Copenhagen Adduction, Intervalltraining, Taper, Anforderungen nach Position) in [trainingsplaene-recherche.md](trainingsplaene-recherche.md); Links einzeln geprüft.
+  - 25 Übungen und 2 Vorlagen als JSON, Planungslogik in `src/lib/planung.js`, Spielerauswahl per Cookie, Profil-Formular, zwei Trainer-Seiten, Seed mit vier Beispielspielern, rückwärtskompatibel zur Live-Datenbank.
+  - 23 neue Unit-Tests (jetzt 78), 7 neue E2E-Tests (jetzt 33 × iPhone/Desktop), Screenshots 13–19, README 2/3.4/4.1.2/5, Testplan S11/S12 mit SUS.
+- **Gute Situation:** Die Plan-Einheiten werden erst beim Öffnen der Woche angelegt, mit einem Upsert pro Spieler, Woche und Slot. Dadurch braucht es keinen Hintergrund-Job für den Wochenwechsel, und doppelte Einheiten entstehen auch dann nicht, wenn zwei Seiten gleichzeitig laden.
+- **Schlechte Situation:**
+  - Ein Unit-Test zeigte, dass «Steigerungsläufe» (für mehrere Positionen) als positionsspezifisch galten und dem Flügel immer zuerst vorgeschlagen wurden. Behoben: Je weniger Positionen eine Übung hat, desto spezifischer ist sie.
+  - In der Recherche stand zuerst eine falsche PubMed-Nummer (Harøy 2019) und ein nicht geprüfter FIFA-Link. Beim Nachprüfen gefunden und durch geprüfte Links ersetzt.
+  - E2E-Test: «Mittel» passte auch auf «Mittelfeld». Behoben mit exakter Suche.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Übungsliste/Vorlagen freigegeben, Auswahl ohne Passwort für den Prototyp, was nach dem Test kommt]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Profil und Plan selbst durchgespielt, Quellen geöffnet, Diff im PR gelesen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

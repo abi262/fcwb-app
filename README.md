@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 55 Unit-Tests, 26 E2E-Tests (iPhone + Desktop), Erweiterung «Motivation und eigene Aktivitäten» (Kap. 4.1.1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 06.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -13,7 +13,7 @@
 | GitHub-Repository            | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app)                                                                                                                                                                                                                                                                                                  |
 | Aktuelle App                 | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app)                                                                                                                                                                                                                                                                                                |
 | Getestete Version            | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_                                                                                                                                                                                                                                                                                          |
-| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login mit einem Beispielspieler; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                 |
+| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar)                                                                                                                                                                   |
 | Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0) |
 | Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) · Usability-Testplan: [docs/usability-test.md](docs/usability-test.md) · Lighthouse/A11y: [docs/lighthouse](docs/lighthouse/README.md) · CI: [GitHub Actions](https://github.com/abi262/fcwb-app/actions)                                                      |
 
@@ -63,7 +63,9 @@
   - Spieler finden die heutige Einheit ohne Erklärung und können den Status ohne Hilfe ändern und korrigieren.
   - Ein persönlicher Wochenstand motiviert ohne Ranglisten. (Ursprünglich auch «ohne Punkte»; nach Wünschen der Spieler ergänzt um XP und Level für echte Trainingszeit, siehe Kap. 4.1.1.)
   - Wenige, konkret beschriebene Einheiten pro Woche werden eher gemacht als ein umfangreicher Plan.
-- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (ein Beispielspieler), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen, keine Planung über mehrere Wochen.
+  - Für einen Prototyp mit Beispieldaten genügt eine **Spielerauswahl ohne Passwort** («Wer bist du?», gespeichert in einem Cookie auf dem Gerät). Ein echtes Login wäre für den Einsatz im Verein nötig, ist aber für die Evaluation nicht entscheidend (Kap. 4.1.2).
+  - Ein Plan, der zum Profil passt (Position, Trainingsort, Niveau), wird eher durchgezogen als allgemeine Übungen; der Trainer behält das letzte Wort (Kap. 4.1.2).
+- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (Spielerauswahl ohne Passwort, nur Beispieldaten), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen. Mehrere Wochen gibt es nur über die Trainingspläne (Kap. 4.1.2); von Hand erfasste Einheiten gelten weiterhin für die aktuelle Woche.
 
 ## 3. Vorgehen & Artefakte
 
@@ -119,16 +121,20 @@
 
 - **Informationsarchitektur:**
 
-  | Seite                         | Route                                 | Erreichbar über                                           |
-  | ----------------------------- | ------------------------------------- | --------------------------------------------------------- |
-  | Wochenübersicht (Start)       | `/`                                   | Einstieg, «← Zur Wochenübersicht»                         |
-  | Detail einer Einheit          | `/einheiten/[id]`                     | Antippen einer Einheitskarte                              |
-  | Trainer-Bereich (Liste)       | `/trainer`                            | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht  |
-  | Einheit erfassen              | `/trainer/neu`                        | Button «+ Neue Einheit erfassen»                          |
-  | Einheit bearbeiten            | `/trainer/[id]/bearbeiten`            | Link «Bearbeiten» in der Liste                            |
-  | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite |
-  | Eigene Aktivität (4.1.1)      | `/einheiten/[id]/ersatz`              | Link «Stattdessen etwas anderes gemacht?» auf dem Detail  |
-  | Mein Fortschritt (4.1.1)      | `/fortschritt`                        | Link «Mein Fortschritt und Abzeichen» in der Level-Karte  |
+  | Seite                         | Route                                 | Erreichbar über                                            |
+  | ----------------------------- | ------------------------------------- | ---------------------------------------------------------- |
+  | Wochenübersicht (Start)       | `/`                                   | Einstieg, «← Zur Wochenübersicht»                          |
+  | Detail einer Einheit          | `/einheiten/[id]`                     | Antippen einer Einheitskarte                               |
+  | Trainer-Bereich (Liste)       | `/trainer`                            | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht   |
+  | Einheit erfassen              | `/trainer/neu`                        | Button «+ Neue Einheit erfassen»                           |
+  | Einheit bearbeiten            | `/trainer/[id]/bearbeiten`            | Link «Bearbeiten» in der Liste                             |
+  | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite  |
+  | Eigene Aktivität (4.1.1)      | `/einheiten/[id]/ersatz`              | Link «Stattdessen etwas anderes gemacht?» auf dem Detail   |
+  | Mein Fortschritt (4.1.1)      | `/fortschritt`                        | Link «Mein Fortschritt und Abzeichen» in der Level-Karte   |
+  | Wer bist du? (4.1.2)          | `/wer-bist-du`                        | Automatisch ohne Auswahl; Link «Nicht …? Spieler wechseln» |
+  | Mein Profil (4.1.2)           | `/profil`                             | Automatisch beim ersten Start; Link «Mein Profil»          |
+  | Spieler und Plan (4.1.2)      | `/trainer/spieler/[id]`               | Spielerliste im Trainer-Bereich                            |
+  | Woche anpassen (4.1.2)        | `/trainer/spieler/[id]/woche/[nr]`    | Link «Woche n anpassen» in der Wochenliste des Plans       |
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
 
@@ -154,6 +160,7 @@
   - **Aktionen auf kleinen Handys erreichbar:** Im Selbsttest lag «Als erledigt markieren» auf einem kleinen Bildschirm unterhalb des sichtbaren Bereichs. Die Aktionsleiste auf der Detailseite bleibt deshalb beim Scrollen am unteren Rand sichtbar, und die zwei Buttons stehen nebeneinander. Am Ende der Seite steht sie wie im Mockup direkt unter dem Inhalt. Unten bleibt zudem 64 px frei, weil Netlify im Gratis-Plan allen Besuchenden ein fixes «Powered by Netlify»-Badge unten rechts zeigt, das sich nur mit einem bezahlten Plan ausblenden lässt; so verdeckt es keine Buttons und Links.
   - **Prüfung der Eingaben auf dem Server:** Das Formular hat bewusst `novalidate`: Statt der Browser-Hinweise (je nach Browser unterschiedlich, teils englisch) prüft der Server alle Felder und zeigt einheitliche deutsche Meldungen am Feld. Pflichtfelder sind mit \* markiert, auch die Schritte (mind. 1).
   - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
+  - **Abweichungen für die Trainingspläne (4.1.2), nicht im Mockup:** Vor der Wochenübersicht stehen beim ersten Öffnen die Seiten «Wer bist du?» und «Mein Profil». Die Fokus-Karte zeigt bei einem Plan zusätzlich «Trainingsplan: Woche 4 von 10 · Aufbau». Unten auf der Wochenübersicht stehen neu «Mein Profil» und «Spieler wechseln». Plan-Übungen tragen auf der Detailseite einen Gesundheitshinweis und die Quelle («Basierend auf …»). Farben, Karten, Status und Aktionen bleiben wie im Mockup.
 
 #### 3.4.2. Umsetzung (Technik)
 
@@ -168,11 +175,13 @@
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
 - **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
 
-  | Collection  | Inhalt                                                                                                                                                                    |
-  | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `spieler`   | Name und persönlicher Fokus (Titel, Tipp des Trainers), frühere Wochen (`verlauf`) und Pause-Woche – ein Dokument im Prototyp                                             |
-  | `team`      | Teamziel, Name des Trainers                                                                                                                                               |
-  | `einheiten` | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`/`ersetzt`), optional `ersatz` und `feedback` |
+  | Collection     | Inhalt                                                                                                                                                                                                                                                                                                  |
+  | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `spieler`      | Name und persönlicher Fokus (Titel, Tipp des Trainers), frühere Wochen (`verlauf`), Pause-Woche; seit 4.1.2 mehrere Spieler mit `profil` (Position, Orte, Niveau, Fokus) und `plan` (Vorlage, Startmontag, Anpassungen, Zusatz-Übungen)                                                                 |
+  | `team`         | Teamziel, Name des Trainers                                                                                                                                                                                                                                                                             |
+  | `einheiten`    | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`/`ersetzt`), optional `ersatz` und `feedback`; seit 4.1.2 `spielerId` und bei Plan-Einheiten `woche` (ISO-Woche), `herkunft: 'plan'`, `slot`, `uebungId`, `phase`, `quelle` |
+  | `uebungen`     | 4.1.2: Übungsbibliothek (25 Übungen) mit Kategorie, Positionen, Orten, Mindestniveau, Dauer, Schritten und Quelle; geladen aus [`data/uebungen.json`](data/uebungen.json)                                                                                                                               |
+  | `planvorlagen` | 4.1.2: zwei 10-Wochen-Vorlagen mit Phasen und Slots (Mo/Mi/Fr + Kategorie); geladen aus [`data/planvorlagen.json`](data/planvorlagen.json)                                                                                                                                                              |
 
   Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
 
@@ -186,15 +195,19 @@
 
   ```mermaid
   erDiagram
-    SPIELER { string name  object fokus "titel, tipp"  array verlauf "fruehere Wochen"  bool pauseDieseWoche }
+    SPIELER { string name  object fokus "titel, tipp"  array verlauf "fruehere Wochen"  bool pauseDieseWoche  object profil "position, orte, niveau, fokus"  object plan "vorlageId, start, anpassungen, extras" }
     TEAM { string teamziel  string trainer }
-    EINHEIT { string titel  string wochentag "Mo..So"  int reihenfolge  int dauer  string ort  string material  string ziel  array schritte "1-3"  string hinweis  string status "offen | erledigt | ausgelassen | ersetzt"  object ersatz "art, dauer, notiz"  object feedback "bewertung, kommentar" }
-    SPIELER ||..o{ EINHEIT : "sieht (Prototyp: 1 Spieler)"
+    EINHEIT { ObjectId spielerId  string woche "2026-W49, nur Plan"  string herkunft "plan"  string slot "Mo-0"  string uebungId  string titel  string wochentag "Mo..So"  int reihenfolge  int dauer  string ort  string material  string ziel  array schritte "1-3"  string hinweis  string status "offen | erledigt | ausgelassen | ersetzt"  object ersatz "art, dauer, notiz"  object feedback "bewertung, kommentar" }
+    UEBUNG { string id  string name  string kategorie  array positionen  array orte  string niveau  int dauer  array schritte  object quelle "text, url" }
+    PLANVORLAGE { string id  string name  array fokus  int wochen "10"  array phasen "name, von, bis, maxNiveau, umfang, slots" }
+    SPIELER ||--o{ EINHEIT : "hat"
+    PLANVORLAGE ||--o{ SPIELER : "plan.vorlageId"
+    UEBUNG ||--o{ EINHEIT : "uebungId (Plan-Einheit)"
   ```
 
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut die App bei jedem Push auf `main` automatisch (Einstellungen in [`netlify.toml`](netlify.toml) und [`vite.config.js`](vite.config.js)). Für jeden Pull Request entsteht eine **Deploy Preview** mit eigener Datenbank; reine Doku-Änderungen lösen keinen Build aus (spart Netlify-Credits).
 - **Besondere Entscheidungen:**
-  - Kein Login: Fokus auf die Workflows; ein Beispielspieler genügt für die Evaluation.
+  - Kein Login: Fokus auf die Workflows. Seit 4.1.2 gibt es mehrere Beispielspieler mit Auswahl ohne Passwort (Cookie `fcwb_spieler`).
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
   - **Unit-Tests mit Vitest:** 25 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` Siehe Kap. 4.2.1.
@@ -221,21 +234,23 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 55 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
-| `npm run test:e2e`    | 26 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test`        | 78 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
+| `npm run test:e2e`    | 33 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
 
-**E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
+**E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
 
-| Test-Datei                                           | Abgedeckt                                                                                                                       |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [`erledigt.spec.js`](tests/e2e/erledigt.spec.js)     | Workflow A: öffnen → «Als erledigt markieren» → Wochenstand 1 → 2 → «Rückgängig»; später «Wieder als offen markieren»           |
-| [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)   | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                       |
-| [`trainer.spec.js`](tests/e2e/trainer.spec.js)       | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung |
-| [`navigation.spec.js`](tests/e2e/navigation.spec.js) | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, axe-Barrierefreiheit auf 3 Seiten                       |
-| [`belohnung.spec.js`](tests/e2e/belohnung.spec.js)   | 4.1.1: XP und Levelaufstieg, Rückgängig, Auslassen ohne Abzug, Abzeichen, Pause-Woche, axe auf `/fortschritt`                   |
-| [`ersatz.spec.js`](tests/e2e/ersatz.spec.js)         | 4.1.1: eigene Aktivität eintragen, Obergrenze 90 XP, Rückgängig, Validierung und Fokus, Trainer sieht sie, axe                  |
-| [`feedback.spec.js`](tests/e2e/feedback.spec.js)     | 4.1.1: Feedback mit Validierung, Link aus der Meldung, Trainer sieht es, «wieder offen» entfernt es                             |
+| Test-Datei                                                 | Abgedeckt                                                                                                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`erledigt.spec.js`](tests/e2e/erledigt.spec.js)           | Workflow A: öffnen → «Als erledigt markieren» → Wochenstand 1 → 2 → «Rückgängig»; später «Wieder als offen markieren»                    |
+| [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)         | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                                |
+| [`trainer.spec.js`](tests/e2e/trainer.spec.js)             | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung          |
+| [`navigation.spec.js`](tests/e2e/navigation.spec.js)       | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, axe-Barrierefreiheit auf 3 Seiten                                |
+| [`belohnung.spec.js`](tests/e2e/belohnung.spec.js)         | 4.1.1: XP und Levelaufstieg, Rückgängig, Auslassen ohne Abzug, Abzeichen, Pause-Woche, axe auf `/fortschritt`                            |
+| [`ersatz.spec.js`](tests/e2e/ersatz.spec.js)               | 4.1.1: eigene Aktivität eintragen, Obergrenze 90 XP, Rückgängig, Validierung und Fokus, Trainer sieht sie, axe                           |
+| [`feedback.spec.js`](tests/e2e/feedback.spec.js)           | 4.1.1: Feedback mit Validierung, Link aus der Meldung, Trainer sieht es, «wieder offen» entfernt es                                      |
+| [`profil.spec.js`](tests/e2e/profil.spec.js)               | 4.1.2: «Wer bist du?» → Profil mit Fehlern und Fokus → eigene Woche; Spieler wechseln; axe                                               |
+| [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js) | 4.1.2: Plan zuweisen → Übung tauschen → Spieler erledigt sie (+15 XP); ohne Gym-Abo keine Gym-Übung; Plan entfernen mit Bestätigung; axe |
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
@@ -259,7 +274,7 @@ npm run dev                # http://localhost:5173
 
 ## 4. Erweiterungen [Optional]
 
-Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten. Weiterhin offen (aus Personas und Benchmark): mehrere Spieler mit Trainer-Übersicht, Inhalte nach Position.
+Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten, 4.1.2 Trainingspläne nach Profil und Position (Phase 1). Geplant nach der Evaluation: weitere Planvorlagen und Übungen, Taktik-Tipps pro Position, Wochenrückblick.
 
 ### 4.1 Software-Erweiterungen
 
@@ -309,14 +324,72 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 - **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen die neuen Szenarien S8–S10 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine eigene Aktivität ohne Hilfe eintragen, Feedback finden und Level, Serie und Pause-Woche verstehen. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
 
+#### 4.1.2 Trainingspläne nach Profil und Position
+
+- **Beschreibung & Nutzen:** Bisher plante der Trainer jede Einheit einzeln, und die App kannte nur einen Spieler. Neu gilt:
+  1. **Spielerauswahl und Profil:** Beim ersten Öffnen wählt man seinen Namen («Wer bist du?», ohne Passwort) und füllt ein kurzes Profil aus: Position, Trainingsorte (Mehrfachauswahl: Gym-Abo, Zuhause, Draussen), Niveau und Fokus.
+  2. **Übungsbibliothek:** 25 Übungen in vier Kategorien (Antritt, Ausdauer, Kraft/Rumpf, Verletzungsprävention). Jede hat Positionen, Orte, ein Mindestniveau, Dauer, drei Schritte in eigenen Worten und eine Quelle («Basierend auf …»).
+  3. **Planvorlagen über 10 Wochen:** «Gemischt» und «Antritt und Schnelligkeit», je 3 Einheiten pro Woche (Mo/Mi/Fr) in vier Phasen: Grundlage (W1–3), Aufbau (W4–6), Spezifisch (W7–9), Entlastung (W10, ca. 60 % der Dauer).
+  4. **Automatische Auswahl:** Die App wählt pro Woche passende Übungen nach Ort (keine Gym-Übung ohne Gym-Abo), Niveau und Position. Positionsspezifische Übungen kommen zuerst (z. B. Torwart-Übungen für den Torwart). Die Auswahl wechselt von Woche zu Woche, ohne Zufall.
+  5. **Trainer behält das letzte Wort:** Er weist pro Spieler eine Vorlage zu (die zum Fokus passende ist vorgeschlagen), sieht alle 10 Wochen und kann in jeder Woche eine Übung ersetzen oder an einem freien Tag ergänzen, mit Suche und Filter in der Bibliothek.
+  6. **Gesundheitshinweis** auf dem Profil und bei jeder Plan-Übung: «Allgemeine Empfehlungen, kein Ersatz für Trainer, Physio oder Arzt. Bei Schmerzen oder Verletzung pausieren.»
+
+  Auslöser: Wunsch des Trainers aus Übung 9 nach Übungen nach Position und nach wenig Aufwand (5–10 Min. pro Spieler), Benchmark (foomla: Vorschläge nach Position und Niveau, Kap. 3.1) und die Annahme, dass nicht jeder Spieler ein Gym-Abo hat. Recherche mit Quellen und Regeln für die Bibliothek: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md) (u. a. FIFA 11+, Nordic Hamstring, Copenhagen Adduction, Intervalltraining, Taper).
+
+- **Abgrenzung zum Mindestumfang:** Die Workflows A–C bleiben unverändert. Plan-Einheiten sind normale Einheiten (gleiche Status, XP und Feedback wie in 4.1.1), sie werden nur automatisch erzeugt. Neu sind mehrere Spieler, zwei Spieler-Seiten (`/wer-bist-du`, `/profil`), zwei Trainer-Seiten (`/trainer/spieler/[id]`, `/trainer/spieler/[id]/woche/[nr]`), zwei Collections und eine Planungslogik. Die von Hand erfassten Einheiten (Workflow C) gelten wie bisher für die aktuelle Woche des ersten Spielers. Kein Login und keine Rechte: Jeder kann jeden Spieler wählen und den Trainer-Bereich öffnen (Prototyp mit Beispieldaten).
+
+- **Umsetzung:**
+  - **Planungslogik als reine Funktionen** in [`src/lib/planung.js`](src/lib/planung.js):
+    - `passtZumProfil` und `passendeUebungen` filtern nach Ort, Niveau und Position und sortieren spezifische Übungen nach vorne;
+    - `phaseFuerWoche` und `planWoche` erzeugen die Übungen einer Woche aus Vorlage, Profil, Anpassungen und Zusatz-Übungen;
+    - das Niveau ist pro Phase begrenzt (Grundlage leichter); passt nichts, gibt es Ausweichregeln (Profil-Niveau, dann ohne Position), sonst bleibt der Slot leer und der Trainer sieht einen Hinweis;
+    - in der Entlastungswoche wird die Dauer gekürzt (auf 5 Min. gerundet, mind. 10 Min.);
+    - `isoWoche`, `montagVon`, `planWochenNr` rechnen mit dem heutigen Datum in Europe/Zurich; `vorlageVorschlagen` schlägt die Vorlage zum Fokus vor.
+  - **Einheiten beim Lesen erzeugen:** Öffnet ein Spieler mit Plan die Wochenübersicht, legt [`src/lib/server/spieler.js`](src/lib/server/spieler.js) (`planDieserWoche`) die Einheiten der aktuellen Woche an, falls sie fehlen. Dazu dient `erzeugePlanEinheiten` in [`src/lib/db.js`](src/lib/db.js): ein Upsert pro Spieler, Woche und Slot, deshalb entstehen keine Doppel. Die Vorschau der 10 Wochen im Trainer-Bereich wird nur berechnet, nicht gespeichert.
+  - **Spielerauswahl:** Action `waehlen` in [`wer-bist-du/+page.server.js`](src/routes/wer-bist-du/+page.server.js) setzt das Cookie `fcwb_spieler`. `gewaehlterSpieler()` in `server/spieler.js` leitet ohne Auswahl zu «Wer bist du?» und ohne Profil zu `/profil` weiter.
+  - **Validierung** auf dem Server in [`src/lib/validation.js`](src/lib/validation.js):
+    - `pruefeProfil` (alle Gruppen Pflicht, mind. ein Ort);
+    - `pruefePlanZuweisung` (Vorlage existiert, Start diese oder nächste Woche);
+    - `pruefeUebungWahl` (gültiger Slot oder freier Tag, Übung existiert).
+    - Wie bisher: Fehler pro Gruppe, Fokus aufs erste Fehlerfeld, Eingaben bleiben.
+  - **Routen:**
+    - [`profil`](src/routes/profil/+page.server.js) mit Action `speichern`;
+    - [`trainer/spieler/[id]`](src/routes/trainer/spieler/%5Bid%5D/+page.server.js) mit Actions `planZuweisen` und `planEntfernen` (erst nach Bestätigung `?entfernen=1`);
+    - [`trainer/spieler/[id]/woche/[nr]`](src/routes/trainer/spieler/%5Bid%5D/woche/%5Bnr%5D/+page.server.js) mit Suche als GET-Formular und Action `uebernehmen`.
+    - Eine getauschte Übung ersetzt in der laufenden Woche nur offene Einheiten; erledigte bleiben, wie sie sind.
+  - **Komponenten:** `ProfilFormular` (Radio- und Checkbox-Gruppen mit `role="radiogroup"`/`group` und `aria-invalid`), `Gesundheitshinweis` (mit Quelle), `TrainerEinheit`; `FokusKarte` zeigt die Planwoche.
+  - **Daten und Seed:** [`data/uebungen.json`](data/uebungen.json) und [`data/planvorlagen.json`](data/planvorlagen.json) liegen versioniert im Repo; [`scripts/seed-data.js`](scripts/seed-data.js) lädt sie und legt vier Beispielspieler an:
+    - Abilasan (Flügel, Gym und Zuhause, mit den bisherigen Einheiten);
+    - «Torwart Test» (Plan läuft seit 3 Wochen → Woche 4, Aufbau);
+    - «Stürmer Test» (ohne Profil, zeigt den ersten Start);
+    - «Verteidiger Test» (Profil mit Gym, noch ohne Plan).
+  - **Rückwärtskompatibel:** Einheiten ohne `spielerId` (Live-Datenbank vor dem Update) gehören dem ersten Spieler; Spieler ohne Profil sehen beim nächsten Öffnen das Profil-Formular.
+
+- **Nachweise:**
+  - Tests: 78 Unit-Tests (davon 17 in [`planung.test.js`](src/lib/planung.test.js), dazu neue Fälle in [`validation.test.js`](src/lib/validation.test.js)) und 7 neue E2E-Tests in [`profil.spec.js`](tests/e2e/profil.spec.js) und [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js), inklusive axe-Prüfung der neuen Seiten. Geprüft wird u. a.: keine Gym-Übung ohne Gym-Abo, Torwart-Übungen nur beim Torwart, Entlastungswoche kürzer, keine doppelte Übung in einer Woche, «Woche n von 10» über den Jahreswechsel.
+  - Screenshots (iPhone, automatisch erzeugt mit `tests/e2e/screenshots.spec.js`):
+
+  | Wer bist du?                                                                                                                                                        | Profil beim ersten Start                                                                                                                     | Plan zuweisen                                                                                                                                               |
+  | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/13-wer-bist-du.png" width="220" alt="Liste der Beispielspieler als Buttons mit Hinweis «Prototyp»">                                      | <img src="docs/screenshots/14-profil.png" width="220" alt="Profil-Formular mit Position, Orten, Niveau, Fokus und Gesundheitshinweis">       | <img src="docs/screenshots/15-plan-zuweisen.png" width="220" alt="Trainer-Seite eines Spielers mit Profil und Auswahl der Planvorlage">                     |
+  | Auswahl ohne Passwort; gilt nur auf diesem Gerät.                                                                                                                   | Ein Bildschirm, vier Gruppen; Orte als Mehrfachauswahl.                                                                                      | Die Vorlage zum Fokus ist vorgeschlagen; Start diese oder nächste Woche.                                                                                    |
+  | **Trainingsplan mit 10 Wochen**                                                                                                                                     | **Übung tauschen**                                                                                                                           | **Woche des Spielers**                                                                                                                                      |
+  | <img src="docs/screenshots/16-trainingsplan-wochen.png" width="220" alt="Plan «Antritt und Schnelligkeit»: Woche 1 von 10 mit drei Übungen und Liste aller Wochen"> | <img src="docs/screenshots/17-uebung-tauschen.png" width="220" alt="Woche anpassen: Suche «Nordic», Montag ersetzen durch Nordic Hamstring"> | <img src="docs/screenshots/18-spieler-woche-mit-plan.png" width="220" alt="Wochenübersicht des Torwarts: Woche 4 von 10, Aufbau, drei Übungen für Zuhause"> |
+  | Erfolgsmeldung, aktuelle Woche, alle Wochen mit Phase und Datum.                                                                                                    | Suche in der Bibliothek; Ziel und Übung als Auswahl.                                                                                         | Torwart ohne Gym-Abo: nur Übungen für Zuhause, darunter eine Torwart-Übung.                                                                                 |
+  | **Übung mit Quelle**                                                                                                                                                |                                                                                                                                              |                                                                                                                                                             |
+  | <img src="docs/screenshots/19-uebung-mit-quelle.png" width="220" alt="Detail einer Plan-Übung mit «Basierend auf» und Gesundheitshinweis">                          |                                                                                                                                              |                                                                                                                                                             |
+  | «Basierend auf …» mit Link und Gesundheitshinweis.                                                                                                                  |                                                                                                                                              |                                                                                                                                                             |
+
+- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 55 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 78 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
-- **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js) und [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+- **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
+- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -324,17 +397,17 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** 26 Playwright-Tests (davon 12 für die Erweiterung 4.1.1) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** 33 Playwright-Tests (davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
-- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 - **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
 - **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
-- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
+- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku; für 4.1.2: #14 Spielerauswahl und Profil, #15 automatische Planung und Filter, #16 Doku und Usability-Test, #17 Trainer weist Plan zu und tauscht Übungen). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
 - **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben. Seit 04.12. committet der KI-Agent kleine Schritte mit Issue-Nummer (z. B. `fix: clear messages for empty states … #4`); ich prüfe den Pull Request und merge ihn.
 
 ## 6. KI-Deklaration
@@ -382,6 +455,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Struktur von `db.js`, `env.js` und Form Actions angelehnt an die Kurslösung «Movie Watchlist» (Übung 6, Prototyping ZHAW).
   - Netlify-Konfiguration nach dem Kurs-Tutorial «Deployment auf Netlify» (SW07) und der [SvelteKit-Dokumentation zu adapter-netlify](https://svelte.dev/docs/kit/adapter-netlify).
   - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
+  - Übungsbibliothek und Planvorlagen (4.1.2): Schritte in eigenen Worten, jeweils «basierend auf» der angegebenen Studie oder dem FIFA-11+-Manual; nichts wörtlich übernommen. Quellenliste: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md).
   - Kein Vereinslogo und keine fremden Bilder verwendet; das Favicon ist ein eigenes, einfaches SVG.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
