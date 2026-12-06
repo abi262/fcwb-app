@@ -1,5 +1,119 @@
 import { describe, it, expect } from 'vitest';
-import { pruefeEinheit, pruefeErsatz, pruefeFeedback } from '#lib/validation.js';
+import {
+	pruefeEinheit,
+	pruefeErsatz,
+	pruefeFeedback,
+	pruefePlanZuweisung,
+	pruefeProfil,
+	pruefeUebungWahl
+} from '#lib/validation.js';
+
+// FormData with repeated fields (checkboxes)
+function formularMehrfach(eintraege) {
+	const fd = new FormData();
+	for (const [name, wert] of eintraege) fd.append(name, wert);
+	return fd;
+}
+
+describe('pruefeProfil', () => {
+	it('accepts a complete profile with several places', () => {
+		const result = pruefeProfil(
+			formularMehrfach([
+				['position', 'fluegel'],
+				['orte', 'gym'],
+				['orte', 'zuhause'],
+				['niveau', 'fit'],
+				['fokus', 'gemischt']
+			])
+		);
+		expect(result.gueltig).toBe(true);
+		expect(result.profil).toEqual({
+			position: 'fluegel',
+			orte: ['gym', 'zuhause'],
+			niveau: 'fit',
+			fokus: 'gemischt'
+		});
+	});
+
+	it('requires every field and at least one valid place', () => {
+		const leer = pruefeProfil(new FormData());
+		expect(Object.keys(leer.fehler)).toEqual(['position', 'orte', 'niveau', 'fokus']);
+		const falsch = pruefeProfil(
+			formularMehrfach([
+				['position', 'libero'],
+				['orte', 'mond'],
+				['niveau', 'mittel'],
+				['fokus', 'ausdauer']
+			])
+		);
+		expect(Object.keys(falsch.fehler)).toEqual(['position', 'orte']);
+		expect(falsch.werte.position).toBe('libero');
+	});
+});
+
+describe('pruefePlanZuweisung', () => {
+	const vorlagen = [{ id: 'gemischt' }, { id: 'antritt' }];
+
+	it('accepts a known template starting on a Monday', () => {
+		const fd = formularMehrfach([
+			['vorlageId', 'antritt'],
+			['start', '2026-12-07']
+		]);
+		expect(pruefePlanZuweisung(fd, vorlagen)).toMatchObject({
+			gueltig: true,
+			plan: { vorlageId: 'antritt', start: '2026-12-07', anpassungen: [], extras: [] }
+		});
+	});
+
+	it('rejects unknown templates and start dates that are not a Monday', () => {
+		const fd = formularMehrfach([
+			['vorlageId', 'zauberplan'],
+			['start', '2026-12-08']
+		]);
+		expect(Object.keys(pruefePlanZuweisung(fd, vorlagen).fehler)).toEqual(['vorlageId', 'start']);
+	});
+});
+
+describe('pruefeUebungWahl', () => {
+	const slots = [
+		{ slot: 'Mo-0', extra: false },
+		{ slot: 'extra-Sa-0', extra: true }
+	];
+	const uebungen = [{ id: 'nordic-hamstring' }];
+
+	it('accepts replacing a slot or adding on a weekday', () => {
+		const tauschen = pruefeUebungWahl(
+			formularMehrfach([
+				['ziel', 'Mo-0'],
+				['uebungId', 'nordic-hamstring']
+			]),
+			slots,
+			uebungen
+		);
+		expect(tauschen).toMatchObject({ gueltig: true, istExtra: false });
+		const ergaenzen = pruefeUebungWahl(
+			formularMehrfach([
+				['ziel', 'extra-Do'],
+				['uebungId', 'nordic-hamstring']
+			]),
+			slots,
+			uebungen
+		);
+		expect(ergaenzen).toMatchObject({ gueltig: true, istExtra: true });
+	});
+
+	it('rejects unknown slots, added units as target and unknown exercises', () => {
+		const result = pruefeUebungWahl(
+			formularMehrfach([
+				['ziel', 'extra-Sa-0'],
+				['uebungId', 'gibt-es-nicht']
+			]),
+			slots,
+			uebungen
+		);
+		expect(Object.keys(result.fehler)).toEqual(['ziel', 'uebungId']);
+	});
+});
 
 // Helper: build FormData like the browser does when the form is sent
 function formular(werte) {

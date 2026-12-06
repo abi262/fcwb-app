@@ -27,7 +27,7 @@
 <AppHeader titel="Meine Woche" untertitel={`Hallo ${data.spieler.name}`} />
 
 <main class="inhalt">
-	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} />
+	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan} />
 
 	<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
 
@@ -84,6 +84,8 @@
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
 	<footer class="fuss">
+		<a href="/profil">Mein Profil</a>
+		<a href="/wer-bist-du">Nicht {data.spieler.name}? Spieler wechseln</a>
 		<a href="/trainer">Zum Trainer-Bereich</a>
 	</footer>
 </main>
@@ -114,7 +116,10 @@
 		font-size: 0.95rem;
 	}
 	.fuss {
-		text-align: center;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		column-gap: 0.5rem;
 		font-size: 0.9rem;
 		padding-top: 0.5rem;
 	}

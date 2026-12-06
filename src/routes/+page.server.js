@@ -4,16 +4,16 @@ import { STATUS, naechsteOffeneEinheit } from '#lib/status.js';
 import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
+import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
 
-// Weekly overview (start page of the player)
-export async function load({ url }) {
-	const [spieler, team, einheiten] = await Promise.all([
-		db.getSpieler(),
-		db.getTeam(),
-		db.getEinheiten()
-	]);
+// Weekly overview (start page of the selected player)
+export async function load({ url, cookies }) {
+	const spieler = await gewaehlterSpieler(cookies);
+	// With a training plan, the units of this week are created from the plan first (README 4.1.2)
+	const { woche, plan, fehler } = await planDieserWoche(spieler);
+	const [team, einheiten] = await Promise.all([db.getTeam(), einheitenDerWoche(spieler, woche)]);
 
-	if (!spieler || !team || !einheiten) {
+	if (fehler || !team || !einheiten) {
 		error(
 			503,
 			'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.'
@@ -41,6 +41,7 @@ export async function load({ url }) {
 		einheiten,
 		heute,
 		naechsteId: naechste?._id ?? null,
+		plan,
 		level,
 		serie,
 		xpWoche,
