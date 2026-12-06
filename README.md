@@ -100,7 +100,15 @@
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
-- **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart der Abgabe Übung 10 dargestellt. 🔲 _[Journey Map und Flowchart als Bild in `docs/artefakte/` ablegen und hier einbinden]_
+- **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
+
+  ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
+
+  *User Journey Map (SOLL) aus Übung 9. Punkte und Trophäen aus Schritt 4 wurden später bewusst weggelassen (siehe «Gewählte Variante»).*
+
+  ![Flowchart der Workflows A (erledigen und korrigieren) und B (auslassen) aus Übung 10](docs/artefakte/flowchart.png)
+
+  *Flowchart der Workflows A und B aus Übung 10. Gestrichelte Kästen liegen ausserhalb der App.*
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das klickbare Mockup (Figma, ohne KI-Funktionen) umfasst 6 Screens: Woche/Einheit jeweils im Zustand offen, erledigt und ausgelassen. Es wurde in drei Kurztests mit zwei Personen überarbeitet: Aktionen stehen direkt unter dem Inhalt statt am unteren Rand (Runde 1); ausgelassene Einheiten sind antippbar und lassen sich wieder auf «offen» setzen (Runde 2). 🔲 _[Screenshots der 6 Screens mit kurzer Beschreibung einfügen]_
 
 ### 3.4 Prototype
@@ -263,7 +271,9 @@ npm run dev                # http://localhost:5173
 - **Beschreibung & Nutzen:** 25 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 30.11.2026: «Test Files 3 passed, Tests 21 passed». 🔲 _[Screenshot des Testlaufs einfügen]_
+- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+
+  ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 - **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
