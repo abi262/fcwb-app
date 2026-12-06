@@ -100,7 +100,7 @@
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
-- **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mehrere Spieler wünschten sich ein Belohnungssystem (🔲 _[Details und Zitate]_). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+- **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
 - **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
 
   ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
@@ -270,7 +270,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   2. **Feedback zur Übung:** Nach dem Erledigen optional «zu leicht / passend / zu schwer» plus Kommentar. Der Trainer sieht es pro Einheit im Trainer-Bereich (sein Wunsch aus Übung 9: sehen, wer was gemacht hat).
   3. **Eigene Aktivität statt der geplanten Übung:** Match, privates Turnier, Gym, andere Übung oder Freitext, mit Dauer und Notiz. Die Einheit erhält den Status **«Ersetzt»**, zählt im Wochenstand wie «erledigt» und gibt XP nach Dauer; der Trainer sieht die Aktivität.
 
-  Auslöser: Mehrere Spieler wünschten sich ein Belohnungssystem. 🔲 _[Wer, wie viele, wann, genaue Aussagen – ergänze ich]_ Damit revidiere ich den Entscheid aus Übung 9 (keine Punkte, Kap. 3.3) bewusst und begründet.
+  Auslöser (je eine Rückmeldung pro Teil, keine systematische Befragung):
+  - **Level-System:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben. Apps wie Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark angeschaut.
+  - **Feedback zur Übung:** Maximo gab mir am 04.12.2026 die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre.
+  - **Eigene Aktivität:** eigene Überlegung; ich mache selbst oft etwas allein, um mich fit zu halten (z. B. Wandern), und das soll auch zählen.
+
+  Damit revidiere ich den Entscheid aus Übung 9 (keine Punkte, Kap. 3.3) bewusst und begründet.
 
 - **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
   - Fortschritt und Abzeichen stärken nach der Selbstbestimmungstheorie das Kompetenz- und Autonomieerleben; eine Meta-Analyse zeigt einen kleinen bis mittleren Effekt von Gamification auf Bewegung (g = 0.42).
