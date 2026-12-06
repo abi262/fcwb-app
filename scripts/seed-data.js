@@ -3,7 +3,22 @@
 //  - tests/e2e/fixtures.js (reset of the test database before every E2E test)
 //  - the Netlify deploy previews (own database "fcwbDB_preview")
 
-import { MongoClient } from 'mongodb';
+import { readFileSync } from 'node:fs';
+import { MongoClient, ObjectId } from 'mongodb';
+import { datumInZuerich, montagVon, plusTage } from '../src/lib/planung.js';
+
+// Exercise library and plan templates are versioned in the repo (README 4.1.2)
+const ladeJson = (datei) => JSON.parse(readFileSync(new URL(`../data/${datei}`, import.meta.url)));
+export const uebungen = ladeJson('uebungen.json');
+export const planvorlagen = ladeJson('planvorlagen.json');
+
+// Fixed ids, so that the E2E tests can select a player with a cookie
+export const SPIELER_IDS = {
+	abilasan: '64b000000000000000000001',
+	torwart: '64b000000000000000000002',
+	stuermer: '64b000000000000000000003',
+	verteidiger: '64b000000000000000000004'
+};
 
 // Clean up common copy/paste mistakes: spaces, quotes, angle brackets, a duplicated "DB_URI="
 export function bereinigeUri(wert) {
@@ -34,6 +49,9 @@ export function uriProblem(uri) {
 
 export const spieler = {
 	name: 'Abilasan',
+	// Profile given by the project owner (README 4.1.2); the units below are planned by hand
+	profil: { position: 'fluegel', orte: ['gym', 'zuhause'], niveau: 'fit', fokus: 'gemischt' },
+	plan: null,
 	fokus: {
 		titel: 'Stabilität für Richtungswechsel',
 		tipp: 'Lieber langsam und sauber als schnell – das Knie bleibt über dem Fuss.'
@@ -49,6 +67,61 @@ export const spieler = {
 	],
 	pauseDieseWoche: false
 };
+
+// Invented sample players (no real names in the public repo), one per situation of the demo.
+// heuteIso: today's date, so that the goalkeeper's plan is always in week 4 ("Aufbau").
+export function weitereSpieler(heuteIso = datumInZuerich()) {
+	return [
+		{
+			_id: new ObjectId(SPIELER_IDS.torwart),
+			name: 'Torwart Test',
+			profil: {
+				position: 'torwart',
+				orte: ['zuhause', 'draussen'],
+				niveau: 'mittel',
+				fokus: 'praevention'
+			},
+			plan: {
+				vorlageId: 'gemischt',
+				start: plusTage(montagVon(heuteIso), -21),
+				anpassungen: [],
+				extras: []
+			},
+			fokus: {
+				titel: 'Reaktion und Sprungkraft',
+				tipp: 'Erst die Grundstellung, dann explosiv abdrücken.'
+			},
+			verlauf: [],
+			pauseDieseWoche: false
+		},
+		{
+			_id: new ObjectId(SPIELER_IDS.stuermer),
+			name: 'Stürmer Test',
+			profil: null, // shows the first start with the profile form
+			plan: null,
+			fokus: { titel: 'Antritt in die Tiefe', tipp: 'Kurz täuschen, dann voll starten.' },
+			verlauf: [],
+			pauseDieseWoche: false
+		},
+		{
+			_id: new ObjectId(SPIELER_IDS.verteidiger),
+			name: 'Verteidiger Test',
+			profil: {
+				position: 'verteidigung',
+				orte: ['gym', 'draussen'],
+				niveau: 'mittel',
+				fokus: 'antritt'
+			},
+			plan: null, // the trainer assigns a plan in the demo
+			fokus: {
+				titel: 'Schnell umschalten',
+				tipp: 'Nach dem Ballgewinn sofort den ersten Schritt machen.'
+			},
+			verlauf: [],
+			pauseDieseWoche: false
+		}
+	];
+}
 
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
@@ -117,16 +190,28 @@ export async function seedDatabase(uri, dbName = 'fcwbDB', { spielerName = spiel
 		await client.connect();
 		const db = client.db(dbName);
 
-		await db.collection('spieler').deleteMany({});
-		await db.collection('team').deleteMany({});
-		await db.collection('einheiten').deleteMany({});
+		for (const name of ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen']) {
+			await db.collection(name).deleteMany({});
+		}
 
-		// Copies, so that MongoDB does not add an _id to the shared sample objects
-		await db.collection('spieler').insertOne({ ...structuredClone(spieler), name: spielerName });
-		await db.collection('team').insertOne(structuredClone(team));
+		// Copies, so that MongoDB does not add an _id to the shared sample objects.
+		// The main player comes first: older units without a player belong to the first player.
 		await db
-			.collection('einheiten')
-			.insertMany(einheiten.map((e) => ({ ...structuredClone(e), erstelltAm: new Date() })));
+			.collection('spieler')
+			.insertMany([
+				{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.abilasan), name: spielerName },
+				...weitereSpieler()
+			]);
+		await db.collection('team').insertOne(structuredClone(team));
+		await db.collection('einheiten').insertMany(
+			einheiten.map((e) => ({
+				...structuredClone(e),
+				spielerId: SPIELER_IDS.abilasan,
+				erstelltAm: new Date()
+			}))
+		);
+		await db.collection('uebungen').insertMany(structuredClone(uebungen));
+		await db.collection('planvorlagen').insertMany(structuredClone(planvorlagen));
 
 		return einheiten.length;
 	} finally {

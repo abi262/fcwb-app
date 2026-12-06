@@ -1,0 +1,527 @@
+[
+	{
+		"id": "fifa11-laufteil",
+		"name": "Aufwärmen nach FIFA 11+ (Laufteil)",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["draussen"],
+		"niveau": "einstieg",
+		"dauer": 15,
+		"material": "6 Hütchen oder Markierungen",
+		"ziel": "Körper aufwärmen und Knie sowie Hüfte auf schnelle Bewegungen vorbereiten.",
+		"schritte": [
+			"Zwei Reihen Markierungen im Abstand von etwa 5 Metern aufstellen.",
+			"Locker hin und zurück laufen, dabei Hüfte öffnen und schliessen und seitlich laufen.",
+			"Zum Schluss 2–3 Läufe mit kurzen Richtungswechseln, die Knie bleiben über den Füssen."
+		],
+		"hinweis": "Ruhig beginnen und erst zum Schluss schneller werden.",
+		"quelle": {
+			"text": "FIFA 11+ (Teil 1 und 3, Laufübungen)",
+			"url": "https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf"
+		}
+	},
+	{
+		"id": "balance-landung",
+		"name": "Gleichgewicht und sichere Landung",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "einstieg",
+		"dauer": 15,
+		"material": "Keines",
+		"ziel": "Sicher landen und das Knie stabil halten, damit Sprünge und Zweikämpfe weniger belasten.",
+		"schritte": [
+			"3 × 30 Sekunden auf einem Bein stehen, pro Seite, die Hüfte bleibt waagrecht.",
+			"3 × 6 kleine Sprünge nach vorne, jede Landung weich auf beiden Füssen halten.",
+			"2 × 6 Sprünge von einem Bein auf das andere, Landung 2 Sekunden halten."
+		],
+		"hinweis": "Das Knie zeigt bei der Landung immer in Richtung der Zehen.",
+		"quelle": {
+			"text": "FIFA 11+ (Teil 2, Gleichgewicht und Sprünge)",
+			"url": "https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf"
+		}
+	},
+	{
+		"id": "stabilitaet-richtungswechsel",
+		"name": "Stabilität für Richtungswechsel",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "mittel",
+		"dauer": 15,
+		"material": "Matte",
+		"ziel": "Knie und Hüfte stabilisieren, damit Richtungswechsel sicherer werden.",
+		"schritte": [
+			"2 × 10 einbeinige Kniebeugen pro Seite, langsam nach unten.",
+			"3 × 30 Sekunden Seitstütz pro Seite.",
+			"2 × 8 seitliche Sprünge pro Seite, jede Landung 2 Sekunden halten."
+		],
+		"hinweis": "Lieber langsam und sauber als schnell.",
+		"quelle": {
+			"text": "FIFA 11+ (Teil 2, Kraft und Sprünge)",
+			"url": "https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf"
+		}
+	},
+	{
+		"id": "nordic-hamstring",
+		"name": "Nordic Hamstring",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "mittel",
+		"dauer": 15,
+		"material": "Matte, Partner oder fester Halt für die Fersen (z. B. Sofa)",
+		"ziel": "Die Rückseite der Oberschenkel kräftigen, um Zerrungen beim Sprinten vorzubeugen.",
+		"schritte": [
+			"5 Minuten locker aufwärmen, zum Beispiel mit Hampelmännern.",
+			"Auf die Matte knien, die Fersen werden festgehalten, der Körper bleibt gerade.",
+			"Langsam nach vorne sinken lassen und mit den Händen abfangen, 2–3 × 5 Wiederholungen."
+		],
+		"hinweis": "Nur so weit nach vorne, wie du die Bewegung kontrollieren kannst. Muskelkater am Anfang ist normal.",
+		"quelle": {
+			"text": "van der Horst et al. 2015 (Studie mit Amateurfussballern)",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/25794868/"
+		}
+	},
+	{
+		"id": "copenhagen-adduktion",
+		"name": "Copenhagen-Adduktion (Stufe 1–3)",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "einstieg",
+		"dauer": 15,
+		"material": "Matte, Bank oder Sofa",
+		"ziel": "Die Innenseite der Oberschenkel kräftigen, um Leistenproblemen vorzubeugen.",
+		"schritte": [
+			"Stufe 1: Seitlich liegen und das obere Bein 3 × 10-mal langsam heben.",
+			"Stufe 2: Seitstütz, das Knie des oberen Beins liegt auf der Bank, 3 × 20 Sekunden.",
+			"Stufe 3 (nur ohne Schmerzen): Seitstütz mit dem Fuss auf der Bank, 3 × 20 Sekunden."
+		],
+		"hinweis": "Bei Schmerzen in der Leiste eine Stufe zurück.",
+		"quelle": {
+			"text": "Harøy et al. 2019 (Adduktoren-Programm, cluster-randomisierte Studie)",
+			"url": "https://doi.org/10.1136/bjsports-2017-098937"
+		}
+	},
+	{
+		"id": "sprunggelenk",
+		"name": "Sprunggelenk und Fussgewölbe",
+		"kategorie": "praevention",
+		"positionen": ["alle"],
+		"orte": ["zuhause"],
+		"niveau": "einstieg",
+		"dauer": 15,
+		"material": "Kissen oder gefaltetes Handtuch",
+		"ziel": "Die Füsse und Sprunggelenke stabiler machen, damit du seltener umknickst.",
+		"schritte": [
+			"3 × 15 langsame Zehenstände auf beiden Beinen.",
+			"3 × 30 Sekunden auf einem Bein auf dem Kissen stehen, pro Seite.",
+			"2 × 10 kleine Hüpfer auf einem Bein, ruhig landen."
+		],
+		"hinweis": "Barfuss ist es schwieriger, mit Schuhen leichter.",
+		"quelle": {
+			"text": "FIFA 11+ (Gleichgewicht); Sadigursky et al. 2017",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/"
+		}
+	},
+	{
+		"id": "stuetz-varianten",
+		"name": "Stütz-Varianten für den Rumpf",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "einstieg",
+		"dauer": 15,
+		"material": "Matte",
+		"ziel": "Einen stabilen Rumpf aufbauen, damit Kraft aus den Beinen besser übertragen wird.",
+		"schritte": [
+			"3 × 30 Sekunden Unterarmstütz, Körper gerade wie ein Brett.",
+			"3 × 20 Sekunden Seitstütz pro Seite.",
+			"3 × 10 abwechselnd ein Bein im Stütz anheben."
+		],
+		"hinweis": "Nicht ins Hohlkreuz fallen, lieber kürzer halten.",
+		"quelle": {
+			"text": "FIFA 11+ (Teil 2, Stütz-Übungen)",
+			"url": "https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf"
+		}
+	},
+	{
+		"id": "einbeinkraft-zuhause",
+		"name": "Einbeinige Kraft zuhause",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["alle"],
+		"orte": ["zuhause"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "Stuhl oder Sofa, Matte",
+		"ziel": "Beine und Gesäss kräftigen, ohne Gym, als Grundlage für Antritt und Sprung.",
+		"schritte": [
+			"3 × 8 Ausfallschritte pro Bein mit dem hinteren Fuss auf dem Stuhl.",
+			"3 × 12 Hüftheben auf dem Rücken, oben 2 Sekunden halten.",
+			"2 × 10 einbeiniges Hüftheben pro Seite."
+		],
+		"hinweis": "Langsam nach unten, kräftig nach oben.",
+		"quelle": {
+			"text": "Netzwerk-Meta-Analyse zu Kraft und Sprint im Fussball (JSSM 2025)",
+			"url": "https://jssm.org/jssm-25-405.xml-Fulltext"
+		}
+	},
+	{
+		"id": "kniebeuge-gym",
+		"name": "Kniebeuge und Hüftheben im Gym",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["alle"],
+		"orte": ["gym"],
+		"niveau": "mittel",
+		"dauer": 30,
+		"material": "Langhantel oder Kurzhanteln, Bank",
+		"ziel": "Beinkraft aufbauen, die beim Antritt und im Zweikampf hilft.",
+		"schritte": [
+			"10 Minuten aufwärmen (Velo oder Rudergerät), dann leichte Aufwärmsätze.",
+			"4 × 6 Kniebeugen mit einem Gewicht, das sauber geht.",
+			"3 × 8 Hüftheben mit Gewicht, Schultern auf der Bank."
+		],
+		"hinweis": "Technik vor Gewicht. Frag im Gym nach, wenn du unsicher bist.",
+		"quelle": {
+			"text": "Netzwerk-Meta-Analyse zu Kraft und Sprint im Fussball (JSSM 2025)",
+			"url": "https://jssm.org/jssm-25-405.xml-Fulltext"
+		}
+	},
+	{
+		"id": "ganzkoerper-gym",
+		"name": "Ganzkörperkraft im Gym",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["verteidigung", "mittelfeld", "fluegel", "sturm"],
+		"orte": ["gym"],
+		"niveau": "fit",
+		"dauer": 35,
+		"material": "Kurzhanteln, Kabelzug",
+		"ziel": "Kraft für Zweikämpfe und Sprints im ganzen Körper aufbauen.",
+		"schritte": [
+			"10 Minuten aufwärmen.",
+			"3 × 8 rumänisches Kreuzheben und 3 × 10 Rudern am Kabelzug.",
+			"3 × 8 Ausfallschritte mit Kurzhanteln und 3 × 6 Sprünge auf eine niedrige Box."
+		],
+		"hinweis": "Zwischen den Sätzen 1–2 Minuten Pause.",
+		"quelle": {
+			"text": "JSSM 2025; Thapa et al. 2021 (Kraft und Sprünge kombiniert)",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7862112/"
+		}
+	},
+	{
+		"id": "torwart-rumpf-oberkoerper",
+		"name": "Rumpf und Oberkörper für Torhüter",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["torwart"],
+		"orte": ["zuhause", "gym"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "Matte, eventuell Ball",
+		"ziel": "Rumpf und Schultern stärken, damit Hechten und Abfangen kontrolliert gelingen.",
+		"schritte": [
+			"3 × 10 Liegestütze (auf den Knien ist erlaubt).",
+			"3 × 30 Sekunden Seitstütz pro Seite mit Armkreisen.",
+			"3 × 10 aus der Rückenlage aufsitzen und einen Ball über dem Kopf fangen oder halten."
+		],
+		"hinweis": "Schultern aktiv halten, nicht hängen lassen.",
+		"quelle": {
+			"text": "White et al. 2018 (Übersicht zu Anforderungen an Torhüter)",
+			"url": "https://link.springer.com/10.1007/s40279-018-0977-2"
+		}
+	},
+	{
+		"id": "sprintkraft-gym",
+		"name": "Kraft für den Antritt im Gym",
+		"kategorie": "kraft-rumpf",
+		"positionen": ["verteidigung", "fluegel", "sturm"],
+		"orte": ["gym"],
+		"niveau": "fit",
+		"dauer": 30,
+		"material": "Langhantel, Box",
+		"ziel": "Schnellkraft aufbauen, damit die ersten Meter schneller werden.",
+		"schritte": [
+			"10 Minuten aufwärmen und 2 leichte Sätze Kniebeugen.",
+			"4 × 4 Kniebeugen schwer, danach direkt 3 Sprünge ohne Gewicht.",
+			"3 × 6 Ausfallschritt-Sprünge pro Bein."
+		],
+		"hinweis": "Die Sprünge maximal schnell, aber sauber landen.",
+		"quelle": {
+			"text": "JSSM 2025 (Krafttraining und Antritt)",
+			"url": "https://jssm.org/jssm-25-405.xml-Fulltext"
+		}
+	},
+	{
+		"id": "dauerlauf-locker",
+		"name": "Lockerer Dauerlauf",
+		"kategorie": "ausdauer",
+		"positionen": ["verteidigung", "mittelfeld", "fluegel", "sturm"],
+		"orte": ["draussen"],
+		"niveau": "einstieg",
+		"dauer": 25,
+		"material": "Laufschuhe",
+		"ziel": "Grundlagenausdauer aufbauen, damit du im Spiel länger frisch bleibst.",
+		"schritte": [
+			"5 Minuten locker einlaufen.",
+			"15 Minuten ruhig laufen, du kannst dabei noch sprechen.",
+			"5 Minuten auslaufen und Waden sowie Oberschenkel dehnen."
+		],
+		"hinweis": "Das Tempo ist bewusst ruhig.",
+		"quelle": {
+			"text": "Helgerud et al. 2001 (Ausdauer im Fussball, Grundlage)",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/11689745/"
+		}
+	},
+	{
+		"id": "intervall-4x4",
+		"name": "4 × 4-Minuten-Intervalle",
+		"kategorie": "ausdauer",
+		"positionen": ["verteidigung", "mittelfeld", "fluegel", "sturm"],
+		"orte": ["draussen"],
+		"niveau": "mittel",
+		"dauer": 30,
+		"material": "Laufschuhe, Uhr",
+		"ziel": "Die Ausdauer für viele Sprints und Läufe im Spiel verbessern.",
+		"schritte": [
+			"8 Minuten locker einlaufen.",
+			"4-mal 4 Minuten zügig laufen, so dass Sprechen nur noch in kurzen Sätzen geht.",
+			"Zwischen den Intervallen 3 Minuten locker traben."
+		],
+		"hinweis": "Das letzte Intervall soll gleich schnell sein wie das erste.",
+		"quelle": {
+			"text": "Helgerud et al. 2001 (4 × 4-Minuten-Intervalle)",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/11689745/"
+		}
+	},
+	{
+		"id": "intervall-velo",
+		"name": "Intervalle auf dem Velo",
+		"kategorie": "ausdauer",
+		"positionen": ["alle"],
+		"orte": ["gym"],
+		"niveau": "mittel",
+		"dauer": 25,
+		"material": "Velo-Ergometer",
+		"ziel": "Ausdauer verbessern und die Gelenke schonen.",
+		"schritte": [
+			"5 Minuten locker treten.",
+			"4-mal 3 Minuten kräftig treten, dazwischen 2 Minuten locker.",
+			"3 Minuten locker ausfahren."
+		],
+		"hinweis": "Gut geeignet nach einem harten Spiel oder bei leichten Beschwerden beim Laufen.",
+		"quelle": {
+			"text": "Helgerud et al. 2001 (Prinzip Intervalltraining)",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/11689745/"
+		}
+	},
+	{
+		"id": "zirkel-zuhause",
+		"name": "Kreislauf-Zirkel ohne Laufen",
+		"kategorie": "ausdauer",
+		"positionen": ["alle"],
+		"orte": ["zuhause"],
+		"niveau": "einstieg",
+		"dauer": 20,
+		"material": "Matte",
+		"ziel": "Die Ausdauer trainieren, auch wenn du nicht nach draussen kannst.",
+		"schritte": [
+			"3 Runden mit je 40 Sekunden Belastung und 20 Sekunden Pause.",
+			"Übungen pro Runde: Hampelmann, Bergsteiger, Skipping am Ort, Kniebeugen.",
+			"Nach jeder Runde 1 Minute locker gehen."
+		],
+		"hinweis": "So zügig, dass du ins Schwitzen kommst, aber sauber bleibst.",
+		"quelle": {
+			"text": "Helgerud et al. 2001 (Prinzip Intervalltraining)",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/11689745/"
+		}
+	},
+	{
+		"id": "wiederholte-sprints",
+		"name": "Wiederholte Sprints für Flügel und Aussenverteidiger",
+		"kategorie": "ausdauer",
+		"positionen": ["verteidigung", "fluegel"],
+		"orte": ["draussen"],
+		"niveau": "fit",
+		"dauer": 25,
+		"material": "Laufschuhe, 2 Markierungen",
+		"ziel": "Mehrere intensive Läufe hintereinander schaffen, wie auf der Seite im Spiel.",
+		"schritte": [
+			"10 Minuten einlaufen mit Lauf-ABC.",
+			"2 Serien mit je 6 × 30 Metern zügig, zurück locker gehen (etwa 25 Sekunden).",
+			"Zwischen den Serien 4 Minuten locker traben."
+		],
+		"hinweis": "Wenn die Läufe deutlich langsamer werden, die Serie beenden.",
+		"quelle": {
+			"text": "Laufprofile nach Position (Übersicht 2025); Nicholson et al. 2021",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12418189/"
+		}
+	},
+	{
+		"id": "antritt-10m",
+		"name": "Antritt aus dem Stand",
+		"kategorie": "antritt",
+		"positionen": ["alle"],
+		"orte": ["draussen"],
+		"niveau": "einstieg",
+		"dauer": 20,
+		"material": "4 Hütchen oder Markierungen",
+		"ziel": "Die ersten Meter schneller machen, wichtig für Zweikämpfe und Konter.",
+		"schritte": [
+			"8 Minuten aufwärmen mit Lauf-ABC (Skippings, Anfersen, Seitgalopp).",
+			"6 × 10 Meter Antritt aus dem Stand, zurück gehen.",
+			"4 × 20 Meter Steigerungslauf, dazwischen 1 Minute Pause."
+		],
+		"hinweis": "Volle Pausen machen: Jeder Antritt soll maximal schnell sein.",
+		"quelle": {
+			"text": "Nicholson et al. 2021 (Übersicht zu Sprinttraining)",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8124057/"
+		}
+	},
+	{
+		"id": "steigerungslaeufe",
+		"name": "Steigerungsläufe",
+		"kategorie": "antritt",
+		"positionen": ["verteidigung", "mittelfeld", "fluegel", "sturm"],
+		"orte": ["draussen"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "Laufschuhe",
+		"ziel": "Die Sprinttechnik verbessern und schnell werden, ohne zu verkrampfen.",
+		"schritte": [
+			"8 Minuten einlaufen.",
+			"6 × 40 Meter: langsam beginnen und bis zum Ende fast maximal schnell werden.",
+			"Zurück gehen, vor jedem Lauf ganz erholen."
+		],
+		"hinweis": "Locker bleiben: Schultern unten, Arme schwingen mit.",
+		"quelle": {
+			"text": "Nicholson et al. 2021 (Übersicht zu Sprinttraining)",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8124057/"
+		}
+	},
+	{
+		"id": "antritt-widerstand",
+		"name": "Antritt bergauf oder gegen Widerstand",
+		"kategorie": "antritt",
+		"positionen": ["verteidigung", "fluegel", "sturm"],
+		"orte": ["draussen"],
+		"niveau": "fit",
+		"dauer": 25,
+		"material": "Leichter Hügel oder Partner mit Band",
+		"ziel": "Mehr Kraft in die ersten Schritte bringen.",
+		"schritte": [
+			"10 Minuten aufwärmen mit Lauf-ABC.",
+			"6 × 10–15 Meter bergauf oder gegen leichten Widerstand sprinten.",
+			"Danach 3 × 15 Meter ohne Widerstand, um das Tempo zu übertragen."
+		],
+		"hinweis": "Der Widerstand ist leicht: Der Laufstil soll gleich bleiben.",
+		"quelle": {
+			"text": "Meta-Analyse 2022 zu Sprints mit Widerstand bei Fussballern",
+			"url": "https://pubmed.ncbi.nlm.nih.gov/35510888/"
+		}
+	},
+	{
+		"id": "spruenge-antritt",
+		"name": "Sprünge für den Antritt",
+		"kategorie": "antritt",
+		"positionen": ["alle"],
+		"orte": ["zuhause", "draussen"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "Keines",
+		"ziel": "Schnellkraft verbessern, die beim Antritt und beim Kopfball hilft.",
+		"schritte": [
+			"5 Minuten aufwärmen mit Seilspringen ohne Seil oder Skipping.",
+			"3 × 6 Hocksprünge, kurz am Boden, schnell wieder hoch.",
+			"3 × 5 Weitsprünge aus dem Stand, jede Landung halten."
+		],
+		"hinweis": "Weich landen. Bei Knieschmerzen weglassen.",
+		"quelle": {
+			"text": "Thapa et al. 2021 (Kraft und Sprünge kombiniert)",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7862112/"
+		}
+	},
+	{
+		"id": "antritt-richtungswechsel",
+		"name": "Antritt mit Richtungswechsel (5-10-5)",
+		"kategorie": "antritt",
+		"positionen": ["verteidigung", "mittelfeld", "fluegel", "sturm"],
+		"orte": ["draussen"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "3 Hütchen",
+		"ziel": "Schnell abbremsen und neu antreten, wie beim Ausweichen oder Pressing.",
+		"schritte": [
+			"8 Minuten aufwärmen mit Lauf-ABC.",
+			"3 Hütchen im Abstand von 5 Metern: 5 Meter nach rechts, 10 Meter nach links, 5 Meter zurück zur Mitte.",
+			"6 Durchgänge, abwechselnd zuerst nach links oder rechts, dazwischen 1 Minute Pause."
+		],
+		"hinweis": "Beim Abbremsen tief gehen, das Knie zeigt in Richtung der Zehen.",
+		"quelle": {
+			"text": "Nicholson et al. 2021; Thapa et al. 2021",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8124057/"
+		}
+	},
+	{
+		"id": "torwart-reaktion",
+		"name": "Reaktion und Abdruck für Torhüter",
+		"kategorie": "antritt",
+		"positionen": ["torwart"],
+		"orte": ["zuhause", "draussen"],
+		"niveau": "einstieg",
+		"dauer": 20,
+		"material": "Ball, eventuell Wand",
+		"ziel": "Schneller reagieren und kräftig zur Seite abdrücken.",
+		"schritte": [
+			"5 Minuten aufwärmen mit seitlichen Schritten in der Torwart-Grundstellung.",
+			"3 × 8 schnelle Seitwärtsschritte auf ein Zeichen (Partner, Klatschen oder Ton).",
+			"3 × 6 Ball an die Wand werfen, abprallen lassen und schnell fangen."
+		],
+		"hinweis": "Grundstellung halten: Knie leicht gebeugt, Gewicht auf den Fussballen.",
+		"quelle": {
+			"text": "White et al. 2018 (Übersicht zu Anforderungen an Torhüter)",
+			"url": "https://link.springer.com/10.1007/s40279-018-0977-2"
+		}
+	},
+	{
+		"id": "torwart-sprungkraft",
+		"name": "Sprungkraft für Torhüter",
+		"kategorie": "antritt",
+		"positionen": ["torwart"],
+		"orte": ["zuhause", "gym", "draussen"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "Matte",
+		"ziel": "Höher und weiter abspringen, zum Beispiel für Flanken und Paraden.",
+		"schritte": [
+			"5 Minuten aufwärmen mit Hampelmann und Skipping.",
+			"3 × 6 seitliche Sprünge von einem Bein auf das andere, Landung halten.",
+			"3 × 5 Strecksprünge aus der Hocke, Arme schwingen mit."
+		],
+		"hinweis": "Lieber wenige, dafür maximale Sprünge.",
+		"quelle": {
+			"text": "White et al. 2018 (Übersicht zu Anforderungen an Torhüter)",
+			"url": "https://link.springer.com/10.1007/s40279-018-0977-2"
+		}
+	},
+	{
+		"id": "sturm-tiefe",
+		"name": "Antritt in die Tiefe für Stürmer",
+		"kategorie": "antritt",
+		"positionen": ["sturm", "fluegel"],
+		"orte": ["draussen"],
+		"niveau": "mittel",
+		"dauer": 20,
+		"material": "2 Hütchen",
+		"ziel": "Nach einer Täuschung schnell in den freien Raum starten.",
+		"schritte": [
+			"8 Minuten aufwärmen mit Lauf-ABC.",
+			"6 × kurze Täuschung (zwei Schritte entgegen), dann 15 Meter Antritt in die andere Richtung.",
+			"Zurück gehen, vor jedem Antritt ganz erholen."
+		],
+		"hinweis": "Die Täuschung kurz halten, der Antritt zählt.",
+		"quelle": {
+			"text": "Nicholson et al. 2021 (Übersicht zu Sprinttraining)",
+			"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8124057/"
+		}
+	}
+]
