@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 51 Unit-Tests, 25 E2E-Tests (iPhone + Desktop), Erweiterung «Motivation und eigene Aktivitäten» (Kap. 4.1.1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 55 Unit-Tests, 26 E2E-Tests (iPhone + Desktop), Erweiterung «Motivation und eigene Aktivitäten» (Kap. 4.1.1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -221,8 +221,8 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 51 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
-| `npm run test:e2e`    | 25 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test`        | 55 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
+| `npm run test:e2e`    | 26 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
 
 **E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
@@ -266,7 +266,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 #### 4.1.1 Motivation und eigene Aktivitäten
 
 - **Beschreibung & Nutzen:** Drei zusammenhängende Funktionen, die Spieler länger dranbleiben lassen und dem Trainer mehr Rückmeldung geben:
-  1. **Level-System:** XP für echte Trainingszeit (1 Minute = 1 XP, max. 90 pro Aktivität), sechs Level von «Anpfiff» bis «Rückrunden-ready» mit Fortschrittsbalken, sechs Abzeichen (z. B. «Woche komplett», «Eigene Initiative»), eine **Wochen-Serie** (mind. 2 Einheiten pro Woche) mit **Pause-Woche** bei Verletzung oder Krankheit und eine kurze Feier beim Levelaufstieg.
+  1. **Level-System:** XP für echte Trainingszeit (1 Minute = 1 XP, max. 90 pro Aktivität), sechs Level von «Anpfiff» bis «Rückrunden-ready» mit Fortschrittsbalken, sechs Abzeichen (z. B. «Woche komplett», «Eigene Initiative»), eine **Wochen-Serie** (mind. 2 Einheiten pro Woche) mit **Pause-Woche** bei Verletzung oder Krankheit. Nach jeder erledigten oder ersetzten Einheit zeigt die Level-Karte oben einen Pokal mit dem Bonus («+15 XP für dein Training»), bei einem Levelaufstieg «Wow, du bist aufgestiegen!» und neu erreichte Abzeichen. Die Karte zeigt die Gesamt-XP, die XP dieser Woche und wie viele XP bis zum nächsten Level fehlen.
   2. **Feedback zur Übung:** Nach dem Erledigen optional «zu leicht / passend / zu schwer» plus Kommentar. Der Trainer sieht es pro Einheit im Trainer-Bereich (sein Wunsch aus Übung 9: sehen, wer was gemacht hat).
   3. **Eigene Aktivität statt der geplanten Übung:** Match, privates Turnier, Gym, andere Übung oder Freitext, mit Dauer und Notiz. Die Einheit erhält den Status **«Ersetzt»**, zählt im Wochenstand wie «erledigt» und gibt XP nach Dauer; der Trainer sieht die Aktivität.
 
@@ -286,7 +286,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflows A–C) bleibt unverändert nutzbar. Neu sind ein Status («Ersetzt»), zwei Seiten (`/einheiten/[id]/ersatz`, `/fortschritt`), zwei Formulare mit eigener Validierung und eine Berechnungslogik. Wochenwechsel und mehrere Spieler gibt es weiterhin nicht: Frühere Wochen sind als Beispieldaten im Spieler-Dokument hinterlegt (`verlauf`).
 
 - **Umsetzung:**
-  - **Logik als reine Funktionen** in [`src/lib/belohnung.js`](src/lib/belohnung.js): `xpFuerEinheit`, `levelAus`, `wochenSerie`, `abzeichen`, `levelAufstieg`. Alles wird bei jedem Aufruf aus den Daten berechnet (kein Ereignis-Log), deshalb bleibt «Rückgängig» automatisch konsistent. Die Feier erscheint nur, wenn genau diese Einheit eine Level-Schwelle überschritten hat. So bleibt sie auch nach dem Neuladen ehrlich (Regel «Meldung nur, wenn sie zum Stand passt»).
+  - **Logik als reine Funktionen** in [`src/lib/belohnung.js`](src/lib/belohnung.js): `xpFuerEinheit`, `levelAus`, `wochenSerie`, `abzeichen`, `levelAufstieg`, `belohnungFuer`. Alles wird bei jedem Aufruf aus den Daten berechnet (kein Ereignis-Log), deshalb bleibt «Rückgängig» automatisch konsistent. Aufstieg und neue Abzeichen erscheinen nur, wenn genau diese Einheit sie ausgelöst hat (Stand mit vs. ohne diese Einheit). So bleibt sie auch nach dem Neuladen ehrlich (Regel «Meldung nur, wenn sie zum Stand passt»).
   - **Daten:** Einheiten erhalten optional `ersatz { art, dauer, notiz }` und `feedback { bewertung, kommentar, am }`; der Spieler `verlauf` (frühere Wochen) und `pauseDieseWoche`. Zugriffe in [`src/lib/db.js`](src/lib/db.js) (`setzeErsatz`, `setzeFeedback`, `setzePause`); «Wieder offen» entfernt Ersatz und Feedback.
   - **Validierung** auf dem Server: `pruefeErsatz` und `pruefeFeedback` in [`src/lib/validation.js`](src/lib/validation.js), Fehler pro Feld, Fokus aufs erste Fehlerfeld, Eingaben bleiben erhalten.
   - **Routen:**
@@ -294,11 +294,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - [`einheiten/[id]`](src/routes/einheiten/%5Bid%5D/+page.server.js) mit Action `feedback`;
     - [`fortschritt`](src/routes/fortschritt/+page.server.js) mit Action `pause`;
     - Trainer-Liste mit Ersatz und Feedback.
-  - **Komponenten:** `LevelKarte` (Fortschrittsbalken mit `role="progressbar"`), `ErsatzFormular`, `FeedbackFormular`; `Meldung` mit Feier (Animation nur ohne «Bewegung reduzieren») und Folgelink «Feedback geben».
+  - **Komponenten:** `LevelKarte` (Fortschrittsbalken mit `role="progressbar"`, Pokal mit Bonus und Aufstieg oben in der Karte, damit er ohne Scrollen sichtbar ist; Animation nur ohne «Bewegung reduzieren»), `ErsatzFormular`, `FeedbackFormular`; `Meldung` mit Folgelink «Feedback geben».
   - **Seed:** 235 XP und eine Serie von 2 Wochen. So löst das Erledigen der Mittwochs-Einheit in der Evaluation und im E2E-Test einen Levelaufstieg aus.
 
 - **Nachweise:**
-  - Tests: 51 Unit-Tests (davon 17 in [`belohnung.test.js`](src/lib/belohnung.test.js)) und 11 neue E2E-Tests in [`belohnung.spec.js`](tests/e2e/belohnung.spec.js), [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`feedback.spec.js`](tests/e2e/feedback.spec.js), inklusive axe-Prüfung der neuen Seiten.
+  - Tests: 55 Unit-Tests (davon 21 in [`belohnung.test.js`](src/lib/belohnung.test.js)) und 12 neue E2E-Tests in [`belohnung.spec.js`](tests/e2e/belohnung.spec.js), [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`feedback.spec.js`](tests/e2e/feedback.spec.js), inklusive axe-Prüfung der neuen Seiten.
   - Screenshots (iPhone, automatisch erzeugt):
 
   | Levelaufstieg                                                                                                                         | Mein Fortschritt                                                                                                               | Eigene Aktivität                                                                                                                  |
@@ -313,10 +313,10 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 51 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 55 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js) und [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 51 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -324,10 +324,10 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** 25 Playwright-Tests (davon 11 für die Erweiterung 4.1.1) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** 26 Playwright-Tests (davon 12 für die Erweiterung 4.1.1) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
-- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 50 von 50 E2E-Läufen (25 × iPhone, 25 × Desktop) und 51 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 - **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
 - **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
