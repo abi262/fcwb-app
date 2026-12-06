@@ -2,12 +2,20 @@
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { STATUS, WOCHENTAG_LANG } from '#lib/status.js';
+	import FeedbackFormular from '#lib/components/FeedbackFormular.svelte';
+	import { STATUS, WOCHENTAG_LANG, ersatzText, zaehltAlsErledigt } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 
 	let einheit = $derived(data.einheit);
+	// Feedback form: after an error the entered values, otherwise the saved feedback (can be changed)
+	let feedbackWerte = $derived(
+		form?.feedbackWerte ?? {
+			bewertung: einheit.feedback?.bewertung ?? '',
+			kommentar: einheit.feedback?.kommentar ?? ''
+		}
+	);
 </script>
 
 <svelte:head>
@@ -58,6 +66,27 @@
 		</aside>
 	{/if}
 
+	{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
+		<section class="karte ersatz" aria-labelledby="ersatz-titel">
+			<h2 id="ersatz-titel">Stattdessen gemacht</h2>
+			<p class="ohne-abstand"><strong>{ersatzText(einheit.ersatz)}</strong></p>
+			{#if einheit.ersatz.notiz}
+				<p class="ohne-abstand leise">{einheit.ersatz.notiz}</p>
+			{/if}
+		</section>
+	{/if}
+
+	<!-- Optional feedback for the trainer, only after the unit counts as done (README 4.1.1) -->
+	{#if zaehltAlsErledigt(einheit.status)}
+		{#if data.feedbackGespeichert}
+			<Meldung
+				text={`Danke! Dein Feedback zu «${einheit.titel}» ist beim Trainer.`}
+				schliessenHref={`/einheiten/${einheit._id}`}
+			/>
+		{/if}
+		<FeedbackFormular werte={feedbackWerte} fehler={form?.feedbackFehler ?? {}} />
+	{/if}
+
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />
 	{/if}
@@ -79,10 +108,16 @@
 					{data.istHeute ? 'Heute auslassen' : 'Auslassen'}
 				</button>
 			</form>
+			<!-- Own activity instead of the planned unit (README 4.1.1): navigation only, no status change -->
+			<a class="anders-link" href={`/einheiten/${einheit._id}/ersatz`}>
+				Stattdessen etwas anderes gemacht?
+			</a>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
 					<span aria-hidden="true">✓</span> Als erledigt markiert
+				{:else if einheit.status === STATUS.ERSETZT}
+					<span aria-hidden="true">✓</span> Ersetzt durch eigene Aktivität
 				{:else}
 					<span aria-hidden="true">–</span> Ausgelassen
 				{/if}
@@ -139,9 +174,27 @@
 		font-weight: 600;
 		text-align: center;
 	}
-	.status-info-erledigt {
+	.status-info-erledigt,
+	.status-info-ersetzt {
 		background: var(--gruen-hell);
 		color: var(--gruen);
+	}
+	.ersatz {
+		border-left: 5px solid var(--gruen);
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.ersatz h2 {
+		margin: 0;
+	}
+	.anders-link {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		font-weight: 600;
 	}
 	.status-info-ausgelassen {
 		background: var(--grau-status-hell);

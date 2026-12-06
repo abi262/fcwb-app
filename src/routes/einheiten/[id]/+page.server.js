@@ -1,10 +1,11 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { STATUS } from '#lib/status.js';
+import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 import { heute } from '#lib/server/heute.js';
+import { pruefeFeedback } from '#lib/validation.js';
 
 // Detail page of a unit
-export async function load({ params }) {
+export async function load({ params, url }) {
 	const einheit = await db.getEinheit(params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
@@ -13,7 +14,9 @@ export async function load({ params }) {
 	return {
 		einheit,
 		trainer: team?.trainer ?? 'Trainer',
-		istHeute: einheit.wochentag === heute()
+		istHeute: einheit.wochentag === heute(),
+		// "Thanks" only if the feedback is really saved (the URL alone proves nothing)
+		feedbackGespeichert: url.searchParams.get('meldung') === 'feedback' && Boolean(einheit.feedback)
 	};
 }
 
@@ -36,5 +39,30 @@ async function setzeStatus(id, status, meldung) {
 export const actions = {
 	erledigt: async ({ params }) => setzeStatus(params.id, STATUS.ERLEDIGT, 'erledigt'),
 	auslassen: async ({ params }) => setzeStatus(params.id, STATUS.AUSGELASSEN, 'ausgelassen'),
-	offen: async ({ params }) => setzeStatus(params.id, STATUS.OFFEN, 'offen')
+	offen: async ({ params }) => setzeStatus(params.id, STATUS.OFFEN, 'offen'),
+
+	// Optional feedback on a completed unit (README 4.1.1); does not change the status
+	feedback: async ({ params, request }) => {
+		const { werte, fehler, feedback, gueltig } = pruefeFeedback(await request.formData());
+		if (!gueltig) {
+			return fail(400, { feedbackWerte: werte, feedbackFehler: fehler });
+		}
+		const ok = await db.setzeFeedback(params.id, feedback);
+		if (!ok) {
+			const einheit = await db.getEinheit(params.id);
+			if (!einheit) {
+				error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
+			}
+			// e.g. set back to "offen" in another tab: feedback only for units that count as done
+			const nichtErledigt = !zaehltAlsErledigt(einheit.status);
+			return fail(nichtErledigt ? 409 : 500, {
+				feedbackWerte: werte,
+				feedbackFehler: {},
+				fehler: nichtErledigt
+					? 'Feedback ist nur zu einer erledigten Übung möglich.'
+					: 'Das Feedback konnte nicht gespeichert werden. Bitte versuche es nochmals.'
+			});
+		}
+		redirect(303, `/einheiten/${params.id}?meldung=feedback`);
+	}
 };
