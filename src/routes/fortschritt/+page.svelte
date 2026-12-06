@@ -17,7 +17,7 @@
 <AppHeader titel="Mein Fortschritt" zurueckHref="/" zurueckText="Zur Wochenübersicht" />
 
 <main class="inhalt">
-	<LevelKarte level={data.level} serie={data.serie} mitLink={false} />
+	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} mitLink={false} />
 
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />

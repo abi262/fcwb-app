@@ -128,8 +128,34 @@ export function fortschritt(spieler, einheiten) {
 	const serie = wochenSerie(verlauf, aktuell);
 	return {
 		level: levelAus(gesamtXp(verlauf, einheiten)),
+		xpWoche: aktuell.xp,
 		serie,
 		abzeichen: abzeichen(verlauf, aktuell, serie)
+	};
+}
+
+// Badges that this very unit unlocked (badges with vs. without it)
+export function neueAbzeichen(spieler, einheiten, id) {
+	const einheit = einheiten.find((e) => e._id === id);
+	if (!einheit || !zaehltAlsErledigt(einheit.status)) return [];
+	const ohne = einheiten.map((e) => (e._id === id ? { ...e, status: STATUS.OFFEN } : e));
+	const vorher = new Set(
+		fortschritt(spieler, ohne)
+			.abzeichen.filter((a) => a.erreicht)
+			.map((a) => a.id)
+	);
+	return fortschritt(spieler, einheiten).abzeichen.filter((a) => a.erreicht && !vorher.has(a.id));
+}
+
+// Reward right after completing/replacing a unit: XP for this training, level-up, new badges.
+// returns: { xp, aufstieg, abzeichen } or null (no XP, e.g. skipped or back to "offen")
+export function belohnungFuer(spieler, einheiten, id) {
+	const xp = xpFuerEinheit(einheiten.find((e) => e._id === id));
+	if (!xp) return null;
+	return {
+		xp,
+		aufstieg: levelAufstieg(spieler, einheiten, id),
+		abzeichen: neueAbzeichen(spieler, einheiten, id).map((a) => a.name)
 	};
 }
 

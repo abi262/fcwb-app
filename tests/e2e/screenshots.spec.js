@@ -58,7 +58,7 @@ test('Screenshots der Erweiterung', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('link', { name: /Stabilität für Richtungswechsel/ }).click();
 	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
-	await expect(page.getByRole('status')).toContainText('Level 3 erreicht');
+	await expect(page.getByText('Wow, du bist aufgestiegen!')).toBeVisible();
 	await foto('8-levelaufstieg');
 
 	await page.goto('/fortschritt');

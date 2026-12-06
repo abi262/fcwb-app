@@ -8,16 +8,15 @@
 		rueckgaengigId = null,
 		rueckgaengigAction = '?/rueckgaengig',
 		schliessenHref = null,
-		feier = '', // e.g. "Level 3 erreicht: Im Spiel" (short celebration, README 4.1.1)
 		linkHref = null, // optional follow-up link, e.g. "Feedback geben"
 		linkText = ''
 	} = $props();
 </script>
 
-<!-- Longer messages (celebration, follow-up link): buttons below the text, so it stays readable -->
+<!-- Longer messages (follow-up link): buttons below the text, so it stays readable -->
 <div
 	class="meldung meldung-{typ}"
-	class:gestapelt={feier || linkHref}
+	class:gestapelt={linkHref}
 	role={typ === 'fehler' ? 'alert' : 'status'}
 >
 	<div class="inhalt-meldung">
@@ -29,9 +28,6 @@
 			{/if}
 			{text}
 		</p>
-		{#if feier}
-			<p class="feier"><span aria-hidden="true">🎉</span> {feier}</p>
-		{/if}
 		{#if linkHref}
 			<a class="folgelink" href={linkHref}>{linkText}</a>
 		{/if}
@@ -86,30 +82,6 @@
 	}
 	.gestapelt .aktionen-zeile {
 		justify-content: flex-end;
-	}
-	.feier {
-		margin: 0.4rem 0 0;
-		font-weight: 700;
-		color: var(--gruen);
-	}
-	/* short "pop" only for people who did not ask for reduced motion */
-	@media (prefers-reduced-motion: no-preference) {
-		.feier {
-			animation: pop 0.6s ease-out;
-		}
-	}
-	@keyframes pop {
-		0% {
-			transform: scale(0.85);
-			opacity: 0;
-		}
-		60% {
-			transform: scale(1.06);
-			opacity: 1;
-		}
-		100% {
-			transform: scale(1);
-		}
 	}
 	.folgelink {
 		display: inline-flex;

@@ -3,7 +3,9 @@ import {
 	XP_MAX_PRO_AKTIVITAET,
 	abzeichen,
 	aktuelleWoche,
+	belohnungFuer,
 	fortschritt,
+	neueAbzeichen,
 	gesamtXp,
 	levelAufstieg,
 	levelAus,
@@ -129,7 +131,47 @@ describe('levelAufstieg', () => {
 	});
 });
 
+describe('belohnungFuer', () => {
+	// earlier weeks: 2 of 3 and 3 of 3 (streak 2, "Woche komplett" already earned)
+	const spieler = {
+		verlauf: [
+			{ erledigt: 2, geplant: 3, xp: 40 },
+			{ erledigt: 3, geplant: 3, xp: 30 }
+		]
+	};
+
+	it('shows the XP of this training, the level-up and new badges', () => {
+		const einheiten = [
+			einheit('erledigt', 20, { _id: 'a' }),
+			einheit('erledigt', 15, { _id: 'b' })
+		];
+		const result = belohnungFuer(spieler, einheiten, 'b');
+		expect(result.xp).toBe(15);
+		expect(result.aufstieg).toMatchObject({ nr: 2 }); // 70 + 20 + 15 = 105 XP
+		// the 2nd unit makes the running week count: 3 weeks in a row
+		expect(result.abzeichen).toEqual(['3 Wochen in Serie']);
+	});
+
+	it('does not repeat badges that were already earned', () => {
+		const einheiten = [einheit('erledigt', 5, { _id: 'a' }), einheit('offen', 20, { _id: 'b' })];
+		expect(belohnungFuer(spieler, einheiten, 'a')).toEqual({
+			xp: 5,
+			aufstieg: null,
+			abzeichen: []
+		});
+	});
+
+	it('gives no reward for skipped or open units', () => {
+		expect(belohnungFuer(spieler, [einheit('ausgelassen', 20, { _id: 'a' })], 'a')).toBeNull();
+		expect(neueAbzeichen(spieler, [einheit('offen', 20, { _id: 'a' })], 'a')).toEqual([]);
+	});
+});
+
 describe('fortschritt', () => {
+	it('returns the XP of the current week', () => {
+		expect(fortschritt({ verlauf: [{ xp: 100 }] }, [einheit('erledigt', 30)]).xpWoche).toBe(30);
+	});
+
 	it('combines level, streak and badges', () => {
 		const result = fortschritt({ verlauf: [], pauseDieseWoche: true }, [einheit('erledigt', 30)]);
 		expect(result.level.xp).toBe(30);

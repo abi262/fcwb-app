@@ -31,7 +31,12 @@
 
 	<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
 
-	<LevelKarte level={data.level} serie={data.serie} />
+	<LevelKarte
+		level={data.level}
+		serie={data.serie}
+		xpWoche={data.xpWoche}
+		belohnung={data.belohnung}
+	/>
 
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
@@ -69,7 +74,6 @@
 			text={data.meldung.text}
 			rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
 			schliessenHref="/"
-			feier={data.meldung.feier ?? ''}
 			linkHref={data.meldung.art === 'erledigt' || data.meldung.art === 'ersetzt'
 				? `/einheiten/${data.meldung.einheitId}#feedback`
 				: null}
