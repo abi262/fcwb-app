@@ -104,11 +104,12 @@
 
   ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
 
-  *User Journey Map (SOLL) aus Übung 9. Punkte und Trophäen aus Schritt 4 wurden später bewusst weggelassen (siehe «Gewählte Variante»).*
+  _User Journey Map (SOLL) aus Übung 9. Punkte und Trophäen aus Schritt 4 wurden später bewusst weggelassen (siehe «Gewählte Variante»)._
 
   ![Flowchart der Workflows A (erledigen und korrigieren) und B (auslassen) aus Übung 10](docs/artefakte/flowchart.png)
 
-  *Flowchart der Workflows A und B aus Übung 10. Gestrichelte Kästen liegen ausserhalb der App.*
+  _Flowchart der Workflows A und B aus Übung 10. Gestrichelte Kästen liegen ausserhalb der App._
+
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das klickbare Mockup (Figma, ohne KI-Funktionen) umfasst 6 Screens: Woche/Einheit jeweils im Zustand offen, erledigt und ausgelassen. Es wurde in drei Kurztests mit zwei Personen überarbeitet: Aktionen stehen direkt unter dem Inhalt statt am unteren Rand (Runde 1); ausgelassene Einheiten sind antippbar und lassen sich wieder auf «offen» setzen (Runde 2). 🔲 _[Screenshots der 6 Screens mit kurzer Beschreibung einfügen]_
 
 ### 3.4 Prototype
@@ -148,7 +149,7 @@
   - **Rückmeldungen ehrlich halten:** Eine Meldung aus der Adresse (z. B. nach «Zurück» oder Neuladen) erscheint nur, wenn sie zum aktuellen Status passt. «Ausgelassen» erscheint als neutrale graue Info ohne ✓, und «Stark!» gibt es nur, wenn wirklich alle Einheiten erledigt sind – passend zum Entscheid aus Übung 10, kein Druck und keine Belohnung fürs blosse Abhaken.
   - **Löschen mit Bestätigungsschritt:** Falsch erfasste Einheiten kann der Trainer löschen. Weil das nicht rückgängig zu machen ist, kommt zuerst eine Bestätigungsseite («… wirklich löschen?»), ohne Pop-up und ohne JavaScript. Die Meldung «… wurde gelöscht» erscheint nur nach einer echten Löschung: Die Lösch-Aktion setzt dafür ein Cookie mit 60 Sekunden Laufzeit, das die Trainer-Seite einmal liest und entfernt. Eine von Hand eingetippte Adresse zeigt deshalb keine falsche Meldung (Befund aus meinem Selbsttest vom 30.11.).
   - **Aktionen auf kleinen Handys erreichbar:** Im Selbsttest lag «Als erledigt markieren» auf einem kleinen Bildschirm unterhalb des sichtbaren Bereichs. Die Aktionsleiste auf der Detailseite bleibt deshalb beim Scrollen am unteren Rand sichtbar, und die zwei Buttons stehen nebeneinander. Am Ende der Seite steht sie wie im Mockup direkt unter dem Inhalt. Unten bleibt zudem 64 px frei, weil Netlify im Gratis-Plan allen Besuchenden ein fixes «Powered by Netlify»-Badge unten rechts zeigt, das sich nur mit einem bezahlten Plan ausblenden lässt; so verdeckt es keine Buttons und Links.
-  - **Prüfung der Eingaben auf dem Server:** Das Formular hat bewusst `novalidate`: Statt der Browser-Hinweise (je nach Browser unterschiedlich, teils englisch) prüft der Server alle Felder und zeigt einheitliche deutsche Meldungen am Feld. Pflichtfelder sind mit * markiert, auch die Schritte (mind. 1).
+  - **Prüfung der Eingaben auf dem Server:** Das Formular hat bewusst `novalidate`: Statt der Browser-Hinweise (je nach Browser unterschiedlich, teils englisch) prüft der Server alle Felder und zeigt einheitliche deutsche Meldungen am Feld. Pflichtfelder sind mit \* markiert, auch die Schritte (mind. 1).
   - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
 
 #### 3.4.2. Umsetzung (Technik)
@@ -274,6 +275,7 @@ npm run dev                # http://localhost:5173
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
+
 - **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
