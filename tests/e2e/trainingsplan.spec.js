@@ -36,6 +36,7 @@ test('Trainer weist einen Plan zu, tauscht eine Übung, der Spieler trainiert da
 	// Adapt week 1: replace Monday with the Nordic Hamstring (search in the library)
 	await page.getByRole('link', { name: 'Woche 1 anpassen' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Woche 1 anpassen' })).toBeVisible();
+	await page.waitForLoadState('networkidle'); // WebKit: type only after hydration
 	await page.getByLabel('Suche nach Name oder Ziel').fill('Nordic');
 	await page.getByRole('button', { name: 'Suchen' }).click();
 	await expect(page.getByText('(1 Treffer)')).toBeVisible();
