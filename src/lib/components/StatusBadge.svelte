@@ -26,6 +26,13 @@
 		background: var(--gruen-hell);
 		color: var(--gruen);
 	}
+	/* "Ersetzt" counts like "erledigt": same green, dashed border, text tells the difference */
+	.badge-ersetzt {
+		background: var(--gruen-hell);
+		color: var(--gruen);
+		outline: 1px dashed var(--gruen);
+		outline-offset: -1px;
+	}
 	.badge-ausgelassen {
 		background: var(--grau-status-hell);
 		color: var(--grau-status);
