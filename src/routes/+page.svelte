@@ -4,11 +4,13 @@
 	import Wochenstand from '#lib/components/Wochenstand.svelte';
 	import EinheitKarte from '#lib/components/EinheitKarte.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { STATUS } from '#lib/status.js';
+	import LevelKarte from '#lib/components/LevelKarte.svelte';
+	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
 
-	let anzahlErledigt = $derived(data.einheiten.filter((e) => e.status === STATUS.ERLEDIGT).length);
+	// "Ersetzt" (own activity) counts like "erledigt"; "ausgelassen" never counts
+	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
 	let keineOffen = $derived(
 		data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN)
 	);
@@ -28,6 +30,8 @@
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} />
 
 	<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
+
+	<LevelKarte level={data.level} serie={data.serie} />
 
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
@@ -65,6 +69,11 @@
 			text={data.meldung.text}
 			rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
 			schliessenHref="/"
+			feier={data.meldung.feier ?? ''}
+			linkHref={data.meldung.art === 'erledigt' || data.meldung.art === 'ersetzt'
+				? `/einheiten/${data.meldung.einheitId}#feedback`
+				: null}
+			linkText="Wie war die Übung? Feedback geben"
 		/>
 	{/if}
 

@@ -7,19 +7,35 @@
 		typ = 'erfolg', // "erfolg" | "info" (neutral, e.g. after skipping) | "fehler"
 		rueckgaengigId = null,
 		rueckgaengigAction = '?/rueckgaengig',
-		schliessenHref = null
+		schliessenHref = null,
+		feier = '', // e.g. "Level 3 erreicht: Im Spiel" (short celebration, README 4.1.1)
+		linkHref = null, // optional follow-up link, e.g. "Feedback geben"
+		linkText = ''
 	} = $props();
 </script>
 
-<div class="meldung meldung-{typ}" role={typ === 'fehler' ? 'alert' : 'status'}>
-	<p class="text">
-		{#if typ === 'fehler'}
-			<span aria-hidden="true">⚠️</span>
-		{:else if typ === 'erfolg'}
-			<span aria-hidden="true">✓</span>
+<!-- Longer messages (celebration, follow-up link): buttons below the text, so it stays readable -->
+<div
+	class="meldung meldung-{typ}"
+	class:gestapelt={feier || linkHref}
+	role={typ === 'fehler' ? 'alert' : 'status'}
+>
+	<div class="inhalt-meldung">
+		<p class="text">
+			{#if typ === 'fehler'}
+				<span aria-hidden="true">⚠️</span>
+			{:else if typ === 'erfolg'}
+				<span aria-hidden="true">✓</span>
+			{/if}
+			{text}
+		</p>
+		{#if feier}
+			<p class="feier"><span aria-hidden="true">🎉</span> {feier}</p>
 		{/if}
-		{text}
-	</p>
+		{#if linkHref}
+			<a class="folgelink" href={linkHref}>{linkText}</a>
+		{/if}
+	</div>
 	<div class="aktionen-zeile">
 		{#if rueckgaengigId}
 			<form method="POST" action={rueckgaengigAction} {@attach sperreBeimSenden('Bitte warten …')}>
@@ -58,6 +74,48 @@
 	}
 	.text {
 		margin: 0;
+	}
+	/* the text takes the free width; the buttons stay on the right */
+	.inhalt-meldung {
+		flex: 1;
+		min-width: 0;
+	}
+	.gestapelt {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.gestapelt .aktionen-zeile {
+		justify-content: flex-end;
+	}
+	.feier {
+		margin: 0.4rem 0 0;
+		font-weight: 700;
+		color: var(--gruen);
+	}
+	/* short "pop" only for people who did not ask for reduced motion */
+	@media (prefers-reduced-motion: no-preference) {
+		.feier {
+			animation: pop 0.6s ease-out;
+		}
+	}
+	@keyframes pop {
+		0% {
+			transform: scale(0.85);
+			opacity: 0;
+		}
+		60% {
+			transform: scale(1.06);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+	.folgelink {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
 	}
 	.aktionen-zeile {
 		display: flex;
