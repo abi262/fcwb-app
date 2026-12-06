@@ -1,9 +1,8 @@
 <script>
 	// Level, total XP, progress to the next level and weekly streak (README 4.1.1).
 	// Shows personal progress only: no ranking, no comparison, no loss warning.
-	// belohnung: reward for the unit just completed ({ xp, aufstieg, abzeichen }), shown at the top
-	// of the card so it is visible right after the action without scrolling.
-	let { level, serie, xpWoche = null, belohnung = null, mitLink = true } = $props();
+	// The reward after a completed unit is shown separately (Belohnung.svelte, top of the overview).
+	let { level, serie, xpWoche = null, mitLink = true } = $props();
 
 	let serieText = $derived(
 		serie.wochen === 0
@@ -14,26 +13,13 @@
 </script>
 
 <section class="karte level" aria-labelledby="level-titel">
-	<p class="label-klein">Dein Level</p>
-	<h2 id="level-titel">Level {level.nr} · {level.name}</h2>
-
-	{#if belohnung}
-		<div class="belohnung" class:aufstieg={belohnung.aufstieg}>
-			<span class="pokal" aria-hidden="true">🏆</span>
-			<div>
-				<p class="bonus">+{belohnung.xp} XP für dein Training</p>
-				{#if belohnung.aufstieg}
-					<p class="feier">
-						Wow, du bist aufgestiegen! Jetzt Level {belohnung.aufstieg.nr} «{belohnung.aufstieg
-							.name}»
-					</p>
-				{/if}
-				{#each belohnung.abzeichen as name (name)}
-					<p class="abzeichen">Neues Abzeichen: «{name}»</p>
-				{/each}
-			</div>
+	<div class="kopf">
+		<span class="abzeichen-nr" aria-hidden="true">{level.nr}</span>
+		<div>
+			<p class="label-klein">Dein Level</p>
+			<h2 id="level-titel">Level {level.nr} · {level.name}</h2>
 		</div>
-	{/if}
+	</div>
 
 	{#if level.naechstes}
 		<div
@@ -70,25 +56,46 @@
 
 <style>
 	.level {
-		border-left: 5px solid var(--gelb);
+		border-left: 6px solid var(--gelb);
 		display: flex;
 		flex-direction: column;
-		gap: 0.4rem;
+		gap: var(--abstand-2);
+	}
+	.kopf {
+		display: flex;
+		align-items: center;
+		gap: var(--abstand-3);
+	}
+	.kopf .label-klein {
+		margin: 0;
+	}
+	/* level number as a small yellow badge; dark text on yellow: contrast 10:1 */
+	.abzeichen-nr {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		flex: none;
+		border-radius: var(--radius);
+		background: var(--gelb);
+		color: var(--blau-tief);
+		font-size: 1.25rem;
+		font-weight: 900;
 	}
 	h2 {
 		margin: 0;
 	}
 	.balken {
 		height: 10px;
-		background: var(--rand);
-		border-radius: 999px;
+		background: var(--grau-status-hell);
+		border-radius: var(--radius-rund);
 		overflow: hidden;
 	}
 	.fuellung {
 		height: 100%;
-		background: var(--blau);
-		border-radius: 999px;
-		transition: width 0.3s ease;
+		background: linear-gradient(90deg, var(--blau), var(--blau-dunkel));
+		border-radius: var(--radius-rund);
+		transition: width var(--dauer-mittel) ease;
 	}
 	.zahl,
 	.serie {
@@ -98,65 +105,10 @@
 	.leise {
 		color: var(--text-leise);
 	}
-	.belohnung {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.6rem 0.8rem;
-		background: var(--gruen-hell);
-		border: 1px solid var(--gruen);
-		border-radius: var(--radius);
-	}
-	.belohnung p {
-		margin: 0;
-	}
-	.pokal {
-		font-size: 2rem;
-		line-height: 1;
-	}
-	.bonus {
-		font-weight: 700;
-	}
-	.feier {
-		font-weight: 700;
-		color: var(--gruen);
-	}
-	/* short "pop" only for people who did not ask for reduced motion */
-	@media (prefers-reduced-motion: no-preference) {
-		.pokal {
-			animation: pop 0.6s ease-out;
-		}
-		.aufstieg .pokal {
-			animation:
-				pop 0.6s ease-out,
-				wackeln 0.8s ease-in-out 0.6s;
-		}
-	}
-	@keyframes pop {
-		0% {
-			transform: scale(0.5);
-			opacity: 0;
-		}
-		60% {
-			transform: scale(1.2);
-			opacity: 1;
-		}
-		100% {
-			transform: scale(1);
-		}
-	}
-	@keyframes wackeln {
-		25% {
-			transform: rotate(-12deg);
-		}
-		75% {
-			transform: rotate(12deg);
-		}
-	}
 	.mehr {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-weight: 600;
+		font-weight: 700;
 	}
 </style>

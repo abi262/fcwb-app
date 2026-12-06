@@ -1,7 +1,8 @@
 <script>
 	// Personal focus of the player with a short tip from the trainer (information only, not clickable)
 	// plan: { name, nr, wochen, phase } if the trainer assigned a training plan (README 4.1.2)
-	let { fokus, trainer, plan = null } = $props();
+	// children: optional content below a divider, e.g. the weekly progress (design "Trikot", 4.1.3)
+	let { fokus, trainer, plan = null, children = null } = $props();
 </script>
 
 <section class="karte fokus" aria-labelledby="fokus-titel">
@@ -21,22 +22,36 @@
 	{#if fokus.tipp}
 		<p class="tipp"><strong>Tipp von {trainer}:</strong> {fokus.tipp}</p>
 	{/if}
+	{#if children}
+		<div class="unten">
+			{@render children()}
+		</div>
+	{/if}
 </section>
 
 <style>
-	.fokus {
-		border-left: 5px solid var(--blau);
-	}
 	h2 {
-		font-size: 1.2rem;
+		font-size: var(--schrift-titel);
 		margin: 0;
 	}
 	.tipp {
-		margin: 0.5rem 0 0;
+		margin: var(--abstand-2) 0 0;
+		color: var(--text-leise);
+	}
+	.tipp strong {
+		color: var(--text);
 	}
 	.plan {
-		margin: 0 0 0.5rem;
-		font-weight: 700;
+		margin: 0 0 var(--abstand-2);
+		font-weight: 800;
 		color: var(--blau-dunkel);
+	}
+	.unten {
+		margin-top: var(--abstand-3);
+		padding-top: var(--abstand-3);
+		border-top: 1px solid var(--rand-leicht);
+		display: flex;
+		flex-direction: column;
+		gap: var(--abstand-3);
 	}
 </style>
