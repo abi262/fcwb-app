@@ -1,11 +1,16 @@
 // Feedback messages shown after an action (success messages with optional "Rückgängig")
 // The type of message comes from the URL, e.g. /?meldung=erledigt&id=...
 // (the delete message additionally needs a cookie, see meldungAusUrl)
+import { xpFuerEinheit } from '#lib/belohnung.js';
 
 export function meldungText(art, titel) {
 	switch (art) {
 		case 'erledigt':
 			return `«${titel}» ist als erledigt markiert.`;
+		case 'ersetzt':
+			return `Eingetragen: Deine eigene Aktivität ersetzt «${titel}».`;
+		case 'feedback':
+			return `Danke! Dein Feedback zu «${titel}» ist beim Trainer.`;
 		case 'ausgelassen':
 			return `«${titel}» ist ausgelassen.`;
 		case 'rueckgaengig':
@@ -25,13 +30,14 @@ export function meldungText(art, titel) {
 
 // Only these messages offer "Rückgängig" (undo)
 export function mitRueckgaengig(art) {
-	return art === 'erledigt' || art === 'ausgelassen';
+	return art === 'erledigt' || art === 'ausgelassen' || art === 'ersetzt';
 }
 
 // Status a unit must currently have for a status message to still be true.
 // Messages not listed here (erstellt, gespeichert) do not depend on the status.
 const ERWARTETER_STATUS = {
 	erledigt: 'erledigt',
+	ersetzt: 'ersetzt',
 	ausgelassen: 'ausgelassen',
 	rueckgaengig: 'offen',
 	offen: 'offen'
@@ -59,9 +65,27 @@ export function meldungAusUrl(url, einheiten, geloeschtTitel = null) {
 	if (!einheit) return null;
 	const erwartet = ERWARTETER_STATUS[art];
 	if (erwartet && einheit.status !== erwartet) return null;
-	const text = meldungText(art, einheit.titel);
+	// "Thanks for the feedback" only if there really is feedback on this unit
+	if (art === 'feedback' && !einheit.feedback) return null;
+	let text = meldungText(art, einheit.titel);
 	if (!text) return null;
+	// Informational, not controlling: how much training time was counted (README 4.1.1)
+	const xp = xpFuerEinheit(einheit);
+	if ((art === 'erledigt' || art === 'ersetzt') && xp > 0) text += ` +${xp} XP.`;
 	// Skipping is not an achievement: show it as neutral info, not as green success
 	const typ = art === 'ausgelassen' ? 'info' : 'erfolg';
-	return { text, typ, einheitId: id, rueckgaengig: mitRueckgaengig(art) };
+	return { art, text, typ, einheitId: id, rueckgaengig: mitRueckgaengig(art) };
+}
+
+// Message on the progress page after switching the pause week on or off.
+// Only shown if it matches the saved state (same rule as above).
+export function pauseMeldung(url, pauseDieseWoche) {
+	const art = url.searchParams.get('meldung');
+	if (art === 'pause-an' && pauseDieseWoche) {
+		return 'Pause ist eingetragen. Gute Besserung – deine Serie bleibt stehen.';
+	}
+	if (art === 'pause-aus' && !pauseDieseWoche) {
+		return 'Pause ist beendet. Schön, dass du wieder dabei bist.';
+	}
+	return null;
 }

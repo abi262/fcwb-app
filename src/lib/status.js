@@ -3,7 +3,8 @@
 export const STATUS = {
 	OFFEN: 'offen',
 	ERLEDIGT: 'erledigt',
-	AUSGELASSEN: 'ausgelassen'
+	AUSGELASSEN: 'ausgelassen',
+	ERSETZT: 'ersetzt' // the player did an own activity instead of the planned unit
 };
 
 export const STATUS_WERTE = Object.values(STATUS);
@@ -12,7 +13,37 @@ export const STATUS_WERTE = Object.values(STATUS);
 export const STATUS_LABEL = {
 	offen: 'Offen',
 	erledigt: 'Erledigt',
-	ausgelassen: 'Ausgelassen'
+	ausgelassen: 'Ausgelassen',
+	ersetzt: 'Ersetzt'
+};
+
+// "Ersetzt" counts like "erledigt" in the weekly progress; "ausgelassen" never counts
+export function zaehltAlsErledigt(status) {
+	return status === STATUS.ERLEDIGT || status === STATUS.ERSETZT;
+}
+
+// Kinds of own activities the player can enter instead of the planned unit
+export const ERSATZ_ART_LABEL = {
+	fussball: 'Fussball / Match',
+	turnier: 'Privates Turnier',
+	gym: 'Gym',
+	uebung: 'Andere Übung',
+	andere: 'Etwas anderes'
+};
+
+// Short text of an own activity, e.g. "Gym, 60 Min." (free text for "andere")
+export function ersatzText(ersatz) {
+	if (!ersatz) return '';
+	const art =
+		ersatz.art === 'andere' && ersatz.artText ? ersatz.artText : ERSATZ_ART_LABEL[ersatz.art];
+	return `${art ?? 'Eigene Aktivität'}, ${ersatz.dauer} Min.`;
+}
+
+// Feedback of the player on a completed unit
+export const BEWERTUNG_LABEL = {
+	'zu-leicht': 'Zu leicht',
+	passend: 'Passend',
+	'zu-schwer': 'Zu schwer'
 };
 
 export const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];

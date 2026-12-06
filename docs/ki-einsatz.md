@@ -129,6 +129,23 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Der erste Plan sah vor, `DB_NAME` für Deploy Previews in `netlify.toml` zu setzen. Beim Umsetzen fiel auf, dass Netlify diese Werte nur beim Build kennt, nicht zur Laufzeit der Server-Funktion: Die Preview hätte in die **Live-DB** geschrieben. Lösung: `DB_NAME` wird beim Build fest eingebaut. Das hat der Agent im Build-Output nachgeprüft (`fcwbDB` bzw. `fcwbDB_preview`).
 - **Was ich selbst geprüft habe:** Bei Netlify selbst eingeloggt (Deploy Previews), den Diff in den Pull Requests #7 und #8 auf GitHub gelesen, das grüne Ergebnis der GitHub Actions (CI) gesehen, die Deploy Preview getestet und beide Pull Requests selbst gemergt.
 
+### 06.12.2026 – Erweiterung «Motivation und eigene Aktivitäten» (README 4.1.1)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal und Websuche.
+- **Mein Auftrag:** Level-System (XP, Level, Abzeichen, Wochen-Serie mit Pause), Feedback zur Übung und eigene Aktivität statt der geplanten Übung, begründet mit Nutzerfeedback und Psychologie; Recherche mit Quellen; Tests und Doku.
+- **Vorgehen:** Plan-Modus. Der Agent las `AGENTS.md`, README und Logbuch, fragte mich nach vier Entscheiden (siehe unten), recherchierte per Websuche (Selbstbestimmungstheorie, Overjustification, Dark Patterns, Ranglisten, Statos/LifeUp/Duolingo) und legte einen Plan mit Datenmodell, Regeln und Tests zur Freigabe vor.
+- **Was die KI gemacht hat:**
+  - Recherche zusammengefasst in [motivation-recherche.md](motivation-recherche.md) und daraus Designregeln abgeleitet (XP = Trainingszeit, nie Abzüge, keine Rangliste, Wochen- statt Tages-Serie, Pause-Woche).
+  - Logik als reine Funktionen in `src/lib/belohnung.js` (kein Ereignis-Log, damit «Rückgängig» konsistent bleibt), neuer Status «Ersetzt», zwei Formulare mit Server-Validierung, Fortschrittsseite, Rückmeldungen im Trainer-Bereich.
+  - 26 neue Unit-Tests (jetzt 51) und 11 neue E2E-Tests (jetzt 25 × iPhone/Desktop), Screenshots, README 2/3.3/3.4/4.1.1, Testplan S8–S10.
+- **Gute Situation:** Die Feier beim Levelaufstieg wird aus den Daten berechnet (Level mit vs. ohne die eben erledigte Einheit). Dadurch stimmt sie auch nach dem Neuladen und verschwindet nach «Rückgängig», ohne zusätzlichen Zustand – passend zur Regel aus Übung 10, dass Meldungen zum Stand passen müssen.
+- **Schlechte Situation:**
+  - Der erste E2E-Lauf fand im Trainer-Bereich einen fehlenden Leerschlag («60 Min.– «Notiz»»): Svelte entfernt Leerzeichen am Rand von `{#if}`-Blöcken. Behoben mit einer kleinen Hilfsfunktion.
+  - Auf den ersten Screenshots war die Erfolgsmeldung mit Feier zu schmal und die Feier-Zeile halb durchsichtig (Animation mitten im Ablauf fotografiert). Behoben: Buttons unter den Text, Screenshots mit «Bewegung reduzieren».
+  - Auf `main` lagen Commits mit Verweisen auf «#9»/«#10», die es als Issues noch nicht gab; die neuen Issues erhalten diese Nummern.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – u. a. Erweiterung vor dem Usability-Test, eigene Aktivität ersetzt eine Einheit, Wochen-Serie mit Pause, Level-Namen/XP-Regeln geprüft?]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy getestet, Diff im PR gelesen, Quellen stichprobenartig geöffnet]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

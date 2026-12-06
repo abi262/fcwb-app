@@ -3,6 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS, naechsteOffeneEinheit } from '#lib/status.js';
 import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
+import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
 
 // Weekly overview (start page of the player)
 export async function load({ url }) {
@@ -24,13 +25,27 @@ export async function load({ url }) {
 	const heute = heuteInZuerich();
 	const naechste = naechsteOffeneEinheit(einheiten, heute);
 
+	// Level, streak and badges are computed from the data (README 4.1.1)
+	const { level, serie, xpWoche } = fortschritt(spieler, einheiten);
+	const meldung = meldungAusUrl(url, einheiten);
+	// Reward for the unit just completed/replaced, shown in the level card at the top.
+	// Computed from the data (with vs. without this unit), so it stays true after a reload.
+	const belohnung =
+		meldung && (meldung.art === 'erledigt' || meldung.art === 'ersetzt')
+			? belohnungFuer(spieler, einheiten, meldung.einheitId)
+			: null;
+
 	return {
 		spieler,
 		team,
 		einheiten,
 		heute,
 		naechsteId: naechste?._id ?? null,
-		meldung: meldungAusUrl(url, einheiten)
+		level,
+		serie,
+		xpWoche,
+		belohnung,
+		meldung
 	};
 }
 

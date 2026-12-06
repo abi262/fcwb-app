@@ -79,7 +79,9 @@ async function getTeam() {
   ziel: "...",
   schritte: ["...", "...", "..."],
   hinweis: "...",
-  status: "offen"                  // "offen" | "erledigt" | "ausgelassen"
+  status: "offen",                 // "offen" | "erledigt" | "ausgelassen" | "ersetzt"
+  ersatz: { art: "gym", dauer: 60, notiz: "..." },        // only if "ersetzt"
+  feedback: { bewertung: "passend", kommentar: "...", am } // optional, only if done
 }
 */
 
@@ -148,20 +150,81 @@ async function updateEinheit(id, felder) {
 	}
 }
 
-// Change the status of a unit ("offen", "erledigt" or "ausgelassen")
+// Change the status of a unit ("offen", "erledigt" or "ausgelassen"; "ersetzt" only via setzeErsatz)
+// An own activity is removed with every other status; feedback stays only while the unit counts as done.
 // returns: true if the status was saved, otherwise false
 async function updateStatus(id, status) {
 	const objectId = toObjectId(id);
-	if (!objectId || !STATUS_WERTE.includes(status)) return false;
+	if (!objectId || !STATUS_WERTE.includes(status) || status === STATUS.ERSETZT) return false;
+	const entfernen = status === STATUS.ERLEDIGT ? { ersatz: '' } : { ersatz: '', feedback: '' };
 	try {
 		const result = await db
 			.collection('einheiten')
-			.updateOne({ _id: objectId }, { $set: { status, statusGeaendertAm: new Date() } });
+			.updateOne(
+				{ _id: objectId },
+				{ $set: { status, statusGeaendertAm: new Date() }, $unset: entfernen }
+			);
 		if (result.matchedCount === 0) {
 			console.log('No unit with id ' + id);
 			return false;
 		}
 		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// The player did an own activity instead of the planned unit: status "ersetzt" + details
+// ersatz: { art, artText?, dauer, notiz } (validated with pruefeErsatz)
+// returns: true if saved, otherwise false
+async function setzeErsatz(id, ersatz) {
+	const objectId = toObjectId(id);
+	if (!objectId) return false;
+	try {
+		const result = await db.collection('einheiten').updateOne(
+			{ _id: objectId },
+			{
+				$set: { status: STATUS.ERSETZT, ersatz, statusGeaendertAm: new Date() },
+				$unset: { feedback: '' }
+			}
+		);
+		if (result.matchedCount === 0) console.log('No unit with id ' + id);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// Feedback of the player on a unit that counts as done ("erledigt" or "ersetzt")
+// feedback: { bewertung, kommentar } (validated with pruefeFeedback)
+// returns: true if saved, otherwise false (also if the unit is not done)
+async function setzeFeedback(id, feedback) {
+	const objectId = toObjectId(id);
+	if (!objectId) return false;
+	try {
+		const result = await db
+			.collection('einheiten')
+			.updateOne(
+				{ _id: objectId, status: { $in: [STATUS.ERLEDIGT, STATUS.ERSETZT] } },
+				{ $set: { feedback: { ...feedback, am: new Date() } } }
+			);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// Pause week (injured/ill): the weekly streak pauses instead of breaking
+// returns: true if saved, otherwise false
+async function setzePause(pause) {
+	try {
+		const result = await db
+			.collection('spieler')
+			.updateOne({}, { $set: { pauseDieseWoche: Boolean(pause) } });
+		return result.matchedCount === 1;
 	} catch (error) {
 		console.log(error.message);
 		return false;
@@ -192,5 +255,8 @@ export default {
 	createEinheit,
 	updateEinheit,
 	updateStatus,
+	setzeErsatz,
+	setzeFeedback,
+	setzePause,
 	deleteEinheit
 };

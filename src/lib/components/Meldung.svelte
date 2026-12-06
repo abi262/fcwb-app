@@ -7,19 +7,31 @@
 		typ = 'erfolg', // "erfolg" | "info" (neutral, e.g. after skipping) | "fehler"
 		rueckgaengigId = null,
 		rueckgaengigAction = '?/rueckgaengig',
-		schliessenHref = null
+		schliessenHref = null,
+		linkHref = null, // optional follow-up link, e.g. "Feedback geben"
+		linkText = ''
 	} = $props();
 </script>
 
-<div class="meldung meldung-{typ}" role={typ === 'fehler' ? 'alert' : 'status'}>
-	<p class="text">
-		{#if typ === 'fehler'}
-			<span aria-hidden="true">⚠️</span>
-		{:else if typ === 'erfolg'}
-			<span aria-hidden="true">✓</span>
+<!-- Longer messages (follow-up link): buttons below the text, so it stays readable -->
+<div
+	class="meldung meldung-{typ}"
+	class:gestapelt={linkHref}
+	role={typ === 'fehler' ? 'alert' : 'status'}
+>
+	<div class="inhalt-meldung">
+		<p class="text">
+			{#if typ === 'fehler'}
+				<span aria-hidden="true">⚠️</span>
+			{:else if typ === 'erfolg'}
+				<span aria-hidden="true">✓</span>
+			{/if}
+			{text}
+		</p>
+		{#if linkHref}
+			<a class="folgelink" href={linkHref}>{linkText}</a>
 		{/if}
-		{text}
-	</p>
+	</div>
 	<div class="aktionen-zeile">
 		{#if rueckgaengigId}
 			<form method="POST" action={rueckgaengigAction} {@attach sperreBeimSenden('Bitte warten …')}>
@@ -58,6 +70,24 @@
 	}
 	.text {
 		margin: 0;
+	}
+	/* the text takes the free width; the buttons stay on the right */
+	.inhalt-meldung {
+		flex: 1;
+		min-width: 0;
+	}
+	.gestapelt {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.gestapelt .aktionen-zeile {
+		justify-content: flex-end;
+	}
+	.folgelink {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
 	}
 	.aktionen-zeile {
 		display: flex;

@@ -10,3 +10,6 @@ bun.lockb
 
 # Generated Lighthouse reports
 /docs/lighthouse/*.html
+
+# Local Claude Code settings (machine-specific, ignored by git)
+/.claude/

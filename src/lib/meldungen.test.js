@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { meldungAusUrl } from '#lib/meldungen.js';
+import { meldungAusUrl, pauseMeldung } from '#lib/meldungen.js';
 
 const url = (query) => new URL('https://fcwb-rueckrunde.netlify.app/?' + query);
 
@@ -37,5 +37,32 @@ describe('meldungAusUrl', () => {
 
 	it('ignores a delete message typed into the URL (no cookie)', () => {
 		expect(meldungAusUrl(url('meldung=geloescht&titel=Fake'), [])).toBeNull();
+	});
+});
+
+describe('messages of the extension 4.1.1', () => {
+	const einheiten = [
+		{ _id: '4', titel: 'Sprint', status: 'erledigt', dauer: 20 },
+		{ _id: '5', titel: 'Stabi', status: 'ersetzt', dauer: 15, ersatz: { art: 'gym', dauer: 60 } },
+		{ _id: '6', titel: 'Lauf', status: 'erledigt', dauer: 25, feedback: { bewertung: 'passend' } }
+	];
+
+	it('adds the counted training time as XP (information, not pressure)', () => {
+		expect(meldungAusUrl(url('meldung=erledigt&id=4'), einheiten).text).toContain('+20 XP.');
+		const m = meldungAusUrl(url('meldung=ersetzt&id=5'), einheiten);
+		expect(m.text).toBe('Eingetragen: Deine eigene Aktivität ersetzt «Stabi». +60 XP.');
+		expect(m.rueckgaengig).toBe(true);
+	});
+
+	it('thanks for feedback only if there is feedback', () => {
+		expect(meldungAusUrl(url('meldung=feedback&id=6'), einheiten).text).toContain('Danke!');
+		expect(meldungAusUrl(url('meldung=feedback&id=4'), einheiten)).toBeNull();
+	});
+
+	it('shows the pause message only if it matches the saved state', () => {
+		const p = (q) => new URL('https://fcwb-rueckrunde.netlify.app/fortschritt?' + q);
+		expect(pauseMeldung(p('meldung=pause-an'), true)).toContain('Serie bleibt stehen');
+		expect(pauseMeldung(p('meldung=pause-an'), false)).toBeNull();
+		expect(pauseMeldung(p('meldung=pause-aus'), false)).toContain('Pause ist beendet');
 	});
 });

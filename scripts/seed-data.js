@@ -37,7 +37,17 @@ export const spieler = {
 	fokus: {
 		titel: 'Stabilität für Richtungswechsel',
 		tipp: 'Lieber langsam und sauber als schnell – das Knie bleibt über dem Fuss.'
-	}
+	},
+	// Earlier weeks (the prototype has no automatic week change, see README 3.4.2).
+	// Chosen so that the demo shows a streak of 2 weeks and 235 XP (level 2): completing the
+	// Wednesday unit (15 min.) reaches level 3 "Im Spiel" and a 3-week streak.
+	verlauf: [
+		{ woche: '2026-W46', geplant: 3, erledigt: 3, ersetzt: 0, feedback: 0, xp: 70, pause: false },
+		{ woche: '2026-W47', geplant: 3, erledigt: 1, ersetzt: 0, feedback: 0, xp: 20, pause: false },
+		{ woche: '2026-W48', geplant: 3, erledigt: 3, ersetzt: 0, feedback: 0, xp: 65, pause: false },
+		{ woche: '2026-W49', geplant: 3, erledigt: 2, ersetzt: 0, feedback: 0, xp: 55, pause: false }
+	],
+	pauseDieseWoche: false
 };
 
 export const team = {

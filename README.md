@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 25 Unit-Tests, 14 E2E-Tests (iPhone + Desktop), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 04.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 55 Unit-Tests, 26 E2E-Tests (iPhone + Desktop), Erweiterung «Motivation und eigene Aktivitäten» (Kap. 4.1.1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -61,9 +61,9 @@
   - **Workflow C – Einheit erfassen/bearbeiten (Trainer):** Trainer-Bereich → «Neue Einheit erfassen» bzw. «Bearbeiten» → Formular mit Validierung → zurück zur Liste mit Erfolgsmeldung.
 - **Annahmen [Optional]:**
   - Spieler finden die heutige Einheit ohne Erklärung und können den Status ohne Hilfe ändern und korrigieren.
-  - Ein persönlicher Wochenstand motiviert ohne Punkte oder Ranglisten.
+  - Ein persönlicher Wochenstand motiviert ohne Ranglisten. (Ursprünglich auch «ohne Punkte»; nach Wünschen der Spieler ergänzt um XP und Level für echte Trainingszeit, siehe Kap. 4.1.1.)
   - Wenige, konkret beschriebene Einheiten pro Woche werden eher gemacht als ein umfangreicher Plan.
-- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (ein Beispielspieler), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Punkte/Ranglisten, keine Planung über mehrere Wochen.
+- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (ein Beispielspieler), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen, keine Planung über mehrere Wochen.
 
 ## 3. Vorgehen & Artefakte
 
@@ -100,6 +100,7 @@
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
+- **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
 - **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
 
   ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
@@ -126,6 +127,8 @@
   | Einheit erfassen              | `/trainer/neu`                        | Button «+ Neue Einheit erfassen»                          |
   | Einheit bearbeiten            | `/trainer/[id]/bearbeiten`            | Link «Bearbeiten» in der Liste                            |
   | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite |
+  | Eigene Aktivität (4.1.1)      | `/einheiten/[id]/ersatz`              | Link «Stattdessen etwas anderes gemacht?» auf dem Detail  |
+  | Mein Fortschritt (4.1.1)      | `/fortschritt`                        | Link «Mein Fortschritt und Abzeichen» in der Level-Karte  |
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
 
@@ -165,11 +168,11 @@
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
 - **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
 
-  | Collection  | Inhalt                                                                                                                        |
-  | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-  | `spieler`   | Name und persönlicher Fokus (Titel, Tipp des Trainers) – ein Dokument im Prototyp                                             |
-  | `team`      | Teamziel, Name des Trainers                                                                                                   |
-  | `einheiten` | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`) |
+  | Collection  | Inhalt                                                                                                                                                                    |
+  | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `spieler`   | Name und persönlicher Fokus (Titel, Tipp des Trainers), frühere Wochen (`verlauf`) und Pause-Woche – ein Dokument im Prototyp                                             |
+  | `team`      | Teamziel, Name des Trainers                                                                                                                                               |
+  | `einheiten` | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`/`ersetzt`), optional `ersatz` und `feedback` |
 
   Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
 
@@ -183,9 +186,9 @@
 
   ```mermaid
   erDiagram
-    SPIELER { string name  object fokus "titel, tipp" }
+    SPIELER { string name  object fokus "titel, tipp"  array verlauf "fruehere Wochen"  bool pauseDieseWoche }
     TEAM { string teamziel  string trainer }
-    EINHEIT { string titel  string wochentag "Mo..So"  int reihenfolge  int dauer  string ort  string material  string ziel  array schritte "1-3"  string hinweis  string status "offen | erledigt | ausgelassen" }
+    EINHEIT { string titel  string wochentag "Mo..So"  int reihenfolge  int dauer  string ort  string material  string ziel  array schritte "1-3"  string hinweis  string status "offen | erledigt | ausgelassen | ersetzt"  object ersatz "art, dauer, notiz"  object feedback "bewertung, kommentar" }
     SPIELER ||..o{ EINHEIT : "sieht (Prototyp: 1 Spieler)"
   ```
 
@@ -218,8 +221,8 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 25 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
-| `npm run test:e2e`    | 14 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test`        | 55 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
+| `npm run test:e2e`    | 26 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
 
 **E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
@@ -230,6 +233,9 @@ npm run dev                # http://localhost:5173
 | [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)   | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                       |
 | [`trainer.spec.js`](tests/e2e/trainer.spec.js)       | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung |
 | [`navigation.spec.js`](tests/e2e/navigation.spec.js) | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, axe-Barrierefreiheit auf 3 Seiten                       |
+| [`belohnung.spec.js`](tests/e2e/belohnung.spec.js)   | 4.1.1: XP und Levelaufstieg, Rückgängig, Auslassen ohne Abzug, Abzeichen, Pause-Woche, axe auf `/fortschritt`                   |
+| [`ersatz.spec.js`](tests/e2e/ersatz.spec.js)         | 4.1.1: eigene Aktivität eintragen, Obergrenze 90 XP, Rückgängig, Validierung und Fokus, Trainer sieht sie, axe                  |
+| [`feedback.spec.js`](tests/e2e/feedback.spec.js)     | 4.1.1: Feedback mit Validierung, Link aus der Meldung, Trainer sieht es, «wieder offen» entfernt es                             |
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
@@ -253,26 +259,64 @@ npm run dev                # http://localhost:5173
 
 ## 4. Erweiterungen [Optional]
 
-🔲 Wird bis zur finalen Abgabe nach dem vorgegebenen Schema ergänzt (erst wenn der Mindestumfang stabil läuft und getestet ist). Geplant und freigegeben (abgeleitet aus Personas und Benchmark): Ersatz-Einheit bei Verletzung, mehrere Spieler mit Trainer-Übersicht, Inhalte nach Position.
+Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten. Weiterhin offen (aus Personas und Benchmark): mehrere Spieler mit Trainer-Übersicht, Inhalte nach Position.
 
 ### 4.1 Software-Erweiterungen
 
-#### 4.1.1 [Titel der Erweiterung]
+#### 4.1.1 Motivation und eigene Aktivitäten
 
-- **Beschreibung & Nutzen:** 🔲
-- **Abgrenzung zum Mindestumfang:** 🔲
-- **Umsetzung:** 🔲
-- **Nachweise:** 🔲
-- **Bezug zur Evaluation:** 🔲
+- **Beschreibung & Nutzen:** Drei zusammenhängende Funktionen, die Spieler länger dranbleiben lassen und dem Trainer mehr Rückmeldung geben:
+  1. **Level-System:** XP für echte Trainingszeit (1 Minute = 1 XP, max. 90 pro Aktivität), sechs Level von «Anpfiff» bis «Rückrunden-ready» mit Fortschrittsbalken, sechs Abzeichen (z. B. «Woche komplett», «Eigene Initiative»), eine **Wochen-Serie** (mind. 2 Einheiten pro Woche) mit **Pause-Woche** bei Verletzung oder Krankheit. Nach jeder erledigten oder ersetzten Einheit zeigt die Level-Karte oben einen Pokal mit dem Bonus («+15 XP für dein Training»), bei einem Levelaufstieg «Wow, du bist aufgestiegen!» und neu erreichte Abzeichen. Die Karte zeigt die Gesamt-XP, die XP dieser Woche und wie viele XP bis zum nächsten Level fehlen.
+  2. **Feedback zur Übung:** Nach dem Erledigen optional «zu leicht / passend / zu schwer» plus Kommentar. Der Trainer sieht es pro Einheit im Trainer-Bereich (sein Wunsch aus Übung 9: sehen, wer was gemacht hat).
+  3. **Eigene Aktivität statt der geplanten Übung:** Match, privates Turnier, Gym, andere Übung oder Freitext, mit Dauer und Notiz. Die Einheit erhält den Status **«Ersetzt»**, zählt im Wochenstand wie «erledigt» und gibt XP nach Dauer; der Trainer sieht die Aktivität.
+
+  Auslöser (je eine Rückmeldung pro Teil, keine systematische Befragung):
+  - **Level-System:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben. Apps wie Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark angeschaut.
+  - **Feedback zur Übung:** Maximo gab mir am 04.12.2026 die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre.
+  - **Eigene Aktivität:** eigene Überlegung; ich mache selbst oft etwas allein, um mich fit zu halten (z. B. Wandern), und das soll auch zählen.
+
+  Damit revidiere ich den Entscheid aus Übung 9 (keine Punkte, Kap. 3.3) bewusst und begründet.
+
+- **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
+  - Fortschritt und Abzeichen stärken nach der Selbstbestimmungstheorie das Kompetenz- und Autonomieerleben; eine Meta-Analyse zeigt einen kleinen bis mittleren Effekt von Gamification auf Bewegung (g = 0.42).
+  - Belohnungen fürs blosse Mitmachen können die freiwillige Motivation senken (Overjustification-Effekt). Deshalb gibt es XP nur für Trainingszeit, nicht fürs Öffnen oder Abhaken an sich, und die Meldungen informieren («+15 XP») statt zu fordern.
+  - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an.
+  - «Ausgelassen» bleibt neutral: 0 XP, kein Abzug, kein Lob (Regel aus Übung 10).
+
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflows A–C) bleibt unverändert nutzbar. Neu sind ein Status («Ersetzt»), zwei Seiten (`/einheiten/[id]/ersatz`, `/fortschritt`), zwei Formulare mit eigener Validierung und eine Berechnungslogik. Wochenwechsel und mehrere Spieler gibt es weiterhin nicht: Frühere Wochen sind als Beispieldaten im Spieler-Dokument hinterlegt (`verlauf`).
+
+- **Umsetzung:**
+  - **Logik als reine Funktionen** in [`src/lib/belohnung.js`](src/lib/belohnung.js): `xpFuerEinheit`, `levelAus`, `wochenSerie`, `abzeichen`, `levelAufstieg`, `belohnungFuer`. Alles wird bei jedem Aufruf aus den Daten berechnet (kein Ereignis-Log), deshalb bleibt «Rückgängig» automatisch konsistent. Aufstieg und neue Abzeichen erscheinen nur, wenn genau diese Einheit sie ausgelöst hat (Stand mit vs. ohne diese Einheit). So bleibt sie auch nach dem Neuladen ehrlich (Regel «Meldung nur, wenn sie zum Stand passt»).
+  - **Daten:** Einheiten erhalten optional `ersatz { art, dauer, notiz }` und `feedback { bewertung, kommentar, am }`; der Spieler `verlauf` (frühere Wochen) und `pauseDieseWoche`. Zugriffe in [`src/lib/db.js`](src/lib/db.js) (`setzeErsatz`, `setzeFeedback`, `setzePause`); «Wieder offen» entfernt Ersatz und Feedback.
+  - **Validierung** auf dem Server: `pruefeErsatz` und `pruefeFeedback` in [`src/lib/validation.js`](src/lib/validation.js), Fehler pro Feld, Fokus aufs erste Fehlerfeld, Eingaben bleiben erhalten.
+  - **Routen:**
+    - [`einheiten/[id]/ersatz`](src/routes/einheiten/%5Bid%5D/ersatz/+page.server.js) mit Action `ersetzen`;
+    - [`einheiten/[id]`](src/routes/einheiten/%5Bid%5D/+page.server.js) mit Action `feedback`;
+    - [`fortschritt`](src/routes/fortschritt/+page.server.js) mit Action `pause`;
+    - Trainer-Liste mit Ersatz und Feedback.
+  - **Komponenten:** `LevelKarte` (Fortschrittsbalken mit `role="progressbar"`, Pokal mit Bonus und Aufstieg oben in der Karte, damit er ohne Scrollen sichtbar ist; Animation nur ohne «Bewegung reduzieren»), `ErsatzFormular`, `FeedbackFormular`; `Meldung` mit Folgelink «Feedback geben».
+  - **Seed:** 235 XP und eine Serie von 2 Wochen. So löst das Erledigen der Mittwochs-Einheit in der Evaluation und im E2E-Test einen Levelaufstieg aus.
+
+- **Nachweise:**
+  - Tests: 55 Unit-Tests (davon 21 in [`belohnung.test.js`](src/lib/belohnung.test.js)) und 12 neue E2E-Tests in [`belohnung.spec.js`](tests/e2e/belohnung.spec.js), [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`feedback.spec.js`](tests/e2e/feedback.spec.js), inklusive axe-Prüfung der neuen Seiten.
+  - Screenshots (iPhone, automatisch erzeugt):
+
+  | Levelaufstieg                                                                                                                         | Mein Fortschritt                                                                                                               | Eigene Aktivität                                                                                                                  |
+  | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/8-levelaufstieg.png" width="220" alt="Wochenübersicht nach dem Erledigen: Meldung mit +15 XP und Level 3"> | <img src="docs/screenshots/9-fortschritt.png" width="220" alt="Fortschrittsseite mit Level, Serie, Pause-Woche und Abzeichen"> | <img src="docs/screenshots/10-eigene-aktivitaet.png" width="220" alt="Formular für eine eigene Aktivität mit Gym und 60 Minuten"> |
+  | **Feedback zur Übung**                                                                                                                | **Trainer-Bereich**                                                                                                            |                                                                                                                                   |
+  | <img src="docs/screenshots/11-feedback.png" width="220" alt="Erledigte Einheit mit gesendetem Feedback «Zu schwer»">                  | <img src="docs/screenshots/12-trainer-rueckmeldungen.png" width="220" alt="Trainer-Liste mit Ersatz-Aktivität und Feedback">   |                                                                                                                                   |
+
+- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen die neuen Szenarien S8–S10 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine eigene Aktivität ohne Hilfe eintragen, Feedback finden und Level, Serie und Pause-Woche verstehen. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
 
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 25 automatische Tests prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 55 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
-- **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) und [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+- **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js) und [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
+- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed». Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -280,17 +324,17 @@ npm run dev                # http://localhost:5173
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** 14 Playwright-Tests klicken die drei Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** 26 Playwright-Tests (davon 12 für die Erweiterung 4.1.1) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
-- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 - **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
 - **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
-- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
+- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
 - **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben. Seit 04.12. committet der KI-Agent kleine Schritte mit Issue-Nummer (z. B. `fix: clear messages for empty states … #4`); ich prüfe den Pull Request und merge ihn.
 
 ## 6. KI-Deklaration

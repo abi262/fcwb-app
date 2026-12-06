@@ -3,11 +3,20 @@
 	import Wochenstand from '#lib/components/Wochenstand.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { STATUS, WOCHENTAG_LANG } from '#lib/status.js';
+	import {
+		BEWERTUNG_LABEL,
+		STATUS,
+		WOCHENTAG_LANG,
+		ersatzText,
+		zaehltAlsErledigt
+	} from '#lib/status.js';
 
 	let { data } = $props();
 
-	let anzahlErledigt = $derived(data.einheiten.filter((e) => e.status === STATUS.ERLEDIGT).length);
+	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
+
+	// " – «comment»" with a guaranteed space (whitespace around {#if} blocks gets lost)
+	const mitKommentar = (text) => (text ? ` – «${text}»` : '');
 </script>
 
 <svelte:head>
@@ -50,6 +59,20 @@
 							<span class="leise">
 								{WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag} · {einheit.dauer} Min. · {einheit.ort}
 							</span>
+							<!-- What the player reported (README 4.1.1): own activity and feedback -->
+							{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
+								<span class="rueckmeldung ersatz">
+									<strong>Stattdessen:</strong>
+									{ersatzText(einheit.ersatz)}{mitKommentar(einheit.ersatz.notiz)}
+								</span>
+							{/if}
+							{#if einheit.feedback}
+								<span class="rueckmeldung feedback feedback-{einheit.feedback.bewertung}">
+									<strong>Feedback:</strong>
+									{BEWERTUNG_LABEL[einheit.feedback.bewertung] ??
+										einheit.feedback.bewertung}{mitKommentar(einheit.feedback.kommentar)}
+								</span>
+							{/if}
 						</div>
 						<div class="rechts">
 							<StatusBadge status={einheit.status} />
@@ -89,6 +112,23 @@
 	}
 	.titel {
 		font-weight: 700;
+	}
+	.rueckmeldung {
+		margin-top: 0.35rem;
+		padding: 0.3rem 0.5rem;
+		border-radius: 6px;
+		font-size: 0.9rem;
+	}
+	.ersatz {
+		background: var(--gruen-hell);
+	}
+	/* text says the rating, colour only supports it */
+	.feedback {
+		background: var(--blau-hell);
+	}
+	.feedback-zu-schwer,
+	.feedback-zu-leicht {
+		background: var(--gelb-hell);
 	}
 	.rechts {
 		display: flex;

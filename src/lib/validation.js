@@ -1,4 +1,4 @@
-import { WOCHENTAGE } from '#lib/status.js';
+import { BEWERTUNG_LABEL, ERSATZ_ART_LABEL, WOCHENTAGE } from '#lib/status.js';
 
 // Read a text field from the form and remove spaces at the beginning/end
 function text(formData, name) {
@@ -105,4 +105,60 @@ export function pruefeEinheit(formData) {
 	};
 
 	return { werte, fehler, einheit, gueltig: Object.keys(fehler).length === 0 };
+}
+
+// Own activity instead of the planned unit (README 4.1.1)
+export const LEERER_ERSATZ = { art: '', artText: '', dauer: '', notiz: '' };
+
+// returns: { werte, fehler, ersatz, gueltig } (same pattern as pruefeEinheit)
+export function pruefeErsatz(formData) {
+	const werte = {};
+	for (const feld of Object.keys(LEERER_ERSATZ)) {
+		werte[feld] = text(formData, feld);
+	}
+	const fehler = {};
+
+	if (!Object.hasOwn(ERSATZ_ART_LABEL, werte.art)) {
+		fehler.art = 'Bitte wähle, was du stattdessen gemacht hast.';
+	} else if (werte.art === 'andere') {
+		if (werte.artText.length < 3) {
+			fehler.artText = 'Bitte beschreibe kurz, was du gemacht hast (mind. 3 Zeichen).';
+		} else if (werte.artText.length > 40) {
+			fehler.artText = 'Die Beschreibung darf höchstens 40 Zeichen lang sein.';
+		}
+	}
+
+	const dauer = Number(werte.dauer);
+	if (werte.dauer === '' || !Number.isInteger(dauer) || dauer < 5 || dauer > 300) {
+		fehler.dauer = 'Bitte gib eine ganze Zahl zwischen 5 und 300 Minuten ein.';
+	}
+
+	if (werte.notiz.length > 200) {
+		fehler.notiz = 'Die Notiz darf höchstens 200 Zeichen lang sein.';
+	}
+
+	const ersatz = {
+		art: werte.art,
+		...(werte.art === 'andere' ? { artText: werte.artText } : {}),
+		dauer,
+		notiz: werte.notiz
+	};
+	return { werte, fehler, ersatz, gueltig: Object.keys(fehler).length === 0 };
+}
+
+// Feedback on a completed unit: "zu leicht / passend / zu schwer" + optional comment
+// returns: { werte, fehler, feedback, gueltig }
+export function pruefeFeedback(formData) {
+	const werte = { bewertung: text(formData, 'bewertung'), kommentar: text(formData, 'kommentar') };
+	const fehler = {};
+
+	if (!Object.hasOwn(BEWERTUNG_LABEL, werte.bewertung)) {
+		fehler.bewertung = 'Bitte wähle, wie die Übung für dich war.';
+	}
+	if (werte.kommentar.length > 200) {
+		fehler.kommentar = 'Der Kommentar darf höchstens 200 Zeichen lang sein.';
+	}
+
+	const feedback = { bewertung: werte.bewertung, kommentar: werte.kommentar };
+	return { werte, fehler, feedback, gueltig: Object.keys(fehler).length === 0 };
 }
