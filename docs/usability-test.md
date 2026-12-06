@@ -27,7 +27,7 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
-- [ ] Daten zurücksetzen: `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt)
+- [ ] Daten zurücksetzen: `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen)
 - [ ] Prüfen, welcher Wochentag heute ist: Die gelbe Einheit heisst nur am geplanten Tag «Heute», sonst «Nächste · …» oder «Nachholen · …». Notieren, was die Person sieht.
 - [ ] App-Link offen, Bildschirmaufnahme/Notizen bereit, Einverständnis zur Notiz von Zitaten eingeholt
 - [ ] Niemand sonst nutzt die App während des Tests (ohne Login teilen sich alle dieselben Daten)
@@ -49,6 +49,9 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 | S5                             | «Wie viel hast du diese Woche schon geschafft? Zählt die ausgelassene Übung dazu?»                   | Wochenstand lesen                                                   | Nennt «x von 3» und sagt, dass «ausgelassen» nicht zählt                   |
 | S6                             | «Du willst die ausgelassene Übung morgen doch noch machen. Sorge dafür, dass sie wieder ansteht.»    | Karte antippen → «Wieder als offen markieren»                       | Status wieder «Offen»                                                      |
 | S7 _(optional, Trainer-Sicht)_ | «Stell dir vor, du bist der Trainer und willst für Samstag eine kurze Koordinationsübung eintragen.» | Trainer-Bereich → Neue Einheit → Formular                           | Einheit gespeichert; Fehlermeldungen verstanden                            |
+| S8 _(Erweiterung)_             | «Am Freitag warst du statt der geplanten Übung zwei Stunden an einem Turnier. Halte das fest.»       | Einheit Freitag → eigene Aktivität → Formular                       | Status «Ersetzt», Wochenstand steigt; erklärt, warum es nur 90 XP gibt     |
+| S9 _(Erweiterung)_             | «Die Übung vom Montag war dir zu schwer. Sorg dafür, dass dein Trainer das erfährt.»                 | Erledigte Einheit → Feedback (Bewertung, Kommentar) → senden        | Feedback gespeichert; im Trainer-Bereich sichtbar                          |
+| S10 _(Erweiterung)_            | «Wie weit bist du insgesamt? Was passiert, wenn du dich nächste Woche verletzt?»                     | Level-Karte lesen → Mein Fortschritt → Pause-Woche                  | Nennt Level und Serie; findet die Pause-Woche ohne Hilfe                   |
 
 ## 6. Protokoll pro Testperson (Vorlage, pro Person kopieren)
 
@@ -63,13 +66,18 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 | S5  |                                 |                |                     |            |                        |
 | S6  |                                 |                |                     |            |                        |
 | S7  |                                 |                |                     |            |                        |
+| S8  |                                 |                |                     |            |                        |
+| S9  |                                 |                |                     |            |                        |
+| S10 |                                 |                |                     |            |                        |
 
 **Nachbefragung (2–3 Min.)**
 
 1. Was war einfach, was war unklar?
 2. Würdest du die App in der Winterpause nutzen? Warum (nicht)?
 3. Was bedeutet für dich «Ausgelassen»? Fühlst du dich dadurch unter Druck gesetzt?
-4. Einschätzung 1–5: «Ich wusste jederzeit, was ich als Nächstes tun muss.» → ___
+4. Motivieren dich Level, Serie und Abzeichen? Setzt dich etwas davon unter Druck? (Erweiterung 4.1.1)
+5. Einschätzung 1–5: «Ich wusste jederzeit, was ich als Nächstes tun muss.» → ___
+6. Einschätzung 1–5: «Das Level-System motiviert mich, dranzubleiben.» → ___
 
 ## 7. Auswertungsvorlage
 
@@ -84,6 +92,9 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 | S5       |     |     |     |     |     | _ / _             |
 | S6       |     |     |     |     |     | _ / _             |
 | S7       |     |     |     |     |     | _ / _             |
+| S8       |     |     |     |     |     | _ / _             |
+| S9       |     |     |     |     |     | _ / _             |
+| S10      |     |     |     |     |     | _ / _             |
 
 Legende: ✓ = Erfolg ohne Hilfe · (✓) = Erfolg mit Hilfe · ✗ = nicht gelöst
 
