@@ -163,6 +163,25 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Übungsliste/Vorlagen freigegeben, Auswahl ohne Passwort für den Prototyp, was nach dem Test kommt]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Profil und Plan selbst durchgespielt, Quellen geöffnet, Diff im PR gelesen]_
 
+### 06.12.2026 – Gestaltung «Trikot» (README 4.1.3)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal und Playwright für Screenshots.
+- **Mein Auftrag:** Die App hochwertiger und sportlicher gestalten, ohne Struktur und Workflows des Mockups zu ändern. Design-Tokens, Header mit Logo, Karten, Status mit Icon und Text, ansprechender Fortschritt, kleine Erfolgsanimation, `prefers-reduced-motion`. Zuerst 2–3 Varianten zeigen, erst nach meiner Wahl umsetzen. Die nächste Einheit soll auf dem Handy beim Öffnen sichtbar sein.
+- **Vorgehen:**
+  - Der Agent baute drei Varianten der Wochenübersicht als statische Entwürfe («Stadion», «Matchday», «Trikot») und fotografierte sie im iPhone-Format.
+  - Ich wählte «Trikot», gab das Vereinswappen frei (Zustimmung des Vereins) und legte Issue #19 an.
+  - Gearbeitet wurde auf `feat/design-trikot`, ab dem Stand von PR #18; gepusht wird erst nach dessen Merge.
+- **Was die KI gemacht hat:**
+  - Design-Tokens in `app.css`; Header mit Streifen und Wappen; Fokus und Wochenstand in einer Karte; neue Komponente `Belohnung`; Einheiten-Karten mit Farbleiste und inline-SVG-Icons; Level-Karte unter den Einheiten.
+  - E2E-Test für den Pokal an den neuen Ort angepasst; Screenshots neu, Vorher/Nachher; README 3.4.1, 4.1.1, 4.1.3, Kap. 5, Anhang.
+- **Gute Situation:** Die Messung auf den Screenshots belegt den Nutzen. Die nächste Einheit begann vorher bei 723 px, jetzt bei 485 px; der sichtbare Bereich des iPhone 13 ist 664 px hoch.
+- **Schlechte Situation:**
+  - Beim Verkleinern des Logos schlug das Speichern fehl, das Skript lief trotzdem weiter und löschte die Original-Datei `static/images.jpeg`. Sie war noch nicht in Git, deshalb nicht wiederherstellbar.
+  - Das Logo wurde aus der Kopie des Bilds im Chat neu erstellt. Seither bricht das Skript bei jedem Fehler sofort ab.
+  - Helle Streifen im Header hätten den Kontrast der weissen Schrift auf etwa 4.2:1 gesenkt (unter AA). Der Agent hat es vor dem Commit nachgerechnet und auf dunkle Streifen gewechselt.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Variante «Trikot», Logo mit Zustimmung des Vereins, Level-Karte nach unten]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Lighthouse, Kontrast, Logo-Qualität]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
