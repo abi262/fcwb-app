@@ -148,8 +148,11 @@ Antwort je Aussage: 1 = stimme überhaupt nicht zu … 5 = stimme voll zu.
 
 Beispiel: alle Antworten 3 → Summe 20 × 2.5 = 50. Als grobe Orientierung gilt ein Wert um 68 als
 durchschnittlich (Sauro 2011). Zusätzlich ordne ich den Mittelwert mit der Adjektiv-Skala von Bangor, Kortum und
-Miller (2009) ein: «Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale», _Journal of
-Usability Studies_ 4(3), S. 114–123, Tabelle 3 (mittlerer SUS-Wert pro Adjektiv, n = 959):
+Miller (2009) ein, Tabelle 3 (mittlerer SUS-Wert pro Adjektiv, n = 959).
+
+Quelle: Bangor, A., Kortum, P. & Miller, J. (2009). Determining What Individual SUS Scores Mean: Adding an Adjective
+Rating Scale. _Journal of Usability Studies_, 4(3), 114–123. <https://uxpajournal.org/?p=1440> (Stand 09.12.2026
+leitet der Link auf die Startseite der Zeitschrift weiter, weil deren Archiv umgezogen wird).
 
 | Adjektiv         | Mittlerer SUS-Wert |
 | ---------------- | ------------------ |
