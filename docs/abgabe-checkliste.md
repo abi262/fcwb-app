@@ -1,0 +1,123 @@
+# Abgabe-Checkliste (finale Abgabe 10.01.2027)
+
+> Erstellt am 08.12.2026 nach «PT Projekt – Anforderungen und Bewertung» (Aufgabenstellung, Rahmen, Abgabe,
+> Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
+> 🔲 offen. Nachweise verweisen auf das [README](../README.md).
+
+## Offene Punkte (Stand 08.12.2026)
+
+| Punkt                                                                   | Wann                 | Wo                                                             |
+| ----------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |
+| ✅ Lighthouse der Live-App nach 4.1.2/4.1.3 messen (08.12.)             | erledigt             | README 4.1.3, [docs/lighthouse](lighthouse/README.md)          |
+| ✅ Gesamt-Check der Live-App (alle Workflows, iPhone + Desktop, 08.12.) | erledigt             | [gesamtcheck-2026-12.md](gesamtcheck-2026-12.md), README 3.4.3 |
+| 🔲 Tag `usability-v1` setzen und «Getestete Version» ausfüllen          | vor dem Test         | README Projektübersicht                                        |
+| 🔲 Usability-Test durchführen und auswerten (inkl. SUS, Kano)           | 14.–20.12.2026       | README 3.5, [usability-test.md](usability-test.md)             |
+| 🔲 Befunde als Issues, Verbesserungen umsetzen; Erweiterung nach Kano   | nach dem Test        | README 3.5, 4.2.3, Kap. 5                                      |
+| 🔲 Resultat-Felder «Bezug zur Evaluation» in 4.1.1–4.1.3 und 4.2.3      | nach dem Test        | README Kap. 4                                                  |
+| 🔲 Fotos der Skizzen (Crazy 8s, Voting) in `docs/artefakte/` verlinken  | vor der Abgabe       | README 3.2                                                     |
+| ⚠️ KI-Deklaration aktualisieren (Stand 30.11.; seither Claude Code)     | vor der Abgabe       | README Kap. 6, [ki-einsatz.md](ki-einsatz.md)                  |
+| 🔲 Felder «Was ich entschieden/geprüft habe» im KI-Logbuch ausfüllen    | laufend (durch mich) | [ki-einsatz.md](ki-einsatz.md)                                 |
+| 🔲 Anhang: Testskript, Rohdaten/Auswertung verlinken                    | nach dem Test        | README Kap. 7                                                  |
+| 🔲 Video aufnehmen (siehe Gliederung unten)                             | nach dem Test        | Datei, Abgabe über Moodle                                      |
+| 🔲 ZIP vom finalen Stand erstellen                                      | Abgabetag            | siehe Anleitung unten                                          |
+| 🔲 Moodle-Vorlage für die Doku nochmals mit dem README abgleichen       | vor der Abgabe       | README (alle Kapitel)                                          |
+
+## Abgabe
+
+| Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------- |
+| GitHub-Repository (URL)   | Sourcecode und Projektdokumentation (.md, Moodle-Vorlage), Zugang für alle Dozierenden  | ✅     | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) (öffentlich) |
+| ZIP-Datei des Repositorys | wie oben                                                                                | 🔲     | Anleitung unten                                                               |
+| Video (Datei)             | Kommentierter Walkthrough, Funktionalität **vollständig**; nicht über Vorgehen und Code | 🔲     | Gliederung unten                                                              |
+| Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | Ziel 6–7 Min.                                                                 |
+| Video: Sprache            | Hochdeutsch, Schweizerdeutsch oder Englisch, **selbst gesprochen** (keine KI-Audiospur) | 🔲     | Ich muss nicht zu sehen sein                                                  |
+| Frist                     | gemäss Moodle                                                                           | 🔲     | 10.01.2027                                                                    |
+
+**ZIP erstellen** (vom finalen Stand auf `main`, ohne `node_modules`, `.env` und Build-Ordner):
+
+```powershell
+git archive --format=zip --output=fcwb-app.zip main
+```
+
+`git archive` nimmt nur versionierte Dateien, deshalb fehlen `.env` und `node_modules` automatisch. Alternative:
+auf GitHub «Code → Download ZIP». ZIP danach öffnen und prüfen, dass `README.md`, `src/` und `docs/` enthalten
+sind und keine `.env`.
+
+## Rahmen & Tools
+
+| Vorgabe                             | Status | Nachweis                                                           |
+| ----------------------------------- | ------ | ------------------------------------------------------------------ |
+| Einzelarbeit                        | ✅     | README Projektübersicht                                            |
+| SvelteKit 3 (JavaScript)            | ✅     | `package.json`, README 3.4.2                                       |
+| Visual Studio Code                  | ✅     | README 6.1 / 5 (Commits in VS Code)                                |
+| Git & GitHub, Zugang für Dozierende | ✅     | öffentliches Repository                                            |
+| KI-Einsatz vollständig dokumentiert | ⚠️     | README Kap. 6 (Stand 30.11.), KI-Logbuch laufend; 🔲-Felder        |
+| Online zugänglich                   | ✅     | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) |
+
+## Methodik-Phasen
+
+| Phase             | Anforderung                                                        | Status | Nachweis                |
+| ----------------- | ------------------------------------------------------------------ | ------ | ----------------------- |
+| Understand/Define | Problem- und Zielraum, Bedürfnisse, Ausgangslage und Ziele         | ✅     | README Kap. 1, 3.1      |
+| Sketch            | Varianten skizzieren, Unterschiede dokumentieren                   | ⚠️     | README 3.2 (Fotos 🔲)   |
+| Decide            | Variante und Kriterien, Workflows, Referenz-Mockup                 | ✅     | README 3.3, Figma-Links |
+| Prototype         | Kernfunktionalität gemäss Übungsumfang                             | ✅     | README 3.4, Live-App    |
+| Validate          | Mit Nutzenden prüfen, Beobachtungen und Kennzahlen, Verbesserungen | 🔲     | README 3.5 (Plan steht) |
+
+## Mindestanforderungen (Voraussetzung zum Bestehen)
+
+| Anforderung                                                    | Status | Nachweis                                                 |
+| -------------------------------------------------------------- | ------ | -------------------------------------------------------- |
+| Mindestumfang gemäss Übungen erfüllt und dokumentiert          | ✅     | README 2, 3.4; Workflows A–C; E2E-Tests                  |
+| Online zugängliche App                                         | ✅     | Live-App                                                 |
+| Repository mit Code und Doku vollständig, für Dozierende offen | ✅     | GitHub (öffentlich)                                      |
+| Evaluation mit Auswertung gemäss Übungen                       | 🔲     | SW14; README 3.5                                         |
+| Rechtliche Rahmenbedingungen (u. a. Urheberrecht)              | ✅     | README Kap. 7 (Quellen, Lizenzen, Wappen mit Zustimmung) |
+| KI-Einsatz verantwortungsvoll und transparent                  | ⚠️     | README Kap. 6 aktualisieren; KI-Logbuch                  |
+
+## Bewertungsraster A – Mindestumfang (60 P.)
+
+| Kriterium (Punkte)                        | Worauf geachtet wird                                                               | Status | Nachweis                                                     |
+| ----------------------------------------- | ---------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------ |
+| Kernfunktionalität & techn. Qualität (15) | Mindestumfang, Daten erfassen/bearbeiten, nachvollziehbare Code-Struktur           | ✅     | README 3.4.2, `src/lib/db.js`, Workflows A–C                 |
+| Nutzerzentrierung & Bedienbarkeit (15)    | Klare Workflows, Konsistenz, hilfreiches Feedback; Mockup erstellt und verwendet   | ✅     | README 3.3, 3.4.1 (Abweichungen), Meldungen mit «Rückgängig» |
+| Vorgehen (15)                             | Phasenbasiert, Qualität der Artefakte, begründete Entscheide                       | ⚠️     | README Kap. 3 (Skizzen-Fotos 🔲)                             |
+| Evaluation (10)                           | Planung, Durchführung, Auswertung; Evidenz; Verbesserungen                         | 🔲     | Planung ✅ (usability-test.md); Durchführung SW14            |
+| Dokumentation & Video (5)                 | Vollständig, Screenshots mit Beschreibung, Video zeigt alle Workflows, KI-Vorgehen | ⚠️     | Screenshots in 3.4.1/4.1; Video 🔲; Kap. 6 aktualisieren     |
+
+## Bewertungsraster B – Erweiterungen (40 P.)
+
+| Kriterium (Punkte)                    | Status | Nachweis                                                                                         |
+| ------------------------------------- | ------ | ------------------------------------------------------------------------------------------------ |
+| Hohe Qualität im Mindestumfang (10)   | ⚠️     | Unit- und E2E-Tests, CI, Lighthouse, A11y (README 3.4.3, 4.2.1, 4.2.2); Auswertung nach dem Test |
+| Produkt-/Funktions-Erweiterungen (15) | ✅     | README 4.1.1 Motivation, 4.1.2 Trainingspläne, 4.1.3 Gestaltung (je nach Schema mit Screenshots) |
+| Zusätzliche Methoden/Artefakte (10)   | ⚠️     | README 4.2.3 User Stories (MoSCoW) und Kano; Benchmark 3.1; Kano-Ergebnis nach dem Test 🔲       |
+| Projektorganisation (5)               | ✅     | README Kap. 5: Issues pro Arbeitspaket, Feature-Branches, PRs mit CI und Deploy Preview          |
+
+**Schema-Check Kap. 4:** Jede Erweiterung hat die Felder in dieser Reihenfolge: Beschreibung & Nutzen · Abgrenzung
+zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
+Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
+
+## Video-Gliederung (Stichworte, kein Sprechtext)
+
+Ziel ca. 6–7 Min. (Vorgabe ca. 5, max. 10). Aufnahme auf Handy-Grösse (Browser im iPhone-Format oder echtes
+Handy), vorher `npm run seed` und Spielerauswahl zurücksetzen. **Nur Funktionalität**, kein Code, kein Vorgehen.
+
+| Nr. | Teil                          | Inhalt (Stichworte)                                                                                                                             | Dauer        |
+| --- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 1   | Einstieg                      | Wozu die App (Winterpause, 2. Mannschaft); Startbildschirm «Wer bist du?»                                                                       | 0:30         |
+| 2   | Einrichten                    | «Stürmer Test» wählen → Profil mit einem Fehler absenden → Meldung → korrekt speichern → eigene Woche                                           | 0:45         |
+| 3   | Wochenübersicht               | Wechsel zu Abilasan; Fokus mit Trainer-Tipp, «x von n», gelbe Karte «Heute»/«Nächste», Status-Icons, Teamziel                                   | 0:40         |
+| 4   | Workflow A                    | Einheit öffnen (Dauer, Ort, Schritte) → erledigt → Pokal, XP, Levelaufstieg → «Rückgängig» → nochmals erledigt → später «Wieder als offen»      | 1:00         |
+| 5   | Workflow B                    | Andere Einheit → «Auslassen» → neutrale Meldung, Wochenstand bleibt, keine XP → «Rückgängig»                                                    | 0:30         |
+| 6   | Eigene Aktivität und Feedback | Freitag: Turnier eintragen (Status «Ersetzt») → Feedback «zu schwer» mit Kommentar                                                              | 0:45         |
+| 7   | Fortschritt                   | Level-Karte, «Mein Fortschritt»: Abzeichen, Serie, Pause-Woche                                                                                  | 0:30         |
+| 8   | Workflow C (Trainer)          | Trainer-Bereich: Liste mit Status, Ersatz und Feedback → neue Einheit leer absenden (Fehler) → speichern → bearbeiten → löschen mit Bestätigung | 1:00         |
+| 9   | Trainingsplan (Trainer)       | «Verteidiger Test» → Vorlage zuweisen → 10 Wochen → Woche anpassen: Übung suchen und ersetzen → Plan entfernen (Bestätigung)                    | 0:50         |
+| 10  | Spieler mit Plan              | Torwart: Woche n von 10, Plan-Übung mit «Basierend auf …» und Gesundheitshinweis                                                                | 0:20         |
+| 11  | Fehlerfall und Schluss        | Unbekannte Adresse → deutsche Fehlerseite; kurzer Schluss (was die App leistet)                                                                 | 0:20         |
+|     | **Summe**                     |                                                                                                                                                 | **ca. 7:10** |
+
+Falls zu lang: Teil 10 und 11 kürzen oder streichen, Teil 6 nur Ersatz zeigen. Je nach Ergebnis des
+Usability-Tests die umgesetzten Verbesserungen und die gewählte Erweiterung einbauen. Vor der Aufnahme prüfen,
+dass alle drei Workflows (A, B, C) vorkommen.

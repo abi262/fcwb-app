@@ -1,7 +1,11 @@
 # Usability-Evaluation – Testplan und Auswertung (SW14, 14.–20.12.2026)
 
-> Vorbereitet am 04.12.2026. Die Tests mit den Spielern führe ich selbst durch; die Resultate trage ich danach
-> unten ein und fasse sie in README Kap. 3.5 zusammen. Personen werden anonymisiert (P1–P5).
+> Vorbereitet am 04.12.2026, ergänzt am 08.12.2026 (Rollen, Kurzversion, Auswertung, Kano). Die Tests mit den
+> Spielern führe ich selbst durch; die Resultate trage ich danach unten ein und fasse sie in README Kap. 3.5 zusammen.
+> Personen werden anonymisiert (**T1–T5**), Namen kommen nicht ins Repository.
+>
+> Begleitende Unterlagen (zum Ausdrucken): [Moderationsleitfaden](usability/moderationsleitfaden.md) ·
+> [Einverständniserklärung](usability/einverstaendnis.md) · [Checkliste Testtag](usability/checkliste-testtag.md)
 
 ## 1. Ziele
 
@@ -21,12 +25,32 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 
 | Punkt             | Plan                                                                                                             |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Teilnehmende      | 3–5 Spieler der 2. Mannschaft (nicht dieselben wie in den Mockup-Kurztests von Übung 10, wenn möglich)           |
+| Teilnehmende      | 3–5 Spieler der 2. Mannschaft mit verschiedenen Positionen, dazu wenn möglich der Trainer (siehe Rollen unten)   |
 | Gerät             | Eigenes Smartphone der Testperson (Browser), alternativ mein Handy                                               |
-| Ort / Dauer       | Nach dem Training oder per Videocall mit geteiltem Bildschirm, ca. 15 Min. pro Person                            |
+| Ort / Dauer       | Nach dem Training oder per Videocall mit geteiltem Bildschirm, **25–30 Min.** pro Person (inkl. SUS und Kano)    |
 | Methode           | Thinking aloud: Die Person sagt laut, was sie denkt. Ich helfe nur, wenn sie nicht weiterkommt, und notiere das. |
 | Getestete Version | Tag `usability-v1` auf GitHub + Link (in README «Getestete Version» eintragen)                                   |
-| Rollen            | Ich moderiere und protokolliere; falls möglich zweite Person als Protokollführer                                 |
+| Moderation        | Ich moderiere und protokolliere; falls möglich zweite Person als Protokollführer                                 |
+
+**Rollen und Szenarien**
+
+| Rolle                                                           | Szenarien     | Fragebogen                           |
+| --------------------------------------------------------------- | ------------- | ------------------------------------ |
+| Spieler (2. Mannschaft, verschiedene Positionen, eigenes Handy) | S1–S6, S8–S11 | Nachbefragung, SUS (6.1), Kano (6.2) |
+| Trainer                                                         | S7, S12       | Nachbefragung 1, 2, 8; SUS (6.1)     |
+
+**Kurzversion** (wenn weniger als 25 Min. zur Verfügung stehen): S1, S2, S4, S6, S8, S11 + SUS. In der Auswertung
+wird markiert, wer die Kurzversion gemacht hat; nicht gespielte Szenarien zählen nicht als «nicht gelöst».
+
+**Stichprobe (nach dem Test ausfüllen, ohne Namen)**
+
+| Testperson | Rolle | Position | Gerät/Browser | Schon am Mockup-Test (Übung 10) dabei? | Version (lang/kurz) |
+| ---------- | ----- | -------- | ------------- | -------------------------------------- | ------------------- |
+| T1         |       |          |               | ja / nein                              |                     |
+| T2         |       |          |               | ja / nein                              |                     |
+| T3         |       |          |               | ja / nein                              |                     |
+| T4         |       |          |               | ja / nein                              |                     |
+| T5         |       |          |               | ja / nein                              |                     |
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
@@ -61,22 +85,27 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 
 ## 6. Protokoll pro Testperson (Vorlage, pro Person kopieren)
 
-**Testperson:** P_ · Datum: ___ · Gerät/Browser: ___ · Angezeigter Tag der gelben Karte: «___»
+**Testperson:** T_ · Rolle: Spieler / Trainer · Datum: ___ · Gerät/Browser: ___ · Version: lang / kurz ·
+Angezeigter Tag der gelben Karte: «___» · Einverständnis unterschrieben: ☐
 
-| Nr. | Weg (was hat die Person getan?) | Erfolg ja/nein | Hilfe nötig ja/nein | Zeit (ca.) | Zitate / Beobachtungen |
-| --- | ------------------------------- | -------------- | ------------------- | ---------- | ---------------------- |
-| S1  |                                 |                |                     |            |                        |
-| S2  |                                 |                |                     |            |                        |
-| S3  |                                 |                |                     |            |                        |
-| S4  |                                 |                |                     |            |                        |
-| S5  |                                 |                |                     |            |                        |
-| S6  |                                 |                |                     |            |                        |
-| S7  |                                 |                |                     |            |                        |
-| S8  |                                 |                |                     |            |                        |
-| S9  |                                 |                |                     |            |                        |
-| S10 |                                 |                |                     |            |                        |
-| S11 |                                 |                |                     |            |                        |
-| S12 |                                 |                |                     |            |                        |
+| Nr. | Weg (was hat die Person getan?) | Erfolg ja / teilweise / nein | Hilfe nötig (was?) | Fehler / Umwege | Zeit (mm:ss) | Zitate / Beobachtungen |
+| --- | ------------------------------- | ---------------------------- | ------------------ | --------------- | ------------ | ---------------------- |
+| S1  |                                 |                              |                    |                 |              |                        |
+| S2  |                                 |                              |                    |                 |              |                        |
+| S3  |                                 |                              |                    |                 |              |                        |
+| S4  |                                 |                              |                    |                 |              |                        |
+| S5  |                                 |                              |                    |                 |              |                        |
+| S6  |                                 |                              |                    |                 |              |                        |
+| S7  |                                 |                              |                    |                 |              |                        |
+| S8  |                                 |                              |                    |                 |              |                        |
+| S9  |                                 |                              |                    |                 |              |                        |
+| S10 |                                 |                              |                    |                 |              |                        |
+| S11 |                                 |                              |                    |                 |              |                        |
+| S12 |                                 |                              |                    |                 |              |                        |
+
+Erfolg: **ja** = ohne Hilfe auf dem erwarteten oder einem gleichwertigen Weg · **teilweise** = gelöst, aber mit
+Hilfe oder grossem Umweg · **nein** = abgebrochen oder falsches Ergebnis. Zeit ab Ende des Vorlesens bis zum
+Erfolgskriterium (oder Abbruch). Nicht gespielte Szenarien mit «–» markieren.
 
 **Nachbefragung (2–3 Min.)**
 
@@ -118,43 +147,118 @@ Antwort je Aussage: 1 = stimme überhaupt nicht zu … 5 = stimme voll zu.
 - Summe der 10 Werte × 2.5 = SUS-Wert von 0 bis 100.
 
 Beispiel: alle Antworten 3 → Summe 20 × 2.5 = 50. Als grobe Orientierung gilt ein Wert um 68 als
-durchschnittlich (Sauro 2011). Bei 3–5 Personen nur als Tendenz lesen, nicht als gesicherte Zahl.
+durchschnittlich (Sauro 2011). Zusätzlich ordne ich den Mittelwert mit der Adjektiv-Skala und den Akzeptanzbereichen
+von Bangor, Kortum und Miller (2009, _Journal of Usability Studies_ 4(3), S. 114–123, Tabelle 3, S. 118) ein.
+🔲 Die Grenzwerte trage ich erst ein, wenn ich sie im Original geprüft habe: Am 08.12.2026 war das PDF auf
+uxpajournal.org nicht erreichbar (HTTP 404), und ich übernehme keine Zahlen aus zweiter Hand. Bei 3–5 Personen
+lese ich den SUS nur als Tendenz, nicht als gesicherte Zahl.
+
+### 6.2 Kano-Fragebogen (nur Spieler, nach dem SUS, ca. 4 Min.)
+
+Ziel: herausfinden, welche Funktion als Nächstes den grössten Nutzen bringt. **Die Erweiterung nach dem Test wähle
+ich nach diesem Ergebnis** (zuerst Begeisterungs- oder Leistungsmerkmale mit vielen Nennungen; Basismerkmale, die
+noch fehlen, gehen vor). Methode nach Kano (1984), Auswertung nach Berger et al. (1993).
+
+Zu jeder Funktion zwei Fragen: **funktional** («Wie fändest du es, wenn die App … hat?») und **dysfunktional**
+(«Wie fändest du es, wenn die App … _nicht_ hat?»). Die Funktion kurz in eigenen Worten erklären; bei Funktionen, die
+es schon gibt, auf den eben gesehenen Bildschirm zeigen.
+
+Antworten (für beide Fragen gleich): **1** Das würde mich freuen · **2** Das setze ich voraus · **3** Das ist mir
+egal · **4** Das nehme ich in Kauf · **5** Das würde mich stören
+
+| Nr. | Funktion                                                                       | Gibt es schon? | funktional 1–5 | dysfunktional 1–5 |
+| --- | ------------------------------------------------------------------------------ | -------------- | -------------- | ----------------- |
+| K1  | Level-System (XP, Level, Serie, Abzeichen)                                     | ja (4.1.1)     |                |                   |
+| K2  | Trainingspläne nach Position und Trainingsort                                  | ja (4.1.2)     |                |                   |
+| K3  | Feedback an den Trainer zu einer Übung                                         | ja (4.1.1)     |                |                   |
+| K4  | Ersatz-Aktivität eintragen (z. B. Turnier statt geplanter Übung)               | ja (4.1.1)     |                |                   |
+| K5  | Taktik-Tipps pro Position (kurze Erklärungen, was die Position im Spiel macht) | nein           |                |                   |
+| K6  | Wochenrückblick (am Ende der Woche: was erledigt, was ausgelassen, Tipp)       | nein           |                |                   |
+
+**Auswertungsmatrix** (Zeile = funktionale Antwort, Spalte = dysfunktionale Antwort):
+
+| funktional ↓ / dysfunktional → | 1 freuen | 2 voraussetzen | 3 egal | 4 in Kauf | 5 stören |
+| ------------------------------ | -------- | -------------- | ------ | --------- | -------- |
+| 1 freuen                       | Q        | A              | A      | A         | O        |
+| 2 voraussetzen                 | R        | I              | I      | I         | M        |
+| 3 egal                         | R        | I              | I      | I         | M        |
+| 4 in Kauf                      | R        | I              | I      | I         | M        |
+| 5 stören                       | R        | R              | R      | R         | Q        |
+
+A = Begeisterungsmerkmal (attractive) · O = Leistungsmerkmal (one-dimensional) · M = Basismerkmal (must-be) ·
+I = indifferent · R = Rückweisung (reverse, die Person will es nicht) · Q = fragwürdig (widersprüchliche Antwort).
+Pro Funktion zählt die Kategorie mit den meisten Nennungen; bei Gleichstand nenne ich beide.
 
 ## 7. Auswertungsvorlage
 
 ### 7.1 Übersicht Erfolg
 
-| Szenario | P1  | P2  | P3  | P4  | P5  | Erfolg ohne Hilfe |
-| -------- | --- | --- | --- | --- | --- | ----------------- |
-| S1       |     |     |     |     |     | _ / _             |
-| S2       |     |     |     |     |     | _ / _             |
-| S3       |     |     |     |     |     | _ / _             |
-| S4       |     |     |     |     |     | _ / _             |
-| S5       |     |     |     |     |     | _ / _             |
-| S6       |     |     |     |     |     | _ / _             |
-| S7       |     |     |     |     |     | _ / _             |
-| S8       |     |     |     |     |     | _ / _             |
-| S9       |     |     |     |     |     | _ / _             |
-| S10      |     |     |     |     |     | _ / _             |
-| S11      |     |     |     |     |     | _ / _             |
-| S12      |     |     |     |     |     | _ / _             |
-| **SUS**  |     |     |     |     |     | Ø _               |
+| Szenario  | T1  | T2  | T3  | T4  | T5  | Erfolgsquote (ja / gespielt) | Hilfe-Quote | Ø Zeit |
+| --------- | --- | --- | --- | --- | --- | ---------------------------- | ----------- | ------ |
+| S1        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S2        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S3        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S4        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S5        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S6        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S7        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S8        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S9        |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S10       |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S11       |     |     |     |     |     | _ / _                        | _ / _       |        |
+| S12       |     |     |     |     |     | _ / _                        | _ / _       |        |
+| **Total** |     |     |     |     |     | _ %                          | _ %         |        |
 
-Legende: ✓ = Erfolg ohne Hilfe · (✓) = Erfolg mit Hilfe · ✗ = nicht gelöst
+Legende: ✓ = ja (ohne Hilfe) · (✓) = teilweise (mit Hilfe oder grossem Umweg) · ✗ = nein · – = nicht gespielt.
+Erfolgsquote = Anzahl ✓ geteilt durch die Anzahl Personen, die das Szenario gespielt haben. Hilfe-Quote = Anzahl
+Personen, die Hilfe brauchten, geteilt durch dieselbe Zahl. Ø Zeit nur über die gelösten Durchgänge.
 
-### 7.2 Befunde
+### 7.2 SUS pro Person
 
-| Nr. | Befund (Beobachtung) | Betroffene (P…) | Schwere (1 = kosmetisch, 2 = stört, 3 = verhindert Aufgabe) | Belegt durch (Zitat / Szenario) | Verbesserung | GitHub-Issue |
-| --- | -------------------- | --------------- | ----------------------------------------------------------- | ------------------------------- | ------------ | ------------ |
-| B1  |                      |                 |                                                             |                                 |              | #            |
-| B2  |                      |                 |                                                             |                                 |              | #            |
+| Testperson | Rolle | Rohsumme (0–40) | SUS (× 2.5)        |
+| ---------- | ----- | --------------- | ------------------ |
+| T1         |       |                 |                    |
+| T2         |       |                 |                    |
+| T3         |       |                 |                    |
+| T4         |       |                 |                    |
+| T5         |       |                 |                    |
+| **Ø**      |       |                 | _ (Spannweite _–_) |
 
-### 7.3 Zusammenfassung (für README 3.5)
+Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): 🔲 · Adjektiv und Akzeptanzbereich nach Bangor et al.
+(2009): 🔲 (erst nach Prüfung der Quelle, siehe 6.1)
 
-- **Kennzahlen:** _ von _ Szenarien im Schnitt ohne Hilfe gelöst; Einschätzung «wusste, was zu tun ist»: Ø _ / 5; SUS: Ø _ (Spannweite _–_)
+### 7.3 Kano-Ergebnis
+
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie | Folgerung |
+| -------------------- | --- | --- | --- | --- | --- | --- | --------- | --------- |
+| K1 Level-System      |     |     |     |     |     |     |           |           |
+| K2 Pläne n. Position |     |     |     |     |     |     |           |           |
+| K3 Feedback          |     |     |     |     |     |     |           |           |
+| K4 Ersatz-Aktivität  |     |     |     |     |     |     |           |           |
+| K5 Taktik-Tipps      |     |     |     |     |     |     |           |           |
+| K6 Wochenrückblick   |     |     |     |     |     |     |           |           |
+
+Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
+
+### 7.4 Befunde
+
+Schwere: **kritisch** = verhindert die Aufgabe oder führt zu falschem Status · **mittel** = Umweg, Unsicherheit
+oder Hilfe nötig · **gering** = kosmetisch, stört kaum. Jeder Befund mit Schwere kritisch oder mittel bekommt ein
+GitHub-Issue.
+
+| Nr. | Befund (Beobachtung) | Betroffene (T…) | Schwere (kritisch / mittel / gering) | Belegt durch (Zitat / Szenario) | Verbesserung | GitHub-Issue |
+| --- | -------------------- | --------------- | ------------------------------------ | ------------------------------- | ------------ | ------------ |
+| B1  |                      |                 |                                      |                                 |              | #            |
+| B2  |                      |                 |                                      |                                 |              | #            |
+
+### 7.5 Zusammenfassung (für README 3.5)
+
+- **Kennzahlen:** Erfolgsquote gesamt _ %; Hilfe-Quote _ %; Einschätzung «wusste, was zu tun ist»: Ø _ / 5;
+  SUS: Ø _ (Spannweite _–_)
 - **Was funktioniert:** …
 - **Wichtigste Probleme:** …
 - **Abgeleitete Verbesserungen (priorisiert):** …
+- **Kano:** …
 
 ## 8. Bereits bekannte Punkte (aus meinem Selbsttest vom 30.11., gezielt beobachten)
 
