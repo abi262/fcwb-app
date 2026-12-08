@@ -263,7 +263,9 @@ npm run dev                # http://localhost:5173
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
-**Lighthouse (mobil, Live-App 04.12.):** vor den Verbesserungen Performance 94, Accessibility 95, Best Practices 100, SEO 90; nach dem Merge (Kontrast und Meta-Beschreibung korrigiert) in allen vier Kategorien 100. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md).
+**Lighthouse (mobil, Live-App 04.12.):** vor den Verbesserungen Performance 94, Accessibility 95, Best Practices 100, SEO 90; nach dem Merge (Kontrast und Meta-Beschreibung korrigiert) in allen vier Kategorien 100. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md). Nach 4.1.2 und 4.1.3 (08.12.): Einstieg und Formular weiterhin 100 in allen Kategorien, Wochenübersicht siehe Kap. 4.1.3.
+
+**Gesamt-Check vor dem Usability-Test (08.12.2026):** Alle Workflows auf der Live-App mit iPhone-Grösse, 320 px und Desktop durchgespielt, Live-Datenbank vorher und nachher geseedet. Ergebnis: kein Fehler, der den Test gefährdet, vier geringe Befunde (einer behoben). Protokoll: [docs/gesamtcheck-2026-12.md](docs/gesamtcheck-2026-12.md).
 
 ### 3.5 Validate
 
@@ -430,7 +432,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | Die nächste Einheit liegt unterhalb des sichtbaren Bereichs.                                                                                            | Die nächste Einheit ist beim Öffnen sichtbar; Level-Karte darunter.                                                                                       |
   | <img src="docs/screenshots/vorher/8-levelaufstieg.png" width="220" alt="Alter Levelaufstieg: Pokal oben in der Level-Karte">                            | <img src="docs/screenshots/8-levelaufstieg.png" width="220" alt="Neuer Levelaufstieg: Pokal in der obersten Karte, Haken bei der erledigten Einheit">     |
   | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                       |
-  - Lighthouse mobil auf der Deploy Preview: 🔲 _[nach dem Push messen, Ziel ≥ 95 in allen Kategorien]_
+  - Lighthouse mobil auf der Live-App (08.12.2026, nach dem Merge, [Messung 3](docs/lighthouse/README.md#messung-3--live-app-nach-412-und-413-08122026)): Einstieg «Wer bist du?» und Trainer-Formular in allen vier Kategorien 100. Wochenübersicht: Accessibility, Best Practices und SEO 100; Performance schwankt zwischen 82 und 100 (vier Läufe). Grund ist der von Netlify eingeblendete Badge und der Kaltstart, nicht die neue Gestaltung (LCP 1.0 s, kein Layout-Shift durch die Karten). Das Ziel ≥ 95 erreicht die Wochenübersicht in zwei von vier Läufen.
 
 - **Bezug zur Evaluation:** Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
 

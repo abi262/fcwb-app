@@ -6,21 +6,21 @@
 
 ## Offene Punkte (Stand 08.12.2026)
 
-| Punkt                                                                  | Wann                 | Wo                                                    |
-| ---------------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
-| 🔲 Lighthouse der Live-App nach 4.1.2/4.1.3 messen                     | nach Merge von #20   | README 4.1.3, [docs/lighthouse](lighthouse/README.md) |
-| 🔲 Gesamt-Check der Live-App (alle Workflows, iPhone + Desktop)        | nach Merge von #20   | docs/gesamtcheck-2026-12.md, README 3.4.3             |
-| 🔲 Tag `usability-v1` setzen und «Getestete Version» ausfüllen         | vor dem Test         | README Projektübersicht                               |
-| 🔲 Usability-Test durchführen und auswerten (inkl. SUS, Kano)          | 14.–20.12.2026       | README 3.5, [usability-test.md](usability-test.md)    |
-| 🔲 Befunde als Issues, Verbesserungen umsetzen; Erweiterung nach Kano  | nach dem Test        | README 3.5, 4.2.3, Kap. 5                             |
-| 🔲 Resultat-Felder «Bezug zur Evaluation» in 4.1.1–4.1.3 und 4.2.3     | nach dem Test        | README Kap. 4                                         |
-| 🔲 Fotos der Skizzen (Crazy 8s, Voting) in `docs/artefakte/` verlinken | vor der Abgabe       | README 3.2                                            |
-| ⚠️ KI-Deklaration aktualisieren (Stand 30.11.; seither Claude Code)    | vor der Abgabe       | README Kap. 6, [ki-einsatz.md](ki-einsatz.md)         |
-| 🔲 Felder «Was ich entschieden/geprüft habe» im KI-Logbuch ausfüllen   | laufend (durch mich) | [ki-einsatz.md](ki-einsatz.md)                        |
-| 🔲 Anhang: Testskript, Rohdaten/Auswertung verlinken                   | nach dem Test        | README Kap. 7                                         |
-| 🔲 Video aufnehmen (siehe Gliederung unten)                            | nach dem Test        | Datei, Abgabe über Moodle                             |
-| 🔲 ZIP vom finalen Stand erstellen                                     | Abgabetag            | siehe Anleitung unten                                 |
-| 🔲 Moodle-Vorlage für die Doku nochmals mit dem README abgleichen      | vor der Abgabe       | README (alle Kapitel)                                 |
+| Punkt                                                                   | Wann                 | Wo                                                             |
+| ----------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |
+| ✅ Lighthouse der Live-App nach 4.1.2/4.1.3 messen (08.12.)             | erledigt             | README 4.1.3, [docs/lighthouse](lighthouse/README.md)          |
+| ✅ Gesamt-Check der Live-App (alle Workflows, iPhone + Desktop, 08.12.) | erledigt             | [gesamtcheck-2026-12.md](gesamtcheck-2026-12.md), README 3.4.3 |
+| 🔲 Tag `usability-v1` setzen und «Getestete Version» ausfüllen          | vor dem Test         | README Projektübersicht                                        |
+| 🔲 Usability-Test durchführen und auswerten (inkl. SUS, Kano)           | 14.–20.12.2026       | README 3.5, [usability-test.md](usability-test.md)             |
+| 🔲 Befunde als Issues, Verbesserungen umsetzen; Erweiterung nach Kano   | nach dem Test        | README 3.5, 4.2.3, Kap. 5                                      |
+| 🔲 Resultat-Felder «Bezug zur Evaluation» in 4.1.1–4.1.3 und 4.2.3      | nach dem Test        | README Kap. 4                                                  |
+| 🔲 Fotos der Skizzen (Crazy 8s, Voting) in `docs/artefakte/` verlinken  | vor der Abgabe       | README 3.2                                                     |
+| ⚠️ KI-Deklaration aktualisieren (Stand 30.11.; seither Claude Code)     | vor der Abgabe       | README Kap. 6, [ki-einsatz.md](ki-einsatz.md)                  |
+| 🔲 Felder «Was ich entschieden/geprüft habe» im KI-Logbuch ausfüllen    | laufend (durch mich) | [ki-einsatz.md](ki-einsatz.md)                                 |
+| 🔲 Anhang: Testskript, Rohdaten/Auswertung verlinken                    | nach dem Test        | README Kap. 7                                                  |
+| 🔲 Video aufnehmen (siehe Gliederung unten)                             | nach dem Test        | Datei, Abgabe über Moodle                                      |
+| 🔲 ZIP vom finalen Stand erstellen                                      | Abgabetag            | siehe Anleitung unten                                          |
+| 🔲 Moodle-Vorlage für die Doku nochmals mit dem README abgleichen       | vor der Abgabe       | README (alle Kapitel)                                          |
 
 ## Abgabe
 

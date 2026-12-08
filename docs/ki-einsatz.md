@@ -195,6 +195,20 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Feature-Freeze, Rollen und Kurzversion, Kano-Funktionen, Live-Datenbank seeden erlaubt]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Leitfaden und Einverständnis gelesen und ausgedruckt, SUS-Wortlaut mit der SAP-Vorlage abgeglichen, User Stories mit meinen Unterlagen verglichen]_
 
+### 08.12.2026 – Lighthouse und Gesamt-Check der Live-App (Issue #21)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal und Browser-Fenster.
+- **Mein Auftrag:** Nach dem Merge von #20 die Live-Datenbank seeden, Lighthouse mobil messen, alle Workflows auf iPhone- und Desktop-Grösse durchspielen, Fehler als Issues melden und beheben, danach nochmals seeden. Seeden der Live-Datenbank habe ich ausdrücklich erlaubt.
+- **Vorgehen:** Der Agent legte auf meinen Wunsch die Issues #21–#24 im Browser-Fenster an. Ich mergte #20. Der Seed scheiterte im WLAN (Port 27017 blockiert); ich schaltete den Handy-Hotspot ein.
+- **Was die KI gemacht hat:**
+  - Lighthouse mobil auf drei Seiten ([Messung 3](lighthouse/README.md)); dafür das Chromium von Playwright verwendet, weil kein Chrome installiert ist.
+  - 19 Prüfschritte im Browser-Fenster ([Protokoll](gesamtcheck-2026-12.md)), dabei eine Test-Einheit erfasst und wieder gelöscht, einen Plan zugewiesen und entfernt.
+  - Behoben: veraltete Meldung von `npm run seed` («1 Spieler»).
+- **Gute Situation:** Die erste Messung der Wochenübersicht ergab nur 82 Punkte. Statt die Zahl zu übernehmen oder am Code zu drehen, wiederholte der Agent die Messung und las den Bericht: Ursache ist der von Netlify eingeblendete Badge, nicht die App. Alle vier Werte stehen in der Doku.
+- **Schlechte Situation:** Ein Lighthouse-Lauf brach ohne Werte ab, und der leere Bericht wurde zuerst gespeichert. Beim Auslesen bemerkt, gelöscht und neu gemessen. Ausserdem zeigte erst der Live-Test, dass die Live-Datenbank seit #18 nie neu geseedet worden war; ohne den Seed hätten die Testpersonen nur «Abilasan» ohne Profil gesehen.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Live-Datenbank seeden erlaubt, Hotspot, Befund G1 erst nach dem Test]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Live-App nach dem Seed auf meinem Handy geöffnet, Lighthouse-Bericht angeschaut]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
