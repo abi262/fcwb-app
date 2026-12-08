@@ -147,6 +147,12 @@ a {
 	font-size: 0.9rem;
 }
 
+/* small addition after a text, e.g. "(ergänzt)" – the space is made with CSS, because whitespace
+   next to {#if} blocks gets lost */
+.zusatz {
+	margin-left: 0.3em;
+}
+
 /* Visually hidden, but readable for screen readers */
 .sr-only {
 	position: absolute;

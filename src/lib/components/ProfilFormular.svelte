@@ -1,0 +1,151 @@
+<script>
+	import { FOKUS_LABEL, NIVEAU_LABEL, ORT_LABEL, POSITION_LABEL } from '#lib/planung.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
+
+	// Player profile (README 4.1.2). Validation on the server (pruefeProfil in #lib/validation.js),
+	// errors below the fields, entered values are kept.
+	let { werte, fehler = {}, abbrechenHref = null } = $props();
+
+	let hatFehler = $derived(Object.keys(fehler).length > 0);
+
+	// Same pattern as ErsatzFormular: focus the first invalid group after an error
+	let formular;
+	$effect(() => {
+		if (!hatFehler) return;
+		formular?.querySelector('[aria-invalid="true"] input')?.focus();
+	});
+</script>
+
+{#snippet auswahl(name, legende, optionen, mehrfach = false, hilfe = '')}
+	<fieldset class="feld" class:ungueltig={fehler[name]}>
+		<legend>{legende} <span class="pflicht">*</span></legend>
+		{#if hilfe}<p class="leise hilfe" id={`${name}-hilfe`}>{hilfe}</p>{/if}
+		<div
+			class="optionen"
+			role={mehrfach ? 'group' : 'radiogroup'}
+			aria-label={legende}
+			aria-invalid={fehler[name] ? 'true' : undefined}
+			aria-describedby={fehler[name] ? `${name}-fehler` : hilfe ? `${name}-hilfe` : undefined}
+		>
+			{#each Object.entries(optionen) as [wert, label] (wert)}
+				<label class="option">
+					<input
+						type={mehrfach ? 'checkbox' : 'radio'}
+						{name}
+						value={wert}
+						checked={mehrfach ? werte[name].includes(wert) : werte[name] === wert}
+					/>
+					{label}
+				</label>
+			{/each}
+		</div>
+		{#if fehler[name]}<p class="fehler" id={`${name}-fehler`}>{fehler[name]}</p>{/if}
+	</fieldset>
+{/snippet}
+
+<form
+	method="POST"
+	action="?/speichern"
+	novalidate
+	class="formular"
+	bind:this={formular}
+	{@attach sperreBeimSenden()}
+>
+	{#if hatFehler}
+		<p class="fehler-zusammenfassung" role="alert">
+			Bitte prüfe die markierten Felder ({Object.keys(fehler).length}).
+		</p>
+	{/if}
+
+	{@render auswahl('position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
+	{@render auswahl(
+		'orte',
+		'Wo kannst du trainieren?',
+		ORT_LABEL,
+		true,
+		'Mehrere Antworten möglich. Ohne Gym-Abo bekommst du keine Gym-Übungen.'
+	)}
+	{@render auswahl('niveau', 'Wie fit bist du gerade?', NIVEAU_LABEL)}
+	{@render auswahl('fokus', 'Woran möchtest du vor allem arbeiten?', FOKUS_LABEL)}
+
+	<p class="leise"><span class="pflicht">*</span> Pflichtfeld</p>
+
+	<div class="aktionen">
+		<button type="submit" class="btn btn-primaer">Profil speichern</button>
+		{#if abbrechenHref}
+			<a class="btn btn-sekundaer" href={abbrechenHref}>Abbrechen</a>
+		{/if}
+	</div>
+</form>
+
+<style>
+	.formular {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.feld {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		margin: 0;
+	}
+	fieldset {
+		border: none;
+		padding: 0;
+	}
+	legend {
+		padding: 0;
+		margin-bottom: 0.3rem;
+		font-weight: 600;
+	}
+	.optionen {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.5rem;
+	}
+	.option {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 48px;
+		padding: 0.5rem 0.75rem;
+		background: var(--weiss);
+		border: 1px solid var(--rand);
+		border-radius: 8px;
+		cursor: pointer;
+	}
+	.option:has(input:checked) {
+		border: 2px solid var(--blau);
+		background: var(--blau-hell);
+	}
+	.option input {
+		width: 1.2rem;
+		height: 1.2rem;
+		margin: 0;
+		accent-color: var(--blau);
+	}
+	.ungueltig .option {
+		border-color: var(--rot);
+	}
+	.hilfe {
+		margin: 0;
+	}
+	.pflicht {
+		color: var(--rot);
+	}
+	.fehler {
+		margin: 0;
+		color: var(--rot);
+		font-size: 0.9rem;
+	}
+	.fehler-zusammenfassung {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		background: var(--rot-hell);
+		border: 1px solid var(--rot);
+		border-radius: var(--radius);
+		color: var(--rot);
+		font-weight: 600;
+	}
+</style>

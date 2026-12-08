@@ -1,0 +1,177 @@
+import { describe, it, expect } from 'vitest';
+import {
+	datumInZuerich,
+	einheitAusSlot,
+	isoWoche,
+	istMontag,
+	montagVon,
+	passendeUebungen,
+	phaseFuerWoche,
+	planWoche,
+	planWochenNr,
+	vorlageVorschlagen
+} from '#lib/planung.js';
+import uebungen from '../../data/uebungen.json';
+import vorlagen from '../../data/planvorlagen.json';
+
+const gemischt = vorlagen.find((v) => v.id === 'gemischt');
+const antritt = vorlagen.find((v) => v.id === 'antritt');
+
+const profil = (extra = {}) => ({
+	position: 'mittelfeld',
+	orte: ['zuhause', 'draussen'],
+	niveau: 'mittel',
+	fokus: 'gemischt',
+	...extra
+});
+
+describe('Übungsbibliothek (data/uebungen.json)', () => {
+	it('every exercise has all fields, 2–4 steps and a source', () => {
+		const ids = new Set();
+		for (const u of uebungen) {
+			expect(u.name && u.ziel && u.material && u.hinweis).toBeTruthy();
+			expect(u.schritte.length).toBeGreaterThanOrEqual(2);
+			expect(u.schritte.length).toBeLessThanOrEqual(4);
+			expect(u.quelle.text).toBeTruthy();
+			expect(u.quelle.url).toMatch(/^https:\/\//);
+			expect(ids.has(u.id)).toBe(false);
+			ids.add(u.id);
+		}
+	});
+
+	it('never claims a confirmation by professionals', () => {
+		expect(JSON.stringify(uebungen)).not.toMatch(/Profis bestätigt/i);
+	});
+});
+
+describe('passendeUebungen', () => {
+	it('never suggests gym exercises without a gym subscription', () => {
+		for (const kategorie of ['antritt', 'ausdauer', 'kraft-rumpf', 'praevention']) {
+			const liste = passendeUebungen(uebungen, profil(), kategorie);
+			expect(liste.every((u) => u.orte.some((o) => o !== 'gym'))).toBe(true);
+		}
+	});
+
+	it('respects the level and the cap of the phase', () => {
+		const fit = profil({ niveau: 'fit', orte: ['gym'] });
+		expect(passendeUebungen(uebungen, fit, 'kraft-rumpf').map((u) => u.niveau)).toContain('fit');
+		expect(
+			passendeUebungen(uebungen, fit, 'kraft-rumpf', 'mittel').some((u) => u.niveau === 'fit')
+		).toBe(false);
+		const einstieg = profil({ niveau: 'einstieg' });
+		expect(
+			passendeUebungen(uebungen, einstieg, 'antritt').every((u) => u.niveau === 'einstieg')
+		).toBe(true);
+	});
+
+	it('gives a goalkeeper other exercises than a striker', () => {
+		const torwart = passendeUebungen(uebungen, profil({ position: 'torwart' }), 'antritt');
+		const sturm = passendeUebungen(uebungen, profil({ position: 'sturm' }), 'antritt');
+		expect(torwart[0].positionen).toEqual(['torwart']);
+		expect(sturm.some((u) => u.positionen.includes('torwart'))).toBe(false);
+		expect(sturm[0].id).toBe('sturm-tiefe'); // position-specific first
+	});
+
+	it('returns an empty list if nothing fits (no invented exercise)', () => {
+		const nurGym = profil({ orte: ['gym'], niveau: 'einstieg', position: 'torwart' });
+		expect(passendeUebungen(uebungen, nurGym, 'antritt')).toEqual([]);
+	});
+});
+
+describe('planWoche', () => {
+	it('follows the phases: foundation, build-up, specific, deload', () => {
+		expect([1, 4, 7, 10].map((nr) => phaseFuerWoche(gemischt, nr).name)).toEqual([
+			'Grundlage',
+			'Aufbau',
+			'Spezifisch',
+			'Entlastung'
+		]);
+		expect(phaseFuerWoche(gemischt, 11)).toBeNull();
+		expect(planWoche(gemischt, profil(), uebungen, 0)).toEqual([]);
+	});
+
+	it('plans 3 different exercises on Mo, Mi, Fr', () => {
+		const woche = planWoche(antritt, profil(), uebungen, 1);
+		expect(woche.map((s) => s.wochentag)).toEqual(['Mo', 'Mi', 'Fr']);
+		expect(woche.map((s) => s.kategorie)).toEqual(['praevention', 'kraft-rumpf', 'antritt']);
+		expect(new Set(woche.map((s) => s.uebung.id)).size).toBe(3);
+	});
+
+	it('is deterministic and rotates from week to week', () => {
+		const a = planWoche(gemischt, profil(), uebungen, 2).map((s) => s.uebung.id);
+		expect(planWoche(gemischt, profil(), uebungen, 2).map((s) => s.uebung.id)).toEqual(a);
+		expect(planWoche(gemischt, profil(), uebungen, 3).map((s) => s.uebung.id)).not.toEqual(a);
+	});
+
+	it('makes the deload week about 40 % shorter', () => {
+		const woche = planWoche(gemischt, profil(), uebungen, 10);
+		for (const s of woche) {
+			expect(s.dauer).toBeLessThan(s.uebung.dauer);
+			expect(s.dauer % 5).toBe(0);
+		}
+	});
+
+	it('uses trainer changes and additional exercises', () => {
+		const plan = {
+			anpassungen: [{ woche: 2, slot: 'Mo-0', uebungId: 'nordic-hamstring' }],
+			extras: [{ woche: 2, tag: 'Sa', uebungId: 'dauerlauf-locker' }]
+		};
+		const woche = planWoche(gemischt, profil(), uebungen, 2, plan);
+		expect(woche[0].uebung.id).toBe('nordic-hamstring');
+		expect(woche.at(-1)).toMatchObject({ wochentag: 'Sa', extra: true });
+		expect(woche.at(-1).uebung.id).toBe('dauerlauf-locker');
+	});
+
+	it('leaves a slot empty if no exercise fits', () => {
+		const nurGym = profil({ orte: ['gym'], niveau: 'einstieg', position: 'torwart' });
+		const woche = planWoche(antritt, nurGym, uebungen, 1);
+		expect(woche.find((s) => s.kategorie === 'antritt').uebung).toBeNull();
+	});
+});
+
+describe('einheitAusSlot', () => {
+	it('creates a unit with the place from the profile and the source', () => {
+		const [slot] = planWoche(gemischt, profil({ orte: ['zuhause'] }), uebungen, 10);
+		const einheit = einheitAusSlot(slot, profil({ orte: ['zuhause'] }), {
+			spielerId: 'p1',
+			woche: '2026-W50'
+		});
+		expect(einheit).toMatchObject({ spielerId: 'p1', woche: '2026-W50', herkunft: 'plan' });
+		expect(einheit.ort).toBe('Zuhause');
+		expect(einheit.quelle.url).toMatch(/^https/);
+		expect(einheit.hinweis).toMatch(/^Entlastungswoche/);
+	});
+});
+
+describe('vorlageVorschlagen', () => {
+	it('suggests the sprint plan for the focus "Antritt", otherwise the mixed plan', () => {
+		expect(vorlageVorschlagen(vorlagen, { fokus: 'antritt' }).id).toBe('antritt');
+		expect(vorlageVorschlagen(vorlagen, { fokus: 'ausdauer' }).id).toBe('gemischt');
+		expect(vorlageVorschlagen(vorlagen, null).id).toBe('gemischt');
+	});
+});
+
+describe('dates', () => {
+	it('computes the date in Europe/Zurich (UTC evening = next day in winter)', () => {
+		expect(datumInZuerich(new Date('2026-12-06T23:30:00Z'))).toBe('2026-12-07');
+		expect(datumInZuerich(new Date('2026-07-01T21:59:00Z'))).toBe('2026-07-01');
+	});
+
+	it('finds the Monday and the ISO week, also across the new year', () => {
+		expect(montagVon('2026-12-06')).toBe('2026-11-30');
+		expect(isoWoche('2026-12-09')).toBe('2026-W50');
+		expect(isoWoche('2027-01-01')).toBe('2026-W53');
+		expect(isoWoche('2027-01-04')).toBe('2027-W01');
+		expect(istMontag('2026-12-07')).toBe(true);
+		expect(istMontag('2026-12-08')).toBe(false);
+		expect(istMontag('irgendwas')).toBe(false);
+	});
+
+	it('counts the plan week from the start Monday', () => {
+		expect(planWochenNr('2026-12-07', '2026-12-07')).toBe(1);
+		expect(planWochenNr('2026-12-07', '2026-12-13')).toBe(1);
+		expect(planWochenNr('2026-12-07', '2026-12-14')).toBe(2);
+		expect(planWochenNr('2026-11-16', '2026-12-09')).toBe(4);
+		expect(planWochenNr('2026-12-14', '2026-12-09')).toBe(0);
+	});
+});

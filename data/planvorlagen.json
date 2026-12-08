@@ -1,0 +1,116 @@
+[
+	{
+		"id": "gemischt",
+		"name": "Gemischt: Rumpf, Kraft, Ausdauer, Prävention",
+		"fokus": ["gemischt", "ausdauer", "kraft-rumpf", "praevention"],
+		"beschreibung": "Ausgewogener Plan über 10 Wochen: zuerst Grundlage und Prävention, dann mehr Kraft und Intervalle, am Schluss Antritt und eine Entlastungswoche.",
+		"wochen": 10,
+		"phasen": [
+			{
+				"name": "Grundlage",
+				"von": 1,
+				"bis": 3,
+				"maxNiveau": "mittel",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "praevention" },
+					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
+					{ "tag": "Fr", "kategorie": "ausdauer" }
+				]
+			},
+			{
+				"name": "Aufbau",
+				"von": 4,
+				"bis": 6,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
+					{ "tag": "Mi", "kategorie": "praevention" },
+					{ "tag": "Fr", "kategorie": "ausdauer" }
+				]
+			},
+			{
+				"name": "Spezifisch",
+				"von": 7,
+				"bis": 9,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
+					{ "tag": "Mi", "kategorie": "antritt" },
+					{ "tag": "Fr", "kategorie": "ausdauer" }
+				]
+			},
+			{
+				"name": "Entlastung",
+				"von": 10,
+				"bis": 10,
+				"maxNiveau": "mittel",
+				"umfang": 0.6,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "praevention" },
+					{ "tag": "Mi", "kategorie": "antritt" },
+					{ "tag": "Fr", "kategorie": "ausdauer" }
+				]
+			}
+		]
+	},
+	{
+		"id": "antritt",
+		"name": "Antritt und Schnelligkeit",
+		"fokus": ["antritt"],
+		"beschreibung": "Spezialplan über 10 Wochen: Prävention und Kraft als Grundlage, dann immer mehr Antritt und Sprünge, am Schluss eine Entlastungswoche.",
+		"wochen": 10,
+		"phasen": [
+			{
+				"name": "Grundlage",
+				"von": 1,
+				"bis": 3,
+				"maxNiveau": "mittel",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "praevention" },
+					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
+					{ "tag": "Fr", "kategorie": "antritt" }
+				]
+			},
+			{
+				"name": "Aufbau",
+				"von": 4,
+				"bis": 6,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
+					{ "tag": "Mi", "kategorie": "antritt" },
+					{ "tag": "Fr", "kategorie": "praevention" }
+				]
+			},
+			{
+				"name": "Spezifisch",
+				"von": 7,
+				"bis": 9,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "antritt" },
+					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
+					{ "tag": "Fr", "kategorie": "antritt" }
+				]
+			},
+			{
+				"name": "Entlastung",
+				"von": 10,
+				"bis": 10,
+				"maxNiveau": "mittel",
+				"umfang": 0.6,
+				"slots": [
+					{ "tag": "Mo", "kategorie": "praevention" },
+					{ "tag": "Mi", "kategorie": "antritt" },
+					{ "tag": "Fr", "kategorie": "ausdauer" }
+				]
+			}
+		]
+	}
+]

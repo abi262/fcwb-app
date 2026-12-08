@@ -1,4 +1,5 @@
 import { BEWERTUNG_LABEL, ERSATZ_ART_LABEL, WOCHENTAGE } from '#lib/status.js';
+import { FOKUS_LABEL, NIVEAU_LABEL, ORT_LABEL, POSITION_LABEL, istMontag } from '#lib/planung.js';
 
 // Read a text field from the form and remove spaces at the beginning/end
 function text(formData, name) {
@@ -161,4 +162,70 @@ export function pruefeFeedback(formData) {
 
 	const feedback = { bewertung: werte.bewertung, kommentar: werte.kommentar };
 	return { werte, fehler, feedback, gueltig: Object.keys(fehler).length === 0 };
+}
+
+// Player profile (README 4.1.2): position, places/equipment (several), level, focus
+export const LEERES_PROFIL = { position: '', orte: [], niveau: '', fokus: '' };
+
+export function profilZuWerten(profil) {
+	return profil ? { ...LEERES_PROFIL, ...profil, orte: [...(profil.orte ?? [])] } : LEERES_PROFIL;
+}
+
+// returns: { werte, fehler, profil, gueltig }
+export function pruefeProfil(formData) {
+	const werte = {
+		position: text(formData, 'position'),
+		orte: formData.getAll('orte').map((o) => o.toString()),
+		niveau: text(formData, 'niveau'),
+		fokus: text(formData, 'fokus')
+	};
+	const fehler = {};
+
+	if (!Object.hasOwn(POSITION_LABEL, werte.position)) {
+		fehler.position = 'Bitte wähle deine Position.';
+	}
+	const orte = [...new Set(werte.orte)].filter((o) => Object.hasOwn(ORT_LABEL, o));
+	if (orte.length === 0 || orte.length !== werte.orte.length) {
+		fehler.orte = 'Bitte wähle mindestens einen Ort, an dem du trainieren kannst.';
+	}
+	if (!Object.hasOwn(NIVEAU_LABEL, werte.niveau)) {
+		fehler.niveau = 'Bitte wähle dein Fitnessniveau.';
+	}
+	if (!Object.hasOwn(FOKUS_LABEL, werte.fokus)) {
+		fehler.fokus = 'Bitte wähle, woran du arbeiten möchtest.';
+	}
+
+	const profil = { position: werte.position, orte, niveau: werte.niveau, fokus: werte.fokus };
+	return { werte, fehler, profil, gueltig: Object.keys(fehler).length === 0 };
+}
+
+// Trainer assigns a template; start is the Monday of the first plan week
+// returns: { werte, fehler, plan, gueltig }
+export function pruefePlanZuweisung(formData, vorlagen) {
+	const werte = { vorlageId: text(formData, 'vorlageId'), start: text(formData, 'start') };
+	const fehler = {};
+	if (!vorlagen.some((v) => v.id === werte.vorlageId)) {
+		fehler.vorlageId = 'Bitte wähle einen Plan.';
+	}
+	if (!istMontag(werte.start)) {
+		fehler.start = 'Bitte wähle, ab welcher Woche der Plan gilt.';
+	}
+	const plan = { vorlageId: werte.vorlageId, start: werte.start, anpassungen: [], extras: [] };
+	return { werte, fehler, plan, gueltig: Object.keys(fehler).length === 0 };
+}
+
+// Trainer replaces an exercise in a plan week or adds one
+// ziel: a slot key ("Mo-0") of this week or "extra-Mo" / "extra-Mi" / ... (additional unit)
+// returns: { werte, fehler, gueltig }
+export function pruefeUebungWahl(formData, slots, uebungen) {
+	const werte = { ziel: text(formData, 'ziel'), uebungId: text(formData, 'uebungId') };
+	const fehler = {};
+	const istExtra = /^extra-(Mo|Di|Mi|Do|Fr|Sa|So)$/.test(werte.ziel);
+	if (!istExtra && !slots.some((s) => s.slot === werte.ziel && !s.extra)) {
+		fehler.ziel = 'Bitte wähle, welche Übung du ersetzen oder an welchem Tag du ergänzen willst.';
+	}
+	if (!uebungen.some((u) => u.id === werte.uebungId)) {
+		fehler.uebungId = 'Bitte wähle eine Übung aus der Liste.';
+	}
+	return { werte, fehler, istExtra, gueltig: Object.keys(fehler).length === 0 };
 }

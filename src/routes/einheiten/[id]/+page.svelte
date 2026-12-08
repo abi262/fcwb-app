@@ -3,6 +3,7 @@
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import FeedbackFormular from '#lib/components/FeedbackFormular.svelte';
+	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import { STATUS, WOCHENTAG_LANG, ersatzText, zaehltAlsErledigt } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
@@ -61,10 +62,14 @@
 
 	{#if einheit.hinweis}
 		<aside class="hinweis" aria-label="Hinweis des Trainers">
-			<p class="label-klein">Hinweis von {data.trainer}</p>
+			<p class="label-klein">
+				{einheit.herkunft === 'plan' ? 'Hinweis zur Übung' : `Hinweis von ${data.trainer}`}
+			</p>
 			<p class="ohne-abstand">{einheit.hinweis}</p>
 		</aside>
 	{/if}
+
+	<Gesundheitshinweis quelle={einheit.quelle ?? null} />
 
 	{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
 		<section class="karte ersatz" aria-labelledby="ersatz-titel">

@@ -1,6 +1,6 @@
 // Screenshots for the README (not part of the normal test run).
 // Run: $env:SCREENSHOTS=1; npx playwright test screenshots --project=iphone
-import { test, expect } from './fixtures.js';
+import { test, expect, SPIELER_IDS } from './fixtures.js';
 import { bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
 
 test.skip(!process.env.SCREENSHOTS, 'only on request (SCREENSHOTS=1)');
@@ -87,4 +87,47 @@ test('Screenshots der Erweiterung', async ({ page }) => {
 
 	await page.goto('/trainer');
 	await foto('12-trainer-rueckmeldungen');
+});
+
+// Extension 4.1.2 (training plans by profile and position)
+test('Screenshots der Trainingspläne', async ({ page, context }) => {
+	await seedDatabase(bereinigeUri(process.env.DB_URI), process.env.DB_NAME);
+	const foto = (name) => page.screenshot({ path: `${ordner}/${name}.png`, fullPage: true });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+
+	await context.clearCookies();
+	await page.goto('/wer-bist-du');
+	await foto('13-wer-bist-du');
+
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'Stürmer Test' }).click();
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('radio', { name: 'Sturm' }).check();
+	await page.getByRole('checkbox', { name: 'Draussen' }).check();
+	await foto('14-profil');
+
+	await page.goto(`/trainer/spieler/${SPIELER_IDS.verteidiger}`);
+	await foto('15-plan-zuweisen');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'Plan zuweisen' }).click();
+	await page.getByRole('status').waitFor();
+	await foto('16-trainingsplan-wochen');
+
+	await page.goto(`/trainer/spieler/${SPIELER_IDS.verteidiger}/woche/1?q=Nordic`);
+	await page.getByRole('radio', { name: /Montag ersetzen/ }).check();
+	await page.getByRole('radio', { name: /Nordic Hamstring/ }).check();
+	await foto('17-uebung-tauschen');
+
+	await page.goto('/wer-bist-du');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'Torwart Test' }).click();
+	await page.getByText('Hallo Torwart Test').waitFor();
+	await foto('18-spieler-woche-mit-plan');
+	await page
+		.getByRole('link', { name: /Reaktion|Sprungkraft|Rumpf|Copenhagen|Stütz/ })
+		.first()
+		.click();
+	await page.getByText('Basierend auf:').waitFor();
+	await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+	await page.screenshot({ path: `${ordner}/19-uebung-mit-quelle.png` });
 });

@@ -34,14 +34,93 @@ function sortByWeekday(a, b) {
 }
 
 //////////////////////////////////////////
-// Spieler (player) – one player in the prototype, no login
+// Spieler (players) – selected without a password (cookie), see README 4.1.2
 //////////////////////////////////////////
 
-// returns: player object or null (not found or database error)
-async function getSpieler() {
+// Example player:
+/*
+{
+  name: "Abilasan",
+  profil: { position: "fluegel", orte: ["gym", "zuhause"], niveau: "fit", fokus: "gemischt" }, // or null
+  plan: { vorlageId: "gemischt", start: "2026-12-07", anpassungen: [{ woche, slot, uebungId }],
+          extras: [{ woche, tag, uebungId }] },                                                 // or null
+  fokus: { titel, tipp }, verlauf: [...], pauseDieseWoche: false
+}
+*/
+
+// returns: all players (oldest first) or null on database error
+async function getSpielerListe() {
 	try {
-		const spieler = await db.collection('spieler').findOne({});
-		return toPlain(spieler);
+		const liste = await db.collection('spieler').find({}).sort({ _id: 1 }).toArray();
+		return liste.map(toPlain);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// returns: player object or null (invalid id, not found or database error)
+async function getSpieler(id) {
+	const objectId = toObjectId(id);
+	if (!objectId) return null;
+	try {
+		return toPlain(await db.collection('spieler').findOne({ _id: objectId }));
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Units without a player (created before players existed) belong to the first player.
+// returns: id of the first player or null
+async function getErsterSpielerId() {
+	try {
+		const erster = await db
+			.collection('spieler')
+			.findOne({}, { sort: { _id: 1 }, projection: { _id: 1 } });
+		return erster?._id.toString() ?? null;
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Update fields of a player document (profile, plan, pause week)
+// returns: true if saved, otherwise false
+async function updateSpieler(id, felder) {
+	const objectId = toObjectId(id);
+	if (!objectId) return false;
+	try {
+		const result = await db.collection('spieler').updateOne({ _id: objectId }, { $set: felder });
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+const setzeProfil = (id, profil) => updateSpieler(id, { profil });
+const setzePlan = (id, plan) => updateSpieler(id, { plan });
+
+//////////////////////////////////////////
+// Übungsbibliothek and plan templates (versioned in data/*.json, loaded by the seed)
+//////////////////////////////////////////
+
+// returns: array (sorted by name) or null on database error
+async function getUebungen() {
+	try {
+		const liste = await db.collection('uebungen').find({}).toArray();
+		return liste.map(toPlain).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// returns: array or null on database error
+async function getPlanvorlagen() {
+	try {
+		return (await db.collection('planvorlagen').find({}).toArray()).map(toPlain);
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -85,14 +164,79 @@ async function getTeam() {
 }
 */
 
+// Units of a player in the current week:
+//  - units planned by hand (no "woche", they are "this week" like before the plans existed)
+//  - units created from the plan for this ISO week (e.g. "2026-W50")
+// mitOhneSpieler: also units without a player (only for the first player, see getErsterSpielerId)
 // returns: array of units (sorted by weekday) or null on database error
-async function getEinheiten() {
+async function getEinheiten(spielerId, woche, mitOhneSpieler = false) {
+	const oder = [
+		{ spielerId, woche: { $exists: false } },
+		{ spielerId, woche }
+	];
+	if (mitOhneSpieler) oder.push({ spielerId: { $exists: false }, woche: { $exists: false } });
 	try {
-		const einheiten = await db.collection('einheiten').find({}).toArray();
+		const einheiten = await db.collection('einheiten').find({ $or: oder }).toArray();
 		return einheiten.map(toPlain).sort(sortByWeekday);
 	} catch (error) {
 		console.log(error.message);
 		return null;
+	}
+}
+
+// Create the units of a plan week once. Idempotent: one document per player, week and slot
+// (two page loads at the same time do not create duplicates).
+// returns: true if all units exist, otherwise false
+async function erzeugePlanEinheiten(einheiten) {
+	try {
+		for (const einheit of einheiten) {
+			const { spielerId, woche, slot } = einheit;
+			await db
+				.collection('einheiten')
+				.updateOne(
+					{ spielerId, woche, slot },
+					{ $setOnInsert: { ...einheit, status: STATUS.OFFEN, erstelltAm: new Date() } },
+					{ upsert: true }
+				);
+		}
+		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// A new plan was chosen (or removed): delete the open plan units of the current week,
+// so the week is created again from the new plan. Done units stay (history, XP).
+// returns: true if no error occurred
+async function loeschePlanEinheiten(spielerId, woche) {
+	try {
+		await db
+			.collection('einheiten')
+			.deleteMany({ spielerId, woche, herkunft: 'plan', status: STATUS.OFFEN });
+		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// The trainer replaced an exercise: update the already created unit of this week,
+// but only while it is still open (done units stay as they were)
+// returns: true if no error occurred
+async function ersetzePlanEinheit(einheit) {
+	const { spielerId, woche, slot } = einheit;
+	try {
+		await db
+			.collection('einheiten')
+			.updateOne(
+				{ spielerId, woche, slot, status: STATUS.OFFEN },
+				{ $set: { ...einheit, geaendertAm: new Date() } }
+			);
+		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
 	}
 }
 
@@ -219,17 +363,8 @@ async function setzeFeedback(id, feedback) {
 
 // Pause week (injured/ill): the weekly streak pauses instead of breaking
 // returns: true if saved, otherwise false
-async function setzePause(pause) {
-	try {
-		const result = await db
-			.collection('spieler')
-			.updateOne({}, { $set: { pauseDieseWoche: Boolean(pause) } });
-		return result.matchedCount === 1;
-	} catch (error) {
-		console.log(error.message);
-		return false;
-	}
-}
+const setzePause = (spielerId, pause) =>
+	updateSpieler(spielerId, { pauseDieseWoche: Boolean(pause) });
 
 // Delete a unit permanently (trainer area, after a confirmation step)
 // returns: true if exactly one unit was deleted, otherwise false
@@ -248,9 +383,18 @@ async function deleteEinheit(id) {
 
 // export all functions so that they can be used in other files
 export default {
+	getSpielerListe,
 	getSpieler,
+	getErsterSpielerId,
+	setzeProfil,
+	setzePlan,
+	getUebungen,
+	getPlanvorlagen,
 	getTeam,
 	getEinheiten,
+	erzeugePlanEinheiten,
+	ersetzePlanEinheit,
+	loeschePlanEinheiten,
 	getEinheit,
 	createEinheit,
 	updateEinheit,

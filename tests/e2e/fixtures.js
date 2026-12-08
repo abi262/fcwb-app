@@ -2,11 +2,19 @@
 //  - resets the test database to the sample data before EVERY test (tests are independent)
 //  - `startseite()` opens the weekly overview and makes sure the test database is used
 import { test as base, expect } from '@playwright/test';
-import { bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
+import { SPIELER_IDS, bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
 
 export const TEST_SPIELER = 'Testspieler';
+export { SPIELER_IDS };
 
 export const test = base.extend({
+	// The test player is selected by default (cookie), like after "Wer bist du?" (README 4.1.2).
+	// Tests for the selection itself clear the cookies first.
+	context: async ({ context, baseURL }, use) => {
+		await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.abilasan, url: baseURL }]);
+		await use(context);
+	},
+
 	resetDatenbank: [
 		// eslint-disable-next-line no-empty-pattern -- Playwright requires the object pattern here
 		async ({}, use) => {
