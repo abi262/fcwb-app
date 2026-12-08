@@ -182,6 +182,19 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Variante «Trikot», Logo mit Zustimmung des Vereins, Level-Karte nach unten]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Lighthouse, Kontrast, Logo-Qualität]_
 
+### 08.12.2026 – Usability-Test vorbereiten, User Stories und Kano, Abgabe-Checkliste (README 3.5, 4.2.3)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal und Websuche.
+- **Mein Auftrag:** Feature-Freeze bis nach dem Usability-Test. Testplan prüfen und ergänzen (T1–T5, 25–30 Min., Rollen Spieler/Trainer, Kurzversion, Auswertung mit Erfolgs- und Hilfe-Quote, Zeit, SUS mit Einordnung, Schwere der Befunde), Moderationsleitfaden, Einverständniserklärung, Checkliste Testtag, README 3.5 als Gerüst. Als zusätzliche Methode User Stories mit MoSCoW und ein Kano-Fragebogen. Abgabe-Checkliste mit Bewertungsraster und Video-Gliederung. Keine Resultate erfinden.
+- **Vorgehen:** Plan-Modus mit meiner Freigabe. Der Agent las die Anforderungen (PDF), den bestehenden Testplan, die README und die E2E-Tests und gab mir vorausgefüllte Links für vier Issues.
+- **Was die KI gemacht hat:**
+  - [usability-test.md](usability-test.md) ergänzt: Rollen- und Stichproben-Tabelle (inkl. «schon am Mockup-Test dabei?»), Kurzversion, Protokoll mit Erfolg ja/teilweise/nein, Fehler/Umwege und Zeit, Kano-Fragebogen mit Matrix (6.2), Auswertung 7.1–7.5.
+  - Neu: [Moderationsleitfaden](usability/moderationsleitfaden.md), [Einverständniserklärung](usability/einverstaendnis.md), [Checkliste Testtag](usability/checkliste-testtag.md), [User Stories](user-stories.md), [Abgabe-Checkliste](abgabe-checkliste.md); README 3.5 (Ziele, Vorgehen, Szenarien als Plan; Resultate 🔲) und 4.2.3.
+- **Gute Situation:** Beim Zuordnen der User Stories zu den E2E-Tests fielen drei Lücken auf (Inhalt der Detailseite, Teamziel, nächste Einheit ohne Scrollen). Sie sind dokumentiert statt verschwiegen; neue Tests kommen erst nach dem Feature-Freeze.
+- **Schlechte Situation:** Die Grenzwerte der SUS-Adjektiv-Skala nach Bangor et al. (2009) liessen sich nicht im Original prüfen (PDF-Link der Zeitschrift lieferte 404, die gefundene Sekundärquelle nennt keine Zahlen). Der Agent hat deshalb keine Zahlen eingetragen, sondern einen 🔲-Hinweis gesetzt. Ausserdem wollte er im Kriterium zu US6 zuerst behaupten, der E2E-Test prüfe auch die gefälschte Löschmeldung; beim Nachlesen des Tests korrigiert.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Feature-Freeze, Rollen und Kurzversion, Kano-Funktionen, Live-Datenbank seeden erlaubt]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Leitfaden und Einverständnis gelesen und ausgedruckt, SUS-Wortlaut mit der SAP-Vorlage abgeglichen, User Stories mit meinen Unterlagen verglichen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
