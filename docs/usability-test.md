@@ -147,11 +147,22 @@ Antwort je Aussage: 1 = stimme überhaupt nicht zu … 5 = stimme voll zu.
 - Summe der 10 Werte × 2.5 = SUS-Wert von 0 bis 100.
 
 Beispiel: alle Antworten 3 → Summe 20 × 2.5 = 50. Als grobe Orientierung gilt ein Wert um 68 als
-durchschnittlich (Sauro 2011). Zusätzlich ordne ich den Mittelwert mit der Adjektiv-Skala und den Akzeptanzbereichen
-von Bangor, Kortum und Miller (2009, _Journal of Usability Studies_ 4(3), S. 114–123, Tabelle 3, S. 118) ein.
-🔲 Die Grenzwerte trage ich erst ein, wenn ich sie im Original geprüft habe: Am 08.12.2026 war das PDF auf
-uxpajournal.org nicht erreichbar (HTTP 404), und ich übernehme keine Zahlen aus zweiter Hand. Bei 3–5 Personen
-lese ich den SUS nur als Tendenz, nicht als gesicherte Zahl.
+durchschnittlich (Sauro 2011). Zusätzlich ordne ich den Mittelwert mit der Adjektiv-Skala von Bangor, Kortum und
+Miller (2009) ein: «Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale», _Journal of
+Usability Studies_ 4(3), S. 114–123, Tabelle 3 (mittlerer SUS-Wert pro Adjektiv, n = 959):
+
+| Adjektiv         | Mittlerer SUS-Wert |
+| ---------------- | ------------------ |
+| Worst Imaginable | 12.5               |
+| Awful            | 20.3               |
+| Poor             | 35.7               |
+| OK               | 50.9               |
+| Good             | 71.4               |
+| Excellent        | 85.5               |
+| Best Imaginable  | 90.9               |
+
+Die Werte sind Mittelwerte, keine Grenzen. Ich nenne das Adjektiv, dessen Mittelwert dem eigenen SUS-Mittelwert am
+nächsten liegt (z. B. 74 → nahe «Good»). Bei 3–5 Personen lese ich den SUS nur als Tendenz, nicht als gesicherte Zahl.
 
 ### 6.2 Kano-Fragebogen (nur Spieler, nach dem SUS, ca. 4 Min.)
 
@@ -224,8 +235,8 @@ Personen, die Hilfe brauchten, geteilt durch dieselbe Zahl. Ø Zeit nur über di
 | T5         |       |                 |                    |
 | **Ø**      |       |                 | _ (Spannweite _–_) |
 
-Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): 🔲 · Adjektiv und Akzeptanzbereich nach Bangor et al.
-(2009): 🔲 (erst nach Prüfung der Quelle, siehe 6.1)
+Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): 🔲 · nächstliegendes Adjektiv nach Bangor et al. (2009,
+Tabelle in 6.1): 🔲
 
 ### 7.3 Kano-Ergebnis
 

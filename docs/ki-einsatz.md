@@ -143,8 +143,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Der erste E2E-Lauf fand im Trainer-Bereich einen fehlenden Leerschlag («60 Min.– «Notiz»»): Svelte entfernt Leerzeichen am Rand von `{#if}`-Blöcken. Behoben mit einer kleinen Hilfsfunktion.
   - Auf den ersten Screenshots war die Erfolgsmeldung mit Feier zu schmal und die Feier-Zeile halb durchsichtig (Animation mitten im Ablauf fotografiert). Behoben: Buttons unter den Text, Screenshots mit «Bewegung reduzieren».
   - Auf `main` lagen Commits mit Verweisen auf «#9»/«#10», die es als Issues noch nicht gab; die neuen Issues erhalten diese Nummern.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – u. a. Erweiterung vor dem Usability-Test, eigene Aktivität ersetzt eine Einheit, Wochen-Serie mit Pause, Level-Namen/XP-Regeln geprüft?]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy getestet, Diff im PR gelesen, Quellen stichprobenartig geöffnet]_
+- **Was ich entschieden habe:** Die Ideen (Level-System, Feedback an den Trainer, eigene Ersatz-Aktivität) habe ich selbst eingebracht. Bewusst nur positive Belohnung, keine Strafen oder Schuldmeldungen (Stand vor dem Usability-Test; kann nach den Resultaten angepasst werden).
+- **Was ich selbst geprüft habe:** Deploy Preview auf dem Handy getestet.
 
 ### 06.12.2026 – Erweiterung «Trainingspläne nach Profil und Position» (README 4.1.2, Phase 1)
 
@@ -160,8 +160,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Ein Unit-Test zeigte, dass «Steigerungsläufe» (für mehrere Positionen) als positionsspezifisch galten und dem Flügel immer zuerst vorgeschlagen wurden. Behoben: Je weniger Positionen eine Übung hat, desto spezifischer ist sie.
   - In der Recherche stand zuerst eine falsche PubMed-Nummer (Harøy 2019) und ein nicht geprüfter FIFA-Link. Beim Nachprüfen gefunden und durch geprüfte Links ersetzt.
   - E2E-Test: «Mittel» passte auch auf «Mittelfeld». Behoben mit exakter Suche.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Übungsliste/Vorlagen freigegeben, Auswahl ohne Passwort für den Prototyp, was nach dem Test kommt]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Profil und Plan selbst durchgespielt, Quellen geöffnet, Diff im PR gelesen]_
+- **Was ich entschieden habe:** Idee selbst eingebracht; Spielerauswahl ohne Login/Passwort für den Prototyp.
+- **Was ich selbst geprüft habe:** Deploy Preview von PR #18 auf dem Handy getestet.
 
 ### 06.12.2026 – Gestaltung «Trikot» (README 4.1.3)
 
@@ -169,7 +169,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Mein Auftrag:** Die App hochwertiger und sportlicher gestalten, ohne Struktur und Workflows des Mockups zu ändern. Design-Tokens, Header mit Logo, Karten, Status mit Icon und Text, ansprechender Fortschritt, kleine Erfolgsanimation, `prefers-reduced-motion`. Zuerst 2–3 Varianten zeigen, erst nach meiner Wahl umsetzen. Die nächste Einheit soll auf dem Handy beim Öffnen sichtbar sein.
 - **Vorgehen:**
   - Der Agent baute drei Varianten der Wochenübersicht als statische Entwürfe («Stadion», «Matchday», «Trikot») und fotografierte sie im iPhone-Format.
-  - Ich wählte «Trikot», gab das Vereinswappen frei (Zustimmung des Vereins) und legte Issue #19 an.
+  - Ich habe die Empfehlung des Agenten («Trikot») im Dialog übernommen, ohne die Varianten selbst zu vergleichen, das Vereinswappen freigegeben (Zustimmung des Vereins) und Issue #19 angelegt.
   - Gearbeitet wurde auf `feat/design-trikot`, ab dem Stand von PR #18; gepusht wird erst nach dessen Merge.
 - **Was die KI gemacht hat:**
   - Design-Tokens in `app.css`; Header mit Streifen und Wappen; Fokus und Wochenstand in einer Karte; neue Komponente `Belohnung`; Einheiten-Karten mit Farbleiste und inline-SVG-Icons; Level-Karte unter den Einheiten.
@@ -179,8 +179,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Beim Verkleinern des Logos schlug das Speichern fehl, das Skript lief trotzdem weiter und löschte die Original-Datei `static/images.jpeg`. Sie war noch nicht in Git, deshalb nicht wiederherstellbar.
   - Das Logo wurde aus der Kopie des Bilds im Chat neu erstellt. Seither bricht das Skript bei jedem Fehler sofort ab.
   - Helle Streifen im Header hätten den Kontrast der weissen Schrift auf etwa 4.2:1 gesenkt (unter AA). Der Agent hat es vor dem Commit nachgerechnet und auf dunkle Streifen gewechselt.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Variante «Trikot», Logo mit Zustimmung des Vereins, Level-Karte nach unten]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Lighthouse, Kontrast, Logo-Qualität]_
+- **Was ich entschieden habe:** Zustimmung des Vereins zum FCWB-Wappen selbst eingeholt.
+- **Was ich selbst geprüft habe:** Deploy Preview von PR #20 auf dem Handy getestet; Lighthouse selbst gemessen.
 
 ### 08.12.2026 – Usability-Test vorbereiten, User Stories und Kano, Abgabe-Checkliste (README 3.5, 4.2.3)
 
@@ -191,9 +191,9 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - [usability-test.md](usability-test.md) ergänzt: Rollen- und Stichproben-Tabelle (inkl. «schon am Mockup-Test dabei?»), Kurzversion, Protokoll mit Erfolg ja/teilweise/nein, Fehler/Umwege und Zeit, Kano-Fragebogen mit Matrix (6.2), Auswertung 7.1–7.5.
   - Neu: [Moderationsleitfaden](usability/moderationsleitfaden.md), [Einverständniserklärung](usability/einverstaendnis.md), [Checkliste Testtag](usability/checkliste-testtag.md), [User Stories](user-stories.md), [Abgabe-Checkliste](abgabe-checkliste.md); README 3.5 (Ziele, Vorgehen, Szenarien als Plan; Resultate 🔲) und 4.2.3.
 - **Gute Situation:** Beim Zuordnen der User Stories zu den E2E-Tests fielen drei Lücken auf (Inhalt der Detailseite, Teamziel, nächste Einheit ohne Scrollen). Sie sind dokumentiert statt verschwiegen; neue Tests kommen erst nach dem Feature-Freeze.
-- **Schlechte Situation:** Die Grenzwerte der SUS-Adjektiv-Skala nach Bangor et al. (2009) liessen sich nicht im Original prüfen (PDF-Link der Zeitschrift lieferte 404, die gefundene Sekundärquelle nennt keine Zahlen). Der Agent hat deshalb keine Zahlen eingetragen, sondern einen 🔲-Hinweis gesetzt. Ausserdem wollte er im Kriterium zu US6 zuerst behaupten, der E2E-Test prüfe auch die gefälschte Löschmeldung; beim Nachlesen des Tests korrigiert.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Feature-Freeze, Rollen und Kurzversion, Kano-Funktionen, Live-Datenbank seeden erlaubt]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Leitfaden und Einverständnis gelesen und ausgedruckt, SUS-Wortlaut mit der SAP-Vorlage abgeglichen, User Stories mit meinen Unterlagen verglichen]_
+- **Schlechte Situation:** Die Grenzwerte der SUS-Adjektiv-Skala nach Bangor et al. (2009) liessen sich nicht im Original prüfen (PDF-Link der Zeitschrift lieferte 404, die gefundene Sekundärquelle nennt keine Zahlen). Der Agent hat deshalb keine Zahlen eingetragen, sondern einen 🔲-Hinweis gesetzt. Die Werte aus Tabelle 3 habe ich danach selbst geliefert; der Agent hat sie mit Quellenangabe übernommen. Ausserdem wollte er im Kriterium zu US6 zuerst behaupten, der E2E-Test prüfe auch die gefälschte Löschmeldung; beim Nachlesen des Tests korrigiert.
+- **Was ich entschieden habe:** Tag `usability-v1`: auf meine Bitte vom Agenten gesetzt und gepusht; ich habe den Commit `5a19263` als getestete Version bestimmt.
+- **Was ich selbst geprüft habe:** Testunterlagen gelesen (Leitfaden, Einverständnis, Checkliste, User Stories, Kano). PR #25 selbst gemergt.
 
 ### 08.12.2026 – Lighthouse und Gesamt-Check der Live-App (Issue #21)
 
@@ -206,7 +206,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Behoben: veraltete Meldung von `npm run seed` («1 Spieler»).
 - **Gute Situation:** Die erste Messung der Wochenübersicht ergab nur 82 Punkte. Statt die Zahl zu übernehmen oder am Code zu drehen, wiederholte der Agent die Messung und las den Bericht: Ursache ist der von Netlify eingeblendete Badge, nicht die App. Alle vier Werte stehen in der Doku.
 - **Schlechte Situation:** Ein Lighthouse-Lauf brach ohne Werte ab, und der leere Bericht wurde zuerst gespeichert. Beim Auslesen bemerkt, gelöscht und neu gemessen. Ausserdem zeigte erst der Live-Test, dass die Live-Datenbank seit #18 nie neu geseedet worden war; ohne den Seed hätten die Testpersonen nur «Abilasan» ohne Profil gesehen.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Live-Datenbank seeden erlaubt, Hotspot, Befund G1 erst nach dem Test]_
+- **Was ich entschieden habe:** Seeden der Live-Datenbank erlaubt und den Handy-Hotspot eingeschaltet; den Seed hat der Agent ausgeführt.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Live-App nach dem Seed auf meinem Handy geöffnet, Lighthouse-Bericht angeschaut]_
 
 ## Reflexion

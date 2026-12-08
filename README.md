@@ -395,7 +395,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.3 Gestaltung «Trikot» (Design-Tokens und sportlicherer Auftritt)
 
-- **Beschreibung & Nutzen:** Die App soll hochwertiger und sportlicher wirken, wie eine moderne Fussball- oder Fitness-App, ohne die Struktur des Referenz-Mockups aufzugeben. Ich habe drei Varianten der Wochenübersicht als Entwurf verglichen («Stadion» mit Fortschrittsring im Header, «Matchday» hell mit Wochentag-Kacheln, «Trikot») und «Trikot» gewählt. Umgesetzt:
+- **Beschreibung & Nutzen:** Die App soll hochwertiger und sportlicher wirken, wie eine moderne Fussball- oder Fitness-App, ohne die Struktur des Referenz-Mockups aufzugeben. Der KI-Agent hat drei Varianten der Wochenübersicht als Entwurf erstellt («Stadion» mit Fortschrittsring im Header, «Matchday» hell mit Wochentag-Kacheln, «Trikot»). Ich habe seine Empfehlung «Trikot» im Dialog übernommen, ohne die Varianten selbst zu vergleichen. Umgesetzt:
   - **Header** mit Trikot-Streifen und dem FCWB-Wappen (mit Zustimmung des Vereins);
   - **eine Karte für Fokus und Wochenstand**, die leicht in den Header ragt; der Wochenstand als grosse Zahl («1 von 3») mit Balken;
   - **Einheiten** mit Farbleiste und Status-Icon (✓ erledigt, ▶ nächste, ○ offen, ↻ ausgelassen), immer zusammen mit dem Status-Text;
