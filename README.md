@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 06.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 06.12.2026 – vorbereitet für die finale Abgabe: Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -152,6 +152,15 @@
 
 - **Designentscheidungen:**
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
+  - **Gestaltung verfeinert (06.12., Variante «Trikot», Kap. 4.1.3):** Seiten, Inhalte, Texte und Workflows bleiben wie im Mockup. Neu sind:
+    - ein Header mit Trikot-Streifen und dem FCWB-Wappen (mit Zustimmung des Vereins);
+    - Karten mit runderen Ecken und Schatten;
+    - ein Status-Icon und eine Farbleiste pro Einheit, zusätzlich zum Status-Text;
+    - der Wochenstand als grosse Zahl in derselben Karte wie der Fokus;
+    - eine kleine Animation beim Erledigen.
+
+    Auf der Wochenübersicht steht die Level-Karte jetzt **unter** den Einheiten, damit die nächste Einheit auf dem Handy beim Öffnen sichtbar ist. Der Pokal nach dem Erledigen steht dafür in der obersten Karte.
+
   - **Hervorhebung der nächsten Einheit:** Gelb markiert ist die nächste offene Einheit ab heute. Sie trägt die Beschriftung «Heute» nur, wenn sie wirklich für den heutigen Wochentag geplant ist, sonst «Nächste · Mittwoch». Ist der geplante Tag schon vorbei, steht «Nachholen · Montag». Der Button heisst entsprechend «Heute auslassen» oder «Auslassen». Der Wochentag wird in der Zeitzone Europe/Zurich berechnet, weil der Netlify-Server in UTC läuft. (Korrigiert nach einem Review am 30.11.: In der ersten Version hiess die nächste offene Einheit immer «Heute», auch wenn sie für einen anderen Tag geplant war – das hätte in der Usability-Evaluation verwirrt.)
   - **Neu gegenüber dem Mockup – Trainer-Bereich:** Die Anforderung «Daten erfassen und bearbeiten» und der wichtigste Wunsch des Trainers (sehen, wer was gemacht hat; Einheiten zuweisen) führten zu einer einfachen Trainer-Seite. Sie ist bewusst schlicht gehalten und nicht durch ein Login geschützt (Prototyp).
   - **Fehlermeldungen:** Das Formular prüft alle Eingaben auf dem Server und zeigt pro Feld eine verständliche Meldung; die Eingaben bleiben erhalten. Ist die Datenbank nicht erreichbar oder die Seite unbekannt, erscheint eine deutsche Fehlerseite mit Weg zurück (auch statt der SvelteKit-Standardtexte «Not Found»/«Internal Error»).
@@ -274,14 +283,14 @@ npm run dev                # http://localhost:5173
 
 ## 4. Erweiterungen [Optional]
 
-Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten, 4.1.2 Trainingspläne nach Profil und Position (Phase 1). Geplant nach der Evaluation: weitere Planvorlagen und Übungen, Taktik-Tipps pro Position, Wochenrückblick.
+Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten, 4.1.2 Trainingspläne nach Profil und Position (Phase 1), 4.1.3 Gestaltung «Trikot». Geplant nach der Evaluation: weitere Planvorlagen und Übungen, Taktik-Tipps pro Position, Wochenrückblick.
 
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 Motivation und eigene Aktivitäten
 
 - **Beschreibung & Nutzen:** Drei zusammenhängende Funktionen, die Spieler länger dranbleiben lassen und dem Trainer mehr Rückmeldung geben:
-  1. **Level-System:** XP für echte Trainingszeit (1 Minute = 1 XP, max. 90 pro Aktivität), sechs Level von «Anpfiff» bis «Rückrunden-ready» mit Fortschrittsbalken, sechs Abzeichen (z. B. «Woche komplett», «Eigene Initiative»), eine **Wochen-Serie** (mind. 2 Einheiten pro Woche) mit **Pause-Woche** bei Verletzung oder Krankheit. Nach jeder erledigten oder ersetzten Einheit zeigt die Level-Karte oben einen Pokal mit dem Bonus («+15 XP für dein Training»), bei einem Levelaufstieg «Wow, du bist aufgestiegen!» und neu erreichte Abzeichen. Die Karte zeigt die Gesamt-XP, die XP dieser Woche und wie viele XP bis zum nächsten Level fehlen.
+  1. **Level-System:** XP für echte Trainingszeit (1 Minute = 1 XP, max. 90 pro Aktivität), sechs Level von «Anpfiff» bis «Rückrunden-ready» mit Fortschrittsbalken, sechs Abzeichen (z. B. «Woche komplett», «Eigene Initiative»), eine **Wochen-Serie** (mind. 2 Einheiten pro Woche) mit **Pause-Woche** bei Verletzung oder Krankheit. Nach jeder erledigten oder ersetzten Einheit erscheint oben auf der Wochenübersicht ein Pokal mit dem Bonus («+15 XP für dein Training»), bei einem Levelaufstieg «Wow, du bist aufgestiegen!» und neu erreichte Abzeichen (seit 4.1.3 in der obersten Karte, vorher oben in der Level-Karte). Die Level-Karte zeigt die Gesamt-XP, die XP dieser Woche und wie viele XP bis zum nächsten Level fehlen.
   2. **Feedback zur Übung:** Nach dem Erledigen optional «zu leicht / passend / zu schwer» plus Kommentar. Der Trainer sieht es pro Einheit im Trainer-Bereich (sein Wunsch aus Übung 9: sehen, wer was gemacht hat).
   3. **Eigene Aktivität statt der geplanten Übung:** Match, privates Turnier, Gym, andere Übung oder Freitext, mit Dauer und Notiz. Die Einheit erhält den Status **«Ersetzt»**, zählt im Wochenstand wie «erledigt» und gibt XP nach Dauer; der Trainer sieht die Aktivität.
 
@@ -309,7 +318,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - [`einheiten/[id]`](src/routes/einheiten/%5Bid%5D/+page.server.js) mit Action `feedback`;
     - [`fortschritt`](src/routes/fortschritt/+page.server.js) mit Action `pause`;
     - Trainer-Liste mit Ersatz und Feedback.
-  - **Komponenten:** `LevelKarte` (Fortschrittsbalken mit `role="progressbar"`, Pokal mit Bonus und Aufstieg oben in der Karte, damit er ohne Scrollen sichtbar ist; Animation nur ohne «Bewegung reduzieren»), `ErsatzFormular`, `FeedbackFormular`; `Meldung` mit Folgelink «Feedback geben».
+  - **Komponenten:** `LevelKarte` (Fortschrittsbalken mit `role="progressbar"`), `Belohnung` (Pokal mit Bonus und Aufstieg in der obersten Karte, damit er ohne Scrollen sichtbar ist; Animation nur ohne «Bewegung reduzieren»; seit 4.1.3 eigene Komponente), `ErsatzFormular`, `FeedbackFormular`; `Meldung` mit Folgelink «Feedback geben».
   - **Seed:** 235 XP und eine Serie von 2 Wochen. So löst das Erledigen der Mittwochs-Einheit in der Evaluation und im E2E-Test einen Levelaufstieg aus.
 
 - **Nachweise:**
@@ -382,6 +391,49 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 - **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
 
+#### 4.1.3 Gestaltung «Trikot» (Design-Tokens und sportlicherer Auftritt)
+
+- **Beschreibung & Nutzen:** Die App soll hochwertiger und sportlicher wirken, wie eine moderne Fussball- oder Fitness-App, ohne die Struktur des Referenz-Mockups aufzugeben. Ich habe drei Varianten der Wochenübersicht als Entwurf verglichen («Stadion» mit Fortschrittsring im Header, «Matchday» hell mit Wochentag-Kacheln, «Trikot») und «Trikot» gewählt. Umgesetzt:
+  - **Header** mit Trikot-Streifen und dem FCWB-Wappen (mit Zustimmung des Vereins);
+  - **eine Karte für Fokus und Wochenstand**, die leicht in den Header ragt; der Wochenstand als grosse Zahl («1 von 3») mit Balken;
+  - **Einheiten** mit Farbleiste und Status-Icon (✓ erledigt, ▶ nächste, ○ offen, ↻ ausgelassen), immer zusammen mit dem Status-Text;
+  - **Level-Karte** mit gelbem Level-Abzeichen, auf der Wochenübersicht **unter** den Einheiten;
+  - **Rückmeldung beim Erledigen:** Pokal und Bonus erscheinen in der obersten Karte, der Haken der eben erledigten Einheit «ploppt» kurz auf;
+  - **sanfte Übergänge** bei Karten und Buttons; bei «Bewegung reduzieren» gibt es keine Animationen.
+
+  **Nutzen fürs Handy:** Vorher begann die gelb markierte nächste Einheit 723 px unter dem oberen Rand. Der sichtbare Bereich des iPhone 13 ist 664 px hoch, man musste also scrollen. Jetzt beginnt sie bei 485 px und ist beim Öffnen sichtbar (gemessen auf den Screenshots unten).
+
+- **Abgrenzung zum Mindestumfang:** Keine neue Funktion. Seiten, Reihenfolge der Seiten, Texte, Workflows A–C und Status-Regeln bleiben gleich. Geändert haben sich nur die Gestaltung und auf der Wochenübersicht die Position der Level-Karte und des Pokals.
+
+- **Umsetzung:**
+  - **Design-Tokens** in [`src/app.css`](src/app.css):
+    - Farben (neu `--blau-tief`, `--rand-leicht`);
+    - Abstände `--abstand-1…5`, Radien `--radius-klein/…/gross/rund`, Schatten `--schatten`/`--schatten-hoch`;
+    - Schriftgrössen `--schrift-*`, Dauer der Bewegungen `--dauer-kurz/mittel`.
+    - Eine globale Regel schaltet bei `prefers-reduced-motion: reduce` alle Animationen und Übergänge ab.
+  - [`AppHeader.svelte`](src/lib/components/AppHeader.svelte): Streifen als CSS-Verlauf, Wappen `static/fcwb-logo.jpg` (160 × 160 px, 11 KB), Option `ueberlappend` für die Wochenübersicht.
+    - Die Streifen sind dunkel, damit die weisse Schrift überall mindestens den Kontrast des FCWB-Blaus erreicht (4.66:1). Helle Streifen hätten ihn auf etwa 4.2:1 gesenkt.
+  - Wochenübersicht ([`+page.svelte`](src/routes/+page.svelte)):
+    - `FokusKarte` nimmt den `Wochenstand` und die neue Komponente [`Belohnung.svelte`](src/lib/components/Belohnung.svelte) als Inhalt auf (Svelte-Snippet `children`);
+    - `LevelKarte` steht nach der Liste.
+  - [`EinheitKarte.svelte`](src/lib/components/EinheitKarte.svelte): Status-Icons als inline-SVG (keine neue Abhängigkeit), Farbleiste per `::before`, Animation `frisch` für die eben erledigte Einheit.
+  - Die übrigen Seiten übernehmen den neuen Look automatisch über die Tokens und die gemeinsamen Klassen `.karte` und `.btn`.
+
+- **Nachweise:**
+  - Alle Tests grün: lint, check, 78 Unit-Tests, 33 E2E-Tests × iPhone/Desktop inkl. axe.
+  - In [`belohnung.spec.js`](tests/e2e/belohnung.spec.js) prüfen die Tests den Pokal jetzt im neuen Bereich «Belohnung» statt in der Level-Karte. Texte und Werte sind unverändert.
+  - Vorher/Nachher (iPhone, automatisch erzeugt):
+
+  | Vorher                                                                                                                                                  | Nachher                                                                                                                                                   |
+  | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/vorher/1-wochenuebersicht.png" width="220" alt="Alte Wochenübersicht: Fokus, Wochenstand und Level-Karte vor den Einheiten"> | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Neue Wochenübersicht: Header mit Wappen, Fokus- und Standkarte, Einheiten mit Icons"> |
+  | Die nächste Einheit liegt unterhalb des sichtbaren Bereichs.                                                                                            | Die nächste Einheit ist beim Öffnen sichtbar; Level-Karte darunter.                                                                                       |
+  | <img src="docs/screenshots/vorher/8-levelaufstieg.png" width="220" alt="Alter Levelaufstieg: Pokal oben in der Level-Karte">                            | <img src="docs/screenshots/8-levelaufstieg.png" width="220" alt="Neuer Levelaufstieg: Pokal in der obersten Karte, Haken bei der erledigten Einheit">     |
+  | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                       |
+  - Lighthouse mobil auf der Deploy Preview: 🔲 _[nach dem Push messen, Ziel ≥ 95 in allen Kategorien]_
+
+- **Bezug zur Evaluation:** Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
@@ -407,7 +459,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
-- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku; für 4.1.2: #14 Spielerauswahl und Profil, #15 automatische Planung und Filter, #16 Doku und Usability-Test, #17 Trainer weist Plan zu und tauscht Übungen). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
+- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku; für 4.1.2: #14 Spielerauswahl und Profil, #15 automatische Planung und Filter, #16 Doku und Usability-Test, #17 Trainer weist Plan zu und tauscht Übungen; für 4.1.3: #19 Gestaltung «Trikot»). Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus der Usability-Evaluation werden ebenfalls als Issues erfasst.
 - **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben. Seit 04.12. committet der KI-Agent kleine Schritte mit Issue-Nummer (z. B. `fix: clear messages for empty states … #4`); ich prüfe den Pull Request und merge ihn.
 
 ## 6. KI-Deklaration
@@ -456,7 +508,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Netlify-Konfiguration nach dem Kurs-Tutorial «Deployment auf Netlify» (SW07) und der [SvelteKit-Dokumentation zu adapter-netlify](https://svelte.dev/docs/kit/adapter-netlify).
   - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
   - Übungsbibliothek und Planvorlagen (4.1.2): Schritte in eigenen Worten, jeweils «basierend auf» der angegebenen Studie oder dem FIFA-11+-Manual; nichts wörtlich übernommen. Quellenliste: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md).
-  - Kein Vereinslogo und keine fremden Bilder verwendet; das Favicon ist ein eigenes, einfaches SVG.
+  - Vereinswappen des FC Weinfelden-Bürglen im Header (`static/fcwb-logo.jpg`, seit 4.1.3), verwendet mit Zustimmung des Vereins; sonst keine fremden Bilder. Das Favicon ist ein eigenes, einfaches SVG.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
 - **Testskript & Materialien:** 🔲

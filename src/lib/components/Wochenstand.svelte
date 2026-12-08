@@ -5,7 +5,7 @@
 </script>
 
 <section class="wochenstand" aria-label="Wochenstand">
-	<p class="zahl"><strong>{erledigt} von {total}</strong> Einheiten erledigt</p>
+	<p class="zahl"><strong class="gross">{erledigt} von {total}</strong> Einheiten erledigt</p>
 	<div class="balken" aria-hidden="true">
 		<div class="fuellung" style="width: {prozent}%"></div>
 	</div>
@@ -13,18 +13,30 @@
 
 <style>
 	.zahl {
-		margin: 0 0 0.4rem;
+		margin: 0 0 var(--abstand-2);
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		column-gap: var(--abstand-2);
+		font-weight: 700;
+	}
+	.gross {
+		font-size: var(--schrift-gross);
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--blau-tief);
 	}
 	.balken {
 		height: 10px;
-		background: var(--rand);
-		border-radius: 999px;
+		background: var(--grau-status-hell);
+		border-radius: var(--radius-rund);
 		overflow: hidden;
 	}
 	.fuellung {
 		height: 100%;
 		background: var(--gruen);
-		border-radius: 999px;
-		transition: width 0.3s ease;
+		border-radius: var(--radius-rund);
+		transition: width var(--dauer-mittel) ease;
 	}
 </style>

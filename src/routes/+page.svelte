@@ -5,6 +5,7 @@
 	import EinheitKarte from '#lib/components/EinheitKarte.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import LevelKarte from '#lib/components/LevelKarte.svelte';
+	import Belohnung from '#lib/components/Belohnung.svelte';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
@@ -24,19 +25,17 @@
 	<title>Meine Woche · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Meine Woche" untertitel={`Hallo ${data.spieler.name}`} />
+<AppHeader titel="Meine Woche" untertitel={`Hallo ${data.spieler.name}`} ueberlappend />
 
-<main class="inhalt">
-	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan} />
-
-	<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
-
-	<LevelKarte
-		level={data.level}
-		serie={data.serie}
-		xpWoche={data.xpWoche}
-		belohnung={data.belohnung}
-	/>
+<!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
+     next unit is visible on a phone right away; the level card comes after the units -->
+<main class="inhalt ueberlappend">
+	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
+		<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
+		{#if data.belohnung}
+			<Belohnung belohnung={data.belohnung} />
+		{/if}
+	</FokusKarte>
 
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
@@ -53,6 +52,7 @@
 							{einheit}
 							istNaechste={einheit._id === data.naechsteId}
 							heute={data.heute}
+							frisch={!!data.belohnung && data.meldung?.einheitId === einheit._id}
 						/>
 					</li>
 				{/each}
@@ -80,6 +80,8 @@
 			linkText="Wie war die Übung? Feedback geben"
 		/>
 	{/if}
+
+	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
 
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
@@ -110,9 +112,9 @@
 	}
 	.teamziel {
 		margin: 0;
-		padding: 0.6rem 0.9rem;
+		padding: var(--abstand-3) var(--abstand-4);
 		background: var(--blau-hell);
-		border-radius: var(--radius);
+		border-radius: var(--radius-gross);
 		font-size: 0.95rem;
 	}
 	.fuss {

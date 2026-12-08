@@ -87,6 +87,7 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 5. Einschätzung 1–5: «Ich wusste jederzeit, was ich als Nächstes tun muss.» → ___
 6. Einschätzung 1–5: «Das Level-System motiviert mich, dranzubleiben.» → ___
 7. Passen die Übungen in deinem Plan zu deiner Position und dazu, wo du trainierst? (Erweiterung 4.1.2)
+8. Wirkt die App wie eine Fussball-App? Sind die Symbole bei den Einheiten (✓, ▶, ○, ↻) klar? (Gestaltung 4.1.3; bei S1 zusätzlich notieren, ob die Person scrollen musste, um die nächste Einheit zu finden)
 
 ### 6.1 SUS-Fragebogen (nach allen Szenarien, auf Papier oder Formular, ca. 2 Min.)
 
