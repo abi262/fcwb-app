@@ -209,6 +209,36 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** Seeden der Live-Datenbank erlaubt und den Handy-Hotspot eingeschaltet; den Seed hat der Agent ausgeführt.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Live-App nach dem Seed auf meinem Handy geöffnet, Lighthouse-Bericht angeschaut]_
 
+### 09.12.2026 – Selbstständige Sitzung: Doku, Auswertungsskript, Befunde G1/G3, Abgabe (Issues #22, #24)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal; von einer anderen Claude-Code-Sitzung gestartet, ohne Browser.
+- **Mein Auftrag:** Während ich nicht verfügbar war, selbstständig arbeiten. Fragen in [offene-fragen.md](offene-fragen.md) sammeln statt warten, nichts erfinden. Feature-Freeze (`main` bleibt `usability-v1`), nichts mergen, nicht pushen, keine Live-Datenbank, kein Seed, keine neuen Abhängigkeiten. Vor jedem Commit Format, Lint, Check und Tests. Aufgaben:
+  - A: Bangor-Quelle, Skizzen in README 3.2, Kap. 6 aktualisieren, Links prüfen, README gegen die Vorlage prüfen.
+  - B: Auswertungsskript.
+  - C: Befunde G1/G3 vorbereiten.
+  - D: ZIP-Skript und Video-Gliederung.
+- **Vorgehen:** Für B, C und D legte der Agent je einen Branch ab dem Tag `usability-v1` an, in eigenen Worktree-Ordnern neben dem Projekt. Grund: Das lokale `main` war veraltet, und im Projektordner sollte der Branch nicht gewechselt werden.
+- **Was die KI gemacht hat:**
+  - _A (`docs/usability-resultate`):_
+    - vier Fotos aus der Abgabe Übung 9 unverändert als PNG in `docs/artefakte/` und in README 3.2 eingebunden;
+    - README an die Vorlage angepasst (Zusatzpunkte in die vorgegebenen Felder verschoben, «Bezug zur Evaluation» beginnt mit «Nein»);
+    - Kap. 6.1/6.2 aus Logbuch und Git-Verlauf ergänzt (6.3 unverändert);
+    - 190 relative Links und Bilder samt Ankern geprüft: kein defekter Link;
+    - Quellen (SUS, Bangor, Kano) im Anhang.
+  - _B (`chore/auswertung-werkzeug`):_ `npm run auswertung` liest `docs/usability/resultate.json` und gibt die Tabellen 7.1–7.3 sowie eine Kennzahlen-Zeile für README 3.5 aus. Dazu 17 Unit-Tests mit erfundenen, klar markierten Beispieldaten.
+  - _C (`fix/befunde-g1-g3`):_
+    - G1: Default-Actions ohne Query für «Wer bist du?» und «Profil»;
+    - G3: Leerzustand «Diese Woche ist noch nichts geplant.»;
+    - je ein E2E-Test.
+  - _D (`chore/abgabe-vorbereitung`):_ `npm run zip-abgabe` (ZIP per `git archive` ausserhalb des Repos, mit Inhaltsprüfung); Video-Gliederung mit Seed-Zustand, Reihenfolge und Dauer (6:30).
+- **Gute Situation:** Beim Prüfen der Vorlage fiel auf, dass «Bezug zur Evaluation» die Frage der Vorlage («Falls nein: «Nein»») nicht beantwortete. Die Lösung von G1 macht die Ursache, die nur vermutet ist (Netlify hängt die Query an), unerheblich: Die Formulare senden gar keine Query mehr.
+- **Schlechte Situation:**
+  - Die E2E-Tests liefen nicht, weil Atlas aus dem WLAN nicht erreichbar ist. Sie müssen vor dem Push laufen (Frage 11).
+  - Zweimal schrieb ein PowerShell-Befehl mit relativem Pfad in den falschen Worktree, weil .NET ein anderes Arbeitsverzeichnis hatte als die Shell. Beide Male bemerkt und mit `git restore` rückgängig gemacht; danach nur noch absolute Pfade.
+  - Ein Commit auf Branch C enthielt den neuen Test an der falschen Stelle (Teil-Commit per Patch), weil eine Zeilennummer verschoben war. Beim Kontrollieren bemerkt und noch vor dem Push mit `--amend` korrigiert (nur lokal).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Antworten auf docs/offene-fragen.md]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
