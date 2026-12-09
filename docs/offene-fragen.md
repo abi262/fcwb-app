@@ -28,3 +28,57 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 8. **Mockup-Screenshots (Kap. 3.3) fehlen noch.**
    - Kontext: Feld «Mockup» verlangt Screenshots mit Beschreibung; im README steht 🔲. Die Figma-Datei kann der Agent nicht ohne Login exportieren.
    - Vorschlag: 6 Screens aus Figma als PNG exportieren und in `docs/artefakte/mockup-*.png` ablegen; der Agent bindet sie mit Beschreibung ein.
+
+## B) Auswertungsskript (Branch `chore/auswertung-werkzeug`)
+
+9. **Vitest-Konfiguration erweitert.**
+   - Kontext: Die Tests des Skripts liegen in `scripts/auswertung.test.js`. Damit `npm run test` sie findet, sucht Vitest jetzt auch in `scripts/**/*.test.js`. Es gibt keine neue Abhängigkeit; die Unit-Tests steigen von 78 auf 95.
+   - Vorschlag: So übernehmen. Alternative: die Logik nach `src/lib/` verschieben (dann bleibt die Konfiguration gleich, aber Test-Werkzeug liegt im App-Code).
+10. **Vorlage `docs/usability/resultate.json` hat 5 Plätze (T1–T5).**
+    - Kontext: Bei mehr oder weniger Testpersonen Einträge kopieren bzw. löschen. Der Trainer lässt `kano` leer; das Skript zählt nur vollständige Antworten.
+    - Vorschlag: Nach dem Test die Protokolle übertragen, `npm run auswertung` ausführen und die Tabellen in `docs/usability-test.md` (Abschnitt 7) einfügen. Folgerungen, Befunde und Zusammenfassung schreibe ich selbst.
+
+## C) Befunde G1 und G3 (Branch `fix/befunde-g1-g3`, erst nach dem Test mergen)
+
+11. **E2E-Tests sind nicht gelaufen.**
+    - Kontext: Atlas ist aus dem WLAN nicht erreichbar (Port 27017, bekannt seit dem Setup). Gelaufen sind Lint, Check, Unit-Tests und Build. Die geänderten bzw. neuen E2E-Tests in `tests/e2e/profil.spec.js` sind ungeprüft.
+    - Vorschlag: Vor dem Push mit Hotspot `npm run test:e2e` ausführen, oder den PR öffnen und die CI (MongoDB-Container) prüfen lassen.
+12. **G1: Ursache «Netlify hängt die Query an» ist eine Vermutung.**
+    - Kontext: Belegt ist nur, dass live `Location: /?/waehlen` kam und nur Weiterleitungen ohne eigene Query betroffen waren. Der Fix wirkt unabhängig von der Ursache: Die beiden Formulare senden jetzt ohne Query (Default-Actions auf `/wer-bist-du` und `/profil`), also kann nichts angehängt werden.
+    - Vorschlag: In der Deploy Preview des PRs prüfen, dass nach «Wer bist du?» und «Profil speichern» kein `?/…` in der Adresse steht.
+13. **G3: Wortlaut und ob überhaupt mergen.**
+    - Kontext: Neu steht im Wochenstand «Diese Woche ist noch nichts geplant.» statt «0 von 0 Einheiten erledigt» (ohne Balken). Der Hinweis unter den Einheiten nennt zusätzlich den Trainingsplan. Laut Auftrag hängt die Umsetzung vom Testbefund S11 ab.
+    - Vorschlag: Nur mergen, wenn S11 zeigt, dass «0 von 0» verwirrt, oder wenn ich es so will. Sonst den G3-Commit (`0fe7e55`) weglassen und nur G1 mergen.
+14. **Issue-Entwürfe (gh ist nicht angemeldet, deshalb nicht angelegt).** Die Commits verweisen vorerst auf «G1/G3 from #21».
+    - _Issue «G1: Aktion bleibt nach Weiterleitung in der Adresse»_: Nach «Wer bist du?» und «Profil speichern» steht live `/?/waehlen` bzw. `/?/speichern` in der Adresse (Gesamt-Check vom 08.12., Schwere gering). Lösung auf `fix/befunde-g1-g3`: Default-Actions ohne Query, E2E-Test in `profil.spec.js`. Merge nach dem Usability-Test.
+    - _Issue «G3: Verständlicher Leerzustand statt «0 von 0 Einheiten erledigt»»_: Spieler ohne Plan und ohne Einheiten sehen «0 von 0». Vorschlag auf `fix/befunde-g1-g3`: «Diese Woche ist noch nichts geplant.», E2E-Test. Umsetzung abhängig vom Testbefund S11.
+    - Vorschlag: Beide Issues anlegen; im PR «Closes #…» schreiben.
+
+## D) Abgabe (Branch `chore/abgabe-vorbereitung`)
+
+15. **ZIP: Zielordner und Inhalt.**
+    - Kontext: `npm run zip-abgabe` legt die ZIP-Datei in `..\abgabe\` neben dem Projektordner ab. Die Lighthouse-Berichte (HTML, ca. 4 MB) bleiben als Nachweise drin; mit dem Stand `usability-v1` ist die ZIP-Datei ca. 8 MB gross.
+    - Vorschlag: So lassen. Falls Moodle nur Dateien unter 8 MB annimmt, melde ich es; dann kann der Agent die alten Lighthouse-Berichte vom 04.12. im Skript ausschliessen.
+16. **Video: Aufnahmetag und Seed.**
+    - Kontext: Nur an einem Mittwoch heisst die gelbe Karte «Heute», und die Mittwochs-Einheit löst den Levelaufstieg aus. Vor und nach der Aufnahme muss die Live-Datenbank geseedet werden (nur mit Hotspot).
+    - Vorschlag: An einem Mittwoch aufnehmen (z. B. 23.12. oder 06.01.); Seed mache ich selbst oder erlaube ihn dem Agenten ausdrücklich.
+17. **Checkliste nach dem Merge angleichen.**
+    - Kontext: In `docs/abgabe-checkliste.md` stehen «Fotos der Skizzen» und «KI-Deklaration aktualisieren» noch als offen. Erledigt sind beide auf `docs/usability-resultate`, die Checkliste liegt aber auf `chore/abgabe-vorbereitung`.
+    - Vorschlag: Nach dem Merge beider Branches die zwei Zeilen auf ✅ bzw. ⚠️ (Kap. 6 von mir zu bestätigen) setzen.
+
+## Allgemein
+
+18. **Lokales `main` ist veraltet.**
+    - Kontext: Lokal zeigt `main` auf `d8e186f` (06.12.), auf GitHub auf `5a19263` (= Tag `usability-v1`). Die neuen Branches B, C und D hat der Agent deshalb ab `usability-v1` angelegt, nicht ab dem lokalen `main`.
+    - Vorschlag: Bei Gelegenheit `git switch main` und `git pull` (nach dem Test, ohne Eile).
+19. **Drei Worktree-Ordner neben dem Projekt.**
+    - Kontext: Damit die Branches parallel bearbeitet werden konnten, ohne im Projektordner den Branch zu wechseln, liegen sie in `..\fcwb-wt-auswertung`, `..\fcwb-wt-befunde` und `..\fcwb-wt-abgabe`. Jeder hat einen Link `node_modules` auf das `node_modules` des Projekts.
+    - Vorschlag: Nach dem Merge aufräumen. **Zuerst den Link entfernen** (sonst könnte das Löschen das echte `node_modules` treffen): `cmd /c rmdir ..\fcwb-wt-befunde\node_modules`, danach `git worktree remove --force ..\fcwb-wt-befunde`. Dasselbe für die anderen zwei Ordner.
+20. **Reihenfolge Push und Merge nach dem Test.**
+    - Vorschlag (je ein PR, jeweils CI und Deploy Preview prüfen):
+      1. `docs/usability-resultate`, zusammen mit den eingetragenen Testresultaten.
+      2. `chore/auswertung-werkzeug`, oder schon vorher, falls ich das Skript für die Auswertung auf `main` brauche; lokal läuft es auch direkt im Worktree.
+      3. `fix/befunde-g1-g3`, nach Entscheid zu Frage 13 und mit grünen E2E-Tests.
+      4. `chore/abgabe-vorbereitung`, zuletzt, dann die Checkliste angleichen (Frage 17).
+
+      Pushen möglichst gebündelt: Doku-PRs lösen keinen Netlify-Build aus, PR 2 und 3 schon.
