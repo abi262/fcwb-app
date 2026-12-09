@@ -57,6 +57,34 @@ test('Spieler wechseln zeigt die Einheiten des anderen Spielers', async ({ page,
 	await expect(page.getByRole('link', { name: /Lockerer Ausdauerlauf/ })).toHaveCount(0);
 });
 
+// Finding G1 (docs/gesamtcheck-2026-12.md): after these redirects "?/waehlen" or "?/speichern"
+// stayed in the address bar on Netlify. The forms now post without a query, so nothing can stay.
+test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
+	page,
+	context
+}) => {
+	const ohneQuery = (url) => new URL(url).search === '';
+	await context.clearCookies();
+	await page.goto('/wer-bist-du');
+	await page.waitForLoadState('networkidle');
+
+	const auswahl = page.waitForRequest((r) => r.method() === 'POST');
+	await page.getByRole('button', { name: 'Stürmer Test' }).click();
+	expect(ohneQuery((await auswahl).url())).toBe(true);
+	await expect(page).toHaveURL((url) => url.pathname === '/profil' && url.search === '');
+	await page.waitForLoadState('networkidle');
+
+	await page.getByRole('radio', { name: 'Sturm' }).check();
+	await page.getByRole('checkbox', { name: 'Draussen' }).check();
+	await page.getByRole('radio', { name: 'Mittel', exact: true }).check();
+	await page.getByRole('radio', { name: 'Antritt/Schnelligkeit' }).check();
+	const speichern = page.waitForRequest((r) => r.method() === 'POST');
+	await page.getByRole('button', { name: 'Profil speichern' }).click();
+	expect(ohneQuery((await speichern).url())).toBe(true);
+	await expect(page).toHaveURL((url) => url.pathname === '/' && url.search === '');
+	await expect(page.getByText('Hallo Stürmer Test')).toBeVisible();
+});
+
 test('Auswahl und Profil ohne Barrierefreiheits-Fehler', async ({ page, context }) => {
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
