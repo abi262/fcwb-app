@@ -97,7 +97,15 @@
 ### 3.2 Sketch
 
 - **Variantenüberblick:** Mit der Methode Crazy 8s habe ich acht Varianten der Startseite skizziert, u. a. Fortschrittsbalken mit Leitsatz (1), Team-Ziel mit Checkliste der Übungen (2), Countdown mit Übung des Tages (3), Motivations-Startbildschirm (5), persönlicher Tipp des Trainers (7) und Wochenplan (8).
-- **Skizzen:** Beim Dot-Voting (Mitstudierende per WhatsApp, je 3 Punkte) erhielt Idee 2 fünf von sechs Punkten («guter Überblick, gut für den Fokus»), Idee 8 einen Punkt. Die einfachste Variante mit wenig Informationen gewann, nicht die mit den meisten Funktionen. Idee 2 wurde als Happy Path über vier Screens ausgearbeitet (Startseite → Übungsdetail → Erfolgsmeldung → aktualisierte Startseite). Skizzen und Voting: siehe Abgabe Übung 9. 🔲 _[Fotos der Skizzen in `docs/artefakte/` ablegen und hier verlinken]_
+- **Skizzen:** Beim Dot-Voting (Mitstudierende per WhatsApp, je 3 Punkte) erhielt Idee 2 fünf von sechs Punkten («guter Überblick, gut für den Fokus»), Idee 8 einen Punkt. Die einfachste Variante mit wenig Informationen gewann, nicht die mit den meisten Funktionen. Idee 2 wurde als Happy Path über vier Screens ausgearbeitet (Startseite → Übungsdetail → Erfolgsmeldung → aktualisierte Startseite). Fotos aus der Abgabe Übung 9, unverändert ausgeschnitten:
+
+  | Crazy 8s: Ideen 1–4                                                                                                                | Crazy 8s: Ideen 5–8                                                                                                               |
+  | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/artefakte/crazy8s-ideen-1-4.png" width="300" alt="Handskizzen der Ideen 1 bis 4 mit Dot-Voting-Punkten bei Idee 2"> | <img src="docs/artefakte/crazy8s-ideen-5-8.png" width="300" alt="Handskizzen der Ideen 5 bis 8, Idee 8 mit einem Punkt">          |
+  | Idee 2 «Ziel: Aufstieg» mit Checkliste der Übungen erhielt beim Dot-Voting die meisten Punkte.                                     | Idee 7 (Tipp des Trainers) und 8 (Wochenplan) flossen später in die gewählte Variante ein.                                        |
+  | **Idee 2, Screens 1–2**                                                                                                            | **Idee 2, Screens 3–4**                                                                                                           |
+  | <img src="docs/artefakte/idee2-screens-1-2.png" width="300" alt="Happy Path Idee 2: Startseite und Übungsdetail mit Schritten">    | <img src="docs/artefakte/idee2-screens-3-4.png" width="300" alt="Happy Path Idee 2: Erfolgsmeldung und aktualisierte Startseite"> |
+  | Startseite mit Ziel und Übungen → Übungsdetail mit 3 Schritten und «erledigt».                                                     | Erfolgsmeldung (damals mit Punkten und Team-Prozent) → Startseite mit abgehakter Übung.                                           |
 
 ### 3.3 Decide
 
