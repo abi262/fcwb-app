@@ -72,7 +72,8 @@
 ### 3.1 Understand & Define
 
 - **Zielgruppenverständnis:** Ausgehend von drei Problemräumen (individuelle Vorbereitung im Amateurfussball, Trainervertretung, Wochenplanung neben Studium) habe ich Problemraum A gewählt, weil ich selbst in der 2. Mannschaft spiele und Mitspieler sowie Trainer befragen kann (Übung 8). Daraus entstanden drei Proto-Personas: Subi (Spieler), Aaron (Trainer) und Ramon (Führungsspieler/Spielerrat). Diese habe ich mit kurzen Fragebogen per WhatsApp bei den echten Personen überprüft (Übung 9). Bestehende Lösungen (Gespräch und Notiz, Coaching-Plattformen wie CoachNow, Reflexions-Apps) habe ich verglichen; eine Marktlücke behaupte ich nicht.
-- **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
+
+  **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
 
   | App                                | Was sie bietet                                                                                                     | Was wir übernehmen                                                            | Grenze für die 2. Mannschaft                               |
   | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -110,7 +111,9 @@
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
-- **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+
+  **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+
 - **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
 
   ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
@@ -311,7 +314,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
   Damit revidiere ich den Entscheid aus Übung 9 (keine Punkte, Kap. 3.3) bewusst und begründet.
 
-- **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
+  **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
   - Fortschritt und Abzeichen stärken nach der Selbstbestimmungstheorie das Kompetenz- und Autonomieerleben; eine Meta-Analyse zeigt einen kleinen bis mittleren Effekt von Gamification auf Bewegung (g = 0.42).
   - Belohnungen fürs blosse Mitmachen können die freiwillige Motivation senken (Overjustification-Effekt). Deshalb gibt es XP nur für Trainingszeit, nicht fürs Öffnen oder Abhaken an sich, und die Meldungen informieren («+15 XP») statt zu fordern.
   - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an.
@@ -341,7 +344,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | **Feedback zur Übung**                                                                                                                | **Trainer-Bereich**                                                                                                            |                                                                                                                                   |
   | <img src="docs/screenshots/11-feedback.png" width="220" alt="Erledigte Einheit mit gesendetem Feedback «Zu schwer»">                  | <img src="docs/screenshots/12-trainer-rueckmeldungen.png" width="220" alt="Trainer-Liste mit Ersatz-Aktivität und Feedback">   |                                                                                                                                   |
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen die neuen Szenarien S8–S10 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine eigene Aktivität ohne Hilfe eintragen, Feedback finden und Level, Serie und Pause-Woche verstehen. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüfen die neuen Szenarien S8–S10 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine eigene Aktivität ohne Hilfe eintragen, Feedback finden und Level, Serie und Pause-Woche verstehen. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
 
 #### 4.1.2 Trainingspläne nach Profil und Position
 
@@ -399,7 +402,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | <img src="docs/screenshots/19-uebung-mit-quelle.png" width="220" alt="Detail einer Plan-Übung mit «Basierend auf» und Gesundheitshinweis">                          |                                                                                                                                              |                                                                                                                                                             |
   | «Basierend auf …» mit Link und Gesundheitshinweis.                                                                                                                  |                                                                                                                                              |                                                                                                                                                             |
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
 
 #### 4.1.3 Gestaltung «Trikot» (Design-Tokens und sportlicherer Auftritt)
 
@@ -442,7 +445,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                       |
   - Lighthouse mobil auf der Live-App (08.12.2026, nach dem Merge, [Messung 3](docs/lighthouse/README.md#messung-3--live-app-nach-412-und-413-08122026)): Einstieg «Wer bist du?» und Trainer-Formular in allen vier Kategorien 100. Wochenübersicht: Accessibility, Best Practices und SEO 100; Performance schwankt zwischen 82 und 100 (vier Läufe). Grund ist der von Netlify eingeblendete Badge und der Kaltstart, nicht die neue Gestaltung (LCP 1.0 s, kein Layout-Shift durch die Karten). Das Ziel ≥ 95 erreicht die Wochenübersicht in zwei von vier Läufen.
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
 
 ### 4.2 Weitere Erweiterungen
 
@@ -455,7 +458,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
-- **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
@@ -463,8 +466,10 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
 - **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
-- **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
-- **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
+
+  **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
+
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
 #### 4.2.3 Zusätzliche Methoden: User Stories (MoSCoW) und Kano-Modell
 
@@ -478,7 +483,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Nachweise:**
   - [docs/user-stories.md](docs/user-stories.md): 14 von 16 Stories sind umgesetzt; 11 davon sind durch E2E-Tests abgedeckt. Lücken ohne automatischen Test: US2 (Inhalt der Detailseite), US13 (Teamziel), US14 (nächste Einheit ohne Scrollen sichtbar).
   - Kano-Ergebnis: 🔲 _[nach SW14, Tabelle 7.3 in docs/usability-test.md]_
-- **Bezug zur Evaluation:** Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. 🔲 _[gewählte Erweiterung und Begründung nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. 🔲 _[gewählte Erweiterung und Begründung nach SW14]_
 
 ## 5. Projektorganisation [Optional]
 
