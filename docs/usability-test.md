@@ -191,6 +191,26 @@ Pro Funktion zählt die Kategorie mit den meisten Nennungen; bei Gleichstand nen
 
 ## 7. Auswertungsvorlage
 
+**Automatisch auswerten (statt von Hand rechnen):**
+
+1. Die Protokolle in [usability/resultate.json](usability/resultate.json) übertragen (nur T1–T5, keine Namen):
+   - pro Szenario `erfolg` (`ja` / `teilweise` / `nein` / `-` = nicht gespielt), `hilfe` (`true`/`false`) und `zeit` (`mm:ss`);
+   - `sus` mit den 10 Antworten (1–5) in der Reihenfolge der Aussagen;
+   - `kano` mit je einer funktionalen und einer dysfunktionalen Antwort (1–5), nur bei Spielern.
+2. Im Projektordner `npm run auswertung` ausführen. Das Skript ([scripts/auswertung.js](../scripts/auswertung.js), nur Node, ohne
+   Abhängigkeiten) gibt diese Werte als Markdown aus:
+   - Erfolgsquote, Hilfe-Quote und Ø Zeit pro Szenario;
+   - SUS pro Person, Mittelwert, Vergleich mit 68 und das nächstliegende Bangor-Adjektiv;
+   - die Kano-Kategorie pro Funktion;
+   - eine Zeile «Kennzahlen» für README 3.5.
+
+   Ungültige Werte meldet es als «Hinweis» und lässt sie weg.
+
+3. Die Tabellen unten durch die Ausgabe ersetzen. Die Spalte «Folgerung» (7.3), die Befunde (7.4) und die
+   Zusammenfassung (7.5) fülle ich selbst aus.
+
+Die Rechenregeln entsprechen Abschnitt 6.1/6.2 und 7.1 und sind mit Unit-Tests geprüft ([scripts/auswertung.test.js](../scripts/auswertung.test.js), mit erfundenen Beispieldaten).
+
 ### 7.1 Übersicht Erfolg
 
 | Szenario  | T1  | T2  | T3  | T4  | T5  | Erfolgsquote (ja / gespielt) | Hilfe-Quote | Ø Zeit |
