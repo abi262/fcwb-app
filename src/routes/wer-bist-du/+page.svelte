@@ -22,7 +22,7 @@
 	<ul class="liste">
 		{#each data.spieler as s (s._id)}
 			<li>
-				<form method="POST" action="?/waehlen" {@attach sperreBeimSenden('Bitte warten …')}>
+				<form method="POST" action="/wer-bist-du" {@attach sperreBeimSenden('Bitte warten …')}>
 					<input type="hidden" name="id" value={s._id} />
 					<button type="submit" class="btn btn-sekundaer" aria-current={s._id === data.aktuellId}>
 						{s.name}{#if s._id === data.aktuellId}<span class="leise zusatz">(aktuell)</span>{/if}

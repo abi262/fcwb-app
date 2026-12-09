@@ -43,9 +43,10 @@
 	</fieldset>
 {/snippet}
 
+<!-- Default action of /profil, without a query in the URL (finding G1) -->
 <form
 	method="POST"
-	action="?/speichern"
+	action="/profil"
 	novalidate
 	class="formular"
 	bind:this={formular}
