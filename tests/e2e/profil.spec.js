@@ -1,6 +1,6 @@
 // Extension 4.1.2: player selection without a password and the profile on the first start
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect } from './fixtures.js';
+import { test, expect, wochenstand } from './fixtures.js';
 
 async function keineAxeFehler(page) {
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -39,6 +39,9 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByText('Hallo Stürmer Test')).toBeVisible();
 	await expect(page.getByText('Für diese Woche sind noch keine Einheiten geplant.')).toBeVisible();
+	// Finding G3: an understandable empty state instead of "0 von 0 Einheiten erledigt"
+	await expect(wochenstand(page)).toHaveText('Diese Woche ist noch nichts geplant.');
+	await expect(wochenstand(page)).not.toContainText('0 von 0');
 
 	// The trainer sees the new profile
 	await page.goto('/trainer');
