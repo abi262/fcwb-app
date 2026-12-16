@@ -1,6 +1,6 @@
 {
 	"_anleitung": [
-		"Vorlage für die Resultate des Usability-Tests (SW14). Leer = noch nicht erfasst. Keine Namen eintragen, nur T1–T5.",
+		"Vorlage für die Resultate von Runde 2 (17.–20.12.2026, Version usability-v2). Runde 1 steht in resultate-runde1.json. Leer = noch nicht erfasst. Keine Namen eintragen, nur T1–T5.",
 		"rolle: Spieler oder Trainer · version: lang oder kurz",
 		"szenarien.Sx.erfolg: ja | teilweise | nein | - (nicht gespielt) · hilfe: true/false (Hilfe nötig?) · zeit: mm:ss",
 		"sus: 10 Antworten 1–5 in der Reihenfolge der Aussagen (docs/usability-test.md, 6.1), z. B. [4, 2, 5, 1, 4, 2, 5, 1, 4, 2]",
@@ -99,6 +99,18 @@
 				"K6": {
 					"funktional": null,
 					"dysfunktional": null
+				},
+				"K7": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K8": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K9": {
+					"funktional": null,
+					"dysfunktional": null
 				}
 			}
 		},
@@ -191,6 +203,18 @@
 					"dysfunktional": null
 				},
 				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K7": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K8": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K9": {
 					"funktional": null,
 					"dysfunktional": null
 				}
@@ -287,6 +311,18 @@
 				"K6": {
 					"funktional": null,
 					"dysfunktional": null
+				},
+				"K7": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K8": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K9": {
+					"funktional": null,
+					"dysfunktional": null
 				}
 			}
 		},
@@ -381,6 +417,18 @@
 				"K6": {
 					"funktional": null,
 					"dysfunktional": null
+				},
+				"K7": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K8": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K9": {
+					"funktional": null,
+					"dysfunktional": null
 				}
 			}
 		},
@@ -473,6 +521,18 @@
 					"dysfunktional": null
 				},
 				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K7": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K8": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K9": {
 					"funktional": null,
 					"dysfunktional": null
 				}

@@ -123,6 +123,10 @@ describe('Kano (Berger et al. 1993)', () => {
 		expect(k1.kategorie).toBe('A/I');
 		expect(kanoAuswertung(P, 'K6').kategorie).toBe('O');
 		expect(kanoAuswertung(P, 'K3').kategorie).toBeNull();
+		// K7 to K9 were added for round 2
+		const neu = [{ id: 'X', kano: { K9: { funktional: 1, dysfunktional: 4 } } }];
+		expect(kanoAuswertung(neu, 'K9').kategorie).toBe('A');
+		expect(tabelleKano(neu)).toContain('| K9 Reiter unten | 1 | 0 |');
 	});
 });
 

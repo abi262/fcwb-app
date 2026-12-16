@@ -22,7 +22,11 @@ export const KANO_FUNKTIONEN = [
 	{ id: 'K3', name: 'Feedback' },
 	{ id: 'K4', name: 'Ersatz-Aktivität' },
 	{ id: 'K5', name: 'Taktik-Tipps' },
-	{ id: 'K6', name: 'Wochenrückblick' }
+	{ id: 'K6', name: 'Wochenrückblick' },
+	// added for round 2 (ideas from round 1 and informal feedback)
+	{ id: 'K7', name: 'Rangliste' },
+	{ id: 'K8', name: 'Bonus-Training' },
+	{ id: 'K9', name: 'Reiter unten' }
 ];
 
 // Bangor, Kortum & Miller (2009), table 3: mean SUS score per adjective (n = 959)
