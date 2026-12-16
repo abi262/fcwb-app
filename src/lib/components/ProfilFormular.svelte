@@ -26,6 +26,7 @@
 		{#if hilfe}<p class="leise hilfe" id={`${name}-hilfe`}>{hilfe}</p>{/if}
 		<div
 			class="optionen"
+			class:einspaltig={Object.values(optionen).some((label) => label.length > 16)}
 			role={mehrfach ? 'group' : 'radiogroup'}
 			aria-label={legende}
 			aria-invalid={fehler[name] ? 'true' : undefined}
@@ -97,6 +98,7 @@
 		margin: 0;
 	}
 	fieldset {
+		min-width: 0; /* default is min-content: the page became wider than the phone */
 		border: none;
 		padding: 0;
 	}
@@ -112,8 +114,12 @@
 	}
 	.optionen {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
+	}
+	/* long labels ("Mittelfeld/Zentrum", "Verletzungsprävention") do not fit in half a phone width */
+	.einspaltig {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.option {
 		display: flex;

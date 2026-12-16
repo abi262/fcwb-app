@@ -106,3 +106,19 @@ test('Auswahl und Profil ohne Barrierefreiheits-Fehler', async ({ page, context 
 	await expect(page).toHaveURL(/\/profil$/);
 	await keineAxeFehler(page);
 });
+
+// Found while checking the screenshots for round 2: "Verletzungsprävention" made the profile page
+// wider than the phone
+test('Einrichten ohne seitliches Scrollen, auch auf kleinen Handys', async ({ page, context }) => {
+	for (const breite of [320, 390]) {
+		await context.clearCookies();
+		await page.setViewportSize({ width: breite, height: 664 });
+		await page.goto('/wer-bist-du');
+		const seitenbreite = () => page.evaluate(() => document.documentElement.scrollWidth);
+		expect(await seitenbreite()).toBe(breite);
+		await page.waitForLoadState('networkidle');
+		await page.getByRole('button', { name: 'Stürmer Test' }).click();
+		await expect(page).toHaveURL(/\/profil$/);
+		expect(await seitenbreite()).toBe(breite);
+	}
+});
