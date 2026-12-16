@@ -1,15 +1,16 @@
-# Checkliste Testtag (Usability-Test, 14.–20.12.2026)
+# Checkliste Testtag (Usability-Test Runde 2, 17.–20.12.2026)
 
 > Zum Ausdrucken. Gehört zu [docs/usability-test.md](../usability-test.md) und dem
 > [Moderationsleitfaden](moderationsleitfaden.md). Datum und Ort des Testtags: 🔲
 
 ## Am Vortag
 
-- [ ] Getestete Version steht fest: Tag `usability-v1`, im README unter «Getestete Version» verlinkt
-- [ ] Live-App öffnet sich: https://fcwb-rueckrunde.netlify.app
+- [ ] Getestete Version steht fest: Tag `usability-v2`, im README unter «Getestete Version» verlinkt
+- [ ] Live-App öffnet sich: https://fcwb-rueckrunde.netlify.app, und oben steht «Trainer-Bereich» (= neue Version ist live)
 - [ ] `npm run seed` funktioniert lokal (Zugang in `.env`)
-- [ ] Ausgedruckt pro Person: Einverständniserklärung, Protokollvorlage (Abschnitt 6), SUS (6.1), Kano (6.2, nur
-      Spieler); dazu 1× Moderationsleitfaden und diese Checkliste
+- [ ] Ausgedruckt pro Person: Einverständniserklärung und aus dem [PDF für Runde 2](aufgabenblatt-runde2.pdf) Aufgabenblatt, SUS,
+      Kano (nur Spieler) und die Protokollseite; dazu 1× Moderationsleitfaden und diese Checkliste
+- [ ] QR-Code auf dem Ausdruck mit dem Handy geprüft
 - [ ] Termine mit den Testpersonen bestätigt (Spieler mit verschiedenen Positionen, Trainer für S7/S12)
 - [ ] Zweite Person für das Protokoll angefragt (optional)
 
@@ -24,7 +25,8 @@
 
 - [ ] Daten zurücksetzen: `npm run seed` (gleicher Startzustand für alle)
 - [ ] Auf dem Testgerät die Spielerauswahl zurücksetzen: privates Fenster öffnen oder Cookies der Seite löschen,
-      damit die App mit «Wer bist du?» startet
+      und den ersten Spieler («Abilasan») vorwählen
+- [ ] Vor Aufgabe 6 (S11): neues privates Fenster öffnen, damit die App mit «Wer bist du?» startet
 - [ ] Wochentag notieren und prüfen, was die gelbe Karte anzeigt («Heute» / «Nächste · …» / «Nachholen · …»)
 - [ ] Niemand sonst nutzt die App während des Tests
 - [ ] Neue Protokollvorlage mit T-Nummer beschriftet; Stoppuhr auf 0
@@ -32,8 +34,8 @@
 
 ## Nach jeder Testperson
 
-- [ ] Protokoll vervollständigen (Zeit, Erfolg ja/teilweise/nein, Zitate) solange die Erinnerung frisch ist
-- [ ] SUS-Wert ausrechnen und in 7.2 eintragen; Kano-Antworten in 7.3 zählen
+- [ ] Protokoll vervollständigen (Zeit, Gerät, Erfolg ja/teilweise/nein, Art der Hilfe, Zitate) solange die Erinnerung frisch ist
+- [ ] Protokoll, SUS und Kano in [resultate.json](resultate.json) übertragen; `npm run auswertung` rechnet die Tabellen aus
 - [ ] Auffälligkeiten als Befund-Kandidat (7.4) notieren
 
 ## Nach dem Testtag

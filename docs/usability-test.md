@@ -7,8 +7,12 @@
 > Begleitende Unterlagen (zum Ausdrucken): [Moderationsleitfaden](usability/moderationsleitfaden.md) ·
 > [Einverständniserklärung](usability/einverstaendnis.md) · [Checkliste Testtag](usability/checkliste-testtag.md)
 >
-> **Zwei Runden:** Runde 1 (Peer-Test mit zwei Mitstudierenden, 16.12.2026) ist durchgeführt und in
-> [Abschnitt 9](#9-runde-1--peer-test-16122026) ausgewertet. Die Abschnitte 1–7 beschreiben Runde 2 mit Spielern der 2. Mannschaft und dem Trainer; deren Resultate sind noch offen.
+> **Zwei Runden:** Runde 1 (Peer-Test mit zwei Mitstudierenden, 16.12.2026, Version `usability-v1`) ist durchgeführt und in
+> [Abschnitt 9](#9-runde-1--peer-test-16122026) ausgewertet. Danach habe ich die drei Befunde korrigiert (README 4.1.4).
+> Die Abschnitte 1–7 beschreiben **Runde 2** (17.–20.12.2026, Version `usability-v2`) mit Spielern der 2. Mannschaft und dem
+> Trainer; deren Resultate sind noch offen. Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
+>
+> Zum Ausdrucken für Runde 2: [Aufgabenblatt, SUS, Kano und Protokolle (PDF)](usability/aufgabenblatt-runde2.pdf).
 
 ## 1. Ziele
 
@@ -24,6 +28,8 @@ Ich will prüfen, ob die Spieler der 2. Mannschaft die App **ohne Erklärung** v
 
 Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Erklärung und können den Status ohne Hilfe ändern und korrigieren; ein persönlicher Wochenstand motiviert ohne Punkte oder Ranglisten; die Spielerauswahl ohne Passwort reicht für den Prototyp; ein Plan nach Profil passt besser als allgemeine Übungen.
 
+In Runde 2 nicht geprüft werden das Verständnis von «ausgelassen zählt nicht» und vom Wochenstand (S5, S6) sowie Feedback und Fortschritt (S9, S10); sie stehen nicht auf dem Aufgabenblatt.
+
 ## 2. Rahmen
 
 | Punkt             | Plan                                                                                                             |
@@ -32,18 +38,21 @@ Geprüfte Annahmen aus README Kap. 2: Spieler finden die heutige Einheit ohne Er
 | Gerät             | Eigenes Smartphone der Testperson (Browser), alternativ mein Handy                                               |
 | Ort / Dauer       | Nach dem Training oder per Videocall mit geteiltem Bildschirm, **25–30 Min.** pro Person (inkl. SUS und Kano)    |
 | Methode           | Thinking aloud: Die Person sagt laut, was sie denkt. Ich helfe nur, wenn sie nicht weiterkommt, und notiere das. |
-| Getestete Version | Tag `usability-v1` auf GitHub + Link (in README «Getestete Version» eintragen)                                   |
+| Getestete Version | Runde 2: Tag `usability-v2` (Runde 1: `usability-v1`), Links in README «Getestete Version»                       |
 | Moderation        | Ich moderiere und protokolliere; falls möglich zweite Person als Protokollführer                                 |
 
 **Rollen und Szenarien**
 
-| Rolle                                                           | Szenarien     | Fragebogen                           |
-| --------------------------------------------------------------- | ------------- | ------------------------------------ |
-| Spieler (2. Mannschaft, verschiedene Positionen, eigenes Handy) | S1–S6, S8–S11 | Nachbefragung, SUS (6.1), Kano (6.2) |
-| Trainer                                                         | S7, S12       | Nachbefragung 1, 2, 8; SUS (6.1)     |
+| Rolle                                                           | Szenarien                          | Fragebogen                           |
+| --------------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| Spieler (2. Mannschaft, verschiedene Positionen, eigenes Handy) | S1, S2, S3, S4, S8, S11; Bonus S12 | Nachbefragung, SUS (6.1), Kano (6.2) |
+| Trainer                                                         | S12, S7                            | Nachbefragung 1, 2, 8; SUS (6.1)     |
 
-**Kurzversion** (wenn weniger als 25 Min. zur Verfügung stehen): S1, S2, S4, S6, S8, S11 + SUS. In der Auswertung
-wird markiert, wer die Kurzversion gemacht hat; nicht gespielte Szenarien zählen nicht als «nicht gelöst».
+Die Spieler lösen **dieselben Aufgaben wie in Runde 1**, damit sich die Runden vergleichen lassen. S5, S6, S9 und S10 entfallen in
+beiden Runden; nicht gespielte Szenarien zählen nicht als «nicht gelöst».
+
+**Kurzversion** (wenn weniger als 25 Min. zur Verfügung stehen): ohne Bonus S12 und ohne Kano. In der Auswertung wird markiert,
+wer die Kurzversion gemacht hat.
 
 **Stichprobe (nach dem Test ausfüllen, ohne Namen)**
 
@@ -58,7 +67,7 @@ wird markiert, wer die Kurzversion gemacht hat; nicht gespielte Szenarien zähle
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
 - [ ] Daten zurücksetzen: `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen; «Stürmer Test» ohne Profil, «Verteidiger Test» ohne Plan)
-- [ ] Auswahl auf dem Testgerät löschen (Cookies der Seite löschen oder privates Fenster), damit S11 mit «Wer bist du?» beginnt. Für S1–S10 wählt die Person danach den ersten Spieler (bzw. ich wähle ihn vor).
+- [ ] Auswahl auf dem Testgerät löschen (Cookies der Seite löschen oder privates Fenster), und den ersten Spieler vorwählen. **Direkt vor S11 ein neues privates Fenster öffnen**, damit S11 wie ein echter erster Start mit «Wer bist du?» beginnt.
 - [ ] Prüfen, welcher Wochentag heute ist: Die gelbe Einheit heisst nur am geplanten Tag «Heute», sonst «Nächste · …» oder «Nachholen · …». Notieren, was die Person sieht.
 - [ ] App-Link offen, Bildschirmaufnahme/Notizen bereit, Einverständnis zur Notiz von Zitaten eingeholt
 - [ ] Niemand sonst nutzt die App während des Tests (ohne Login und Passwort kann jeder jeden Spieler wählen)
@@ -80,7 +89,7 @@ wird markiert, wer die Kurzversion gemacht hat; nicht gespielte Szenarien zähle
 | S5                                       | «Wie viel hast du diese Woche schon geschafft? Zählt die ausgelassene Übung dazu?»                                                                                 | Wochenstand lesen                                                                             | Nennt «x von 3» und sagt, dass «ausgelassen» nicht zählt                                   |
 | S6                                       | «Du willst die ausgelassene Übung morgen doch noch machen. Sorge dafür, dass sie wieder ansteht.»                                                                  | Karte antippen → «Wieder als offen markieren»                                                 | Status wieder «Offen»                                                                      |
 | S7 _(optional, Trainer-Sicht)_           | «Stell dir vor, du bist der Trainer und willst für Samstag eine kurze Koordinationsübung eintragen.»                                                               | Trainer-Bereich → Neue Einheit → Formular                                                     | Einheit gespeichert; Fehlermeldungen verstanden                                            |
-| S8 _(Erweiterung)_                       | «Am Freitag warst du statt der geplanten Übung zwei Stunden an einem Turnier. Halte das fest.»                                                                     | Einheit Freitag → eigene Aktivität → Formular                                                 | Status «Ersetzt», Wochenstand steigt; erklärt, warum es nur 90 XP gibt                     |
+| S8 _(Erweiterung)_                       | «Am Freitag warst du statt der geplanten Übung zwei Stunden an einem Turnier. Halte das fest.»                                                                     | Einheit Freitag → «Andere Aktivität» → Formular                                               | Status «Ersetzt», Wochenstand steigt; erklärt, warum es nur 90 XP gibt                     |
 | S9 _(Erweiterung)_                       | «Die Übung vom Montag war dir zu schwer. Sorg dafür, dass dein Trainer das erfährt.»                                                                               | Erledigte Einheit → Feedback (Bewertung, Kommentar) → senden                                  | Feedback gespeichert; im Trainer-Bereich sichtbar                                          |
 | S10 _(Erweiterung)_                      | «Wie weit bist du insgesamt? Was passiert, wenn du dich nächste Woche verletzt?»                                                                                   | Level-Karte lesen → Mein Fortschritt → Pause-Woche                                            | Nennt Level und Serie; findet die Pause-Woche ohne Hilfe                                   |
 | S11 _(Erweiterung 4.1.2)_                | «Du öffnest die App zum ersten Mal. Du spielst im Sturm, hast kein Gym-Abo und trainierst draussen. Richte die App für dich ein.»                                  | Wer bist du? → «Stürmer Test» → Profil ausfüllen → speichern                                  | Profil gespeichert ohne Hilfe; Fehlermeldungen (falls welche) verstanden                   |
@@ -170,7 +179,7 @@ leitet der Link auf die Startseite der Zeitschrift weiter, weil deren Archiv umg
 Die Werte sind Mittelwerte, keine Grenzen. Ich nenne das Adjektiv, dessen Mittelwert dem eigenen SUS-Mittelwert am
 nächsten liegt (z. B. 74 → nahe «Good»). Bei 3–5 Personen lese ich den SUS nur als Tendenz, nicht als gesicherte Zahl.
 
-### 6.2 Kano-Fragebogen (nur Spieler, nach dem SUS, ca. 4 Min.)
+### 6.2 Kano-Fragebogen (nur Spieler, nach dem SUS, ca. 6 Min.)
 
 Ziel: herausfinden, welche Funktion als Nächstes den grössten Nutzen bringt. **Die Erweiterung nach dem Test wähle
 ich nach diesem Ergebnis** (zuerst Begeisterungs- oder Leistungsmerkmale mit vielen Nennungen; Basismerkmale, die
@@ -183,14 +192,21 @@ es schon gibt, auf den eben gesehenen Bildschirm zeigen.
 Antworten (für beide Fragen gleich): **1** Das würde mich freuen · **2** Das setze ich voraus · **3** Das ist mir
 egal · **4** Das nehme ich in Kauf · **5** Das würde mich stören
 
-| Nr. | Funktion                                                                       | Gibt es schon? | funktional 1–5 | dysfunktional 1–5 |
-| --- | ------------------------------------------------------------------------------ | -------------- | -------------- | ----------------- |
-| K1  | Level-System (XP, Level, Serie, Abzeichen)                                     | ja (4.1.1)     |                |                   |
-| K2  | Trainingspläne nach Position und Trainingsort                                  | ja (4.1.2)     |                |                   |
-| K3  | Feedback an den Trainer zu einer Übung                                         | ja (4.1.1)     |                |                   |
-| K4  | Ersatz-Aktivität eintragen (z. B. Turnier statt geplanter Übung)               | ja (4.1.1)     |                |                   |
-| K5  | Taktik-Tipps pro Position (kurze Erklärungen, was die Position im Spiel macht) | nein           |                |                   |
-| K6  | Wochenrückblick (am Ende der Woche: was erledigt, was ausgelassen, Tipp)       | nein           |                |                   |
+| Nr. | Funktion                                                                                          | Gibt es schon? | funktional 1–5 | dysfunktional 1–5 |
+| --- | ------------------------------------------------------------------------------------------------- | -------------- | -------------- | ----------------- |
+| K1  | Level-System (XP, Level, Serie, Abzeichen)                                                        | ja (4.1.1)     |                |                   |
+| K2  | Trainingspläne nach Position und Trainingsort                                                     | ja (4.1.2)     |                |                   |
+| K3  | Feedback an den Trainer zu einer Übung                                                            | ja (4.1.1)     |                |                   |
+| K4  | Ersatz-Aktivität eintragen (z. B. Turnier statt geplanter Übung)                                  | ja (4.1.1)     |                |                   |
+| K5  | Taktik-Tipps pro Position (kurze Erklärungen, was die Position im Spiel macht)                    | nein           |                |                   |
+| K6  | Wochenrückblick (am Ende der Woche: was erledigt, was ausgelassen, Tipp)                          | nein           |                |                   |
+| K7  | Rangliste / Team-Wettbewerb (wer hat diese Woche am meisten trainiert?)                           | nein           |                |                   |
+| K8  | Bonus-Training selbst auswählen («Entdecken»: zusätzliche Übungen suchen und in die Woche nehmen) | nein           |                |                   |
+| K9  | Navigation mit Reitern unten (feste Leiste am unteren Bildschirmrand)                             | nein           |                |                   |
+
+K7–K9 kamen am 16.12. nach Runde 1 dazu. Es sind Ideen, die noch nicht umgesetzt sind; die Person soll sie ohne Wertung beurteilen.
+Die Rangliste widerspricht meinem bisherigen Entscheid «keine Ranglisten» ([user-stories.md](user-stories.md), W2). Deshalb ist hier
+auch eine Rückweisung (R) ein wichtiges Ergebnis.
 
 **Auswertungsmatrix** (Zeile = funktionale Antwort, Spalte = dysfunktionale Antwort):
 
@@ -274,6 +290,9 @@ Tabelle in 6.1): 🔲
 | K4 Ersatz-Aktivität  |     |     |     |     |     |     |           |           |
 | K5 Taktik-Tipps      |     |     |     |     |     |     |           |           |
 | K6 Wochenrückblick   |     |     |     |     |     |     |           |           |
+| K7 Rangliste         |     |     |     |     |     |     |           |           |
+| K8 Bonus-Training    |     |     |     |     |     |     |           |           |
+| K9 Reiter unten      |     |     |     |     |     |     |           |           |
 
 Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
 
@@ -405,7 +424,7 @@ Schweregrad nach der Skala aus der SW14-Übung
 1 = kosmetisch · 2 = klein, tiefe Priorität · 3 = gross, hohe Priorität · 4 = Katastrophe. Auf der Skala in 7.4 entsprechen 2 und 3
 ungefähr «mittel». Die Schweregrade hat der KI-Agent vorgeschlagen, ich habe sie am 16.12.2026 bestätigt.
 
-| Nr.  | Befund                                                      | Betroffene | Schwere (0–4) | Belegt durch                                                                                | Mögliche Verbesserung (nur Vorschlag, nicht umgesetzt)                                                                                                                                                     | Issue                                                     |
+| Nr.  | Befund                                                      | Betroffene | Schwere (0–4) | Belegt durch                                                                                | Mögliche Verbesserung (Vorschlag vom 16.12.; umgesetzt ist, was in README 4.1.4 steht)                                                                                                                     | Issue                                                     |
 | ---- | ----------------------------------------------------------- | ---------- | ------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | R1-1 | Der Trainer-Bereich ist schwer zu finden                    | P1         | 3             | S12: Hilfe nötig; Feedback Grid «Unklar». P2 ohne Hilfe, 1 Min.                             | Einstieg sichtbarer machen, z. B. Tab-Leiste unten («Mein Plan», «Fortschritt», «Trainer»). Heute ist es ein kleiner Link ganz unten auf der Wochenübersicht und auf «Wer bist du?».                       | Entwurf in [offene-fragen.md](offene-fragen.md), Frage 26 |
 | R1-2 | Orientierung fehlt beim ersten Einrichten                   | P1         | 2             | S11: Hilfe nötig, «wusste am Anfang nicht, wo was ist». P2 ohne Hilfe, 1 Min.               | Zuerst in Runde 2 klären, **wo** es stockt. Möglich ist, dass «Spieler wechseln» ganz unten nicht gefunden wurde; dann ist die Ursache dieselbe wie bei R1-1 (Vermutung).                                  | Entwurf, Frage 26                                         |
@@ -418,6 +437,8 @@ lösten beide ohne Hilfe.
 
 ### 9.6 Vorschlag: in Runde 2 gezielt beobachten
 
+Übernommen und an die korrigierte Version angepasst in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
+
 1. **S12 / S7 (Trainer):** auf der Wochenübersicht starten und nicht sagen, wo der Trainer-Bereich ist. Notieren, wohin die Person zuerst
    tippt, ob sie bis ganz nach unten scrollt und wie lange sie bis zum Trainer-Bereich braucht.
 2. **S11 (Einrichten):** als echten Erststart durchführen (privates Fenster, beginnt bei «Wer bist du?») und **vor** S1 stellen. Notieren, an
@@ -426,3 +447,49 @@ lösten beide ohne Hilfe.
    «Was erwartest du hinter diesem Link?»
 4. **Nachbefragung Trainer:** Würden andere Tage als Mo/Mi/Fr gebraucht? **Spieler:** Stört es, dass man sich nicht selbst anlegen kann?
 5. **Protokoll:** selbst führen, Zeit stoppen, Gerät und Art der Hilfe notieren (fehlte in Runde 1).
+
+## 10. Runde 2 – wirken die Korrekturen?
+
+Zwischen den Runden habe ich nur die Befunde aus Runde 1 und zwei kleine Punkte aus dem Gesamt-Check korrigiert (README 4.1.4). Runde 2
+zeigt, ob die Korrekturen bei der Zielgruppe helfen. 17.–20.12.2026, Version `usability-v2`.
+
+### 10.1 Was sich geändert hat
+
+| Befund | Runde 1 (`usability-v1`)                                    | Runde 2 (`usability-v2`)                                                                                |
+| ------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| R1-1   | Link «Zum Trainer-Bereich» ganz unten auf der Seite         | «Trainer-Bereich» im Kopf der Wochenübersicht und von «Wer bist du?», ohne Scrollen sichtbar            |
+| R1-2   | Einleitung ohne Hinweis, was folgt; vier Fragen ohne Nummer | Beide Seiten sagen, was als Nächstes kommt; «Frage 1 von 4» bis «Frage 4 von 4»; Seite passt aufs Handy |
+| R1-3   | «Stattdessen etwas anderes gemacht?»                        | «Andere Aktivität», überall gleich                                                                      |
+| G1     | Nach Auswahl und Profil blieb `?/…` in der Adresse          | Adresse ist sauber                                                                                      |
+| G3     | Spieler ohne Plan sahen «0 von 0 Einheiten erledigt»        | «Diese Woche ist noch nichts geplant.»                                                                  |
+
+### 10.2 Gezielt beobachten
+
+**S11 – App einrichten** (neues privates Fenster, Start bei «Wer bist du?»)
+
+1. Liest die Person den Einleitungssatz? Weiss sie, welchen Spieler sie wählen soll?
+2. Stockt sie, und wenn ja, **wo** genau (Auswahl, eine der vier Fragen, Speichern)?
+3. Versteht sie danach die leere Woche («noch nichts geplant»)? Was erwartet sie als Nächstes?
+
+**S12 – Trainer-Bereich finden** (auf der Wochenübersicht starten, nicht sagen, wo er ist)
+
+1. Wohin tippt die Person zuerst? Scrollt sie nach unten?
+2. Zeit vom Vorlesen bis zum Öffnen des Trainer-Bereichs separat notieren.
+3. Stört der Trainer-Link die Spieler bei S1–S4 (versehentlich angetippt, Nachfrage)?
+
+**S8 – Turnier statt Übung:** Findet die Person «Andere Aktivität»? Was erwartet sie dahinter (nachfragen)? Der kürzere Text könnte auch
+weniger klar sein als der alte.
+
+**Nachbefragung zusätzlich:** Trainer: Braucht es andere Trainingstage als Mo/Mi/Fr? Spieler: Stört es, dass man sich nicht selbst als
+Spieler anlegen kann?
+
+### 10.3 Vergleich der Runden (nach dem Test ausfüllen)
+
+| Szenario            | Runde 1: ohne Hilfe gelöst | Runde 2: ohne Hilfe gelöst | Wirkt die Korrektur? |
+| ------------------- | -------------------------- | -------------------------- | -------------------- |
+| S8 Andere Aktivität | 2 / 2                      | 🔲                         | 🔲                   |
+| S11 Einrichten      | 1 / 2                      | 🔲                         | 🔲                   |
+| S12 Trainer-Bereich | 1 / 2                      | 🔲                         | 🔲                   |
+
+**Grenzen des Vergleichs:** Andere Personen (Mitstudierende statt Zielgruppe), sehr kleine Gruppen, und S11 beginnt in Runde 2 anders als in
+Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis.

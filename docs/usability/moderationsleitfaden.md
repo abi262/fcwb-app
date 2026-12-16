@@ -1,20 +1,21 @@
 # Moderationsleitfaden Usability-Test FCWB Rückrunde (max. 2 Seiten, zum Ausdrucken)
 
 > Gehört zu [docs/usability-test.md](../usability-test.md) (Szenarien, Protokoll, Auswertung). Dauer pro Person
-> **25–30 Min.**, Kurzversion ca. 15 Min. Testperson nur als **T1–T5** notieren.
+> **25–30 Min.**, Kurzversion ca. 15 Min. Testperson nur als **T1–T5** notieren. Für Runde 2 (17.–20.12.2026,
+> Version `usability-v2`); Aufgaben, Fragebögen und Protokolle zum Ausdrucken: [PDF](aufgabenblatt-runde2.pdf).
 
 ## Ablauf auf einen Blick
 
-| Teil | Was                                                 | Min.  |
-| ---- | --------------------------------------------------- | ----- |
-| 1    | Begrüssung, Einverständnis                          | 2–3   |
-| 2    | Lautes Denken erklären, kurze Übung                 | 1     |
-| 3    | Szenarien (Spieler S1–S6, S8–S11 · Trainer S7, S12) | 15–18 |
-| 4    | Nachbefragung                                       | 3     |
-| 5    | SUS (alle) und Kano (nur Spieler)                   | 5–6   |
-| 6    | Dank, Abschluss                                     | 1     |
+| Teil | Was                                                             | Min.  |
+| ---- | --------------------------------------------------------------- | ----- |
+| 1    | Begrüssung, Einverständnis                                      | 2–3   |
+| 2    | Lautes Denken erklären, kurze Übung                             | 1     |
+| 3    | Szenarien (Spieler S1–S4, S8, S11, Bonus S12 · Trainer S12, S7) | 12–15 |
+| 4    | Nachbefragung                                                   | 3     |
+| 5    | SUS (alle) und Kano (nur Spieler)                               | 8     |
+| 6    | Dank, Abschluss                                                 | 1     |
 
-Kurzversion: S1, S2, S4, S6, S8, S11 + SUS.
+Kurzversion: ohne Bonus S12 und ohne Kano.
 
 ## 1. Begrüssung und Einverständnis (vorlesen)
 
@@ -35,10 +36,12 @@ Kurze Aufwärmübung: «Schau dir den ersten Bildschirm an und sag mir, was du h
 ## 3. Szenarien
 
 - Einleitung aus usability-test.md Abschnitt 4 vorlesen («Stell dir vor, dein Trainer hat dir …»).
-- Szenarien **wörtlich** aus Abschnitt 5 vorlesen. **Keine Button-Namen nennen**, nicht zeigen, nicht nicken.
+- Aufgabenblatt geben und die Aufgaben **wörtlich** vorlesen. **Keine Button-Namen nennen**, nicht zeigen, nicht nicken.
 - Zeit ab Ende des Vorlesens stoppen. Notieren: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zitate.
-- Spieler: S1 → S2 → S3 → S4 → S5 → S6 → S8 → S9 → S10, **S11 zuerst**, wenn die Person die App noch nie gesehen
-  hat (Start mit «Wer bist du?»). Trainer: S7, S12.
+- Spieler: S1 → S2 → S3 → S4 → S8 → S11 → Bonus S12. **Vor S11 ein neues privates Fenster öffnen** (Start bei «Wer bist
+  du?»). Trainer: S12, S7.
+- **Besonders beobachten** bei S11 und S12, ob die Korrekturen aus Runde 1 helfen ([usability-test.md, Abschnitt
+  10.2](../usability-test.md#102-gezielt-beobachten)).
 
 **Neutrale Nachfragen** (statt Hilfe):
 
