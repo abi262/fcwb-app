@@ -239,6 +239,21 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Antworten auf docs/offene-fragen.md]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 16.12.2026 – Usability-Test Runde 1 (Peer-Test) auswerten (README 3.5, Issue #22)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal.
+- **Was ich selbst gemacht habe:** Den Peer-Test in der Vorlesung SW14 selbst als Testleiter mit zwei Mitstudierenden durchgeführt, die Protokolle von den Testpersonen ausfüllen lassen und die Fotos geliefert.
+- **Mein Auftrag:** Runde 1 in Testplan und README 3.5 eintragen, getrennt von Runde 2 auswerten, Befunde mit Schweregrad vorschlagen und Issue-Entwürfe schreiben. Fehlende Werte leer lassen, nichts erfinden. Die Befunde und die Idee einer Tab-Leiste habe ich vorgegeben; umgesetzt wird nichts (Feature-Freeze).
+- **Was die KI gemacht hat:**
+  - Meine Angaben mit den Protokollbildern verglichen und in [usability-test.md, Abschnitt 9](usability-test.md#9-runde-1--peer-test-16122026) übertragen (Zitate leicht geglättet);
+  - [resultate-runde1.json](usability/resultate-runde1.json) erstellt und mit dem Auswertungsskript ausgewertet;
+  - Schweregrade nach der Skala aus der SW14-Übung vorgeschlagen, Beobachtungspunkte für Runde 2 und drei Issue-Entwürfe geschrieben ([offene-fragen.md](offene-fragen.md), Fragen 21–28);
+  - README 3.5 nach Runde 1 und Runde 2 gegliedert.
+- **Gute Situation:** Das Skript meldete 100 % Erfolg, obwohl eine Person zweimal Hilfe brauchte. Der Agent bemerkte, dass «ja» im Testplan «ohne Hilfe» bedeutet, und weist deshalb beide Werte aus (14 von 14 gelöst, 12 von 14 ohne Hilfe).
+- **Schlechte Situation:** 🔲 _[von mir auszufüllen, falls mir beim Prüfen etwas auffällt]_
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Schweregrade bestätigt oder geändert]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Tabellen mit den Protokollen verglichen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
