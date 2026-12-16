@@ -27,6 +27,8 @@
 - [ ] Auf dem Testgerät die Spielerauswahl zurücksetzen: privates Fenster öffnen oder Cookies der Seite löschen,
       und den ersten Spieler («Abilasan») vorwählen
 - [ ] Vor Aufgabe 6 (S11): neues privates Fenster öffnen, damit die App mit «Wer bist du?» startet
+- [ ] Vor Aufgabe 5 (S8) auf dem Aufgabenblatt und im Protokoll den Tag ankreuzen, dessen Einheit **noch offen** ist.
+      Testtag Do/Fr: meist «Mittwoch», Sa/So: meist «Freitag» (Begründung: [Abschnitt 10.2](../usability-test.md#102-gezielt-beobachten))
 - [ ] Wochentag notieren und prüfen, was die gelbe Karte anzeigt («Heute» / «Nächste · …» / «Nachholen · …»)
 - [ ] Niemand sonst nutzt die App während des Tests
 - [ ] Neue Protokollvorlage mit T-Nummer beschriftet; Stoppuhr auf 0

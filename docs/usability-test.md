@@ -480,6 +480,10 @@ zeigt, ob die Korrekturen bei der Zielgruppe helfen. 17.–20.12.2026, Version `
 **S8 – Turnier statt Übung:** Findet die Person «Andere Aktivität»? Was erwartet sie dahinter (nachfragen)? Der kürzere Text könnte auch
 weniger klar sein als der alte.
 
+**S8 – Tag anpassen:** In Runde 1 (Mittwoch) lautete die Aufgabe «Am Freitag …». Donnerstag und Freitag hebt die App die Freitags-Einheit
+hervor; wer sie in S4 auslässt, findet dort «Andere Aktivität» nicht mehr. Deshalb kreuzt die Testleitung vor S8 den Tag an, dessen Einheit
+noch offen ist: Do/Fr meist «Mittwoch», Sa/So meist «Freitag». Der Rest des Wortlauts bleibt gleich; der Tag steht im Protokoll.
+
 **Nachbefragung zusätzlich:** Trainer: Braucht es andere Trainingstage als Mo/Mi/Fr? Spieler: Stört es, dass man sich nicht selbst als
 Spieler anlegen kann?
 

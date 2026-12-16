@@ -40,6 +40,8 @@ Kurze Aufwärmübung: «Schau dir den ersten Bildschirm an und sag mir, was du h
 - Zeit ab Ende des Vorlesens stoppen. Notieren: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zitate.
 - Spieler: S1 → S2 → S3 → S4 → S8 → S11 → Bonus S12. **Vor S11 ein neues privates Fenster öffnen** (Start bei «Wer bist
   du?»). Trainer: S12, S7.
+- **S8:** vorher den Tag ankreuzen, dessen Einheit noch offen ist (Do/Fr meist «Mittwoch», Sa/So meist «Freitag»), und genau diesen Tag
+  vorlesen.
 - **Besonders beobachten** bei S11 und S12, ob die Korrekturen aus Runde 1 helfen ([usability-test.md, Abschnitt
   10.2](../usability-test.md#102-gezielt-beobachten)).
 
