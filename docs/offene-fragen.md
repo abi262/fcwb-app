@@ -49,7 +49,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 13. ~~**G3: Wortlaut und ob überhaupt mergen.**~~ Entschieden am 16.12.2026: G1 und G3 kommen mit den Korrekturen nach Runde 1 in `usability-v2`.
     - Kontext: Neu steht im Wochenstand «Diese Woche ist noch nichts geplant.» statt «0 von 0 Einheiten erledigt» (ohne Balken). Der Hinweis unter den Einheiten nennt zusätzlich den Trainingsplan. Laut Auftrag hängt die Umsetzung vom Testbefund S11 ab.
     - Vorschlag: Nur mergen, wenn S11 zeigt, dass «0 von 0» verwirrt, oder wenn ich es so will. Sonst den G3-Commit (`0fe7e55`) weglassen und nur G1 mergen.
-14. **Issue-Entwürfe (gh ist nicht angemeldet, deshalb nicht angelegt).** Werden mit den Issues aus Frage 26 zusammen angelegt, als ein Issue «G1 + G3». Die Commits verweisen vorerst auf «G1/G3 from #21».
+14. ~~**Issue-Entwürfe G1 und G3.**~~ Erledigt am 16.12.2026: angelegt als [#29](https://github.com/abi262/fcwb-app/issues/29). Die Commits verweisen vorerst auf «G1/G3 from #21».
     - _Issue «G1: Aktion bleibt nach Weiterleitung in der Adresse»_: Nach «Wer bist du?» und «Profil speichern» steht live `/?/waehlen` bzw. `/?/speichern` in der Adresse (Gesamt-Check vom 08.12., Schwere gering). Lösung auf `fix/befunde-g1-g3`: Default-Actions ohne Query, E2E-Test in `profil.spec.js`. Merge nach dem Usability-Test.
     - _Issue «G3: Verständlicher Leerzustand statt «0 von 0 Einheiten erledigt»»_: Spieler ohne Plan und ohne Einheiten sehen «0 von 0». Vorschlag auf `fix/befunde-g1-g3`: «Diese Woche ist noch nichts geplant.», E2E-Test. Umsetzung abhängig vom Testbefund S11.
     - Vorschlag: Beide Issues anlegen; im PR «Closes #…» schreiben.
@@ -100,7 +100,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 25. **Protokollbilder: Herkunft und Beschriftung.**
     - Kontext: Die zwei PNG sind Bilder des digital ausgefüllten Protokolls. Bei P2 ist ein Name unkenntlich gemacht. In den Metadaten steht, dass die Dateien über Claude ausgegeben und möglicherweise bearbeitet wurden. Auf dem Bild von P2 steht zudem die Überschrift «Protokoll Testperson 1», bei P1 fehlt der Kopf.
     - Vorschlag: Die unbearbeiteten Originale privat aufbewahren (nicht im Repo), falls jemand die Nachweise prüfen will. Kurz bestätigen, dass ausser dem Namen nichts geändert wurde und P1/P2 richtig zugeordnet sind.
-26. **Issue-Entwürfe für die Befunde ab «mittel» (gh ist nicht angemeldet, deshalb nicht angelegt).** Umgesetzt sind alle drei auf `fix/korrekturen-runde1` (R1-1 als Link in der Kopfzeile, R1-3 als «Andere Aktivität»); es fehlen nur die Issue-Nummern.
+26. ~~**Issue-Entwürfe für die Befunde ab «mittel».**~~ Erledigt am 16.12.2026: angelegt als [#26](https://github.com/abi262/fcwb-app/issues/26), [#27](https://github.com/abi262/fcwb-app/issues/27) und [#28](https://github.com/abi262/fcwb-app/issues/28), umgesetzt auf `fix/korrekturen-runde1` (R1-1 als Link in der Kopfzeile, R1-3 als «Andere Aktivität»).
     - _Issue «R1-1: Trainer-Bereich ist schwer zu finden»_
       - Beobachtung: Peer-Test 16.12.2026, S12. P1 brauchte Hilfe («musste zuerst schauen, wie ich auf die Trainersicht komme») und nennt es als einzigen unklaren Punkt. P2 löste die Aufgabe ohne Hilfe in 1 Min.
       - Heute: Link «Zum Trainer-Bereich» ganz unten auf der Wochenübersicht und auf «Wer bist du?».

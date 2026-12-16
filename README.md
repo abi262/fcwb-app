@@ -324,11 +324,11 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
     4. Ideen ohne Schweregrad: Trainingstage pro Plan frei wählen (P1), eigenen Spieler anlegen (P2).
   - _Umgesetzt vor Runde 2_ (Details in [Kap. 4.1.4](#414-korrekturen-nach-runde-1), Befundliste in [docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1)):
 
-    | Befund                                    | Issue | Umsetzung                                              | Wirkt es? (Runde 2) |
-    | ----------------------------------------- | ----- | ------------------------------------------------------ | ------------------- |
-    | R1-1 Trainer-Bereich schwer zu finden (3) | 🔲    | Link «Trainer-Bereich» oben im Header statt ganz unten | 🔲                  |
-    | R1-2 Orientierung beim Einrichten (2)     | 🔲    | Einleitung sagt, was folgt; «Frage 1 von 4»            | 🔲                  |
-    | R1-3 Formulierung zu lang (2)             | 🔲    | «Andere Aktivität», überall gleich                     | 🔲                  |
+    | Befund                                    | Issue                                               | Umsetzung                                              | Wirkt es? (Runde 2) |
+    | ----------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ | ------------------- |
+    | R1-1 Trainer-Bereich schwer zu finden (3) | [#26](https://github.com/abi262/fcwb-app/issues/26) | Link «Trainer-Bereich» oben im Header statt ganz unten | 🔲                  |
+    | R1-2 Orientierung beim Einrichten (2)     | [#27](https://github.com/abi262/fcwb-app/issues/27) | Einleitung sagt, was folgt; «Frage 1 von 4»            | 🔲                  |
+    | R1-3 Formulierung zu lang (2)             | [#28](https://github.com/abi262/fcwb-app/issues/28) | «Andere Aktivität», überall gleich                     | 🔲                  |
 
     Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
 
@@ -508,7 +508,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - G1: Auswahl und Profil nutzen Default-Actions ohne Query. G3: eigener Leerzustand im [`Wochenstand.svelte`](src/lib/components/Wochenstand.svelte).
 
 - **Nachweise:**
-  - Issues: 🔲 _[R1-1, R1-2, R1-3, G1/G3, Runde 2 vorbereiten]_ · Pull Request: 🔲
+  - Issues: [#26](https://github.com/abi262/fcwb-app/issues/26) (R1-1), [#27](https://github.com/abi262/fcwb-app/issues/27) (R1-2), [#28](https://github.com/abi262/fcwb-app/issues/28) (R1-3), [#29](https://github.com/abi262/fcwb-app/issues/29) (G1/G3), [#30](https://github.com/abi262/fcwb-app/issues/30) (Runde 2 vorbereiten) · Pull Request: [#31](https://github.com/abi262/fcwb-app/pull/31)
   - Tests (16.12.2026, lokal): lint, check, 95 Unit-Tests und 36 E2E-Tests × iPhone/Desktop inkl. axe. Neu geprüft: Trainer-Link ohne Scrollen sichtbar, auch auf 320 × 568 px ([`navigation.spec.js`](tests/e2e/navigation.spec.js)); Einleitung, Fragen-Nummern, saubere Adresse und kein seitliches Scrollen ([`profil.spec.js`](tests/e2e/profil.spec.js)).
   - Vorher/Nachher (iPhone, automatisch erzeugt):
 
