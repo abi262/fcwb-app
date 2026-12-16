@@ -8,8 +8,9 @@
 - [x] Getestete Version steht fest: Tag `usability-v2`, im README unter «Getestete Version» verlinkt
 - [ ] Live-App öffnet sich: https://fcwb-rueckrunde.netlify.app, und oben steht «Trainer-Bereich» (= neue Version ist live)
 - [ ] `npm run seed` funktioniert lokal (Zugang in `.env`)
-- [ ] Ausgedruckt pro Person aus dem [PDF für Runde 2](aufgabenblatt-runde2.pdf): Einverständniserklärung (Seite 11), Aufgabenblatt, SUS,
-      Kano (nur Spieler) und die Protokollseite; dazu 1× Moderationsleitfaden und diese Checkliste
+- [ ] Pro Person ein PDF ausgedruckt: [Spieler](aufgabenblatt-runde2.pdf) (5 Seiten) oder [Trainer](aufgabenblatt-runde2-trainer.pdf)
+      (4 Seiten). Die letzte Seite (Protokoll) abtrennen und selbst behalten, T-Nummer eintragen
+- [ ] 1× Moderationsleitfaden und diese Checkliste ausgedruckt
 - [ ] QR-Code auf dem Ausdruck mit dem Handy geprüft
 - [ ] Termine mit den Testpersonen bestätigt (Spieler mit verschiedenen Positionen, Trainer für S7/S12)
 - [ ] Zweite Person für das Protokoll angefragt (optional)

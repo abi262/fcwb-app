@@ -140,4 +140,4 @@ Nicht in `usability-v2`, Start erst, wenn Runde 2 fertig ist. K7–K9 im Kano-Fr
     - Vorschlag: In Runde 2 kurz nachfragen ([usability-test.md, Abschnitt 10.2](usability-test.md#102-gezielt-beobachten)), dann entscheiden.
 33. **Runde 2: mehr als fünf Personen.**
     - Kontext: Vorbereitet sind Protokolle für T1–T5 und eines für den Trainer. Testen fünf Spieler **und** der Trainer, braucht der Trainer den Code T6.
-    - Vorschlag: In `resultate.json` einen Eintrag kopieren; Seite 4 des PDF bei Bedarf nochmals drucken.
+    - Vorschlag: In `resultate.json` einen Eintrag kopieren; Das PDF gilt für eine Person und wird einfach nochmals gedruckt.
