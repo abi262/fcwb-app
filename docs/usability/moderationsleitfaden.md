@@ -22,7 +22,7 @@ Kurzversion: ohne Bonus S12 und ohne Kano.
 > «Danke, dass du mitmachst. Ich teste eine App für die Vorbereitung auf die Rückrunde. Getestet wird die App,
 > nicht du – wenn etwas nicht klappt, liegt es an der App, und genau das will ich herausfinden.»
 
-- [Einverständniserklärung](einverstaendnis.md) geben, kurz zusammenfassen: freiwillig, jederzeit abbrechen,
+- [Einverständniserklärung](einverstaendnis.md) (Seite 11 im PDF) geben, kurz zusammenfassen: freiwillig, jederzeit abbrechen,
   Notizen nur als T1–T5, keine Namen, Bildschirmaufnahme nur mit Kreuz. Unterschreiben lassen.
 
 ## 2. Lautes Denken erklären

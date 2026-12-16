@@ -12,7 +12,7 @@
 > Die Abschnitte 1–7 beschreiben **Runde 2** (17.–20.12.2026, Version `usability-v2`) mit Spielern der 2. Mannschaft und dem
 > Trainer; deren Resultate sind noch offen. Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
 >
-> Zum Ausdrucken für Runde 2: [Aufgabenblatt, SUS, Kano und Protokolle (PDF)](usability/aufgabenblatt-runde2.pdf).
+> Zum Ausdrucken für Runde 2: [Aufgabenblatt, SUS, Kano, Protokolle und Einverständniserklärung (PDF)](usability/aufgabenblatt-runde2.pdf).
 
 ## 1. Ziele
 
