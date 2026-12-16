@@ -14,8 +14,8 @@ export async function load({ cookies }) {
 }
 
 // The only action of this page, so it is the default action: the form posts to /wer-bist-du
-// without "?/waehlen" (and without any other query). On Netlify, a redirect without its own query kept the query of the POST
-// URL (finding G1: "/?/waehlen" in the address bar after the redirect).
+// without "?/waehlen". On Netlify "/?/waehlen" stayed in the address bar after the redirect
+// (finding G1); without a query in the POST URL nothing can stay.
 export const actions = {
 	default: async ({ request, cookies }) => {
 		const id = (await request.formData()).get('id')?.toString() ?? '';
