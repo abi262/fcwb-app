@@ -17,7 +17,7 @@
 		</span>
 		{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
 			<span class="rueckmeldung ersatz">
-				<strong>Stattdessen:</strong>
+				<strong>Andere Aktivität:</strong>
 				{ersatzText(einheit.ersatz)}{mitKommentar(einheit.ersatz.notiz)}
 			</span>
 		{/if}

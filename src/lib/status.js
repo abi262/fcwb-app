@@ -36,7 +36,7 @@ export function ersatzText(ersatz) {
 	if (!ersatz) return '';
 	const art =
 		ersatz.art === 'andere' && ersatz.artText ? ersatz.artText : ERSATZ_ART_LABEL[ersatz.art];
-	return `${art ?? 'Eigene Aktivität'}, ${ersatz.dauer} Min.`;
+	return `${art ?? 'Andere Aktivität'}, ${ersatz.dauer} Min.`;
 }
 
 // Feedback of the player on a completed unit

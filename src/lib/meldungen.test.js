@@ -50,7 +50,7 @@ describe('messages of the extension 4.1.1', () => {
 	it('adds the counted training time as XP (information, not pressure)', () => {
 		expect(meldungAusUrl(url('meldung=erledigt&id=4'), einheiten).text).toContain('+20 XP.');
 		const m = meldungAusUrl(url('meldung=ersetzt&id=5'), einheiten);
-		expect(m.text).toBe('Eingetragen: Deine eigene Aktivität ersetzt «Stabi». +60 XP.');
+		expect(m.text).toBe('Eingetragen: Die andere Aktivität ersetzt «Stabi». +60 XP.');
 		expect(m.rueckgaengig).toBe(true);
 	});
 
