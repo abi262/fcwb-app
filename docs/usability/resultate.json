@@ -1,0 +1,482 @@
+{
+	"_anleitung": [
+		"Vorlage für die Resultate des Usability-Tests (SW14). Leer = noch nicht erfasst. Keine Namen eintragen, nur T1–T5.",
+		"rolle: Spieler oder Trainer · version: lang oder kurz",
+		"szenarien.Sx.erfolg: ja | teilweise | nein | - (nicht gespielt) · hilfe: true/false (Hilfe nötig?) · zeit: mm:ss",
+		"sus: 10 Antworten 1–5 in der Reihenfolge der Aussagen (docs/usability-test.md, 6.1), z. B. [4, 2, 5, 1, 4, 2, 5, 1, 4, 2]",
+		"kano.Kx: funktional und dysfunktional je 1–5 (1 freuen, 2 voraussetzen, 3 egal, 4 in Kauf, 5 stören); nur Spieler",
+		"Auswerten: npm run auswertung"
+	],
+	"testpersonen": [
+		{
+			"id": "T1",
+			"rolle": "",
+			"version": "",
+			"szenarien": {
+				"S1": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S2": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S3": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S4": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S5": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S6": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S7": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S8": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S9": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S10": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S11": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S12": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				}
+			},
+			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"kano": {
+				"K1": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K2": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K3": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K4": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K5": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				}
+			}
+		},
+		{
+			"id": "T2",
+			"rolle": "",
+			"version": "",
+			"szenarien": {
+				"S1": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S2": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S3": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S4": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S5": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S6": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S7": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S8": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S9": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S10": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S11": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S12": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				}
+			},
+			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"kano": {
+				"K1": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K2": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K3": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K4": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K5": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				}
+			}
+		},
+		{
+			"id": "T3",
+			"rolle": "",
+			"version": "",
+			"szenarien": {
+				"S1": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S2": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S3": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S4": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S5": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S6": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S7": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S8": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S9": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S10": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S11": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S12": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				}
+			},
+			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"kano": {
+				"K1": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K2": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K3": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K4": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K5": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				}
+			}
+		},
+		{
+			"id": "T4",
+			"rolle": "",
+			"version": "",
+			"szenarien": {
+				"S1": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S2": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S3": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S4": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S5": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S6": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S7": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S8": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S9": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S10": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S11": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S12": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				}
+			},
+			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"kano": {
+				"K1": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K2": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K3": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K4": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K5": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				}
+			}
+		},
+		{
+			"id": "T5",
+			"rolle": "",
+			"version": "",
+			"szenarien": {
+				"S1": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S2": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S3": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S4": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S5": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S6": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S7": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S8": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S9": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S10": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S11": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				},
+				"S12": {
+					"erfolg": "",
+					"hilfe": null,
+					"zeit": ""
+				}
+			},
+			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"kano": {
+				"K1": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K2": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K3": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K4": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K5": {
+					"funktional": null,
+					"dysfunktional": null
+				},
+				"K6": {
+					"funktional": null,
+					"dysfunktional": null
+				}
+			}
+		}
+	]
+}

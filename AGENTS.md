@@ -39,6 +39,7 @@ npm run dev          # start dev server (http://localhost:5173)
 npm run build        # production build (also run before every push)
 npm run preview      # preview the production build
 npm run seed         # reset the database with sample data (reads DB_URI and optional DB_NAME from .env)
+npm run auswertung   # usability test: Markdown tables from docs/usability/resultate.json
 npm run test         # unit tests (Vitest, src/lib/*.test.js)
 npm run test:e2e     # end-to-end tests (Playwright, iPhone + Desktop), always against fcwbDB_test
 npm run lint         # Prettier check + ESLint
@@ -73,6 +74,7 @@ src/
 vitest.config.js               # test config (plain JS helpers only, no SvelteKit plugin)
 scripts/seed.js                # CLI: reset a database with the sample data
 scripts/seed-data.js           # sample data + seedDatabase() (used by seed.js, E2E tests, deploy previews)
+scripts/auswertung*.js         # usability evaluation (CLI, pure logic, Vitest tests with made-up example data)
 tests/e2e/                     # Playwright tests; fixtures.js resets fcwbDB_test before every test
 playwright.config.js           # iPhone 13 + Desktop Chrome, fixed weekday FCWB_HEUTE=Mi, production build
 .github/workflows/ci.yml       # CI on every push/PR: lint, check, unit tests, build, E2E (MongoDB container)
