@@ -1,6 +1,6 @@
 # Offene Fragen an mich (Projektinhaber)
 
-Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, während ich nicht verfügbar war. Pro Frage: Kontext, Vorschlag des Agenten. Der Agent hat nichts davon selbst entschieden; wo er schon etwas vorbereitet hat, steht das dabei. Erledigte Fragen streiche ich durch oder lösche sie.
+Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, während ich nicht verfügbar war; Fragen 21–28 kamen am 16.12.2026 nach dem Peer-Test dazu. Pro Frage: Kontext, Vorschlag des Agenten. Der Agent hat nichts davon selbst entschieden; wo er schon etwas vorbereitet hat, steht das dabei. Erledigte Fragen streiche ich durch oder lösche sie.
 
 ## A) README und Dokumentation (Branch `docs/usability-resultate`)
 
@@ -82,3 +82,45 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
       4. `chore/abgabe-vorbereitung`, zuletzt, dann die Checkliste angleichen (Frage 17).
 
       Pushen möglichst gebündelt: Doku-PRs lösen keinen Netlify-Build aus, PR 2 und 3 schon.
+
+## E) Usability-Test Runde 1 (Peer-Test 16.12.2026)
+
+21. **Schweregrade bestätigen.**
+    - Kontext: In [usability-test.md, Abschnitt 9.5](usability-test.md#95-befunde-runde-1) stehen Vorschläge des Agenten nach der SW14-Skala (0–4): Trainer-Bereich 3, Einrichten 2, Formulierung 2.
+    - Vorschlag: Bestätigen oder ändern, dann das 🔲 in 9.5 und in README 3.5 entfernen. Für R1-1 wäre auch 2 vertretbar: P2 hatte kein Problem, und wer den Link einmal kennt, findet ihn wieder.
+22. **Erfolgsquote: 100 % oder 86 %?**
+    - Kontext: P1 hat S11 und S12 als «geschafft: ja» **und** «Hilfe: ja» eingetragen. Laut Testplan (Abschnitt 6) bedeutet «ja» aber «ohne Hilfe»; mit Hilfe wäre es «teilweise».
+    - Vorbereitet: Die Rohwerte sind unverändert. Die Auswertung nennt beide Zahlen (14 von 14 gelöst, 12 von 14 ohne Hilfe), im README steht 86 % als Kennzahl.
+    - Vorschlag: So lassen und in Runde 2 «teilweise» ankreuzen, sobald jemand Hilfe brauchte.
+23. **Dauer und Zeiten von P1 passen nicht genau zusammen.**
+    - Kontext: Ca. 2 Min. pro Aufgabe ergeben bei 7 Aufgaben ca. 14 Min., die Angabe zur Gesamtdauer ist ca. 12 Min. Beides sind grobe Schätzungen.
+    - Vorschlag: So lassen; beides ist im Dokument als Angabe bzw. Schätzung markiert und wird nicht ausgewertet.
+24. **Fehlende Angaben zum Ablauf.**
+    - Kontext: Nicht bekannt sind das Gerät, die Art der Hilfe bei S11 und S12, ob vor jeder Person geseedet wurde und der Gesamteindruck (Feld leer).
+    - Vorschlag: Falls ich mich sicher erinnere, in Abschnitt 9.1 bzw. 9.2 ergänzen; sonst «nicht notiert» lassen. Am wichtigsten ist, wobei P1 bei S11 Hilfe brauchte.
+25. **Protokollbilder: Herkunft und Beschriftung.**
+    - Kontext: Die zwei PNG sind Bilder des digital ausgefüllten Protokolls. Bei P2 ist ein Name unkenntlich gemacht. In den Metadaten steht, dass die Dateien über Claude ausgegeben und möglicherweise bearbeitet wurden. Auf dem Bild von P2 steht zudem die Überschrift «Protokoll Testperson 1», bei P1 fehlt der Kopf.
+    - Vorschlag: Die unbearbeiteten Originale privat aufbewahren (nicht im Repo), falls jemand die Nachweise prüfen will. Kurz bestätigen, dass ausser dem Namen nichts geändert wurde und P1/P2 richtig zugeordnet sind.
+26. **Issue-Entwürfe für die Befunde ab «mittel» (gh ist nicht angemeldet, deshalb nicht angelegt).**
+    - _Issue «R1-1: Trainer-Bereich ist schwer zu finden»_
+      - Beobachtung: Peer-Test 16.12.2026, S12. P1 brauchte Hilfe («musste zuerst schauen, wie ich auf die Trainersicht komme») und nennt es als einzigen unklaren Punkt. P2 löste die Aufgabe ohne Hilfe in 1 Min.
+      - Heute: Link «Zum Trainer-Bereich» ganz unten auf der Wochenübersicht und auf «Wer bist du?».
+      - Schwere: 3 (Vorschlag). Mögliche Lösung: Tab-Leiste unten mit «Mein Plan», «Fortschritt», «Trainer»; Alternative: Link in der Kopfzeile.
+      - Erledigt, wenn: Der Trainer-Bereich ist auf dem Handy ohne Scrollen erreichbar; E2E-Test vorhanden. Entscheid nach Runde 2.
+    - _Issue «R1-2: Orientierung beim ersten Einrichten der App»_
+      - Beobachtung: Peer-Test 16.12.2026, S11. P1 brauchte Hilfe («wusste am Anfang nicht, wo was ist, aber nachher war es klar»). P2 ohne Hilfe in 1 Min.
+      - Schwere: 2 (Vorschlag). Offen: an welcher Stelle es stockt (Spieler wechseln, Spieler wählen oder Profil). In Runde 2 als echten Erststart beobachten.
+      - Erledigt, wenn: Die Ursache ist bekannt und behoben, oder Runde 2 zeigt kein Problem (dann mit Begründung schliessen).
+    - _Issue «R1-3: «Stattdessen etwas anderes gemacht?» kürzer formulieren»_
+      - Beobachtung: Peer-Test 16.12.2026, S8. P2 fand den Text zu lang und brauchte dort am längsten (1.5 Min.). P1 ohne Probleme.
+      - Schwere: 2 (Vorschlag). Mögliche Texte: «Andere Aktivität eintragen» oder «Etwas anderes gemacht». «Ausfallgrund» passt nur teilweise, weil die Aktivität zählt und kein Grund verlangt wird.
+      - Erledigt, wenn: Der neue Text steht auf der Detailseite und der Ersatz-Seite, die E2E-Tests sind angepasst.
+    - Vorschlag: Alle drei Issues jetzt anlegen, umsetzen erst nach Runde 2.
+27. **Tab-Leiste und Ideen: Entscheid nach Runde 2.**
+    - Kontext: Eine Tab-Leiste würde R1-1 lösen, ist aber eine grössere Änderung an der Navigation und weicht vom Referenz-Mockup ab (README 3.4.1). Bei vielen Spielern ohne Trainer-Rolle wäre ein Reiter «Trainer» zudem überflüssig. Die Ideen «Trainingstage frei wählen» und «eigenen Spieler anlegen» sind nicht Teil des Kano-Fragebogens.
+    - Vorschlag: Nach Runde 2 zusammen mit dem Kano-Ergebnis entscheiden, was als Erweiterung umgesetzt wird.
+28. **Eigene Datendatei pro Runde.**
+    - Kontext: Runde 1 liegt in `docs/usability/resultate-runde1.json`. Die Vorlage `resultate.json` liegt auf `chore/auswertung-werkzeug` und bleibt für Runde 2 (T1–T5). So gibt es beim Mergen keinen Konflikt, und die Runden werden nicht vermischt. Das Skript ist auf diesem Branch noch nicht vorhanden; der Befehl in 9.3 funktioniert im Projekt erst nach dem Merge.
+    - Vorschlag: So lassen.
+
+**Bezug zu Frage 13 (G3):** Runde 1 liefert keinen Hinweis, ob «0 von 0 Einheiten erledigt» verwirrt; niemand hat es erwähnt. Der Entscheid bleibt bis nach Runde 2 offen.

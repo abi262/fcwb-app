@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 09.12.2026 – Skizzen in Kap. 3.2, KI-Deklaration (Kap. 6.1/6.2) aktualisiert. 08.12.: Feature-Freeze bis nach dem Usability-Test; Testunterlagen (Kap. 3.5), User Stories und Kano (Kap. 4.2.3) und [Abgabe-Checkliste](docs/abgabe-checkliste.md) vorbereitet. Vorher (06.12.): Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 16.12.2026 – Usability-Test Runde 1 (Peer-Test) in Kap. 3.5 eingetragen, Runde 2 mit der Zielgruppe folgt. 09.12.: Skizzen in Kap. 3.2, KI-Deklaration (Kap. 6.1/6.2) aktualisiert. 08.12.: Feature-Freeze bis nach dem Usability-Test; Testunterlagen (Kap. 3.5), User Stories und Kano (Kap. 4.2.3) und [Abgabe-Checkliste](docs/abgabe-checkliste.md) vorbereitet. Vorher (06.12.): Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -282,17 +282,46 @@ npm run dev                # http://localhost:5173
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-Die Usability-Evaluation findet in SW14 (14.–20.12.2026) statt. Ziele, Vorgehen und Szenarien unten sind der **Plan**; alle Resultate (🔲) trage ich erst nach dem Test ein. Unterlagen: [Testplan mit Protokoll- und Auswertungsvorlage](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md).
+Die Usability-Evaluation hat zwei Runden:
+
+- **Runde 1 (durchgeführt, 16.12.2026):** Peer-Test mit zwei Mitstudierenden in der Vorlesung SW14.
+- **Runde 2 (geplant):** Test mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. Alle Resultate dazu, auch SUS und Kano, sind mit 🔲 markiert und folgen nach dem Test.
+
+Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md).
 
 - **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** Verstehen die Spieler die App ohne Erklärung? Im Einzelnen: die nächste Einheit finden (S1), erledigen und korrigieren (S2–S3), bewusst auslassen und verstehen, dass «ausgelassen» nicht zählt (S4–S6), die Erweiterungen nutzen (Ersatz, Feedback, Level, S8–S10), die App beim ersten Start einrichten (S11); in der Trainer-Rolle eine Einheit erfassen (S7) und einen Plan zuweisen und anpassen (S12). Dazu die Gebrauchstauglichkeit insgesamt (SUS) und welche Funktion als Nächstes den grössten Nutzen bringt (Kano, Kap. 4.2.3). Geprüft werden damit auch die Annahmen aus Kap. 2.
-- **Vorgehen:** Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion S1, S2, S4, S6, S8, S11 + SUS, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
-- **Stichprobe:** 🔲 _[Anzahl Spieler und Trainer, Positionen, Gerät; wer schon am Mockup-Test (Übung 10) teilgenommen hat; Datum und Ort. Tabelle «Stichprobe» in docs/usability-test.md, Abschnitt 2]_
-- **Aufgaben/Szenarien:** S1–S12, wörtlich in [docs/usability-test.md, Abschnitt 5](docs/usability-test.md). Spieler: S1–S6 und S8–S11; Trainer: S7 und S12.
-- **Kennzahlen & Beobachtungen:** 🔲 _[Erfolgsquote pro Szenario, Hilfe-Quote, Ø Zeit; SUS pro Person und Mittelwert mit Einordnung; Einschätzungen 1–5 aus der Nachbefragung; wichtigste Beobachtungen und Zitate]_
-- **Nachweise:** 🔲 _[ausgefüllte, anonymisierte Protokolle und Auswertung in docs/usability-test.md; ggf. Fotos der Notizen ohne Namen]_
-- **Zusammenfassung der Resultate:** 🔲
-- **Abgeleitete Verbesserungen:** 🔲 _[Befunde mit Schwere kritisch/mittel/gering und GitHub-Issue; gewählte Erweiterung nach Kano]_
+- **Vorgehen:**
+  - _Runde 1:_ Moderiert, vor Ort, mit lautem Denken, ca. 12 Min. pro Person. Aufgaben schriftlich auf einem Blatt, ohne Button-Namen. Die Testpersonen füllten Protokoll (geschafft, Hilfe, Zeit, Zitat) und Feedback Grid selbst aus. Ohne SUS und Kano.
+  - _Runde 2 (Plan):_ Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion S1, S2, S4, S6, S8, S11 + SUS, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
+- **Stichprobe:**
+  - _Runde 1:_ Zwei Mitstudierende (P1, P2), die den Prototyp vorher nicht kannten. Gerät nicht notiert. **Einschränkung:** Mitstudierende statt Zielgruppe, nur zwei Personen, Angaben selbst ausgefüllt. Die Resultate sind deshalb Hinweise auf Probleme, kein Beleg, dass die App für die Spieler funktioniert.
+  - _Runde 2:_ 🔲 _[Anzahl Spieler und Trainer, Positionen, Gerät; wer schon am Mockup-Test (Übung 10) teilgenommen hat; Datum und Ort. Tabelle «Stichprobe» in docs/usability-test.md, Abschnitt 2]_
+- **Aufgaben/Szenarien:**
+  - _Runde 1:_ S1, S2, S3, S4, S8, S11 und als Bonus S12; Wortlaut des Aufgabenblatts in [docs/usability-test.md, Abschnitt 9.1](docs/usability-test.md#91-stichprobe-und-ablauf).
+  - _Runde 2:_ S1–S12, wörtlich in [docs/usability-test.md, Abschnitt 5](docs/usability-test.md). Spieler: S1–S6 und S8–S11; Trainer: S7 und S12.
+- **Kennzahlen & Beobachtungen:**
+  - _Runde 1 (n = 2, 14 Durchgänge):_
+    - Alle 14 Durchgänge gelöst, 12 davon ohne Hilfe (86 %). Hilfe brauchte P1 bei S11 (App einrichten) und S12 (Trainer-Bereich).
+    - Zeit: P2 je 1 Min. pro Aufgabe, bei S8 (Turnier statt Übung) 1.5 Min. P1 hat keine Zeiten notiert (mündlich geschätzt ca. 2 Min. pro Aufgabe).
+    - P1 zu S12: «musste zuerst schauen, wie ich auf die Trainersicht komme». P2 würde «Stattdessen etwas anderes gemacht» kürzer formulieren.
+    - Positiv: beide finden die App übersichtlich; P2 zu S2: «sehr einfach und wenige Klicks»; P1 gefällt das Level-System.
+  - _Runde 2:_ 🔲 _[Erfolgsquote pro Szenario, Hilfe-Quote, Ø Zeit; Einschätzungen 1–5 aus der Nachbefragung; wichtigste Beobachtungen und Zitate]_
+  - _SUS:_ 🔲 _[pro Person und Mittelwert mit Einordnung; nur Runde 2]_ · _Kano:_ 🔲 _[nur Runde 2]_
+- **Nachweise:**
+  - _Runde 1:_ [Protokoll P1](docs/usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](docs/usability/rohdaten/peer-P2-protokoll.png) · [Auswertung und Feedback Grid](docs/usability-test.md#9-runde-1--peer-test-16122026) · [Daten als JSON](docs/usability/resultate-runde1.json). Anonymisiert als P1/P2.
+  - _Runde 2:_ 🔲 _[ausgefüllte, anonymisierte Protokolle und Auswertung in docs/usability-test.md; ggf. Fotos der Notizen ohne Namen]_
+- **Zusammenfassung der Resultate:**
+  - _Runde 1:_ Die Hauptabläufe «erledigen und korrigieren» und «auslassen» (S1–S4) lösten beide Testpersonen ohne Hilfe. Schwierigkeiten gab es bei P1 mit der Orientierung: Trainer-Bereich finden (S12) und App einrichten (S11). P2 fand die Formulierung «Stattdessen etwas anderes gemacht» zu lang. Ob das auch für die Zielgruppe gilt, muss Runde 2 zeigen.
+  - _Runde 2:_ 🔲
+- **Abgeleitete Verbesserungen:**
+  - _Runde 1, Vorschläge nach Priorität (Schweregrad 0–4 nach der SW14-Übung, Einschätzung noch zu bestätigen 🔲):_
+    1. Trainer-Bereich sichtbarer machen, z. B. mit einer Tab-Leiste unten (Schwere 3). Grund: P1 brauchte Hilfe und nennt es als einzigen unklaren Punkt.
+    2. Orientierung beim ersten Einrichten verbessern (Schwere 2). Grund: P1 brauchte Hilfe; die genaue Stelle ist noch unklar.
+    3. «Stattdessen etwas anderes gemacht?» kürzer formulieren (Schwere 2). Grund: Hinweis von P2 und die längste Zeit.
+    4. Ideen ohne Schweregrad: Trainingstage pro Plan frei wählen (P1), eigenen Spieler anlegen (P2).
+  - Noch nichts davon ist umgesetzt: Die App bleibt bis nach Runde 2 unverändert (Feature-Freeze), damit beide Runden dieselbe Version testen. Details und Befundliste: [docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1).
+  - _Runde 2:_ 🔲 _[Befunde mit Schwere und GitHub-Issue; gewählte Erweiterung nach Kano]_
 
 ## 4. Erweiterungen [Optional]
 

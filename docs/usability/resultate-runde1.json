@@ -1,0 +1,40 @@
+{
+	"_anleitung": [
+		"Runde 1: Peer-Test vom 16.12.2026 (Mitstudierende, nicht die Zielgruppe), getestete Version usability-v1. Keine Namen, nur P1/P2.",
+		"Werte wörtlich aus den Protokollen (docs/usability/rohdaten). Leer = nicht erfasst, nichts geschätzt.",
+		"erfolg ist das Feld «Geschafft» des Protokolls; P1 hat bei S11 und S12 «ja» mit Hilfe «ja» eingetragen.",
+		"Nicht gestellt: S5, S6, S7, S9, S10. Kein SUS und kein Kano in Runde 1.",
+		"P1: keine Zeiten notiert (mündlich ca. 2 Min. pro Aufgabe, Schätzung, deshalb hier leer).",
+		"Auswerten (Skript auf dem Branch chore/auswertung-werkzeug): npm run auswertung -- docs/usability/resultate-runde1.json"
+	],
+	"testpersonen": [
+		{
+			"id": "P1",
+			"rolle": "Peer",
+			"version": "kurz",
+			"szenarien": {
+				"S1": { "erfolg": "ja", "hilfe": false, "zeit": "" },
+				"S2": { "erfolg": "ja", "hilfe": false, "zeit": "" },
+				"S3": { "erfolg": "ja", "hilfe": false, "zeit": "" },
+				"S4": { "erfolg": "ja", "hilfe": false, "zeit": "" },
+				"S8": { "erfolg": "ja", "hilfe": false, "zeit": "" },
+				"S11": { "erfolg": "ja", "hilfe": true, "zeit": "" },
+				"S12": { "erfolg": "ja", "hilfe": true, "zeit": "" }
+			}
+		},
+		{
+			"id": "P2",
+			"rolle": "Peer",
+			"version": "kurz",
+			"szenarien": {
+				"S1": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" },
+				"S2": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" },
+				"S3": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" },
+				"S4": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" },
+				"S8": { "erfolg": "ja", "hilfe": false, "zeit": "1:30" },
+				"S11": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" },
+				"S12": { "erfolg": "ja", "hilfe": false, "zeit": "1:00" }
+			}
+		}
+	]
+}

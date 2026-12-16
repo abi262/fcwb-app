@@ -6,6 +6,9 @@
 >
 > Begleitende Unterlagen (zum Ausdrucken): [Moderationsleitfaden](usability/moderationsleitfaden.md) ·
 > [Einverständniserklärung](usability/einverstaendnis.md) · [Checkliste Testtag](usability/checkliste-testtag.md)
+>
+> **Zwei Runden:** Runde 1 (Peer-Test mit zwei Mitstudierenden, 16.12.2026) ist durchgeführt und in
+> [Abschnitt 9](#9-runde-1--peer-test-16122026) ausgewertet. Die Abschnitte 1–7 beschreiben Runde 2 mit Spielern der 2. Mannschaft und dem Trainer; deren Resultate sind noch offen.
 
 ## 1. Ziele
 
@@ -280,3 +283,126 @@ GitHub-Issue.
 - Fehlt das Datum der Woche (z. B. 14.–20.12.)?
 - Verwirrt es, dass der persönliche Fokus denselben Titel hat wie eine Einheit?
 - «Hallo Abilasan» vs. «Beispielspieler» im Trainer-Bereich: fällt das auf?
+
+## 9. Runde 1 – Peer-Test 16.12.2026
+
+Peer-Test in der Vorlesung SW14 (Übung «Usability Evaluation», gegenseitiges Testen). Getestete Version: Tag
+[`usability-v1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v1).
+
+### 9.1 Stichprobe und Ablauf
+
+| Testperson | Profil                                                  | Gerät         | Dauer gesamt         | Zeit pro Aufgabe                                                               |
+| ---------- | ------------------------------------------------------- | ------------- | -------------------- | ------------------------------------------------------------------------------ |
+| P1         | Mitstudierende Person, kannte den Prototyp vorher nicht | nicht notiert | ca. 12 Min. (Angabe) | nicht gemessen; mündlich ca. 2 Min. pro Aufgabe (**Schätzung**, kein Messwert) |
+| P2         | Mitstudierende Person, kannte den Prototyp vorher nicht | nicht notiert | ca. 12 Min. (Angabe) | auf dem Protokoll notiert, auf 0.5 Min. gerundet                               |
+
+- **Ablauf:** moderiert, vor Ort, ich war Testleiter. Aufgaben schriftlich auf einem Blatt, lautes Denken. Das Protokoll
+  und das Feedback Grid haben die Testpersonen selbst ausgefüllt.
+- **Einschränkungen:**
+  - Mitstudierende sind **nicht die Zielgruppe** (Spieler der 2. Mannschaft, Trainer). Zwei Personen ergeben nur Hinweise, keine
+    belastbaren Quoten.
+  - «Geschafft» und «Hilfe» sind Selbstangaben der Testpersonen, nicht Beobachtungen des Testleiters. Worin die Hilfe bestand, ist
+    nicht notiert.
+  - Kein SUS und kein Kano-Fragebogen in Runde 1. S5, S6, S7, S9 und S10 wurden nicht gestellt.
+  - S11 («App zum ersten Mal öffnen») kam nach fünf Aufgaben mit einem anderen Spieler, war also kein echter Erststart.
+
+**Aufgaben (Wortlaut des Aufgabenblatts):** Ausgangslage: «Du spielst in der 2. Mannschaft des Fussballclubs FCWB und heisst in der
+App «Abilasan». Damit du fit in die Rückrunde startest, gibt dir dein Trainer jede Woche drei kurze Übungen für zuhause oder
+draussen. Die App zeigt dir, was ansteht, und du hältst fest, was du gemacht hast.»
+
+| Aufgabe | Szenario | Wortlaut                                                                                                                                                                                            |
+| ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | S1       | «Du hast heute Abend zehn Minuten Zeit. Finde heraus, was für dich vorgesehen ist.»                                                                                                                 |
+| 2       | S2       | «Du hast die Übung gemacht. Halte das in der App fest.»                                                                                                                                             |
+| 3       | S3       | «Hoppla – du hast dich vertippt, das war gar nicht die richtige Übung. Korrigiere das.»                                                                                                             |
+| 4       | S4       | «Bei der nächsten Übung merkst du: Heute hast du keine Zeit dafür. Was machst du?»                                                                                                                  |
+| 5       | S8       | «Am Freitag warst du statt der geplanten Übung zwei Stunden an einem Turnier. Halte das fest.»                                                                                                      |
+| 6       | S11      | «Jetzt bist du ein anderer Spieler: Du spielst im Sturm, hast kein Gym-Abo und trainierst draussen. Du öffnest die App zum ersten Mal. Richte sie für dich ein.»                                    |
+| + Bonus | S12      | «Falls noch Zeit bleibt: Du bist jetzt der Trainer. Gib dem Verteidiger einen passenden Trainingsplan. Er sagt dir, dass er die Übung am Montag nicht machen kann – ersetze sie durch eine andere.» |
+
+### 9.2 Protokolle
+
+Rohdaten: [Protokoll P1](usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](usability/rohdaten/peer-P2-protokoll.png)
+(ein Name ist unkenntlich gemacht). Die Zitate sind hier sprachlich leicht geglättet, der Originalwortlaut steht in den Bildern.
+
+**P1** (Zeiten nicht notiert)
+
+| Szenario | Geschafft | Hilfe  | Zitat / Beobachtung                                                       |
+| -------- | --------- | ------ | ------------------------------------------------------------------------- |
+| S1       | ja        | nein   | «war schön übersichtlich»                                                 |
+| S2       | ja        | nein   | «sehr bedienungsfreundlich, ich wusste direkt, was zu tun ist»            |
+| S3       | ja        | nein   | «das gleiche wie bei S2»                                                  |
+| S4       | ja        | nein   | «war auch schnell zu sehen mit Auslassen»                                 |
+| S8       | ja        | nein   | «übersichtlich, hatte keine Probleme»                                     |
+| S11      | ja        | **ja** | «wusste am Anfang nicht, wo was ist, aber nachher war es klar»            |
+| S12      | ja        | **ja** | «war auch gut, musste zuerst schauen, wie ich auf die Trainersicht komme» |
+
+**P2**
+
+| Szenario | Geschafft | Hilfe | Zeit     | Zitat / Beobachtung                                                                   |
+| -------- | --------- | ----- | -------- | ------------------------------------------------------------------------------------- |
+| S1       | ja        | nein  | 1 Min.   | «geht sehr schnell, da es direkt auf der ersten Seite ist»                            |
+| S2       | ja        | nein  | 1 Min.   | «sehr einfach und wenige Klicks, super»                                               |
+| S3       | ja        | nein  | 1 Min.   | –                                                                                     |
+| S4       | ja        | nein  | 1 Min.   | –                                                                                     |
+| S8       | ja        | nein  | 1.5 Min. | «ging etwas länger, ich würde «Stattdessen etwas anderes gemacht» kürzer formulieren» |
+| S11      | ja        | nein  | 1 Min.   | –                                                                                     |
+| S12      | ja        | nein  | 1 Min.   | –                                                                                     |
+
+### 9.3 Übersicht Erfolg, Hilfe, Zeit
+
+Daten: [usability/resultate-runde1.json](usability/resultate-runde1.json), getrennt von Runde 2 ausgewertet mit `npm run auswertung`.
+
+| Szenario  | P1        | P2  | Gelöst          | Ohne Hilfe gelöst | Hilfe nötig   | Zeit P2 (einzige notierte) |
+| --------- | --------- | --- | --------------- | ----------------- | ------------- | -------------------------- |
+| S1        | ✓         | ✓   | 2 / 2           | 2 / 2             | 0 / 2         | 1:00                       |
+| S2        | ✓         | ✓   | 2 / 2           | 2 / 2             | 0 / 2         | 1:00                       |
+| S3        | ✓         | ✓   | 2 / 2           | 2 / 2             | 0 / 2         | 1:00                       |
+| S4        | ✓         | ✓   | 2 / 2           | 2 / 2             | 0 / 2         | 1:00                       |
+| S8        | ✓         | ✓   | 2 / 2           | 2 / 2             | 0 / 2         | 1:30                       |
+| S11       | ✓ (Hilfe) | ✓   | 2 / 2           | 1 / 2             | 1 / 2         | 1:00                       |
+| S12       | ✓ (Hilfe) | ✓   | 2 / 2           | 1 / 2             | 1 / 2         | 1:00                       |
+| **Total** |           |     | 14 / 14 (100 %) | 12 / 14 (86 %)    | 2 / 14 (14 %) | 7:30                       |
+
+**Lesehilfe:** P1 hat S11 und S12 als «ja» mit Hilfe eingetragen. Nach der Definition in Abschnitt 6 («ja» = ohne Hilfe) wären das zwei
+«teilweise». Für den Vergleich mit Runde 2 gilt deshalb die Spalte «Ohne Hilfe gelöst» (86 %). Ein Zeitdurchschnitt über beide Personen
+ist nicht möglich, weil nur P2 Zeiten notiert hat.
+
+### 9.4 Feedback Grid
+
+| Feld                      | P1                                                                                                                               | P2                                                                                                               |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Was hat gut funktioniert? | Level-up-System mit XP «cool»; «schön und übersichtlich»                                                                         | «sehr übersichtlich gehalten, klar formuliert und für junge Athleten sehr nützlich»                              |
+| Was hat gestört?          | «eigentlich nichts, alles war einwandfrei»                                                                                       | nichts eingetragen                                                                                               |
+| Neue Ideen, Anforderungen | Trainingstage im Trainer-Bereich ändern können, damit es einfacher zu bedienen ist; Tage nicht fix auf Montag, Mittwoch, Freitag | sich selbst als Spieler anlegen können (eigener Name statt Beispielspieler), «falls ich es nicht übersehen habe» |
+| Was war unklar?           | «das Einzige war, dass ich die Trainersicht nicht direkt fand»                                                                   | nur den Satz «Stattdessen etwas anderes gemacht» umbenennen, z. B. «Ausfallgrund»                                |
+| Gesamteindruck            | nicht ausgefüllt                                                                                                                 | nicht ausgefüllt                                                                                                 |
+
+### 9.5 Befunde Runde 1
+
+Schweregrad nach der Skala aus der SW14-Übung
+([Nielsen Norman Group](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/)): 0 = kein Problem ·
+1 = kosmetisch · 2 = klein, tiefe Priorität · 3 = gross, hohe Priorität · 4 = Katastrophe. Auf der Skala in 7.4 entsprechen 2 und 3
+ungefähr «mittel». **Die Schweregrade sind eine Einschätzung des KI-Agenten und von mir noch nicht bestätigt:** 🔲
+
+| Nr.  | Befund                                                      | Betroffene | Schwere (Vorschlag) | Belegt durch                                                                                | Mögliche Verbesserung (nur Vorschlag, nicht umgesetzt)                                                                                                                                                     | Issue                                                     |
+| ---- | ----------------------------------------------------------- | ---------- | ------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| R1-1 | Der Trainer-Bereich ist schwer zu finden                    | P1         | 3                   | S12: Hilfe nötig; Feedback Grid «Unklar». P2 ohne Hilfe, 1 Min.                             | Einstieg sichtbarer machen, z. B. Tab-Leiste unten («Mein Plan», «Fortschritt», «Trainer»). Heute ist es ein kleiner Link ganz unten auf der Wochenübersicht und auf «Wer bist du?».                       | Entwurf in [offene-fragen.md](offene-fragen.md), Frage 26 |
+| R1-2 | Orientierung fehlt beim ersten Einrichten                   | P1         | 2                   | S11: Hilfe nötig, «wusste am Anfang nicht, wo was ist». P2 ohne Hilfe, 1 Min.               | Zuerst in Runde 2 klären, **wo** es stockt. Möglich ist, dass «Spieler wechseln» ganz unten nicht gefunden wurde; dann ist die Ursache dieselbe wie bei R1-1 (Vermutung).                                  | Entwurf, Frage 26                                         |
+| R1-3 | «Stattdessen etwas anderes gemacht» ist zu lang bzw. unklar | P2         | 2                   | S8: längste Zeit von P2 (1.5 Min.); Feedback Grid «Unklar». P1 ohne Probleme                | Kürzer, z. B. «Andere Aktivität eintragen». «Ausfallgrund» (Vorschlag P2) passt nur teilweise: Die Aktivität ersetzt die Einheit und gibt XP, und beim Auslassen fragt die App bewusst nicht nach Gründen. | Entwurf, Frage 26                                         |
+| R1-4 | Idee: Trainingstage im Trainer-Bereich frei wählen          | P1         | – (Idee)            | Feedback Grid «Ideen»                                                                       | Beim Zuweisen eines Plans die Tage wählen; die Planvorlagen arbeiten heute fix mit Mo/Mi/Fr. Bei einzeln erfassten Einheiten ist der Wochentag schon wählbar.                                              | –                                                         |
+| R1-5 | Idee: eigenen Spieler anlegen                               | P2         | – (Idee)            | Feedback Grid «Ideen»; passt zum Punkt «Hallo Abilasan» aus meinem Selbsttest (Abschnitt 8) | Spieler im Trainer-Bereich oder auf «Wer bist du?» erfassen. Heute gibt es nur die vier Beispielspieler.                                                                                                   | –                                                         |
+
+**Positiv:** beide nennen die App übersichtlich; «wenige Klicks» bei S2 (P2); Level und XP gefallen (P1). Die Hauptabläufe A und B (S1–S4)
+lösten beide ohne Hilfe.
+
+### 9.6 Vorschlag: in Runde 2 gezielt beobachten
+
+1. **S12 / S7 (Trainer):** auf der Wochenübersicht starten und nicht sagen, wo der Trainer-Bereich ist. Notieren, wohin die Person zuerst
+   tippt, ob sie bis ganz nach unten scrollt und wie lange sie bis zum Trainer-Bereich braucht.
+2. **S11 (Einrichten):** als echten Erststart durchführen (privates Fenster, beginnt bei «Wer bist du?») und **vor** S1 stellen. Notieren, an
+   welcher Stelle die Person stockt und ob «0 von 0 Einheiten erledigt» verwirrt (Befund G3 im [Gesamt-Check](gesamtcheck-2026-12.md)).
+3. **S8 (Turnier):** notieren, ob die Person den Link «Stattdessen etwas anderes gemacht?» zuerst übersieht oder anders versteht. Nachfragen:
+   «Was erwartest du hinter diesem Link?»
+4. **Nachbefragung Trainer:** Würden andere Tage als Mo/Mi/Fr gebraucht? **Spieler:** Stört es, dass man sich nicht selbst anlegen kann?
+5. **Protokoll:** selbst führen, Zeit stoppen, Gerät und Art der Hilfe notieren (fehlte in Runde 1).
