@@ -40,16 +40,16 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 
 ## C) Befunde G1 und G3 (Branch `fix/befunde-g1-g3`, erst nach dem Test mergen)
 
-11. **E2E-Tests sind nicht gelaufen.**
+11. ~~**E2E-Tests sind nicht gelaufen.**~~ Erledigt am 16.12.2026: Auf `fix/korrekturen-runde1` liefen alle E2E-Tests lokal gegen `fcwbDB_test`, inkl. der neuen Tests für G1 und G3.
     - Kontext: Atlas ist aus dem WLAN nicht erreichbar (Port 27017, bekannt seit dem Setup). Gelaufen sind Lint, Check, Unit-Tests und Build. Die geänderten bzw. neuen E2E-Tests in `tests/e2e/profil.spec.js` sind ungeprüft.
     - Vorschlag: Vor dem Push mit Hotspot `npm run test:e2e` ausführen, oder den PR öffnen und die CI (MongoDB-Container) prüfen lassen.
 12. **G1: Ursache «Netlify hängt die Query an» ist eine Vermutung.**
     - Kontext: Belegt ist nur, dass live `Location: /?/waehlen` kam und nur Weiterleitungen ohne eigene Query betroffen waren. Der Fix wirkt unabhängig von der Ursache: Die beiden Formulare senden jetzt ohne Query (Default-Actions auf `/wer-bist-du` und `/profil`), also kann nichts angehängt werden.
     - Vorschlag: In der Deploy Preview des PRs prüfen, dass nach «Wer bist du?» und «Profil speichern» kein `?/…` in der Adresse steht.
-13. **G3: Wortlaut und ob überhaupt mergen.**
+13. ~~**G3: Wortlaut und ob überhaupt mergen.**~~ Entschieden am 16.12.2026: G1 und G3 kommen mit den Korrekturen nach Runde 1 in `usability-v2`.
     - Kontext: Neu steht im Wochenstand «Diese Woche ist noch nichts geplant.» statt «0 von 0 Einheiten erledigt» (ohne Balken). Der Hinweis unter den Einheiten nennt zusätzlich den Trainingsplan. Laut Auftrag hängt die Umsetzung vom Testbefund S11 ab.
     - Vorschlag: Nur mergen, wenn S11 zeigt, dass «0 von 0» verwirrt, oder wenn ich es so will. Sonst den G3-Commit (`0fe7e55`) weglassen und nur G1 mergen.
-14. **Issue-Entwürfe (gh ist nicht angemeldet, deshalb nicht angelegt).** Die Commits verweisen vorerst auf «G1/G3 from #21».
+14. **Issue-Entwürfe (gh ist nicht angemeldet, deshalb nicht angelegt).** Werden mit den Issues aus Frage 26 zusammen angelegt, als ein Issue «G1 + G3». Die Commits verweisen vorerst auf «G1/G3 from #21».
     - _Issue «G1: Aktion bleibt nach Weiterleitung in der Adresse»_: Nach «Wer bist du?» und «Profil speichern» steht live `/?/waehlen` bzw. `/?/speichern` in der Adresse (Gesamt-Check vom 08.12., Schwere gering). Lösung auf `fix/befunde-g1-g3`: Default-Actions ohne Query, E2E-Test in `profil.spec.js`. Merge nach dem Usability-Test.
     - _Issue «G3: Verständlicher Leerzustand statt «0 von 0 Einheiten erledigt»»_: Spieler ohne Plan und ohne Einheiten sehen «0 von 0». Vorschlag auf `fix/befunde-g1-g3`: «Diese Woche ist noch nichts geplant.», E2E-Test. Umsetzung abhängig vom Testbefund S11.
     - Vorschlag: Beide Issues anlegen; im PR «Closes #…» schreiben.
@@ -74,7 +74,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 19. **Drei Worktree-Ordner neben dem Projekt.**
     - Kontext: Damit die Branches parallel bearbeitet werden konnten, ohne im Projektordner den Branch zu wechseln, liegen sie in `..\fcwb-wt-auswertung`, `..\fcwb-wt-befunde` und `..\fcwb-wt-abgabe`. Jeder hat einen Link `node_modules` auf das `node_modules` des Projekts.
     - Vorschlag: Nach dem Merge aufräumen. **Zuerst den Link entfernen** (sonst könnte das Löschen das echte `node_modules` treffen): `cmd /c rmdir ..\fcwb-wt-befunde\node_modules`, danach `git worktree remove --force ..\fcwb-wt-befunde`. Dasselbe für die anderen zwei Ordner.
-20. **Reihenfolge Push und Merge nach dem Test.**
+20. ~~**Reihenfolge Push und Merge nach dem Test.**~~ Überholt seit 16.12.2026: Punkte 1–3 kommen zusammen mit den Korrekturen nach Runde 1 in **einem** PR (`fix/korrekturen-runde1`). Offen bleibt nur Punkt 4.
     - Vorschlag (je ein PR, jeweils CI und Deploy Preview prüfen):
       1. `docs/usability-resultate`, zusammen mit den eingetragenen Testresultaten.
       2. `chore/auswertung-werkzeug`, oder schon vorher, falls ich das Skript für die Auswertung auf `main` brauche; lokal läuft es auch direkt im Worktree.
@@ -100,7 +100,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 25. **Protokollbilder: Herkunft und Beschriftung.**
     - Kontext: Die zwei PNG sind Bilder des digital ausgefüllten Protokolls. Bei P2 ist ein Name unkenntlich gemacht. In den Metadaten steht, dass die Dateien über Claude ausgegeben und möglicherweise bearbeitet wurden. Auf dem Bild von P2 steht zudem die Überschrift «Protokoll Testperson 1», bei P1 fehlt der Kopf.
     - Vorschlag: Die unbearbeiteten Originale privat aufbewahren (nicht im Repo), falls jemand die Nachweise prüfen will. Kurz bestätigen, dass ausser dem Namen nichts geändert wurde und P1/P2 richtig zugeordnet sind.
-26. **Issue-Entwürfe für die Befunde ab «mittel» (gh ist nicht angemeldet, deshalb nicht angelegt).**
+26. **Issue-Entwürfe für die Befunde ab «mittel» (gh ist nicht angemeldet, deshalb nicht angelegt).** Umgesetzt sind alle drei auf `fix/korrekturen-runde1` (R1-1 als Link in der Kopfzeile, R1-3 als «Andere Aktivität»); es fehlen nur die Issue-Nummern.
     - _Issue «R1-1: Trainer-Bereich ist schwer zu finden»_
       - Beobachtung: Peer-Test 16.12.2026, S12. P1 brauchte Hilfe («musste zuerst schauen, wie ich auf die Trainersicht komme») und nennt es als einzigen unklaren Punkt. P2 löste die Aufgabe ohne Hilfe in 1 Min.
       - Heute: Link «Zum Trainer-Bereich» ganz unten auf der Wochenübersicht und auf «Wer bist du?».
@@ -115,11 +115,29 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
       - Schwere: 2. Mögliche Texte: «Andere Aktivität eintragen» oder «Etwas anderes gemacht». «Ausfallgrund» passt nur teilweise, weil die Aktivität zählt und kein Grund verlangt wird.
       - Erledigt, wenn: Der neue Text steht auf der Detailseite und der Ersatz-Seite, die E2E-Tests sind angepasst.
     - Vorschlag: Alle drei Issues jetzt anlegen, umsetzen erst nach Runde 2.
-27. **Tab-Leiste und Ideen: Entscheid nach Runde 2.**
+27. ~~**Tab-Leiste und Ideen: Entscheid nach Runde 2.**~~ Bestätigt am 16.12.2026, Details in Abschnitt F.
     - Kontext: Eine Tab-Leiste würde R1-1 lösen, ist aber eine grössere Änderung an der Navigation und weicht vom Referenz-Mockup ab (README 3.4.1). Bei vielen Spielern ohne Trainer-Rolle wäre ein Reiter «Trainer» zudem überflüssig. Die Ideen «Trainingstage frei wählen» und «eigenen Spieler anlegen» sind nicht Teil des Kano-Fragebogens.
     - Vorschlag: Nach Runde 2 zusammen mit dem Kano-Ergebnis entscheiden, was als Erweiterung umgesetzt wird.
-28. **Eigene Datendatei pro Runde.**
+28. ~~**Eigene Datendatei pro Runde.**~~ Erledigt: `resultate.json` (Runde 2, mit K1–K9) und das Skript sind auf `fix/korrekturen-runde1`.
     - Kontext: Runde 1 liegt in `docs/usability/resultate-runde1.json`. Die Vorlage `resultate.json` liegt auf `chore/auswertung-werkzeug` und bleibt für Runde 2 (T1–T5). So gibt es beim Mergen keinen Konflikt, und die Runden werden nicht vermischt. Das Skript ist auf diesem Branch noch nicht vorhanden; der Befehl in 9.3 funktioniert im Projekt erst nach dem Merge.
     - Vorschlag: So lassen.
 
-**Bezug zu Frage 13 (G3):** Runde 1 liefert keinen Hinweis, ob «0 von 0 Einheiten erledigt» verwirrt; niemand hat es erwähnt. Der Entscheid bleibt bis nach Runde 2 offen.
+**Bezug zu Frage 13 (G3):** Runde 1 liefert keinen Hinweis, ob «0 von 0 Einheiten erledigt» verwirrt; niemand hat es erwähnt. Ich habe den Leerzustand trotzdem in `usability-v2` übernommen; Runde 2 beobachtet bei S11, ob er verstanden wird.
+
+## F) Nach Runde 2 (16.12.2026)
+
+Nicht in `usability-v2`, Start erst, wenn Runde 2 fertig ist. K7–K9 im Kano-Fragebogen helfen beim Entscheid.
+
+29. **Reiter unten (Woche, Entdecken, Team, Ich), Kano K9.**
+    - Kontext: Weicht vom Referenz-Mockup ab. Unten liegen schon das fixe Netlify-Badge (64 px frei) und die fixe Aktionsleiste auf der Detailseite.
+    - Vorschlag: Zuerst einen Entwurf für das Zusammenspiel der drei Elemente, dann umsetzen.
+30. **Rangliste / Team-Wettbewerb, Kano K7.**
+    - Kontext: Widerspricht dem bisherigen Entscheid «keine Ranglisten» (README 4.1.1, [user-stories.md](user-stories.md) W2, Annahme in Kap. 2).
+    - Vorschlag: Nur mit neuer Begründung und Schutzregeln umsetzen; bei mehrheitlich «Rückweisung» weglassen.
+31. **Entdecken / Bonus-Training selbst auswählen, Kano K8.**
+    - Vorschlag: Nach Kano-Ergebnis priorisieren.
+32. **Eigenen Spieler anlegen** (Idee von P2) und **Trainingstage frei wählen** (Idee von P1).
+    - Vorschlag: In Runde 2 kurz nachfragen ([usability-test.md, Abschnitt 10.2](usability-test.md#102-gezielt-beobachten)), dann entscheiden.
+33. **Runde 2: mehr als fünf Personen.**
+    - Kontext: Vorbereitet sind Protokolle für T1–T5 und eines für den Trainer. Testen fünf Spieler **und** der Trainer, braucht der Trainer den Code T6.
+    - Vorschlag: In `resultate.json` einen Eintrag kopieren; Seite 4 des PDF bei Bedarf nochmals drucken.

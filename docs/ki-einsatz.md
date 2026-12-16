@@ -254,6 +254,19 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2). 🔲 _[weitere Entscheide von mir zu ergänzen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Tabellen mit den Protokollen verglichen]_
 
+### 16.12.2026 – Korrekturen nach Runde 1 und Vorbereitung Runde 2 (README 3.5 und 4.1.4)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal, zuerst im Plan-Modus.
+- **Mein Auftrag:** Die drei Befunde aus Runde 1 sowie G1 und G3 vor Runde 2 korrigieren, alles in einem PR. Danach Testplan, Kano-Fragebogen (K7–K9), Aufgabenblatt als PDF und README für Runde 2 vorbereiten. Tab-Leiste, Rangliste, Entdecken, eigener Spieler und Trainingstage nur notieren. Pushen erst nach meinem OK, mergen nur ich.
+- **Was die KI gemacht hat:**
+  - Plan geschrieben (von mir freigegeben); darin auf einen Widerspruch zwischen meinen zwei Aufträgen hingewiesen (Runde 2 mit `usability-v1` oder `usability-v2`);
+  - Korrekturen umgesetzt und mit Unit- und E2E-Tests abgesichert, Screenshots neu erzeugt;
+  - Testplan, Moderationsleitfaden, Checkliste und Auswertungsskript angepasst, [Aufgabenblatt für Runde 2](usability/aufgabenblatt-runde2.pdf) erstellt (der QR-Code stammt vom Blatt aus Runde 1; der Agent hat ihn ausgelesen, er enthält die Live-Adresse).
+- **Gute Situation:** Beim Anschauen der neuen Screenshots fiel dem Agenten auf, dass die Profilseite breiter war als das Handy. Der Fehler war schon in `usability-v1`, und kein Test hatte ihn bemerkt. Er ist behoben und hat jetzt einen eigenen Test.
+- **Schlechte Situation:** Die erste Korrektur dieses Fehlers reichte nicht, «Mittelfeld/Zentrum» ragte noch aus dem Feld. Das sah der Agent erst auf dem nächsten Screenshot. Auch das PDF passte nach einer Änderung zuerst nicht mehr auf die A4-Seiten.
+- **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben. 🔲 _[weitere Entscheide von mir zu ergänzen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Deploy Preview auf dem Handy, PDF ausgedruckt, QR-Code gescannt]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
