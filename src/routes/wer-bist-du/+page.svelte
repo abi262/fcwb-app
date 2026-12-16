@@ -10,7 +10,7 @@
 	<title>Wer bist du? · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Wer bist du?" />
+<AppHeader titel="Wer bist du?" aktionHref="/trainer" aktionText="Trainer-Bereich" />
 
 <main class="inhalt">
 	<p class="einleitung">Wähle deinen Namen, damit du deine eigenen Einheiten siehst.</p>
@@ -36,10 +36,6 @@
 		Prototyp: Die Auswahl gilt nur auf diesem Gerät und braucht kein Passwort. Es sind nur
 		Beispieldaten gespeichert.
 	</p>
-
-	<footer class="fuss">
-		<a href="/trainer">Zum Trainer-Bereich</a>
-	</footer>
 </main>
 
 <style>
@@ -60,15 +56,5 @@
 	}
 	.liste .btn {
 		width: 100%;
-	}
-	.fuss {
-		text-align: center;
-		font-size: 0.9rem;
-	}
-	.fuss a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 0.6rem;
 	}
 </style>

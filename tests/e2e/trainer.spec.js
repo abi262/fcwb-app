@@ -36,7 +36,7 @@ test('Fehleingaben bleiben erhalten', async ({ page }) => {
 
 test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 	await startseite();
-	await page.getByRole('link', { name: 'Zum Trainer-Bereich' }).click();
+	await page.getByRole('link', { name: 'Trainer-Bereich' }).click();
 	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
 	await page.waitForLoadState('networkidle');
 
