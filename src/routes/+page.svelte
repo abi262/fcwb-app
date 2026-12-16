@@ -41,8 +41,8 @@
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
 		{#if data.einheiten.length === 0}
 			<p class="leise">
-				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst,
-				erscheinen sie hier.
+				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst oder
+				dir einen Trainingsplan gibt, erscheinen sie hier.
 			</p>
 		{:else}
 			<ul class="karten-liste">

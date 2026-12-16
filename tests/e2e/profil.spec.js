@@ -1,6 +1,6 @@
 // Extension 4.1.2: player selection without a password and the profile on the first start
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect } from './fixtures.js';
+import { test, expect, wochenstand } from './fixtures.js';
 
 async function keineAxeFehler(page) {
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -39,6 +39,9 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByText('Hallo Stürmer Test')).toBeVisible();
 	await expect(page.getByText('Für diese Woche sind noch keine Einheiten geplant.')).toBeVisible();
+	// Finding G3: an understandable empty state instead of "0 von 0 Einheiten erledigt"
+	await expect(wochenstand(page)).toHaveText('Diese Woche ist noch nichts geplant.');
+	await expect(wochenstand(page)).not.toContainText('0 von 0');
 
 	// The trainer sees the new profile
 	await page.goto('/trainer');
@@ -55,6 +58,34 @@ test('Spieler wechseln zeigt die Einheiten des anderen Spielers', async ({ page,
 	// The goalkeeper's plan started 3 weeks ago: week 4, "Aufbau"
 	await expect(page.getByText('Trainingsplan: Woche 4 von 10 · Aufbau')).toBeVisible();
 	await expect(page.getByRole('link', { name: /Lockerer Ausdauerlauf/ })).toHaveCount(0);
+});
+
+// Finding G1 (docs/gesamtcheck-2026-12.md): after these redirects "?/waehlen" or "?/speichern"
+// stayed in the address bar on Netlify. The forms now post without a query, so nothing can stay.
+test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
+	page,
+	context
+}) => {
+	const ohneQuery = (url) => new URL(url).search === '';
+	await context.clearCookies();
+	await page.goto('/wer-bist-du');
+	await page.waitForLoadState('networkidle');
+
+	const auswahl = page.waitForRequest((r) => r.method() === 'POST');
+	await page.getByRole('button', { name: 'Stürmer Test' }).click();
+	expect(ohneQuery((await auswahl).url())).toBe(true);
+	await expect(page).toHaveURL((url) => url.pathname === '/profil' && url.search === '');
+	await page.waitForLoadState('networkidle');
+
+	await page.getByRole('radio', { name: 'Sturm' }).check();
+	await page.getByRole('checkbox', { name: 'Draussen' }).check();
+	await page.getByRole('radio', { name: 'Mittel', exact: true }).check();
+	await page.getByRole('radio', { name: 'Antritt/Schnelligkeit' }).check();
+	const speichern = page.waitForRequest((r) => r.method() === 'POST');
+	await page.getByRole('button', { name: 'Profil speichern' }).click();
+	expect(ohneQuery((await speichern).url())).toBe(true);
+	await expect(page).toHaveURL((url) => url.pathname === '/' && url.search === '');
+	await expect(page.getByText('Hallo Stürmer Test')).toBeVisible();
 });
 
 test('Auswahl und Profil ohne Barrierefreiheits-Fehler', async ({ page, context }) => {

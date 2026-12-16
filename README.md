@@ -397,14 +397,14 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - in der Entlastungswoche wird die Dauer gekürzt (auf 5 Min. gerundet, mind. 10 Min.);
     - `isoWoche`, `montagVon`, `planWochenNr` rechnen mit dem heutigen Datum in Europe/Zurich; `vorlageVorschlagen` schlägt die Vorlage zum Fokus vor.
   - **Einheiten beim Lesen erzeugen:** Öffnet ein Spieler mit Plan die Wochenübersicht, legt [`src/lib/server/spieler.js`](src/lib/server/spieler.js) (`planDieserWoche`) die Einheiten der aktuellen Woche an, falls sie fehlen. Dazu dient `erzeugePlanEinheiten` in [`src/lib/db.js`](src/lib/db.js): ein Upsert pro Spieler, Woche und Slot, deshalb entstehen keine Doppel. Die Vorschau der 10 Wochen im Trainer-Bereich wird nur berechnet, nicht gespeichert.
-  - **Spielerauswahl:** Action `waehlen` in [`wer-bist-du/+page.server.js`](src/routes/wer-bist-du/+page.server.js) setzt das Cookie `fcwb_spieler`. `gewaehlterSpieler()` in `server/spieler.js` leitet ohne Auswahl zu «Wer bist du?» und ohne Profil zu `/profil` weiter.
+  - **Spielerauswahl:** Default-Action (seit Befund G1, vorher `waehlen`) in [`wer-bist-du/+page.server.js`](src/routes/wer-bist-du/+page.server.js) setzt das Cookie `fcwb_spieler`. `gewaehlterSpieler()` in `server/spieler.js` leitet ohne Auswahl zu «Wer bist du?» und ohne Profil zu `/profil` weiter.
   - **Validierung** auf dem Server in [`src/lib/validation.js`](src/lib/validation.js):
     - `pruefeProfil` (alle Gruppen Pflicht, mind. ein Ort);
     - `pruefePlanZuweisung` (Vorlage existiert, Start diese oder nächste Woche);
     - `pruefeUebungWahl` (gültiger Slot oder freier Tag, Übung existiert).
     - Wie bisher: Fehler pro Gruppe, Fokus aufs erste Fehlerfeld, Eingaben bleiben.
   - **Routen:**
-    - [`profil`](src/routes/profil/+page.server.js) mit Action `speichern`;
+    - [`profil`](src/routes/profil/+page.server.js) mit Default-Action (seit Befund G1, vorher `speichern`);
     - [`trainer/spieler/[id]`](src/routes/trainer/spieler/%5Bid%5D/+page.server.js) mit Actions `planZuweisen` und `planEntfernen` (erst nach Bestätigung `?entfernen=1`);
     - [`trainer/spieler/[id]/woche/[nr]`](src/routes/trainer/spieler/%5Bid%5D/woche/%5Bnr%5D/+page.server.js) mit Suche als GET-Formular und Action `uebernehmen`.
     - Eine getauschte Übung ersetzt in der laufenden Woche nur offene Einheiten; erledigte bleiben, wie sie sind.
