@@ -215,7 +215,7 @@ Usability-Test bei S1 beobachtet.
 vorbereitet in die Rückrunde gehe.
 
 Status: Kandidat für die Erweiterung nach dem Test; Entscheid nach Kano (K5 in
-[usability-test.md](usability-test.md#62-kano-fragebogen-nur-spieler-nach-dem-sus-ca-4-min)).
+[usability-test.md](usability-test.md#62-kano-fragebogen-nur-spieler-nach-dem-sus-ca-6-min)).
 
 ### US16 – Wochenrückblick (nicht umgesetzt)
 
