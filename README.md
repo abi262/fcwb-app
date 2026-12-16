@@ -315,7 +315,7 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
   - _Runde 1:_ Die Hauptabläufe «erledigen und korrigieren» und «auslassen» (S1–S4) lösten beide Testpersonen ohne Hilfe. Schwierigkeiten gab es bei P1 mit der Orientierung: Trainer-Bereich finden (S12) und App einrichten (S11). P2 fand die Formulierung «Stattdessen etwas anderes gemacht» zu lang. Ob das auch für die Zielgruppe gilt, muss Runde 2 zeigen.
   - _Runde 2:_ 🔲
 - **Abgeleitete Verbesserungen:**
-  - _Runde 1, Vorschläge nach Priorität (Schweregrad 0–4 nach der SW14-Übung, Einschätzung noch zu bestätigen 🔲):_
+  - _Runde 1, Vorschläge nach Priorität (Schweregrad 0–4 nach der SW14-Übung, vom KI-Agenten vorgeschlagen, von mir bestätigt):_
     1. Trainer-Bereich sichtbarer machen, z. B. mit einer Tab-Leiste unten (Schwere 3). Grund: P1 brauchte Hilfe und nennt es als einzigen unklaren Punkt.
     2. Orientierung beim ersten Einrichten verbessern (Schwere 2). Grund: P1 brauchte Hilfe; die genaue Stelle ist noch unklar.
     3. «Stattdessen etwas anderes gemacht?» kürzer formulieren (Schwere 2). Grund: Hinweis von P2 und die längste Zeit.

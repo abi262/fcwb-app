@@ -85,9 +85,8 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 
 ## E) Usability-Test Runde 1 (Peer-Test 16.12.2026)
 
-21. **Schweregrade bestätigen.**
+21. ~~**Schweregrade bestätigen.**~~ Erledigt am 16.12.2026: Trainer-Bereich 3, Einrichten 2, Formulierung 2 bestätigt.
     - Kontext: In [usability-test.md, Abschnitt 9.5](usability-test.md#95-befunde-runde-1) stehen Vorschläge des Agenten nach der SW14-Skala (0–4): Trainer-Bereich 3, Einrichten 2, Formulierung 2.
-    - Vorschlag: Bestätigen oder ändern, dann das 🔲 in 9.5 und in README 3.5 entfernen. Für R1-1 wäre auch 2 vertretbar: P2 hatte kein Problem, und wer den Link einmal kennt, findet ihn wieder.
 22. **Erfolgsquote: 100 % oder 86 %?**
     - Kontext: P1 hat S11 und S12 als «geschafft: ja» **und** «Hilfe: ja» eingetragen. Laut Testplan (Abschnitt 6) bedeutet «ja» aber «ohne Hilfe»; mit Hilfe wäre es «teilweise».
     - Vorbereitet: Die Rohwerte sind unverändert. Die Auswertung nennt beide Zahlen (14 von 14 gelöst, 12 von 14 ohne Hilfe), im README steht 86 % als Kennzahl.
@@ -105,15 +104,15 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
     - _Issue «R1-1: Trainer-Bereich ist schwer zu finden»_
       - Beobachtung: Peer-Test 16.12.2026, S12. P1 brauchte Hilfe («musste zuerst schauen, wie ich auf die Trainersicht komme») und nennt es als einzigen unklaren Punkt. P2 löste die Aufgabe ohne Hilfe in 1 Min.
       - Heute: Link «Zum Trainer-Bereich» ganz unten auf der Wochenübersicht und auf «Wer bist du?».
-      - Schwere: 3 (Vorschlag). Mögliche Lösung: Tab-Leiste unten mit «Mein Plan», «Fortschritt», «Trainer»; Alternative: Link in der Kopfzeile.
+      - Schwere: 3. Mögliche Lösung: Tab-Leiste unten mit «Mein Plan», «Fortschritt», «Trainer»; Alternative: Link in der Kopfzeile.
       - Erledigt, wenn: Der Trainer-Bereich ist auf dem Handy ohne Scrollen erreichbar; E2E-Test vorhanden. Entscheid nach Runde 2.
     - _Issue «R1-2: Orientierung beim ersten Einrichten der App»_
       - Beobachtung: Peer-Test 16.12.2026, S11. P1 brauchte Hilfe («wusste am Anfang nicht, wo was ist, aber nachher war es klar»). P2 ohne Hilfe in 1 Min.
-      - Schwere: 2 (Vorschlag). Offen: an welcher Stelle es stockt (Spieler wechseln, Spieler wählen oder Profil). In Runde 2 als echten Erststart beobachten.
+      - Schwere: 2. Offen: an welcher Stelle es stockt (Spieler wechseln, Spieler wählen oder Profil). In Runde 2 als echten Erststart beobachten.
       - Erledigt, wenn: Die Ursache ist bekannt und behoben, oder Runde 2 zeigt kein Problem (dann mit Begründung schliessen).
     - _Issue «R1-3: «Stattdessen etwas anderes gemacht?» kürzer formulieren»_
       - Beobachtung: Peer-Test 16.12.2026, S8. P2 fand den Text zu lang und brauchte dort am längsten (1.5 Min.). P1 ohne Probleme.
-      - Schwere: 2 (Vorschlag). Mögliche Texte: «Andere Aktivität eintragen» oder «Etwas anderes gemacht». «Ausfallgrund» passt nur teilweise, weil die Aktivität zählt und kein Grund verlangt wird.
+      - Schwere: 2. Mögliche Texte: «Andere Aktivität eintragen» oder «Etwas anderes gemacht». «Ausfallgrund» passt nur teilweise, weil die Aktivität zählt und kein Grund verlangt wird.
       - Erledigt, wenn: Der neue Text steht auf der Detailseite und der Ersatz-Seite, die E2E-Tests sind angepasst.
     - Vorschlag: Alle drei Issues jetzt anlegen, umsetzen erst nach Runde 2.
 27. **Tab-Leiste und Ideen: Entscheid nach Runde 2.**

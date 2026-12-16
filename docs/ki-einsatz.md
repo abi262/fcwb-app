@@ -251,7 +251,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - README 3.5 nach Runde 1 und Runde 2 gegliedert.
 - **Gute Situation:** Das Skript meldete 100 % Erfolg, obwohl eine Person zweimal Hilfe brauchte. Der Agent bemerkte, dass «ja» im Testplan «ohne Hilfe» bedeutet, und weist deshalb beide Werte aus (14 von 14 gelöst, 12 von 14 ohne Hilfe).
 - **Schlechte Situation:** 🔲 _[von mir auszufüllen, falls mir beim Prüfen etwas auffällt]_
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Schweregrade bestätigt oder geändert]_
+- **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2). 🔲 _[weitere Entscheide von mir zu ergänzen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Tabellen mit den Protokollen verglichen]_
 
 ## Reflexion
