@@ -25,8 +25,8 @@
 <main class="inhalt">
 	<p class="einleitung">
 		{#if erstesMal}
-			Schön, dass du da bist! Mit vier kurzen Angaben kann dein Trainer einen Plan wählen, der zu
-			deiner Position, deinem Trainingsort und deiner Fitness passt.
+			Schön, dass du da bist! Beantworte 4 kurze Fragen und speichere dein Profil. Danach siehst du
+			deine Woche. Dein Trainer wählt mit deinen Antworten einen Plan, der zu dir passt.
 		{:else}
 			Hat sich etwas geändert? Passe dein Profil an. Dein Trainer sieht die neuen Angaben.
 		{/if}

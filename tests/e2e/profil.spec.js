@@ -15,12 +15,19 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Wer bist du?' })).toBeVisible();
+	// Finding R1-2: both pages say what comes next
+	await expect(
+		page.getByText('Beim ersten Mal stellst du danach in 4 kurzen Fragen')
+	).toBeVisible();
 	await page.waitForLoadState('networkidle');
 
 	// "Stürmer Test" has no profile yet: first start
 	await page.getByRole('button', { name: 'Stürmer Test' }).click();
 	await expect(page).toHaveURL(/\/profil$/);
-	await expect(page.getByText('Schön, dass du da bist!')).toBeVisible();
+	await expect(page.getByText('Schön, dass du da bist!')).toContainText('Danach siehst du');
+	for (const nr of [1, 2, 3, 4]) {
+		await expect(page.getByText(`Frage ${nr} von 4`)).toBeVisible();
+	}
 	await page.waitForLoadState('networkidle');
 
 	// Empty form: one message per group, focus on the first group

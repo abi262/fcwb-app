@@ -16,9 +16,13 @@
 	});
 </script>
 
-{#snippet auswahl(name, legende, optionen, mehrfach = false, hilfe = '')}
+{#snippet auswahl(nr, name, legende, optionen, mehrfach = false, hilfe = '')}
 	<fieldset class="feld" class:ungueltig={fehler[name]}>
-		<legend>{legende} <span class="pflicht">*</span></legend>
+		<legend>
+			<!-- Orientation on the first start (finding R1-2) -->
+			<span class="frage-nr">Frage {nr} von 4</span>
+			{legende} <span class="pflicht">*</span>
+		</legend>
 		{#if hilfe}<p class="leise hilfe" id={`${name}-hilfe`}>{hilfe}</p>{/if}
 		<div
 			class="optionen"
@@ -58,16 +62,17 @@
 		</p>
 	{/if}
 
-	{@render auswahl('position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
+	{@render auswahl(1, 'position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
 	{@render auswahl(
+		2,
 		'orte',
 		'Wo kannst du trainieren?',
 		ORT_LABEL,
 		true,
 		'Mehrere Antworten möglich. Ohne Gym-Abo bekommst du keine Gym-Übungen.'
 	)}
-	{@render auswahl('niveau', 'Wie fit bist du gerade?', NIVEAU_LABEL)}
-	{@render auswahl('fokus', 'Woran möchtest du vor allem arbeiten?', FOKUS_LABEL)}
+	{@render auswahl(3, 'niveau', 'Wie fit bist du gerade?', NIVEAU_LABEL)}
+	{@render auswahl(4, 'fokus', 'Woran möchtest du vor allem arbeiten?', FOKUS_LABEL)}
 
 	<p class="leise"><span class="pflicht">*</span> Pflichtfeld</p>
 
@@ -99,6 +104,11 @@
 		padding: 0;
 		margin-bottom: 0.3rem;
 		font-weight: 600;
+	}
+	.frage-nr {
+		display: block;
+		font-size: var(--schrift-klein);
+		color: var(--text-leise);
 	}
 	.optionen {
 		display: grid;

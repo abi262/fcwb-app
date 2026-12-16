@@ -13,7 +13,9 @@
 <AppHeader titel="Wer bist du?" aktionHref="/trainer" aktionText="Trainer-Bereich" />
 
 <main class="inhalt">
-	<p class="einleitung">Wähle deinen Namen, damit du deine eigenen Einheiten siehst.</p>
+	<p class="einleitung">
+		Wähle deinen Namen. Beim ersten Mal stellst du danach in 4 kurzen Fragen dein Training ein.
+	</p>
 
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />
