@@ -73,7 +73,7 @@
 
 	{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
 		<section class="karte ersatz" aria-labelledby="ersatz-titel">
-			<h2 id="ersatz-titel">Stattdessen gemacht</h2>
+			<h2 id="ersatz-titel">Andere Aktivität</h2>
 			<p class="ohne-abstand"><strong>{ersatzText(einheit.ersatz)}</strong></p>
 			{#if einheit.ersatz.notiz}
 				<p class="ohne-abstand leise">{einheit.ersatz.notiz}</p>
@@ -114,15 +114,13 @@
 				</button>
 			</form>
 			<!-- Own activity instead of the planned unit (README 4.1.1): navigation only, no status change -->
-			<a class="anders-link" href={`/einheiten/${einheit._id}/ersatz`}>
-				Stattdessen etwas anderes gemacht?
-			</a>
+			<a class="anders-link" href={`/einheiten/${einheit._id}/ersatz`}> Andere Aktivität </a>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
 					<span aria-hidden="true">✓</span> Als erledigt markiert
 				{:else if einheit.status === STATUS.ERSETZT}
-					<span aria-hidden="true">✓</span> Ersetzt durch eigene Aktivität
+					<span aria-hidden="true">✓</span> Ersetzt durch andere Aktivität
 				{:else}
 					<span aria-hidden="true">–</span> Ausgelassen
 				{/if}

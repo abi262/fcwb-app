@@ -96,7 +96,7 @@ export const ABZEICHEN = [
 	{
 		id: 'eigene-initiative',
 		name: 'Eigene Initiative',
-		wie: 'Trage einmal eine eigene Aktivität statt einer Einheit ein.'
+		wie: 'Trage einmal eine andere Aktivität statt einer Einheit ein.'
 	},
 	{ id: 'serie-drei', name: '3 Wochen in Serie', wie: 'Schaffe 3 Wochen hintereinander.' },
 	{

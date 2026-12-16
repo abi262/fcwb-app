@@ -5,13 +5,23 @@
 </script>
 
 <section class="wochenstand" aria-label="Wochenstand">
-	<p class="zahl"><strong class="gross">{erledigt} von {total}</strong> Einheiten erledigt</p>
-	<div class="balken" aria-hidden="true">
-		<div class="fuellung" style="width: {prozent}%"></div>
-	</div>
+	{#if total === 0}
+		<!-- Finding G3: "0 von 0 Einheiten erledigt" for players without units read like a failure -->
+		<p class="leer">Diese Woche ist noch nichts geplant.</p>
+	{:else}
+		<p class="zahl"><strong class="gross">{erledigt} von {total}</strong> Einheiten erledigt</p>
+		<div class="balken" aria-hidden="true">
+			<div class="fuellung" style="width: {prozent}%"></div>
+		</div>
+	{/if}
 </section>
 
 <style>
+	.leer {
+		margin: 0;
+		font-weight: 700;
+		color: var(--blau-tief);
+	}
 	.zahl {
 		margin: 0 0 var(--abstand-2);
 		display: flex;

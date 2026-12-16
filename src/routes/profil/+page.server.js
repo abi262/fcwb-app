@@ -9,8 +9,10 @@ export async function load({ cookies }) {
 	return { spieler };
 }
 
+// Default action (the page has only this one): the form posts to /profil without "?/speichern",
+// so the redirect to "/" stays clean on Netlify too (finding G1, see wer-bist-du)
 export const actions = {
-	speichern: async ({ request, cookies }) => {
+	default: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies, { profilNoetig: false });
 		const { werte, fehler, profil, gueltig } = pruefeProfil(await request.formData());
 		if (!gueltig) {

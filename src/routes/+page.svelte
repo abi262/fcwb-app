@@ -25,7 +25,13 @@
 	<title>Meine Woche · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Meine Woche" untertitel={`Hallo ${data.spieler.name}`} ueberlappend />
+<AppHeader
+	titel="Meine Woche"
+	untertitel={`Hallo ${data.spieler.name}`}
+	aktionHref="/trainer"
+	aktionText="Trainer-Bereich"
+	ueberlappend
+/>
 
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
@@ -41,8 +47,8 @@
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
 		{#if data.einheiten.length === 0}
 			<p class="leise">
-				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst,
-				erscheinen sie hier.
+				Für diese Woche sind noch keine Einheiten geplant. Sobald dein Trainer welche erfasst oder
+				dir einen Trainingsplan gibt, erscheinen sie hier.
 			</p>
 		{:else}
 			<ul class="karten-liste">
@@ -88,7 +94,6 @@
 	<footer class="fuss">
 		<a href="/profil">Mein Profil</a>
 		<a href="/wer-bist-du">Nicht {data.spieler.name}? Spieler wechseln</a>
-		<a href="/trainer">Zum Trainer-Bereich</a>
 	</footer>
 </main>
 

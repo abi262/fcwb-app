@@ -12,10 +12,10 @@
 </script>
 
 <svelte:head>
-	<title>Eigene Aktivität eintragen · FCWB Rückrunde</title>
+	<title>Andere Aktivität eintragen · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Eigene Aktivität" zurueckHref={zurueck} zurueckText="Zur Einheit" />
+<AppHeader titel="Andere Aktivität" zurueckHref={zurueck} zurueckText="Zur Einheit" />
 
 <main class="inhalt">
 	<p class="einleitung">

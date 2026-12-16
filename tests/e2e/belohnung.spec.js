@@ -87,7 +87,7 @@ test('Fortschrittsseite zeigt Abzeichen und Pause-Woche', async ({ page, startse
 	await page.getByRole('link', { name: 'Mein Fortschritt und Abzeichen' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Mein Fortschritt' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Abzeichen (3 von 6)' })).toBeVisible();
-	await expect(page.getByText('Noch offen – Trage einmal eine eigene Aktivität')).toBeVisible();
+	await expect(page.getByText('Noch offen – Trage einmal eine andere Aktivität')).toBeVisible();
 
 	await page.getByRole('button', { name: 'Diese Woche Pause (verletzt/krank)' }).click();
 	await expect(page.getByRole('status')).toContainText('deine Serie bleibt stehen');

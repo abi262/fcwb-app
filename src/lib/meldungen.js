@@ -8,7 +8,7 @@ export function meldungText(art, titel) {
 		case 'erledigt':
 			return `«${titel}» ist als erledigt markiert.`;
 		case 'ersetzt':
-			return `Eingetragen: Deine eigene Aktivität ersetzt «${titel}».`;
+			return `Eingetragen: Die andere Aktivität ersetzt «${titel}».`;
 		case 'feedback':
 			return `Danke! Dein Feedback zu «${titel}» ist beim Trainer.`;
 		case 'ausgelassen':

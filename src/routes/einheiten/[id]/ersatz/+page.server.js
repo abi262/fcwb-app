@@ -3,7 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS } from '#lib/status.js';
 import { pruefeErsatz } from '#lib/validation.js';
 
-// Form "Stattdessen etwas anderes gemacht" (own activity instead of the planned unit, README 4.1.1)
+// Form "Andere Aktivität" (own activity instead of the planned unit, README 4.1.1)
 export async function load({ params }) {
 	const einheit = await db.getEinheit(params.id);
 	if (!einheit) {

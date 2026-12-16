@@ -66,7 +66,7 @@ test('Screenshots der Erweiterung', async ({ page }) => {
 
 	await page.goto('/');
 	await page.getByRole('link', { name: /Antritt und Sprint/ }).click();
-	await page.getByRole('link', { name: 'Stattdessen etwas anderes gemacht?' }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('radio', { name: 'Gym' }).check();
 	await page.getByLabel(/Dauer/).fill('60');

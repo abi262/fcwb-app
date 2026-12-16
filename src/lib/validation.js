@@ -120,7 +120,7 @@ export function pruefeErsatz(formData) {
 	const fehler = {};
 
 	if (!Object.hasOwn(ERSATZ_ART_LABEL, werte.art)) {
-		fehler.art = 'Bitte wähle, was du stattdessen gemacht hast.';
+		fehler.art = 'Bitte wähle, was du gemacht hast.';
 	} else if (werte.art === 'andere') {
 		if (werte.artText.length < 3) {
 			fehler.artText = 'Bitte beschreibe kurz, was du gemacht hast (mind. 3 Zeichen).';

@@ -16,12 +16,17 @@
 	});
 </script>
 
-{#snippet auswahl(name, legende, optionen, mehrfach = false, hilfe = '')}
+{#snippet auswahl(nr, name, legende, optionen, mehrfach = false, hilfe = '')}
 	<fieldset class="feld" class:ungueltig={fehler[name]}>
-		<legend>{legende} <span class="pflicht">*</span></legend>
+		<legend>
+			<!-- Orientation on the first start (finding R1-2) -->
+			<span class="frage-nr">Frage {nr} von 4</span>
+			{legende} <span class="pflicht">*</span>
+		</legend>
 		{#if hilfe}<p class="leise hilfe" id={`${name}-hilfe`}>{hilfe}</p>{/if}
 		<div
 			class="optionen"
+			class:einspaltig={Object.values(optionen).some((label) => label.length > 16)}
 			role={mehrfach ? 'group' : 'radiogroup'}
 			aria-label={legende}
 			aria-invalid={fehler[name] ? 'true' : undefined}
@@ -43,9 +48,10 @@
 	</fieldset>
 {/snippet}
 
+<!-- Default action of /profil, without a query in the URL (finding G1) -->
 <form
 	method="POST"
-	action="?/speichern"
+	action="/profil"
 	novalidate
 	class="formular"
 	bind:this={formular}
@@ -57,16 +63,17 @@
 		</p>
 	{/if}
 
-	{@render auswahl('position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
+	{@render auswahl(1, 'position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
 	{@render auswahl(
+		2,
 		'orte',
 		'Wo kannst du trainieren?',
 		ORT_LABEL,
 		true,
 		'Mehrere Antworten möglich. Ohne Gym-Abo bekommst du keine Gym-Übungen.'
 	)}
-	{@render auswahl('niveau', 'Wie fit bist du gerade?', NIVEAU_LABEL)}
-	{@render auswahl('fokus', 'Woran möchtest du vor allem arbeiten?', FOKUS_LABEL)}
+	{@render auswahl(3, 'niveau', 'Wie fit bist du gerade?', NIVEAU_LABEL)}
+	{@render auswahl(4, 'fokus', 'Woran möchtest du vor allem arbeiten?', FOKUS_LABEL)}
 
 	<p class="leise"><span class="pflicht">*</span> Pflichtfeld</p>
 
@@ -91,6 +98,7 @@
 		margin: 0;
 	}
 	fieldset {
+		min-width: 0; /* default is min-content: the page became wider than the phone */
 		border: none;
 		padding: 0;
 	}
@@ -99,10 +107,19 @@
 		margin-bottom: 0.3rem;
 		font-weight: 600;
 	}
+	.frage-nr {
+		display: block;
+		font-size: var(--schrift-klein);
+		color: var(--text-leise);
+	}
 	.optionen {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
+	}
+	/* long labels ("Mittelfeld/Zentrum", "Verletzungsprävention") do not fit in half a phone width */
+	.einspaltig {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.option {
 		display: flex;

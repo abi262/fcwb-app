@@ -2,11 +2,15 @@
 	// Blue header on every page (design variant "Trikot": jersey stripes and the club crest).
 	// Optional back link ("← Zur Wochenübersicht"). ueberlappend: extra space at the bottom,
 	// so the first card of the weekly overview can overlap the header.
+	// aktionHref/aktionText: optional link next to the title, visible without scrolling
+	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
 	let {
 		titel,
 		untertitel = '',
 		zurueckHref = '',
 		zurueckText = '',
+		aktionHref = '',
+		aktionText = '',
 		ueberlappend = false
 	} = $props();
 </script>
@@ -21,7 +25,12 @@
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
 		{/if}
-		<h1>{titel}</h1>
+		<div class="titelzeile">
+			<h1>{titel}</h1>
+			{#if aktionHref}
+				<a class="aktion" href={aktionHref}>{aktionText}</a>
+			{/if}
+		</div>
 		{#if untertitel}
 			<p class="untertitel">{untertitel}</p>
 		{/if}
@@ -74,7 +83,30 @@
 	.zurueck:hover {
 		text-decoration: underline;
 	}
+	/* wraps below the title on very small phones */
+	.titelzeile {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--abstand-1) var(--abstand-3);
+	}
+	.aktion {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 var(--abstand-3);
+		border: 2px solid var(--weiss);
+		border-radius: var(--radius);
+		color: var(--weiss);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.aktion:hover {
+		text-decoration: underline;
+	}
 	/* On the blue header the dark blue focus ring would be invisible: use white */
+	.aktion:focus-visible,
 	.zurueck:focus-visible {
 		outline-color: var(--weiss);
 	}

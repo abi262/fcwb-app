@@ -8,12 +8,12 @@ const FREITAG = 'Antritt und Sprint';
 async function oeffneErsatz(page, startseite) {
 	await startseite();
 	await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
-	await page.getByRole('link', { name: 'Stattdessen etwas anderes gemacht?' }).click();
-	await expect(page.getByRole('heading', { level: 1, name: 'Eigene Aktivität' })).toBeVisible();
+	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Andere Aktivität' })).toBeVisible();
 	await page.waitForLoadState('networkidle');
 }
 
-test('Eigene Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', async ({
+test('Andere Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', async ({
 	page,
 	startseite
 }) => {
@@ -21,7 +21,7 @@ test('Eigene Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', as
 	// Opening the form is navigation only
 	await page.getByRole('link', { name: '← Zur Einheit' }).click();
 	await expect(page.getByText('Offen', { exact: true })).toBeVisible();
-	await page.getByRole('link', { name: 'Stattdessen etwas anderes gemacht?' }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
 	await page.waitForLoadState('networkidle');
 
 	await page.getByRole('radio', { name: 'Gym' }).check();
@@ -31,13 +31,13 @@ test('Eigene Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', as
 
 	await expect(page).toHaveURL(/\/\?meldung=ersetzt/);
 	await expect(page.getByRole('status')).toContainText(
-		`Eingetragen: Deine eigene Aktivität ersetzt «${FREITAG}». +60 XP.`
+		`Eingetragen: Die andere Aktivität ersetzt «${FREITAG}». +60 XP.`
 	);
 	await expect(wochenstand(page)).toContainText('2 von 3');
 	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toContainText('Ersetzt');
 
 	await page.goto('/trainer');
-	await expect(page.getByText('Stattdessen: Gym, 60 Min. – «Beine und Rumpf»')).toBeVisible();
+	await expect(page.getByText('Andere Aktivität: Gym, 60 Min. – «Beine und Rumpf»')).toBeVisible();
 	await expect(wochenstand(page)).toContainText('2 von 3');
 });
 
@@ -54,7 +54,7 @@ test('Ersetzen lässt sich rückgängig machen', async ({ page, startseite }) =>
 	await expect(wochenstand(page)).toContainText('1 von 3');
 	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toContainText('Offen');
 	await page.goto('/trainer');
-	await expect(page.getByText('Stattdessen:')).toHaveCount(0);
+	await expect(page.getByText('Andere Aktivität:')).toHaveCount(0);
 });
 
 test('Formular prüft die Eingaben und behält sie', async ({ page, startseite }) => {
@@ -62,7 +62,7 @@ test('Formular prüft die Eingaben und behält sie', async ({ page, startseite }
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
 
 	await expect(page.getByRole('alert')).toContainText('Bitte prüfe die markierten Felder (2)');
-	await expect(page.getByText('Bitte wähle, was du stattdessen gemacht hast.')).toBeVisible();
+	await expect(page.getByText('Bitte wähle, was du gemacht hast.')).toBeVisible();
 	await expect(page.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
 	await expect(page.getByRole('radio', { name: 'Fussball / Match' })).toBeFocused();
 	await page.waitForLoadState('networkidle'); // new page after the error: wait for hydration

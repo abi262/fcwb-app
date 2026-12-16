@@ -143,8 +143,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Der erste E2E-Lauf fand im Trainer-Bereich einen fehlenden Leerschlag («60 Min.– «Notiz»»): Svelte entfernt Leerzeichen am Rand von `{#if}`-Blöcken. Behoben mit einer kleinen Hilfsfunktion.
   - Auf den ersten Screenshots war die Erfolgsmeldung mit Feier zu schmal und die Feier-Zeile halb durchsichtig (Animation mitten im Ablauf fotografiert). Behoben: Buttons unter den Text, Screenshots mit «Bewegung reduzieren».
   - Auf `main` lagen Commits mit Verweisen auf «#9»/«#10», die es als Issues noch nicht gab; die neuen Issues erhalten diese Nummern.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – u. a. Erweiterung vor dem Usability-Test, eigene Aktivität ersetzt eine Einheit, Wochen-Serie mit Pause, Level-Namen/XP-Regeln geprüft?]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy getestet, Diff im PR gelesen, Quellen stichprobenartig geöffnet]_
+- **Was ich entschieden habe:** Die Ideen (Level-System, Feedback an den Trainer, eigene Ersatz-Aktivität) habe ich selbst eingebracht. Bewusst nur positive Belohnung, keine Strafen oder Schuldmeldungen (Stand vor dem Usability-Test; kann nach den Resultaten angepasst werden).
+- **Was ich selbst geprüft habe:** Deploy Preview auf dem Handy getestet.
 
 ### 06.12.2026 – Erweiterung «Trainingspläne nach Profil und Position» (README 4.1.2, Phase 1)
 
@@ -160,8 +160,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Ein Unit-Test zeigte, dass «Steigerungsläufe» (für mehrere Positionen) als positionsspezifisch galten und dem Flügel immer zuerst vorgeschlagen wurden. Behoben: Je weniger Positionen eine Übung hat, desto spezifischer ist sie.
   - In der Recherche stand zuerst eine falsche PubMed-Nummer (Harøy 2019) und ein nicht geprüfter FIFA-Link. Beim Nachprüfen gefunden und durch geprüfte Links ersetzt.
   - E2E-Test: «Mittel» passte auch auf «Mittelfeld». Behoben mit exakter Suche.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Übungsliste/Vorlagen freigegeben, Auswahl ohne Passwort für den Prototyp, was nach dem Test kommt]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Profil und Plan selbst durchgespielt, Quellen geöffnet, Diff im PR gelesen]_
+- **Was ich entschieden habe:** Idee selbst eingebracht; Spielerauswahl ohne Login/Passwort für den Prototyp.
+- **Was ich selbst geprüft habe:** Deploy Preview von PR #18 auf dem Handy getestet.
 
 ### 06.12.2026 – Gestaltung «Trikot» (README 4.1.3)
 
@@ -169,7 +169,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Mein Auftrag:** Die App hochwertiger und sportlicher gestalten, ohne Struktur und Workflows des Mockups zu ändern. Design-Tokens, Header mit Logo, Karten, Status mit Icon und Text, ansprechender Fortschritt, kleine Erfolgsanimation, `prefers-reduced-motion`. Zuerst 2–3 Varianten zeigen, erst nach meiner Wahl umsetzen. Die nächste Einheit soll auf dem Handy beim Öffnen sichtbar sein.
 - **Vorgehen:**
   - Der Agent baute drei Varianten der Wochenübersicht als statische Entwürfe («Stadion», «Matchday», «Trikot») und fotografierte sie im iPhone-Format.
-  - Ich wählte «Trikot», gab das Vereinswappen frei (Zustimmung des Vereins) und legte Issue #19 an.
+  - Ich habe die Empfehlung des Agenten («Trikot») im Dialog übernommen, ohne die Varianten selbst zu vergleichen, das Vereinswappen freigegeben (Zustimmung des Vereins) und Issue #19 angelegt.
   - Gearbeitet wurde auf `feat/design-trikot`, ab dem Stand von PR #18; gepusht wird erst nach dessen Merge.
 - **Was die KI gemacht hat:**
   - Design-Tokens in `app.css`; Header mit Streifen und Wappen; Fokus und Wochenstand in einer Karte; neue Komponente `Belohnung`; Einheiten-Karten mit Farbleiste und inline-SVG-Icons; Level-Karte unter den Einheiten.
@@ -179,8 +179,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Beim Verkleinern des Logos schlug das Speichern fehl, das Skript lief trotzdem weiter und löschte die Original-Datei `static/images.jpeg`. Sie war noch nicht in Git, deshalb nicht wiederherstellbar.
   - Das Logo wurde aus der Kopie des Bilds im Chat neu erstellt. Seither bricht das Skript bei jedem Fehler sofort ab.
   - Helle Streifen im Header hätten den Kontrast der weissen Schrift auf etwa 4.2:1 gesenkt (unter AA). Der Agent hat es vor dem Commit nachgerechnet und auf dunkle Streifen gewechselt.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Variante «Trikot», Logo mit Zustimmung des Vereins, Level-Karte nach unten]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Deploy Preview auf dem Handy, Lighthouse, Kontrast, Logo-Qualität]_
+- **Was ich entschieden habe:** Zustimmung des Vereins zum FCWB-Wappen selbst eingeholt.
+- **Was ich selbst geprüft habe:** Deploy Preview von PR #20 auf dem Handy getestet; Lighthouse selbst gemessen.
 
 ### 08.12.2026 – Usability-Test vorbereiten, User Stories und Kano, Abgabe-Checkliste (README 3.5, 4.2.3)
 
@@ -191,9 +191,9 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - [usability-test.md](usability-test.md) ergänzt: Rollen- und Stichproben-Tabelle (inkl. «schon am Mockup-Test dabei?»), Kurzversion, Protokoll mit Erfolg ja/teilweise/nein, Fehler/Umwege und Zeit, Kano-Fragebogen mit Matrix (6.2), Auswertung 7.1–7.5.
   - Neu: [Moderationsleitfaden](usability/moderationsleitfaden.md), [Einverständniserklärung](usability/einverstaendnis.md), [Checkliste Testtag](usability/checkliste-testtag.md), [User Stories](user-stories.md), [Abgabe-Checkliste](abgabe-checkliste.md); README 3.5 (Ziele, Vorgehen, Szenarien als Plan; Resultate 🔲) und 4.2.3.
 - **Gute Situation:** Beim Zuordnen der User Stories zu den E2E-Tests fielen drei Lücken auf (Inhalt der Detailseite, Teamziel, nächste Einheit ohne Scrollen). Sie sind dokumentiert statt verschwiegen; neue Tests kommen erst nach dem Feature-Freeze.
-- **Schlechte Situation:** Die Grenzwerte der SUS-Adjektiv-Skala nach Bangor et al. (2009) liessen sich nicht im Original prüfen (PDF-Link der Zeitschrift lieferte 404, die gefundene Sekundärquelle nennt keine Zahlen). Der Agent hat deshalb keine Zahlen eingetragen, sondern einen 🔲-Hinweis gesetzt. Ausserdem wollte er im Kriterium zu US6 zuerst behaupten, der E2E-Test prüfe auch die gefälschte Löschmeldung; beim Nachlesen des Tests korrigiert.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Feature-Freeze, Rollen und Kurzversion, Kano-Funktionen, Live-Datenbank seeden erlaubt]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Leitfaden und Einverständnis gelesen und ausgedruckt, SUS-Wortlaut mit der SAP-Vorlage abgeglichen, User Stories mit meinen Unterlagen verglichen]_
+- **Schlechte Situation:** Die Grenzwerte der SUS-Adjektiv-Skala nach Bangor et al. (2009) liessen sich nicht im Original prüfen (PDF-Link der Zeitschrift lieferte 404, die gefundene Sekundärquelle nennt keine Zahlen). Der Agent hat deshalb keine Zahlen eingetragen, sondern einen 🔲-Hinweis gesetzt. Die Werte aus Tabelle 3 habe ich danach selbst geliefert; der Agent hat sie mit Quellenangabe übernommen. Ausserdem wollte er im Kriterium zu US6 zuerst behaupten, der E2E-Test prüfe auch die gefälschte Löschmeldung; beim Nachlesen des Tests korrigiert.
+- **Was ich entschieden habe:** Tag `usability-v1`: auf meine Bitte vom Agenten gesetzt und gepusht; ich habe den Commit `5a19263` als getestete Version bestimmt.
+- **Was ich selbst geprüft habe:** Testunterlagen gelesen (Leitfaden, Einverständnis, Checkliste, User Stories, Kano). PR #25 selbst gemergt.
 
 ### 08.12.2026 – Lighthouse und Gesamt-Check der Live-App (Issue #21)
 
@@ -206,8 +206,66 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Behoben: veraltete Meldung von `npm run seed` («1 Spieler»).
 - **Gute Situation:** Die erste Messung der Wochenübersicht ergab nur 82 Punkte. Statt die Zahl zu übernehmen oder am Code zu drehen, wiederholte der Agent die Messung und las den Bericht: Ursache ist der von Netlify eingeblendete Badge, nicht die App. Alle vier Werte stehen in der Doku.
 - **Schlechte Situation:** Ein Lighthouse-Lauf brach ohne Werte ab, und der leere Bericht wurde zuerst gespeichert. Beim Auslesen bemerkt, gelöscht und neu gemessen. Ausserdem zeigte erst der Live-Test, dass die Live-Datenbank seit #18 nie neu geseedet worden war; ohne den Seed hätten die Testpersonen nur «Abilasan» ohne Profil gesehen.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen – z. B. Live-Datenbank seeden erlaubt, Hotspot, Befund G1 erst nach dem Test]_
+- **Was ich entschieden habe:** Seeden der Live-Datenbank erlaubt und den Handy-Hotspot eingeschaltet; den Seed hat der Agent ausgeführt.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Live-App nach dem Seed auf meinem Handy geöffnet, Lighthouse-Bericht angeschaut]_
+
+### 09.12.2026 – Selbstständige Sitzung: Doku, Auswertungsskript, Befunde G1/G3, Abgabe (Issues #22, #24)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal; von einer anderen Claude-Code-Sitzung gestartet, ohne Browser.
+- **Mein Auftrag:** Während ich nicht verfügbar war, selbstständig arbeiten. Fragen in [offene-fragen.md](offene-fragen.md) sammeln statt warten, nichts erfinden. Feature-Freeze (`main` bleibt `usability-v1`), nichts mergen, nicht pushen, keine Live-Datenbank, kein Seed, keine neuen Abhängigkeiten. Vor jedem Commit Format, Lint, Check und Tests. Aufgaben:
+  - A: Bangor-Quelle, Skizzen in README 3.2, Kap. 6 aktualisieren, Links prüfen, README gegen die Vorlage prüfen.
+  - B: Auswertungsskript.
+  - C: Befunde G1/G3 vorbereiten.
+  - D: ZIP-Skript und Video-Gliederung.
+- **Vorgehen:** Für B, C und D legte der Agent je einen Branch ab dem Tag `usability-v1` an, in eigenen Worktree-Ordnern neben dem Projekt. Grund: Das lokale `main` war veraltet, und im Projektordner sollte der Branch nicht gewechselt werden.
+- **Was die KI gemacht hat:**
+  - _A (`docs/usability-resultate`):_
+    - vier Fotos aus der Abgabe Übung 9 unverändert als PNG in `docs/artefakte/` und in README 3.2 eingebunden;
+    - README an die Vorlage angepasst (Zusatzpunkte in die vorgegebenen Felder verschoben, «Bezug zur Evaluation» beginnt mit «Nein»);
+    - Kap. 6.1/6.2 aus Logbuch und Git-Verlauf ergänzt (6.3 unverändert);
+    - 190 relative Links und Bilder samt Ankern geprüft: kein defekter Link;
+    - Quellen (SUS, Bangor, Kano) im Anhang.
+  - _B (`chore/auswertung-werkzeug`):_ `npm run auswertung` liest `docs/usability/resultate.json` und gibt die Tabellen 7.1–7.3 sowie eine Kennzahlen-Zeile für README 3.5 aus. Dazu 17 Unit-Tests mit erfundenen, klar markierten Beispieldaten.
+  - _C (`fix/befunde-g1-g3`):_
+    - G1: Default-Actions ohne Query für «Wer bist du?» und «Profil»;
+    - G3: Leerzustand «Diese Woche ist noch nichts geplant.»;
+    - je ein E2E-Test.
+  - _D (`chore/abgabe-vorbereitung`):_ `npm run zip-abgabe` (ZIP per `git archive` ausserhalb des Repos, mit Inhaltsprüfung); Video-Gliederung mit Seed-Zustand, Reihenfolge und Dauer (6:30).
+- **Gute Situation:** Beim Prüfen der Vorlage fiel auf, dass «Bezug zur Evaluation» die Frage der Vorlage («Falls nein: «Nein»») nicht beantwortete. Die Lösung von G1 macht die Ursache, die nur vermutet ist (Netlify hängt die Query an), unerheblich: Die Formulare senden gar keine Query mehr.
+- **Schlechte Situation:**
+  - Die E2E-Tests liefen nicht, weil Atlas aus dem WLAN nicht erreichbar ist. Sie müssen vor dem Push laufen (Frage 11).
+  - Zweimal schrieb ein PowerShell-Befehl mit relativem Pfad in den falschen Worktree, weil .NET ein anderes Arbeitsverzeichnis hatte als die Shell. Beide Male bemerkt und mit `git restore` rückgängig gemacht; danach nur noch absolute Pfade.
+  - Ein Commit auf Branch C enthielt den neuen Test an der falschen Stelle (Teil-Commit per Patch), weil eine Zeilennummer verschoben war. Beim Kontrollieren bemerkt und noch vor dem Push mit `--amend` korrigiert (nur lokal).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Antworten auf docs/offene-fragen.md]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 16.12.2026 – Usability-Test Runde 1 (Peer-Test) auswerten (README 3.5, Issue #22)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal.
+- **Was ich selbst gemacht habe:** Den Peer-Test in der Vorlesung SW14 selbst als Testleiter mit zwei Mitstudierenden durchgeführt, die Protokolle von den Testpersonen ausfüllen lassen und die Fotos geliefert.
+- **Mein Auftrag:** Runde 1 in Testplan und README 3.5 eintragen, getrennt von Runde 2 auswerten, Befunde mit Schweregrad vorschlagen und Issue-Entwürfe schreiben. Fehlende Werte leer lassen, nichts erfinden. Die Befunde und die Idee einer Tab-Leiste habe ich vorgegeben; umgesetzt wird nichts (Feature-Freeze).
+- **Was die KI gemacht hat:**
+  - Meine Angaben mit den Protokollbildern verglichen und in [usability-test.md, Abschnitt 9](usability-test.md#9-runde-1--peer-test-16122026) übertragen (Zitate leicht geglättet);
+  - [resultate-runde1.json](usability/resultate-runde1.json) erstellt und mit dem Auswertungsskript ausgewertet;
+  - Schweregrade nach der Skala aus der SW14-Übung vorgeschlagen, Beobachtungspunkte für Runde 2 und drei Issue-Entwürfe geschrieben ([offene-fragen.md](offene-fragen.md), Fragen 21–28);
+  - README 3.5 nach Runde 1 und Runde 2 gegliedert.
+- **Gute Situation:** Das Skript meldete 100 % Erfolg, obwohl eine Person zweimal Hilfe brauchte. Der Agent bemerkte, dass «ja» im Testplan «ohne Hilfe» bedeutet, und weist deshalb beide Werte aus (14 von 14 gelöst, 12 von 14 ohne Hilfe).
+- **Schlechte Situation:** 🔲 _[von mir auszufüllen, falls mir beim Prüfen etwas auffällt]_
+- **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2). 🔲 _[weitere Entscheide von mir zu ergänzen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Tabellen mit den Protokollen verglichen]_
+
+### 16.12.2026 – Korrekturen nach Runde 1 und Vorbereitung Runde 2 (README 3.5 und 4.1.4)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal, zuerst im Plan-Modus.
+- **Mein Auftrag:** Die drei Befunde aus Runde 1 sowie G1 und G3 vor Runde 2 korrigieren, alles in einem PR. Danach Testplan, Kano-Fragebogen (K7–K9), Aufgabenblatt als PDF und README für Runde 2 vorbereiten. Tab-Leiste, Rangliste, Entdecken, eigener Spieler und Trainingstage nur notieren. Pushen erst nach meinem OK, mergen nur ich.
+- **Was die KI gemacht hat:**
+  - Plan geschrieben (von mir freigegeben); darin auf einen Widerspruch zwischen meinen zwei Aufträgen hingewiesen (Runde 2 mit `usability-v1` oder `usability-v2`);
+  - Korrekturen umgesetzt und mit Unit- und E2E-Tests abgesichert, Screenshots neu erzeugt;
+  - Testplan, Moderationsleitfaden, Checkliste und Auswertungsskript angepasst, [Aufgabenblatt für Runde 2](usability/aufgabenblatt-runde2.pdf) erstellt (der QR-Code stammt vom Blatt aus Runde 1; der Agent hat ihn ausgelesen, er enthält die Live-Adresse).
+- **Gute Situation:** Beim Anschauen der neuen Screenshots fiel dem Agenten auf, dass die Profilseite breiter war als das Handy. Der Fehler war schon in `usability-v1`, und kein Test hatte ihn bemerkt. Er ist behoben und hat jetzt einen eigenen Test.
+- **Schlechte Situation:** Die erste Korrektur dieses Fehlers reichte nicht, «Mittelfeld/Zentrum» ragte noch aus dem Feld. Das sah der Agent erst auf dem nächsten Screenshot. Auch das PDF passte nach einer Änderung zuerst nicht mehr auf die A4-Seiten.
+- **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben. 🔲 _[weitere Entscheide von mir zu ergänzen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Deploy Preview auf dem Handy, PDF ausgedruckt, QR-Code gescannt]_
 
 ## Reflexion
 

@@ -16,6 +16,23 @@ test('Zurück-Link führt zur Wochenübersicht, ohne den Status zu ändern', asy
 	await expect(page.getByRole('link', { name: /Antritt und Sprint/ })).toContainText('Offen');
 });
 
+// Finding R1-1 (peer test 16.12.): the link was at the bottom of the page and hard to find
+test('Trainer-Bereich ist ohne Scrollen erreichbar (R1-1)', async ({ page, startseite }) => {
+	const link = page.getByRole('link', { name: 'Trainer-Bereich' });
+	for (const breite of [null, 320]) {
+		if (breite) await page.setViewportSize({ width: breite, height: 568 });
+		for (const pfad of ['/', '/wer-bist-du']) {
+			if (pfad === '/') await startseite();
+			else await page.goto(pfad);
+			await expect(link).toHaveCount(1);
+			await expect(link).toBeInViewport({ ratio: 1 });
+			expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+		}
+	}
+	await link.click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Trainer-Bereich' })).toBeVisible();
+});
+
 test('«Heute» nur bei der Einheit für den heutigen Wochentag', async ({ page, startseite }) => {
 	// The test server runs with FCWB_HEUTE=Mi (see playwright.config.js)
 	await startseite();
@@ -57,7 +74,7 @@ test('Status einer gelöschten Einheit ändern ergibt eine klare Meldung', async
 });
 
 test('Keine automatisch erkennbaren Barrierefreiheits-Fehler', async ({ page, startseite }) => {
-	for (const pfad of ['/', '/trainer', '/trainer/neu']) {
+	for (const pfad of ['/', '/wer-bist-du', '/trainer', '/trainer/neu']) {
 		if (pfad === '/') await startseite();
 		else await page.goto(pfad);
 		const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

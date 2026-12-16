@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 08.12.2026 – Feature-Freeze bis nach dem Usability-Test; Testunterlagen (Kap. 3.5), User Stories und Kano (Kap. 4.2.3) und [Abgabe-Checkliste](docs/abgabe-checkliste.md) vorbereitet. Vorher (06.12.): Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Stand:** 16.12.2026 – Usability-Test Runde 1 (Peer-Test) in Kap. 3.5 eingetragen, die drei Befunde korrigiert (Kap. 4.1.4), Runde 2 mit der Zielgruppe vorbereitet (17.–20.12.). 09.12.: Skizzen in Kap. 3.2, KI-Deklaration (Kap. 6.1/6.2) aktualisiert. 08.12.: Feature-Freeze bis nach dem Usability-Test; Testunterlagen (Kap. 3.5), User Stories und Kano (Kap. 4.2.3) und [Abgabe-Checkliste](docs/abgabe-checkliste.md) vorbereitet. Vorher (06.12.): Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -12,8 +12,8 @@
 | Verfasser/in                 | Abilasan Somasuntharam, W.BA.WIN.25HS.VZBISb                                                                                                                                                                                                                                                                                                                                                                                                          |
 | GitHub-Repository            | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app)                                                                                                                                                                                                                                                                                                                                                                                      |
 | Aktuelle App                 | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app)                                                                                                                                                                                                                                                                                                                                                                                    |
-| Getestete Version            | 🔲 _[Link; Commit/Tag der Version für die Usability-Evaluation in SW14]_                                                                                                                                                                                                                                                                                                                                                                              |
-| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist über «Zum Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                                       |
+| Getestete Version            | **Runde 1 (16.12.):** Tag [`usability-v1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v1) (Commit [`5a19263`](https://github.com/abi262/fcwb-app/tree/usability-v1), 08.12.2026). **Runde 2 (17.–20.12.):** Tag `usability-v2` 🔲 _[Link und Commit, sobald der Tag gesetzt ist]_, deployt auf der [aktuellen App](https://fcwb-rueckrunde.netlify.app). Änderungen dazwischen: [Kap. 4.1.4](#414-korrekturen-nach-runde-1)            |
+| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist oben rechts über «Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                               |
 | Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0)                                                                                     |
 | Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) · Usability-Testplan: [docs/usability-test.md](docs/usability-test.md) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Abgabe-Checkliste: [docs/abgabe-checkliste.md](docs/abgabe-checkliste.md) · Lighthouse/A11y: [docs/lighthouse](docs/lighthouse/README.md) · CI: [GitHub Actions](https://github.com/abi262/fcwb-app/actions) |
 
@@ -72,7 +72,8 @@
 ### 3.1 Understand & Define
 
 - **Zielgruppenverständnis:** Ausgehend von drei Problemräumen (individuelle Vorbereitung im Amateurfussball, Trainervertretung, Wochenplanung neben Studium) habe ich Problemraum A gewählt, weil ich selbst in der 2. Mannschaft spiele und Mitspieler sowie Trainer befragen kann (Übung 8). Daraus entstanden drei Proto-Personas: Subi (Spieler), Aaron (Trainer) und Ramon (Führungsspieler/Spielerrat). Diese habe ich mit kurzen Fragebogen per WhatsApp bei den echten Personen überprüft (Übung 9). Bestehende Lösungen (Gespräch und Notiz, Coaching-Plattformen wie CoachNow, Reflexions-Apps) habe ich verglichen; eine Marktlücke behaupte ich nicht.
-- **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
+
+  **Benchmark bestehender Apps** (Recherche in App Stores und auf Herstellerseiten, Stand 29.11.2026; Quellen in Kap. 7):
 
   | App                                | Was sie bietet                                                                                                     | Was wir übernehmen                                                            | Grenze für die 2. Mannschaft                               |
   | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -97,12 +98,22 @@
 ### 3.2 Sketch
 
 - **Variantenüberblick:** Mit der Methode Crazy 8s habe ich acht Varianten der Startseite skizziert, u. a. Fortschrittsbalken mit Leitsatz (1), Team-Ziel mit Checkliste der Übungen (2), Countdown mit Übung des Tages (3), Motivations-Startbildschirm (5), persönlicher Tipp des Trainers (7) und Wochenplan (8).
-- **Skizzen:** Beim Dot-Voting (Mitstudierende per WhatsApp, je 3 Punkte) erhielt Idee 2 fünf von sechs Punkten («guter Überblick, gut für den Fokus»), Idee 8 einen Punkt. Die einfachste Variante mit wenig Informationen gewann, nicht die mit den meisten Funktionen. Idee 2 wurde als Happy Path über vier Screens ausgearbeitet (Startseite → Übungsdetail → Erfolgsmeldung → aktualisierte Startseite). Skizzen und Voting: siehe Abgabe Übung 9. 🔲 _[Fotos der Skizzen in `docs/artefakte/` ablegen und hier verlinken]_
+- **Skizzen:** Beim Dot-Voting (Mitstudierende per WhatsApp, je 3 Punkte) erhielt Idee 2 fünf von sechs Punkten («guter Überblick, gut für den Fokus»), Idee 8 einen Punkt. Die einfachste Variante mit wenig Informationen gewann, nicht die mit den meisten Funktionen. Idee 2 wurde als Happy Path über vier Screens ausgearbeitet (Startseite → Übungsdetail → Erfolgsmeldung → aktualisierte Startseite). Fotos aus der Abgabe Übung 9, unverändert ausgeschnitten:
+
+  | Crazy 8s: Ideen 1–4                                                                                                                | Crazy 8s: Ideen 5–8                                                                                                               |
+  | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/artefakte/crazy8s-ideen-1-4.png" width="300" alt="Handskizzen der Ideen 1 bis 4 mit Dot-Voting-Punkten bei Idee 2"> | <img src="docs/artefakte/crazy8s-ideen-5-8.png" width="300" alt="Handskizzen der Ideen 5 bis 8, Idee 8 mit einem Punkt">          |
+  | Idee 2 «Ziel: Aufstieg» mit Checkliste der Übungen erhielt beim Dot-Voting die meisten Punkte.                                     | Idee 7 (Tipp des Trainers) und 8 (Wochenplan) flossen später in die gewählte Variante ein.                                        |
+  | **Idee 2, Screens 1–2**                                                                                                            | **Idee 2, Screens 3–4**                                                                                                           |
+  | <img src="docs/artefakte/idee2-screens-1-2.png" width="300" alt="Happy Path Idee 2: Startseite und Übungsdetail mit Schritten">    | <img src="docs/artefakte/idee2-screens-3-4.png" width="300" alt="Happy Path Idee 2: Erfolgsmeldung und aktualisierte Startseite"> |
+  | Startseite mit Ziel und Übungen → Übungsdetail mit 3 Schritten und «erledigt».                                                     | Erfolgsmeldung (damals mit Punkten und Team-Prozent) → Startseite mit abgehakter Übung.                                           |
 
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
-- **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+
+  **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+
 - **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
 
   ![User Journey Map (SOLL) aus Übung 9: Erinnerung, App öffnen, Übung machen, Abhaken](docs/artefakte/journey-map.png)
@@ -125,18 +136,18 @@
   | ----------------------------- | ------------------------------------- | ---------------------------------------------------------- |
   | Wochenübersicht (Start)       | `/`                                   | Einstieg, «← Zur Wochenübersicht»                          |
   | Detail einer Einheit          | `/einheiten/[id]`                     | Antippen einer Einheitskarte                               |
-  | Trainer-Bereich (Liste)       | `/trainer`                            | Link «Zum Trainer-Bereich» unten auf der Wochenübersicht   |
+  | Trainer-Bereich (Liste)       | `/trainer`                            | Link «Trainer-Bereich» im Kopf von `/` und `/wer-bist-du`  |
   | Einheit erfassen              | `/trainer/neu`                        | Button «+ Neue Einheit erfassen»                           |
   | Einheit bearbeiten            | `/trainer/[id]/bearbeiten`            | Link «Bearbeiten» in der Liste                             |
   | Einheit löschen (Bestätigung) | `/trainer/[id]/bearbeiten?loeschen=1` | Button «Einheit löschen …» unten auf der Bearbeiten-Seite  |
-  | Eigene Aktivität (4.1.1)      | `/einheiten/[id]/ersatz`              | Link «Stattdessen etwas anderes gemacht?» auf dem Detail   |
+  | Andere Aktivität (4.1.1)      | `/einheiten/[id]/ersatz`              | Link «Andere Aktivität» auf dem Detail                     |
   | Mein Fortschritt (4.1.1)      | `/fortschritt`                        | Link «Mein Fortschritt und Abzeichen» in der Level-Karte   |
   | Wer bist du? (4.1.2)          | `/wer-bist-du`                        | Automatisch ohne Auswahl; Link «Nicht …? Spieler wechseln» |
   | Mein Profil (4.1.2)           | `/profil`                             | Automatisch beim ersten Start; Link «Mein Profil»          |
   | Spieler und Plan (4.1.2)      | `/trainer/spieler/[id]`               | Spielerliste im Trainer-Bereich                            |
   | Woche anpassen (4.1.2)        | `/trainer/spieler/[id]/woche/[nr]`    | Link «Woche n anpassen» in der Wochenliste des Plans       |
 
-  Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header.
+  Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header. Der Trainer-Bereich ist seit 4.1.4 über einen Link oben rechts im Header erreichbar. Ob Reiter unten gewünscht sind, frage ich in Runde 2 mit dem Kano-Fragebogen (K9).
 
 - **User Interface Design:** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
 
@@ -243,23 +254,24 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 78 Unit-Tests (Vitest) für die Logik in `src/lib`                                                                                                               |
-| `npm run test:e2e`    | 33 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test`        | 95 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                     |
+| `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                 |
+| `npm run test:e2e`    | 36 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
 
 **E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
 
-| Test-Datei                                                 | Abgedeckt                                                                                                                                |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [`erledigt.spec.js`](tests/e2e/erledigt.spec.js)           | Workflow A: öffnen → «Als erledigt markieren» → Wochenstand 1 → 2 → «Rückgängig»; später «Wieder als offen markieren»                    |
-| [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)         | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                                |
-| [`trainer.spec.js`](tests/e2e/trainer.spec.js)             | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung          |
-| [`navigation.spec.js`](tests/e2e/navigation.spec.js)       | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, axe-Barrierefreiheit auf 3 Seiten                                |
-| [`belohnung.spec.js`](tests/e2e/belohnung.spec.js)         | 4.1.1: XP und Levelaufstieg, Rückgängig, Auslassen ohne Abzug, Abzeichen, Pause-Woche, axe auf `/fortschritt`                            |
-| [`ersatz.spec.js`](tests/e2e/ersatz.spec.js)               | 4.1.1: eigene Aktivität eintragen, Obergrenze 90 XP, Rückgängig, Validierung und Fokus, Trainer sieht sie, axe                           |
-| [`feedback.spec.js`](tests/e2e/feedback.spec.js)           | 4.1.1: Feedback mit Validierung, Link aus der Meldung, Trainer sieht es, «wieder offen» entfernt es                                      |
-| [`profil.spec.js`](tests/e2e/profil.spec.js)               | 4.1.2: «Wer bist du?» → Profil mit Fehlern und Fokus → eigene Woche; Spieler wechseln; axe                                               |
-| [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js) | 4.1.2: Plan zuweisen → Übung tauschen → Spieler erledigt sie (+15 XP); ohne Gym-Abo keine Gym-Übung; Plan entfernen mit Bestätigung; axe |
+| Test-Datei                                                 | Abgedeckt                                                                                                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`erledigt.spec.js`](tests/e2e/erledigt.spec.js)           | Workflow A: öffnen → «Als erledigt markieren» → Wochenstand 1 → 2 → «Rückgängig»; später «Wieder als offen markieren»                                  |
+| [`auslassen.spec.js`](tests/e2e/auslassen.spec.js)         | Workflow B: «Heute auslassen» → «Ausgelassen», Stand bleibt → wieder öffnen; «Auslassen» an anderen Tagen                                              |
+| [`trainer.spec.js`](tests/e2e/trainer.spec.js)             | Workflow C: leeres Formular → Fehlermeldungen + Fokus; Eingaben bleiben erhalten; erfassen; bearbeiten; löschen mit Bestätigung                        |
+| [`navigation.spec.js`](tests/e2e/navigation.spec.js)       | Zurück-Link, «Heute»-Label, 404-Seite, ungültige ID, gelöschte Einheit, Trainer-Link ohne Scrollen (auch 320 px), axe-Barrierefreiheit auf 4 Seiten    |
+| [`belohnung.spec.js`](tests/e2e/belohnung.spec.js)         | 4.1.1: XP und Levelaufstieg, Rückgängig, Auslassen ohne Abzug, Abzeichen, Pause-Woche, axe auf `/fortschritt`                                          |
+| [`ersatz.spec.js`](tests/e2e/ersatz.spec.js)               | 4.1.1: andere Aktivität eintragen, Obergrenze 90 XP, Rückgängig, Validierung und Fokus, Trainer sieht sie, axe                                         |
+| [`feedback.spec.js`](tests/e2e/feedback.spec.js)           | 4.1.1: Feedback mit Validierung, Link aus der Meldung, Trainer sieht es, «wieder offen» entfernt es                                                    |
+| [`profil.spec.js`](tests/e2e/profil.spec.js)               | 4.1.2: «Wer bist du?» → Profil mit Fehlern und Fokus → eigene Woche; Spieler wechseln; «Frage 1 von 4»; saubere Adresse; kein seitliches Scrollen; axe |
+| [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js) | 4.1.2: Plan zuweisen → Übung tauschen → Spieler erledigt sie (+15 XP); ohne Gym-Abo keine Gym-Übung; Plan entfernen mit Bestätigung; axe               |
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
@@ -271,21 +283,60 @@ npm run dev                # http://localhost:5173
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-Die Usability-Evaluation findet in SW14 (14.–20.12.2026) statt. Ziele, Vorgehen und Szenarien unten sind der **Plan**; alle Resultate (🔲) trage ich erst nach dem Test ein. Unterlagen: [Testplan mit Protokoll- und Auswertungsvorlage](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md).
+Die Usability-Evaluation hat zwei Runden:
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** Verstehen die Spieler die App ohne Erklärung? Im Einzelnen: die nächste Einheit finden (S1), erledigen und korrigieren (S2–S3), bewusst auslassen und verstehen, dass «ausgelassen» nicht zählt (S4–S6), die Erweiterungen nutzen (Ersatz, Feedback, Level, S8–S10), die App beim ersten Start einrichten (S11); in der Trainer-Rolle eine Einheit erfassen (S7) und einen Plan zuweisen und anpassen (S12). Dazu die Gebrauchstauglichkeit insgesamt (SUS) und welche Funktion als Nächstes den grössten Nutzen bringt (Kano, Kap. 4.2.3). Geprüft werden damit auch die Annahmen aus Kap. 2.
-- **Vorgehen:** Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion S1, S2, S4, S6, S8, S11 + SUS, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
-- **Stichprobe:** 🔲 _[Anzahl Spieler und Trainer, Positionen, Gerät; wer schon am Mockup-Test (Übung 10) teilgenommen hat; Datum und Ort. Tabelle «Stichprobe» in docs/usability-test.md, Abschnitt 2]_
-- **Aufgaben/Szenarien:** S1–S12, wörtlich in [docs/usability-test.md, Abschnitt 5](docs/usability-test.md). Spieler: S1–S6 und S8–S11; Trainer: S7 und S12.
-- **Kennzahlen & Beobachtungen:** 🔲 _[Erfolgsquote pro Szenario, Hilfe-Quote, Ø Zeit; SUS pro Person und Mittelwert mit Einordnung; Einschätzungen 1–5 aus der Nachbefragung; wichtigste Beobachtungen und Zitate]_
-- **Nachweise:** 🔲 _[ausgefüllte, anonymisierte Protokolle und Auswertung in docs/usability-test.md; ggf. Fotos der Notizen ohne Namen]_
-- **Zusammenfassung der Resultate:** 🔲
-- **Abgeleitete Verbesserungen:** 🔲 _[Befunde mit Schwere kritisch/mittel/gering und GitHub-Issue; gewählte Erweiterung nach Kano]_
+- **Runde 1 (durchgeführt, 16.12.2026, `usability-v1`):** Peer-Test mit zwei Mitstudierenden in der Vorlesung SW14.
+- **Dazwischen:** Die drei Befunde aus Runde 1 sind korrigiert (Kap. 4.1.4).
+- **Runde 2 (geplant, 17.–20.12.2026, `usability-v2`):** Test mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. Er zeigt auch, ob die Korrekturen helfen. Alle Resultate dazu, auch SUS und Kano, sind mit 🔲 markiert und folgen nach dem Test.
+
+Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md) · [Aufgabenblatt, Fragebögen und Protokolle für Runde 2 (PDF)](docs/usability/aufgabenblatt-runde2.pdf).
+
+- **Getestete Version:** Runde 1 mit `usability-v1`, Runde 2 mit `usability-v2`; Links und Commits siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** Verstehen die Spieler die App ohne Erklärung? Im Einzelnen: die nächste Einheit finden (S1), erledigen und korrigieren (S2–S3), bewusst auslassen (S4), eine andere Aktivität eintragen (S8), die App beim ersten Start einrichten (S11); in der Trainer-Rolle eine Einheit erfassen (S7) und einen Plan zuweisen und anpassen (S12). Dazu die Gebrauchstauglichkeit insgesamt (SUS) und welche Funktion als Nächstes den grössten Nutzen bringt (Kano, Kap. 4.2.3). Geprüft werden damit auch die Annahmen aus Kap. 2.
+- **Vorgehen:**
+  - _Runde 1:_ Moderiert, vor Ort, mit lautem Denken, ca. 12 Min. pro Person. Aufgaben schriftlich auf einem Blatt, ohne Button-Namen. Die Testpersonen füllten Protokoll (geschafft, Hilfe, Zeit, Zitat) und Feedback Grid selbst aus. Ohne SUS und Kano.
+  - _Runde 2 (Plan):_ Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion ohne Bonus-Aufgabe und ohne Kano, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
+- **Stichprobe:**
+  - _Runde 1:_ Zwei Mitstudierende (P1, P2), die den Prototyp vorher nicht kannten. Gerät nicht notiert. **Einschränkung:** Mitstudierende statt Zielgruppe, nur zwei Personen, Angaben selbst ausgefüllt. Die Resultate sind deshalb Hinweise auf Probleme, kein Beleg, dass die App für die Spieler funktioniert.
+  - _Runde 2:_ 🔲 _[Anzahl Spieler und Trainer, Positionen, Gerät; wer schon am Mockup-Test (Übung 10) teilgenommen hat; Datum und Ort. Tabelle «Stichprobe» in docs/usability-test.md, Abschnitt 2]_
+- **Aufgaben/Szenarien:**
+  - _Runde 1:_ S1, S2, S3, S4, S8, S11 und als Bonus S12; Wortlaut des Aufgabenblatts in [docs/usability-test.md, Abschnitt 9.1](docs/usability-test.md#91-stichprobe-und-ablauf).
+  - _Runde 2:_ Spieler dieselben Aufgaben wie in Runde 1 (S1, S2, S3, S4, S8, S11, Bonus S12), damit sich die Runden vergleichen lassen; Trainer S12 und S7. S11 beginnt neu als echter erster Start in einem neuen privaten Fenster. Nicht gestellt werden S5, S6, S9 und S10. Was ich gezielt beobachte: [docs/usability-test.md, Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen).
+- **Kennzahlen & Beobachtungen:**
+  - _Runde 1 (n = 2, 14 Durchgänge):_
+    - Alle 14 Durchgänge gelöst, 12 davon ohne Hilfe (86 %). Hilfe brauchte P1 bei S11 (App einrichten) und S12 (Trainer-Bereich).
+    - Zeit: P2 je 1 Min. pro Aufgabe, bei S8 (Turnier statt Übung) 1.5 Min. P1 hat keine Zeiten notiert (mündlich geschätzt ca. 2 Min. pro Aufgabe).
+    - P1 zu S12: «musste zuerst schauen, wie ich auf die Trainersicht komme». P2 würde «Stattdessen etwas anderes gemacht» kürzer formulieren.
+    - Positiv: beide finden die App übersichtlich; P2 zu S2: «sehr einfach und wenige Klicks»; P1 gefällt das Level-System.
+  - _Runde 2:_ 🔲 _[Erfolgsquote pro Szenario, Hilfe-Quote, Ø Zeit; Einschätzungen 1–5 aus der Nachbefragung; wichtigste Beobachtungen und Zitate]_
+  - _SUS:_ 🔲 _[pro Person und Mittelwert mit Einordnung; nur Runde 2]_ · _Kano:_ 🔲 _[nur Runde 2]_
+- **Nachweise:**
+  - _Runde 1:_ [Protokoll P1](docs/usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](docs/usability/rohdaten/peer-P2-protokoll.png) · [Auswertung und Feedback Grid](docs/usability-test.md#9-runde-1--peer-test-16122026) · [Daten als JSON](docs/usability/resultate-runde1.json). Anonymisiert als P1/P2.
+  - _Runde 2:_ 🔲 _[ausgefüllte, anonymisierte Protokolle und Auswertung in docs/usability-test.md; ggf. Fotos der Notizen ohne Namen]_
+- **Zusammenfassung der Resultate:**
+  - _Runde 1:_ Die Hauptabläufe «erledigen und korrigieren» und «auslassen» (S1–S4) lösten beide Testpersonen ohne Hilfe. Schwierigkeiten gab es bei P1 mit der Orientierung: Trainer-Bereich finden (S12) und App einrichten (S11). P2 fand die Formulierung «Stattdessen etwas anderes gemacht» zu lang. Ob das auch für die Zielgruppe gilt, muss Runde 2 zeigen.
+  - _Runde 2:_ 🔲
+- **Abgeleitete Verbesserungen:**
+  - _Runde 1, Vorschläge nach Priorität (Schweregrad 0–4 nach der SW14-Übung, vom KI-Agenten vorgeschlagen, von mir bestätigt):_
+    1. Trainer-Bereich sichtbarer machen, z. B. mit einer Tab-Leiste unten (Schwere 3). Grund: P1 brauchte Hilfe und nennt es als einzigen unklaren Punkt.
+    2. Orientierung beim ersten Einrichten verbessern (Schwere 2). Grund: P1 brauchte Hilfe; die genaue Stelle ist noch unklar.
+    3. «Stattdessen etwas anderes gemacht?» kürzer formulieren (Schwere 2). Grund: Hinweis von P2 und die längste Zeit.
+    4. Ideen ohne Schweregrad: Trainingstage pro Plan frei wählen (P1), eigenen Spieler anlegen (P2).
+  - _Umgesetzt vor Runde 2_ (Details in [Kap. 4.1.4](#414-korrekturen-nach-runde-1), Befundliste in [docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1)):
+
+    | Befund                                    | Issue                                               | Umsetzung                                              | Wirkt es? (Runde 2) |
+    | ----------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ | ------------------- |
+    | R1-1 Trainer-Bereich schwer zu finden (3) | [#26](https://github.com/abi262/fcwb-app/issues/26) | Link «Trainer-Bereich» oben im Header statt ganz unten | 🔲                  |
+    | R1-2 Orientierung beim Einrichten (2)     | [#27](https://github.com/abi262/fcwb-app/issues/27) | Einleitung sagt, was folgt; «Frage 1 von 4»            | 🔲                  |
+    | R1-3 Formulierung zu lang (2)             | [#28](https://github.com/abi262/fcwb-app/issues/28) | «Andere Aktivität», überall gleich                     | 🔲                  |
+
+    Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
+
+  - _Runde 2:_ 🔲 _[Befunde mit Schwere und GitHub-Issue; gewählte Erweiterung nach Kano]_
 
 ## 4. Erweiterungen [Optional]
 
-Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten, 4.1.2 Trainingspläne nach Profil und Position (Phase 1), 4.1.3 Gestaltung «Trikot». Geplant nach der Evaluation: weitere Planvorlagen und Übungen, Taktik-Tipps pro Position, Wochenrückblick.
+Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motivation und eigene Aktivitäten, 4.1.2 Trainingspläne nach Profil und Position (Phase 1), 4.1.3 Gestaltung «Trikot». Zwischen Runde 1 und Runde 2: 4.1.4 Korrekturen nach Runde 1. Geplant nach der Evaluation: weitere Planvorlagen und Übungen, Taktik-Tipps pro Position, Wochenrückblick.
 
 ### 4.1 Software-Erweiterungen
 
@@ -303,7 +354,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
   Damit revidiere ich den Entscheid aus Übung 9 (keine Punkte, Kap. 3.3) bewusst und begründet.
 
-- **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
+  **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
   - Fortschritt und Abzeichen stärken nach der Selbstbestimmungstheorie das Kompetenz- und Autonomieerleben; eine Meta-Analyse zeigt einen kleinen bis mittleren Effekt von Gamification auf Bewegung (g = 0.42).
   - Belohnungen fürs blosse Mitmachen können die freiwillige Motivation senken (Overjustification-Effekt). Deshalb gibt es XP nur für Trainingszeit, nicht fürs Öffnen oder Abhaken an sich, und die Meldungen informieren («+15 XP») statt zu fordern.
   - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an.
@@ -333,7 +384,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | **Feedback zur Übung**                                                                                                                | **Trainer-Bereich**                                                                                                            |                                                                                                                                   |
   | <img src="docs/screenshots/11-feedback.png" width="220" alt="Erledigte Einheit mit gesendetem Feedback «Zu schwer»">                  | <img src="docs/screenshots/12-trainer-rueckmeldungen.png" width="220" alt="Trainer-Liste mit Ersatz-Aktivität und Feedback">   |                                                                                                                                   |
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen die neuen Szenarien S8–S10 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine eigene Aktivität ohne Hilfe eintragen, Feedback finden und Level, Serie und Pause-Woche verstehen. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüft Szenario S8 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine andere Aktivität ohne Hilfe eintragen; S9 und S10 (Feedback, Level und Pause-Woche) wurden in Runde 1 nicht gestellt und sind auch für Runde 2 nicht geplant. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. 🔲 _[Resultate nach SW14]_
 
 #### 4.1.2 Trainingspläne nach Profil und Position
 
@@ -357,14 +408,14 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - in der Entlastungswoche wird die Dauer gekürzt (auf 5 Min. gerundet, mind. 10 Min.);
     - `isoWoche`, `montagVon`, `planWochenNr` rechnen mit dem heutigen Datum in Europe/Zurich; `vorlageVorschlagen` schlägt die Vorlage zum Fokus vor.
   - **Einheiten beim Lesen erzeugen:** Öffnet ein Spieler mit Plan die Wochenübersicht, legt [`src/lib/server/spieler.js`](src/lib/server/spieler.js) (`planDieserWoche`) die Einheiten der aktuellen Woche an, falls sie fehlen. Dazu dient `erzeugePlanEinheiten` in [`src/lib/db.js`](src/lib/db.js): ein Upsert pro Spieler, Woche und Slot, deshalb entstehen keine Doppel. Die Vorschau der 10 Wochen im Trainer-Bereich wird nur berechnet, nicht gespeichert.
-  - **Spielerauswahl:** Action `waehlen` in [`wer-bist-du/+page.server.js`](src/routes/wer-bist-du/+page.server.js) setzt das Cookie `fcwb_spieler`. `gewaehlterSpieler()` in `server/spieler.js` leitet ohne Auswahl zu «Wer bist du?» und ohne Profil zu `/profil` weiter.
+  - **Spielerauswahl:** Default-Action (seit Befund G1, vorher `waehlen`) in [`wer-bist-du/+page.server.js`](src/routes/wer-bist-du/+page.server.js) setzt das Cookie `fcwb_spieler`. `gewaehlterSpieler()` in `server/spieler.js` leitet ohne Auswahl zu «Wer bist du?» und ohne Profil zu `/profil` weiter.
   - **Validierung** auf dem Server in [`src/lib/validation.js`](src/lib/validation.js):
     - `pruefeProfil` (alle Gruppen Pflicht, mind. ein Ort);
     - `pruefePlanZuweisung` (Vorlage existiert, Start diese oder nächste Woche);
     - `pruefeUebungWahl` (gültiger Slot oder freier Tag, Übung existiert).
     - Wie bisher: Fehler pro Gruppe, Fokus aufs erste Fehlerfeld, Eingaben bleiben.
   - **Routen:**
-    - [`profil`](src/routes/profil/+page.server.js) mit Action `speichern`;
+    - [`profil`](src/routes/profil/+page.server.js) mit Default-Action (seit Befund G1, vorher `speichern`);
     - [`trainer/spieler/[id]`](src/routes/trainer/spieler/%5Bid%5D/+page.server.js) mit Actions `planZuweisen` und `planEntfernen` (erst nach Bestätigung `?entfernen=1`);
     - [`trainer/spieler/[id]/woche/[nr]`](src/routes/trainer/spieler/%5Bid%5D/woche/%5Bnr%5D/+page.server.js) mit Suche als GET-Formular und Action `uebernehmen`.
     - Eine getauschte Übung ersetzt in der laufenden Woche nur offene Einheiten; erledigte bleiben, wie sie sind.
@@ -391,11 +442,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | <img src="docs/screenshots/19-uebung-mit-quelle.png" width="220" alt="Detail einer Plan-Übung mit «Basierend auf» und Gesundheitshinweis">                          |                                                                                                                                              |                                                                                                                                                             |
   | «Basierend auf …» mit Link und Gesundheitshinweis.                                                                                                                  |                                                                                                                                              |                                                                                                                                                             |
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. 🔲 _[Resultate nach SW14]_
 
 #### 4.1.3 Gestaltung «Trikot» (Design-Tokens und sportlicherer Auftritt)
 
-- **Beschreibung & Nutzen:** Die App soll hochwertiger und sportlicher wirken, wie eine moderne Fussball- oder Fitness-App, ohne die Struktur des Referenz-Mockups aufzugeben. Ich habe drei Varianten der Wochenübersicht als Entwurf verglichen («Stadion» mit Fortschrittsring im Header, «Matchday» hell mit Wochentag-Kacheln, «Trikot») und «Trikot» gewählt. Umgesetzt:
+- **Beschreibung & Nutzen:** Die App soll hochwertiger und sportlicher wirken, wie eine moderne Fussball- oder Fitness-App, ohne die Struktur des Referenz-Mockups aufzugeben. Der KI-Agent hat drei Varianten der Wochenübersicht als Entwurf erstellt («Stadion» mit Fortschrittsring im Header, «Matchday» hell mit Wochentag-Kacheln, «Trikot»). Ich habe seine Empfehlung «Trikot» im Dialog übernommen, ohne die Varianten selbst zu vergleichen. Umgesetzt:
   - **Header** mit Trikot-Streifen und dem FCWB-Wappen (mit Zustimmung des Vereins);
   - **eine Karte für Fokus und Wochenstand**, die leicht in den Header ragt; der Wochenstand als grosse Zahl («1 von 3») mit Balken;
   - **Einheiten** mit Farbleiste und Status-Icon (✓ erledigt, ▶ nächste, ○ offen, ↻ ausgelassen), immer zusammen mit dem Status-Text;
@@ -434,7 +485,41 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                       |
   - Lighthouse mobil auf der Live-App (08.12.2026, nach dem Merge, [Messung 3](docs/lighthouse/README.md#messung-3--live-app-nach-412-und-413-08122026)): Einstieg «Wer bist du?» und Trainer-Formular in allen vier Kategorien 100. Wochenübersicht: Accessibility, Best Practices und SEO 100; Performance schwankt zwischen 82 und 100 (vier Läufe). Grund ist der von Netlify eingeblendete Badge und der Kaltstart, nicht die neue Gestaltung (LCP 1.0 s, kein Layout-Shift durch die Karten). Das Ziel ≥ 95 erreicht die Wochenübersicht in zwei von vier Läufen.
 
-- **Bezug zur Evaluation:** Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. 🔲 _[Resultate nach SW14]_
+
+#### 4.1.4 Korrekturen nach Runde 1
+
+- **Beschreibung & Nutzen:** Im Peer-Test vom 16.12.2026 (Kap. 3.5) lösten beide Testpersonen alle Aufgaben, aber P1 brauchte zweimal Hilfe und P2 störte eine Formulierung. Diese drei Befunde habe ich vor Runde 2 korrigieren lassen, dazu zwei kleine Punkte aus dem [Gesamt-Check](docs/gesamtcheck-2026-12.md). So testen die Spieler und der Trainer die bessere Version, und Runde 2 zeigt, ob die Korrekturen helfen.
+
+  | Befund                                            | Vorher (`usability-v1`)                             | Nachher (`usability-v2`)                                                                            |
+  | ------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+  | R1-1 Trainer-Bereich schwer zu finden (Schwere 3) | Link «Zum Trainer-Bereich» ganz unten auf der Seite | «Trainer-Bereich» oben im Header der Wochenübersicht und von «Wer bist du?», ohne Scrollen sichtbar |
+  | R1-2 Orientierung beim Einrichten (Schwere 2)     | Kein Hinweis, was nach der Auswahl folgt            | Beide Seiten sagen, was als Nächstes kommt; über jeder Frage steht «Frage 1 von 4» usw.             |
+  | R1-3 Formulierung zu lang (Schwere 2)             | «Stattdessen etwas anderes gemacht?»                | «Andere Aktivität», gleich auf Link, Seite, Meldung, Abzeichen und beim Trainer                     |
+  | G1 Adresse nach dem Einrichten                    | `/?/waehlen` bzw. `/?/speichern`                    | saubere Adresse `/`                                                                                 |
+  | G3 Spieler ohne Plan                              | «0 von 0 Einheiten erledigt»                        | «Diese Woche ist noch nichts geplant.»                                                              |
+
+- **Abgrenzung zum Mindestumfang:** Keine neue Funktion. Seiten, Workflows A–C, Daten und Status-Regeln bleiben gleich.
+
+- **Umsetzung:**
+  - [`AppHeader.svelte`](src/lib/components/AppHeader.svelte): optionaler Link neben dem Titel (44 px hoch, weisser Rand und Fokusring). Reicht der Platz nicht, rutscht er unter den Titel. Der alte Link unten ist entfernt, damit es nur einen Weg gibt.
+  - [`ProfilFormular.svelte`](src/lib/components/ProfilFormular.svelte): Nummer pro Frage. Alles bleibt auf einer Seite; ein Ablauf mit mehreren Seiten wäre keine kleine Korrektur.
+  - Beim Prüfen der Screenshots gefunden und behoben: Die Profilseite war breiter als das Handy (429 statt 390 px), weil «Verletzungsprävention» nicht in eine halbe Zeile passt. Fragen mit langen Antworten sind jetzt einspaltig. Dieser Fehler war schon in `usability-v1`; ob er zum Befund R1-2 beigetragen hat, ist nicht bekannt.
+  - G1: Auswahl und Profil nutzen Default-Actions ohne Query. G3: eigener Leerzustand im [`Wochenstand.svelte`](src/lib/components/Wochenstand.svelte).
+
+- **Nachweise:**
+  - Issues: [#26](https://github.com/abi262/fcwb-app/issues/26) (R1-1), [#27](https://github.com/abi262/fcwb-app/issues/27) (R1-2), [#28](https://github.com/abi262/fcwb-app/issues/28) (R1-3), [#29](https://github.com/abi262/fcwb-app/issues/29) (G1/G3), [#30](https://github.com/abi262/fcwb-app/issues/30) (Runde 2 vorbereiten) · Pull Request: [#31](https://github.com/abi262/fcwb-app/pull/31)
+  - Tests (16.12.2026, lokal): lint, check, 95 Unit-Tests und 36 E2E-Tests × iPhone/Desktop inkl. axe. Neu geprüft: Trainer-Link ohne Scrollen sichtbar, auch auf 320 × 568 px ([`navigation.spec.js`](tests/e2e/navigation.spec.js)); Einleitung, Fragen-Nummern, saubere Adresse und kein seitliches Scrollen ([`profil.spec.js`](tests/e2e/profil.spec.js)).
+  - Vorher/Nachher (iPhone, automatisch erzeugt):
+
+  |                 | Runde 1 (`usability-v1`)                                                                                                            | Runde 2 (`usability-v2`)                                                                                                         |
+  | --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+  | Wochenübersicht | <img src="docs/screenshots/runde1/1-wochenuebersicht.png" width="220" alt="Wochenübersicht in Runde 1 ohne Trainer-Link im Header"> | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Wochenübersicht mit Link Trainer-Bereich oben rechts">       |
+  | Wer bist du?    | <img src="docs/screenshots/runde1/13-wer-bist-du.png" width="220" alt="Spielerauswahl in Runde 1 mit Trainer-Link ganz unten">      | <img src="docs/screenshots/13-wer-bist-du.png" width="220" alt="Spielerauswahl mit neuer Einleitung und Trainer-Link im Header"> |
+  | Mein Profil     | <img src="docs/screenshots/runde1/14-profil.png" width="220" alt="Profil in Runde 1, breiter als das Handy">                        | <img src="docs/screenshots/14-profil.png" width="220" alt="Profil mit Frage 1 von 4 und einspaltigen Antworten">                 |
+  | Detail          | <img src="docs/screenshots/runde1/2-detail-offen.png" width="220" alt="Detailseite in Runde 1 mit dem langen Link">                 | <img src="docs/screenshots/2-detail-offen.png" width="220" alt="Detailseite mit dem Link Andere Aktivität">                      |
+
+- **Bezug zur Evaluation:** **Ja.** R1-1, R1-2 und R1-3 stammen aus Runde 1 ([docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1)). Ob sie wirken, prüfe ich in Runde 2 mit denselben Aufgaben S8, S11 und S12 ([Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen)). 🔲 _[Resultat Runde 2]_
 
 ### 4.2 Weitere Erweiterungen
 
@@ -447,7 +532,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
-- **Bezug zur Evaluation:** Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Indirekt: Die getestete Wochentag-Logik bestimmt, welche Einheit die Testpersonen in SW14 als «Heute» bzw. «Nächste» sehen.
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
@@ -455,22 +540,24 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
 - **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
-- **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
-- **Bezug zur Evaluation:** Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
+
+  **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
+
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
 #### 4.2.3 Zusätzliche Methoden: User Stories (MoSCoW) und Kano-Modell
 
 - **Beschreibung & Nutzen:** Zwei Methoden aus dem Requirements Engineering ergänzen die Design-Thinking-Methoden aus dem Unterricht:
   1. **User Stories mit Akzeptanzkriterien und MoSCoW** ([docs/user-stories.md](docs/user-stories.md)): 16 Stories für Spieler, Trainer und Spielerrat im Format «Als … möchte ich …, damit …», je mit prüfbaren Akzeptanzkriterien, einer Priorität (Must = Mindestumfang, Should = Erweiterungen 4.1.1/4.1.2, Could, Won't) und dem E2E-Test, der sie prüft. So wird sichtbar, welche Anforderung automatisch abgesichert ist und wo eine Lücke besteht.
-  2. **Kano-Fragebogen** ([docs/usability-test.md, Abschnitt 6.2](docs/usability-test.md)): Im Usability-Test beantworten die Spieler zu sechs Funktionen je eine funktionale und eine dysfunktionale Frage (Level-System, Pläne nach Position, Feedback an Trainer, Ersatz-Aktivität sowie die noch nicht umgesetzten Taktik-Tipps pro Position und Wochenrückblick). Die Auswertung ordnet jede Funktion als Basis-, Leistungs- oder Begeisterungsmerkmal bzw. als indifferent ein. **Die Erweiterung nach dem Test wähle ich nach diesem Ergebnis** statt nach meinem Gefühl.
-- **Abgrenzung zum Mindestumfang:** Keine Änderung an der App. Die User Stories wurden **nachträglich** am 08.12.2026 aus der bestehenden Dokumentation (Kap. 1–2, Personas, Übung 9/10, Kap. 4.1) abgeleitet; neue Anforderungen sind nicht dazuerfunden. Der Kano-Fragebogen verlängert den Usability-Test um ca. 4 Minuten.
+  2. **Kano-Fragebogen** ([docs/usability-test.md, Abschnitt 6.2](docs/usability-test.md)): Im Usability-Test beantworten die Spieler zu neun Funktionen je eine funktionale und eine dysfunktionale Frage (Level-System, Pläne nach Position, Feedback an Trainer, Ersatz-Aktivität sowie die noch nicht umgesetzten Taktik-Tipps pro Position und Wochenrückblick; nach Runde 1 kamen drei weitere Ideen dazu: Rangliste, Bonus-Training selbst auswählen und Reiter unten). Die Auswertung ordnet jede Funktion als Basis-, Leistungs- oder Begeisterungsmerkmal bzw. als indifferent ein. **Die Erweiterung nach dem Test wähle ich nach diesem Ergebnis** statt nach meinem Gefühl.
+- **Abgrenzung zum Mindestumfang:** Keine Änderung an der App. Die User Stories wurden **nachträglich** am 08.12.2026 aus der bestehenden Dokumentation (Kap. 1–2, Personas, Übung 9/10, Kap. 4.1) abgeleitet; neue Anforderungen sind nicht dazuerfunden. Der Kano-Fragebogen verlängert den Usability-Test um ca. 6 Minuten.
 - **Umsetzung:**
   - User Stories: Übersichtstabelle mit MoSCoW und Testverweis, danach jede Story mit Kriterien im Schema Gegeben/Wenn/Dann; Won't-Liste mit Begründung (u. a. Login, Ranglisten, Strafen).
   - Kano: Fragebogen mit fünf Antworten (freuen, voraussetzen, egal, in Kauf nehmen, stören), Auswertungsmatrix nach Berger et al. (1993), Ergebnistabelle pro Funktion in Abschnitt 7.3 der Testvorlage.
 - **Nachweise:**
   - [docs/user-stories.md](docs/user-stories.md): 14 von 16 Stories sind umgesetzt; 11 davon sind durch E2E-Tests abgedeckt. Lücken ohne automatischen Test: US2 (Inhalt der Detailseite), US13 (Teamziel), US14 (nächste Einheit ohne Scrollen sichtbar).
   - Kano-Ergebnis: 🔲 _[nach SW14, Tabelle 7.3 in docs/usability-test.md]_
-- **Bezug zur Evaluation:** Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. 🔲 _[gewählte Erweiterung und Begründung nach SW14]_
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. 🔲 _[gewählte Erweiterung und Begründung nach SW14]_
 
 ## 5. Projektorganisation [Optional]
 
@@ -482,24 +569,52 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
-> **Stand 30.11.2026 (Zwischenabgabe Übung 11).** Alle Schritte sind mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md) nachvollziehbar; dieses Kapitel fasst sie zusammen.
+> **Stand 09.12.2026 (vor dem Usability-Test).** Kap. 6.1 und 6.2 sind auf den aktuellen Stand gebracht (vorher: Stand 30.11., Zwischenabgabe Übung 11). Die Reflexion in 6.3 stammt vom 30.11. und wird nach dem Test ergänzt. Alle Schritte stehen mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md); dieses Kapitel fasst sie zusammen. Mit 🔲 markierte Stellen muss ich noch bestätigen.
 
 ### 6.1 KI-Tools
 
-- **Eingesetzte Tools**: Claude (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner (Implementierung, Dokumentation, Tutor); ab 04.12. Claude Code (Desktop-App, gleiches Modell) mit Terminal für Tooling, Tests, CI und Commits; Claude auch in den Übungen 8–10 (Ideen kritisch vergleichen, Texte überarbeiten, Flowchart). Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
-- **Zweck & Umfang**: In der Implementierung (Übung 11) hat der KI-Agent nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben). Jede Änderung habe ich geprüft, getestet und selbst committet; die Texte der Dokumentation habe ich gelesen und, wo nötig, angepasst.
+- **Eingesetzte Tools**:
+  - **Claude** (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner, 29.–30.11. (Plan, Implementierung, Dokumentation, Tutor), dazu am 30.11. ein zweiter Claude-Chat für ein Review.
+  - **Claude Code** (Desktop-App, gleiches Modell) ab 04.12.: mit Terminal auf meinem PC (Node.js, npm, Git, Playwright), Websuche, Plan-Modus und einem Browser-Fenster, in dem ich mich selbst bei GitHub angemeldet habe. Am 09.12. arbeitete eine zweite Claude-Code-Sitzung selbstständig an vorbereitenden Aufgaben (Kap. 6.2).
+  - **Claude in den Übungen 8–10:** Ideen kritisch vergleichen, Texte überarbeiten, Flowchart.
+  - Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
+- **Zweck & Umfang**:
+  - **Mindestumfang (Übung 11):** Der KI-Agent hat nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben).
+  - **Werkzeuge und Qualität (04.12.):** ESLint, Prettier, svelte-check, Vitest- und Playwright-Tests, GitHub Actions, Netlify Deploy Previews, Lighthouse-Messungen und Screenshots.
+  - **Erweiterungen:** Code, Tests und Dokumentation der Erweiterungen hat der Agent geschrieben; Ideen und Entscheide stammen von mir:
+
+    | Erweiterung                             | Anteil der KI                                                                                               | Mein Anteil                                                                                                                                                 |
+    | --------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | 4.1.1 Motivation und eigene Aktivitäten | Recherche per Websuche ([motivation-recherche.md](docs/motivation-recherche.md)), Code, Unit- und E2E-Tests | Ideen (Level-System, Feedback, Ersatz-Aktivität), Entscheid «nur positive Belohnung», Deploy Preview auf dem Handy getestet                                 |
+    | 4.1.2 Trainingspläne                    | Recherche mit geprüften Links, 25 Übungen und 2 Vorlagen als JSON, Planungslogik, Code, Tests               | Idee, Entscheide (Phase 1 vor dem Test, Spielerauswahl ohne Passwort, Seed), Issues #14–#17 angelegt, Deploy Preview getestet                               |
+    | 4.1.3 Gestaltung «Trikot»               | Drei Entwürfe, Empfehlung «Trikot», Umsetzung mit Design-Tokens                                             | Empfehlung übernommen (ohne die Varianten selbst zu vergleichen), Zustimmung des Vereins zum Wappen eingeholt, Deploy Preview getestet, Lighthouse gemessen |
+    | 4.2.1 Unit-Tests                        | Tests geschrieben                                                                                           | Neue Abhängigkeit Vitest freigegeben, Tests auf meinem PC ausgeführt, committet (30.11.)                                                                    |
+    | 4.2.2 E2E-Tests und CI                  | Tests, CI-Workflow, eigene Test-Datenbank                                                                   | Neue Abhängigkeiten freigegeben, MongoDB-Container statt Atlas in CI entschieden, bei Netlify selbst angemeldet (Deploy Previews)                           |
+    | 4.2.3 User Stories und Kano             | Stories aus der bestehenden Doku abgeleitet, Kano-Fragebogen und Auswertung vorbereitet                     | Unterlagen gelesen; Bangor-Werte samt Quelle selbst geliefert                                                                                               |
+
+  - **Testvorbereitung und Abschluss (08.–09.12.):** Testplan, Moderationsleitfaden, Einverständniserklärung, Checkliste, Abgabe-Checkliste, Gesamt-Check der Live-App, Lighthouse-Messung 3; am 09.12. Skizzen-Fotos, Link-Prüfung, Auswertungsskript und vorbereitete Fehlerbehebungen (nur lokal, siehe Logbuch).
+  - Seit 04.12. committet der Agent selbst in kleinen Schritten (mit meiner Zustimmung, Regel in `AGENTS.md`); alle Commits laufen unter meinem Git-Namen. Die Dokumentation hat der Agent entworfen; ich habe sie gelesen und, wo nötig, korrigiert.
 - **Eigene Leistung (Abgrenzung):**
   - _Übungen 8–10:_ Problemraum, Befragungen, Personas, Skizzen, Voting, Mockup und Kurztests stammen von mir.
   - _Übung 11:_ Vorgaben und Freigabe des Plans, alle Accounts und Einstellungen (GitHub, MongoDB Atlas, Netlify, Zugangsdaten), Ausführen und Testen der App, Commits und Deployment.
   - _Nach dem Review:_ eigener Test der Live-App auf Handy und Computer (Workflows A/B, Formular mit Fehleingaben, Erfassen, manipulierte URL, kleiner Bildschirm). Daraus stammen die letzten Verbesserungen (Hinweistext, Löschmeldung, Buttons auf kleinen Handys, Pflichtfeld-Stern, Platz für das Netlify-Badge) sowie vier Verbesserungsvorschläge für die Evaluation.
-  - _Eigene Entscheide:_ Commit-Historie nicht umschreiben, sondern dokumentieren; Netlify-Badge nicht verstecken, sondern Platz schaffen; Datenbank-Passwort erneuern und Netlify-Plan anpassen, als die Gratis-Credits aufgebraucht waren; Reflexion in Kapitel 6.3.
+  - _Ab 04.12.:_ Ideen für die Erweiterungen (Nutzerfeedback von Mitspielern, eigene Überlegungen), Freigabe jedes Plans und jeder neuen Abhängigkeit, Pull Requests geprüft (Diff, CI, Deploy Preview auf dem Handy) und gemergt: #7, #8, #20 und #25 selbst gemergt; #13 und #18 🔲 _[bestätigen]_. Seeden der Live-Datenbank erlaubt, Tag `usability-v1` bestimmt (vom Agenten gesetzt).
+  - _Eigene Entscheide:_ Commit-Historie nicht umschreiben, sondern dokumentieren; Netlify-Badge nicht verstecken, sondern Platz schaffen; Datenbank-Passwort erneuern und Netlify-Plan anpassen, als die Gratis-Credits aufgebraucht waren; Feature-Freeze bis nach dem Usability-Test; Reflexion in Kapitel 6.3.
 
 ### 6.2 Vorgehen mit KI
 
-- **Arbeitsablauf & Aufgabenverteilung:** Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben. Am 30.11. habe ich den Stand zusätzlich von einem zweiten Claude-Chat reviewen lassen (Befunde in 10 Arbeitspaketen); der Agent hat pro Paket die Änderung und eine Commit-Message vorgeschlagen, ich habe jedes Paket selbst committet.
-- **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10).
-- **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln; [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen.
-- **Prüfung & Überarbeitung:** Ich habe die App lokal gestartet, die Unit-Tests auf meinem PC laufen lassen und jede Änderung vor dem Commit in VS Code angeschaut. Am 30.11. habe ich die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm). Dabei habe ich Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst; alles funktionierte. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben; Details im [KI-Logbuch](docs/ki-einsatz.md).
+- **Arbeitsablauf & Aufgabenverteilung:**
+  - _29.–30.11. (ohne Terminal):_ Plan-first: Der Agent las zuerst alle Unterlagen und schlug Routen, Komponenten, Datenmodell und Arbeitspakete vor; umgesetzt wurde erst nach meiner Freigabe. Der Agent hatte Schreibzugriff auf den Projektordner, aber kein Terminal auf meinem PC. Installieren, Starten, Testen, Committen und Deployen habe ich selbst gemacht; Fehlermeldungen habe ich an den Agenten zurückgegeben. Am 30.11. habe ich den Stand zusätzlich von einem zweiten Claude-Chat reviewen lassen (Befunde in 10 Arbeitspaketen); der Agent hat pro Paket die Änderung und eine Commit-Message vorgeschlagen, ich habe jedes Paket selbst committet.
+  - _Ab 04.12. (Claude Code mit Terminal):_ Jede grössere Aufgabe beginnt im **Plan-Modus**: Der Agent liest `AGENTS.md`, README und Logbuch, legt mir offene Entscheide vor und setzt erst nach meiner Freigabe um. Pro Arbeitspaket gibt es ein **GitHub-Issue**, gearbeitet wird auf einem Feature-Branch, nie direkt auf `main`. Der Agent führt vor jedem Commit Lint, Check und Tests aus, committet kleine Schritte mit Issue-Nummer und öffnet den **Pull Request**. Ich prüfe CI und Deploy Preview und merge (**Review**).
+  - _Handlungsspielraum des Agenten:_ Er darf Code und Doku ändern, Befehle im Terminal ausführen und committen. Nicht erlaubt (Regeln in `AGENTS.md`): Secrets ins Repo, neue Abhängigkeiten ohne Rückfrage, Logins und Passwörter (GitHub, Netlify, Atlas), Mergen. Pushen ist wegen der Netlify-Credits selten und nur nach Absprache.
+  - _Eingegriffen habe ich_ bei Entscheiden, die der Agent mir vorlegte (z. B. Seeden der Live-Datenbank, Varianten, Abhängigkeiten), bei Logins (Netlify, GitHub im Browser-Fenster), beim Netzwerk (Handy-Hotspot, weil das WLAN den Datenbank-Port blockiert) und bei Formulierungen im Logbuch, die nicht stimmten (z. B. «Trikot» selbst gewählt → Empfehlung übernommen).
+  - _09.12. (selbstständige Sitzung):_ Während ich nicht verfügbar war, arbeitete der Agent nach einer festen Auftragsliste: nur lokale Commits auf Branches, nichts auf `main`, kein Push, keine Live-Datenbank. Fragen an mich sammelte er in [docs/offene-fragen.md](docs/offene-fragen.md), statt selbst zu entscheiden.
+- **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10). Ab 04.12. pro Aufgabe ein Auftrag mit Ziel, Rahmen (Feature-Freeze, keine Pushes, keine Live-Datenbank) und den Dateien, die der Agent zuerst lesen soll. Für einen Wechsel in einen neuen Chat liess ich den Agenten einen Übergabe-Prompt mit dem aktuellen Stand schreiben.
+- **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln (seit 04.12. auch Branch-, Commit- und Push-Regeln); [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen. Werkzeuge des Agenten: Terminal (portables Git und Node.js), Websuche, Browser-Fenster (Playwright-Chromium für Lighthouse und Screenshots). Die GitHub-CLI ist installiert, aber nicht angemeldet; Issues legte der Agent auf meinen Wunsch im Browser-Fenster an, in dem ich angemeldet war. Die CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) prüft jeden Push unabhängig vom Agenten.
+- **Prüfung & Überarbeitung:**
+  - _Durch mich:_ Am 30.11. die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm), Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben. Ab 04.12.: Diff in den Pull Requests gelesen (#7, #8), CI-Ergebnis angeschaut, Deploy Previews von #13, #18 und #20 auf dem Handy getestet, Lighthouse selbst gemessen, Testunterlagen gelesen. 🔲 _[Code der Erweiterungen selbst gelesen? Im Logbuch ist «Code gelesen» noch offen]_
+  - _Automatisch:_ Lint, svelte-check, 78 Unit-Tests und 33 E2E-Tests (je iPhone und Desktop, mit axe) lokal und in der CI. Sie fanden Fehler, die beim Durchklicken nicht auffielen (Kontrast im Header, verlorene Eingaben auf dem iPhone).
+  - _Quellen und Urheberrecht:_ Links der Recherchen einzeln geprüft (dabei eine falsche PubMed-Nummer gefunden und ersetzt); Übungen in eigenen Worten mit «Basierend auf …»; keine Zahlen aus nicht geprüften Quellen (Bangor-Werte habe ich selbst geliefert); Wappen nur mit Zustimmung des Vereins. Details im [KI-Logbuch](docs/ki-einsatz.md).
 
 ### 6.3 Reflexion
 
@@ -525,6 +640,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
   - Übungsbibliothek und Planvorlagen (4.1.2): Schritte in eigenen Worten, jeweils «basierend auf» der angegebenen Studie oder dem FIFA-11+-Manual; nichts wörtlich übernommen. Quellenliste: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md).
   - Vereinswappen des FC Weinfelden-Bürglen im Header (`static/fcwb-logo.jpg`, seit 4.1.3), verwendet mit Zustimmung des Vereins; sonst keine fremden Bilder. Das Favicon ist ein eigenes, einfaches SVG.
+  - Usability-Evaluation: SUS nach Brooke (1996), deutsche Fassung von Ruegenhagen und Rummel ([SAP Community, gemeinfrei](https://community.sap.com/t5/additional-blog-posts-by-sap/system-usability-scale-jetzt-auch-auf-deutsch/ba-p/13487686)); Einordnung nach Bangor, A., Kortum, P. & Miller, J. (2009). Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale. _Journal of Usability Studies_, 4(3), 114–123. [uxpajournal.org/?p=1440](https://uxpajournal.org/?p=1440); Kano-Auswertung nach Berger et al. (1993). Details in [docs/usability-test.md](docs/usability-test.md), Abschnitt 6.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
 - **Testskript & Materialien:** 🔲
