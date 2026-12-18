@@ -1,7 +1,7 @@
 import db from '#lib/db.js';
-import { error } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { meldungAusUrl } from '#lib/meldungen.js';
-import { GELOESCHT_COOKIE } from '#lib/cookies.js';
+import { GELOESCHT_COOKIE, ZURUECKGESETZT_COOKIE } from '#lib/cookies.js';
 import { zaehltAlsErledigt } from '#lib/status.js';
 import { DATEN_FEHLER, einheitenDerWoche, planDieserWoche } from '#lib/server/spieler.js';
 
@@ -33,10 +33,42 @@ export async function load({ url, cookies }) {
 	const geloeschtTitel = cookies.get(GELOESCHT_COOKIE) ?? null;
 	if (geloeschtTitel) cookies.delete(GELOESCHT_COOKIE, { path: '/trainer' });
 
+	// Same idea for the reset of the test data: only the action can trigger the message
+	const zurueckgesetzt = cookies.get(ZURUECKGESETZT_COOKIE) === '1';
+	if (zurueckgesetzt) cookies.delete(ZURUECKGESETZT_COOKIE, { path: '/trainer' });
+
 	return {
 		spieler: liste[0],
 		einheiten: einheitenErster,
 		uebersicht,
-		meldung: meldungAusUrl(url, einheitenErster, geloeschtTitel)
+		meldung:
+			zurueckgesetzt && url.searchParams.get('meldung') === 'zurueckgesetzt'
+				? { text: RESET_MELDUNG, typ: 'erfolg' }
+				: meldungAusUrl(url, einheitenErster, geloeschtTitel),
+		// ?zuruecksetzen=1 shows the confirmation step before the reset
+		zuruecksetzenBestaetigen: url.searchParams.get('zuruecksetzen') === '1'
 	};
 }
+
+const RESET_MELDUNG =
+	'Testdaten zurückgesetzt: Alle Spieler und Einheiten sind wieder wie am Anfang.';
+
+export const actions = {
+	// Prototype only (usability test Runde 2, README 3.4.1): same state as `npm run seed`,
+	// usable on the test day without laptop. Only reachable via the confirmation step.
+	zuruecksetzen: async ({ cookies }) => {
+		const ok = await db.setzeTestdatenZurueck();
+		if (!ok) {
+			return fail(500, {
+				fehler: 'Die Testdaten konnten nicht zurückgesetzt werden. Bitte versuche es nochmals.'
+			});
+		}
+		cookies.set(ZURUECKGESETZT_COOKIE, '1', {
+			path: '/trainer',
+			maxAge: 60,
+			httpOnly: true,
+			sameSite: 'lax'
+		});
+		redirect(303, '/trainer?meldung=zurueckgesetzt');
+	}
+};
