@@ -2,6 +2,7 @@ import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/
 import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
+import { schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -381,6 +382,22 @@ async function deleteEinheit(id) {
 	}
 }
 
+//////////////////////////////////////////
+// Testdaten (prototype only, usability test Runde 2, README 3.4.1)
+//////////////////////////////////////////
+
+// Reset ALL data to the sample data (same state as `npm run seed`) in the database of the app
+// returns: true if done, otherwise false
+async function setzeTestdatenZurueck() {
+	try {
+		await schreibeBeispieldaten(db);
+		return true;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
 // export all functions so that they can be used in other files
 export default {
 	getSpielerListe,
@@ -402,5 +419,6 @@ export default {
 	setzeErsatz,
 	setzeFeedback,
 	setzePause,
-	deleteEinheit
+	deleteEinheit,
+	setzeTestdatenZurueck
 };

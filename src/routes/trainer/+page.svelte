@@ -5,8 +5,9 @@
 	import TrainerEinheit from '#lib/components/TrainerEinheit.svelte';
 	import { zaehltAlsErledigt } from '#lib/status.js';
 	import { POSITION_LABEL } from '#lib/planung.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
 </script>
@@ -30,6 +31,30 @@
 
 	{#if data.meldung}
 		<Meldung text={data.meldung.text} schliessenHref="/trainer" />
+	{/if}
+	{#if form?.fehler}
+		<Meldung typ="fehler" text={form.fehler} />
+	{/if}
+
+	{#if data.zuruecksetzenBestaetigen}
+		<!-- Confirmation step: the reset cannot be undone (same pattern as deleting a unit) -->
+		<section class="karte gefahr-bestaetigen" aria-labelledby="reset-titel">
+			<h2 id="reset-titel">Testdaten wirklich zurücksetzen?</h2>
+			<p>
+				Alle Einträge aller Spieler gehen verloren: Status, andere Aktivitäten, Feedback, Profile
+				und Trainingspläne. Danach ist alles wieder wie am Anfang des Tests.
+			</p>
+			<div class="aktionen">
+				<form
+					method="POST"
+					action="?/zuruecksetzen"
+					{@attach sperreBeimSenden('Wird zurückgesetzt …')}
+				>
+					<button type="submit" class="btn btn-gefahr">Ja, zurücksetzen</button>
+				</form>
+				<a class="btn btn-sekundaer" href="/trainer">Abbrechen</a>
+			</div>
+		</section>
 	{/if}
 
 	<!-- Training plans per player (README 4.1.2) -->
@@ -81,6 +106,15 @@
 			</ul>
 		{/if}
 	</section>
+
+	<!-- Prototype only: for the usability test, so every person starts with the same data -->
+	<section class="reset-bereich" aria-labelledby="reset-bereich-titel">
+		<h2 id="reset-bereich-titel">Prototyp: Testdaten</h2>
+		<p class="leise ohne-abstand">
+			Vor jeder Testperson: stellt die Beispieldaten wieder her, für alle Spieler.
+		</p>
+		<a class="btn btn-gefahr-sekundaer" href="/trainer?zuruecksetzen=1">Testdaten zurücksetzen …</a>
+	</section>
 </main>
 
 <style>
@@ -125,5 +159,36 @@
 	}
 	.ohne-plan {
 		color: var(--text-leise);
+	}
+	.gefahr-bestaetigen {
+		border: 2px solid var(--rot);
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.gefahr-bestaetigen h2,
+	.gefahr-bestaetigen p {
+		margin: 0;
+	}
+	.reset-bereich {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rand);
+	}
+	.reset-bereich h2 {
+		margin: 0;
+	}
+	.btn-gefahr {
+		background: var(--rot);
+		border-color: var(--rot);
+		color: var(--weiss);
+	}
+	.btn-gefahr-sekundaer {
+		background: var(--weiss);
+		border-color: var(--rot);
+		color: var(--rot);
 	}
 </style>
