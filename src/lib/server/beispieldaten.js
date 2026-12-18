@@ -17,7 +17,10 @@ export const SPIELER_IDS = {
 	abilasan: '64b000000000000000000001',
 	torwart: '64b000000000000000000002',
 	stuermer: '64b000000000000000000003',
-	verteidiger: '64b000000000000000000004'
+	verteidiger: '64b000000000000000000004',
+	mittelfeld: '64b000000000000000000005',
+	sturmspitze: '64b000000000000000000006',
+	aussen: '64b000000000000000000007'
 };
 
 export const spieler = {
@@ -42,6 +45,9 @@ export const spieler = {
 };
 
 // Invented sample players (no real names in the public repo), one per situation of the demo.
+// Together with Abilasan every position occurs at least once with a profile, and every player has a
+// different XP total from earlier weeks (for a ranking, Kano K7). The current week stays without
+// completed units, so the start state of the usability scenarios is unchanged.
 // heuteIso: today's date, so that the goalkeeper's plan is always in week 4 ("Aufbau").
 export function weitereSpieler(heuteIso = datumInZuerich()) {
 	return [
@@ -64,7 +70,36 @@ export function weitereSpieler(heuteIso = datumInZuerich()) {
 				titel: 'Reaktion und Sprungkraft',
 				tipp: 'Erst die Grundstellung, dann explosiv abdrücken.'
 			},
-			verlauf: [],
+			// 160 XP (level 2)
+			verlauf: [
+				{
+					woche: '2026-W47',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 50,
+					pause: false
+				},
+				{
+					woche: '2026-W48',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 55,
+					pause: false
+				},
+				{
+					woche: '2026-W49',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 55,
+					pause: false
+				}
+			],
 			pauseDieseWoche: false
 		},
 		{
@@ -90,12 +125,224 @@ export function weitereSpieler(heuteIso = datumInZuerich()) {
 				titel: 'Schnell umschalten',
 				tipp: 'Nach dem Ballgewinn sofort den ersten Schritt machen.'
 			},
-			verlauf: [],
+			// 60 XP (level 1)
+			verlauf: [
+				{
+					woche: '2026-W48',
+					geplant: 3,
+					erledigt: 1,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 25,
+					pause: false
+				},
+				{
+					woche: '2026-W49',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 35,
+					pause: false
+				}
+			],
+			pauseDieseWoche: false
+		},
+		{
+			_id: new ObjectId(SPIELER_IDS.mittelfeld),
+			name: 'Mittelfeld Test',
+			profil: {
+				position: 'mittelfeld',
+				orte: ['gym', 'draussen'],
+				niveau: 'fit',
+				fokus: 'ausdauer'
+			},
+			plan: {
+				vorlageId: 'antritt',
+				start: plusTage(montagVon(heuteIso), -35),
+				anpassungen: [],
+				extras: []
+			},
+			fokus: {
+				titel: 'Laufbereitschaft bis zum Schluss',
+				tipp: 'Gleichmässig laufen, in der letzten Minute nochmals zulegen.'
+			},
+			// 520 XP (level 4), the most active player
+			verlauf: [
+				{
+					woche: '2026-W44',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 85,
+					pause: false
+				},
+				{
+					woche: '2026-W45',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 90,
+					pause: false
+				},
+				{
+					woche: '2026-W46',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 95,
+					pause: false
+				},
+				{
+					woche: '2026-W47',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 80,
+					pause: false
+				},
+				{
+					woche: '2026-W48',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 90,
+					pause: false
+				},
+				{
+					woche: '2026-W49',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 80,
+					pause: false
+				}
+			],
+			pauseDieseWoche: false
+		},
+		{
+			_id: new ObjectId(SPIELER_IDS.sturmspitze),
+			name: 'Sturmspitze Test',
+			profil: {
+				position: 'sturm',
+				orte: ['zuhause', 'draussen'],
+				niveau: 'mittel',
+				fokus: 'antritt'
+			},
+			plan: null,
+			fokus: {
+				titel: 'Abschluss nach dem Sprint',
+				tipp: 'Nach dem Antritt kurz stabil stehen, dann schiessen.'
+			},
+			// 380 XP (level 3)
+			verlauf: [
+				{
+					woche: '2026-W44',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 70,
+					pause: false
+				},
+				{
+					woche: '2026-W45',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 60,
+					pause: false
+				},
+				{
+					woche: '2026-W46',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 75,
+					pause: false
+				},
+				{
+					woche: '2026-W47',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 55,
+					pause: false
+				},
+				{
+					woche: '2026-W48',
+					geplant: 3,
+					erledigt: 3,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 65,
+					pause: false
+				},
+				{
+					woche: '2026-W49',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 55,
+					pause: false
+				}
+			],
+			pauseDieseWoche: false
+		},
+		{
+			_id: new ObjectId(SPIELER_IDS.aussen),
+			name: 'Aussen Test',
+			profil: { position: 'fluegel', orte: ['zuhause'], niveau: 'einstieg', fokus: 'praevention' },
+			plan: null,
+			fokus: {
+				titel: 'Zurück nach der Pause',
+				tipp: 'Lieber kurz und regelmässig als selten und lang.'
+			},
+			// 90 XP (level 1), with a pause week (injured)
+			verlauf: [
+				{
+					woche: '2026-W46',
+					geplant: 3,
+					erledigt: 2,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 40,
+					pause: false
+				},
+				{ woche: '2026-W47', geplant: 3, erledigt: 0, ersetzt: 0, feedback: 0, xp: 0, pause: true },
+				{
+					woche: '2026-W48',
+					geplant: 3,
+					erledigt: 1,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 20,
+					pause: false
+				},
+				{
+					woche: '2026-W49',
+					geplant: 3,
+					erledigt: 1,
+					ersetzt: 0,
+					feedback: 0,
+					xp: 30,
+					pause: false
+				}
+			],
 			pauseDieseWoche: false
 		}
 	];
 }
-
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
 	trainer: 'Aaron'

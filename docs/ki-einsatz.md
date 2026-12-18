@@ -291,6 +291,22 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 18.12.2026 – Beispieldaten: Spieler für alle Positionen (README 4.1.2, #36)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, zuerst im Plan-Modus.
+- **Mein Auftrag:** Seed erweitern: mindestens ein Spieler pro Position, insgesamt 6–8 Beispielspieler mit unterschiedlichem
+  XP-Stand für eine sinnvolle Rangliste; «Stürmer Test» bleibt ohne Profil (S11).
+- **Was die KI gemacht hat:**
+  - Plan geschrieben (von mir freigegeben);
+  - drei erfundene Spieler ergänzt (Mittelfeld, Sturm, Flügel) und allen einen früheren Verlauf mit verschiedenen
+    XP gegeben (0 bis 520);
+  - einen Unit-Test (alle Positionen, verschiedene XP) und eine E2E-Prüfung (7 Spieler bei «Wer bist du?») geschrieben;
+  - Doku angepasst.
+- **Hinweis der KI:** Runde 2 läuft noch. Nach dem Merge würde «Testdaten zurücksetzen» auch live die neuen Spieler anlegen;
+  deshalb Merge erst nach Runde 2.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

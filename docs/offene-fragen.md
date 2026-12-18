@@ -134,6 +134,7 @@ Nicht in `usability-v2`, Start erst, wenn Runde 2 fertig ist. K7–K9 im Kano-Fr
 30. **Rangliste / Team-Wettbewerb, Kano K7.**
     - Kontext: Widerspricht dem bisherigen Entscheid «keine Ranglisten» (README 4.1.1, [user-stories.md](user-stories.md) W2, Annahme in Kap. 2).
     - Vorschlag: Nur mit neuer Begründung und Schutzregeln umsetzen; bei mehrheitlich «Rückweisung» weglassen.
+    - Vorbereitet (#36, Merge erst nach Runde 2): sieben Beispielspieler, alle Positionen, verschiedene XP-Stände. Die Rangliste selbst gibt es noch nicht.
 31. **Entdecken / Bonus-Training selbst auswählen, Kano K8.**
     - Vorschlag: Nach Kano-Ergebnis priorisieren.
 32. **Eigenen Spieler anlegen** (Idee von P2) und **Trainingstage frei wählen** (Idee von P1).

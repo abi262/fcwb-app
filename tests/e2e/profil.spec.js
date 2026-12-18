@@ -21,6 +21,9 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	).toBeVisible();
 	await page.waitForLoadState('networkidle');
 
+	// Sample data: 7 players, at least one per position (#36)
+	await expect(page.getByRole('main').getByRole('button')).toHaveCount(7);
+
 	// "Stürmer Test" has no profile yet: first start
 	await page.getByRole('button', { name: 'Stürmer Test' }).click();
 	await expect(page).toHaveURL(/\/profil$/);
