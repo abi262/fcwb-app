@@ -2,7 +2,7 @@
 
 > Gehört zu [docs/usability-test.md](../usability-test.md) (Szenarien, Protokoll, Auswertung). Dauer pro Person
 > **25–30 Min.**, Kurzversion ca. 15 Min. Testperson nur als **T1–T5** notieren. Für Runde 2 (17.–20.12.2026,
-> Version `usability-v2`); Aufgaben, Fragebögen und Protokolle zum Ausdrucken, ein PDF pro Person:
+> Version `usability-v2`, ab T2 `usability-v2.1`); Aufgaben, Fragebögen und Protokolle zum Ausdrucken, ein PDF pro Person:
 > [Spieler](aufgabenblatt-runde2.pdf) · [Trainer](aufgabenblatt-runde2-trainer.pdf). Die Blätter einzeln abgeben, das Protokoll (letzte Seite) behältst du.
 
 ## Ablauf auf einen Blick

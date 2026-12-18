@@ -5,7 +5,7 @@
 
 ## Am Vortag
 
-- [x] Getestete Version steht fest: Tag `usability-v2`, im README unter «Getestete Version» verlinkt
+- [x] Getestete Version steht fest: Tag `usability-v2` (T1), ab T2 `usability-v2.1` mit Reset-Button, im README unter «Getestete Version» verlinkt
 - [ ] Live-App öffnet sich: https://fcwb-rueckrunde.netlify.app, und oben steht «Trainer-Bereich» (= neue Version ist live)
 - [ ] Button «Testdaten zurücksetzen …» unten im Trainer-Bereich ist live (`usability-v2.1`); als Ersatz `npm run seed` lokal (Zugang in `.env`)
 - [ ] Pro Person ein PDF ausgedruckt: [Spieler](aufgabenblatt-runde2.pdf) (5 Seiten) oder [Trainer](aufgabenblatt-runde2-trainer.pdf)
