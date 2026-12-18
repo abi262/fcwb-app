@@ -255,7 +255,7 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 98 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                     |
+| `npm run test`        | 99 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                     |
 | `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                 |
 | `npm run test:e2e`    | 39 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
@@ -428,11 +428,14 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - [`trainer/spieler/[id]/woche/[nr]`](src/routes/trainer/spieler/%5Bid%5D/woche/%5Bnr%5D/+page.server.js) mit Suche als GET-Formular und Action `uebernehmen`.
     - Eine getauschte Übung ersetzt in der laufenden Woche nur offene Einheiten; erledigte bleiben, wie sie sind.
   - **Komponenten:** `ProfilFormular` (Radio- und Checkbox-Gruppen mit `role="radiogroup"`/`group` und `aria-invalid`), `Gesundheitshinweis` (mit Quelle), `TrainerEinheit`; `FokusKarte` zeigt die Planwoche.
-  - **Daten und Seed:** [`data/uebungen.json`](data/uebungen.json) und [`data/planvorlagen.json`](data/planvorlagen.json) liegen versioniert im Repo; [`scripts/seed-data.js`](scripts/seed-data.js) lädt sie und legt vier Beispielspieler an:
-    - Abilasan (Flügel, Gym und Zuhause, mit den bisherigen Einheiten);
-    - «Torwart Test» (Plan läuft seit 3 Wochen → Woche 4, Aufbau);
-    - «Stürmer Test» (ohne Profil, zeigt den ersten Start);
-    - «Verteidiger Test» (Profil mit Gym, noch ohne Plan).
+  - **Daten und Seed:** [`data/uebungen.json`](data/uebungen.json) und [`data/planvorlagen.json`](data/planvorlagen.json) liegen versioniert im Repo; [`scripts/seed-data.js`](scripts/seed-data.js) lädt sie (seit #32 über [`src/lib/server/beispieldaten.js`](src/lib/server/beispieldaten.js)) und legt sieben erfundene Beispielspieler an. Jede Position kommt mindestens einmal mit Profil vor, und jeder Spieler hat aus früheren Wochen einen anderen XP-Stand, als Grundlage für eine mögliche Rangliste (Kano K7, #36). In der aktuellen Woche ist ausser bei Abilasan nichts erledigt; der Startzustand der Usability-Szenarien bleibt gleich:
+    - Abilasan (Flügel, Gym und Zuhause, mit den bisherigen Einheiten; 235 XP, Level 2);
+    - «Torwart Test» (Plan läuft seit 3 Wochen → Woche 4, Aufbau; 160 XP);
+    - «Stürmer Test» (ohne Profil, zeigt den ersten Start; 0 XP);
+    - «Verteidiger Test» (Profil mit Gym, noch ohne Plan; 60 XP);
+    - «Mittelfeld Test» (Mittelfeld/Zentrum, Plan «Antritt» seit 5 Wochen; 520 XP, Level 4);
+    - «Sturmspitze Test» (Sturm, ohne Plan; 380 XP, Level 3);
+    - «Aussen Test» (Flügel, Einstieg, mit einer Pause-Woche; 90 XP).
   - **Rückwärtskompatibel:** Einheiten ohne `spielerId` (Live-Datenbank vor dem Update) gehören dem ersten Spieler; Spieler ohne Profil sehen beim nächsten Öffnen das Profil-Formular.
 
 - **Nachweise:**
