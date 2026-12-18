@@ -77,4 +77,4 @@ Fragen 1–8 aus usability-test.md Abschnitt 6 (Trainer: 1, 2, 8). Offen fragen,
 > «Danke, das hat mir sehr geholfen. Hast du noch etwas, das dir aufgefallen ist?»
 
 Direkt danach: Protokoll vervollständigen, Zeit-Angaben prüfen, für die nächste Person die
-[Checkliste](checkliste-testtag.md) durchgehen (Seed, Cookie zurücksetzen).
+[Checkliste](checkliste-testtag.md) durchgehen (Testdaten zurücksetzen, neues privates Fenster).

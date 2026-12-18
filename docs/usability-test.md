@@ -66,7 +66,7 @@ wer die Kurzversion gemacht hat.
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
-- [ ] Daten zurücksetzen: `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen; «Stürmer Test» ohne Profil, «Verteidiger Test» ohne Plan)
+- [ ] Daten zurücksetzen: im Trainer-Bereich «Testdaten zurücksetzen …» (ab `usability-v2.1`) oder `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen; «Stürmer Test» ohne Profil, «Verteidiger Test» ohne Plan)
 - [ ] Auswahl auf dem Testgerät löschen (Cookies der Seite löschen oder privates Fenster), und den ersten Spieler vorwählen. **Direkt vor S11 ein neues privates Fenster öffnen**, damit S11 wie ein echter erster Start mit «Wer bist du?» beginnt.
 - [ ] Prüfen, welcher Wochentag heute ist: Die gelbe Einheit heisst nur am geplanten Tag «Heute», sonst «Nächste · …» oder «Nachholen · …». Notieren, was die Person sieht.
 - [ ] App-Link offen, Bildschirmaufnahme/Notizen bereit, Einverständnis zur Notiz von Zitaten eingeholt
