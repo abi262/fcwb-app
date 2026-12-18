@@ -189,10 +189,12 @@ describe('input', () => {
 		expect(pruefeDaten({})).toEqual(['"testpersonen" fehlt oder ist keine Liste.']);
 		expect(pruefeDaten(BEISPIEL)).toEqual([]);
 	});
-	it('handles the empty template in docs/usability/resultate.json', () => {
-		const vorlage = JSON.parse(readFileSync('docs/usability/resultate.json', 'utf8'));
-		expect(vorlage.testpersonen.map((p) => p.id)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5']);
-		expect(pruefeDaten(vorlage)).toEqual([]);
+	it('accepts the data in docs/usability/resultate.json and handles an empty template', () => {
+		const daten = JSON.parse(readFileSync('docs/usability/resultate.json', 'utf8'));
+		expect(daten.testpersonen.map((p) => p.id)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5']);
+		expect(pruefeDaten(daten)).toEqual([]);
+		// Empty template: the persons still to be tested (T2–T5) without any answers
+		const vorlage = { testpersonen: daten.testpersonen.filter((p) => p.id !== 'T1') };
 		const b = bericht(vorlage);
 		expect(b).toContain('### 7.1 Übersicht Erfolg');
 		expect(b).toContain('Erfolgsquote: noch keine Daten.');
