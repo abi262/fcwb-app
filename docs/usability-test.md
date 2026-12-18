@@ -12,7 +12,7 @@
 > Die Abschnitte 1–7 beschreiben **Runde 2** (17.–20.12.2026, Version `usability-v2`) mit Spielern der 2. Mannschaft und dem
 > Trainer; deren Resultate sind noch offen. Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
 >
-> Zum Ausdrucken für Runde 2: [Aufgabenblatt, SUS, Kano und Protokolle (PDF)](usability/aufgabenblatt-runde2.pdf).
+> Zum Ausdrucken für Runde 2: ein PDF pro Person, [Spieler (5 Seiten)](usability/aufgabenblatt-runde2.pdf) und [Trainer (4 Seiten)](usability/aufgabenblatt-runde2-trainer.pdf).
 
 ## 1. Ziele
 
@@ -66,7 +66,7 @@ wer die Kurzversion gemacht hat.
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
-- [ ] Daten zurücksetzen: `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen; «Stürmer Test» ohne Profil, «Verteidiger Test» ohne Plan)
+- [ ] Daten zurücksetzen: im Trainer-Bereich «Testdaten zurücksetzen …» (ab `usability-v2.1`) oder `npm run seed` (alle starten mit demselben Stand: 3 Einheiten, 1 erledigt, Level 2 mit 235 XP, Serie 2 Wochen; «Stürmer Test» ohne Profil, «Verteidiger Test» ohne Plan)
 - [ ] Auswahl auf dem Testgerät löschen (Cookies der Seite löschen oder privates Fenster), und den ersten Spieler vorwählen. **Direkt vor S11 ein neues privates Fenster öffnen**, damit S11 wie ein echter erster Start mit «Wer bist du?» beginnt.
 - [ ] Prüfen, welcher Wochentag heute ist: Die gelbe Einheit heisst nur am geplanten Tag «Heute», sonst «Nächste · …» oder «Nachholen · …». Notieren, was die Person sieht.
 - [ ] App-Link offen, Bildschirmaufnahme/Notizen bereit, Einverständnis zur Notiz von Zitaten eingeholt
@@ -480,16 +480,129 @@ zeigt, ob die Korrekturen bei der Zielgruppe helfen. 17.–20.12.2026, Version `
 **S8 – Turnier statt Übung:** Findet die Person «Andere Aktivität»? Was erwartet sie dahinter (nachfragen)? Der kürzere Text könnte auch
 weniger klar sein als der alte.
 
+**S8 – Tag anpassen:** In Runde 1 (Mittwoch) lautete die Aufgabe «Am Freitag …». Donnerstag und Freitag hebt die App die Freitags-Einheit
+hervor; wer sie in S4 auslässt, findet dort «Andere Aktivität» nicht mehr. Deshalb kreuzt die Testleitung vor S8 den Tag an, dessen Einheit
+noch offen ist: Do/Fr meist «Mittwoch», Sa/So meist «Freitag». Der Rest des Wortlauts bleibt gleich; der Tag steht im Protokoll.
+
 **Nachbefragung zusätzlich:** Trainer: Braucht es andere Trainingstage als Mo/Mi/Fr? Spieler: Stört es, dass man sich nicht selbst als
 Spieler anlegen kann?
 
 ### 10.3 Vergleich der Runden (nach dem Test ausfüllen)
 
-| Szenario            | Runde 1: ohne Hilfe gelöst | Runde 2: ohne Hilfe gelöst | Wirkt die Korrektur? |
-| ------------------- | -------------------------- | -------------------------- | -------------------- |
-| S8 Andere Aktivität | 2 / 2                      | 🔲                         | 🔲                   |
-| S11 Einrichten      | 1 / 2                      | 🔲                         | 🔲                   |
-| S12 Trainer-Bereich | 1 / 2                      | 🔲                         | 🔲                   |
+| Szenario            | Runde 1: ohne Hilfe gelöst | Runde 2: ohne Hilfe gelöst | Wirkt die Korrektur?                                                                                                       |
+| ------------------- | -------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| S8 Andere Aktivität | 2 / 2                      | 1 / 1 (T1)                 | Hinweis ja: T1 erwartete hinter dem Link das richtige Formular. E1 hält den Link aber weiterhin für schwer zu finden (#11) |
+| S11 Einrichten      | 1 / 2                      | 0 / 1 (T1 teilweise)       | Nicht beurteilbar: «Stürmer Test» war bei T1 schon eingerichtet (Daten nicht zurückgesetzt)                                |
+| S12 Trainer-Bereich | 1 / 2                      | 1 / 1 (T1)                 | Hinweis ja: T1 tippte zuerst auf «Trainer-Bereich» im Kopf                                                                 |
 
 **Grenzen des Vergleichs:** Andere Personen (Mitstudierende statt Zielgruppe), sehr kleine Gruppen, und S11 beginnt in Runde 2 anders als in
-Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis.
+Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis. Stand 18.12.2026: erst eine Person (T1) in
+Runde 2, mit den Einschränkungen aus 10.4.
+
+### 10.4 Durchführung Runde 2
+
+**Stand:** 18.12.2026, erst T1 getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle Personen kommt danach.
+
+**Stichprobe und Ablauf T1**
+
+| Code | Hintergrund                                                                                               | Gerät                | Datum, Ort             | Version        |
+| ---- | --------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------- | -------------- |
+| T1   | Informatiker (BSc, arbeitet in einer Softwarefirma), spielt Flügel/Sturm, **nicht** aus der 2. Mannschaft | Chrome auf dem Handy | 17.12.2026, St. Gallen | `usability-v2` |
+
+- Moderiert, ich war Testleiter. Spieleraufgaben S1–S4, S8, S11 und als Bonus S12 (Trainer). Danach SUS und Kano.
+- **Einverständnis:** unterschrieben; zusätzlich schriftlich bestätigt (18.12.2026): einverstanden mit Test, anonymisierter Verwendung
+  und wörtlichen Zitaten ohne Namen. Keine Bildschirmaufnahme (abgelehnt, es wurde auch keine gemacht). Das unterschriebene Blatt
+  liegt nicht im Repository.
+- **Einschränkungen:**
+  - **Die Testdaten waren nicht zurückgesetzt** (vor dem Test fehlte `npm run seed`). Alle Einheiten von «Abilasan» waren schon
+    erledigt, und «Stürmer Test» war schon eingerichtet. S1, S2 und S11 liessen sich deshalb nicht wie geplant testen; S11 war kein
+    echter erster Start. Folge: Reset-Button im Trainer-Bereich ab `usability-v2.1` ([#32](https://github.com/abi262/fcwb-app/issues/32)).
+  - T1 gehört nicht zur Zielgruppe (spielt nicht in der 2. Mannschaft) und ist Informatiker, kennt also typische App-Muster.
+  - T1 hat am selben Tag das Experten-Review E1 geschrieben (Abschnitt 11). Test und Review sind deshalb nicht unabhängig.
+  - Zeiten nicht notiert. Die zwei Einschätzungen aus der Nachbefragung (Level-System, «wusste jederzeit, was zu tun ist») liegen
+    nicht vor und bleiben leer.
+
+**Protokoll T1** (Notizen des Testleiters, keine wörtlichen Zitate)
+
+| Szenario | Geschafft | Hilfe | Beobachtung                                                                                                                                 |
+| -------- | --------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1       | ja        | nein  | Alle 3 Einheiten waren schon erledigt (Datenbank nicht zurückgesetzt), deshalb nicht wie geplant testbar                                    |
+| S2       | ja        | nein  | «Als erledigt markieren» gut sichtbar; +25 XP und Levelaufstieg direkt oben                                                                 |
+| S3       | ja        | nein  | Zwei Wege gefunden: «Rückgängig» in der Meldung und «Wieder als offen markieren»; Meldung steht unter der Liste                             |
+| S4       | ja        | nein  | «Auslassen» ohne Grund und ohne Rückfrage; Rückgängig vorhanden                                                                             |
+| S8       | ja        | nein  | Formular klar; «Fussball/Match» und «Privates Turnier» unklar; 120 Min. ergeben 90 XP (Obergrenze); danach passt «Wie war die Übung?» nicht |
+| S11      | teilweise | nein  | Kein Einrichten möglich, «Stürmer Test» war schon eingerichtet; über «Mein Profil» geändert, danach keine Meldung, dass gespeichert ist     |
+| S12      | ja        | nein  | Plan zuweisen einfach; Ersetzen nur über «Woche 1 anpassen» weit unten; Einheiten unter «Diese Woche» nicht anklickbar                      |
+
+Gezielt beobachtet (10.2): Bei S12 tippte T1 **zuerst auf «Trainer-Bereich» im Kopf**, die Korrektur R1-1 scheint zu wirken. Bei
+S8 erwartete T1 hinter dem Link das Formular zum Eintragen der Aktivität; das stimmt.
+
+**Feedback Grid T1**
+
+| Hat gut funktioniert, gefallen                                                                                                                                                                     | Hat nicht gut funktioniert, gestört                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status wechseln mit Rückgängig schnell und klar; Belohnung (XP, Levelaufstieg, Abzeichen) sofort sichtbar; «Andere Aktivität» verständlich; Trainer: Plan zuweisen mit Vorschlag passend zum Fokus | Testdaten nicht zurückgesetzt; Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt; keine Rückmeldung nach dem Speichern des Profils; im Trainer-Kopf steht «Einheiten für Abilasan», obwohl ein anderer Spieler aktiv ist |
+| **Neue Ideen**                                                                                                                                                                                     | **Unklar**                                                                                                                                                                                                                                   |
+| Beim Auslassen optional einen Grund angeben; im Trainingsplan bei «Diese Woche» direkt «Ersetzen» pro Einheit; ersetzte Einheit mit der echten Aktivität anzeigen (z. B. Turnier, 120 Min.)        | «Fussball/Match» oder «Privates Turnier»; nach dem Turnier fragt die App «Wie war die Übung?»; was bedeutet «Nachholen · Montag»?; wo starte ich das Einrichten für ein bestehendes Profil?                                                  |
+
+**SUS T1** (Auswertung mit `npm run auswertung`): Antworten 3, 2, 4, 1, 4, 2, 4, 2, 4, 1 → Rohsumme 31 von 40, **SUS 77.5**.
+Über dem Durchschnitt von 68 (Sauro 2011); nächstliegendes Adjektiv nach Bangor et al. (2009): «Good». Mit n = 1 nur ein Hinweis.
+
+**Kano T1** (Auswertung mit `npm run auswertung`):
+
+| Funktion                           | Antwort (funktional / dysfunktional) | Kategorie        |
+| ---------------------------------- | ------------------------------------ | ---------------- |
+| K1 Level-System                    | 1 / 3                                | A (Begeisterung) |
+| K2 Pläne nach Position             | 2 / 5                                | M (Basis)        |
+| K3 Feedback                        | 1 / 4                                | A                |
+| K4 Andere Aktivität                | 2 / 5                                | M                |
+| K5 Taktik-Tipps                    | 1 / 3                                | A                |
+| K6 Wochenrückblick                 | 1 / 3                                | A                |
+| K7 Rangliste / Team-Wettbewerb     | 1 / 3                                | A                |
+| K8 Bonus-Training selbst auswählen | 1 / 3                                | A                |
+| K9 Reiter unten                    | 3 / 3                                | I (indifferent)  |
+
+**Befunde aus T1** (mit der Nummer im Experten-Review E1, Abschnitt 11). Schweregrad 🔲: wird nach Runde 2 über alle Personen
+festgelegt.
+
+| Nr.   | Befund                                                                           | Quelle        | E1                                                                                         |
+| ----- | -------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |
+| R2-1  | Testdaten vor dem Test nicht zurückgesetzt                                       | T1, E1        | Top 1 (umgesetzt in `usability-v2.1`, [#32](https://github.com/abi262/fcwb-app/issues/32)) |
+| R2-2  | Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt            | T1, E1        | #4, #8, #21                                                                                |
+| R2-3  | «Fussball/Match» und «Privates Turnier» unklar                                   | T1, E1        | #16                                                                                        |
+| R2-4  | Nach einer anderen Aktivität fragt die App «Wie war die Übung?»                  | T1, E1        | #21                                                                                        |
+| R2-5  | Ersetzte Einheit zeigt weiter die geplante Übung statt der Aktivität             | T1 (Idee), E1 | #20                                                                                        |
+| R2-6  | Keine Rückmeldung nach dem Speichern des Profils                                 | T1, E1        | #26                                                                                        |
+| R2-7  | Einrichten für ein bestehendes Profil nicht auffindbar                           | T1, E1        | #1                                                                                         |
+| R2-8  | Trainer: Einheiten unter «Diese Woche» nicht anklickbar, Ersetzen nur weit unten | T1, E1        | #30                                                                                        |
+| R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        |
+| R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         |
+| R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        |
+
+## 11. Experten-Review E1 (17.12.2026)
+
+**Zusätzliche Methode, kein Usability-Test:** E1 hat die App allein nach dem Aufgabenblatt durchgespielt und bewertet. Das Review
+zählt nicht in die Erfolgsquoten, den SUS oder den Kano. E1 ist dieselbe Person wie T1 (Abschnitt 10.4).
+
+- **Methode:** Expert Walkthrough aller Aufgaben S1–S12, Handy-Ansicht 500 px in Chrome, Stand `usability-v2` am 17.12.2026.
+  Jeder Befund ist auf einem Screenshot markiert und hat einen Vorschlag; dazu eine priorisierte Massnahmenliste mit grobem
+  Aufwand (S = unter 1 Stunde, M = halber Tag).
+- **Umfang:** Spieler-Ansichten (Woche, Detail, Andere Aktivität, Fortschritt, Profil) und Trainer-Bereich (Übersicht, Plan, Woche
+  anpassen).
+- **Resultat:** 34 Befunde: 5 hoch, 16 mittel, 7 niedrig, 6 gut gelöst.
+- **Die 5 wichtigsten Verbesserungen laut E1:**
+  1. Testdaten vor jedem Test zurücksetzen (umgesetzt, `usability-v2.1`).
+  2. Meldungen sichtbar machen, nicht unter der Liste und nicht vom Netlify-Badge verdeckt (#4, #8, #21).
+  3. Die ersetzte Einheit mit der wirklich gemachten Aktivität anzeigen (#20).
+  4. Im Trainingsplan direkt ersetzen: Einheiten unter «Diese Woche» anklickbar, zuerst den Tag wählen, dann die Übung (#30, #32).
+  5. «Andere Aktivität» gleichwertig zu «Auslassen» zeigen und «Match» und «Turnier» vereinfachen (#11, #16).
+- **Gut gelöst laut E1:** Wochenstand (#7), Eckdaten der Einheit (#14), Belohnung (#22), XP-Regeln (#23), Übersicht pro Spieler im
+  Trainer-Bereich (#29), Profil auf einen Blick (#31), Rückgängig bei allen Statuswechseln.
+- **Übergreifend:** feste Navigation mit Tab-Leiste; ein Muster für alle Rückmeldungen; ein Glossar (Einheit = geplant, Aktivität =
+  selbst eingetragen); Levelaufstieg nicht mehrfach feiern; Statusfarben immer mit Icon und Text, Kontrast grauer Metatexte prüfen;
+  Hinweis-Badge pro Spieler für den Trainer bei neuem Feedback oder ausgelassenen Einheiten.
+- **Einordnung:** Ein einzelner Experte findet viele, aber nicht alle Probleme, und bewertet sie aus seiner Sicht. Die Befunde
+  ergänzen den Test mit der Zielgruppe; was davon umgesetzt wird, entscheide ich nach Runde 2 zusammen mit den Resultaten aller
+  Testpersonen und dem Kano ([offene-fragen.md](offene-fragen.md), Abschnitt G).
+- **Nachweis:** 🔲 _[PDF des Reviews als `docs/usability/rohdaten/experten-review-E1.pdf`, sobald E1 der Veröffentlichung
+  zugestimmt hat; sonst bleibt es bei dieser Zusammenfassung]_

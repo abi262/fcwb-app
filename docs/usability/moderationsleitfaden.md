@@ -2,7 +2,8 @@
 
 > Gehört zu [docs/usability-test.md](../usability-test.md) (Szenarien, Protokoll, Auswertung). Dauer pro Person
 > **25–30 Min.**, Kurzversion ca. 15 Min. Testperson nur als **T1–T5** notieren. Für Runde 2 (17.–20.12.2026,
-> Version `usability-v2`); Aufgaben, Fragebögen und Protokolle zum Ausdrucken: [PDF](aufgabenblatt-runde2.pdf).
+> Version `usability-v2`, ab T2 `usability-v2.1`); Aufgaben, Fragebögen und Protokolle zum Ausdrucken, ein PDF pro Person:
+> [Spieler](aufgabenblatt-runde2.pdf) · [Trainer](aufgabenblatt-runde2-trainer.pdf). Die Blätter einzeln abgeben, das Protokoll (letzte Seite) behältst du.
 
 ## Ablauf auf einen Blick
 
@@ -22,7 +23,7 @@ Kurzversion: ohne Bonus S12 und ohne Kano.
 > «Danke, dass du mitmachst. Ich teste eine App für die Vorbereitung auf die Rückrunde. Getestet wird die App,
 > nicht du – wenn etwas nicht klappt, liegt es an der App, und genau das will ich herausfinden.»
 
-- [Einverständniserklärung](einverstaendnis.md) geben, kurz zusammenfassen: freiwillig, jederzeit abbrechen,
+- [Einverständniserklärung](einverstaendnis.md) (Seite 1 im PDF) geben, kurz zusammenfassen: freiwillig, jederzeit abbrechen,
   Notizen nur als T1–T5, keine Namen, Bildschirmaufnahme nur mit Kreuz. Unterschreiben lassen.
 
 ## 2. Lautes Denken erklären
@@ -40,6 +41,8 @@ Kurze Aufwärmübung: «Schau dir den ersten Bildschirm an und sag mir, was du h
 - Zeit ab Ende des Vorlesens stoppen. Notieren: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zitate.
 - Spieler: S1 → S2 → S3 → S4 → S8 → S11 → Bonus S12. **Vor S11 ein neues privates Fenster öffnen** (Start bei «Wer bist
   du?»). Trainer: S12, S7.
+- **S8:** vorher den Tag ankreuzen, dessen Einheit noch offen ist (Do/Fr meist «Mittwoch», Sa/So meist «Freitag»), und genau diesen Tag
+  vorlesen.
 - **Besonders beobachten** bei S11 und S12, ob die Korrekturen aus Runde 1 helfen ([usability-test.md, Abschnitt
   10.2](../usability-test.md#102-gezielt-beobachten)).
 
@@ -74,4 +77,4 @@ Fragen 1–8 aus usability-test.md Abschnitt 6 (Trainer: 1, 2, 8). Offen fragen,
 > «Danke, das hat mir sehr geholfen. Hast du noch etwas, das dir aufgefallen ist?»
 
 Direkt danach: Protokoll vervollständigen, Zeit-Angaben prüfen, für die nächste Person die
-[Checkliste](checkliste-testtag.md) durchgehen (Seed, Cookie zurücksetzen).
+[Checkliste](checkliste-testtag.md) durchgehen (Testdaten zurücksetzen, neues privates Fenster).

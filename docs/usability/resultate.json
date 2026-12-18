@@ -5,112 +5,113 @@
 		"szenarien.Sx.erfolg: ja | teilweise | nein | - (nicht gespielt) · hilfe: true/false (Hilfe nötig?) · zeit: mm:ss",
 		"sus: 10 Antworten 1–5 in der Reihenfolge der Aussagen (docs/usability-test.md, 6.1), z. B. [4, 2, 5, 1, 4, 2, 5, 1, 4, 2]",
 		"kano.Kx: funktional und dysfunktional je 1–5 (1 freuen, 2 voraussetzen, 3 egal, 4 in Kauf, 5 stören); nur Spieler",
-		"Auswerten: npm run auswertung"
+		"Auswerten: npm run auswertung",
+		"T1 (17.12.2026, usability-v2): Testdaten waren NICHT zurückgesetzt (alle Einheiten erledigt, «Stürmer Test» schon eingerichtet). S1, S2 und S11 deshalb nicht wie geplant; S11 «teilweise». Zeiten nicht notiert. S12 als Bonus gespielt. Dieselbe Person hat das Experten-Review E1 geschrieben (usability-test.md, Abschnitt 11)."
 	],
 	"testpersonen": [
 		{
 			"id": "T1",
-			"rolle": "",
-			"version": "",
+			"rolle": "Spieler",
+			"version": "lang",
 			"szenarien": {
 				"S1": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S2": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S3": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S4": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S5": {
-					"erfolg": "",
+					"erfolg": "-",
 					"hilfe": null,
 					"zeit": ""
 				},
 				"S6": {
-					"erfolg": "",
+					"erfolg": "-",
 					"hilfe": null,
 					"zeit": ""
 				},
 				"S7": {
-					"erfolg": "",
+					"erfolg": "-",
 					"hilfe": null,
 					"zeit": ""
 				},
 				"S8": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S9": {
-					"erfolg": "",
+					"erfolg": "-",
 					"hilfe": null,
 					"zeit": ""
 				},
 				"S10": {
-					"erfolg": "",
+					"erfolg": "-",
 					"hilfe": null,
 					"zeit": ""
 				},
 				"S11": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "teilweise",
+					"hilfe": false,
 					"zeit": ""
 				},
 				"S12": {
-					"erfolg": "",
-					"hilfe": null,
+					"erfolg": "ja",
+					"hilfe": false,
 					"zeit": ""
 				}
 			},
-			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"sus": [3, 2, 4, 1, 4, 2, 4, 2, 4, 1],
 			"kano": {
 				"K1": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 3
 				},
 				"K2": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 2,
+					"dysfunktional": 5
 				},
 				"K3": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 4
 				},
 				"K4": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 2,
+					"dysfunktional": 5
 				},
 				"K5": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 3
 				},
 				"K6": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 3
 				},
 				"K7": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 3
 				},
 				"K8": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 1,
+					"dysfunktional": 3
 				},
 				"K9": {
-					"funktional": null,
-					"dysfunktional": null
+					"funktional": 3,
+					"dysfunktional": 3
 				}
 			}
 		},

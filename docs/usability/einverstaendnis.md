@@ -10,7 +10,7 @@ Ich teste eine Web-App, mit der sich die Spieler der 2. Mannschaft des FCWB auf 
 Getestet wird die App, nicht du.
 
 **Ablauf:** Du löst auf dem Handy einige kurze Aufgaben und sagst dabei laut, was du denkst. Danach stelle ich ein
-paar Fragen und du füllst zwei kurze Fragebögen aus. Dauer: ca. 25–30 Minuten.
+paar Fragen und du füllst ein bis zwei kurze Fragebögen aus. Dauer: ca. 20–30 Minuten.
 
 **Was ich festhalte:** Notizen zu deinem Vorgehen, die benötigte Zeit, Fragebogen-Antworten und einzelne Aussagen
 (Zitate). Bildschirm- oder Tonaufnahmen nur, wenn du unten zustimmst.
