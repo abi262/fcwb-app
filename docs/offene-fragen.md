@@ -140,4 +140,43 @@ Nicht in `usability-v2`, Start erst, wenn Runde 2 fertig ist. K7–K9 im Kano-Fr
     - Vorschlag: In Runde 2 kurz nachfragen ([usability-test.md, Abschnitt 10.2](usability-test.md#102-gezielt-beobachten)), dann entscheiden.
 33. **Runde 2: mehr als fünf Personen.**
     - Kontext: Vorbereitet sind Protokolle für T1–T5 und eines für den Trainer. Testen fünf Spieler **und** der Trainer, braucht der Trainer den Code T6.
-    - Vorschlag: In `resultate.json` einen Eintrag kopieren; Das PDF gilt für eine Person und wird einfach nochmals gedruckt.
+    - Vorschlag: In `resultate.json` einen Eintrag kopieren; das PDF gilt für eine Person und wird einfach nochmals gedruckt.
+
+## G) Runde 2: T1 und Experten-Review E1 (18.12.2026)
+
+Massnahmen aus E1, T1 und Runde 1, notiert für den Plan nach «Runde 2 fertig» (Nummern = Befunde in E1,
+[usability-test.md, Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)). Nichts davon ist umgesetzt, ausser dem Reset der
+Testdaten ([#32](https://github.com/abi262/fcwb-app/issues/32)).
+
+- **Hoch:** #4/#8/#21 Meldungen fix oben oder unten, nie vom Badge verdeckt · #20 Woche zeigt die echte Aktivität («Privates Turnier ·
+  120 Min. statt Ausdauerlauf») · #21 nach einer anderen Aktivität kein «Wie war die Übung?» · #30 Trainer: Einheiten unter «Diese
+  Woche» anklickbar mit «Ersetzen» und vorgewähltem Tag.
+- **Mittel:** #1 Text auf «Wer bist du?» je nach Profil · #3 Trainer-Zugang dezenter mit PIN · #5 Fokus als Trainer-Fokus kennzeichnen ·
+  #6 Warnung, wenn der Ort nicht zum Profil passt · #9 «Verpasst am Mo – heute nachholen?» mit eigener Farbe · #10 XP-Abzug in der
+  Meldung, Levelaufstieg nur beim ersten Mal feiern · #11 «Andere Aktivität» gleichwertig · #12 Auslassen mit optionalem Grund · #15
+  Feedback direkt nach «Erledigt» · #16 «Spiel / Turnier» zusammenlegen oder erklären · #19 Absenden-Button fixiert · #26 Meldung nach
+  dem Speichern des Profils · #27 Untertitel im Trainer-Kopf · #28 Einzeleinheiten pro Spieler · #32 «Was willst du ändern?» vor die
+  Übungssuche · #33 passende Übungen oben, nach Kategorie.
+- **Niedrig:** #2 Position bei der Spielerauswahl · #13 Abstand unter der fixen Leiste · #17 «Was genau?» nur bei «Etwas anderes» ·
+  #18 Dauer-Chips 30/60/90/120 · #24 Pause mit Bestätigung und Info an den Trainer · #25 Profil mit echten Schritten oder ohne
+  Nummern · #34 Filter umbenennen und auf Ort, Niveau und Position anwenden.
+- **Übergreifend:** ein Muster für alle Rückmeldungen; Glossar «Einheit = geplant, Aktivität = selbst eingetragen»; Statusfarben immer
+  mit Icon und Text; Kontrast grauer Metatexte prüfen; Hinweis-Badge pro Spieler für den Trainer.
+
+Offene Entscheide (mit mir):
+
+34. **Trainer-Zugang dezenter und mit PIN (#3) gegen Befund R1-1 «Trainer-Bereich schwer zu finden».**
+    - Kontext: In Runde 1 fand P1 den Trainer-Bereich erst mit Hilfe; seit `usability-v2` steht er oben im Kopf, und T1 fand ihn sofort.
+      E1 möchte ihn weniger prominent, weil Spieler sonst Pläne anderer ändern können.
+    - Vorschlag: Nach Runde 2 entscheiden; eine PIN schützt, ohne den Link zu verstecken.
+35. **Tab-Leiste (Frage 29).**
+    - Kontext: T1 hat K9 «egal» angekreuzt, E1 empfiehlt sie, und Runde 1 fand den Trainer-Bereich schwer.
+    - Vorschlag: Mit den Kano-Antworten aller Spieler entscheiden.
+36. **Netlify-Badge (#4).**
+    - Kontext: Das Badge zeigt Netlify im Gratis-Plan allen Besuchenden; ausblenden geht nur mit einem bezahlten Plan (README 3.4.1).
+      Unten sind schon 64 px frei, die Meldungen auf der Wochenübersicht liegen aber unter der Liste.
+    - Vorschlag: Meldungen oben anzeigen (#8), dann stört das Badge nicht mehr.
+37. **Review-PDF von E1 ins Repository?**
+    - Kontext: Das PDF enthält keinen Namen, aber der Dateiname schon. Abgelegt würde es nur umbenannt als
+      `docs/usability/rohdaten/experten-review-E1.pdf`.
+    - Vorschlag: Nur mit schriftlicher Zustimmung von E1; sonst reicht die Zusammenfassung.

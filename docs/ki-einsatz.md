@@ -267,6 +267,30 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben. 🔲 _[weitere Entscheide von mir zu ergänzen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Deploy Preview auf dem Handy, PDF ausgedruckt, QR-Code gescannt]_
 
+### 18.12.2026 – Runde 2: Reset der Testdaten, T1 und Experten-Review E1 (README 3.4.1 und 3.5)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, mit Terminal, zuerst im Plan-Modus.
+- **Was ich selbst gemacht habe:** Den ersten Test von Runde 2 (T1) als Testleiter durchgeführt, die Notizen, SUS- und
+  Kano-Antworten geliefert und die schriftliche Zustimmung von T1 eingeholt. Das Experten-Review E1 hat die Testperson selbst geschrieben.
+- **Mein Auftrag:** Einen Reset der Testdaten im Trainer-Bereich bauen (Befund aus T1 und E1), T1 und E1 ehrlich dokumentieren,
+  Massnahmen nur notieren. Keine Namen, Zitate erst nach Zustimmung, Tag `usability-v2.1` nur mit meinem OK.
+- **Was die KI gemacht hat:**
+  - Plan geschrieben (von mir freigegeben) und zwei Issues angelegt ([#32](https://github.com/abi262/fcwb-app/issues/32),
+    [#33](https://github.com/abi262/fcwb-app/issues/33));
+  - die Beispieldaten in ein Server-Modul verschoben, damit Netlify sie mitbündelt; Button «Testdaten zurücksetzen» mit
+    Bestätigungsschritt, mit Unit- und E2E-Tests (Branch `feat/testdaten-reset`);
+  - T1 in [resultate.json](usability/resultate.json) eingetragen und mit `npm run auswertung` ausgewertet (SUS 77.5, Kano wie von mir
+    erwartet), Protokoll, Feedback Grid und Befunde in [usability-test.md, Abschnitt 10.4](usability-test.md#104-durchführung-runde-2);
+  - das Review-PDF gelesen und in [Abschnitt 11](usability-test.md#11-experten-review-e1-17122026) zusammengefasst; die Massnahmen in
+    [offene-fragen.md, Abschnitt G](offene-fragen.md) notiert.
+- **Gute Situation:** Der Agent bemerkte, dass der Dateiname des Review-PDFs einen Namen enthält, obwohl im Dokument selbst keiner steht.
+  Ins Repository käme es deshalb nur umbenannt.
+- **Schlechte Situation:** In einem Prüfbefehl des Agenten stand versehentlich `npm run seed`. Das hätte die Live-Daten zurückgesetzt,
+  während Runde 2 läuft. Die Sicherheitsprüfung von Claude Code hat den Befehl blockiert; der Agent hat ihn danach ohne den Seed
+  wiederholt.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
