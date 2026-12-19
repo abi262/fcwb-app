@@ -30,17 +30,31 @@ export function videoHinweis(uebung, vorhanden) {
 	return null;
 }
 
+/**
+ * The list with the trainer's releases from the database (team.videoFreigaben, README 4.1.7):
+ * true = released, false = withdrawn, missing = state from the JSON file ("entwurf")
+ */
+export function mitFreigaben(freigaben = {}) {
+	return UEBUNGEN.map((u) =>
+		typeof freigaben?.[u.id] === 'boolean'
+			? { ...u, freigabe: freigaben[u.id] ? FREIGEGEBEN : 'entwurf' }
+			: u
+	);
+}
+
+/** Is this id one of the clips in the list? (checked before saving a release) */
+export const istUebung = (id) => UEBUNGEN.some((u) => u.id === id);
+
 /** Video and poster URLs of the released clips (only these files are looked up) */
-export function zuPruefen() {
-	return UEBUNGEN.filter((u) => u.freigabe === FREIGEGEBEN).flatMap((u) => [
-		url(u.video),
-		url(u.poster)
-	]);
+export function zuPruefen(liste = UEBUNGEN) {
+	return liste
+		.filter((u) => u.freigabe === FREIGEGEBEN)
+		.flatMap((u) => [url(u.video), url(u.poster)]);
 }
 
 /** All exercises with video or reason, for the page */
-export function bibliothek(vorhanden) {
-	return UEBUNGEN.map((u) => ({
+export function bibliothek(vorhanden, liste = UEBUNGEN) {
+	return liste.map((u) => ({
 		id: u.id,
 		titel: u.titel,
 		kurztext: u.kurztext,

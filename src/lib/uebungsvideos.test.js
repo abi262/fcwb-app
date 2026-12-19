@@ -1,5 +1,37 @@
 import { describe, expect, it } from 'vitest';
-import { UEBUNGEN, bibliothek, url, videoFuer, videoHinweis, zuPruefen } from './uebungsvideos.js';
+import {
+	UEBUNGEN,
+	bibliothek,
+	istUebung,
+	mitFreigaben,
+	url,
+	videoFuer,
+	videoHinweis,
+	zuPruefen
+} from './uebungsvideos.js';
+
+describe('trainer releases from the database', () => {
+	it('releases or withdraws single clips, the others keep the state of the file', () => {
+		const liste = mitFreigaben({ wandliegestuetz: true, hueftbruecke: false });
+		expect(liste.map((u) => u.freigabe)).toEqual(['freigegeben', 'entwurf', 'entwurf']);
+		expect(mitFreigaben(undefined).map((u) => u.freigabe)).toEqual(UEBUNGEN.map((u) => u.freigabe));
+	});
+	it('looks up only the files of the released clip, poster and clip with the same name', () => {
+		expect(zuPruefen(mitFreigaben({ stuhl: true, 'stuhl-aufstehen': true }))).toEqual([
+			'/videos/uebungen/stuhl-aufstehen.mp4',
+			'/videos/uebungen/stuhl-aufstehen.webp'
+		]);
+	});
+	it('a released clip without its file keeps the text and says the video follows', () => {
+		const b = bibliothek([], mitFreigaben({ hueftbruecke: true }));
+		expect(b[2]).toMatchObject({ video: null, hinweis: 'Video folgt.' });
+		expect(b[2].kurztext).toBeTruthy();
+	});
+	it('accepts only ids from the list', () => {
+		expect(istUebung('hueftbruecke')).toBe(true);
+		expect(istUebung('$set')).toBe(false);
+	});
+});
 
 const freigegeben = {
 	id: 'test',

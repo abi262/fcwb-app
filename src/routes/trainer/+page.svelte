@@ -59,6 +59,8 @@
 
 	<!-- Team weeks: draft, preview, release (README 4.1.9) -->
 	<a class="btn btn-primaer" href="/trainer/woche">Teamwochen planen und freigeben</a>
+	<!-- Exercise clips: released one by one (README 4.1.7) -->
+	<a class="btn btn-sekundaer" href="/trainer/videos">Übungsvideos prüfen und freigeben</a>
 
 	<!-- Training plans per player (README 4.1.2) -->
 	<section aria-labelledby="spieler-titel">

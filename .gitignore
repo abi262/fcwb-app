@@ -29,5 +29,9 @@ vite.config.ts.timestamp-*
 *.log
 *-log.txt
 
+# Exercise clips and posters: local only until the trainer released them and their publication
+# in this public repository is cleared (decision E3, README 4.1.7)
+/static/videos/
+
 # Local editor settings (contain machine-specific paths)
 .vscode/

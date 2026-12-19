@@ -215,6 +215,21 @@ async function gibTeamwocheFrei(nr) {
 	}
 }
 
+// Trainer releases or withdraws one exercise clip (README 4.1.7): team.videoFreigaben.<id> = true/false
+// id: checked by the route against the exercise list. returns: true if saved, otherwise false
+async function setzeVideoFreigabe(id, freigegeben) {
+	if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) return false;
+	try {
+		const result = await db
+			.collection('team')
+			.updateOne({}, { $set: { [`videoFreigaben.${id}`]: Boolean(freigegeben) } });
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
 //////////////////////////////////////////
 // Einheiten (training units)
 //////////////////////////////////////////
@@ -512,6 +527,7 @@ export default {
 	getTeam,
 	speichereTeamwocheEntwurf,
 	gibTeamwocheFrei,
+	setzeVideoFreigabe,
 	getEinheiten,
 	erzeugePlanEinheiten,
 	ersetzePlanEinheit,
