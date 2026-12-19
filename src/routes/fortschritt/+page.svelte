@@ -121,7 +121,7 @@
 		color: var(--text-leise);
 	}
 	.erreicht .symbol {
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.name {
 		margin: 0;

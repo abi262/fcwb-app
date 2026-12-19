@@ -41,7 +41,7 @@
 
 <style>
 	.app-header {
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
 		   white text below 4.5:1); the lightest spot is the FCWB blue itself (4.66:1) */
 		background:
@@ -76,7 +76,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		font-weight: 700;
 		text-decoration: none;
 		margin-bottom: var(--abstand-1);
@@ -97,9 +97,9 @@
 		align-items: center;
 		min-height: 44px;
 		padding: 0 var(--abstand-3);
-		border: 2px solid var(--weiss);
+		border: 2px solid var(--auf-farbe);
 		border-radius: var(--radius);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		font-weight: 700;
 		text-decoration: none;
 	}
@@ -109,7 +109,7 @@
 	/* On the blue header the dark blue focus ring would be invisible: use white */
 	.aktion:focus-visible,
 	.zurueck:focus-visible {
-		outline-color: var(--weiss);
+		outline-color: var(--auf-farbe);
 	}
 	h1 {
 		font-size: var(--schrift-gross);

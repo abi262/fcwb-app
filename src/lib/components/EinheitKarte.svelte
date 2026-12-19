@@ -97,7 +97,7 @@
 	}
 	.status-erledigt::before,
 	.status-ersetzt::before {
-		background: var(--gruen);
+		background: var(--gruen-flaeche);
 	}
 	.status-ausgelassen::before {
 		background: var(--grau-status);
@@ -130,11 +130,11 @@
 	}
 	.icon-offen {
 		background: var(--blau-hell);
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.icon-naechste {
 		background: var(--gelb);
-		color: var(--text);
+		color: var(--auf-gelb);
 	}
 	.icon-erledigt {
 		background: var(--gruen-hell);

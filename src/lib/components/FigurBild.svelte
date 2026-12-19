@@ -16,7 +16,7 @@
 		height: 2.5rem;
 		border-radius: 50%;
 		background: linear-gradient(160deg, var(--blau), var(--blau-dunkel));
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		font-weight: 800;
 		font-size: 1.1rem;
 	}

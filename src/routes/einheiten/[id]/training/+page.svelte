@@ -169,7 +169,7 @@
 		font-weight: 800;
 		font-variant-numeric: tabular-nums;
 		letter-spacing: 0.02em;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.zustand {
 		margin: 0;

@@ -367,8 +367,8 @@
 	}
 	.btn-gefahr {
 		width: 100%;
-		background: var(--rot);
+		background: var(--rot-knopf);
 		border-color: var(--rot);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 </style>

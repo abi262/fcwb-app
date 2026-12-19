@@ -78,7 +78,7 @@
 		flex: none;
 		border-radius: var(--radius);
 		background: var(--gelb);
-		color: var(--blau-tief);
+		color: var(--auf-gelb);
 		font-size: 1.25rem;
 		font-weight: 900;
 	}

@@ -48,7 +48,7 @@
 		align-items: center;
 		min-height: 44px;
 		font-weight: 600;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 		cursor: pointer;
 	}
 	h3 {

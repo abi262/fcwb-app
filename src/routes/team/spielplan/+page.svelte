@@ -161,17 +161,17 @@
 		padding: 0.1rem 0.5rem;
 		border-radius: var(--radius-rund);
 		background: var(--blau-hell);
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 		font-size: var(--schrift-klein);
 		font-weight: 700;
 	}
 	.sonntag {
 		background: var(--blau-dunkel);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 	.naechstes-marke {
 		background: var(--gelb);
-		color: var(--text);
+		color: var(--auf-gelb);
 	}
 	table {
 		width: 100%;

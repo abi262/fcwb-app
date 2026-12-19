@@ -1,26 +1,36 @@
-/* Global styles – mobile first, colours from the reference mockup (Übung 10) */
+/* Global styles – mobile first. Anpfiff preview: dark FCWB blue (Paket 06 design) */
 
 /* Design tokens (README 4.1.3): colours, spacing, radii, shadows, type scale, motion.
-   Components use only these variables, so the look stays consistent. */
+   Components use only these variables, so the look stays consistent.
+   Dark scheme (README 4.1.12): the names stay, their role is fixed:
+   - "-hell" colours are tinted surfaces, the plain colour is the text or line on them
+   - --weiss is the card and field surface, --auf-farbe the text on coloured buttons and the header
+   - --akzent-text is the colour of links and accent text (light blue, readable on dark blue) */
 :root {
-	--blau: #2f74c0; /* FCWB blue: header and primary action */
-	--blau-dunkel: #245c99;
+	color-scheme: dark; /* native controls (select, number field, scrollbars) in dark */
+	--blau: #2f74c0; /* FCWB blue: header and primary action (white text 4.66:1) */
+	--blau-dunkel: #245c99; /* surfaces only (hover, gradients) */
 	--blau-tief: #18447a; /* end of the header gradient */
-	--blau-hell: #e8f0fa;
+	--blau-hell: #1b3b68; /* selected option, info surface */
+	--akzent-text: #9cc8ff; /* links and accent text */
 	--gelb: #f2c200; /* highlight: today's unit */
-	--gelb-hell: #fff8db;
-	--gruen: #2e7d32; /* status "erledigt" */
-	--gruen-hell: #e7f4e8;
-	--grau-status: #5f6670; /* status "ausgelassen" */
-	--grau-status-hell: #eceef1;
-	--rot: #b3261e; /* errors */
-	--rot-hell: #fdecea;
-	--text: #1f2328;
-	--text-leise: #555d66;
-	--rand: #d8dde3;
-	--rand-leicht: #e6eaef;
-	--hintergrund: #f4f6f9;
-	--weiss: #ffffff;
+	--gelb-hell: #3a3113;
+	--auf-gelb: #1a1a1a; /* text on yellow */
+	--gruen: #7fd99a; /* status "erledigt": text and lines */
+	--gruen-hell: #143a26;
+	--gruen-flaeche: #2e7d32; /* green surface with white text or icon */
+	--grau-status: #b8c2cf; /* status "ausgelassen" */
+	--grau-status-hell: #27344b;
+	--rot: #ff9a90; /* errors: text and lines */
+	--rot-hell: #481c1c;
+	--rot-knopf: #b3261e; /* red button with white text */
+	--text: #eaf0f8;
+	--text-leise: #b0bdd0;
+	--rand: #3a5582;
+	--rand-leicht: #253f66;
+	--hintergrund: #0a1730;
+	--weiss: #12264a; /* surface of cards and fields */
+	--auf-farbe: #ffffff;
 
 	/* spacing scale (4 px steps) */
 	--abstand-1: 0.25rem;
@@ -36,8 +46,8 @@
 	--radius-rund: 999px;
 
 	/* shadows: cards lie on the page, highlighted cards a bit higher */
-	--schatten: 0 1px 2px rgba(20, 40, 70, 0.06), 0 6px 18px rgba(20, 40, 70, 0.09);
-	--schatten-hoch: 0 2px 4px rgba(20, 40, 70, 0.08), 0 12px 28px rgba(20, 40, 70, 0.14);
+	--schatten: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+	--schatten-hoch: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
 
 	/* type scale */
 	--schrift-klein: 0.85rem;
@@ -92,12 +102,12 @@ h2 {
 }
 
 a {
-	color: var(--blau-dunkel);
+	color: var(--akzent-text);
 }
 
 :focus-visible {
-	/* dark blue on light background: contrast > 3:1 (yellow had only 1.55:1) */
-	outline: 3px solid var(--blau-dunkel);
+	/* light blue on the dark background: contrast > 3:1 */
+	outline: 3px solid var(--akzent-text);
 	outline-offset: 2px;
 }
 
@@ -161,7 +171,7 @@ a {
 	}
 }
 
-/* Respect "reduce motion": no animations or transitions at all */
+/* Respect "reduce motion" of the system, or the switch on the page "Mehr" (class on the app root) */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -171,20 +181,27 @@ a {
 		transition-duration: 0.01ms !important;
 	}
 }
+.ohne-bewegung *,
+.ohne-bewegung *::before,
+.ohne-bewegung *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+}
 
 .btn-primaer {
 	background: var(--blau);
-	color: var(--weiss);
+	color: var(--auf-farbe);
 }
 
 .btn-primaer:hover {
 	background: var(--blau-dunkel);
-	border-color: var(--blau-dunkel);
+	border-color: var(--akzent-text);
 }
 
 .btn-sekundaer {
 	background: var(--weiss);
-	color: var(--blau-dunkel);
+	color: var(--akzent-text);
 }
 
 .btn-sekundaer:hover {

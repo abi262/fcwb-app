@@ -66,7 +66,7 @@
 	}
 	.titel {
 		font-weight: 700;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.status {
 		align-self: flex-start;
@@ -89,6 +89,6 @@
 	.status-geaendert {
 		border: 1px solid var(--blau);
 		background: var(--blau-hell);
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 </style>

@@ -82,13 +82,13 @@
 		border-radius: var(--radius);
 		border: 2px solid var(--blau-tief);
 		background: var(--weiss);
-		color: var(--blau-tief);
+		color: var(--akzent-text);
 		font-weight: 900;
 		text-decoration: none;
 	}
 	.stufe[aria-current='page'] {
 		background: var(--blau-tief);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		box-shadow: inset 0 -5px 0 var(--rangfarbe);
 	}
 	section h2 {

@@ -155,7 +155,7 @@
 	}
 	.titel {
 		font-weight: 700;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.plan {
 		font-weight: 600;
@@ -185,9 +185,9 @@
 		margin: 0;
 	}
 	.btn-gefahr {
-		background: var(--rot);
+		background: var(--rot-knopf);
 		border-color: var(--rot);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 	.btn-gefahr-sekundaer {
 		background: var(--weiss);

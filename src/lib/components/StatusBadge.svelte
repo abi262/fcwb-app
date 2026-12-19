@@ -20,7 +20,7 @@
 	}
 	.badge-offen {
 		background: var(--blau-hell);
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.badge-erledigt {
 		background: var(--gruen-hell);
