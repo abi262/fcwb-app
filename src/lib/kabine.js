@@ -2,15 +2,23 @@
 // Pure functions, computed from the data like the XP (belohnung.js), so "Rückgängig" stays consistent.
 // The ranks, names, colours, lore and thresholds come unchanged from static/fcwb/manifest.json
 // (design draft 04/06). Season points are separate from the personal XP.
+// Point rules from Paket 07 (src/lib/daten/saisonpunkte.json):
+//   20 for a documented weekly status (erledigt, ersetzt, Pause or explicitly ausgelassen),
+//   10 for a submitted weekly quiz, 10 for a saved weekly review: at most 40 a week, 480 a season.
 import manifest from '../../static/fcwb/manifest.json';
+import regeln from '#lib/daten/saisonpunkte.json';
 import { aktuelleWoche } from '#lib/belohnung.js';
 
 export const MEDIEN = '/fcwb/';
 
-// Draft rule: 20 points per week with a training entry (minutes) or a rest week.
-// Quiz (10) and weekly review (10) are not part of the app yet, so they give no points here.
-export const PUNKTE_PRO_WOCHE = 20;
-export const PUNKTE_MAX = 480;
+export const PUNKTE = {
+	status: regeln.components.weekStatus,
+	quiz: regeln.components.quiz,
+	rueckblick: regeln.components.review
+};
+export const PUNKTE_PRO_WOCHE = regeln.weeklyMax;
+export const PUNKTE_MAX = regeln.seasonMax;
+export const SAISON_WOCHEN = regeln.weeks;
 
 export const RAENGE = manifest.ranks.map((r) => ({
 	id: r.id,
@@ -37,16 +45,64 @@ export function vorigerRang(id) {
 	return i > 0 ? RAENGE[i - 1] : null;
 }
 
-/** Points of one week: a training entry with minutes or a rest week counts */
-export function wochenPunkte(woche) {
-	if (!woche) return 0;
-	const training = (Number(woche.erledigt) || 0) > 0 || (Number(woche.xp) || 0) > 0;
-	return training || woche.pause ? PUNKTE_PRO_WOCHE : 0;
+const anzahl = (wert) => Number(wert) || 0;
+
+/** Did the player document a weekly status? One qualifying entry is enough; "offen" is not.
+ *  Mapping of the Paket 07 codes: completed = erledigt, replaced = ersetzt, paused = Pause-Woche,
+ *  skipped = ausgelassen. Older history entries without "ausgelassen" simply lack that count. */
+export function wochenstatusErfasst(woche) {
+	if (!woche) return false;
+	return (
+		anzahl(woche.erledigt) > 0 ||
+		anzahl(woche.ersetzt) > 0 ||
+		anzahl(woche.ausgelassen) > 0 ||
+		anzahl(woche.xp) > 0 ||
+		Boolean(woche.pause)
+	);
 }
 
-/** Season points from earlier weeks (spieler.verlauf) and the current week, capped */
-export function saisonPunkte(verlauf, aktuell) {
-	const summe = [...(verlauf ?? []), aktuell].reduce((s, w) => s + wochenPunkte(w), 0);
+/** Points of one week from its state: status (20), quiz (10), review (10), at most 40 */
+export function wochenPunkte(woche, abschluss = {}) {
+	const summe =
+		(wochenstatusErfasst(woche) ? PUNKTE.status : 0) +
+		(abschluss.quiz ? PUNKTE.quiz : 0) +
+		(abschluss.rueckblick ? PUNKTE.rueckblick : 0);
+	return Math.min(summe, PUNKTE_PRO_WOCHE);
+}
+
+/** Season week of the current week: the prototype has no automatic week change (README 3.4.2),
+ *  so earlier weeks are the entries in spieler.verlauf and the current week follows them.
+ *  returns: 1 … 12, or null when the 12 weeks are over */
+export function aktuelleSaisonWoche(spieler) {
+	const nr = (spieler?.verlauf?.length ?? 0) + 1;
+	return nr <= SAISON_WOCHEN ? nr : null;
+}
+
+/** All season weeks so far with their parts and points (week 1 … current week, at most 12) */
+export function saisonWochen(spieler, einheiten = []) {
+	const verlauf = (spieler?.verlauf ?? []).slice(0, SAISON_WOCHEN);
+	const wochen = [...verlauf];
+	if (aktuelleSaisonWoche(spieler)) {
+		wochen.push(aktuelleWoche(einheiten, spieler?.pauseDieseWoche));
+	}
+	return wochen.map((woche, i) => {
+		const nr = i + 1;
+		const abschluss = {
+			quiz: Boolean(spieler?.saison?.quiz?.[nr]),
+			rueckblick: Boolean(spieler?.saison?.rueckblick?.[nr])
+		};
+		return {
+			nr,
+			status: wochenstatusErfasst(woche),
+			...abschluss,
+			punkte: wochenPunkte(woche, abschluss)
+		};
+	});
+}
+
+/** Season points of a player: sum of all weeks, capped at 480 */
+export function saisonPunkte(spieler, einheiten = []) {
+	const summe = saisonWochen(spieler, einheiten).reduce((s, w) => s + w.punkte, 0);
 	return Math.min(summe, PUNKTE_MAX);
 }
 
@@ -82,8 +138,7 @@ export function kitFuer(rang, position) {
 
 /** Everything the Kabine page needs, from the player document and the units of the current week */
 export function kabine(spieler, einheiten) {
-	const aktuell = aktuelleWoche(einheiten, spieler?.pauseDieseWoche);
-	const punkte = saisonPunkte(spieler?.verlauf, aktuell);
+	const punkte = saisonPunkte(spieler, einheiten);
 	const position = spieler?.profil?.position ?? null;
 	const gewaehlt = spieler?.kabine?.trikot ?? null;
 	// highest rank the player had when choosing; a rank above it is "new"
