@@ -182,6 +182,7 @@
   - **Prüfung der Eingaben auf dem Server:** Das Formular hat bewusst `novalidate`: Statt der Browser-Hinweise (je nach Browser unterschiedlich, teils englisch) prüft der Server alle Felder und zeigt einheitliche deutsche Meldungen am Feld. Pflichtfelder sind mit \* markiert, auch die Schritte (mind. 1).
   - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
   - **Abweichungen für die Trainingspläne (4.1.2), nicht im Mockup:** Vor der Wochenübersicht stehen beim ersten Öffnen die Seiten «Wer bist du?» und «Mein Profil». Die Fokus-Karte zeigt bei einem Plan zusätzlich «Trainingsplan: Woche 4 von 10 · Aufbau». Unten auf der Wochenübersicht stehen neu «Mein Profil» und «Spieler wechseln». Plan-Übungen tragen auf der Detailseite einen Gesundheitshinweis und die Quelle («Basierend auf …»). Farben, Karten, Status und Aktionen bleiben wie im Mockup.
+  - **Abweichungen für die Kabine (4.1.5, Vorschau, nicht im Mockup):** Zwei neue Seiten /kabine und /kabine/trikots mit dunklen Sammelkarten für die Trikots. Sie sind von den getesteten Seiten aus nicht verlinkt, damit Runde 2 unverändert bleibt. Im blauen Kopf aller Seiten steht neu das vollständige Vereinswappen als PNG (static/fcwb/vereinswappen.png) statt des bisherigen JPG; das Original static/fcwb-logo.jpg bleibt im Repository.
 
 #### 3.4.2. Umsetzung (Technik)
 
@@ -528,6 +529,21 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | Detail          | <img src="docs/screenshots/runde1/2-detail-offen.png" width="220" alt="Detailseite in Runde 1 mit dem langen Link">                 | <img src="docs/screenshots/2-detail-offen.png" width="220" alt="Detailseite mit dem Link Andere Aktivität">                      |
 
 - **Bezug zur Evaluation:** **Ja.** R1-1, R1-2 und R1-3 stammen aus Runde 1 ([docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1)). Ob sie wirken, prüfe ich in Runde 2 mit denselben Aufgaben S8, S11 und S12 ([Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen)). 🔲 _[Resultat Runde 2]_
+
+#### 4.1.5 Kabine und Trikot-Show (Vorschau, Paket 06)
+
+- **Beschreibung & Nutzen:** Ich zeige den Saisonfortschritt über acht Trikots, von E «Heimblau» bis SSS «Götterkrone». Die Trikot-Show zeigt alle Motive, auch gesperrte, und vergleicht jede Stufe mit der vorigen. So wird der nächste Schritt sichtbar. In der Kabine lege ich ein freigeschaltetes Trikot an.
+- **Abgrenzung zum Mindestumfang:** Eigene Seiten, von den getesteten Seiten aus nicht verlinkt (Aufruf über /kabine). Workflows A–C, XP, Level und Abzeichen (4.1.1) bleiben unverändert. Ansehen und Anlegen ändern keine Punkte und keinen Trainingseintrag.
+- **Umsetzung:**
+  - Grundlage ist mein separater Entwurf 04/06 (Browser-Demo «Anpfiff», mit Codex erstellt). Übernommen habe ich die acht sponsorfreien Trikotbilder, die schwarzen Torwart-Varianten für E und D, Rahmen, Abzeichen und das Manifest mit Namen, Farben, Texten und Punktegrenzen ([static/fcwb/manifest.json](static/fcwb/manifest.json)). Die Rang-IDs E–SSS bleiben stabil.
+  - [src/lib/kabine.js](src/lib/kabine.js): reine Funktionen für Saisonpunkte, Rang, nächsten Rang, zulässiges Trikot und Torwart-Motiv. Saisonpunkte sind getrennt von den XP: 20 Punkte pro Woche mit mindestens einem Training oder einer Pause-Woche, höchstens 480. Mehr Einheiten in derselben Woche geben keine zusätzlichen Punkte.
+  - **Abweichung vom Entwurf:** Dort gibt es zusätzlich 10 Punkte für ein Wochenquiz und 10 für einen Rückblick. Beides gibt es in der App noch nicht. Ohne sie sind höchstens 240 Punkte möglich, also höchstens Rang A. Die Grenzen sind Designvorschläge aus dem Entwurf und noch nicht mit dem Trainer abgestimmt.
+  - [/kabine](src/routes/kabine/+page.svelte): angelegtes Trikot, Punkte und Rest bis zur nächsten Stufe, alle acht Karten mit «Anlegen» oder «Gesperrt · ab … Punkten». Die Form-Action prüft auf dem Server, ob die Stufe freigeschaltet ist. Sinken die Punkte nach einer Korrektur, zeigt die Kabine automatisch die höchste erlaubte Stufe. Kommt nach dem Anlegen eine höhere Stufe dazu, erscheint sie als «Neu freigeschaltet» mit «Jetzt anlegen».
+  - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
+  - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
+- **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [ ests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
+- **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
+- **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
 ### 4.2 Weitere Erweiterungen
 
