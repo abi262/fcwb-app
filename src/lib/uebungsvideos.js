@@ -1,0 +1,50 @@
+// Exercise library with optional videos (README 4.1.7, preview page /uebungen).
+// The list with stable ids comes unchanged from package 06 (data/uebungsvideos.json). Text is the default:
+// a video is only shown if its file exists in static/videos/uebungen/ (vorhanden: URLs the page checked)
+// AND the clip is released ("freigabe": "freigegeben") after the trainer checked the movement.
+// Draft clips are never shown.
+import liste from '../../data/uebungsvideos.json';
+
+export const UEBUNGEN = liste;
+export const FREIGEGEBEN = 'freigegeben';
+
+/** Public URL of a path from the list ("videos/uebungen/x.mp4" → "/videos/uebungen/x.mp4") */
+export function url(pfad) {
+	return '/' + String(pfad ?? '').replace(/^\/+/, '');
+}
+
+/** Video data of one exercise, or null if the clip is not released or the file is missing */
+export function videoFuer(uebung, vorhanden) {
+	if (uebung?.freigabe !== FREIGEGEBEN) return null;
+	const video = url(uebung.video);
+	if (!vorhanden.includes(video)) return null;
+	const poster = url(uebung.poster);
+	return { src: video, poster: vorhanden.includes(poster) ? poster : null };
+}
+
+/** Why no video is shown (for the readable status text), or null if a video is shown */
+export function videoHinweis(uebung, vorhanden) {
+	if (uebung?.freigabe !== FREIGEGEBEN)
+		return 'Video in Arbeit, noch nicht vom Trainer freigegeben.';
+	if (!vorhanden.includes(url(uebung.video))) return 'Video folgt.';
+	return null;
+}
+
+/** Video and poster URLs of the released clips (only these files are looked up) */
+export function zuPruefen() {
+	return UEBUNGEN.filter((u) => u.freigabe === FREIGEGEBEN).flatMap((u) => [
+		url(u.video),
+		url(u.poster)
+	]);
+}
+
+/** All exercises with video or reason, for the page */
+export function bibliothek(vorhanden) {
+	return UEBUNGEN.map((u) => ({
+		id: u.id,
+		titel: u.titel,
+		kurztext: u.kurztext,
+		video: videoFuer(u, vorhanden),
+		hinweis: videoHinweis(u, vorhanden)
+	}));
+}
