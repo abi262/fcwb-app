@@ -18,8 +18,10 @@
 <header class="app-header" class:ueberlappend>
 	<div class="header-inhalt">
 		<p class="marke">
-			<!-- Crest used with the club's permission; decorative, the text names the club -->
-			<img class="logo" src="/fcwb-logo.jpg" alt="" width="40" height="40" />
+			<!-- Crest used with the club's permission; decorative, the text names the club.
+			     Since 4.1.5 the PNG delivered by the club contact (whole crest, original aspect ratio);
+			     the former static/fcwb-logo.jpg stays in the repository as the original. -->
+			<img class="logo" src="/fcwb/vereinswappen.png" alt="" width="40" height="40" />
 			<span>FCWB · 2. Mannschaft · Rückrunde</span>
 		</p>
 		{#if zurueckHref}
@@ -67,8 +69,7 @@
 	.logo {
 		width: 40px;
 		height: 40px;
-		border-radius: var(--radius-klein);
-		object-fit: cover;
+		object-fit: contain;
 		flex: none;
 	}
 	.zurueck {

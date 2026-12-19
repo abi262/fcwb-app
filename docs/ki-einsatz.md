@@ -291,6 +291,26 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 19.12.2026 – Kabine und Trikot-Show aus Entwurf 04/06 (README 4.1.5, Issue #40)
+
+- **Tool / Modell:** Codex (Entwurf 04/06 «Anpfiff», Trikotbilder und Übergabepaket, ausserhalb des Repositorys); Claude Code
+  (Desktop-App), Modell Claude Opus 5.5, für die Übernahme in die App.
+- **Was ich selbst gemacht habe:** Das Übergabepaket 06 mit Entwurf, Trikotbildern, Vereinswappen, OFV-Spielplan und Video-Vorgaben
+  geliefert und den Plan freigegeben (zuerst Kabine und Trikots, dann Spielplan und Übungsbibliothek).
+- **Mein Auftrag:** Die Abläufe aus dem Entwurf in die bestehende App übernehmen, ohne die Testversion von Runde 2 zu verändern;
+  lokal testen; kein Push, kein Deploy, keine Live-Daten.
+- **Was die KI gemacht hat:**
+  - Bilder und Manifest nach static/fcwb/ übernommen, die Rangregeln als reine Funktionen mit Unit-Tests umgesetzt
+    ([src/lib/kabine.js](../src/lib/kabine.js));
+  - die getrennten Vorschau-Seiten /kabine und /kabine/trikots gebaut, Anlegen serverseitig geprüft, E2E-Tests für iPhone und
+    Desktop geschrieben; das neue Wappen im Kopf eingesetzt;
+  - festgestellt, dass Quiz und Rückblick aus dem Entwurf in der App fehlen und deshalb höchstens Rang A erreichbar ist
+    (README 4.1.5).
+- **Gute Situation:** Im Browser-Test fiel auf, dass «Neu freigeschaltet» auch nach einer bewusst tieferen Trikotwahl erschien. Der
+  Agent speichert seither den Rang beim Anlegen und zeigt den Hinweis nur nach einem echten Aufstieg.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

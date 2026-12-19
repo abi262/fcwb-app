@@ -1,0 +1,234 @@
+{
+  "version": "1.0",
+  "splash": "art/anpfiff.webp",
+  "avatars": [
+    {
+      "id": "tw",
+      "name": "Nico",
+      "role": "Torwart",
+      "tag": "Rückhalt",
+      "path": "avatars/tw.webp"
+    },
+    {
+      "id": "iv",
+      "name": "Malik",
+      "role": "Innenverteidiger",
+      "tag": "Fels",
+      "path": "avatars/iv.webp"
+    },
+    {
+      "id": "lv",
+      "name": "Lio",
+      "role": "Linksverteidiger",
+      "tag": "Spur",
+      "path": "avatars/lv.webp"
+    },
+    {
+      "id": "rv",
+      "name": "Elian",
+      "role": "Rechtsverteidiger",
+      "tag": "Puls",
+      "path": "avatars/rv.webp"
+    },
+    {
+      "id": "zdm",
+      "name": "Sami",
+      "role": "Defensives Mittelfeld",
+      "tag": "Anker",
+      "path": "avatars/zdm.webp"
+    },
+    {
+      "id": "zm",
+      "name": "Noé",
+      "role": "Zentrales Mittelfeld",
+      "tag": "Taktgeber",
+      "path": "avatars/zm.webp"
+    },
+    {
+      "id": "zom",
+      "name": "Ren",
+      "role": "Offensives Mittelfeld",
+      "tag": "Vision",
+      "path": "avatars/zom.webp"
+    },
+    {
+      "id": "lf",
+      "name": "Jay",
+      "role": "Linker Flügel",
+      "tag": "Wirbel",
+      "path": "avatars/lf.webp"
+    },
+    {
+      "id": "rf",
+      "name": "Ari",
+      "role": "Rechter Flügel",
+      "tag": "Blitz",
+      "path": "avatars/rf.webp"
+    },
+    {
+      "id": "st",
+      "name": "Kian",
+      "role": "Sturm",
+      "tag": "Spitze",
+      "path": "avatars/st.webp"
+    }
+  ],
+  "ranks": [
+    {
+      "id": "E",
+      "name": "Heimblau",
+      "points12": 0,
+      "color": "#77a4e9",
+      "kit": "kits/e.webp",
+      "frame": "frames/e.svg",
+      "badge": "badges/e.svg",
+      "lore": "Das Blau deines Vereins. Hier beginnt deine Saison.",
+      "goalkeeperKit": "kits/tw-e.webp"
+    },
+    {
+      "id": "D",
+      "name": "Funkenflug",
+      "points12": 40,
+      "color": "#48dff9",
+      "kit": "kits/d.webp",
+      "frame": "frames/d.svg",
+      "badge": "badges/d.svg",
+      "lore": "Der erste Blitz wandert über deine Brust.",
+      "goalkeeperKit": "kits/tw-d.webp"
+    },
+    {
+      "id": "C",
+      "name": "Eiskristall",
+      "points12": 80,
+      "color": "#d8f6ff",
+      "kit": "kits/c.webp",
+      "frame": "frames/c.svg",
+      "badge": "badges/c.svg",
+      "lore": "Die Energie gefriert zu scharfen Eiskanten."
+    },
+    {
+      "id": "B",
+      "name": "Sturmfront",
+      "points12": 140,
+      "color": "#4ab6ff",
+      "kit": "kits/b.webp",
+      "frame": "frames/b.svg",
+      "badge": "badges/b.svg",
+      "lore": "Ein Gewitter bricht über dem Platz los."
+    },
+    {
+      "id": "A",
+      "name": "Mondwächter",
+      "points12": 200,
+      "color": "#cadbfa",
+      "kit": "kits/a.webp",
+      "frame": "frames/a.svg",
+      "badge": "badges/a.svg",
+      "lore": "Im Mondlicht wachsen silberne Federn aus den Schultern."
+    },
+    {
+      "id": "S",
+      "name": "Azurdrache",
+      "points12": 260,
+      "color": "#6699ff",
+      "kit": "kits/s.webp",
+      "frame": "frames/s.svg",
+      "badge": "badges/s.svg",
+      "lore": "Ein Drache aus blauem Feuer windet sich um dein Trikot."
+    },
+    {
+      "id": "SS",
+      "name": "Sonnenfinsternis",
+      "points12": 320,
+      "color": "#ffc860",
+      "kit": "kits/ss.webp",
+      "frame": "frames/ss.svg",
+      "badge": "badges/ss.svg",
+      "lore": "Die Sonne verdunkelt sich. Goldene Schwingen brechen aus dem Schatten."
+    },
+    {
+      "id": "SSS",
+      "name": "Götterkrone",
+      "points12": 380,
+      "color": "#ffe496",
+      "kit": "kits/sss.webp",
+      "frame": "frames/sss.svg",
+      "badge": "badges/sss.svg",
+      "lore": "Die Wolken öffnen sich. Eine Krone aus Licht schwebt über deinen Flügeln."
+    }
+  ],
+  "sounds": [
+    {
+      "id": "tap",
+      "label": "Auswahl",
+      "path": "audio/tap.wav",
+      "seconds": 0.19
+    },
+    {
+      "id": "seal",
+      "label": "Vertrag besiegelt",
+      "path": "audio/seal.wav",
+      "seconds": 1.17
+    },
+    {
+      "id": "tick",
+      "label": "Countdown · ein Tick",
+      "path": "audio/tick.wav",
+      "seconds": 0.27
+    },
+    {
+      "id": "go",
+      "label": "Training startet",
+      "path": "audio/go.wav",
+      "seconds": 0.79
+    },
+    {
+      "id": "rest",
+      "label": "Satzpause",
+      "path": "audio/rest.wav",
+      "seconds": 0.96
+    },
+    {
+      "id": "resume",
+      "label": "Pause endet",
+      "path": "audio/resume.wav",
+      "seconds": 0.94
+    },
+    {
+      "id": "save",
+      "label": "Eintrag gespeichert",
+      "path": "audio/save.wav",
+      "seconds": 0.66
+    },
+    {
+      "id": "quest",
+      "label": "Quest geschafft",
+      "path": "audio/quest.wav",
+      "seconds": 1.22
+    },
+    {
+      "id": "unlock",
+      "label": "Trikot freigeschaltet",
+      "path": "audio/unlock.wav",
+      "seconds": 1.11
+    },
+    {
+      "id": "rank",
+      "label": "Rangaufstieg",
+      "path": "audio/rank.wav",
+      "seconds": 2.07
+    },
+    {
+      "id": "boss",
+      "label": "Wochenchallenge",
+      "path": "audio/boss.wav",
+      "seconds": 1.73
+    },
+    {
+      "id": "legend",
+      "label": "SSS erreicht",
+      "path": "audio/legend.wav",
+      "seconds": 2.43
+    }
+  ]
+}

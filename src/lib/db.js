@@ -102,6 +102,9 @@ async function updateSpieler(id, felder) {
 
 const setzeProfil = (id, profil) => updateSpieler(id, { profil });
 const setzePlan = (id, plan) => updateSpieler(id, { plan });
+// Equipped jersey in the Kabine (stable rank id "E" … "SSS"; the route checks that it is unlocked)
+// and the highest rank at that moment (to show a newly unlocked rank later)
+const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
 
 //////////////////////////////////////////
 // Übungsbibliothek and plan templates (versioned in data/*.json, loaded by the seed)
@@ -405,6 +408,7 @@ export default {
 	getErsterSpielerId,
 	setzeProfil,
 	setzePlan,
+	setzeTrikot,
 	getUebungen,
 	getPlanvorlagen,
 	getTeam,
