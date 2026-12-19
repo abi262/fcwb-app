@@ -6,6 +6,7 @@ import { meldungAusUrl } from '#lib/meldungen.js';
 import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
 import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
 import { aktuelleSaisonWoche, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
+import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
 
 // Weekly overview (start page of the selected player)
 export async function load({ url, cookies }) {
@@ -43,6 +44,10 @@ export async function load({ url, cookies }) {
 	return {
 		spieler,
 		wochenabschluss: saisonwoche ? { ...saisonwoche, max: PUNKTE_PRO_WOCHE } : null,
+		// only the released team week, never a draft (README 4.1.9)
+		teamwoche: nr ? freigegebeneTeamwoche(team, nr) : null,
+		teamwocheNr: nr,
+		system: SYSTEM,
 		team,
 		einheiten,
 		heute,

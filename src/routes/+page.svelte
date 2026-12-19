@@ -7,6 +7,7 @@
 	import LevelKarte from '#lib/components/LevelKarte.svelte';
 	import Belohnung from '#lib/components/Belohnung.svelte';
 	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
+	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
@@ -88,6 +89,14 @@
 		/>
 	{/if}
 
+	{#if data.teamwoche}
+		<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
+	{:else if data.teamwocheNr}
+		<p class="karte leise teamwoche-offen">
+			Teamwoche {data.teamwocheNr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
+		</p>
+	{/if}
+
 	{#if data.wochenabschluss}
 		<Wochenabschluss woche={data.wochenabschluss} />
 	{/if}
@@ -119,6 +128,9 @@
 		margin: 0.75rem 0 0;
 		color: var(--gruen);
 		font-weight: 600;
+	}
+	.teamwoche-offen {
+		margin: 0;
 	}
 	.teamziel {
 		margin: 0;

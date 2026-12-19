@@ -57,6 +57,9 @@
 		</section>
 	{/if}
 
+	<!-- Team weeks: draft, preview, release (README 4.1.9) -->
+	<a class="btn btn-primaer" href="/trainer/woche">Teamwochen planen und freigeben</a>
+
 	<!-- Training plans per player (README 4.1.2) -->
 	<section aria-labelledby="spieler-titel">
 		<h2 id="spieler-titel">Spieler und Trainingspläne</h2>
