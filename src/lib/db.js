@@ -102,6 +102,9 @@ async function updateSpieler(id, felder) {
 
 const setzeProfil = (id, profil) => updateSpieler(id, { profil });
 const setzePlan = (id, plan) => updateSpieler(id, { plan });
+// Player card (README 4.1.11): { zeit, antworten, typ, typSelbstGewaehlt, figur, siegel } + date
+const setzeSpielerkarte = (id, karte) =>
+	updateSpieler(id, { karte: { ...karte, gespeichertAm: new Date() } });
 // Equipped jersey in the Kabine (stable rank id "E" … "SSS"; the route checks that it is unlocked)
 // and the highest rank at that moment (to show a newly unlocked rank later)
 const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
@@ -501,6 +504,7 @@ export default {
 	getErsterSpielerId,
 	setzeProfil,
 	setzePlan,
+	setzeSpielerkarte,
 	setzeTrikot,
 	speichereWochenabschluss,
 	getUebungen,
