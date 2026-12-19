@@ -34,7 +34,14 @@
 	<dl class="fakten karte">
 		<div>
 			<dt>Dauer</dt>
-			<dd>{einheit.dauer} Min.</dd>
+			<dd>
+				{#if einheit.istDauer}
+					{einheit.istDauer} Min. trainiert
+					<span class="leise">(geplant {einheit.dauer})</span>
+				{:else}
+					{einheit.dauer} Min.
+				{/if}
+			</dd>
 		</div>
 		<div>
 			<dt>Ort</dt>
@@ -58,6 +65,12 @@
 				<li>{schritt}</li>
 			{/each}
 		</ol>
+		<!-- Timer page (README 4.1.10): navigation only, the status changes only with "Eintragen" -->
+		{#if einheit.status === STATUS.OFFEN}
+			<a class="btn btn-sekundaer timer-link" href={`/einheiten/${einheit._id}/training`}>
+				Mit Timer trainieren
+			</a>
+		{/if}
 	</section>
 
 	{#if einheit.hinweis}
@@ -114,7 +127,10 @@
 				</button>
 			</form>
 			<!-- Own activity instead of the planned unit (README 4.1.1): navigation only, no status change -->
-			<a class="anders-link" href={`/einheiten/${einheit._id}/ersatz`}> Andere Aktivität </a>
+			<!-- Full text and button look: T2 did not find the short text link (Runde 2) -->
+			<a class="btn btn-sekundaer anders-link" href={`/einheiten/${einheit._id}/ersatz`}>
+				Andere Aktivität eintragen
+			</a>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
@@ -164,6 +180,9 @@
 		flex-direction: column;
 		gap: 0.5rem;
 	}
+	.timer-link {
+		margin-top: 0.75rem;
+	}
 	.hinweis {
 		padding: 0.9rem 1rem;
 		background: var(--gelb-hell);
@@ -196,8 +215,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
+		min-height: 48px;
 		font-weight: 600;
+		text-decoration: none;
 	}
 	.status-info-ausgelassen {
 		background: var(--grau-status-hell);

@@ -57,6 +57,59 @@ test('Ersetzen lässt sich rückgängig machen', async ({ page, startseite }) =>
 	await expect(page.getByText('Andere Aktivität:')).toHaveCount(0);
 });
 
+// Follow-up to Runde 2 (T2 did not find the entry): at 360 px the three choices are visible
+// without scrolling, a private tournament is saved once and can be undone
+test('360 px: «Andere Aktivität eintragen» neben Erledigen und Auslassen, Turnier genau einmal', async ({
+	page,
+	startseite
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await startseite();
+	await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
+	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
+	const detail = page.url();
+
+	const leiste = page.getByRole('region', { name: 'Status ändern' });
+	for (const ziel of [
+		leiste.getByRole('button', { name: 'Als erledigt markieren' }),
+		leiste.getByRole('button', { name: 'Auslassen' }),
+		leiste.getByRole('link', { name: 'Andere Aktivität eintragen' })
+	]) {
+		await expect(ziel).toBeInViewport();
+		const box = await ziel.boundingBox();
+		expect(box.height).toBeGreaterThanOrEqual(44);
+	}
+	await expect(page.getByRole('link', { name: 'Mit Timer trainieren' })).toBeVisible();
+	const breite = await page.evaluate(() => document.documentElement.scrollWidth);
+	expect(breite).toBeLessThanOrEqual(360);
+
+	await leiste.getByRole('link', { name: 'Andere Aktivität eintragen' }).click();
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
+	await page.getByLabel(/Dauer/).fill('120');
+	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
+	await expect(page.getByRole('status')).toContainText('+90 XP.');
+
+	// after a reload the tournament is there exactly once
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toHaveCount(1);
+	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toContainText('Ersetzt');
+	await expect(page.getByRole('link', { name: /Ersetzt/ })).toHaveCount(1);
+	await page.goto(detail);
+	await expect(page.getByText('Privates Turnier, 120 Min.')).toHaveCount(1);
+
+	// undo on the detail page: open again, the three choices are back
+	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
+	await page.waitForURL(/\/\?meldung=offen/);
+	await page.goto(detail);
+	await expect(page.getByText('Privates Turnier, 120 Min.')).toHaveCount(0);
+	await expect(
+		page.getByRole('region', { name: 'Status ändern' }).getByRole('link', {
+			name: 'Andere Aktivität eintragen'
+		})
+	).toBeInViewport();
+});
+
 test('Formular prüft die Eingaben und behält sie', async ({ page, startseite }) => {
 	await oeffneErsatz(page, startseite);
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
