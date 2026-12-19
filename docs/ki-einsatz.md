@@ -311,6 +311,17 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 19.12.2026 – OFV-Spielplan und Übungsbibliothek (README 4.1.6 und 4.1.7, Issues #41 und #42)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Termine, Tabellenstand und Übungsliste aus meinem Paket 06.
+- **Mein Auftrag:** Den offiziellen Spielplan mit Spielwoche und Tabellenstand und eine Übungsbibliothek mit optionalen Videos
+  einbauen; Spielplan und Trainingsfreigabe getrennt halten; Videos nur nach Freigabe und wenn die Datei da ist.
+- **Was die KI gemacht hat:** Termine und Regeln als reine Funktionen mit Unit-Tests, zwei getrennte Vorschau-Seiten und E2E-Tests.
+  Statt die Videodateien beim Bauen zu suchen, prüft die Seite auf dem Server, ob die Datei erreichbar ist; so funktioniert es auch
+  auf Netlify.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

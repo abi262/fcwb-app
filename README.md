@@ -545,6 +545,24 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
+#### 4.1.6 OFV-Spielplan 2027 (Vorschau, Paket 06)
+
+- **Beschreibung & Nutzen:** Die Spieler sehen auf einer Seite die offiziellen Termine der Rückrunde von FC Weinfelden-Bürglen 2a (4. Liga, Gruppe 7), das nächste Spiel, die aktuelle Trainingswoche und unseren Tabellenstand nach der Vorrunde.
+- **Abgrenzung zum Mindestumfang:** Eigene Seite [/team/spielplan](src/routes/team/spielplan/+page.svelte), von den getesteten Seiten aus nicht verlinkt. Ohne Datenbank. Der Spielplan ändert keine Einheiten: Anpassungen am Training rund um ein Spiel gibt der Trainer frei, das steht auch auf der Seite.
+- **Umsetzung:** [src/lib/spielplan.js](src/lib/spielplan.js) enthält die zehn Termine aus dem OFV-Teamspielplan (Stand Paket 06, OFV-Spielnummern als feste IDs) und reine Funktionen. Die Trainingswoche wird aus dem echten Datum in Zürcher Zeit berechnet, gezählt ab dem vorläufigen Trainingsstart Dienstag, 12.01.2027: Das Trainingsspiel am Sonntag, 21.02., liegt in Woche 6, das erste Meisterschaftsspiel am 03.04. in Woche 12. Die beiden Sonntagsspiele (21.02. und 02.05.) sind markiert. Die Tabelle zeigt nur unsere Zeile als «OFV-Stand nach 9 Spielen» (Rang 5, 12 Punkte, 3-3-3, 15:18) mit Links auf Spielplan und Rangliste im OFV-Matchcenter.
+- **Nachweise:** Unit-Tests [src/lib/spielplan.test.js](src/lib/spielplan.test.js) (Wochentage, Woche 6 und 12, anderer Start, nächstes Spiel, Sonntagsspiele) und E2E-Test [ ests/e2e/spielplan.spec.js](tests/e2e/spielplan.spec.js) bei 360 px. Lokaler Lauf vom 19.12.2026: bestanden.
+- **Offen:** Trainingsstart, Testspiele und Belastung rund um die Spiele bestätigt der Trainer. Spielverschiebungen muss ich im Matchcenter prüfen und von Hand nachtragen.
+- **Bezug zur Evaluation:** Nein, noch nicht getestet.
+
+#### 4.1.7 Übungsbibliothek mit optionalen Videos (Vorschau, Paket 06)
+
+- **Beschreibung & Nutzen:** Drei einfache Übungen für das private Training (Wandliegestütz, Aufstehen vom Stuhl, Hüftbrücke) mit kurzer Beschreibung. Später soll ein kurzes Video die Bewegung zeigen.
+- **Abgrenzung zum Mindestumfang:** Eigene Seite [/uebungen](src/routes/uebungen/+page.svelte), von den getesteten Seiten aus nicht verlinkt; getrennt von der bestehenden Übungsbibliothek der Trainingspläne (data/uebungen.json).
+- **Umsetzung:** Die Liste mit festen IDs stammt unverändert aus Paket 06 ([data/uebungsvideos.json](data/uebungsvideos.json)). Text ist der Standard und bleibt immer sichtbar. Ein Video erscheint nur, wenn der Clip fachlich freigegeben ist ("freigabe": "freigegeben") **und** die Datei unter static/videos/uebungen/ liegt; die Seite prüft das auf dem Server. Dann zeigt sie das Video stumm, ohne Autoplay, mit der normalen Steuerung des Browsers ([src/lib/uebungsvideos.js](src/lib/uebungsvideos.js)).
+- **Nachweise:** Unit-Tests [src/lib/uebungsvideos.test.js](src/lib/uebungsvideos.test.js) (Entwurf nie sichtbar, fehlende Datei, Poster nur wenn vorhanden) und E2E-Test [ ests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js). Stand 19.12.2026: Alle drei Clips sind Entwürfe und es gibt noch keine Videodateien, deshalb zeigt die Seite nur Text.
+- **Offen:** Die Clips entstehen separat (Video-Briefing in Paket 06). Der Trainer prüft die Bewegung vor der Freigabe.
+- **Bezug zur Evaluation:** Nein, noch nicht getestet.
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
