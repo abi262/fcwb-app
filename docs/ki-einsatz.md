@@ -322,6 +322,34 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 19.12.2026 – Anpfiff-Vorschau nach Paket 06/07 (README 4.1.8–4.1.13, Arbeitspakete P1–P7)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Vorlagen aus meinen Paketen 06 und 07 (Entwurf
+  «Anpfiff», Regeln für Saisonpunkte, Quiz und Rückblick, Trainingsvideos).
+- **Mein Auftrag:** Die App zur vollständigen «Anpfiff»-App ausbauen, auf einem eigenen Branch, ohne die Version von Runde 2
+  zu verändern. Zuerst einen Plan zeigen. Nur gegen die Testdatenbank arbeiten, nichts pushen, kein Deploy, keine neuen
+  Abhängigkeiten. Testergebnisse, eigene Browserprüfungen und Usability-Ergebnisse getrennt halten.
+- **Was die KI gemacht hat:**
+  - einen Plan mit sieben Arbeitspaketen und sechs offenen Entscheiden (E1–E6) vorgelegt; nach der Freigabe umgesetzt:
+    - P1–P2 Saisonpunkte, Quiz und Rückblick (4.1.8);
+    - P3 Teamwoche mit Vorschau und Freigabe (4.1.9);
+    - P4 Timer (4.1.10);
+    - P5 Spielerkarte (4.1.11);
+    - P6 dunkles Design, «Mehr» und Video-Freigaben (4.1.12);
+    - P7 Pilotzugänge auf einem eigenen Branch (4.1.13);
+  - pro Paket Unit- und E2E-Tests geschrieben, vor jedem Commit format, lint, check und test laufen lassen;
+  - die sechs Videodateien nur lokal abgelegt (in `.gitignore`), alle Clips als Entwurf belassen;
+  - zwei eigene Browserprüfungen bei 360 px gemacht und festgehalten
+    ([browserpruefungen-anpfiff.md](browserpruefungen-anpfiff.md)), Screenshots erstellt, das
+    [Aufgabenblatt](aufgabenblatt-anpfiff.md) und den [Bericht](anpfiff-bericht.md) mit offenen Entscheiden geschrieben.
+- **Gute Situation:** Ein neuer automatischer Test prüft alle Seiten bei 360 px auf Kontrast und Querscroll. So war
+  sichergestellt, dass das dunkle Design überall lesbar bleibt, nicht nur auf den Seiten mit Screenshot.
+- **Schwierige Situation:** Im ersten Gesamtlauf scheiterten drei Tests auf dem iPhone-Profil. Ursache war das Timing:
+  Eingaben vor dem Laden der Seite gingen verloren, und Absendungen wurden abgebrochen. Der Agent hat die Tests angepasst
+  (warten, bis die Seite bereit ist), nicht die App.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

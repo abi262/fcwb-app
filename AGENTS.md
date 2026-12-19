@@ -22,6 +22,12 @@ for the second half of the season ("Rückrunde").
 - **Rules from the mockup (Übung 10):** only the explicit actions change the status; opening a page or going back is
   navigation only. "Ausgelassen" does not count as done and is never praised. Status is always shown with text AND
   colour. A status message from the URL is only shown if it matches the unit's current status.
+- **Season points (Paket 07, README 4.1.8):** 20 for a documented weekly status (erledigt, ersetzt, Pause-Woche **or
+  ausgelassen**), 10 for the weekly quiz, 10 for the weekly review; at most 40 a week and 480 a season. "Ausgelassen"
+  earns the status points but still is not "done" or a success: sober message, no praise, no animation. A wrong quiz
+  answer shows an explanation and costs no points. Quiz and review are saved once (idempotent).
+- **Trainer release (README 4.1.9, 4.1.12):** players only ever see the released team week and only released exercise
+  clips whose file exists; the text instructions are always visible.
 - Reference mockup and design decisions: `README.md` chapter 3.3 / 3.4.
 
 ## Stack
@@ -61,7 +67,10 @@ src/
     validation.js              # server-side validation of the unit form
     meldungen.js               # feedback messages ("Rückgängig" etc.), only shown if they match the status
     cookies.js                 # cookie names (short-lived delete message, set only by the delete action)
-    *.test.js                  # Vitest unit tests for status.js, validation.js, meldungen.js
+    kabine.js, wochenaufgaben.js, teamwoche.js, timer.js, spielerkarte.js, uebungsvideos.js
+                               # Anpfiff preview (README 4.1.5–4.1.12): pure functions with unit tests
+    server/einstellungen.js    # motion setting cookie (page /mehr)
+    *.test.js                  # Vitest unit tests for the pure helpers
     components/                # AppHeader, FokusKarte, Wochenstand, EinheitKarte,
                                # StatusBadge, Meldung, EinheitFormular
   routes/
@@ -97,7 +106,9 @@ docs/lighthouse/               # Lighthouse reports and accessibility check
   entered values are kept.
 - **Accessibility:** buttons/links at least 44–48 px high, labels for all inputs, `aria-invalid` +
   `aria-describedby` for errors, `role="status"`/`role="alert"` for messages, focus ring with contrast ≥ 3:1
-  (dark blue; white on the blue header).
+  (light accent colour `--akzent-text` on the dark design). Dark design via colour roles in `src/app.css`: use the
+  roles (`--weiss` = surface, `--auf-farbe` = text on colour, `--akzent-text` = links), never fixed colours; every
+  page must pass `tests/e2e/design.spec.js` (axe incl. contrast, no horizontal scrolling at 360 px).
 - **Message types:** `erfolg` (green ✓), `info` (neutral grey, e.g. after skipping), `fehler` (red).
 - Imports from `src/lib` via the `#lib/...` alias.
 
