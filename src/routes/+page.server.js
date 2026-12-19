@@ -5,6 +5,7 @@ import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
 import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
+import { aktuelleSaisonWoche, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
 
 // Weekly overview (start page of the selected player)
 export async function load({ url, cookies }) {
@@ -35,8 +36,13 @@ export async function load({ url, cookies }) {
 			? belohnungFuer(spieler, einheiten, meldung.einheitId)
 			: null;
 
+	// Weekly quiz and review of the current season week with the season points (Paket 07)
+	const nr = aktuelleSaisonWoche(spieler);
+	const saisonwoche = nr ? saisonWochen(spieler, einheiten).at(-1) : null;
+
 	return {
 		spieler,
+		wochenabschluss: saisonwoche ? { ...saisonwoche, max: PUNKTE_PRO_WOCHE } : null,
 		team,
 		einheiten,
 		heute,

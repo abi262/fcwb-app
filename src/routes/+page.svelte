@@ -6,6 +6,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import LevelKarte from '#lib/components/LevelKarte.svelte';
 	import Belohnung from '#lib/components/Belohnung.svelte';
+	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
@@ -85,6 +86,10 @@
 				: null}
 			linkText="Wie war die Übung? Feedback geben"
 		/>
+	{/if}
+
+	{#if data.wochenabschluss}
+		<Wochenabschluss woche={data.wochenabschluss} />
 	{/if}
 
 	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
