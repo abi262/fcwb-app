@@ -35,6 +35,32 @@ Scrollen unten sichtbar. Reihenfolge und Text der beiden bestehenden Knöpfe sin
 **Automatisiert abgesichert:** `tests/e2e/ersatz.spec.js`, Test «360 px: «Andere Aktivität eintragen» neben Erledigen
 und Auslassen, Turnier genau einmal» (iPhone- und Desktop-Profil). Letzter Gesamtlauf: 120 bestanden, 6 übersprungen.
 
-**Für den Folgetest (Aufgabe S8, Turnier statt Übung):** Beobachten, ob T2 bzw. die nächste Testperson den Knopf
-«Andere Aktivität eintragen» ohne Hilfe findet und wie lange es dauert. Ergebnis hier **nicht** eintragen, sondern in
-`docs/usability-test.md`.
+**Für den Folgetest:** siehe Abschnitt «Für den Folgetest» am Ende.
+
+## B2 · Übungsvideos nach der Freigabe bei 360 px (19.12.2026)
+
+**Ausgangslage:** Die drei Pilotclips mit Vorschaubild liegen nur lokal in `static/videos/uebungen/` (per
+`.gitignore` ausgeschlossen, Entscheid E3). Alle drei sind «Entwurf». Freigeben kann sie nur der Trainer auf
+`/trainer/videos`, jeden Clip einzeln.
+
+| Prüfpunkt                                                                                                                                        | Ergebnis  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| Ohne Freigabe: kein Video, bei allen drei «Video in Arbeit, noch nicht vom Trainer freigegeben.», Text sichtbar                                  | bestanden |
+| Datei «Hüftbrücke» vorübergehend entfernt, dann freigegeben: Trainer sieht «Video fehlt»                                                         | bestanden |
+| … Spieler sieht bei der Hüftbrücke die Textanleitung und «Video folgt.», kein Video                                                              | bestanden |
+| Datei zurückgelegt: bei der Hüftbrücke erscheint ein Video mit Vorschaubild `hueftbruecke.webp` und Clip `hueftbruecke.mp4`; Text bleibt darüber | bestanden |
+| Die beiden anderen Clips bleiben Text; Seitenbreite 360 px, Video 294 px breit                                                                   | bestanden |
+
+**Automatisiert abgesichert:** `tests/e2e/uebungen.spec.js` (Freigabe, Vorschaubild und Clip, Zurückziehen; wo die
+Dateien fehlen wie in der CI: Text und «Video folgt.») und Unit-Tests in `src/lib/uebungsvideos.test.js`.
+
+**Offen:** Die Clips sehen nur Spieler, deren App die Dateien hat. Für die Netlify-Vorschau müssten sie ins
+öffentliche Repo; das ist eine Entscheidung (Bildrechte, Freigabe durch Aaron), keine technische Frage.
+
+## Für den Folgetest
+
+- **Aufgabe S8, Turnier statt Übung (zu B1):** Beobachten, ob T2 bzw. die nächste Testperson den Knopf «Andere
+  Aktivität eintragen» ohne Hilfe findet und wie lange es dauert.
+- **Übungsbibliothek (zu B2):** Erst prüfen, wenn Aaron mindestens einen Clip freigegeben hat.
+
+Ergebnisse hier **nicht** eintragen, sondern in `docs/usability-test.md`.
