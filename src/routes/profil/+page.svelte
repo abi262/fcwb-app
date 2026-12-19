@@ -38,6 +38,15 @@
 
 	<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
 
+	<!-- Player card (README 4.1.11): optional second part, only once the profile exists -->
+	{#if !erstesMal}
+		<a class="btn btn-sekundaer" href="/profil/karte">
+			{data.spieler.karte
+				? 'Spielerkarte ansehen und ändern'
+				: 'Spielerkarte ergänzen (freiwillig)'}
+		</a>
+	{/if}
+
 	<Gesundheitshinweis />
 </main>
 

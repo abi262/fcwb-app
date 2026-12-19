@@ -103,6 +103,11 @@
 
 	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
 
+	{#if !data.spieler.karte}
+		<!-- Player card (README 4.1.11): optional, a quiet hint until it is saved -->
+		<a class="karte-hinweis" href="/profil/karte">Spielerkarte ergänzen (freiwillig, 2 Min.)</a>
+	{/if}
+
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
 	<footer class="fuss">
@@ -127,6 +132,12 @@
 	.alles-erledigt {
 		margin: 0.75rem 0 0;
 		color: var(--gruen);
+		font-weight: 600;
+	}
+	.karte-hinweis {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
 		font-weight: 600;
 	}
 	.teamwoche-offen {
