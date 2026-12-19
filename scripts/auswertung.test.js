@@ -193,8 +193,11 @@ describe('input', () => {
 		const daten = JSON.parse(readFileSync('docs/usability/resultate.json', 'utf8'));
 		expect(daten.testpersonen.map((p) => p.id)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5']);
 		expect(pruefeDaten(daten)).toEqual([]);
-		// Empty template: the persons still to be tested (T2–T5) without any answers
-		const vorlage = { testpersonen: daten.testpersonen.filter((p) => p.id !== 'T1') };
+		// Empty template: the persons not yet entered (no scenario result and no SUS answer)
+		const leer = (p) =>
+			Object.values(p.szenarien).every((s) => !s.erfolg) && p.sus.every((a) => a === null);
+		const vorlage = { testpersonen: daten.testpersonen.filter(leer) };
+		expect(vorlage.testpersonen.length).toBeGreaterThan(0);
 		const b = bericht(vorlage);
 		expect(b).toContain('### 7.1 Übersicht Erfolg');
 		expect(b).toContain('Erfolgsquote: noch keine Daten.');
