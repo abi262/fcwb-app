@@ -173,6 +173,45 @@ async function getTeam() {
 	}
 }
 
+// Team week (README 4.1.9): the trainer saves a draft, players only see the released version.
+// team.wochen = { "5": { entwurf: {...}, freigabe: {..., am} } }
+// returns: true if saved, otherwise false
+async function speichereTeamwocheEntwurf(nr, inhalt) {
+	if (!Number.isInteger(nr)) return false;
+	try {
+		const result = await db
+			.collection('team')
+			.updateOne(
+				{},
+				{ $set: { [`wochen.${nr}.entwurf`]: { ...inhalt, gespeichertAm: new Date() } } }
+			);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// Release the saved draft of a week in one atomic step (copies the draft, adds the date)
+// returns: true if released, false if there is no draft or on error
+async function gibTeamwocheFrei(nr) {
+	if (!Number.isInteger(nr)) return false;
+	const entwurf = `wochen.${nr}.entwurf`;
+	try {
+		const result = await db.collection('team').updateOne({ [entwurf]: { $exists: true } }, [
+			{
+				$set: {
+					[`wochen.${nr}.freigabe`]: { $mergeObjects: [`$${entwurf}`, { am: '$$NOW' }] }
+				}
+			}
+		]);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
 //////////////////////////////////////////
 // Einheiten (training units)
 //////////////////////////////////////////
@@ -440,6 +479,8 @@ export default {
 	getUebungen,
 	getPlanvorlagen,
 	getTeam,
+	speichereTeamwocheEntwurf,
+	gibTeamwocheFrei,
 	getEinheiten,
 	erzeugePlanEinheiten,
 	ersetzePlanEinheit,

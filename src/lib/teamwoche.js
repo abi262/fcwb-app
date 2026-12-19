@@ -1,0 +1,145 @@
+// Team week: the trainer prepares the focus of a week, checks it in the player preview and releases
+// it (README 4.1.9). Players only ever see the released version. Pure functions, no database.
+// Template: the 12 team weeks of Paket 06 (data/teamwochen.json, 4-3-3 with possession and pressing),
+// a proposal the trainer adapts; the official match schedule only informs (see spielplan.js).
+import vorlagen from '../../data/teamwochen.json' with { type: 'json' };
+
+export const SYSTEM = vorlagen.system;
+export const TEAM_WOCHEN = vorlagen.wochen.length;
+
+export const TEAMWOCHE_STATUS_LABEL = {
+	vorlage: 'Vorlage',
+	entwurf: 'Entwurf, nicht freigegeben',
+	geaendert: 'Freigegeben, Änderung im Entwurf',
+	freigegeben: 'Freigegeben'
+};
+
+const GRENZEN = { schwerpunkt: 80, hinweis: 200, zeile: 200, zeilen: 5 };
+
+/** Template of week 1 … 12 from the plan of Paket 06, or null */
+export function vorlage(nr) {
+	const w = vorlagen.wochen.find((v) => v.nr === nr);
+	if (!w) return null;
+	return {
+		titel: w.titel,
+		schwerpunkt: w.schwerpunkt,
+		hinweis: '',
+		dienstag: [...w.dienstag],
+		donnerstag: [...w.donnerstag],
+		beobachtung: w.beobachtung,
+		belastung: w.belastung
+	};
+}
+
+/** Week number 1 … 12 from a URL parameter, or null */
+export function teamWochenNr(wert) {
+	const text = String(wert ?? '').trim();
+	if (!/^\d{1,2}$/.test(text)) return null;
+	const nr = Number(text);
+	return nr >= 1 && nr <= TEAM_WOCHEN ? nr : null;
+}
+
+const zeilenVon = (text) =>
+	String(text ?? '')
+		.split(/\r?\n/)
+		.map((z) => z.trim())
+		.filter(Boolean);
+
+/** Form values of a week for the edit page (lists as text with one line per exercise) */
+export function teamwocheZuWerten(inhalt) {
+	return {
+		schwerpunkt: inhalt?.schwerpunkt ?? '',
+		hinweis: inhalt?.hinweis ?? '',
+		dienstag: (inhalt?.dienstag ?? []).join('\n'),
+		donnerstag: (inhalt?.donnerstag ?? []).join('\n')
+	};
+}
+
+/** Check the trainer form. Validation on the server, entered values are kept.
+ *  returns: { gueltig, werte, fehler, inhalt } – inhalt only if valid */
+export function pruefeTeamwoche(formData, nr) {
+	const werte = {
+		schwerpunkt: String(formData.get('schwerpunkt') ?? '').trim(),
+		hinweis: String(formData.get('hinweis') ?? '').trim(),
+		dienstag: String(formData.get('dienstag') ?? ''),
+		donnerstag: String(formData.get('donnerstag') ?? '')
+	};
+	const fehler = {};
+	if (werte.schwerpunkt.length < 3) {
+		fehler.schwerpunkt = 'Bitte gib den Schwerpunkt der Woche an (mindestens 3 Zeichen).';
+	} else if (werte.schwerpunkt.length > GRENZEN.schwerpunkt) {
+		fehler.schwerpunkt = `Bitte höchstens ${GRENZEN.schwerpunkt} Zeichen.`;
+	}
+	if (werte.hinweis.length > GRENZEN.hinweis) {
+		fehler.hinweis = `Bitte höchstens ${GRENZEN.hinweis} Zeichen.`;
+	}
+	for (const tag of ['dienstag', 'donnerstag']) {
+		const zeilen = zeilenVon(werte[tag]);
+		const name = tag === 'dienstag' ? 'Dienstag' : 'Donnerstag';
+		if (zeilen.length === 0) fehler[tag] = `Bitte mindestens einen Inhalt für ${name} angeben.`;
+		else if (zeilen.length > GRENZEN.zeilen)
+			fehler[tag] = `Bitte höchstens ${GRENZEN.zeilen} Zeilen.`;
+		else if (zeilen.some((z) => z.length > GRENZEN.zeile)) {
+			fehler[tag] = `Jede Zeile höchstens ${GRENZEN.zeile} Zeichen.`;
+		}
+	}
+	const gueltig = Object.keys(fehler).length === 0;
+	const basis = vorlage(nr);
+	return {
+		gueltig,
+		werte,
+		fehler,
+		inhalt: gueltig
+			? {
+					titel: basis?.titel ?? `Woche ${nr}`,
+					schwerpunkt: werte.schwerpunkt,
+					hinweis: werte.hinweis,
+					dienstag: zeilenVon(werte.dienstag),
+					donnerstag: zeilenVon(werte.donnerstag),
+					beobachtung: basis?.beobachtung ?? '',
+					belastung: basis?.belastung ?? ''
+				}
+			: null
+	};
+}
+
+const gleicherInhalt = (a, b) => {
+	const kern = (w) => JSON.stringify(teamwocheZuWerten(w));
+	return kern(a) === kern(b);
+};
+
+/** State of a week in the team document: template only, draft, released, or released with changes */
+export function teamwocheStatus(team, nr) {
+	const woche = team?.wochen?.[nr];
+	if (!woche?.freigabe) return woche?.entwurf ? 'entwurf' : 'vorlage';
+	return woche.entwurf && !gleicherInhalt(woche.entwurf, woche.freigabe)
+		? 'geaendert'
+		: 'freigegeben';
+}
+
+/** What the trainer edits: the draft, else the released version, else the template */
+export function teamwocheZumBearbeiten(team, nr) {
+	const woche = team?.wochen?.[nr];
+	return woche?.entwurf ?? woche?.freigabe ?? vorlage(nr);
+}
+
+/** What players see: only the released version (null until the trainer released the week) */
+export function freigegebeneTeamwoche(team, nr) {
+	const freigabe = team?.wochen?.[nr]?.freigabe;
+	return freigabe ? { nr, ...freigabe } : null;
+}
+
+/** Overview of all 12 weeks for the trainer */
+export function teamwochenUebersicht(team) {
+	return Array.from({ length: TEAM_WOCHEN }, (_, i) => {
+		const nr = i + 1;
+		const status = teamwocheStatus(team, nr);
+		return {
+			nr,
+			titel: vorlage(nr).titel,
+			schwerpunkt: teamwocheZumBearbeiten(team, nr).schwerpunkt,
+			status,
+			statusLabel: TEAMWOCHE_STATUS_LABEL[status]
+		};
+	});
+}
