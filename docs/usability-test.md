@@ -56,13 +56,13 @@ wer die Kurzversion gemacht hat.
 
 **Stichprobe (nach dem Test ausfüllen, ohne Namen)**
 
-| Testperson | Rolle | Position | Gerät/Browser | Schon am Mockup-Test (Übung 10) dabei? | Version (lang/kurz) |
-| ---------- | ----- | -------- | ------------- | -------------------------------------- | ------------------- |
-| T1         |       |          |               | ja / nein                              |                     |
-| T2         |       |          |               | ja / nein                              |                     |
-| T3         |       |          |               | ja / nein                              |                     |
-| T4         |       |          |               | ja / nein                              |                     |
-| T5         |       |          |               | ja / nein                              |                     |
+| Testperson | Rolle   | Position          | Gerät/Browser   | Schon am Mockup-Test (Übung 10) dabei? | Version (lang/kurz)                     |
+| ---------- | ------- | ----------------- | --------------- | -------------------------------------- | --------------------------------------- |
+| T1         |         |                   |                 | ja / nein                              |                                         |
+| T2         | Spieler | Aussenverteidiger | nicht bestätigt | nicht erfasst                          | nicht erfasst (unmoderiert, siehe 10.4) |
+| T3         |         |                   |                 | ja / nein                              |                                         |
+| T4         |         |                   |                 | ja / nein                              |                                         |
+| T5         |         |                   |                 | ja / nein                              |                                         |
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
@@ -496,14 +496,16 @@ Spieler anlegen kann?
 | S12 Trainer-Bereich | 1 / 2                      | 1 / 1 (T1)                 | Hinweis ja: T1 tippte zuerst auf «Trainer-Bereich» im Kopf                                                                 |
 
 **Grenzen des Vergleichs:** Andere Personen (Mitstudierende statt Zielgruppe), sehr kleine Gruppen, und S11 beginnt in Runde 2 anders als in
-Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis. Stand 18.12.2026: erst eine Person (T1) in
-Runde 2, mit den Einschränkungen aus 10.4.
+Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis. Stand 19.12.2026: T1 und T2 in Runde 2, mit den
+Einschränkungen aus 10.4. T2 fehlt in dieser Tabelle: Er testete unmoderiert, Erfolg und Hilfe sind nicht erfasst. Seine schriftliche
+Rückmeldung zu S8 (Eintrag nicht gefunden) spricht aber gegen ein «wirkt» bei S8.
 
 ### 10.4 Durchführung Runde 2
 
 Ablauf pro Person zum Abhaken, mit den Stolpersteinen aus dem Prüflauf: [testablauf-runde2.md](testablauf-runde2.md).
 
-**Stand:** 18.12.2026, erst T1 getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle Personen kommt danach.
+**Stand:** 19.12.2026, T1 (moderiert) und T2 (unmoderiert) getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle
+Personen kommt danach.
 
 **Stichprobe und Ablauf T1**
 
@@ -580,6 +582,28 @@ festgelegt.
 | R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        |
 | R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         |
 | R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        |
+
+**T2** (Details: [Nachweis T2](usability/auswertung-T2.md))
+
+- **Durchführung:** T2 ist ein Aussenverteidiger aus unserer Mannschaft. Er führte den Test selbstständig zu Hause durch. Ich war
+  nicht dabei und habe den Test weder moderiert noch live beobachtet. Für die Auswertung standen mir seine Antworten im SUS-Fragebogen,
+  der teilweise ausgefüllte Kano-Fragebogen und seine schriftlichen Kommentare im Aufgabenblatt zur Verfügung.
+- **Nicht bestätigt:** Version (auf dem Fragebogen steht `usability-v2`, geplant war `usability-v2.1`), Gerät, Browser, genaues Datum
+  und ob die Testdaten zurückgesetzt waren. Für S11 wählte T2 wie vorgegeben das Testprofil «Stürmer Test».
+- **Protokoll:** Das Testleiterprotokoll ist leer. Erfolg, Hilfe und Zeit sind nicht erfasst; T2 zählt deshalb weder als Erfolg noch
+  als Misserfolg in den Quoten.
+- **SUS T2:** Antworten 4, 1, 4, 1, 3, 2, 4, 1, 4, 1 → Rohsumme 33 von 40, **SUS 82.5**. Mittelwert T1 und T2: **80.0 (n = 2)**,
+  mit `npm run auswertung` nachgerechnet.
+- **Kano T2:** nur die neun funktionalen Antworten (1, 1, 3, 2, 1, 1, 1, 2, 1), alle Gegenfragen fehlen. Keine Kategorie bestimmt.
+- **Befunde aus T2** (Selbstauskunft, Schweregrad 🔲 wie bei T1):
+
+| Nr.   | Befund                                                                                   | Quelle | Bezug                    |
+| ----- | ---------------------------------------------------------------------------------------- | ------ | ------------------------ |
+| R2-12 | Ort zum Eintragen des Turniers nicht gefunden (S8), von T2 als wichtig markiert          | T2     | E1 #11; T1 fand den Link |
+| R2-13 | Positionsfrage wirkte nach Wahl des Testprofils «Stürmer Test» doppelt (S11)             | T2     | evtl. Testaufbau         |
+| R2-14 | Welcher Spieler zu wählen ist und wie viele Übungen zu bearbeiten sind, teilweise unklar | T2     | Aufgabenblatt und App    |
+| R2-15 | Unklar, ob mehrere Aktionen rückgängig gemacht werden können (S3)                        | T2     | –                        |
+| R2-16 | Zeitangabe für Test und Fragebögen im Aufgabenblatt unklar zugeordnet                    | T2     | Testunterlagen           |
 
 ## 11. Experten-Review E1 (17.12.2026)
 

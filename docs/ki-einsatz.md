@@ -291,6 +291,24 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 19.12.2026 – Runde 2: T2 eintragen (README 3.5)
+
+- **Tool / Modell:** ChatGPT (Vorbereitung des Auftrags und eines Auswertungsentwurfs, ausserhalb des Repositorys); Claude Code
+  (Desktop-App), Modell Claude Opus 5.5, für die Übernahme ins Repository.
+- **Was ich selbst gemacht habe:** Die Fragebögen und Kommentare von T2 gesammelt und mit ChatGPT einen Auftrag und eine anonymisierte
+  Auswertung vorbereitet. Den Test von T2 habe ich nicht moderiert (unmoderiert zu Hause).
+- **Mein Auftrag:** README und Testnachweise für T2 aktualisieren, ohne die App, die Datenbank oder Commits; keine Namen, keine
+  wörtlichen Kommentare, nichts Unbestätigtes als Tatsache.
+- **Was die KI gemacht hat:**
+  - SUS von T2 in [resultate.json](usability/resultate.json) eingetragen und mit `npm run auswertung` nachgerechnet (T2 82.5,
+    Ø T1/T2 80.0, n = 2); Erfolg, Hilfe und Zeit leer gelassen, weil das Protokoll leer ist;
+  - festgestellt, dass die Auswertung nur vollständige Kano-Paare verarbeitet; die funktionalen Antworten von T2 deshalb nur im
+    [Nachweis T2](usability/auswertung-T2.md) dokumentiert;
+  - die Kommentare sinngemäss als Selbstauskunft zusammengefasst (Rückmeldung, Interpretation, Vorschlag) und in README 3.5 sowie
+    [usability-test.md, Abschnitt 10.4](usability-test.md#104-durchführung-runde-2) übernommen.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
