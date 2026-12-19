@@ -1,0 +1,55 @@
+{
+	"version": 1,
+	"weeks": 12,
+	"seasonMax": 480,
+	"weeklyMax": 40,
+	"components": {
+		"weekStatus": 20,
+		"quiz": 10,
+		"review": 10
+	},
+	"qualifyingWeekStatuses": ["completed", "replaced", "paused", "skipped"],
+	"ranks": [
+		{
+			"id": "E",
+			"minPoints": 0
+		},
+		{
+			"id": "D",
+			"minPoints": 40
+		},
+		{
+			"id": "C",
+			"minPoints": 80
+		},
+		{
+			"id": "B",
+			"minPoints": 140
+		},
+		{
+			"id": "A",
+			"minPoints": 200
+		},
+		{
+			"id": "S",
+			"minPoints": 260
+		},
+		{
+			"id": "SS",
+			"minPoints": 320
+		},
+		{
+			"id": "SSS",
+			"minPoints": 380
+		}
+	],
+	"messages": {
+		"completed": "Einheit eingetragen.",
+		"replaced": "Ersatzaktivität eingetragen.",
+		"paused": "Pause eingetragen.",
+		"skipped": "Einheit ausgelassen.",
+		"open": "Noch kein Wochenstatus.",
+		"quiz": "Quiz gespeichert.",
+		"review": "Rückblick gespeichert."
+	}
+}
