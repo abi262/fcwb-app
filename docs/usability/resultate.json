@@ -6,7 +6,8 @@
 		"sus: 10 Antworten 1–5 in der Reihenfolge der Aussagen (docs/usability-test.md, 6.1), z. B. [4, 2, 5, 1, 4, 2, 5, 1, 4, 2]",
 		"kano.Kx: funktional und dysfunktional je 1–5 (1 freuen, 2 voraussetzen, 3 egal, 4 in Kauf, 5 stören); nur Spieler",
 		"Auswerten: npm run auswertung",
-		"T1 (17.12.2026, usability-v2): Testdaten waren NICHT zurückgesetzt (alle Einheiten erledigt, «Stürmer Test» schon eingerichtet). S1, S2 und S11 deshalb nicht wie geplant; S11 «teilweise». Zeiten nicht notiert. S12 als Bonus gespielt. Dieselbe Person hat das Experten-Review E1 geschrieben (usability-test.md, Abschnitt 11)."
+		"T1 (17.12.2026, usability-v2): Testdaten waren NICHT zurückgesetzt (alle Einheiten erledigt, «Stürmer Test» schon eingerichtet). S1, S2 und S11 deshalb nicht wie geplant; S11 «teilweise». Zeiten nicht notiert. S12 als Bonus gespielt. Dieselbe Person hat das Experten-Review E1 geschrieben (usability-test.md, Abschnitt 11).",
+		"T2 (Spieler, Aussenverteidiger aus der 2. Mannschaft): unmoderiert zu Hause, ohne Testleiter. Testleiterprotokoll leer, deshalb Erfolg, Hilfe und Zeit leer (zählen nicht in die Quoten). Version, Gerät, Browser, Datum und Reset nicht bestätigt (Fragebogen nennt usability-v2). Kano: nur die neun funktionalen Antworten liegen vor, alle Gegenfragen fehlen; das Schema verlangt beide Antworten, deshalb hier leer und im Nachweis usability/auswertung-T2.md dokumentiert."
 	],
 	"testpersonen": [
 		{
@@ -117,7 +118,7 @@
 		},
 		{
 			"id": "T2",
-			"rolle": "",
+			"rolle": "Spieler",
 			"version": "",
 			"szenarien": {
 				"S1": {
@@ -181,7 +182,7 @@
 					"zeit": ""
 				}
 			},
-			"sus": [null, null, null, null, null, null, null, null, null, null],
+			"sus": [4, 1, 4, 1, 3, 2, 4, 1, 4, 1],
 			"kano": {
 				"K1": {
 					"funktional": null,
