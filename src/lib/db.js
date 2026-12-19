@@ -106,6 +106,33 @@ const setzePlan = (id, plan) => updateSpieler(id, { plan });
 // and the highest rank at that moment (to show a newly unlocked rank later)
 const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
 
+// Weekly quiz or review of one season week (Paket 07, README 4.1.8): saved once, never overwritten.
+// The filter only matches while this week has no entry yet, so a double click or two requests at the
+// same time give at most one entry (and the points are computed from the entries, never sent).
+// art: "quiz" | "rueckblick", nr: season week 1 … 12, antworten: validated choice ids
+// returns: "gespeichert", "vorhanden" (already done before) or null on error
+async function speichereWochenabschluss(id, art, nr, antworten) {
+	const objectId = toObjectId(id);
+	if (!objectId || !['quiz', 'rueckblick'].includes(art) || !Number.isInteger(nr)) return null;
+	const feld = `saison.${art}.${nr}`;
+	try {
+		const result = await db
+			.collection('spieler')
+			.updateOne(
+				{ _id: objectId, [feld]: { $exists: false } },
+				{ $set: { [feld]: { antworten, am: new Date() } } }
+			);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const vorhanden = await db
+			.collection('spieler')
+			.countDocuments({ _id: objectId, [feld]: { $exists: true } });
+		return vorhanden ? 'vorhanden' : null;
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
 //////////////////////////////////////////
 // Übungsbibliothek and plan templates (versioned in data/*.json, loaded by the seed)
 //////////////////////////////////////////
@@ -409,6 +436,7 @@ export default {
 	setzeProfil,
 	setzePlan,
 	setzeTrikot,
+	speichereWochenabschluss,
 	getUebungen,
 	getPlanvorlagen,
 	getTeam,
