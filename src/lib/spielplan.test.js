@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest';
+import {
+	SPIELE,
+	TABELLE,
+	datumKurz,
+	naechstesSpiel,
+	spielWoche,
+	spielplan,
+	wochentagVon
+} from './spielplan.js';
+
+describe('OFV schedule data', () => {
+	it('has the ten listed games with unique OFV numbers in date order', () => {
+		expect(SPIELE).toHaveLength(10);
+		expect(new Set(SPIELE.map((s) => s.id)).size).toBe(10);
+		const daten = SPIELE.map((s) => s.datum);
+		expect([...daten].sort()).toEqual(daten);
+	});
+	it('keeps the ranking after nine games consistent', () => {
+		expect(TABELLE.siege + TABELLE.unentschieden + TABELLE.niederlagen).toBe(TABELLE.nachSpielen);
+		expect(TABELLE.siege * 3 + TABELLE.unentschieden).toBe(TABELLE.punkte);
+	});
+});
+
+describe('dates', () => {
+	it('names the weekday independent of the time zone', () => {
+		expect(wochentagVon('2027-01-12')).toBe('Dienstag');
+		expect(wochentagVon('2027-02-21')).toBe('Sonntag');
+		expect(wochentagVon('2027-04-03')).toBe('Samstag');
+		expect(datumKurz('2027-05-02')).toBe('02.05.2027');
+	});
+	it('counts the training week from the provisional start on 12 January 2027', () => {
+		expect(spielWoche('2027-01-11')).toBe(1); // Monday of the start week
+		expect(spielWoche('2027-01-12')).toBe(1);
+		expect(spielWoche('2027-01-10')).toBe(0); // before the start
+		expect(spielWoche('2027-02-21')).toBe(6); // training game
+		expect(spielWoche('2027-04-03')).toBe(12); // first league game
+		expect(spielWoche('2027-05-02')).toBe(16); // Sunday game
+	});
+	it('uses the real date, so another start moves the weeks', () => {
+		expect(spielWoche('2027-02-21', '2027-01-19')).toBe(5);
+	});
+});
+
+describe('next game and page data', () => {
+	it('finds the next game, including a game today, and none after the season', () => {
+		expect(naechstesSpiel('2026-12-19').id).toBe('711975');
+		expect(naechstesSpiel('2027-04-03').id).toBe('120126');
+		expect(naechstesSpiel('2027-04-04').id).toBe('120128');
+		expect(naechstesSpiel('2027-06-13')).toBeNull();
+	});
+	it('marks past games, the Sunday games and no current week before the start', () => {
+		const vorher = spielplan('2026-12-19');
+		expect(vorher.aktuelleWoche).toBeNull();
+		expect(vorher.spiele.filter((s) => s.sonntag).map((s) => s.datum)).toEqual([
+			'2027-02-21',
+			'2027-05-02'
+		]);
+		const mai = spielplan('2027-05-02');
+		expect(mai.aktuelleWoche).toBe(16);
+		expect(mai.naechstesId).toBe('120144');
+		expect(mai.spiele.find((s) => s.id === '120144').heute).toBe(true);
+		expect(mai.spiele.filter((s) => s.vorbei)).toHaveLength(5);
+	});
+});
