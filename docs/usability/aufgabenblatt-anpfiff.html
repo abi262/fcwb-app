@@ -1,0 +1,776 @@
+<!doctype html>
+<!-- Source of aufgabenblatt-anpfiff.pdf (one player) and, opened with #trainer, aufgabenblatt-anpfiff-trainer.pdf: print to A4 with background graphics. QR code: https://deploy-preview-49--fcwb-rueckrunde.netlify.app -->
+<html lang="de-CH">
+	<head>
+		<meta charset="utf-8" />
+		<title>Usability-Test Anpfiff-Vorschau – Aufgaben, Fragebogen und Protokolle</title>
+		<style>
+			.nw {
+				white-space: nowrap;
+			}
+			@page {
+				size: A4;
+				margin: 14mm 15mm;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font:
+					11pt/1.4 Arial,
+					Helvetica,
+					sans-serif;
+				color: #111;
+				print-color-adjust: exact;
+				-webkit-print-color-adjust: exact;
+			}
+			section + section {
+				break-before: page;
+			}
+			body:not(.nur-trainer) [data-nur='trainer'],
+			.nur-trainer [data-nur='spieler'] {
+				display: none;
+			}
+			header {
+				display: flex;
+				justify-content: space-between;
+				gap: 8mm;
+				align-items: flex-start;
+			}
+			h1 {
+				font-size: 19pt;
+				margin: 0;
+				color: #1f5ca8;
+			}
+			h2 {
+				font-size: 13pt;
+				margin: 5mm 0 2mm;
+				color: #1f5ca8;
+			}
+			p {
+				margin: 3mm 0;
+			}
+			.sub {
+				color: #555;
+				font-size: 9.5pt;
+				margin: 1mm 0 3mm;
+			}
+			.link {
+				color: #111;
+				font-size: 10pt;
+				overflow-wrap: anywhere;
+			}
+			.qr {
+				width: 34mm;
+				flex: none;
+			}
+			.code {
+				white-space: nowrap;
+				font-weight: bold;
+				margin: 2mm 0;
+			}
+			.box {
+				border: 1px solid #2f72c4;
+				background: #eaf2fc;
+				padding: 3mm 4mm;
+			}
+			.klein {
+				font-size: 9pt;
+			}
+			small {
+				display: block;
+				font-weight: normal;
+				font-size: 7.5pt;
+				line-height: 1.2;
+			}
+			table {
+				border-collapse: collapse;
+				width: 100%;
+			}
+			.aufgaben td {
+				border-bottom: 1px solid #bbb;
+				padding: 2.4mm 3mm;
+			}
+			.aufgaben th {
+				width: 11mm;
+				background: #2f72c4;
+				color: #fff;
+				border-bottom: 1px solid #fff;
+			}
+			.aufgaben th.bonus {
+				background: #666;
+			}
+			.frage th,
+			.frage td {
+				border: 1px solid #999;
+				padding: 2mm;
+				vertical-align: middle;
+			}
+			.frage th {
+				background: #eaf2fc;
+				font-size: 9.5pt;
+				vertical-align: top;
+			}
+			.frage .l {
+				text-align: left;
+			}
+			.frage .nr {
+				width: 9mm;
+				text-align: center;
+				font-weight: bold;
+			}
+			.frage .k {
+				width: 17mm;
+				text-align: center;
+			}
+			.k span {
+				display: inline-block;
+				width: 5mm;
+				height: 5mm;
+				border: 1.2px solid #333;
+				border-radius: 50%;
+				vertical-align: middle;
+			}
+			.sus td {
+				height: 17mm;
+			}
+			.nach td {
+				height: 27mm;
+				vertical-align: top;
+			}
+			.prot th,
+			.prot td {
+				border: 1px solid #999;
+				padding: 1.5mm 2mm;
+				text-align: left;
+				font-size: 9.5pt;
+			}
+			.prot th {
+				background: #eaf2fc;
+			}
+			.prot td {
+				height: 9.5mm;
+			}
+			.prot td:first-child {
+				width: 40mm;
+			}
+			.prot .s {
+				width: 25mm;
+			}
+			.prot .z {
+				width: 16mm;
+			}
+			.trainer .prot td {
+				height: 14mm;
+			}
+			.beob {
+				margin-top: 3mm;
+				font-size: 9pt;
+				padding: 2mm 3mm;
+			}
+			.beob p {
+				margin: 2mm 0 0;
+				display: flex;
+				gap: 2mm;
+			}
+			.linie {
+				flex: 1;
+				border-bottom: 1px solid #333;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				border: 1px solid #2f72c4;
+			}
+			.grid div {
+				height: 30mm;
+				padding: 1.5mm 2mm;
+				font-size: 9pt;
+				font-weight: bold;
+				border: 0.5px solid #2f72c4;
+			}
+			.trainer .grid div {
+				height: 44mm;
+			}
+			.g1 {
+				background: #ecfbf3;
+			}
+			.g2 {
+				background: #fdf1f1;
+			}
+			.g3 {
+				background: #fffbe6;
+			}
+			.g4 {
+				background: #f3f1fd;
+			}
+			.p h1 {
+				font-size: 16pt;
+			}
+			.p h2 {
+				margin: 3mm 0 1.5mm;
+			}
+			.p p.klein {
+				margin: 2mm 0;
+			}
+			.einv li {
+				margin: 1.5mm 0;
+			}
+			.unterschrift {
+				display: flex;
+				gap: 3mm;
+				margin-top: 11mm;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Consent form: same wording as Runde 2 (einverstaendnis.md) -->
+		<section class="einv">
+			<h1>Einverständniserklärung</h1>
+			<p class="sub">
+				Usability-Test «FCWB Rückrunde» (Anpfiff-Vorschau) · Modul Prototyping, ZHAW, HS 2026 ·
+				Durchgeführt von: Abilasan (Projektverantwortlicher)
+			</p>
+			<p>
+				Ich teste eine Web-App, mit der sich die Spieler der 2. Mannschaft des FCWB auf die
+				Rückrunde vorbereiten. Getestet wird die App, nicht du.
+			</p>
+			<p>
+				<b>Ablauf:</b> Du löst auf dem Handy einige kurze Aufgaben und sagst dabei laut, was du
+				denkst. Danach stelle ich ein paar Fragen und du füllst einen kurzen Fragebogen aus. Dauer:
+				ca. 25–30 Minuten.
+			</p>
+			<p>
+				<b>Was ich festhalte:</b> Notizen zu deinem Vorgehen, die benötigte Zeit,
+				Fragebogen-Antworten und einzelne Aussagen (Zitate). Bildschirm- oder Tonaufnahmen nur, wenn
+				du unten zustimmst.
+			</p>
+			<p><b>Was mit den Daten passiert:</b></p>
+			<ul>
+				<li>
+					Du wirst in allen Unterlagen nur mit einem Code (z. B. <b>T3</b>) geführt. Dein Name
+					erscheint nirgends im Projekt.
+				</li>
+				<li>
+					Die anonymisierten Resultate (Erfolg, Zeit, Fragebogen, Zitate ohne Namen) erscheinen in
+					der Projektdokumentation auf GitHub und in der Abgabe an der ZHAW.
+				</li>
+				<li>
+					Aufnahmen (falls erlaubt) nutze ich nur zur Auswertung und lösche sie nach der Bewertung
+					des Projekts; sie werden nicht veröffentlicht.
+				</li>
+				<li>
+					In der App bist du ein Beispielspieler. Du gibst keine persönlichen Daten ein, auch nicht
+					in der Spielerkarte.
+				</li>
+			</ul>
+			<p>
+				<b>Freiwilligkeit:</b> Die Teilnahme ist freiwillig. Du kannst jederzeit ohne Begründung
+				abbrechen. Dann werden deine Notizen auf Wunsch gelöscht.
+			</p>
+			<div class="box">
+				<p>
+					☐ Ich habe die Informationen gelesen und bin mit dem Test und der anonymisierten
+					Verwendung einverstanden.
+				</p>
+				<p>
+					☐ Ich bin einverstanden mit einer <b>Bildschirmaufnahme</b> (nur zur Auswertung). &nbsp;
+					<span class="nw">☐ nein</span>
+				</p>
+				<p>
+					☐ Ich bin einverstanden, dass meine Aussagen <b>wörtlich (ohne Namen)</b> zitiert werden.
+					&nbsp; <span class="nw">☐ nein</span>
+				</p>
+			</div>
+			<p class="unterschrift">Ort, Datum: <span class="linie"></span></p>
+			<p class="unterschrift">Unterschrift Testperson: <span class="linie"></span></p>
+			<p class="klein">Testperson-Code (füllt die Moderation aus): T ______</p>
+		</section>
+
+		<section data-nur="spieler">
+			<header>
+				<div>
+					<h1>Usability-Test: FCWB Rückrunde</h1>
+					<p class="sub">
+						Anpfiff-Vorschau · individuelle Vorbereitung der 2. Mannschaft · ZHAW Prototyping<br /><br /><span
+							class="link"
+							>App öffnen: <b>deploy-preview-49--fcwb-rueckrunde.netlify.app</b> (oder QR-Code
+							scannen)</span
+						>
+					</p>
+				</div>
+				<svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR-Code zur App">
+					<path
+						d="M0 0h7v1h-7zM9 0h1v1h-1zM15 0h7v1h-7zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM17 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h4v1h-4zM18 4h2v1h-2zM21 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h4v1h-4zM20 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM12 7h2v1h-2zM15 7h1v1h-1zM20 7h3v1h-3zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM22 8h4v1h-4zM27 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM4 9h2v1h-2zM9 9h1v1h-1zM15 9h2v1h-2zM19 9h8v1h-8zM30 9h3v1h-3zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h3v1h-3zM9 10h1v1h-1zM11 10h2v1h-2zM22 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM0 11h3v1h-3zM4 11h2v1h-2zM7 11h5v1h-5zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h3v1h-3zM24 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h1v1h-1zM16 12h2v1h-2zM22 12h2v1h-2zM25 12h1v1h-1zM27 12h3v1h-3zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h4v1h-4zM17 13h5v1h-5zM23 13h5v1h-5zM31 13h2v1h-2zM2 14h1v1h-1zM5 14h3v1h-3zM9 14h2v1h-2zM13 14h4v1h-4zM24 14h1v1h-1zM31 14h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM18 15h4v1h-4zM26 15h3v1h-3zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h5v1h-5zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM1 17h1v1h-1zM9 17h1v1h-1zM15 17h6v1h-6zM23 17h2v1h-2zM26 17h1v1h-1zM29 17h1v1h-1zM31 17h2v1h-2zM0 18h4v1h-4zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM25 18h1v1h-1zM28 18h2v1h-2zM31 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h3v1h-3zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM0 20h1v1h-1zM5 20h2v1h-2zM8 20h2v1h-2zM11 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM22 20h4v1h-4zM27 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h3v1h-3zM7 21h1v1h-1zM12 21h4v1h-4zM18 21h9v1h-9zM29 21h1v1h-1zM31 21h2v1h-2zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h5v1h-5zM13 22h3v1h-3zM17 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h3v1h-3zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM14 24h4v1h-4zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h2v1h-2zM16 25h2v1h-2zM19 25h6v1h-6zM28 25h3v1h-3zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h1v1h-1zM10 26h3v1h-3zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM14 27h2v1h-2zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h4v1h-4zM15 28h5v1h-5zM22 28h1v1h-1zM24 28h5v1h-5zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM12 29h3v1h-3zM16 29h6v1h-6zM23 29h3v1h-3zM27 29h6v1h-6zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM13 30h5v1h-5zM20 30h5v1h-5zM26 30h1v1h-1zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM12 31h2v1h-2zM15 31h1v1h-1zM18 31h2v1h-2zM21 31h2v1h-2zM26 31h2v1h-2zM29 31h2v1h-2zM0 32h7v1h-7zM8 32h1v1h-1zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h1v1h-1zM22 32h4v1h-4zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"
+					/>
+				</svg>
+			</header>
+			<div class="box">
+				<b>Ausgangslage</b><br />Du spielst in der 2. Mannschaft des FCWB und heisst in der App
+				<b>«Abilasan»</b>. Die Rückrunde läuft: Jede Woche gibt es kurze Übungen, einen Schwerpunkt
+				der Mannschaft, ein Wochenquiz und einen Rückblick. Für alles, was du festhältst, sammelst
+				du Saisonpunkte und schaltest Trikots frei.
+			</div>
+			<p class="klein">
+				<b>So läuft der Test:</b> Es gibt kein Richtig oder Falsch – getestet wird die App, nicht
+				du. Sag bitte laut, was du denkst, suchst und erwartest. Ich helfe nur, wenn du gar nicht
+				weiterkommst. Dauer mit dem Fragebogen danach: ca. 25–30 Minuten.
+			</p>
+			<h2>Deine Aufgaben</h2>
+			<table class="aufgaben">
+				<tr>
+					<th>1</th>
+					<td>
+						Was ist diese Woche der Schwerpunkt der Mannschaft, und was steht für dich als Nächstes
+						an?
+					</td>
+				</tr>
+				<tr>
+					<th>2</th>
+					<td>
+						Mach die nächste Übung mit Zeitmessung. Nach ein paar Sekunden klingelt das Telefon.
+						Danach machst du weiter, hörst aber früher auf: Du hast nur 10 Minuten trainiert. Halte
+						das fest.
+					</td>
+				</tr>
+				<tr>
+					<th>3</th>
+					<td>
+						Am <span class="nw">☐ Mittwoch</span> <span class="nw">☐ Freitag</span> warst du statt
+						der geplanten Übung zwei Stunden an einem privaten Turnier. Halte das fest.
+					</td>
+				</tr>
+				<tr>
+					<th>4</th>
+					<td>Eine Übung schaffst du diese Woche nicht. Halte das ehrlich fest.</td>
+				</tr>
+				<tr>
+					<th>5</th>
+					<td>Mach das Wochenquiz und den Rückblick dieser Woche.</td>
+				</tr>
+				<tr>
+					<th>6</th>
+					<td>
+						Wie viele Saisonpunkte hast du, und was fehlt bis zum nächsten Trikot? Zieh das beste
+						Trikot an, das du schon hast.
+					</td>
+				</tr>
+				<tr>
+					<th>7</th>
+					<td>Ergänze deine Spielerkarte. Du entscheidest selbst, was du angibst.</td>
+				</tr>
+				<tr>
+					<th>8</th>
+					<td>Wann ist das nächste Spiel? Und wo findest du eine Anleitung für die Hüftbrücke?</td>
+				</tr>
+			</table>
+			<h2>Zum Schluss</h2>
+			<p>
+				Wie ist dein Gesamteindruck? Was war unklar oder hat gestört? Was hat dir gefallen? Was hat
+				dir gefehlt? Würdest du so eine App in der Rückrunde nutzen?
+			</p>
+			<p class="klein">
+				Vorschau ohne Login, nur Beispieldaten. Dein Name erscheint nirgends. Aufnahmen nur, wenn du
+				vorher schriftlich zugestimmt hast. Danke fürs Mitmachen!
+			</p>
+		</section>
+
+		<section data-nur="trainer">
+			<header>
+				<div>
+					<h1>Usability-Test: FCWB Rückrunde (Trainer)</h1>
+					<p class="sub">
+						Anpfiff-Vorschau · individuelle Vorbereitung der 2. Mannschaft · ZHAW Prototyping<br /><br /><span
+							class="link"
+							>App öffnen: <b>deploy-preview-49--fcwb-rueckrunde.netlify.app</b> (oder QR-Code
+							scannen)</span
+						>
+					</p>
+				</div>
+				<svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR-Code zur App">
+					<path
+						d="M0 0h7v1h-7zM9 0h1v1h-1zM15 0h7v1h-7zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM17 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h4v1h-4zM18 4h2v1h-2zM21 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h4v1h-4zM20 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM12 7h2v1h-2zM15 7h1v1h-1zM20 7h3v1h-3zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM22 8h4v1h-4zM27 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM4 9h2v1h-2zM9 9h1v1h-1zM15 9h2v1h-2zM19 9h8v1h-8zM30 9h3v1h-3zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h3v1h-3zM9 10h1v1h-1zM11 10h2v1h-2zM22 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM0 11h3v1h-3zM4 11h2v1h-2zM7 11h5v1h-5zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h3v1h-3zM24 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h1v1h-1zM16 12h2v1h-2zM22 12h2v1h-2zM25 12h1v1h-1zM27 12h3v1h-3zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h4v1h-4zM17 13h5v1h-5zM23 13h5v1h-5zM31 13h2v1h-2zM2 14h1v1h-1zM5 14h3v1h-3zM9 14h2v1h-2zM13 14h4v1h-4zM24 14h1v1h-1zM31 14h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM18 15h4v1h-4zM26 15h3v1h-3zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h5v1h-5zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM1 17h1v1h-1zM9 17h1v1h-1zM15 17h6v1h-6zM23 17h2v1h-2zM26 17h1v1h-1zM29 17h1v1h-1zM31 17h2v1h-2zM0 18h4v1h-4zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM25 18h1v1h-1zM28 18h2v1h-2zM31 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h3v1h-3zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM0 20h1v1h-1zM5 20h2v1h-2zM8 20h2v1h-2zM11 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM22 20h4v1h-4zM27 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h3v1h-3zM7 21h1v1h-1zM12 21h4v1h-4zM18 21h9v1h-9zM29 21h1v1h-1zM31 21h2v1h-2zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h5v1h-5zM13 22h3v1h-3zM17 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h3v1h-3zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM14 24h4v1h-4zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h2v1h-2zM16 25h2v1h-2zM19 25h6v1h-6zM28 25h3v1h-3zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h1v1h-1zM10 26h3v1h-3zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM14 27h2v1h-2zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h4v1h-4zM15 28h5v1h-5zM22 28h1v1h-1zM24 28h5v1h-5zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM12 29h3v1h-3zM16 29h6v1h-6zM23 29h3v1h-3zM27 29h6v1h-6zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM13 30h5v1h-5zM20 30h5v1h-5zM26 30h1v1h-1zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM12 31h2v1h-2zM15 31h1v1h-1zM18 31h2v1h-2zM21 31h2v1h-2zM26 31h2v1h-2zM29 31h2v1h-2zM0 32h7v1h-7zM8 32h1v1h-1zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h1v1h-1zM22 32h4v1h-4zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"
+					/>
+				</svg>
+			</header>
+			<div class="box">
+				<b>Ausgangslage</b><br />Du bist der Trainer der 2. Mannschaft des FCWB. Für jede Woche der
+				Rückrunde legst du einen Schwerpunkt fest (4-3-3, Training am Dienstag und Donnerstag).
+				Deine Spieler sehen nur, was du freigegeben hast. Die App ist auf dem Handy im
+				Trainer-Bereich offen.
+			</div>
+			<p class="klein">
+				<b>So läuft der Test:</b> Es gibt kein Richtig oder Falsch – getestet wird die App, nicht
+				du. Sag bitte laut, was du denkst, suchst und erwartest. Ich helfe nur, wenn du gar nicht
+				weiterkommst. Dauer mit dem Fragebogen danach: ca. 20 Minuten.
+			</p>
+			<h2>Deine Aufgaben</h2>
+			<table class="aufgaben">
+				<tr>
+					<th>1</th>
+					<td>
+						Plane Woche 5: Ändere den Hinweis für die Spieler, aber gib die Woche noch nicht frei.
+					</td>
+				</tr>
+				<tr>
+					<th>2</th>
+					<td>Schau dir an, wie die Spieler Woche 5 sehen würden, und gib sie dann frei.</td>
+				</tr>
+				<tr>
+					<th class="bonus">+</th>
+					<td>
+						<i>Falls noch Zeit bleibt:</i> Ein Übungsvideo soll für die Spieler sichtbar werden.
+						Finde heraus, wo du das entscheidest und was die Spieler danach sehen.
+					</td>
+				</tr>
+			</table>
+			<h2>Zum Schluss</h2>
+			<p>
+				Wie ist dein Gesamteindruck? Was war unklar oder hat gestört? Passen die Wochenschwerpunkte
+				und der Trainingsstart am 12. Januar? Würdest du so eine App als Trainer nutzen?
+			</p>
+			<p class="klein">
+				Vorschau ohne Login, nur Beispieldaten. Dein Name erscheint nirgends. Aufnahmen nur, wenn du
+				vorher schriftlich zugestimmt hast. Danke fürs Mitmachen!
+			</p>
+		</section>
+
+		<section>
+			<header>
+				<div>
+					<h1>Fragebogen: Wie war die App?</h1>
+					<p class="sub">System Usability Scale (SUS) · Anpfiff-Vorschau</p>
+				</div>
+				<p class="code">Testperson: T____</p>
+			</header>
+			<p>
+				Kreuze bei jeder Aussage <b>ein</b> Feld an. Entscheide spontan. Mit «System» ist die App
+				gemeint. Wenn du unsicher bist, nimm die Mitte.
+			</p>
+			<table class="frage sus">
+				<tr>
+					<th></th>
+					<th class="l">Aussage</th>
+					<th>1<small>stimme überhaupt nicht zu</small></th>
+					<th>2</th>
+					<th>3</th>
+					<th>4</th>
+					<th>5<small>stimme voll zu</small></th>
+				</tr>
+				<tr>
+					<td class="nr">1</td>
+					<td>Ich denke, dass ich das System gerne häufig benutzen würde.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">2</td>
+					<td>Ich fand das System unnötig komplex.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">3</td>
+					<td>Ich fand das System einfach zu benutzen.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">4</td>
+					<td>
+						Ich glaube, ich würde die Hilfe einer technisch versierten Person benötigen, um das
+						System benutzen zu können.
+					</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">5</td>
+					<td>Ich fand, die verschiedenen Funktionen in diesem System waren gut integriert.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">6</td>
+					<td>Ich denke, das System enthielt zu viele Inkonsistenzen.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">7</td>
+					<td>
+						Ich kann mir vorstellen, dass die meisten Menschen den Umgang mit diesem System sehr
+						schnell lernen.
+					</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">8</td>
+					<td>Ich fand das System sehr umständlich zu nutzen.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">9</td>
+					<td>Ich fühlte mich bei der Benutzung des Systems sehr sicher.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+				<tr>
+					<td class="nr">10</td>
+					<td>Ich musste eine Menge lernen, bevor ich anfangen konnte, das System zu verwenden.</td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+					<td class="k"><span></span></td>
+				</tr>
+			</table>
+			<p class="klein">
+				Nach Brooke (1996), deutsche Fassung von Ruegenhagen und Rummel (SAP, 2013), gemeinfrei.
+			</p>
+		</section>
+
+		<section data-nur="spieler">
+			<header>
+				<div>
+					<h1>Nachbefragung (Testleiter fragt)</h1>
+					<p class="sub">Anpfiff-Vorschau · nur Spieler · Antworten stichwortartig notieren</p>
+				</div>
+				<p class="code">Testperson: T____</p>
+			</header>
+			<table class="frage nach">
+				<tr>
+					<td class="nr">1</td>
+					<td><b>Was war am klarsten, was am unklarsten?</b></td>
+				</tr>
+				<tr>
+					<td class="nr">2</td>
+					<td>
+						<b>Motivieren dich Saisonpunkte und Trikots, oder setzen sie dich unter Druck?</b>
+						Würdest du deswegen mehr trainieren, als geplant ist?
+					</td>
+				</tr>
+				<tr>
+					<td class="nr">3</td>
+					<td>
+						<b
+							>Ist es für dich in Ordnung, dass «Ausgelassen» Saisonpunkte gibt, aber nicht als
+							erledigt zählt?</b
+						>
+					</td>
+				</tr>
+				<tr>
+					<td class="nr">4</td>
+					<td>
+						<b>Wer sollte deine Einträge und deine Spielerkarte sehen dürfen?</b> nur du / der
+						Trainer / die Mannschaft
+					</td>
+				</tr>
+				<tr>
+					<td class="nr">5</td>
+					<td><b>Fehlt dir etwas, um die App in der Rückrunde wirklich zu benutzen?</b></td>
+				</tr>
+			</table>
+		</section>
+
+		<section data-nur="spieler" class="p">
+			<header>
+				<div>
+					<h1>Protokoll T____ (Testleiter)</h1>
+					<p class="sub">
+						Version: <b>Anpfiff-Vorschau (PR #49)</b> · Datum: ______ · Position: ____________ ·
+						Gerät/Browser: ____________________
+					</p>
+				</div>
+			</header>
+			<p class="klein">
+				<b>Vor dem Test:</b> ☐ Testdaten zurückgesetzt (Trainer-Bereich, ganz unten) &nbsp; ☐
+				Teamwoche 5 freigegeben (Trainer-Test oder selbst) &nbsp; ☐ neues privates Fenster,
+				«Abilasan» gewählt &nbsp; ☐ Einverständnis unterschrieben
+			</p>
+			<table class="prot">
+				<tr>
+					<th>Aufgabe</th>
+					<th class="s">Geschafft<small>ja / teilw. / nein</small></th>
+					<th class="s">Hilfe<small>nein / welche?</small></th>
+					<th class="z">Zeit<small>mm:ss</small></th>
+					<th>Beobachtung / Zitat</th>
+				</tr>
+				<tr>
+					<td>1 Schwerpunkt, Nächstes (A1)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>2 Timer, Pause, 10 Min. (A2)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>3 Privates Turnier (A3) <span class="nw">☐ Mi ☐ Fr</span></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>4 Ehrlich auslassen (A4)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>5 Quiz und Rückblick (A5)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>6 Kabine, Trikot (A6)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>7 Spielerkarte (A7)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>8 Spielplan, Übungen (A8)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+			</table>
+			<div class="box beob">
+				<b>Genau hinschauen</b>
+				<p>
+					A3 (Befund T2, Runde 2): «Andere Aktivität eintragen» ohne Hilfe gefunden? ja / nein ·
+					Zeit bis gefunden: ____:____
+				</p>
+				<p>
+					A4: Sagt die Person, ob «Ausgelassen» zählt? Wochenstand: ja / nein · Saisonpunkte: ja /
+					nein
+				</p>
+				<p>A5: Falsche Antwort gegeben? ja / nein · Erklärung gelesen? ja / nein</p>
+				<p>Navigation oben: sofort gefunden? ja / nein · gesucht unten? ja / nein</p>
+			</div>
+			<h2>Feedback Grid</h2>
+			<div class="grid">
+				<div class="g1">Was hat gut funktioniert? Was hat gefallen?</div>
+				<div class="g2">Was hat nicht/schlecht funktioniert? Was hat gestört?</div>
+				<div class="g3">Welche neuen Ideen, Anforderungen sind aufgekommen?</div>
+				<div class="g4">Was war unklar (Abfolge, Begriffe, Texte)? Welche Fragen kamen auf?</div>
+			</div>
+		</section>
+
+		<section data-nur="trainer" class="p trainer">
+			<header>
+				<div>
+					<h1>Protokoll Trainer (Testleiter)</h1>
+					<p class="sub">
+						Version: <b>Anpfiff-Vorschau (PR #49)</b> · Datum: ______ · Code: TR · Gerät/Browser:
+						____________________ · ohne Namen
+					</p>
+				</div>
+			</header>
+			<p class="klein">
+				<b>Vor dem Test:</b> ☐ Testdaten zurückgesetzt (Trainer-Bereich, ganz unten) &nbsp; ☐ neues
+				privates Fenster, Trainer-Bereich offen &nbsp; ☐ Einverständnis unterschrieben
+			</p>
+			<table class="prot">
+				<tr>
+					<th>Aufgabe</th>
+					<th class="s">Geschafft<small>ja / teilw. / nein</small></th>
+					<th class="s">Hilfe<small>nein / welche?</small></th>
+					<th class="z">Zeit<small>mm:ss</small></th>
+					<th>Beobachtung / Zitat</th>
+				</tr>
+				<tr>
+					<td>1 Woche bearbeiten, nicht freigeben (TR1)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>2 Vorschau und freigeben (TR2)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>+ Video-Freigabe (TR3)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+			</table>
+			<div class="box beob">
+				<b>Genau hinschauen und nachfragen</b>
+				<p>TR1: Versteht die Person, dass die Spieler den Entwurf noch nicht sehen? ja / nein</p>
+				<p>
+					TR3: Auf der Netlify-Vorschau fehlen die Videodateien («Video fehlt»). Nur den Weg zur
+					Freigabe beobachten.
+				</p>
+				<p>Passen Trainingsstart 12.01.2027 und Wochenschwerpunkte? <span class="linie"></span></p>
+				<p>Wer soll die Einträge der Spieler sehen dürfen? <span class="linie"></span></p>
+			</div>
+			<h2>Feedback Grid</h2>
+			<div class="grid">
+				<div class="g1">Was hat gut funktioniert? Was hat gefallen?</div>
+				<div class="g2">Was hat nicht/schlecht funktioniert? Was hat gestört?</div>
+				<div class="g3">Welche neuen Ideen, Anforderungen sind aufgekommen?</div>
+				<div class="g4">Was war unklar (Abfolge, Begriffe, Texte)? Welche Fragen kamen auf?</div>
+			</div>
+			<p class="klein">Danach SUS (Fragebogen).</p>
+		</section>
+		<script>
+			// #trainer in the address shows the pages for the trainer, otherwise the pages for one player
+			if (location.hash === '#trainer') document.body.className = 'nur-trainer';
+		</script>
+	</body>
+</html>
