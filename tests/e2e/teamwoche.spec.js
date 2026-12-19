@@ -65,8 +65,10 @@ test('a changed draft keeps the released version for players until the next rele
 	await page.goto('/trainer/woche/5');
 	await page.getByRole('button', { name: /Entwurf speichern/ }).click();
 	await page.getByRole('button', { name: 'Woche 5 freigeben' }).click();
+	await page.waitForURL(/meldung=freigegeben/);
 
 	await page.goto('/trainer/woche/5');
+	await page.waitForLoadState('networkidle'); // wait for hydration before typing
 	await page.getByRole('textbox', { name: /Schwerpunkt/ }).fill('Neuer Entwurf');
 	await page.getByRole('button', { name: /Entwurf speichern/ }).click();
 	await expect(page.getByText('Bis zur Freigabe sehen sie weiterhin')).toBeVisible();

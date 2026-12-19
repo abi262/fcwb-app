@@ -23,9 +23,10 @@ function begrenzt(minuten) {
 	return Math.min(Math.round(zahl), XP_MAX_PRO_AKTIVITAET);
 }
 
-// XP of one unit: planned duration if done, own duration if replaced, otherwise 0
+// XP of one unit: actual minutes from the timer (istDauer) or the planned duration if done,
+// own duration if replaced, otherwise 0
 export function xpFuerEinheit(einheit) {
-	if (einheit?.status === STATUS.ERLEDIGT) return begrenzt(einheit.dauer);
+	if (einheit?.status === STATUS.ERLEDIGT) return begrenzt(einheit.istDauer ?? einheit.dauer);
 	if (einheit?.status === STATUS.ERSETZT) return begrenzt(einheit.ersatz?.dauer);
 	return 0;
 }

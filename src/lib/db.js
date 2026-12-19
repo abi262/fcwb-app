@@ -370,7 +370,11 @@ async function updateEinheit(id, felder) {
 async function updateStatus(id, status) {
 	const objectId = toObjectId(id);
 	if (!objectId || !STATUS_WERTE.includes(status) || status === STATUS.ERSETZT) return false;
-	const entfernen = status === STATUS.ERLEDIGT ? { ersatz: '' } : { ersatz: '', feedback: '' };
+	// the actual minutes of the timer only belong to "erledigt via timer" (setzeErledigtMitDauer)
+	const entfernen =
+		status === STATUS.ERLEDIGT
+			? { ersatz: '', istDauer: '' }
+			: { ersatz: '', feedback: '', istDauer: '' };
 	try {
 		const result = await db
 			.collection('einheiten')
@@ -386,6 +390,29 @@ async function updateStatus(id, status) {
 	} catch (error) {
 		console.log(error.message);
 		return false;
+	}
+}
+
+// Unit trained with the timer (README 4.1.10): "erledigt" with the actual minutes.
+// Only an open unit: a second submit (double click, back button) does not change anything.
+// returns: "gespeichert", "vorhanden" (no longer open) or null (not found or error)
+async function setzeErledigtMitDauer(id, minuten) {
+	const objectId = toObjectId(id);
+	if (!objectId || !Number.isInteger(minuten)) return null;
+	try {
+		const result = await db.collection('einheiten').updateOne(
+			{ _id: objectId, status: STATUS.OFFEN },
+			{
+				$set: { status: STATUS.ERLEDIGT, istDauer: minuten, statusGeaendertAm: new Date() },
+				$unset: { ersatz: '', feedback: '' }
+			}
+		);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const einheit = await db.collection('einheiten').findOne({ _id: objectId });
+		return einheit ? 'vorhanden' : null;
+	} catch (error) {
+		console.log(error.message);
+		return null;
 	}
 }
 
@@ -489,6 +516,7 @@ export default {
 	createEinheit,
 	updateEinheit,
 	updateStatus,
+	setzeErledigtMitDauer,
 	setzeErsatz,
 	setzeFeedback,
 	setzePause,
