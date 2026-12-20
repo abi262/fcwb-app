@@ -113,6 +113,8 @@ body {
 }
 
 body {
+	/* At 200% text, system fonts can make a single German word wider than a card. */
+	overflow-wrap: anywhere;
 	font-family:
 		system-ui,
 		-apple-system,
@@ -137,7 +139,7 @@ h3 {
 	line-height: 1.25;
 	margin: 0;
 	hyphens: auto;
-	overflow-wrap: break-word;
+	overflow-wrap: anywhere;
 }
 
 /* Titles like the prototype: italic, condensed, capitals (the DOM text stays as written) */

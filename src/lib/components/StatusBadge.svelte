@@ -16,7 +16,8 @@
 		border-radius: 999px;
 		font-size: 0.85rem;
 		font-weight: 600;
-		white-space: nowrap;
+		max-width: 100%;
+		hyphens: auto;
 	}
 	.badge-offen {
 		background: var(--blau-hell);

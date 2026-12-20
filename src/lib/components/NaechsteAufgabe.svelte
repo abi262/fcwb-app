@@ -203,7 +203,7 @@
 	}
 	.termin-aendern {
 		flex: none;
-		white-space: nowrap;
+		max-width: 100%;
 		color: var(--akzent-text);
 		font-weight: 700;
 		text-decoration: underline;

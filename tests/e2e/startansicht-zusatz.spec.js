@@ -38,6 +38,10 @@ test('B1a: 200 % text, no horizontal overflow on the start page', async ({ page,
 	await startseite();
 	await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+	// The document can fit while a card silently clips its title.
+	for (const card of await page.locator('.einheit-karte').all()) {
+		expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+	}
 	const link = page.getByRole('link', { name: /^Einheit ansehen/ });
 	await link.scrollIntoViewIfNeeded();
 	await expect(link).toBeInViewport({ ratio: 1 });
