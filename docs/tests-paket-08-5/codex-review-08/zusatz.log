@@ -1,0 +1,37 @@
+
+> fcwb-app@0.1.0 test
+> vitest run src/lib/zusatz.test.js
+
+
+ RUN  v5.1.2 <Testkopie>
+
+ ❯ src/lib/zusatz.test.js (3 tests | 1 failed) 16ms
+   × Vorgeschlagene Regel: freiwillige Einheit verhindert keine Serie 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zusatz.test.js > Vorgeschlagene Regel: freiwillige Einheit verhindert keine Serie
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/zusatz.test.js:14:24
+     12| test('Vorgeschlagene Regel: freiwillige Einheit verhindert keine Serie…
+     13| const w=aktuelleWoche([{status:'erledigt',dauer:20},{status:'offen',fr…
+     14| expect(wocheZaehlt(w)).toBe(true);
+       |                        ^
+     15| });
+     16|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:12:25
+   Duration  382ms (transform 49%, import 29%, tests 15%, worker 7%)
+

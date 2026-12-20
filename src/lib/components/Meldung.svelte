@@ -104,7 +104,7 @@
 		background: var(--weiss);
 		border: 2px solid var(--blau);
 		border-radius: 8px;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 		font: inherit;
 		font-weight: 700;
 		cursor: pointer;

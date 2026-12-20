@@ -2,7 +2,7 @@ import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/
 import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
-import { schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
+import { planvorlagen, schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -102,9 +102,39 @@ async function updateSpieler(id, felder) {
 
 const setzeProfil = (id, profil) => updateSpieler(id, { profil });
 const setzePlan = (id, plan) => updateSpieler(id, { plan });
+// Player card (README 4.1.11): { zeit, antworten, typ, typSelbstGewaehlt, figur, siegel } + date
+const setzeSpielerkarte = (id, karte) =>
+	updateSpieler(id, { karte: { ...karte, gespeichertAm: new Date() } });
 // Equipped jersey in the Kabine (stable rank id "E" … "SSS"; the route checks that it is unlocked)
 // and the highest rank at that moment (to show a newly unlocked rank later)
 const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
+
+// Weekly quiz or review of one season week (Paket 07, README 4.1.8): saved once, never overwritten.
+// The filter only matches while this week has no entry yet, so a double click or two requests at the
+// same time give at most one entry (and the points are computed from the entries, never sent).
+// art: "quiz" | "rueckblick", nr: season week 1 … 12, antworten: validated choice ids
+// returns: "gespeichert", "vorhanden" (already done before) or null on error
+async function speichereWochenabschluss(id, art, nr, antworten) {
+	const objectId = toObjectId(id);
+	if (!objectId || !['quiz', 'rueckblick'].includes(art) || !Number.isInteger(nr)) return null;
+	const feld = `saison.${art}.${nr}`;
+	try {
+		const result = await db
+			.collection('spieler')
+			.updateOne(
+				{ _id: objectId, [feld]: { $exists: false } },
+				{ $set: { [feld]: { antworten, am: new Date() } } }
+			);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const vorhanden = await db
+			.collection('spieler')
+			.countDocuments({ _id: objectId, [feld]: { $exists: true } });
+		return vorhanden ? 'vorhanden' : null;
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
 
 //////////////////////////////////////////
 // Übungsbibliothek and plan templates (versioned in data/*.json, loaded by the seed)
@@ -121,10 +151,15 @@ async function getUebungen() {
 	}
 }
 
-// returns: array or null on database error
+// returns: array or null on database error.
+// Templates from the repo that the database does not have yet (e.g. the 12-week season templates of
+// Paket 08 before the next "npm run seed") are added read-only; existing templates are never changed,
+// so plans already assigned keep their template and history.
 async function getPlanvorlagen() {
 	try {
-		return (await db.collection('planvorlagen').find({}).toArray()).map(toPlain);
+		const ausDb = (await db.collection('planvorlagen').find({}).toArray()).map(toPlain);
+		const ids = new Set(ausDb.map((v) => v.id));
+		return [...ausDb, ...planvorlagen.filter((v) => !ids.has(v.id)).map((v) => structuredClone(v))];
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -143,6 +178,60 @@ async function getTeam() {
 	} catch (error) {
 		console.log(error.message);
 		return null;
+	}
+}
+
+// Team week (README 4.1.9): the trainer saves a draft, players only see the released version.
+// team.wochen = { "5": { entwurf: {...}, freigabe: {..., am} } }
+// returns: true if saved, otherwise false
+async function speichereTeamwocheEntwurf(nr, inhalt) {
+	if (!Number.isInteger(nr)) return false;
+	try {
+		const result = await db
+			.collection('team')
+			.updateOne(
+				{},
+				{ $set: { [`wochen.${nr}.entwurf`]: { ...inhalt, gespeichertAm: new Date() } } }
+			);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// Release the saved draft of a week in one atomic step (copies the draft, adds the date)
+// returns: true if released, false if there is no draft or on error
+async function gibTeamwocheFrei(nr) {
+	if (!Number.isInteger(nr)) return false;
+	const entwurf = `wochen.${nr}.entwurf`;
+	try {
+		const result = await db.collection('team').updateOne({ [entwurf]: { $exists: true } }, [
+			{
+				$set: {
+					[`wochen.${nr}.freigabe`]: { $mergeObjects: [`$${entwurf}`, { am: '$$NOW' }] }
+				}
+			}
+		]);
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
+	}
+}
+
+// Trainer releases or withdraws one exercise clip (README 4.1.7): team.videoFreigaben.<id> = true/false
+// id: checked by the route against the exercise list. returns: true if saved, otherwise false
+async function setzeVideoFreigabe(id, freigegeben) {
+	if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) return false;
+	try {
+		const result = await db
+			.collection('team')
+			.updateOne({}, { $set: { [`videoFreigaben.${id}`]: Boolean(freigegeben) } });
+		return result.matchedCount === 1;
+	} catch (error) {
+		console.log(error.message);
+		return false;
 	}
 }
 
@@ -304,7 +393,11 @@ async function updateEinheit(id, felder) {
 async function updateStatus(id, status) {
 	const objectId = toObjectId(id);
 	if (!objectId || !STATUS_WERTE.includes(status) || status === STATUS.ERSETZT) return false;
-	const entfernen = status === STATUS.ERLEDIGT ? { ersatz: '' } : { ersatz: '', feedback: '' };
+	// the actual minutes of the timer only belong to "erledigt via timer" (setzeErledigtMitDauer)
+	const entfernen =
+		status === STATUS.ERLEDIGT
+			? { ersatz: '', istDauer: '' }
+			: { ersatz: '', feedback: '', istDauer: '' };
 	try {
 		const result = await db
 			.collection('einheiten')
@@ -320,6 +413,29 @@ async function updateStatus(id, status) {
 	} catch (error) {
 		console.log(error.message);
 		return false;
+	}
+}
+
+// Unit trained with the timer (README 4.1.10): "erledigt" with the actual minutes.
+// Only an open unit: a second submit (double click, back button) does not change anything.
+// returns: "gespeichert", "vorhanden" (no longer open) or null (not found or error)
+async function setzeErledigtMitDauer(id, minuten) {
+	const objectId = toObjectId(id);
+	if (!objectId || !Number.isInteger(minuten)) return null;
+	try {
+		const result = await db.collection('einheiten').updateOne(
+			{ _id: objectId, status: STATUS.OFFEN },
+			{
+				$set: { status: STATUS.ERLEDIGT, istDauer: minuten, statusGeaendertAm: new Date() },
+				$unset: { ersatz: '', feedback: '' }
+			}
+		);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const einheit = await db.collection('einheiten').findOne({ _id: objectId });
+		return einheit ? 'vorhanden' : null;
+	} catch (error) {
+		console.log(error.message);
+		return null;
 	}
 }
 
@@ -408,10 +524,15 @@ export default {
 	getErsterSpielerId,
 	setzeProfil,
 	setzePlan,
+	setzeSpielerkarte,
 	setzeTrikot,
+	speichereWochenabschluss,
 	getUebungen,
 	getPlanvorlagen,
 	getTeam,
+	speichereTeamwocheEntwurf,
+	gibTeamwocheFrei,
+	setzeVideoFreigabe,
 	getEinheiten,
 	erzeugePlanEinheiten,
 	ersetzePlanEinheit,
@@ -420,6 +541,7 @@ export default {
 	createEinheit,
 	updateEinheit,
 	updateStatus,
+	setzeErledigtMitDauer,
 	setzeErsatz,
 	setzeFeedback,
 	setzePause,

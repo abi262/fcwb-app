@@ -1,0 +1,55 @@
+{
+	"version": 1,
+	"points": 10,
+	"requiredAnswers": 2,
+	"questions": [
+		{
+			"id": "plan",
+			"text": "Wie gut hat deine Wochenplanung in deinen Alltag gepasst?",
+			"options": [
+				{
+					"id": "well",
+					"text": "Gut"
+				},
+				{
+					"id": "some",
+					"text": "Teilweise"
+				},
+				{
+					"id": "little",
+					"text": "Kaum"
+				},
+				{
+					"id": "unknown",
+					"text": "Diese Woche schwer einzuschätzen"
+				}
+			]
+		},
+		{
+			"id": "next",
+			"text": "Was möchtest du nächste Woche ausprobieren?",
+			"options": [
+				{
+					"id": "keep",
+					"text": "Plan beibehalten"
+				},
+				{
+					"id": "reschedule",
+					"text": "Zeit oder Ort anpassen"
+				},
+				{
+					"id": "lighter",
+					"text": "Eine kürzere Variante prüfen"
+				},
+				{
+					"id": "rest",
+					"text": "Ruhe einplanen"
+				},
+				{
+					"id": "ask",
+					"text": "Eine Frage mit dem Trainer klären"
+				}
+			]
+		}
+	]
+}

@@ -44,7 +44,7 @@
 	.plan {
 		margin: 0 0 var(--abstand-2);
 		font-weight: 800;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.unten {
 		margin-top: var(--abstand-3);

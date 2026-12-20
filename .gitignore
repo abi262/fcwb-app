@@ -28,6 +28,12 @@ vite.config.ts.timestamp-*
 # Local logs
 *.log
 *-log.txt
+# except the cleaned test evidence of Paket 08.5 (no secrets, no local paths), linked in the docs
+!docs/tests-paket-08-5/**/*.log
+
+# Exercise clips and posters: local only until the trainer released them and their publication
+# in this public repository is cleared (decision E3, README 4.1.7)
+/static/videos/
 
 # Local editor settings (contain machine-specific paths)
 .vscode/

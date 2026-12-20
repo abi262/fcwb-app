@@ -1,8 +1,11 @@
 <script>
 	import '../app.css';
-	import { navigating } from '$app/state';
+	import { navigating, page } from '$app/state';
+	import HauptNavigation from '#lib/components/HauptNavigation.svelte';
 
-	let { children } = $props();
+	let { data, children } = $props();
+	// no navigation while choosing a player: the other pages need a selected player
+	let mitNavigation = $derived(!page.url.pathname.startsWith('/wer-bist-du'));
 </script>
 
 <!-- Loading state: thin bar at the top while the next page loads (only visible after 150 ms,
@@ -12,7 +15,12 @@
 	<div class="ladebalken" aria-hidden="true"></div>
 {/if}
 
-{@render children()}
+<div class="app" class:ohne-bewegung={data.ohneBewegung} class:mit-navigation={mitNavigation}>
+	{#if mitNavigation}
+		<HauptNavigation />
+	{/if}
+	{@render children()}
+</div>
 
 <style>
 	.ladebalken {
@@ -22,7 +30,7 @@
 		right: 0;
 		z-index: 10;
 		height: 4px;
-		background: var(--gelb);
+		background: var(--balken-verlauf);
 		transform-origin: left;
 		opacity: 0;
 		animation:

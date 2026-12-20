@@ -1,0 +1,250 @@
+{
+	"quelle": "Paket 08 (Co-Trainer-Entwurf, vorläufig): Wochen 1, 5, 11 und 12 neu, die übrigen acht wie Paket 06. Saison ab 18.01.2027. Der Trainer passt jede Woche an und gibt sie frei.",
+	"system": "4-3-3 · Ballbesitz und Pressing",
+	"wochen": [
+		{
+			"nr": 1,
+			"titel": "Wieder in den Rhythmus",
+			"schwerpunkt": "Im 4-3-3 vor der Annahme zwei Optionen finden",
+			"dienstag": [
+				"15 Min. Befinden abfragen, paarweise locker mit Ball bewegen, Richtungen und Tempo schrittweise wechseln.",
+				"20 Min. 4 gegen 2 in kleinen Feldern. Vor der Annahme über die Schulter schauen. Regelmässig wechseln.",
+				"25 Min. 5 gegen 5 plus zwei Neutrale. Über eine freie Seite aufbauen. Trinkpausen und Wechsel einplanen.",
+				"20 Min. Spiel auf breitem Feld. Vor jedem Neustart Breite und Tiefe herstellen. Kurze Blöcke mit Pausen.",
+				"10 Min. Locker auslaufen und pro Linie eine gute Anschlussaktion nennen."
+			],
+			"donnerstag": [
+				"15 Min. Aktivierung mit Ball, Gleichgewicht und kontrollierten Richtungswechseln.",
+				"20 Min. Torwart, Innenverteidiger und Sechser lösen sich gegen zwei Anläufer. Nach jedem Durchgang wechseln.",
+				"25 Min. Zwei Felder mit Zielzonen. Nach dem ersten Pass aus dem Druck sofort wieder anbieten.",
+				"20 Min. Freies Spiel in kurzen Blöcken. Nach Ballgewinn eine freie Seite finden. Belastung über Wechsel steuern.",
+				"10 Min. Auslaufen, Wochenziel besprechen und persönlichen Termin festlegen."
+			],
+			"beobachtung": "Bei fünf Aufbauten zählen, wie oft der Ballführende zwei freie Passwege hat.",
+			"belastung": "Leicht",
+			"modus": "Aufbau",
+			"privat": "Einen realistischen Termin wählen und locker einsteigen."
+		},
+		{
+			"nr": 2,
+			"titel": "Erste Linie lösen",
+			"schwerpunkt": "Aufbau mit Torwart",
+			"dienstag": [
+				"Abstoss über beide IV und den Sechser ohne Gegner. Torwart nach dem Pass erneut freispielen.",
+				"TW und 4 gegen 3 auf zwei Passtore. Verteidiger nach Balleroberung aufs Tor. Seiten tauschen.",
+				"Jeder Angriff beginnt beim TW. Ein Punkt für den kontrollierten Pass hinter die erste Pressinglinie."
+			],
+			"donnerstag": [
+				"Drei Spieler gegen einen Jäger. Rückpass löst sofortigen Winkelwechsel aus.",
+				"6 gegen 4 mit zwei Zielspielern. Ist der Sechser gedeckt, über Aussenverteidiger oder TW verlagern.",
+				"Gegner beginnt mit zwei Stürmern. Nach fünf Aufbauten auf drei umstellen."
+			],
+			"beobachtung": "Wie oft erreichen wir aus fünf Abstössen kontrolliert das Mittelfeld?",
+			"belastung": "Leicht",
+			"modus": "Aufbau",
+			"privat": "Die gewählte Variante wiederholen."
+		},
+		{
+			"nr": 3,
+			"titel": "Dritter Mann",
+			"schwerpunkt": "Mittelfeld verbinden",
+			"dienstag": [
+				"Passdreieck. A spielt B, B lässt auf C klatschen, A startet hinter die Linie. Beide Richtungen üben.",
+				"4 gegen 4 plus 3 Neutrale. Ein Punkt für ein Zuspiel über eine dritte Person in den nächsten Raum.",
+				"Zwischenlinienraum markieren. Ein Achter kommt kurz, der andere bleibt hinter dem Gegenspieler."
+			],
+			"donnerstag": [
+				"Sechser und zwei Achter drehen ihre Positionen. Die zentrale Absicherung muss bleiben.",
+				"5 gegen 5 mit je zwei Zielspielern. Rücklage und Tiefenpass suchen, bei geschlossenem Weg verlagern.",
+				"Bonus nur nach kontrollierter Annahme hinter der Mittelfeldlinie. Letzte Runde frei."
+			],
+			"beobachtung": "In fünf Szenen nachsehen, ob die Achter auf verschiedenen Höhen stehen.",
+			"belastung": "Mittel",
+			"modus": "Aufbau",
+			"privat": "Ersten Positionsschwerpunkt setzen."
+		},
+		{
+			"nr": 4,
+			"titel": "Breite schaffen",
+			"schwerpunkt": "Flügel und Aussenverteidiger",
+			"dienstag": [
+				"Aussenverteidiger, Achter und Flügel wechseln zwischen Hinterlaufen und Einrücken. Start erst bei Blickkontakt.",
+				"3 gegen 2 auf einer Seite. Flügel bindet den Gegner, Achter bleibt Rückpassoption. Flach ins Ziel spielen.",
+				"Zwei Aussenbahnen. Nach einer Verlagerung zählt ein kontrollierter Eintritt ins letzte Drittel doppelt."
+			],
+			"donnerstag": [
+				"Gegenüberliegender Aussenverteidiger rückt ein. Abstände bei einem simulierten Ballverlust prüfen.",
+				"6 gegen 6 mit zwei breiten Neutralen. Auf ein Signal den Angriff über die andere Seite fortsetzen.",
+				"Ein Flügel breit, der andere Richtung zweiter Pfosten. Rückraum bei Hereingabe besetzen."
+			],
+			"beobachtung": "Bei fünf Flügelangriffen Rückraum und Absicherung prüfen.",
+			"belastung": "Mittel",
+			"modus": "Aufbau",
+			"privat": "Am Positionsziel bleiben und kurz Rückmeldung geben."
+		},
+		{
+			"nr": 5,
+			"titel": "Testspiel vorbereiten",
+			"schwerpunkt": "Rückpass als gemeinsames Pressingsignal",
+			"dienstag": [
+				"15 Min. Aktivierung mit Ball und kurzen Passfolgen.",
+				"20 Min. In Linien den Bogenlauf der Spitze und das Nachrücken der Achter durchgehen.",
+				"25 Min. 6 gegen 6 mit Torhütern. Rückpass als Signal, bei fehlender Unterstützung gemeinsam ordnen.",
+				"20 Min. Spiel in kurzen Blöcken. Nach zwei Sequenzen Rollen wechseln, Erholungszeit einbauen.",
+				"10 Min. Auslaufen und Pressingsignal wiederholen."
+			],
+			"donnerstag": [
+				"15 Min. Lockeres Einspielen und Beweglichkeit.",
+				"20 Min. Aufbau gegen gelenktes Pressing durchspielen. Häufig unterbrechen und Rückfragen klären.",
+				"20 Min. In kleinen Gruppen die ersten Pässe nach Ballgewinn durchgehen.",
+				"20 Min. Standards und Absicherung bei eigenen Ecken. Lange Pausen zwischen den Szenen.",
+				"15 Min. Einsatzplanung für Sonntag, offene Fragen und Ausklang."
+			],
+			"beobachtung": "Im Testspiel fünf Rückpässe beobachten. Wann rücken Sturm und Mittelfeld zusammen nach?",
+			"belastung": "Reduziert",
+			"modus": "Spielwoche",
+			"privat": "Testspiel am Sonntag. Erholung als Standard, keine zusätzliche Pflicht."
+		},
+		{
+			"nr": 6,
+			"titel": "Entlasten",
+			"schwerpunkt": "Abstände und Standards",
+			"dienstag": [
+				"Im Gehen vier Linienbilder stellen. Abstand zum nächsten Mitspieler mit einem Pass prüfen.",
+				"5 gegen 2 mit freier Kontaktzahl. Kurze Durchgänge, Jäger häufig wechseln. Raum gross lassen.",
+				"Ein Durchgang Spiel, dann gemeinsamer Stopp. Aufbau und Rückzug erklären lassen."
+			],
+			"donnerstag": [
+				"Kurze Ecke und Rückpass zum Achter ohne Gegner einstudieren.",
+				"Zwei Gruppen pro Tor. Zuordnung für kurze Ecke, Zentrum, zweiten Pfosten und Rückraum klären.",
+				"Einwürfe und Ecken mit passivem Gegner. Abschliessend kurzer freier Block."
+			],
+			"beobachtung": "Kann jeder seine Aufgabe bei einer gegnerischen Ecke benennen?",
+			"belastung": "Leicht",
+			"modus": "Entlastung",
+			"privat": "Nach Einsatzzeit individuell planen. Bei Bedarf Pause."
+		},
+		{
+			"nr": 7,
+			"titel": "Nach Ballverlust",
+			"schwerpunkt": "Gegenpressing oder Rückzug",
+			"dienstag": [
+				"Drei Spieler bilden ein Dreieck. Ballwechsel auf Trainerzeichen. Nächster verzögert, zwei sichern innen.",
+				"4 gegen 4 plus 2 Anspieler. Nach Verlust nur bei Überzahl in Ballnähe gemeinsam zurückerobern.",
+				"Zwei Kontertore hinter dem Aufbau. Der Sechser schützt die direkte Linie dorthin."
+			],
+			"donnerstag": [
+				"Auf Zuruf «offen» oder «eng» zwischen Rückzug und Anlaufen wechseln. Abstände zuerst im Gehen.",
+				"6 gegen 6 plus 2. Bei Durchbruch des Gegners zuerst Passweg ins Zentrum schliessen.",
+				"Aaron spielt bei Unterbruch einen zweiten Ball erst ein, wenn der alte aus dem Spiel ist. Sicherung beobachten."
+			],
+			"beobachtung": "Fünf Ballverluste als Zugriff, Rückzug oder unklar markieren.",
+			"belastung": "Mittel",
+			"modus": "Aufbau",
+			"privat": "Eine passende Positionseinheit wählen."
+		},
+		{
+			"nr": 8,
+			"titel": "Schnell umschalten",
+			"schwerpunkt": "Erster Blick nach vorne",
+			"dienstag": [
+				"Drei Laufbahnen besetzen. Ballgewinner schaut zuerst tief, dann auf die sichere Seite.",
+				"3 gegen 2 auf ein Tor. Ein Verteidiger darf verzögert nachrücken. Abschluss oder sicherer Rückpass.",
+				"Nach Gewinn nur für kontrollierten Tiefenpass belohnen. Bei geschlossenem Weg darf das Team neu aufbauen."
+			],
+			"donnerstag": [
+				"Flügel startet diagonal, Stürmer bindet einen IV, Achter unterstützt hinter dem Ball.",
+				"5 gegen 4 nach Abfangpass. Punkt für einen freien Abschluss oder bewusst gesicherten Ballbesitz.",
+				"Abwechselnd aus hoher und tiefer Eroberung starten. Welcher erste Pass passt?"
+			],
+			"beobachtung": "Wie viele von fünf Gewinnen enden kontrolliert bei einem Mitspieler oder im Abschluss?",
+			"belastung": "Fordernd",
+			"modus": "Aufbau",
+			"privat": "Bei fordernder Teamwoche privat eine leichte Variante oder Pause wählen."
+		},
+		{
+			"nr": 9,
+			"titel": "Vor dem Tor",
+			"schwerpunkt": "Rückpass und Boxbesetzung",
+			"dienstag": [
+				"Flügel nimmt mit, Achter bleibt hinter der Aktion, Stürmer kreuzt. Wechsel nach jedem Durchgang.",
+				"Drei Angreifer gegen zwei Verteidiger und TW. Flacher Rückpass bei geschlossener Grundlinie.",
+				"Bonus für einen Abschluss nach Rücklage. Ballferner Flügel rückt ein, Sechser schützt die Mitte."
+			],
+			"donnerstag": [
+				"Zwei Hereingaben ohne Gegner durchgehen. Wer attackiert ersten und zweiten Pfosten?",
+				"6 gegen 5 im letzten Drittel. Nach Abwehraktion Konter durch eines von zwei Toren.",
+				"Ecken kurz und lang im Wechsel. Nach jedem Abschluss Position gegen den Konter prüfen."
+			],
+			"beobachtung": "Bei fünf Hereingaben zählen, wie oft Rückraum und zweiter Pfosten besetzt sind.",
+			"belastung": "Mittel",
+			"modus": "Aufbau",
+			"privat": "Die eigene Schwäche gezielt bearbeiten."
+		},
+		{
+			"nr": 10,
+			"titel": "Spiel führen",
+			"schwerpunkt": "Gegner und Spielstand lesen",
+			"dienstag": [
+				"Zwei Aufbaulösungen gegen zwei und drei Angreifer stellen. TW benennt die freie Seite.",
+				"8 gegen 8 bei fiktiver Führung. Nach Ballgewinn eine sichere Rückpassoption erhalten.",
+				"Drei Szenarien spielen. Remis, Führung, Rückstand. Vor jedem Block nennt der Captain die Priorität."
+			],
+			"donnerstag": [
+				"Wechsel vom 4-3-3 zum 4-1-4-1 ohne Ball ablaufen. Flügel schliessen die Mittelfeldlinie.",
+				"Gegner startet im 4-4-2. Sechser sucht den Raum neben der ersten Pressinglinie.",
+				"Bei Rückstand einen Achter höher schieben. Nur ein Aussenverteidiger gleichzeitig hoch."
+			],
+			"beobachtung": "Kann das Team bei jedem der drei Spielstände eine passende Entscheidung erklären?",
+			"belastung": "Mittel",
+			"modus": "Aufbau",
+			"privat": "Vertrauten Ablauf festigen und Termine prüfen."
+		},
+		{
+			"nr": 11,
+			"titel": "Auftakt in Eschlikon",
+			"schwerpunkt": "Beim Anlaufen die Mitte schliessen und Anschluss halten",
+			"dienstag": [
+				"15 Min. Befinden und Verfügbarkeit klären, dann mit Ball aktivieren.",
+				"20 Min. 4 gegen 2. Deckungsschatten zeigen, Rollen wechseln.",
+				"25 Min. 7 gegen 7 mit Zielzonen. Pass nach aussen lenken, ballnah nachschieben.",
+				"20 Min. 4-3-3 gegen Aufbau. Bei grossen Abständen gemeinsam zurückfallen. Unterbrüche zum Erholen nutzen.",
+				"10 Min. Locker auslaufen und die Zuständigkeiten benennen."
+			],
+			"donnerstag": [
+				"15 Min. Aktivierung und kurze Ballkontakte.",
+				"15 Min. Positionsgruppen wiederholen die ersten zwei Aktionen nach Ballgewinn.",
+				"20 Min. Mannschaft im 4-3-3 aufstellen. Zwei Startszenen im Gehtempo und danach kurz spielnah durchgehen.",
+				"20 Min. Defensive Standards, zweiter Ball und Übergabe der Gegenspieler.",
+				"20 Min. Pausen, Rollen und Treffpunkt für Samstag klären. Bei Bedarf früher schliessen."
+			],
+			"beobachtung": "Bei fünf gegnerischen Aufbauten festhalten, ob der Pass ins Zentrum blockiert war.",
+			"belastung": "Reduziert",
+			"modus": "Spielwoche",
+			"privat": "Samstag in Eschlikon. Frische priorisieren, Zusatztraining nur nach Absprache."
+		},
+		{
+			"nr": 12,
+			"titel": "Heimspiel gegen Pfyn",
+			"schwerpunkt": "Aus dem ersten Druck über den dritten Spieler lösen",
+			"dienstag": [
+				"15 Min. Rückmeldung zum Samstag, lockere Ballarbeit. Gruppen nach Einsatz und Befinden einteilen.",
+				"20 Min. Hohe Spielzeit: lockeres Passspiel. Kurze Spielzeit: kontrolliertes 4 gegen 2 mit Wechseln.",
+				"25 Min. Passdreiecke auf zwei Feldern. Über den dritten Spieler in eine freie Zone kommen, Tempo je Gruppe anpassen.",
+				"20 Min. Spielaufbau mit Torwart. Erholungsgruppe kann früher beenden oder als Anspieler mitwirken.",
+				"10 Min. Ausklang und kurze Rückmeldung pro Mannschaftsteil."
+			],
+			"donnerstag": [
+				"15 Min. Lockeres Aufwärmen mit Ball.",
+				"20 Min. Aufbau gegen zwei Anläufer. Sechser löst sich aus dem Deckungsschatten.",
+				"15 Min. Flügel und Aussenverteidiger stimmen Breite und Tiefenlauf ab.",
+				"20 Min. Ecken und Freistösse, erste und zweite Zuständigkeit durchgehen.",
+				"20 Min. Kurze Startszenen, Pausen und Rollenbesprechung für das Heimspiel. Bei Bedarf früher schliessen."
+			],
+			"beobachtung": "In fünf Aufbauten zählen, wie oft ein dritter Spieler nach dem ersten Pass erreichbar ist.",
+			"belastung": "Individuell nach Einsatzzeit",
+			"modus": "Spielwoche",
+			"privat": "Samstag gegen Pfyn. Vorwoche und Spielzeit berücksichtigen. Erholung als Standard."
+		}
+	]
+}

@@ -27,26 +27,31 @@
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
 		{/if}
-		<div class="titelzeile">
-			<h1>{titel}</h1>
-			{#if aktionHref}
-				<a class="aktion" href={aktionHref}>{aktionText}</a>
-			{/if}
-		</div>
-		{#if untertitel}
-			<p class="untertitel">{untertitel}</p>
+		<h1>{titel}</h1>
+		<!-- Paket 08.5 (P085-02): greeting and the trainer link share one line, so the header is lower
+		     and the next task starts higher; the link stays visible without scrolling (R1-1) -->
+		{#if untertitel || aktionHref}
+			<div class="unterzeile">
+				{#if untertitel}
+					<p class="untertitel">{untertitel}</p>
+				{/if}
+				{#if aktionHref}
+					<a class="aktion" href={aktionHref}>{aktionText}</a>
+				{/if}
+			</div>
 		{/if}
 	</div>
 </header>
 
 <style>
 	.app-header {
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
 		   white text below 4.5:1); the lightest spot is the FCWB blue itself (4.66:1) */
 		background:
-			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.08) 0 14px, transparent 14px 34px),
-			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 100%);
+			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.1) 0 14px, transparent 14px 34px),
+			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 78%);
+		border-bottom: 1px solid var(--rand-leicht);
 	}
 	.header-inhalt {
 		max-width: 520px;
@@ -54,7 +59,7 @@
 		padding: var(--abstand-3) var(--abstand-4) 1.1rem;
 	}
 	.ueberlappend .header-inhalt {
-		padding-bottom: 3.5rem;
+		padding-bottom: 3rem;
 	}
 	.marke {
 		display: flex;
@@ -76,7 +81,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		color: var(--weiss);
+		color: var(--auf-farbe);
 		font-weight: 700;
 		text-decoration: none;
 		margin-bottom: var(--abstand-1);
@@ -84,22 +89,26 @@
 	.zurueck:hover {
 		text-decoration: underline;
 	}
-	/* wraps below the title on very small phones */
-	.titelzeile {
+	/* greeting left, trainer link right; wraps on very small phones or with large text */
+	.unterzeile {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--abstand-1) var(--abstand-3);
+		margin-top: var(--abstand-1);
 	}
+	/* compact, but a full 44 px touch target */
 	.aktion {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
 		padding: 0 var(--abstand-3);
-		border: 2px solid var(--weiss);
-		border-radius: var(--radius);
-		color: var(--weiss);
+		border: 1px solid rgb(255 255 255 / 0.7);
+		border-radius: var(--radius-rund);
+		background: rgb(7 15 32 / 0.25);
+		color: var(--auf-farbe);
+		font-size: 0.9rem;
 		font-weight: 700;
 		text-decoration: none;
 	}
@@ -109,14 +118,18 @@
 	/* On the blue header the dark blue focus ring would be invisible: use white */
 	.aktion:focus-visible,
 	.zurueck:focus-visible {
-		outline-color: var(--weiss);
+		outline-color: var(--auf-farbe);
 	}
+	/* Title like the prototype (font from app.css): large italic capitals */
+	/* Paket 08.5: long German words are hyphenated at syllables («RICHTUNGS-WECHSEL») instead of
+	   being cut anywhere; the size shrinks a little on narrow phones */
 	h1 {
-		font-size: var(--schrift-gross);
-		font-weight: 850;
-		letter-spacing: -0.02em;
+		font-size: clamp(1.85rem, 9vw, 2.3rem);
+		text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+		hyphens: auto;
+		overflow-wrap: break-word;
 	}
 	.untertitel {
-		margin: var(--abstand-1) 0 0;
+		margin: 0;
 	}
 </style>

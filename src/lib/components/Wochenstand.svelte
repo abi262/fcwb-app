@@ -20,7 +20,7 @@
 	.leer {
 		margin: 0;
 		font-weight: 700;
-		color: var(--blau-tief);
+		color: var(--akzent-text);
 	}
 	.zahl {
 		margin: 0 0 var(--abstand-2);
@@ -35,7 +35,7 @@
 		font-weight: 900;
 		line-height: 1;
 		letter-spacing: -0.02em;
-		color: var(--blau-tief);
+		color: var(--akzent-text);
 	}
 	.balken {
 		height: 10px;
@@ -45,7 +45,7 @@
 	}
 	.fuellung {
 		height: 100%;
-		background: var(--gruen);
+		background: var(--gruen-flaeche);
 		border-radius: var(--radius-rund);
 		transition: width var(--dauer-mittel) ease;
 	}

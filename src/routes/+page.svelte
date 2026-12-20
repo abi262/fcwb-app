@@ -6,19 +6,20 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import LevelKarte from '#lib/components/LevelKarte.svelte';
 	import Belohnung from '#lib/components/Belohnung.svelte';
+	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
+	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
+	import NaechsteAufgabe from '#lib/components/NaechsteAufgabe.svelte';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
 
+	// Voluntary units (second unit, game weeks; Paket 08) are not part of the weekly target
+	let pflicht = $derived(data.einheiten.filter((e) => !e.freiwillig));
 	// "Ersetzt" (own activity) counts like "erledigt"; "ausgelassen" never counts
-	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
-	let keineOffen = $derived(
-		data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN)
-	);
+	let anzahlErledigt = $derived(pflicht.filter((e) => zaehltAlsErledigt(e.status)).length);
+	let keineOffen = $derived(pflicht.length > 0 && !pflicht.some((e) => e.status === STATUS.OFFEN));
 	// Praise only if everything was really done; skipped units do not count as done
-	let alleErledigt = $derived(
-		data.einheiten.length > 0 && anzahlErledigt === data.einheiten.length
-	);
+	let alleErledigt = $derived(pflicht.length > 0 && anzahlErledigt === pflicht.length);
 </script>
 
 <svelte:head>
@@ -36,8 +37,27 @@
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt ueberlappend">
+	<!-- Paket 08: the next task on the first screen; the confirmation message right below it -->
+	{#if data.naechste}
+		<NaechsteAufgabe
+			einheit={data.naechste}
+			position={data.position}
+			kabine={data.kabine}
+			heute={data.heute}
+			woche={data.teamwocheNr}
+		/>
+	{/if}
+	{#if data.meldung?.art === 'verschoben'}
+		<Meldung typ="erfolg" text={data.meldung.text} schliessenHref="/" />
+	{/if}
+
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
-		<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
+		<!-- only voluntary units (game week): the week hint instead of "0 von 0" -->
+		{#if pflicht.length > 0 || data.einheiten.length === 0}
+			<Wochenstand erledigt={anzahlErledigt} total={pflicht.length} />
+		{:else if data.plan?.hinweis}
+			<p class="wochen-hinweis">{data.plan.hinweis}</p>
+		{/if}
 		{#if data.belohnung}
 			<Belohnung belohnung={data.belohnung} />
 		{/if}
@@ -64,6 +84,19 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if data.plan?.luecken}
+			<!-- Paket 08: nothing in the library fits time, place and level: a clear choice, no dead end -->
+			<div class="karte luecke" role="status">
+				<p class="ohne-abstand">
+					<strong>Für deine Zeit pro Einheit passt diese Woche keine Übung aus dem Plan.</strong>
+				</p>
+				<p class="leise ohne-abstand">
+					Du kannst mehr Zeit in der Spielerkarte wählen, {data.team.trainer} um eine kürzere Übung bitten
+					oder einfach mit dem Team trainieren. Es entsteht kein Nachholdruck.
+				</p>
+				<a class="btn btn-sekundaer" href="/profil/karte">Zeit in der Spielerkarte ändern</a>
+			</div>
+		{/if}
 		{#if alleErledigt}
 			<p class="alles-erledigt">Stark! Du hast alle Einheiten dieser Woche erledigt.</p>
 		{:else if keineOffen}
@@ -74,7 +107,7 @@
 	<!-- Message directly below the list (learning from the mockup tests, Übung 10, round 1) -->
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.meldung}
+	{:else if data.meldung && data.meldung.art !== 'verschoben'}
 		<Meldung
 			typ={data.meldung.typ}
 			text={data.meldung.text}
@@ -87,7 +120,29 @@
 		/>
 	{/if}
 
+	{#if data.teamwoche}
+		<TeamwocheKarte
+			woche={data.teamwoche}
+			trainer={data.team.trainer}
+			system={data.system}
+			teamLink
+		/>
+	{:else if data.teamwocheNr}
+		<p class="karte leise teamwoche-offen">
+			Teamwoche {data.teamwocheNr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
+		</p>
+	{/if}
+
+	{#if data.wochenabschluss}
+		<Wochenabschluss woche={data.wochenabschluss} />
+	{/if}
+
 	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
+
+	{#if !data.spieler.karte}
+		<!-- Player card (README 4.1.11): optional, a quiet hint until it is saved -->
+		<a class="karte-hinweis" href="/profil/karte">Spielerkarte ergänzen (freiwillig, 2 Min.)</a>
+	{/if}
 
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
@@ -114,6 +169,29 @@
 		margin: 0.75rem 0 0;
 		color: var(--gruen);
 		font-weight: 600;
+	}
+	.luecke {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+	}
+	.ohne-abstand {
+		margin: 0;
+	}
+	.wochen-hinweis {
+		margin: 0.5rem 0 0;
+		color: var(--akzent-text);
+		font-weight: 600;
+	}
+	.karte-hinweis {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
+	}
+	.teamwoche-offen {
+		margin: 0;
 	}
 	.teamziel {
 		margin: 0;

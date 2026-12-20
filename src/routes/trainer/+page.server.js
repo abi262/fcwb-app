@@ -3,6 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { GELOESCHT_COOKIE, ZURUECKGESETZT_COOKIE } from '#lib/cookies.js';
 import { zaehltAlsErledigt } from '#lib/status.js';
+import { letzteWochen } from '#lib/tagebuch.js';
 import { DATEN_FEHLER, einheitenDerWoche, planDieserWoche } from '#lib/server/spieler.js';
 
 // Trainer overview: all players with their training plan (README 4.1.2) and the units
@@ -24,7 +25,9 @@ export async function load({ url, cookies }) {
 			position: spieler.profil?.position ?? null,
 			plan,
 			erledigt: einheiten.filter((e) => zaehltAlsErledigt(e.status)).length,
-			total: einheiten.length
+			total: einheiten.length,
+			// Paket 08: last 4 weeks, only status, number of units and minutes (no private texts)
+			wochen: letzteWochen(spieler, einheiten)
 		});
 	}
 
@@ -38,7 +41,8 @@ export async function load({ url, cookies }) {
 	if (zurueckgesetzt) cookies.delete(ZURUECKGESETZT_COOKIE, { path: '/trainer' });
 
 	return {
-		spieler: liste[0],
+		// only what the page shows: no profile, notes or review answers reach the browser (Paket 08)
+		spieler: { _id: liste[0]._id, name: liste[0].name },
 		einheiten: einheitenErster,
 		uebersicht,
 		meldung:

@@ -144,10 +144,104 @@ describe('einheitAusSlot', () => {
 });
 
 describe('vorlageVorschlagen', () => {
-	it('suggests the sprint plan for the focus "Antritt", otherwise the mixed plan', () => {
-		expect(vorlageVorschlagen(vorlagen, { fokus: 'antritt' }).id).toBe('antritt');
-		expect(vorlageVorschlagen(vorlagen, { fokus: 'ausdauer' }).id).toBe('gemischt');
-		expect(vorlageVorschlagen(vorlagen, null).id).toBe('gemischt');
+	it('suggests the 12-week season plan: sprint plan for "Antritt", otherwise the mixed plan', () => {
+		expect(vorlageVorschlagen(vorlagen, { fokus: 'antritt' }).id).toBe('saison-antritt');
+		expect(vorlageVorschlagen(vorlagen, { fokus: 'ausdauer' }).id).toBe('saison-gemischt');
+		expect(vorlageVorschlagen(vorlagen, null).id).toBe('saison-gemischt');
+		// without season templates (old database) the 10-week templates as before
+		const alt = vorlagen.filter((v) => !v.saisonplan);
+		expect(vorlageVorschlagen(alt, { fokus: 'antritt' }).id).toBe('antritt');
+	});
+});
+
+describe('season templates over 12 weeks (Paket 08)', () => {
+	const saison = vorlagen.find((v) => v.id === 'saison-gemischt');
+	const saisonAntritt = vorlagen.find((v) => v.id === 'saison-antritt');
+	const alleWochen = (v, p) =>
+		Array.from({ length: 12 }, (_, i) => planWoche(v, p, uebungen, i + 1));
+
+	it('covers weeks 1 to 12 without gaps, one unit plus one voluntary in normal weeks', () => {
+		for (const v of [saison, saisonAntritt]) {
+			for (const p of [profil(), profil({ position: 'torwart' }), profil({ orte: ['gym'] })]) {
+				alleWochen(v, p).forEach((woche, i) => {
+					const nr = i + 1;
+					expect(woche.length, `${v.id} W${nr}`).toBeGreaterThan(0);
+					// never the same exercise twice in a week
+					const ids = woche.filter((s) => s.uebung).map((s) => s.uebung.id);
+					expect(new Set(ids).size).toBe(ids.length);
+					const pflicht = woche.filter((s) => !s.freiwillig);
+					if ([5, 11, 12].includes(nr)) {
+						// game weeks: recovery as default, only a short voluntary unit
+						expect(pflicht).toHaveLength(0);
+						expect(woche.every((s) => s.dauer <= 15)).toBe(true);
+					} else {
+						expect(pflicht).toHaveLength(1);
+					}
+				});
+			}
+		}
+		expect(planWoche(saison, profil(), uebungen, 13)).toEqual([]);
+	});
+
+	it('fits time, place and level: 20 minutes at home', () => {
+		const p = profil({ orte: ['zuhause'], niveau: 'einstieg', zeit: 20 });
+		for (const woche of alleWochen(saison, p)) {
+			for (const s of woche.filter((s) => s.uebung)) {
+				expect(s.uebung.orte).toContain('zuhause');
+				expect(s.uebung.dauer).toBeLessThanOrEqual(20);
+				expect(s.uebung.niveau).toBe('einstieg');
+			}
+		}
+	});
+
+	it('fits a profile with pitch and gym, more time and a higher level differently', () => {
+		const zuhause = profil({ orte: ['zuhause'], niveau: 'einstieg', zeit: 20 });
+		const gym = profil({ orte: ['draussen', 'gym'], niveau: 'fit', zeit: 60 });
+		const a = alleWochen(saison, zuhause).flat();
+		const b = alleWochen(saison, gym).flat();
+		for (const s of b.filter((s) => s.uebung)) {
+			expect(s.uebung.orte.some((o) => ['draussen', 'gym'].includes(o))).toBe(true);
+			expect(s.uebung.dauer).toBeLessThanOrEqual(60);
+		}
+		expect(b.map((s) => s.uebung?.id)).not.toEqual(a.map((s) => s.uebung?.id));
+		// time and place of the unit are taken over into the player's unit
+		const [slot] = planWoche(saison, gym, uebungen, 1);
+		const einheit = einheitAusSlot(slot, gym, { spielerId: 'x', woche: '2027-W03' });
+		expect(einheit.material).toBeTruthy();
+		expect(['Draussen', 'Gym']).toContain(einheit.ort);
+	});
+
+	it('uses the position ideas first: goalkeeper gets the goalkeeper exercises', () => {
+		const tw = profil({ position: 'torwart', orte: ['zuhause', 'draussen'], niveau: 'mittel' });
+		const ids = alleWochen(saisonAntritt, tw)
+			.flat()
+			.map((s) => s.uebung?.id);
+		expect(ids).toContain('torwart-reaktion');
+	});
+
+	it('shows a gap instead of an unsuitable exercise when nothing fits the time', () => {
+		const kurz = uebungen.map((u) => ({ ...u, dauer: 30 }));
+		const [slot] = planWoche(saison, profil({ zeit: 20 }), kurz, 1);
+		expect(slot.uebung).toBeNull();
+		expect(slot.dauer).toBe(0);
+	});
+
+	it('does not change the exercises of plans with the old 10-week templates', () => {
+		const p = profil({ position: 'torwart', zeit: 20 });
+		const ohneNeues = profil({ position: 'torwart' });
+		for (let nr = 1; nr <= 10; nr++) {
+			expect(planWoche(gemischt, p, uebungen, nr).map((s) => s.uebung?.id)).toEqual(
+				planWoche(gemischt, ohneNeues, uebungen, nr).map((s) => s.uebung?.id)
+			);
+		}
+	});
+
+	it('marks the voluntary unit and adds the week hint of game weeks', () => {
+		const [slot] = planWoche(saison, profil(), uebungen, 5);
+		expect(slot.freiwillig).toBe(true);
+		const einheit = einheitAusSlot(slot, profil(), { spielerId: 'x', woche: '2027-W07' });
+		expect(einheit.freiwillig).toBe(true);
+		expect(einheit.hinweis).toMatch(/^Spielwoche: Erholung ist der Standard/);
 	});
 });
 

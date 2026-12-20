@@ -173,6 +173,8 @@
 									{#if s.name}
 										{s.name} · {s.dauer} Min.{#if s.extra}<span class="leise zusatz">
 												(ergänzt)
+											</span>{/if}{#if s.freiwillig}<span class="leise zusatz">
+												(freiwillig)
 											</span>{/if}
 									{:else}
 										Keine passende Übung für «{KATEGORIE_LABEL[s.kategorie]}». Bitte von Hand
@@ -286,8 +288,8 @@
 	.vorschlag {
 		align-self: flex-start;
 		padding: 0.1rem 0.5rem;
-		background: var(--gelb-hell);
-		border: 1px solid var(--gelb);
+		background: var(--blau-hell);
+		border: 1px solid var(--kante);
 		border-radius: 999px;
 		font-size: 0.8rem;
 		font-weight: 600;
@@ -337,8 +339,8 @@
 	}
 	.aktuell {
 		padding: 0.05rem 0.5rem;
-		background: var(--gelb-hell);
-		border: 1px solid var(--gelb);
+		background: var(--blau-hell);
+		border: 1px solid var(--kante);
 		border-radius: 999px;
 		font-size: 0.8rem;
 	}
@@ -367,8 +369,8 @@
 	}
 	.btn-gefahr {
 		width: 100%;
-		background: var(--rot);
+		background: var(--rot-knopf);
 		border-color: var(--rot);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 </style>

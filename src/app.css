@@ -1,26 +1,52 @@
-/* Global styles – mobile first, colours from the reference mockup (Übung 10) */
+/* Global styles – mobile first. Anpfiff preview: dark FCWB blue (Paket 06 design), since Paket 08
+   aligned with the clickable prototype Anpfiff.html: night-blue background with a light glow at the
+   top, cards with a soft gradient, ice-blue accent, italic condensed capitals for titles */
 
 /* Design tokens (README 4.1.3): colours, spacing, radii, shadows, type scale, motion.
-   Components use only these variables, so the look stays consistent. */
+   Components use only these variables, so the look stays consistent.
+   Dark scheme (README 4.1.12): the names stay, their role is fixed:
+   - "-hell" colours are tinted surfaces, the plain colour is the text or line on them
+   - --weiss is the card and field surface, --auf-farbe the text on coloured buttons and the header
+   - --akzent-text is the colour of links and accent text (light blue, readable on dark blue) */
 :root {
-	--blau: #2f74c0; /* FCWB blue: header and primary action */
-	--blau-dunkel: #245c99;
-	--blau-tief: #18447a; /* end of the header gradient */
-	--blau-hell: #e8f0fa;
-	--gelb: #f2c200; /* highlight: today's unit */
-	--gelb-hell: #fff8db;
-	--gruen: #2e7d32; /* status "erledigt" */
-	--gruen-hell: #e7f4e8;
-	--grau-status: #5f6670; /* status "ausgelassen" */
-	--grau-status-hell: #eceef1;
-	--rot: #b3261e; /* errors */
-	--rot-hell: #fdecea;
-	--text: #1f2328;
-	--text-leise: #555d66;
-	--rand: #d8dde3;
-	--rand-leicht: #e6eaef;
-	--hintergrund: #f4f6f9;
-	--weiss: #ffffff;
+	color-scheme: dark; /* native controls (select, number field, scrollbars) in dark */
+	--blau: #1a56dc; /* FCWB blue: header and primary action (white text 6.2:1) */
+	--blau-dunkel: #1347b8; /* surfaces only (hover, gradients) */
+	--blau-tief: #0c2250; /* end of the header gradient */
+	--blau-hell: #123261; /* selected option, info surface, chips */
+	--akzent-text: #8fe3ff; /* links and accent text ("ice" of the prototype, a bit softer) */
+	--eis: #6bebff; /* highlights: progress bars, active tab, small labels */
+	/* Paket 08.5: yellow only for real warnings, gold only for rare rewards (badges, a new jersey);
+	   the next task and other highlights use ice blue (--kante) */
+	--gelb: #f2c200; /* warnings; gold edge of rare rewards */
+	--gelb-hell: #3a3113; /* surface of real warnings only */
+	--gold-flaeche: rgb(242 194 0 / 0.07); /* rare reward: a trace of gold on night blue, no brown */
+	--auf-gelb: #1a1a1a; /* text on yellow */
+	--gruen: #7fd99a; /* status "erledigt": text and lines */
+	--gruen-hell: #143a26;
+	--gruen-flaeche: #2e7d32; /* green surface with white text or icon */
+	--grau-status: #b8c2cf; /* status "ausgelassen" */
+	--grau-status-hell: #27344b;
+	--rot: #ff9a90; /* errors: text and lines */
+	--rot-hell: #481c1c;
+	--rot-knopf: #b3261e; /* red button with white text */
+	--text: #f4f8ff;
+	--text-leise: #aec1db;
+	--rand: #385276;
+	--rand-leicht: #263955;
+	/* Paket 08.5 (design draft of the project owner, ARDOR XI as inspiration): night blue, surface,
+	   focus gradient, a fine ice-blue edge for the one highlighted card */
+	--hintergrund: #070f20;
+	--flaeche: #112544;
+	--fokus-verlauf: #123967;
+	--kante: #48d9ff;
+	--weiss: #112544; /* surface of cards and fields */
+	--karte-verlauf: linear-gradient(140deg, #112544, #0a1830);
+	--karte-akzent: linear-gradient(120deg, #0e305c, #0b1831);
+	--knopf-verlauf: linear-gradient(114deg, #154ad9, #0b5fd6);
+	--balken-verlauf: linear-gradient(90deg, #2366ff, #42ebff);
+	--titel-schrift: italic 900 1em/1.05 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+	--auf-farbe: #ffffff;
 
 	/* spacing scale (4 px steps) */
 	--abstand-1: 0.25rem;
@@ -36,8 +62,8 @@
 	--radius-rund: 999px;
 
 	/* shadows: cards lie on the page, highlighted cards a bit higher */
-	--schatten: 0 1px 2px rgba(20, 40, 70, 0.06), 0 6px 18px rgba(20, 40, 70, 0.09);
-	--schatten-hoch: 0 2px 4px rgba(20, 40, 70, 0.08), 0 12px 28px rgba(20, 40, 70, 0.14);
+	--schatten: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+	--schatten-hoch: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
 
 	/* type scale */
 	--schrift-klein: 0.85rem;
@@ -52,6 +78,28 @@
 	/* Free space at the bottom: Netlify shows a fixed "Powered by Netlify" badge (64 px high,
 	   bottom right) to all visitors on the free plan; it must not cover buttons or links */
 	--platz-unten: 64px;
+	/* height of the main navigation: on the phone it is fixed at the bottom (see below) */
+	--nav-hoehe: 3.5rem;
+	--nav-unten: 0px;
+	/* room for the iPhone home indicator below the last fixed bar */
+	--sicher-unten: env(safe-area-inset-bottom, 0px);
+}
+
+/* Phone with the main navigation at the bottom (README 4.1.12): content and the sticky action bar
+   of a unit end above the bar, the bar itself leaves room for the iPhone home indicator.
+   The Netlify badge or drawer is only shown to logged-in team members (checked on 20.12.2026: the
+   HTML for visitors contains no Netlify script), so here the bar takes the place of --platz-unten. */
+@media (max-width: 767px) {
+	/* Paket 08.5 (B1a): when the keyboard moves the focus, the browser scrolls the element above the
+	   fixed bottom navigation instead of behind it */
+	html:has(.mit-navigation) {
+		scroll-padding-bottom: calc(var(--nav-hoehe) + env(safe-area-inset-bottom) + 0.5rem);
+	}
+	.mit-navigation {
+		--nav-unten: calc(var(--nav-hoehe) + env(safe-area-inset-bottom));
+		--platz-unten: 0px;
+		--sicher-unten: 0px;
+	}
 }
 
 * {
@@ -65,6 +113,8 @@ body {
 }
 
 body {
+	/* At 200% text, system fonts can make a single German word wider than a card. */
+	overflow-wrap: anywhere;
 	font-family:
 		system-ui,
 		-apple-system,
@@ -75,29 +125,52 @@ body {
 	font-size: 1rem;
 	line-height: 1.5;
 	color: var(--text);
-	background: var(--hintergrund);
+	background:
+		radial-gradient(ellipse at 76% -20%, #133365, transparent 58%) no-repeat,
+		var(--hintergrund);
+	min-height: 100dvh;
 }
 
+/* Paket 08.5: long German words in titles are hyphenated at syllables (lang="de-CH") instead of
+   running out of the card with large text settings */
 h1,
 h2,
 h3 {
 	line-height: 1.25;
 	margin: 0;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
+/* Titles like the prototype: italic, condensed, capitals (the DOM text stays as written) */
+h1,
+h2 {
+	font: var(--titel-schrift);
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
+}
+
+h1 {
+	font-size: 2.2rem;
 }
 
 h2 {
-	font-size: var(--schrift-titel);
-	font-weight: 800;
+	font-size: 1.45rem;
 	margin-bottom: var(--abstand-2);
 }
 
+h3 {
+	font-size: var(--schrift-titel);
+	font-weight: 800;
+}
+
 a {
-	color: var(--blau-dunkel);
+	color: var(--akzent-text);
 }
 
 :focus-visible {
-	/* dark blue on light background: contrast > 3:1 (yellow had only 1.55:1) */
-	outline: 3px solid var(--blau-dunkel);
+	/* light blue on the dark background: contrast > 3:1 */
+	outline: 3px solid var(--akzent-text);
 	outline-offset: 2px;
 }
 
@@ -105,7 +178,7 @@ a {
 .inhalt {
 	max-width: 520px;
 	margin: 0 auto;
-	padding: var(--abstand-4) var(--abstand-4) calc(2.5rem + var(--platz-unten));
+	padding: var(--abstand-4) var(--abstand-4) calc(2.5rem + var(--platz-unten) + var(--nav-unten));
 	display: flex;
 	flex-direction: column;
 	gap: var(--abstand-4);
@@ -120,20 +193,59 @@ a {
 
 /* Cards */
 .karte {
-	background: var(--weiss);
+	background: var(--karte-verlauf);
 	border: 1px solid var(--rand-leicht);
 	border-radius: var(--radius-gross);
 	padding: var(--abstand-4);
 	box-shadow: var(--schatten);
 }
 
+/* highlighted card (next task, own position) */
+.karte-akzent {
+	background: var(--karte-akzent);
+	border-color: #2262ad;
+}
+
 .label-klein {
-	font-size: 0.75rem;
+	font-size: 0.72rem;
 	font-weight: 800;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color: var(--text-leise);
+	letter-spacing: 0.12em;
+	color: var(--eis);
 	margin: 0 0 0.25rem;
+}
+
+/* small tag, e.g. "Spielwoche" or "Vorschlag" */
+.chip {
+	display: inline-block;
+	padding: 0.3rem 0.6rem;
+	border-radius: 6px;
+	background: var(--blau-hell);
+	color: var(--eis);
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* thin progress bar: <div class="balken"><i style="width: 40%"></i></div> */
+.balken {
+	height: 6px;
+	background: #253854;
+	border-radius: 20px;
+	overflow: hidden;
+}
+.balken i {
+	display: block;
+	height: 100%;
+	background: var(--balken-verlauf);
+}
+
+/* large number, e.g. points or minutes */
+.zahl-gross {
+	font: var(--titel-schrift);
+	font-size: 2.1rem;
+	color: var(--auf-farbe);
 }
 
 /* Buttons: large touch targets */
@@ -161,7 +273,7 @@ a {
 	}
 }
 
-/* Respect "reduce motion": no animations or transitions at all */
+/* Respect "reduce motion" of the system, or the switch on the page "Mehr" (class on the app root) */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -171,24 +283,37 @@ a {
 		transition-duration: 0.01ms !important;
 	}
 }
-
-.btn-primaer {
-	background: var(--blau);
-	color: var(--weiss);
+.ohne-bewegung *,
+.ohne-bewegung *::before,
+.ohne-bewegung *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
 }
 
-.btn-primaer:hover {
-	background: var(--blau-dunkel);
-	border-color: var(--blau-dunkel);
+.btn-primaer {
+	background: var(--knopf-verlauf);
+	border-color: #457bff;
+	color: var(--auf-farbe);
+	box-shadow: 0 6px 26px rgb(0 93 255 / 0.13);
+}
+
+/* Paket 08.5: hover only on devices with a mouse; on phones a tapped button kept the hover look
+   (dark surface with ice edge) and looked "pressed" or disabled */
+@media (hover: hover) {
+	.btn-primaer:hover {
+		background: linear-gradient(114deg, #1d58f0, #1170ea);
+		border-color: var(--eis);
+	}
+	.btn-sekundaer:hover {
+		background: var(--blau-hell);
+	}
 }
 
 .btn-sekundaer {
-	background: var(--weiss);
-	color: var(--blau-dunkel);
-}
-
-.btn-sekundaer:hover {
-	background: var(--blau-hell);
+	background: #132644;
+	border: 1px solid #304869;
+	color: var(--akzent-text);
 }
 
 .aktionen {

@@ -9,6 +9,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 | Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen           |
 | Claude                                                                   | Übungen 8–10               | Ideen vergleichen, Texte überarbeiten, Flowchart |
 | Figma                                                                    | Übung 10                   | Mockup, **ohne** KI-Funktionen                   |
+| Codex (OpenAI), Modell nicht im Bericht angegeben                        | Paket 08.5, 20.12.2026     | Technische Review von `ab0d22b` (Belege)         |
+| Claude Code (Desktop-App), Modell Claude Opus 5.5                        | ab 04.12.2026              | Umsetzung, Tests, Doku-Entwürfe                  |
 
 ## Logbuch
 
@@ -308,6 +310,138 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
     (README 4.1.5).
 - **Gute Situation:** Im Browser-Test fiel auf, dass «Neu freigeschaltet» auch nach einer bewusst tieferen Trikotwahl erschien. Der
   Agent speichert seither den Rang beim Anlegen und zeigt den Hinweis nur nach einem echten Aufstieg.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 19.12.2026 – OFV-Spielplan und Übungsbibliothek (README 4.1.6 und 4.1.7, Issues #41 und #42)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Termine, Tabellenstand und Übungsliste aus meinem Paket 06.
+- **Mein Auftrag:** Den offiziellen Spielplan mit Spielwoche und Tabellenstand und eine Übungsbibliothek mit optionalen Videos
+  einbauen; Spielplan und Trainingsfreigabe getrennt halten; Videos nur nach Freigabe und wenn die Datei da ist.
+- **Was die KI gemacht hat:** Termine und Regeln als reine Funktionen mit Unit-Tests, zwei getrennte Vorschau-Seiten und E2E-Tests.
+  Statt die Videodateien beim Bauen zu suchen, prüft die Seite auf dem Server, ob die Datei erreichbar ist; so funktioniert es auch
+  auf Netlify.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 19.12.2026 – Anpfiff-Vorschau nach Paket 06/07 (README 4.1.8–4.1.13, Arbeitspakete P1–P7)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Vorlagen aus meinen Paketen 06 und 07 (Entwurf
+  «Anpfiff», Regeln für Saisonpunkte, Quiz und Rückblick, Trainingsvideos).
+- **Mein Auftrag:** Die App zur vollständigen «Anpfiff»-App ausbauen, auf einem eigenen Branch, ohne die Version von Runde 2
+  zu verändern. Zuerst einen Plan zeigen. Nur gegen die Testdatenbank arbeiten, nichts pushen, kein Deploy, keine neuen
+  Abhängigkeiten. Testergebnisse, eigene Browserprüfungen und Usability-Ergebnisse getrennt halten.
+- **Was die KI gemacht hat:**
+  - einen Plan mit sieben Arbeitspaketen und sechs offenen Entscheiden (E1–E6) vorgelegt; nach der Freigabe umgesetzt:
+    - P1–P2 Saisonpunkte, Quiz und Rückblick (4.1.8);
+    - P3 Teamwoche mit Vorschau und Freigabe (4.1.9);
+    - P4 Timer (4.1.10);
+    - P5 Spielerkarte (4.1.11);
+    - P6 dunkles Design, «Mehr» und Video-Freigaben (4.1.12);
+    - P7 Pilotzugänge auf einem eigenen Branch (4.1.13);
+  - pro Paket Unit- und E2E-Tests geschrieben, vor jedem Commit format, lint, check und test laufen lassen;
+  - die sechs Videodateien nur lokal abgelegt (in `.gitignore`), alle Clips als Entwurf belassen;
+  - zwei eigene Browserprüfungen bei 360 px gemacht und festgehalten
+    ([browserpruefungen-anpfiff.md](browserpruefungen-anpfiff.md)), Screenshots erstellt, das
+    [Aufgabenblatt](aufgabenblatt-anpfiff.md) und den [Bericht](anpfiff-bericht.md) mit offenen Entscheiden geschrieben.
+- **Gute Situation:** Ein neuer automatischer Test prüft alle Seiten bei 360 px auf Kontrast und Querscroll. So war
+  sichergestellt, dass das dunkle Design überall lesbar bleibt, nicht nur auf den Seiten mit Screenshot.
+- **Schwierige Situation:** Im ersten Gesamtlauf scheiterten drei Tests auf dem iPhone-Profil. Ursache war das Timing:
+  Eingaben vor dem Laden der Seite gingen verloren, und Absendungen wurden abgebrochen. Der Agent hat die Tests angepasst
+  (warten, bis die Seite bereit ist), nicht die App.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 20.12.2026 – Aaron-Update: Saisonstart, Punkteregel, Clips und Navigation unten (README 4.1.6–4.1.12)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage sind meine Dateien im Ordner
+  `07-App-Entwurf/Aaron-Update` (Entscheide aus dem Trainergespräch, Auftrag, Folgetest-Blatt).
+- **Mein Auftrag:** Aarons neuere Entscheide in der Anpfiff-Vorschau umsetzen: Saisonstart 18.01.2027, «Ausgelassen» ohne
+  Statuspunkte und ohne Abzug, Traineransicht, drei Clips, Handyansicht bei 360 px; Navigation am Handy unten; Selbsttest nur
+  als Vorschlag; README, KI-Log und Aufgabenblatt nachführen. Zuerst Plan zeigen, nur Testdatenbank, kein Push.
+- **Was die KI gemacht hat:**
+  - Kalender auf den Start 18.01.2027 umgestellt (Spiele neu in Woche 5, 11 und 12) und die Spiele in den Teamwochen des
+    Trainers angezeigt, Woche 11 und 12 als Spielwochen markiert;
+  - die Punkteregel geändert: «Ausgelassen» 0 Statuspunkte, nie Abzug; die Fälle «nur ausgelassen», «erledigt und andere
+    Einheit ausgelassen», «ausgelassen mit Quiz und Rückblick» und «Pause» als Unit-Tests, zwei davon auch als E2E-Test;
+    geprüft, dass keine bestehenden Punkte rückwirkend sinken (der gespeicherte Verlauf enthält keine ausgelassenen Wochen);
+  - die drei Clips als fachlich freigegeben eingetragen, mit Test für Vorschaubild und Textanleitung ohne Datei;
+  - die Hauptnavigation am Handy fest unten angeordnet, mit Platz für den Home-Indikator, und einen Test geschrieben, dass sie
+    die drei Aktionen der Einheit, den Timer und das Seitenende nicht überdeckt;
+  - geprüft, dass die Netlify-Vorschau für Besucher ohne Login keinen Netlify-Hinweis enthält;
+  - Wappen-Zustimmung und Clip-Freigabe so dokumentiert, wie ich sie berichtet habe; offene Entscheide getrennt aufgeführt.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 20.12.2026 – Paket 08: Anpfiff-Fertigstellung (README 4.1.13)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage sind meine Dateien im Ordner
+  `08-Anpfiff-Fertigstellung` (Auftrag, Entscheide, Abnahme, Teamwochen-Entwurf, `Referenz/Anpfiff.html`).
+- **Mein Auftrag:** Die App an den klickbaren Prototyp angleichen, wo es fachlich passt (Pakete A–H), nur Testdatenbank,
+  kein Push, kein Deployment, kein Start des Nutzertests. Zuerst Plan zeigen.
+- **Was die KI gemacht hat:**
+  - A: Gestaltung (Nachtblau, Verläufe, kursive Titel, Navigation unten mit Icons);
+  - B: Saisonpläne über 12 Wochen mit Phasen, Pflicht- und freiwilliger Einheit, Positionsideen, Zeit pro Einheit; Teamwochen
+    1, 5, 11, 12 als Vorschläge, die der Trainer übernehmen kann (keine automatische Freigabe), Warnungen in der Übersicht;
+  - C: Karte «Nächste Aufgabe» mit Terminwahl, «Ersetzt · Privates Turnier · 35 Min.» in der Übersicht, Clips in der
+    Einheit, Feedback «Leicht / Passend / Zu schwer»;
+  - D: Team-Seite mit 4-3-3 und eigener Position; E: Timer Schritt für Schritt, Trainingstagebuch; F: Verlauf der letzten 4
+    Wochen pro Spieler für den Trainer, dabei ein Datenschutzfehler behoben (Trainerseite schickte die ganze Spielerakte des
+    ersten Spielers an den Browser); G: Spielerkarte im Profil und Punktezeile;
+  - H: Abnahme nach `02-ABNAHME.md` als Tests (Zeitumstellung, Profil mit Platz und Gym, Turnier genau einmal),
+    Screenshots 13–20, README 4.1.13, Aufgabenblatt mit Kernaufgaben K1–K4 (O/H/A/N) vorbereitet, nicht durchgeführt;
+  - Fehler aus dem eigenen Testlauf behoben (leerer Wochenstand, zu breites Auswahlfeld bei 360 px, Wartezeiten in Tests).
+- **Testläufe der KI** (keine Usability-Ergebnisse): Unit 191/191, Lint und Prettier sauber, svelte-check 0 Fehler,
+  Build ok, E2E 150 bestanden, 8 übersprungen (Screenshot-Skripte), 0 fehlgeschlagen (iPhone, Desktop, Pilot; 7,1 Min.).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Nachtrag Zahlen (20.12.2026, Paket 08.5):** Die 150 bestandenen E2E-Tests gehören zu `329c34e`. Nach dem Fix
+  «vergangener Tag, heute vorausgewählt» (`ab0d22b`, ein neuer Test in zwei Browsern) waren es 152 / 8 / 0. Beide
+  Zahlen stimmen für ihren Stand ([testbericht-paket-08-5.md, Abschnitt 6](testbericht-paket-08-5.md#6-150-oder-152-bestandene-e2e-tests)).
+
+### 20.12.2026 – Paket 08.5 (a): Technische Review durch Codex
+
+- **Tool / Modell:** Codex (OpenAI) in einer separaten Kopie des Projekts mit eigener lokaler Testdatenbank; das genaue
+  Modell steht nicht im Bericht. Keine Änderung am Original-Repository.
+- **Mein Auftrag:** 🔲 _[von mir zu bestätigen; laut Entwurf unten: Vorschau technisch prüfen und Übergabe für Claude
+  Code vorbereiten]_
+- **Was die KI gemacht hat** (nur belegte Tätigkeiten, Belege in
+  [tests-paket-08-5/codex-review-08/](tests-paket-08-5/codex-review-08/Review.md)):
+  - Playwright-Lauf auf `ab0d22b`: 152 bestanden, 8 übersprungen (Protokoll endet ohne Abschlusszeile).
+  - 191 Unit-Tests bestanden, svelte-check 0 Fehler; Zusatztests: 64 Punktekombinationen und 481 Rangwerte bestanden,
+    ein Test zur vorgeschlagenen Serienregel scheiterte (Befund **B2**).
+  - Messung der ersten Ansicht: Bei 360 × 640 und 375 × 667 verdeckt die Navigation die Aktionen (Befund **B1**);
+    Vorlage `03a` für einen Regressionstest.
+  - Smoke-Test von acht Seiten, Quellcode-Stichprobe zum Datenschutz (kein Penetrationstest).
+  - Bewertung 82/100 nach selbst gewählter Gewichtung: **subjektive KI-Einschätzung**, keine Note, kein SUS, keine
+    Freigabe.
+  - Arbeitspaket 08.5 für Claude Code vorbereitet (Umsetzung, Tests, Doku-Vorschläge).
+- **Entwurf zur Bestätigung** (Vorschlag aus dem Paket, **nicht von mir geschrieben, bitte prüfen oder ersetzen**):
+  > «Ich habe das Play-Symbol auf der Trainingskarte als Hinweis auf ein Video verstanden. Die gelbe Hervorhebung passte
+  > für mich nicht zum blauen Auftritt. Für die weitere Gestaltung bevorzuge ich die blaue Flamme mit dem Diamanten. Ich
+  > habe Codex beauftragt, die Vorschau technisch zu prüfen und eine Übergabe für Claude Code vorzubereiten.»
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 20.12.2026 – Paket 08.5 (b): Umsetzung durch Claude Code (README 4.1.14)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage ist der Ordner `FCWB-Paket-08-5`
+  (Auftrag, Tests, Doku-Vorgaben, Codex-Belege). `Referenz-09` nur als Hintergrund, keine alten Prompts ausgeführt.
+- **Mein Auftrag:** Befunde B1 und B2 und das Gestaltungsfeedback umsetzen, alle Tests wiederholen und im Browser
+  prüfen, Doku nachführen. Entscheide E1–E6 in meiner Freigabe (lokale MongoDB, Serienregel als Vorschlag, keine
+  Spielerfigur, K1 umformulieren, KI-Log als Entwurf, kein Push/Merge/Deployment).
+- **Was die KI gemacht hat:**
+  - Lokale MongoDB 7.0.14 auf `127.0.0.1` mit eigenem Datenordner eingerichtet und gestartet; Schutz `FCWB_NUR_LOKAL`
+    in `playwright.config.js` (dabei selbst gefunden: `.env.test` mit BOM wurde nicht gelesen, der Schutz griff).
+  - Vorher-Tests: `startansicht` auf Atlas-Test und lokal je 8 bestanden / 4 fehlgeschlagen; B2 auf altem Stand
+    reproduziert.
+  - P085-01 bis P085-11 umgesetzt (Startkarte, Kopf, Kristall statt Play, Gelb nur für Warnungen, Serienregel hinter
+    Schalter, Silbentrennung, Hover nur mit Maus, Aufgabenblatt K1; dazu zwei Befunde aus dem eigenen Zusatztest:
+    seitliches Scrollen bei 200 % Text und Tastaturfokus unter der Navigation). Details und Vorher/Nachher im
+    [Testbericht](testbericht-paket-08-5.md).
+  - 16 neue Unit-Tests, angepasste und neue E2E-Tests, Screenshots vorher/nachher, Kontrastmessung, Analyse der
+    Hintergrund-Protokolle.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht, Abschnitt 3](testbericht-paket-08-5.md#3-testläufe).
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 

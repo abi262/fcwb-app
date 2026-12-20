@@ -109,6 +109,20 @@ export function pruefeEinheit(formData) {
 }
 
 // Own activity instead of the planned unit (README 4.1.1)
+// Actual training time after the timer (README 4.1.10): whole minutes 1 … 240.
+// Only the minutes really trained count (breaks are not part of it).
+// returns: { gueltig, werte, fehler, minuten }
+export function pruefeIstDauer(formData) {
+	const werte = { minuten: String(formData.get('minuten') ?? '').trim() };
+	const fehler = {};
+	const minuten = Number(werte.minuten);
+	if (werte.minuten === '' || !Number.isInteger(minuten) || minuten < 1 || minuten > 240) {
+		fehler.minuten = 'Bitte gib die trainierten Minuten als ganze Zahl zwischen 1 und 240 ein.';
+	}
+	const gueltig = Object.keys(fehler).length === 0;
+	return { gueltig, werte, fehler, minuten: gueltig ? minuten : null };
+}
+
 export const LEERER_ERSATZ = { art: '', artText: '', dauer: '', notiz: '' };
 
 // returns: { werte, fehler, ersatz, gueltig } (same pattern as pruefeEinheit)

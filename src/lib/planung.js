@@ -2,6 +2,8 @@
 // Pure functions (no database, no SvelteKit), so they can be unit-tested and used by the seed script.
 // Research and rules: docs/trainingsplaene-recherche.md
 import { WOCHENTAGE } from './status.js';
+// Paket 08: exercises that suit a position best (a proposal; time, level and place are checked first)
+import positionsideen from '../../data/positionsideen.json' with { type: 'json' };
 
 export const POSITION_LABEL = {
 	torwart: 'Torwart',
@@ -51,7 +53,15 @@ export function passtZumProfil(uebung, profil, maxNiveau = profil.niveau, mitPos
 // Exercises of a category that fit the profile.
 // Position-specific exercises come first; if none fits the position, any position is allowed (fallback).
 // The level is capped by the phase (e.g. "mittel" in the foundation phase), but never below what exists.
-export function passendeUebungen(uebungen, profil, kategorie, phasenNiveau = 'fit') {
+// saison: only for the 12-week season templates (Paket 08) the available time and the position ideas
+// are used, so plans already assigned with a 10-week template keep exactly their exercises.
+export function passendeUebungen(
+	uebungen,
+	profil,
+	kategorie,
+	phasenNiveau = 'fit',
+	{ saison = false } = {}
+) {
 	const maxNiveau = NIVEAUS[Math.min(niveauIndex(profil.niveau), niveauIndex(phasenNiveau))];
 	const derKategorie = uebungen.filter((u) => u.kategorie === kategorie);
 	const suche = (niveau, mitPosition) =>
@@ -61,9 +71,31 @@ export function passendeUebungen(uebungen, profil, kategorie, phasenNiveau = 'fi
 	if (liste.length === 0) liste = suche(profil.niveau, true);
 	if (liste.length === 0) liste = suche(profil.niveau, false);
 
-	// The fewer positions an exercise is meant for, the more specific it is ("alle" = least specific)
-	const breite = (u) => (u.positionen.includes('alle') ? 99 : u.positionen.length);
-	return liste.toSorted((a, b) => breite(a) - breite(b));
+	// Available time per unit (player card, optional): only exercises that fit into it.
+	// If nothing fits, the list stays empty: the app then shows a clear choice instead of a unit.
+	if (saison && profil.zeit) liste = liste.filter((u) => u.dauer <= profil.zeit);
+
+	// Ideas for the position first (Paket 08), then the more specific exercises:
+	// the fewer positions an exercise is meant for, the more specific it is ("alle" = least specific)
+	const ideen = saison ? (positionsideen.ideen[profil.position] ?? []) : [];
+	const rang = (u) =>
+		(ideen.includes(u.id) ? 0 : 100) + (u.positionen.includes('alle') ? 99 : u.positionen.length);
+	return liste.toSorted((a, b) => rang(a) - rang(b));
+}
+
+// Profile used for planning: the training profile plus the time per unit from the player card (optional)
+export function planProfil(spieler) {
+	if (!spieler?.profil) return null;
+	const zeit = Number(spieler.karte?.zeit) || null;
+	return zeit ? { ...spieler.profil, zeit } : spieler.profil;
+}
+
+// Category of a slot in a week: fixed, or rotating week by week (kategorien: [...])
+export function slotKategorie(slot, wocheNr) {
+	if (Array.isArray(slot.kategorien) && slot.kategorien.length > 0) {
+		return slot.kategorien[(wocheNr - 1) % slot.kategorien.length];
+	}
+	return slot.kategorie;
 }
 
 // Phase of a plan week (1-based), or null outside the plan
@@ -89,10 +121,13 @@ export function planWoche(vorlage, profil, uebungen, wocheNr, plan = {}) {
 
 	const geplant = phase.slots.map((slot, index) => {
 		const key = `${slot.tag}-${index}`;
+		const kategorie = slotKategorie(slot, wocheNr);
 		const anpassung = (plan.anpassungen ?? []).find((a) => a.woche === wocheNr && a.slot === key);
 		let uebung = anpassung ? (nachId.get(anpassung.uebungId) ?? null) : null;
 		if (!uebung) {
-			const kandidaten = passendeUebungen(uebungen, profil, slot.kategorie, phase.maxNiveau);
+			const kandidaten = passendeUebungen(uebungen, profil, kategorie, phase.maxNiveau, {
+				saison: vorlage.saisonplan === true
+			});
 			for (let i = 0; i < kandidaten.length && !uebung; i++) {
 				const k = kandidaten[(wocheNr - 1 + index + i) % kandidaten.length];
 				if (!benutzt.has(k.id)) uebung = k;
@@ -102,10 +137,12 @@ export function planWoche(vorlage, profil, uebungen, wocheNr, plan = {}) {
 		return {
 			slot: key,
 			wochentag: slot.tag,
-			kategorie: slot.kategorie,
+			kategorie,
 			uebung,
 			dauer: uebung ? angepassteDauer(uebung.dauer, phase.umfang) : 0,
 			phase: phase.name,
+			phasenHinweis: phase.hinweis ?? '',
+			freiwillig: slot.freiwillig === true,
 			extra: false
 		};
 	});
@@ -121,6 +158,8 @@ export function planWoche(vorlage, profil, uebungen, wocheNr, plan = {}) {
 				uebung,
 				dauer: angepassteDauer(uebung.dauer, phase.umfang),
 				phase: phase.name,
+				phasenHinweis: phase.hinweis ?? '',
+				freiwillig: false,
 				extra: true
 			};
 		});
@@ -135,6 +174,11 @@ export function einheitAusSlot(slot, profil, { spielerId, woche, reihenfolge = 1
 	const u = slot.uebung;
 	const ort = u.orte.find((o) => profil.orte.includes(o)) ?? u.orte[0];
 	const entlastung = slot.phase === 'Entlastung';
+	const hinweis = slot.phasenHinweis
+		? `${slot.phasenHinweis} ${u.hinweis}`
+		: entlastung
+			? `Entlastungswoche: kürzer als sonst, aber mit voller Qualität. ${u.hinweis}`
+			: u.hinweis;
 	return {
 		spielerId,
 		woche,
@@ -149,17 +193,19 @@ export function einheitAusSlot(slot, profil, { spielerId, woche, reihenfolge = 1
 		material: u.material,
 		ziel: u.ziel,
 		schritte: u.schritte,
-		hinweis: entlastung
-			? `Entlastungswoche: kürzer als sonst, aber mit voller Qualität. ${u.hinweis}`
-			: u.hinweis,
+		hinweis,
 		quelle: u.quelle,
-		phase: slot.phase
+		phase: slot.phase,
+		// voluntary second unit (Paket 08): not part of the weekly target, gives no extra reward
+		...(slot.freiwillig ? { freiwillig: true } : {})
 	};
 }
 
-// Suggest a template for the player's focus (the trainer decides)
+// Suggest a template for the player's focus (the trainer decides).
+// Since Paket 08 the 12-week season templates come first; the 10-week templates stay for old plans.
 export function vorlageVorschlagen(vorlagen, profil) {
-	return vorlagen.find((v) => v.fokus.includes(profil?.fokus)) ?? vorlagen[0] ?? null;
+	const sortiert = vorlagen.toSorted((a, b) => (b.saisonplan ? 1 : 0) - (a.saisonplan ? 1 : 0));
+	return sortiert.find((v) => v.fokus.includes(profil?.fokus)) ?? sortiert[0] ?? null;
 }
 
 //////////////////////////////////////////

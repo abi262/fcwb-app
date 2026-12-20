@@ -67,9 +67,9 @@
 		border-top: 1px solid var(--rand);
 	}
 	.btn-gefahr {
-		background: var(--rot);
+		background: var(--rot-knopf);
 		border-color: var(--rot);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 	.btn-gefahr-sekundaer {
 		background: var(--weiss);

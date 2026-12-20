@@ -2,6 +2,7 @@
 // The type of message comes from the URL, e.g. /?meldung=erledigt&id=...
 // (the delete message additionally needs a cookie, see meldungAusUrl)
 import { xpFuerEinheit } from '#lib/belohnung.js';
+import { WOCHENTAG_LANG } from '#lib/status.js';
 
 export function meldungText(art, titel) {
 	switch (art) {
@@ -13,6 +14,8 @@ export function meldungText(art, titel) {
 			return `Danke! Dein Feedback zu «${titel}» ist beim Trainer.`;
 		case 'ausgelassen':
 			return `«${titel}» ist ausgelassen.`;
+		case 'verschoben':
+			return `Termin gespeichert: «${titel}»`;
 		case 'rueckgaengig':
 			return `Rückgängig gemacht: «${titel}» ist wieder offen.`;
 		case 'offen':
@@ -40,7 +43,8 @@ const ERWARTETER_STATUS = {
 	ersetzt: 'ersetzt',
 	ausgelassen: 'ausgelassen',
 	rueckgaengig: 'offen',
-	offen: 'offen'
+	offen: 'offen',
+	verschoben: 'offen'
 };
 
 // Build the message object for a page, or null if there is nothing to show.
@@ -69,6 +73,9 @@ export function meldungAusUrl(url, einheiten, geloeschtTitel = null) {
 	if (art === 'feedback' && !einheit.feedback) return null;
 	let text = meldungText(art, einheit.titel);
 	if (!text) return null;
+	if (art === 'verschoben') {
+		text += ` am ${WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag}.`;
+	}
 	// Informational, not controlling: how much training time was counted (README 4.1.1)
 	const xp = xpFuerEinheit(einheit);
 	if ((art === 'erledigt' || art === 'ersetzt') && xp > 0) text += ` +${xp} XP.`;

@@ -1,0 +1,800 @@
+{
+	"version": 1,
+	"points": 10,
+	"completion": "all_questions_answered",
+	"source": "https://inside.fifa.com/health-and-medical/injury-prevention",
+	"weeks": [
+		{
+			"week": 1,
+			"title": "Ankommen",
+			"questions": [
+				{
+					"id": "w01-q1",
+					"text": "Was gehört bei einem FIFA-11+-Aufwärmen zum Beginn?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Laufübungen zum Einstieg"
+						},
+						{
+							"id": "b",
+							"text": "Ein Maximalsprint ohne Vorbereitung"
+						},
+						{
+							"id": "c",
+							"text": "Nur die Schuhe wechseln"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Das FIFA-Programm beginnt mit Laufübungen."
+				},
+				{
+					"id": "w01-q2",
+					"text": "Was prüfst du vor einer Übung draussen?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Den Namen der Rangstufe"
+						},
+						{
+							"id": "b",
+							"text": "Platz, Untergrund und Ausweichraum"
+						},
+						{
+							"id": "c",
+							"text": "Nur die Stoppuhr"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Prüfe die Umgebung, bevor du startest."
+				},
+				{
+					"id": "w01-q3",
+					"text": "Welche Angaben helfen beim Ersatzeintrag?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Dein Lieblingsspieler"
+						},
+						{
+							"id": "b",
+							"text": "Der Rang des Teams"
+						},
+						{
+							"id": "c",
+							"text": "Aktivität und tatsächliche Dauer"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Trage ein, was du tatsächlich gemacht hast."
+				}
+			]
+		},
+		{
+			"week": 2,
+			"title": "Kraft mit Kontrolle",
+			"questions": [
+				{
+					"id": "w02-q1",
+					"text": "Welche Wand eignet sich für den Wandliegestütz?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Eine bewegliche Tür"
+						},
+						{
+							"id": "b",
+							"text": "Ein frei stehender Raumteiler"
+						},
+						{
+							"id": "c",
+							"text": "Eine feste, freie Wand"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Die Auflage bleibt stabil."
+				},
+				{
+					"id": "w02-q2",
+					"text": "Was passt zum Aufstehen vom Stuhl?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Einen festen Stuhl ohne Rollen nutzen"
+						},
+						{
+							"id": "b",
+							"text": "Den Stuhl auf Rollen frei im Raum lassen"
+						},
+						{
+							"id": "c",
+							"text": "Mit Schwung hochspringen"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Die Übungsvorlage verwendet einen festen Stuhl und eine kontrollierte Bewegung."
+				},
+				{
+					"id": "w02-q3",
+					"text": "Woran orientierst du die Wiederholung?",
+					"options": [
+						{
+							"id": "a",
+							"text": "An den XP eines Mitspielers"
+						},
+						{
+							"id": "b",
+							"text": "An der gezeigten, ruhigen Bewegung"
+						},
+						{
+							"id": "c",
+							"text": "Am Tempo der Musik"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Die Bewegungsvorlage gibt den Ablauf vor."
+				}
+			]
+		},
+		{
+			"week": 3,
+			"title": "Beweglichkeit und Aufbau",
+			"questions": [
+				{
+					"id": "w03-q1",
+					"text": "Wie nutzt du einen Übungsclip beim ersten Ansehen?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Sofort doppelt so schnell mitmachen"
+						},
+						{
+							"id": "b",
+							"text": "Start und Ende der Bewegung zuerst ansehen"
+						},
+						{
+							"id": "c",
+							"text": "Nur die Kleidung beachten"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Achte vor dem Mitmachen auf Startposition und Ablauf."
+				},
+				{
+					"id": "w03-q2",
+					"text": "Was beschreibt die Hüftbrücke in der Bibliothek?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Beide Füsse auf der Matte, Schultern am Boden"
+						},
+						{
+							"id": "b",
+							"text": "Schultern vom Boden abheben"
+						},
+						{
+							"id": "c",
+							"text": "Mit gestreckten Beinen hochspringen"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Die Vorlage zeigt eine Hüftbrücke in Rückenlage mit aufgestellten Füssen."
+				},
+				{
+					"id": "w03-q3",
+					"text": "Welche Angabe ist beim Planen einer Einheit hilfreich?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die Tabellenposition allein"
+						},
+						{
+							"id": "b",
+							"text": "Die Trikotfarbe"
+						},
+						{
+							"id": "c",
+							"text": "Wo und wann du Zeit für die Einheit hast"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Ort und Zeit helfen, die Einheit einzuplanen."
+				}
+			]
+		},
+		{
+			"week": 4,
+			"title": "Schnelligkeit vorbereiten",
+			"questions": [
+				{
+					"id": "w04-q1",
+					"text": "Wie planst du eine kurze Laufstrecke?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Bis unmittelbar an eine Mauer"
+						},
+						{
+							"id": "b",
+							"text": "Zwischen Personen auf einem engen Weg"
+						},
+						{
+							"id": "c",
+							"text": "Mit freier Strecke und Platz zum Auslaufen"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Plane auch den Bereich nach der Ziellinie."
+				},
+				{
+					"id": "w04-q2",
+					"text": "Was prüfst du bei einer geplanten schnellen Einheit zuerst?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Ablauf und Aufwärmteil der Einheit"
+						},
+						{
+							"id": "b",
+							"text": "Ob die Rangliste neu geladen hat"
+						},
+						{
+							"id": "c",
+							"text": "Wie viele Extras du anhängen kannst"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Der veröffentlichte Plan enthält die Abfolge."
+				},
+				{
+					"id": "w04-q3",
+					"text": "Was hältst du nach einer abgebrochenen Einheit fest?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die geplante Dauer als absolviert"
+						},
+						{
+							"id": "b",
+							"text": "Den tatsächlichen Verlauf"
+						},
+						{
+							"id": "c",
+							"text": "Ein zweites Training als Ausgleich"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Die App soll den tatsächlichen Eintrag abbilden."
+				}
+			]
+		},
+		{
+			"week": 5,
+			"title": "Richtungswechsel",
+			"questions": [
+				{
+					"id": "w05-q1",
+					"text": "Wie bereitest du einen Richtungswechsel-Drill vor?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Hütchen und Laufwege mit Platz setzen"
+						},
+						{
+							"id": "b",
+							"text": "Direkt neben einer Treppe starten"
+						},
+						{
+							"id": "c",
+							"text": "Die Laufwege erst im Sprint anschauen"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Ein vorher abgesteckter Weg macht den Ablauf sichtbar."
+				},
+				{
+					"id": "w05-q2",
+					"text": "Welche Variante ist beim Einüben sinnvoll?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die schnellste Zeit nachmachen"
+						},
+						{
+							"id": "b",
+							"text": "Den Weg erst langsam kennen lernen"
+						},
+						{
+							"id": "c",
+							"text": "Jede Runde zusätzliche Hindernisse einbauen"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Einen neuen Ablauf zuerst kontrolliert durchgehen."
+				},
+				{
+					"id": "w05-q3",
+					"text": "Was zählt beim Vergleich deiner Ausführung?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Nur die Farbe der Übungskarte"
+						},
+						{
+							"id": "b",
+							"text": "Das Tempo der anderen"
+						},
+						{
+							"id": "c",
+							"text": "Der gleiche Ablauf unter vergleichbaren Bedingungen"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Vergleiche vergleichbare Wiederholungen."
+				}
+			]
+		},
+		{
+			"week": 6,
+			"title": "Woche mit Testspiel",
+			"questions": [
+				{
+					"id": "w06-q1",
+					"text": "Im Kalender steht ein Testspiel. Wer ändert eure veröffentlichte Wochenplanung?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Das Rangsystem"
+						},
+						{
+							"id": "b",
+							"text": "Die Tabellenansicht"
+						},
+						{
+							"id": "c",
+							"text": "Der Trainer"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Der OFV-Spielplan dient als Information. Die Freigabe liegt beim Trainer."
+				},
+				{
+					"id": "w06-q2",
+					"text": "Welche Ansicht zeigt euren veröffentlichten Trainingsschwerpunkt?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Wochenübersicht"
+						},
+						{
+							"id": "b",
+							"text": "Trikot-Show"
+						},
+						{
+							"id": "c",
+							"text": "Videoexport"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Der Schwerpunkt bleibt in der Wochenübersicht."
+				},
+				{
+					"id": "w06-q3",
+					"text": "Was trägst du ein, wenn du statt der Einheit tatsächlich eine andere Aktivität gemacht hast?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Zwei erledigte Einheiten"
+						},
+						{
+							"id": "b",
+							"text": "Die tatsächliche Ersatzaktivität"
+						},
+						{
+							"id": "c",
+							"text": "Die vorgeschlagene Einheit als erledigt"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Ein Ersatzeintrag bildet die tatsächlich ausgeführte Aktivität ab."
+				}
+			]
+		},
+		{
+			"week": 7,
+			"title": "Ausdauer planen",
+			"questions": [
+				{
+					"id": "w07-q1",
+					"text": "Was hilft beim Vergleich zweier eigener Ausdauereinträge?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die Position auf dem Platz"
+						},
+						{
+							"id": "b",
+							"text": "Die Trikotstufe"
+						},
+						{
+							"id": "c",
+							"text": "Dauer, Strecke oder Bedingungen vergleichbar halten"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Unterschiedliche Strecken und Bedingungen können das Ergebnis beeinflussen."
+				},
+				{
+					"id": "w07-q2",
+					"text": "Wie verwendest du die Zeitangabe im Plan?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Als Orientierung für die vorgesehene Einheit"
+						},
+						{
+							"id": "b",
+							"text": "Als garantierten persönlichen Bestwert"
+						},
+						{
+							"id": "c",
+							"text": "Als Aufforderung zum schnellstmöglichen Finish"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Die Einheit gibt eine Dauer und einen Ablauf vor."
+				},
+				{
+					"id": "w07-q3",
+					"text": "Deine Woche ist voller als gedacht. Was hilft beim Rückblick?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Eine erfundene Trainingseinheit eintragen"
+						},
+						{
+							"id": "b",
+							"text": "Eine passende Anpassung für nächste Woche wählen"
+						},
+						{
+							"id": "c",
+							"text": "Alle bisherigen Einträge entfernen"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Eine konkrete Anpassung macht den nächsten Versuch leichter planbar."
+				}
+			]
+		},
+		{
+			"week": 8,
+			"title": "Kraft im Alltag",
+			"questions": [
+				{
+					"id": "w08-q1",
+					"text": "Welches Hilfsmittel passt zur Übungsvorlage «Aufstehen vom Stuhl»?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Ein fester Stuhl ohne Rollen"
+						},
+						{
+							"id": "b",
+							"text": "Ein Bürohocker auf Rollen"
+						},
+						{
+							"id": "c",
+							"text": "Ein Gymnastikball als Sitz"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Die Vorlage verwendet einen stabilen Stuhl."
+				},
+				{
+					"id": "w08-q2",
+					"text": "Woran erkennst du einen brauchbaren Übungsclip?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die Kamera wechselt ständig"
+						},
+						{
+							"id": "b",
+							"text": "Der Clip hat laute Musik"
+						},
+						{
+							"id": "c",
+							"text": "Körper und Kontaktpunkte bleiben sichtbar"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "So kannst du Start und Bewegung verfolgen."
+				},
+				{
+					"id": "w08-q3",
+					"text": "Wie vergleichst du zwei Übungsvarianten?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Über möglichst rasche Wiederholungen"
+						},
+						{
+							"id": "b",
+							"text": "Über die jeweilige Anleitung und deine kontrollierte Ausführung"
+						},
+						{
+							"id": "c",
+							"text": "Über die Länge des Videos"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Varianten haben unterschiedliche Abläufe und Hilfsmittel."
+				}
+			]
+		},
+		{
+			"week": 9,
+			"title": "Erholung und Eintragen",
+			"questions": [
+				{
+					"id": "w09-q1",
+					"text": "Wie wird eine geplante Pause dokumentiert?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Als erfundene volle Einheit"
+						},
+						{
+							"id": "b",
+							"text": "Als «Pause»"
+						},
+						{
+							"id": "c",
+							"text": "Mit einer fiktiven Bestzeit"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Der Status beschreibt die Entscheidung."
+				},
+				{
+					"id": "w09-q2",
+					"text": "Welcher Eintrag passt, wenn eine Einheit nicht durchgeführt wurde und keine Pause geplant war?",
+					"options": [
+						{
+							"id": "a",
+							"text": "«Ausgelassen»"
+						},
+						{
+							"id": "b",
+							"text": "«Erledigt»"
+						},
+						{
+							"id": "c",
+							"text": "«Bestzeit»"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "«Ausgelassen» beschreibt den tatsächlichen Verlauf sachlich."
+				},
+				{
+					"id": "w09-q3",
+					"text": "Was kannst du im Rückblick ohne Training sinnvoll beantworten?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Wie viele Wiederholungen du angeblich gemacht hast"
+						},
+						{
+							"id": "b",
+							"text": "Welche Verletzung du diagnostiziert hast"
+						},
+						{
+							"id": "c",
+							"text": "Welche Planung du nächste Woche ausprobieren willst"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Der Rückblick funktioniert auch ohne absolvierte Einheit."
+				}
+			]
+		},
+		{
+			"week": 10,
+			"title": "Belastung und Mannschaft",
+			"questions": [
+				{
+					"id": "w10-q1",
+					"text": "Wo findest du das Teamprogramm, wenn sich ein Termin ändert?",
+					"options": [
+						{
+							"id": "a",
+							"text": "In der veröffentlichten Woche des Trainers"
+						},
+						{
+							"id": "b",
+							"text": "Im Rangabzeichen"
+						},
+						{
+							"id": "c",
+							"text": "Im privaten Rückblick"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Die veröffentlichte Woche zeigt eure Mannschaftsplanung."
+				},
+				{
+					"id": "w10-q2",
+					"text": "Wie klärst du widersprüchliche Angaben zwischen Teamplan und Zusatztraining?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Beides ohne Nachfrage doppelt machen"
+						},
+						{
+							"id": "b",
+							"text": "Die neuste Freigabe prüfen und beim Trainer klären"
+						},
+						{
+							"id": "c",
+							"text": "Die XP entscheiden lassen"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Der Trainer stimmt die Inhalte aufeinander ab."
+				},
+				{
+					"id": "w10-q3",
+					"text": "Welche Einheit zählt für den eigenen Verlauf?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die mit dem schönsten Vorschaubild"
+						},
+						{
+							"id": "b",
+							"text": "Die eines anderen Spielers"
+						},
+						{
+							"id": "c",
+							"text": "Die tatsächlich eingetragene eigene Aktivität"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Der Verlauf basiert auf dem eigenen Eintrag."
+				}
+			]
+		},
+		{
+			"week": 11,
+			"title": "Wettkampf vorbereiten",
+			"questions": [
+				{
+					"id": "w11-q1",
+					"text": "Wo prüfst du Datum und Zeit eines offiziellen Spiels?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Im Trainingsquiz"
+						},
+						{
+							"id": "b",
+							"text": "Im Profil"
+						},
+						{
+							"id": "c",
+							"text": "Im OFV-Team-Spielplan"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Der OFV-Team-Spielplan ist die Terminquelle."
+				},
+				{
+					"id": "w11-q2",
+					"text": "Worauf achtest du, wenn eine Partie vom üblichen Samstag abweicht?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Auf den tatsächlich angezeigten Wochentag"
+						},
+						{
+							"id": "b",
+							"text": "Nur auf die Reihenfolge der Trikots"
+						},
+						{
+							"id": "c",
+							"text": "Auf den letzten Spieltag der Vorrunde"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Der konkrete Termin bestimmt den Wochentag."
+				},
+				{
+					"id": "w11-q3",
+					"text": "Wer bestätigt eine Änderung am Mannschaftstraining vor dem Spiel?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Die Person mit den meisten XP"
+						},
+						{
+							"id": "b",
+							"text": "Der Trainer"
+						},
+						{
+							"id": "c",
+							"text": "Der Übungsplayer"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Der Trainer veröffentlicht die Anpassung."
+				}
+			]
+		},
+		{
+			"week": 12,
+			"title": "Übergang in die Rückrunde",
+			"questions": [
+				{
+					"id": "w12-q1",
+					"text": "Was hilft bei einer Rückschau auf zwölf Wochen?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Nur die höchste Trikotstufe ansehen"
+						},
+						{
+							"id": "b",
+							"text": "Einträge und hilfreiche Gewohnheiten vergleichen"
+						},
+						{
+							"id": "c",
+							"text": "Verpasste Aktivitäten als erledigt markieren"
+						}
+					],
+					"correctOptionId": "b",
+					"explanation": "Das Tagebuch zeigt, was sich im Alltag bewährt hat."
+				},
+				{
+					"id": "w12-q2",
+					"text": "Welche Aussage beschreibt Saisonpunkte?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Sie messen die Leistung im Pflichtspiel"
+						},
+						{
+							"id": "b",
+							"text": "Sie ersetzen die Trainingsplanung"
+						},
+						{
+							"id": "c",
+							"text": "Sie zeigen den Fortschritt bei den drei Wochenaufgaben"
+						}
+					],
+					"correctOptionId": "c",
+					"explanation": "Saisonpunkte stehen für dokumentierte Wochenaktivität, Quiz und Rückblick."
+				},
+				{
+					"id": "w12-q3",
+					"text": "Was nimmst du in die Rückrunde mit?",
+					"options": [
+						{
+							"id": "a",
+							"text": "Eine Gewohnheit, die in deinen Wochenplan passt"
+						},
+						{
+							"id": "b",
+							"text": "Jede Woche automatisch mehr Einheiten"
+						},
+						{
+							"id": "c",
+							"text": "Nur die letzte Tabellenposition"
+						}
+					],
+					"correctOptionId": "a",
+					"explanation": "Eine passende Gewohnheit lässt sich weiter nutzen."
+				}
+			]
+		}
+	]
+}

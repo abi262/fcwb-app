@@ -5,6 +5,7 @@ import {
 	datumInZuerich,
 	isoWoche,
 	montagVon,
+	planProfil,
 	planWoche,
 	planWochenNr,
 	plusTage,
@@ -44,13 +45,14 @@ export async function load({ params, url }) {
 				return {
 					nr,
 					montag: plusTage(spieler.plan.start, i * 7),
-					slots: planWoche(vorlage, spieler.profil, uebungen, nr, spieler.plan).map((s) => ({
+					slots: planWoche(vorlage, planProfil(spieler), uebungen, nr, spieler.plan).map((s) => ({
 						slot: s.slot,
 						wochentag: s.wochentag,
 						kategorie: s.kategorie,
 						phase: s.phase,
 						dauer: s.dauer,
 						extra: s.extra,
+						freiwillig: s.freiwillig,
 						name: s.uebung?.name ?? null
 					}))
 				};

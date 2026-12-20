@@ -34,7 +34,14 @@
 	<dl class="fakten karte">
 		<div>
 			<dt>Dauer</dt>
-			<dd>{einheit.dauer} Min.</dd>
+			<dd>
+				{#if einheit.istDauer}
+					{einheit.istDauer} Min. trainiert
+					<span class="leise">(geplant {einheit.dauer})</span>
+				{:else}
+					{einheit.dauer} Min.
+				{/if}
+			</dd>
 		</div>
 		<div>
 			<dt>Ort</dt>
@@ -58,7 +65,34 @@
 				<li>{schritt}</li>
 			{/each}
 		</ol>
+		<!-- Timer page (README 4.1.10): navigation only, the status changes only with "Eintragen" -->
+		{#if einheit.status === STATUS.OFFEN}
+			<a class="btn btn-sekundaer timer-link" href={`/einheiten/${einheit._id}/training`}>
+				Mit Timer trainieren
+			</a>
+		{/if}
 	</section>
+
+	{#if data.clips.length > 0}
+		<!-- Paket 08: released clips open directly from the unit; text stays the default -->
+		<section class="karte clips" aria-labelledby="clips-titel">
+			<h2 id="clips-titel">So sieht die Bewegung aus</h2>
+			{#each data.clips as clip (clip.id)}
+				<figure>
+					<!-- svelte-ignore a11y_media_has_caption -->
+					<video
+						src={clip.video.src}
+						poster={clip.video.poster}
+						controls
+						preload="none"
+						playsinline
+						aria-label={`Clip: ${clip.titel}`}
+					></video>
+					<figcaption><strong>{clip.titel}</strong> · {clip.kurztext}</figcaption>
+				</figure>
+			{/each}
+		</section>
+	{/if}
 
 	{#if einheit.hinweis}
 		<aside class="hinweis" aria-label="Hinweis des Trainers">
@@ -114,7 +148,10 @@
 				</button>
 			</form>
 			<!-- Own activity instead of the planned unit (README 4.1.1): navigation only, no status change -->
-			<a class="anders-link" href={`/einheiten/${einheit._id}/ersatz`}> Andere Aktivität </a>
+			<!-- Full text and button look: T2 did not find the short text link (Runde 2) -->
+			<a class="btn btn-sekundaer anders-link" href={`/einheiten/${einheit._id}/ersatz`}>
+				Andere Aktivität eintragen
+			</a>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
@@ -164,10 +201,35 @@
 		flex-direction: column;
 		gap: 0.5rem;
 	}
+	.clips {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.clips h2,
+	figure {
+		margin: 0;
+	}
+	video {
+		display: block;
+		width: 100%;
+		max-height: 60vh;
+		border-radius: var(--radius);
+		background: #000;
+	}
+	figcaption {
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: var(--text-leise);
+	}
+	.timer-link {
+		margin-top: 0.75rem;
+	}
 	.hinweis {
 		padding: 0.9rem 1rem;
-		background: var(--gelb-hell);
-		border-left: 5px solid var(--gelb);
+		/* a hint, not a warning: ice blue (Paket 08.5) */
+		background: var(--blau-hell);
+		border-left: 4px solid var(--kante);
 		border-radius: var(--radius);
 	}
 	.status-info {
@@ -196,8 +258,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
+		min-height: 48px;
 		font-weight: 600;
+		text-decoration: none;
 	}
 	.status-info-ausgelassen {
 		background: var(--grau-status-hell);
@@ -205,13 +268,16 @@
 	}
 	/* Sticky action bar: stays at the bottom of the screen while the content is longer than
 	   the screen; at the end of the page it sits directly below the content as in the mockup */
+	/* On the phone it sits directly above the main navigation at the bottom (--nav-unten in app.css),
+	   so the navigation never covers «Erledigen», «Auslassen» or «Andere Aktivität eintragen». */
 	.aktionen-fix {
 		position: sticky;
-		bottom: 0;
+		bottom: var(--nav-unten);
 		z-index: 1;
 		margin: 0 -1rem calc(-2.5rem - var(--platz-unten));
-		/* extra space below the buttons for the Netlify badge (see --platz-unten in app.css) */
-		padding: 0.75rem 1rem calc(0.75rem + var(--platz-unten) + env(safe-area-inset-bottom));
+		/* extra space below the buttons for the Netlify badge (see --platz-unten in app.css); the
+		   home indicator is below the navigation where there is one, else below the buttons */
+		padding: 0.75rem 1rem calc(0.75rem + var(--platz-unten) + var(--sicher-unten));
 		background: var(--hintergrund);
 		border-top: 1px solid var(--rand);
 	}

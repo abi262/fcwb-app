@@ -26,7 +26,7 @@
 		border-radius: var(--radius);
 		background: linear-gradient(160deg, var(--blau-tief), #0c2547);
 		border: 2px solid var(--rangfarbe);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 	.bildrahmen {
 		position: relative;

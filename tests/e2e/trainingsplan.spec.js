@@ -10,19 +10,41 @@ async function keineAxeFehler(page) {
 	expect(ergebnis.violations, ergebnis.violations.map((v) => v.id).join()).toEqual([]);
 }
 
-async function planZuweisen(page) {
+// saison: keep the suggestion (12-week season plan, Paket 08); otherwise choose the old 10-week plan
+async function planZuweisen(page, { saison = false } = {}) {
 	await page.goto('/trainer');
 	await page.getByRole('link', { name: /Verteidiger Test/ }).click();
 	await expect(page.getByText('Kein Trainingsplan')).toHaveCount(0);
 	await page.waitForLoadState('networkidle');
-	// Suggestion for the focus "Antritt/Schnelligkeit"
+	// Suggestion for the focus "Antritt/Schnelligkeit": the season template
 	await expect(page.getByText('Vorschlag zum Fokus «Antritt/Schnelligkeit»')).toBeVisible();
-	await expect(page.getByRole('radio', { name: /Antritt und Schnelligkeit/ })).toBeChecked();
+	await expect(page.getByRole('radio', { name: /Saison 12 Wochen: Antritt/ })).toBeChecked();
+	const name = saison ? 'Saison 12 Wochen: Antritt' : 'Antritt und Schnelligkeit';
+	if (!saison) await page.getByRole('radio', { name: /^Antritt und Schnelligkeit/ }).check();
 	await page.getByRole('button', { name: 'Plan zuweisen' }).click();
 	await expect(page.getByRole('status')).toContainText(
-		'Plan «Antritt und Schnelligkeit» ist für Verteidiger Test gespeichert.'
+		`Plan «${name}» ist für Verteidiger Test gespeichert.`
 	);
 }
+
+test('Saisonplan über 12 Wochen: eine Pflichteinheit, eine freiwillig, Spielwochen mit Erholung', async ({
+	page
+}) => {
+	await planZuweisen(page, { saison: true });
+	await expect(page.getByText('Diese Woche: Woche 1 von 12 · Einstieg')).toBeVisible();
+	const vorschau = page.locator('#woche-5');
+	await vorschau.locator('summary').click();
+	await expect(vorschau).toContainText('(freiwillig)');
+	await expect(page.locator('#woche-12')).toContainText('Spielwoche');
+
+	// The player: one compulsory unit counts for the week, the second is voluntary
+	await page.goto('/wer-bist-du');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'Verteidiger Test' }).click();
+	await expect(page.getByText('Trainingsplan: Woche 1 von 12 · Einstieg')).toBeVisible();
+	await expect(page.getByText('0 von 1')).toBeVisible();
+	await expect(page.getByText('freiwillig', { exact: true })).toHaveCount(1);
+});
 
 test('Trainer weist einen Plan zu, tauscht eine Übung, der Spieler trainiert damit', async ({
 	page

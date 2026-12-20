@@ -57,6 +57,11 @@
 		</section>
 	{/if}
 
+	<!-- Team weeks: draft, preview, release (README 4.1.9) -->
+	<a class="btn btn-primaer" href="/trainer/woche">Teamwochen planen und freigeben</a>
+	<!-- Exercise clips: released one by one (README 4.1.7) -->
+	<a class="btn btn-sekundaer" href="/trainer/videos">Übungsvideos prüfen und freigeben</a>
+
 	<!-- Training plans per player (README 4.1.2) -->
 	<section aria-labelledby="spieler-titel">
 		<h2 id="spieler-titel">Spieler und Trainingspläne</h2>
@@ -77,6 +82,28 @@
 						</span>
 						<span class="leise">{s.erledigt} von {s.total} Einheiten erledigt</span>
 					</a>
+					<!-- Paket 08: progress of the last 4 weeks; private notes stay private -->
+					<table class="verlauf-tabelle">
+						<caption class="sr-only">Verlauf {s.name}, letzte 4 Wochen</caption>
+						<thead>
+							<tr>
+								<th scope="col">Woche</th>
+								<th scope="col">Status</th>
+								<th scope="col">Einh.</th>
+								<th scope="col">Min.</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each s.wochen as w (w.nr)}
+								<tr class:aktuell={w.aktuell}>
+									<th scope="row">W{w.nr}</th>
+									<td>{w.status}</td>
+									<td>{w.einheiten}</td>
+									<td>{w.minuten}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
 				</li>
 			{/each}
 		</ul>
@@ -152,10 +179,30 @@
 	}
 	.titel {
 		font-weight: 700;
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 	}
 	.plan {
 		font-weight: 600;
+	}
+	.verlauf-tabelle {
+		width: 100%;
+		margin-top: 0.35rem;
+		border-collapse: collapse;
+		font-size: var(--schrift-klein);
+		font-variant-numeric: tabular-nums;
+	}
+	.verlauf-tabelle th,
+	.verlauf-tabelle td {
+		padding: 0.3rem 0.4rem;
+		border-bottom: 1px solid var(--rand-leicht);
+		text-align: left;
+	}
+	.verlauf-tabelle thead th {
+		color: var(--text-leise);
+		font-weight: 600;
+	}
+	.verlauf-tabelle tr.aktuell {
+		background: var(--blau-hell);
 	}
 	.ohne-plan {
 		color: var(--text-leise);
@@ -182,9 +229,9 @@
 		margin: 0;
 	}
 	.btn-gefahr {
-		background: var(--rot);
+		background: var(--rot-knopf);
 		border-color: var(--rot);
-		color: var(--weiss);
+		color: var(--auf-farbe);
 	}
 	.btn-gefahr-sekundaer {
 		background: var(--weiss);

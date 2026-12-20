@@ -2,7 +2,7 @@
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
-	import { PUNKTE_PRO_WOCHE } from '#lib/kabine.js';
+	import { PUNKTE, PUNKTE_PRO_WOCHE } from '#lib/kabine.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
@@ -53,8 +53,12 @@
 			</div>
 			<p class="leise ohne-abstand">
 				{#if data.naechster}
-					Noch {data.naechster.fehlen} Punkte bis {data.naechster.rang.id} «{data.naechster.rang
-						.name}».
+					<!-- Paket 08: e.g. «160 von 200 Punkten bis Mondwächter» -->
+					<strong class="bis">
+						{data.punkte} von {data.naechster.rang.ab} Punkten bis {data.naechster.rang.name}
+					</strong>
+					<br />Noch {data.naechster.fehlen} Punkte bis {data.naechster.rang.id} «{data.naechster
+						.rang.name}».
 				{:else}
 					Höchste Stufe erreicht.
 				{/if}
@@ -100,10 +104,17 @@
 		<h2 id="regeln-titel">So kommst du weiter</h2>
 		<ul class="regeln">
 			<li>
-				{PUNKTE_PRO_WOCHE} Saisonpunkte pro Woche mit mindestens einem Training. Eine Pause-Woche (verletzt
-				oder krank) zählt gleich viel.
+				{PUNKTE.status} Saisonpunkte für deinen Wochenstatus: erledigt, Ersatzaktivität oder Pause zählen
+				gleich viel, einmal pro Woche. «Ausgelassen» gibt keine Statuspunkte und zieht auch keine ab.
 			</li>
-			<li>Mehr Einheiten in derselben Woche geben keine zusätzlichen Saisonpunkte.</li>
+			<li>
+				{PUNKTE.quiz} Punkte für das abgegebene Wochenquiz (auch mit Fehlern) und {PUNKTE.rueckblick}
+				Punkte für den gespeicherten Rückblick.
+			</li>
+			<li>
+				Höchstens {PUNKTE_PRO_WOCHE} Punkte pro Woche. Mehr Einheiten in derselben Woche geben keine zusätzlichen
+				Saisonpunkte.
+			</li>
 			<li>Saisonpunkte sind getrennt von deinen XP. Ansehen und Anlegen ändert keine Punkte.</li>
 		</ul>
 		<a class="btn btn-sekundaer" href="/kabine/trikots">Trikot-Show ansehen</a>
@@ -138,9 +149,13 @@
 		height: 100%;
 		background: var(--blau);
 	}
+	.bis {
+		color: var(--akzent-text);
+	}
 	.neu {
+		/* newly unlocked jersey = rare reward: gold edge on night blue (Paket 08.5) */
 		border-color: var(--gelb);
-		background: var(--gelb-hell);
+		background: var(--gold-flaeche);
 	}
 	.raster {
 		list-style: none;

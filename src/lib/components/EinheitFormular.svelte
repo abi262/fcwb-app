@@ -234,7 +234,7 @@
 		justify-content: center;
 		border-radius: 50%;
 		background: var(--blau-hell);
-		color: var(--blau-dunkel);
+		color: var(--akzent-text);
 		font-weight: 700;
 	}
 	.pflicht {
