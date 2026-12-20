@@ -157,4 +157,16 @@ gehört in die Messung K1–K4.
 
 ## 9. Commit
 
-⏳
+Lokal auf `feat/paket-08-5` (Basis `ab0d22b`), **nicht gepusht**, kein PR, kein Deployment (Entscheid E6):
+
+| Commit    | Inhalt                                                                                |
+| --------- | ------------------------------------------------------------------------------------- |
+| `cfe1d05` | Regressionstest erste Ansicht, Schutz `FCWB_NUR_LOKAL`                                |
+| `9a042a5` | Serienregel als Vorschlag mit Unit-Tests                                              |
+| `8ac85c2` | Startkarte, Kopf, Kristall, Farben, grosse Schrift und Tastatur, angepasste E2E-Tests |
+| `25ae844` | Doku: Testbericht, Codex-Belege, KI-Logbuch, README 3.5/4.1.14, Aufgabenblatt K1      |
+| `4c4fd52` | bereinigte Testprotokolle als Belege                                                  |
+
+Der Code-Stand der Läufe N10–N13 entspricht `8ac85c2`; danach wurden nur Dokumente geändert. Für einen Folgetest
+diesen Stand erst nach gemeinsamer Prüfung pushen und den dann gültigen Commit und Vorschau-Link im Aufgabenblatt
+eintragen.
