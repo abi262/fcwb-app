@@ -180,3 +180,24 @@ Offene Entscheide (mit mir):
     - Kontext: Das PDF enthält keinen Namen, aber der Dateiname schon. Abgelegt würde es nur umbenannt als
       `docs/usability/rohdaten/experten-review-E1.pdf`.
     - Vorschlag: Nur mit schriftlicher Zustimmung von E1; sonst reicht die Zusammenfassung.
+
+## H) Paket 08.5 (20.12.2026)
+
+Gesammelt von Claude Code bei der Umsetzung von Paket 08.5 ([Testbericht](testbericht-paket-08-5.md)). Nichts davon ist
+entschieden.
+
+38. **Serienregel bestätigen (P085-04).**
+    - Kontext: Umgesetzt als Vorschlag (Entscheid E2): Bei Saisonplänen zählt die Woche, wenn die Pflichteinheit erledigt
+      oder ersetzt ist. Schalter `SERIENREGEL_VORSCHLAG` in `src/lib/belohnung.js`.
+    - Vorschlag: Dem Trainer zur Bestätigung vorlegen; bei Ablehnung den Schalter auf `false` setzen (alte Regel mind. 2).
+39. **Wochen ohne Pflicht.**
+    - Kontext: In Spielwochen mit nur einer freiwilligen Einheit gilt die Woche als neutral (beendet die Serie nicht und
+      zählt nicht). Das folgt dem Plan, ist aber eine Annahme.
+    - Vorschlag: Mit Frage 38 zusammen bestätigen.
+40. **Issue für Paket 08.5.**
+    - Kontext: Die GitHub-CLI ist nicht angemeldet, die Commits tragen «issue pending».
+    - Vorschlag: Issue «Paket 08.5: Startansicht, Kristall, Serienregel» anlegen und die Nummer im PR nennen.
+41. **Lokale Test-MongoDB als Standard?**
+    - Kontext: Die E2E-Tests liefen bisher gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Seit 08.5 läuft
+      lokal eine eigene MongoDB (Entscheid E1), geschützt durch `FCWB_NUR_LOKAL=1` in `.env.test`.
+    - Vorschlag: So beibehalten und im README 3.4.3 als Standard beschreiben (ist ergänzt).

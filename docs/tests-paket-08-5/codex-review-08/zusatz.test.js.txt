@@ -1,0 +1,15 @@
+import {test,expect} from 'vitest';
+import {wochenPunkte,rangAus} from './kabine.js';
+import {wocheZaehlt,aktuelleWoche} from './belohnung.js';
+test('64 Kombinationen für Status, Quiz und Rückblick',()=>{
+for(let i=0;i<64;i++){
+const w={erledigt:i&1,ersetzt:(i>>1)&1,pause:!!(i&4),ausgelassen:(i>>3)&1};
+expect(wochenPunkte(w,{quiz:!!(i&16),rueckblick:!!(i&32)})).toBe((i&7?20:0)+(i&16?10:0)+(i&32?10:0));
+}});
+test('alle 481 Saisonwerte',()=>{
+for(let p=0;p<=480;p++)expect(rangAus(p).id).toBe(['E','D','C','B','A','S','SS','SSS'][[40,80,140,200,260,320,380].filter(v=>p>=v).length]);
+});
+test('Vorgeschlagene Regel: freiwillige Einheit verhindert keine Serie',()=>{
+const w=aktuelleWoche([{status:'erledigt',dauer:20},{status:'offen',freiwillig:true}]);
+expect(wocheZaehlt(w)).toBe(true);
+});

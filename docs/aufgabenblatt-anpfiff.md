@@ -49,16 +49,22 @@ Vorgabe aus Paket 08 (`02-ABNAHME.md`). Erst nach der technischen Prüfung einen
 Vorschau auf einem Handy prüfen. Vor jedem Durchgang ein Testprofil mit offener Einheit und Rang unter SSS herstellen
 (Testdaten zurücksetzen). 3–5 Spieler, nur Codes. Vorher keine Erfolgsaussage.
 
-| Nr. | Aufgabe (vorlesen)                                                                            | Erwarteter Weg                                         | Erfolgskriterium                                                   |
-| --- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
-| K1  | «Was ist deine nächste Einheit, und wann machst du sie?»                                      | Erster Bildschirm: Karte «Nächste Aufgabe», Terminwahl | Nennt Einheit und Tag; speichert einen Termin                      |
-| K2  | «Du warst an einem privaten Turnier, 35 Minuten. Trag das ein und zeig mir, wo man es sieht.» | «Andere Aktivität» → Privates Turnier → 35 → eintragen | Gespeichert; erkennt «Ersetzt · Privates Turnier · 35 Min.» wieder |
-| K3  | «Du hast dich vertan: Das Turnier war gar nicht. Korrigiere den Eintrag.»                     | Einheit → «Wieder als offen markieren» oder Rückgängig | Einheit wieder offen, Original sichtbar                            |
-| K4  | «Wie viele Punkte fehlen dir bis zum nächsten Trikot?»                                        | Karte «Nächste Aufgabe», Profil oder Kabine            | Nennt die richtige Zahl                                            |
+| Nr. | Aufgabe (vorlesen)                                                                             | Erwarteter Weg                                                                 | Erfolgskriterium                                                   |
+| --- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| K1  | «Finde deine nächste Einheit und lege in der App fest, an welchem Tag du sie machen möchtest.» | Erster Bildschirm: Karte «Nächste Aufgabe» → «Termin ändern» → Tag → speichern | Nennt die Einheit; gespeicherter Tag bleibt nach Neuladen          |
+| K2  | «Du warst an einem privaten Turnier, 35 Minuten. Trag das ein und zeig mir, wo man es sieht.»  | «Andere Aktivität» → Privates Turnier → 35 → eintragen                         | Gespeichert; erkennt «Ersetzt · Privates Turnier · 35 Min.» wieder |
+| K3  | «Du hast dich vertan: Das Turnier war gar nicht. Korrigiere den Eintrag.»                      | Einheit → «Wieder als offen markieren» oder Rückgängig                         | Einheit wieder offen, Original sichtbar                            |
+| K4  | «Wie viele Punkte fehlen dir bis zum nächsten Trikot?»                                         | Karte «Nächste Aufgabe», Profil oder Kabine                                    | Nennt die richtige Zahl                                            |
 
 Bewertung pro Aufgabe: **O** = ohne Hilfe gelöst, **H** = mit Hinweis gelöst, **A** = abgebrochen, **N** = nicht
 gelöst/falsch. Zeit pro Aufgabe messen. Beobachtung (was ich sehe) und Selbstauskunft (was die Person sagt) getrennt
-notieren. Danach SUS und kurze Nachbefragung (Abschnitt 6).
+notieren. Danach SUS und kurze Nachbefragung (Abschnitt 6). Nicht gestellte Aufgaben als «nicht erhoben» führen, nicht
+als N.
+
+> **Paket 08.5 (20.12.2026):** K1 neu formuliert (vorher: «Was ist deine nächste Einheit, und wann machst du sie?»),
+> weil das Erfolgskriterium Speichern verlangt. Getestete Version vor Testbeginn hier fixieren (Commit, Vorschau-Link):
+> \_\_\_\_\_\_\_\_. Die Frage zum Symbol auf der hervorgehobenen Karte erst **nach** K1–K4 stellen (Abschnitt 6, Frage 6),
+> damit sie die Kernaufgaben nicht beeinflusst.
 
 | Code | K1 O/H/A/N | Zeit | K2 O/H/A/N | Zeit | K3 O/H/A/N | Zeit | K4 O/H/A/N | Zeit | Beobachtung | Selbstauskunft |
 | ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ----------- | -------------- |
@@ -90,6 +96,8 @@ Code: \_\_\_\_ · Rolle: Spieler / Trainer · Position: \_\_\_\_ · Gerät/Brows
 3. Ist es für dich in Ordnung, dass «Ausgelassen» keine Statuspunkte gibt, aber auch nichts abzieht?
 4. Wer sollte deine Einträge und deine Spielerkarte sehen dürfen: nur du, der Trainer, die Mannschaft?
 5. Fehlt dir etwas, um die App in der Rückrunde wirklich zu benutzen?
+6. (Erst nach K1–K4, auf die hervorgehobene Karte in der Wochenliste zeigen:) «Was hättest du beim Antippen dieser
+   Karte erwartet?»
 
 Danach SUS-Fragebogen wie in [usability-test.md, Abschnitt 6.1](usability-test.md#61-sus-fragebogen-nach-allen-szenarien-auf-papier-oder-formular-ca-2-min).
 

@@ -22,6 +22,26 @@
 | 🔲 ZIP vom finalen Stand erstellen                                               | Abgabetag            | siehe Anleitung unten                                          |
 | 🔲 Moodle-Vorlage für die Doku nochmals mit dem README abgleichen                | vor der Abgabe       | README (alle Kapitel)                                          |
 
+## Stand nach Paket 08.5 (20.12.2026)
+
+Einschätzung von Claude Code nach den Kriterien aus «PT Projekt – Anforderungen und Bewertung», **keine Note und keine
+Bewertung durch Dozierende**. ✅ erfüllt · ⚠️ teilweise · 🔲 offen. Der Stand von Paket 08.5 ist nur lokal
+(`feat/paket-08-5`, nicht gepusht).
+
+| Kriterium (Punkte)                          | Status | Nachweis                                                                                                                         | Was fehlt                                                                     |
+| ------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| A Kernfunktionalität & techn. Qualität (15) | ✅     | Workflows A–C, README 3.4.2; 207 Unit-Tests und E2E in zwei Browsern ([Testbericht 08.5](testbericht-paket-08-5.md))             | –                                                                             |
+| A Nutzerzentrierung & Bedienbarkeit (15)    | ⚠️     | Mockup (README 3.3), Korrekturen nach Runde 1 (4.1.4), Befunde B1/T2 umgesetzt (4.1.13, 4.1.14), axe auf allen Seiten bei 360 px | Wirkung der Änderungen bei Spielern ungeprüft (Folgetest K1–K4)               |
+| A Vorgehen (15)                             | ⚠️     | README Kap. 3, Entscheide E1–E6 in 4.1.14                                                                                        | Skizzen-Fotos (3.2) laut Liste oben                                           |
+| A Evaluation (10)                           | ⚠️     | Runde 1 ausgewertet, Runde 2 mit T1 und E1 (README 3.5); technische Vorprüfung durch Codex                                       | Weitere Personen Runde 2, Folgetest K1–K4, Auswertung und Verbesserungen 🔲   |
+| A Dokumentation & Video (5)                 | ⚠️     | Screenshots mit Beschreibung (3.4.1, 4.1.x), KI-Logbuch inkl. Paket 08.5                                                         | Video 🔲; persönliche Felder im KI-Logbuch und Reflexion 6.3 (nur durch mich) |
+| B Hohe Qualität im Mindestumfang (10)       | ⚠️     | Tests, CI, Lighthouse, Kontrastmessung ([kontrast.log](tests-paket-08-5/kontrast.log))                                           | Nutzerergebnisse für die neue Vorschau                                        |
+| B Produkt-/Funktions-Erweiterungen (15)     | ✅     | README 4.1.1–4.1.14 je mit Schema und Screenshots                                                                                | Schema-Check vor der Abgabe (siehe unten)                                     |
+| B Zusätzliche Methoden/Artefakte (10)       | ⚠️     | User Stories (MoSCoW), Kano, Experten-Review E1, technische KI-Review                                                            | Kano-Ergebnis über alle Spieler 🔲                                            |
+| B Projektorganisation (5)                   | ⚠️     | Issues, Branches, PRs mit CI und Deploy Preview (Kap. 5)                                                                         | Issue für Paket 08.5 fehlt noch (Commits «issue pending»)                     |
+| Mindestanforderung: Online-App              | ✅     | Live-App; Deploy Preview #49 zeigt `ab0d22b` (ohne 08.5)                                                                         | 08.5 erst nach Freigabe pushen                                                |
+| Mindestanforderung: KI transparent          | ⚠️     | README 6.1 (Codex ergänzt), [ki-einsatz.md](ki-einsatz.md)                                                                       | Bestätigung der Entwürfe und 🔲-Felder durch mich                             |
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |
@@ -103,20 +123,20 @@ Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals
 Ziel ca. 6–7 Min. (Vorgabe ca. 5, max. 10). Aufnahme auf Handy-Grösse (Browser im iPhone-Format oder echtes
 Handy), vorher `npm run seed` und Spielerauswahl zurücksetzen. **Nur Funktionalität**, kein Code, kein Vorgehen.
 
-| Nr. | Teil                          | Inhalt (Stichworte)                                                                                                                             | Dauer        |
-| --- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 1   | Einstieg                      | Wozu die App (Winterpause, 2. Mannschaft); Startbildschirm «Wer bist du?»                                                                       | 0:30         |
-| 2   | Einrichten                    | «Stürmer Test» wählen → Profil mit einem Fehler absenden → Meldung → korrekt speichern → eigene Woche                                           | 0:45         |
-| 3   | Wochenübersicht               | Wechsel zu Abilasan; Fokus mit Trainer-Tipp, «x von n», gelbe Karte «Heute»/«Nächste», Status-Icons, Teamziel                                   | 0:40         |
-| 4   | Workflow A                    | Einheit öffnen (Dauer, Ort, Schritte) → erledigt → Pokal, XP, Levelaufstieg → «Rückgängig» → nochmals erledigt → später «Wieder als offen»      | 1:00         |
-| 5   | Workflow B                    | Andere Einheit → «Auslassen» → neutrale Meldung, Wochenstand bleibt, keine XP → «Rückgängig»                                                    | 0:30         |
-| 6   | Eigene Aktivität und Feedback | Freitag: Turnier eintragen (Status «Ersetzt») → Feedback «zu schwer» mit Kommentar                                                              | 0:45         |
-| 7   | Fortschritt                   | Level-Karte, «Mein Fortschritt»: Abzeichen, Serie, Pause-Woche                                                                                  | 0:30         |
-| 8   | Workflow C (Trainer)          | Trainer-Bereich: Liste mit Status, Ersatz und Feedback → neue Einheit leer absenden (Fehler) → speichern → bearbeiten → löschen mit Bestätigung | 1:00         |
-| 9   | Trainingsplan (Trainer)       | «Verteidiger Test» → Vorlage zuweisen → 10 Wochen → Woche anpassen: Übung suchen und ersetzen → Plan entfernen (Bestätigung)                    | 0:50         |
-| 10  | Spieler mit Plan              | Torwart: Woche n von 10, Plan-Übung mit «Basierend auf …» und Gesundheitshinweis                                                                | 0:20         |
-| 11  | Fehlerfall und Schluss        | Unbekannte Adresse → deutsche Fehlerseite; kurzer Schluss (was die App leistet)                                                                 | 0:20         |
-|     | **Summe**                     |                                                                                                                                                 | **ca. 7:10** |
+| Nr. | Teil                          | Inhalt (Stichworte)                                                                                                                                             | Dauer        |
+| --- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 1   | Einstieg                      | Wozu die App (Winterpause, 2. Mannschaft); Startbildschirm «Wer bist du?»                                                                                       | 0:30         |
+| 2   | Einrichten                    | «Stürmer Test» wählen → Profil mit einem Fehler absenden → Meldung → korrekt speichern → eigene Woche                                                           | 0:45         |
+| 3   | Wochenübersicht               | Wechsel zu Abilasan; Fokus mit Trainer-Tipp, «x von n», hervorgehobene Karte mit Kristall «Heute»/«Nächste» (seit 08.5 blau statt gelb), Status-Icons, Teamziel | 0:40         |
+| 4   | Workflow A                    | Einheit öffnen (Dauer, Ort, Schritte) → erledigt → Pokal, XP, Levelaufstieg → «Rückgängig» → nochmals erledigt → später «Wieder als offen»                      | 1:00         |
+| 5   | Workflow B                    | Andere Einheit → «Auslassen» → neutrale Meldung, Wochenstand bleibt, keine XP → «Rückgängig»                                                                    | 0:30         |
+| 6   | Eigene Aktivität und Feedback | Freitag: Turnier eintragen (Status «Ersetzt») → Feedback «zu schwer» mit Kommentar                                                                              | 0:45         |
+| 7   | Fortschritt                   | Level-Karte, «Mein Fortschritt»: Abzeichen, Serie, Pause-Woche                                                                                                  | 0:30         |
+| 8   | Workflow C (Trainer)          | Trainer-Bereich: Liste mit Status, Ersatz und Feedback → neue Einheit leer absenden (Fehler) → speichern → bearbeiten → löschen mit Bestätigung                 | 1:00         |
+| 9   | Trainingsplan (Trainer)       | «Verteidiger Test» → Vorlage zuweisen → 10 Wochen → Woche anpassen: Übung suchen und ersetzen → Plan entfernen (Bestätigung)                                    | 0:50         |
+| 10  | Spieler mit Plan              | Torwart: Woche n von 10, Plan-Übung mit «Basierend auf …» und Gesundheitshinweis                                                                                | 0:20         |
+| 11  | Fehlerfall und Schluss        | Unbekannte Adresse → deutsche Fehlerseite; kurzer Schluss (was die App leistet)                                                                                 | 0:20         |
+|     | **Summe**                     |                                                                                                                                                                 | **ca. 7:10** |
 
 Falls zu lang: Teil 10 und 11 kürzen oder streichen, Teil 6 nur Ersatz zeigen. Je nach Ergebnis des
 Usability-Tests die umgesetzten Verbesserungen und die gewählte Erweiterung einbauen. Vor der Aufnahme prüfen,
