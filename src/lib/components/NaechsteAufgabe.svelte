@@ -10,12 +10,11 @@
 	// collision warning only (never an automatic change): team training on Tuesday and Thursday
 	const TEAMTAGE = ['Di', 'Do'];
 
-	// only today and the following days can be chosen (no appointment in the past)
-	let tage = $derived(
-		WOCHENTAGE.slice(Math.max(0, WOCHENTAGE.indexOf(heute))).includes(einheit.wochentag)
-			? WOCHENTAGE.slice(Math.max(0, WOCHENTAGE.indexOf(heute)))
-			: [einheit.wochentag, ...WOCHENTAGE.slice(Math.max(0, WOCHENTAGE.indexOf(heute)))]
-	);
+	// only today and the following days can be chosen (no appointment in the past, the server checks too)
+	let tage = $derived(WOCHENTAGE.slice(Math.max(0, WOCHENTAGE.indexOf(heute))));
+	// planned day already over: preselect the first allowed day (today), so «Termin speichern» works
+	let vorbei = $derived(!tage.includes(einheit.wochentag));
+	let auswahl = $derived(vorbei ? tage[0] : einheit.wochentag);
 </script>
 
 <section class="karte karte-akzent aufgabe" aria-labelledby="aufgabe-titel">
@@ -32,8 +31,18 @@
 	<form method="POST" action="?/verschieben" class="termin" {@attach sperreBeimSenden()}>
 		<input type="hidden" name="id" value={einheit._id} />
 		<label for="termin-tag">Wann passt es dir?</label>
+		{#if vorbei}
+			<p class="leise klein" id="termin-hinweis">
+				Geplant war {WOCHENTAG_LANG[einheit.wochentag]}. Wähle einen neuen Tag.
+			</p>
+		{/if}
 		<div class="termin-zeile">
-			<select id="termin-tag" name="wochentag" value={einheit.wochentag}>
+			<select
+				id="termin-tag"
+				name="wochentag"
+				value={auswahl}
+				aria-describedby={vorbei ? 'termin-hinweis' : undefined}
+			>
 				{#each tage as tag (tag)}
 					<option value={tag}>
 						{WOCHENTAG_LANG[tag]}{tag === heute ? ' (heute)' : ''}{TEAMTAGE.includes(tag)

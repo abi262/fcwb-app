@@ -1,5 +1,7 @@
 // Paket 08, player view: next task on the first screen, choose the appointment, the own activity in the
 // overview (T2 overlooked the tournament entry in Runde 2), feedback labels «Leicht / Passend / Zu schwer»
+import { MongoClient } from 'mongodb';
+import { bereinigeUri } from '../../scripts/seed-data.js';
 import { test, expect } from './fixtures.js';
 
 test('next task on the first screen with time, place, material, reason and points to the next jersey', async ({
@@ -38,6 +40,37 @@ test('the appointment can be moved to a later day, never into the past', async (
 	);
 	await page.reload();
 	await expect(page.getByLabel('Wann passt es dir?')).toHaveValue('Fr');
+});
+
+test('planned day already over: today is preselected and saving works (preview on a Sunday, 20.12.2026)', async ({
+	page,
+	startseite
+}) => {
+	// only in the test database (the fixture refuses anything else): every open unit lies before
+	// today (Mi), like on the preview on Sunday, so the card shows a unit whose day is over
+	const dbName = process.env.DB_NAME;
+	if (!dbName?.endsWith('_test')) throw new Error('Refusing to change a non-test database.');
+	const client = new MongoClient(bereinigeUri(process.env.DB_URI));
+	try {
+		const einheiten = client.db(dbName).collection('einheiten');
+		await einheiten.updateMany(
+			{ titel: 'Stabilität für Richtungswechsel' },
+			{ $set: { wochentag: 'Mo' } }
+		);
+		await einheiten.updateMany({ titel: 'Antritt und Sprint' }, { $set: { wochentag: 'Di' } });
+	} finally {
+		await client.close();
+	}
+	await startseite();
+	await page.waitForLoadState('networkidle');
+	await expect(
+		page.getByText(/Geplant war (Montag|Dienstag)\. Wähle einen neuen Tag\./)
+	).toBeVisible();
+	const tag = page.getByLabel('Wann passt es dir?');
+	await expect(tag).toHaveValue('Mi');
+	await expect(tag.locator('option[value="Mo"]')).toHaveCount(0);
+	await page.getByRole('button', { name: 'Termin speichern' }).click();
+	await expect(page.getByRole('status')).toContainText(/Termin gespeichert: «.+» am Mittwoch\./);
 });
 
 test('tournament as own activity: visible exactly once in the overview after reload, undo restores it', async ({
