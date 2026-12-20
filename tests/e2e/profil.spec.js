@@ -50,8 +50,11 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await expect(wochenstand(page)).toHaveText('Diese Woche ist noch nichts geplant.');
 	await expect(wochenstand(page)).not.toContainText('0 von 0');
 
-	// The trainer sees the new profile
+	// The trainer sees the new profile (ARDOR XI: all cookies were cleared above, so sign in with the code)
 	await page.goto('/trainer');
+	await page.getByLabel('Trainer-Code').fill(process.env.TRAINER_CODE);
+	await page.getByRole('button', { name: 'Anmelden' }).click();
+	await expect(page).toHaveURL(/\/trainer$/);
 	await expect(page.getByRole('link', { name: /Stürmer Test/ })).toContainText('Sturm');
 });
 
