@@ -45,8 +45,9 @@
 		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
 		   white text below 4.5:1); the lightest spot is the FCWB blue itself (4.66:1) */
 		background:
-			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.08) 0 14px, transparent 14px 34px),
-			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 100%);
+			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.1) 0 14px, transparent 14px 34px),
+			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 78%);
+		border-bottom: 1px solid var(--rand-leicht);
 	}
 	.header-inhalt {
 		max-width: 520px;
@@ -111,10 +112,11 @@
 	.zurueck:focus-visible {
 		outline-color: var(--auf-farbe);
 	}
+	/* Title like the prototype (font from app.css): large italic capitals */
 	h1 {
-		font-size: var(--schrift-gross);
-		font-weight: 850;
-		letter-spacing: -0.02em;
+		font-size: 2.3rem;
+		text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+		overflow-wrap: anywhere;
 	}
 	.untertitel {
 		margin: var(--abstand-1) 0 0;

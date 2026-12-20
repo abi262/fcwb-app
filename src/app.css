@@ -1,4 +1,6 @@
-/* Global styles – mobile first. Anpfiff preview: dark FCWB blue (Paket 06 design) */
+/* Global styles – mobile first. Anpfiff preview: dark FCWB blue (Paket 06 design), since Paket 08
+   aligned with the clickable prototype Anpfiff.html: night-blue background with a light glow at the
+   top, cards with a soft gradient, ice-blue accent, italic condensed capitals for titles */
 
 /* Design tokens (README 4.1.3): colours, spacing, radii, shadows, type scale, motion.
    Components use only these variables, so the look stays consistent.
@@ -8,11 +10,12 @@
    - --akzent-text is the colour of links and accent text (light blue, readable on dark blue) */
 :root {
 	color-scheme: dark; /* native controls (select, number field, scrollbars) in dark */
-	--blau: #2f74c0; /* FCWB blue: header and primary action (white text 4.66:1) */
-	--blau-dunkel: #245c99; /* surfaces only (hover, gradients) */
-	--blau-tief: #18447a; /* end of the header gradient */
-	--blau-hell: #1b3b68; /* selected option, info surface */
-	--akzent-text: #9cc8ff; /* links and accent text */
+	--blau: #1a56dc; /* FCWB blue: header and primary action (white text 6.2:1) */
+	--blau-dunkel: #1347b8; /* surfaces only (hover, gradients) */
+	--blau-tief: #0c2250; /* end of the header gradient */
+	--blau-hell: #123261; /* selected option, info surface, chips */
+	--akzent-text: #8fe3ff; /* links and accent text ("ice" of the prototype, a bit softer) */
+	--eis: #6bebff; /* highlights: progress bars, active tab, small labels */
 	--gelb: #f2c200; /* highlight: today's unit */
 	--gelb-hell: #3a3113;
 	--auf-gelb: #1a1a1a; /* text on yellow */
@@ -24,12 +27,17 @@
 	--rot: #ff9a90; /* errors: text and lines */
 	--rot-hell: #481c1c;
 	--rot-knopf: #b3261e; /* red button with white text */
-	--text: #eaf0f8;
-	--text-leise: #b0bdd0;
-	--rand: #3a5582;
-	--rand-leicht: #253f66;
-	--hintergrund: #0a1730;
-	--weiss: #12264a; /* surface of cards and fields */
+	--text: #f4f9ff;
+	--text-leise: #aec1db;
+	--rand: #385276;
+	--rand-leicht: #263955;
+	--hintergrund: #050c19;
+	--weiss: #0f2140; /* surface of cards and fields */
+	--karte-verlauf: linear-gradient(140deg, #112441, #0a172c);
+	--karte-akzent: linear-gradient(120deg, #0e305c, #0b1831);
+	--knopf-verlauf: linear-gradient(114deg, #154ad9, #0b5fd6);
+	--balken-verlauf: linear-gradient(90deg, #2366ff, #42ebff);
+	--titel-schrift: italic 900 1em/1.05 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
 	--auf-farbe: #ffffff;
 
 	/* spacing scale (4 px steps) */
@@ -102,7 +110,10 @@ body {
 	font-size: 1rem;
 	line-height: 1.5;
 	color: var(--text);
-	background: var(--hintergrund);
+	background:
+		radial-gradient(ellipse at 76% -20%, #133365, transparent 58%) no-repeat,
+		var(--hintergrund);
+	min-height: 100dvh;
 }
 
 h1,
@@ -112,10 +123,26 @@ h3 {
 	margin: 0;
 }
 
+/* Titles like the prototype: italic, condensed, capitals (the DOM text stays as written) */
+h1,
 h2 {
+	font: var(--titel-schrift);
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
+}
+
+h1 {
+	font-size: 2.2rem;
+}
+
+h2 {
+	font-size: 1.45rem;
+	margin-bottom: var(--abstand-2);
+}
+
+h3 {
 	font-size: var(--schrift-titel);
 	font-weight: 800;
-	margin-bottom: var(--abstand-2);
 }
 
 a {
@@ -147,20 +174,59 @@ a {
 
 /* Cards */
 .karte {
-	background: var(--weiss);
+	background: var(--karte-verlauf);
 	border: 1px solid var(--rand-leicht);
 	border-radius: var(--radius-gross);
 	padding: var(--abstand-4);
 	box-shadow: var(--schatten);
 }
 
+/* highlighted card (next task, own position) */
+.karte-akzent {
+	background: var(--karte-akzent);
+	border-color: #2262ad;
+}
+
 .label-klein {
-	font-size: 0.75rem;
+	font-size: 0.72rem;
 	font-weight: 800;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color: var(--text-leise);
+	letter-spacing: 0.12em;
+	color: var(--eis);
 	margin: 0 0 0.25rem;
+}
+
+/* small tag, e.g. "Spielwoche" or "Vorschlag" */
+.chip {
+	display: inline-block;
+	padding: 0.3rem 0.6rem;
+	border-radius: 6px;
+	background: var(--blau-hell);
+	color: var(--eis);
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* thin progress bar: <div class="balken"><i style="width: 40%"></i></div> */
+.balken {
+	height: 6px;
+	background: #253854;
+	border-radius: 20px;
+	overflow: hidden;
+}
+.balken i {
+	display: block;
+	height: 100%;
+	background: var(--balken-verlauf);
+}
+
+/* large number, e.g. points or minutes */
+.zahl-gross {
+	font: var(--titel-schrift);
+	font-size: 2.1rem;
+	color: var(--auf-farbe);
 }
 
 /* Buttons: large touch targets */
@@ -207,17 +273,20 @@ a {
 }
 
 .btn-primaer {
-	background: var(--blau);
+	background: var(--knopf-verlauf);
+	border-color: #457bff;
 	color: var(--auf-farbe);
+	box-shadow: 0 6px 26px rgb(0 93 255 / 0.13);
 }
 
 .btn-primaer:hover {
 	background: var(--blau-dunkel);
-	border-color: var(--akzent-text);
+	border-color: var(--eis);
 }
 
 .btn-sekundaer {
-	background: var(--weiss);
+	background: #132644;
+	border: 1px solid #304869;
 	color: var(--akzent-text);
 }
 
