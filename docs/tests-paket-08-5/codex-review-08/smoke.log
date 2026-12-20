@@ -1,0 +1,49 @@
+  ➜  Local:   http://127.0.0.1:4188/
+/ 200 / 360 Meine Woche
+/team 200 /team 360 Team
+/profil 200 /profil 360 Mein Profil
+/mehr 200 /mehr 360 Mehr
+/kabine 200 /kabine 360 Kabine
+/uebungen 200 /uebungen 360 Übungsbibliothek
+/fortschritt 200 /fortschritt 360 Mein Fortschritt
+/woche/quiz 200 /woche/quiz 360 Wochenquiz
+/nicht-da 404 /nicht-da 360 Seite nicht gefunden
+CTA { x: 33, y: 562.671875, width: 171.59375, height: 69.1875 } nav { x: 0, y: 583.015625, width: 360, height: 56.984375 }
+K1 Fr
+form Statt «Stabilität für Richtungswechsel» etwas anderes trainiert? Trag es hier ein. Es zählt für deinen Wochenstand, und dein Trainer sieht, was du gemacht hast.
+
+Was hast du gemacht? *
+Fussball / Match
+Privates Turnier
+Gym
+Andere Übung
+Etwas anderes
+Was genau? (nur bei «Etwas anderes»)
+Dauer in Minuten *
+
+1 Minute = 1 XP, höchstens 90 XP pro Aktivität.
+
+Notiz für den Trainer (optional)
+
+* Pflichtfeld
+
+Aktivität eintragen
+Abbrechen
+K2 [ 'Ersetzt›', 'Ersetzt · Privates Turnier · 35 Min.' ]
+K3 [ '1 von 3', 'Offen›', 'Offen›', 'Offen', 'Offen' ]
+K4 DEIN TRIKOT
+C
+Eiskristall
+Angelegt · Die Energie gefriert zu scharfen Eiskanten.
+
+100 von 480 Saisonpunkten · höchster Rang C «Eiskristall»
+
+100 von 140 Punkten bis Sturmfront
+Noch 40 Punkte bis B «Sturmfront».
+
+ALLE TRIKOTS
+E
+Heimblau
+Freigeschaltet
+Anlegen
+D

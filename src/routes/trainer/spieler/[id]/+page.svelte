@@ -288,8 +288,8 @@
 	.vorschlag {
 		align-self: flex-start;
 		padding: 0.1rem 0.5rem;
-		background: var(--gelb-hell);
-		border: 1px solid var(--gelb);
+		background: var(--blau-hell);
+		border: 1px solid var(--kante);
 		border-radius: 999px;
 		font-size: 0.8rem;
 		font-weight: 600;
@@ -339,8 +339,8 @@
 	}
 	.aktuell {
 		padding: 0.05rem 0.5rem;
-		background: var(--gelb-hell);
-		border: 1px solid var(--gelb);
+		background: var(--blau-hell);
+		border: 1px solid var(--kante);
 		border-radius: 999px;
 		font-size: 0.8rem;
 	}

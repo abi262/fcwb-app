@@ -8,6 +8,14 @@ for (const datei of ['.env.test', '.env']) {
 	if (existsSync(datei)) process.loadEnvFile(datei); // does not overwrite variables already set
 }
 process.env.DB_NAME ||= 'fcwbDB_test';
+// Paket 08.5: with FCWB_NUR_LOKAL=1 (e.g. in .env.test) only a MongoDB on this computer is accepted,
+// so a missing or wrong setting can never fall back to the cloud cluster
+if (
+	process.env.FCWB_NUR_LOKAL === '1' &&
+	!/^mongodb:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(process.env.DB_URI ?? '')
+) {
+	throw new Error('FCWB_NUR_LOKAL=1: DB_URI must point to a MongoDB on 127.0.0.1.');
+}
 if (!process.env.DB_NAME.endsWith('_test')) {
 	throw new Error(
 		`E2E tests only run against a database ending in "_test" (got "${process.env.DB_NAME}").`

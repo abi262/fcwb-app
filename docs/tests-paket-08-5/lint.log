@@ -1,0 +1,8 @@
+﻿lint · Endstand · 20.12.2026 19:45
+
+> fcwb-app@0.1.0 lint
+> prettier --check . && eslint .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0

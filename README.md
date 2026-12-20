@@ -251,15 +251,21 @@ npm run dev                # http://localhost:5173
 
 **Prüfen und testen:**
 
-| Befehl                | Was es prüft                                                                                                                                                    |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
-| `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
-| `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 191 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                    |
-| `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                 |
-| `npm run test:e2e`    | 39 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
-| `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
+| Befehl                | Was es prüft                                                                                                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                                                                                 |
+| `npm run format`      | formatiert alle Dateien automatisch                                                                                                                                                                                              |
+| `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                                                                                     |
+| `npm run test`        | 207 Unit-Tests (Vitest, Stand Paket 08.5) für die Logik in `src/lib` und das Auswertungsskript                                                                                                                                   |
+| `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                                                                                  |
+| `npm run test:e2e`    | 92 End-to-End-Testfälle (Playwright, Stand Paket 08.5, davon 5 Screenshot-Skripte nur auf Wunsch) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                                                                                    |
+
+**Lokale Test-Datenbank (seit Paket 08.5, 20.12.2026):** Die E2E-Tests laufen lokal gegen eine eigene MongoDB auf
+`127.0.0.1` statt gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Die Datei `.env.test` (nicht im
+Repository) setzt `DB_URI=mongodb://127.0.0.1:<Port>`, `DB_NAME=fcwbDB_test` und `FCWB_NUR_LOKAL=1`;
+[playwright.config.js](playwright.config.js) lädt sie vor `.env` und bricht ab, wenn `DB_URI` dann nicht auf Loopback
+zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests verwenden dieselbe Konfiguration.
 
 **E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
 
@@ -342,6 +348,25 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
     Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
 
   - _Runde 2:_ 🔲 _[Befunde mit Schwere und GitHub-Issue; gewählte Erweiterung nach Kano]_
+
+#### Technische Vorprüfung der Anpfiff-Vorschau (Codex, 20.12.2026)
+
+Am 20.12.2026 prüfte Codex (KI) den Stand `ab0d22b` lokal mit Beispieldaten. Die vier Kernaufgaben K1–K4 liessen sich
+automatisiert ausführen. Ein privates Turnier mit 35 Minuten erschien als Ersatz in der Wochenübersicht. Nach der
+Korrektur war die Einheit wieder offen. Bei 100 Saisonpunkten zeigte die Kabine 40 fehlende Punkte bis zum nächsten
+Rang. Ob Spieler den Eintrag selbstständig wiederfinden, bleibt im Folgetest zu prüfen.
+
+Bei 360 × 640 Pixeln verdeckte die feste Navigation beim ersten Laden die Mitte beider Aktionsflächen. Der bestehende
+Test prüfte auf dieser Seite den Zustand nach dem Scrollen ans Ende. Eine zusätzliche Prüfung der ersten Ansicht
+schliesst diese Lücke ([startansicht.spec.js](tests/e2e/startansicht.spec.js)). Eine separate Prüfung der Wochenserie
+zeigte zudem, dass bei zwei geplanten Einheiten eine erledigte Pflicht allein nicht genügte. Die Änderung der Serie
+betrifft die Motivation und lässt die Saisonpunkte unverändert. Umsetzung in Kap. 4.1.14.
+
+**Projektfeedback und offene Prüfung:** In meinem Auftrag zu Paket 08.5 habe ich festgehalten, dass ich das Dreieck mit
+der Wiedergabe eines Videos verband und die gelb-braune Hervorhebung als unpassend empfand. Die gewählte Gestaltungsrichtung kombiniert einen blauen Kristall mit einer
+dunklen Karte. Im Folgetest soll beobachtet werden, welche Aktion die Spieler dort erwarten. Dies ist eine
+Gestaltungshypothese: Für die Vorschau liegen aus dieser Prüfung keine Ergebnisse mit Menschen vor. Die Bewertung von
+Codex (82/100) ist eine subjektive KI-Einschätzung und steht nur im [Anhang](#7-anhang-optional).
 
 ## 4. Erweiterungen [Optional]
 
@@ -706,6 +731,62 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   <img src="docs/screenshots/anpfiff/17-trainer-vorschlaege.png" alt="Trainer wählt einen Vorschlag für Woche 1" width="220">
 </p>
 
+#### 4.1.14 Startansicht, Kristall und Wochenserie (Paket 08.5, 20.12.2026)
+
+- **Ausgangslage und Quelle:** Eine technische Review durch Codex (KI) auf `ab0d22b` fand zwei Befunde: **B1** – bei
+  360 × 640 und 375 × 667 Pixeln verdeckte die Navigation unten beim ersten Laden beide Aktionen der Karte «Nächste
+  Aufgabe»; **B2** – die Wochenserie verlangte zwei Einheiten, obwohl die zweite Einheit seit Paket 08 freiwillig ist.
+  Dazu kam mein Gestaltungsfeedback: Das Play-Dreieck wirkte wie «Video abspielen», die gelb-braune Karte passte nicht
+  zum blauen Auftritt. B1 und B2 sind technische Befunde, keine Testpersonen. Bericht und Belege:
+  [docs/tests-paket-08-5/codex-review-08](docs/tests-paket-08-5/codex-review-08/Review.md).
+- **Entscheide (E1–E6, von mir):** lokale Testdatenbank statt Atlas (E1); Serienregel umsetzen und in der Vorschau
+  aktivieren, als Vorschlag für den Trainer (E2); vorerst keine Spielerfigur, aber Platz dafür (E3); K1 eindeutiger
+  formulieren (E4); KI-Log als Entwurf (E5); kein Push, Merge oder Deployment vor der gemeinsamen Prüfung (E6).
+- **Änderungen** (IDs P085-01 bis P085-11, Details im [Testbericht](docs/testbericht-paket-08-5.md#2-befunde-und-änderungen)):
+  - **Startkarte** ([NaechsteAufgabe.svelte](src/lib/components/NaechsteAufgabe.svelte)): Kopf «Woche 5 · Flügel»,
+    Titel, «15 Min. · Zuhause», direkt danach «Einheit ansehen» und «Andere Aktivität». Der Termin steht als Zeile
+    «Termin: Mittwoch (heute)» mit «Termin ändern»; die Auswahl klappt erst bei Bedarf auf (bei vergangenem Tag offen,
+    mit Erklärung). Darunter Warum, Material und ein Fortschrittsbalken bis zum nächsten Rang.
+  - **Kopf** ([AppHeader.svelte](src/lib/components/AppHeader.svelte)): «Trainer-Bereich» als kompakte Pille neben der
+    Begrüssung; lange Titel werden an Silbengrenzen getrennt.
+  - **Kristall statt Play** ([Kristall.svelte](src/lib/components/Kristall.svelte),
+    [EinheitKarte.svelte](src/lib/components/EinheitKarte.svelte)): dekoratives SVG (`aria-hidden`), leuchtet beim
+    Laden einmal kurz auf (nicht bei reduzierter Bewegung); Karte in Nachtblau mit eisblauer Kante; eigener Pfeil
+    rechts; Tastaturfokus weiss und vom Hervorheben unterscheidbar.
+  - **Farben einheitlich** ([app.css](src/app.css)): Gelb nur noch für echte Warnungen (z. B. Teamtraining am gewählten
+    Tag), Gold nur für erreichte Abzeichen und neue Trikots. Level-Karte, Ladebalken, Hinweise, Spielplan und
+    Trainer-Vorschläge auf Blau umgestellt. Hover-Effekte nur auf Geräten mit Maus.
+  - **Grosse Schrift und Tastatur** (gefunden mit dem neuen Zusatztest): Bei 200 % Text liefen fünf Zeilen seitlich aus
+    dem Bild (Seite 605 statt 360 px breit); jetzt brechen sie um. Beim Tabben scrollt der Browser das fokussierte
+    Element über die feste Navigation statt dahinter.
+  - **Serienregel (Vorschlag)** ([belohnung.js](src/lib/belohnung.js), Schalter `SERIENREGEL_VORSCHLAG`): Bei
+    Saisonplänen mit freiwilliger Einheit zählt eine Woche, wenn die **Pflichteinheit** erledigt oder ersetzt ist. Die
+    freiwillige Einheit bleibt freiwillig und ersetzt die Pflicht nicht. Pause schützt die Serie, eine laufende Woche
+    beendet sie nicht, Spielwochen ohne Pflicht zählen neutral. Alte Wochen ohne Kennzeichen behalten die Regel «mind.
+    2 Einheiten». Saisonpunkte unverändert.
+- **Vorher / Nachher:**
+
+  | Ansicht           | Vorher                                                                                | Nachher                                                                      |
+  | ----------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+  | Start 360 × 640   | [Aktionen unter der Navigation](docs/screenshots/paket-08-5/vorher-start-360x640.png) | [beide Aktionen frei](docs/screenshots/paket-08-5/nachher-start-360x640.png) |
+  | Start 375 × 667   | [Unterkante verdeckt](docs/screenshots/paket-08-5/vorher-start-375x667.png)           | [frei](docs/screenshots/paket-08-5/nachher-start-375x667.png)                |
+  | Wochenliste       | gelbe Karte mit Play-Dreieck (Bild 13 in 4.1.13)                                      | [Kristall, blaue Karte](docs/screenshots/paket-08-5/nachher-wochenliste.png) |
+  | Serie (Unit-Test) | Pflicht erledigt + freiwillig offen: zählt nicht                                      | zählt (Vorschlag)                                                            |
+
+- **Durchgeführte Tests:** Vorher-Test der ersten Ansicht 8 bestanden / 4 fehlgeschlagen; nachher siehe
+  [Testbericht, Abschnitt 3](docs/testbericht-paket-08-5.md#3-testläufe). Neue Tests:
+  [startansicht.spec.js](tests/e2e/startansicht.spec.js) (6 Grössen, Vorlage von Codex, Assertions unverändert),
+  [startansicht-zusatz.spec.js](tests/e2e/startansicht-zusatz.spec.js) (320 px, 200 % Text, Tastatur, überfällige
+  Einheit), [serienregel.test.js](src/lib/serienregel.test.js), [punkte-grenzen.test.js](src/lib/punkte-grenzen.test.js).
+- **Restfragen:** Bestätigt der Trainer die Serienregel? Verstehen die Spieler den Kristall (Frage erst nach K1–K4)?
+  Finden sie «Termin ändern»? Das zeigt erst der Folgetest mit Menschen.
+
+<p>
+  <img src="docs/screenshots/paket-08-5/nachher-start-360x640.png" alt="Erster Bildschirm bei 360 × 640: Karte mit Kristall, Einheit ansehen und Andere Aktivität über der Navigation" width="220">
+  <img src="docs/screenshots/paket-08-5/nachher-termin-offen.png" alt="Aufgeklappte Terminwahl «Wann passt es dir?»" width="220">
+  <img src="docs/screenshots/paket-08-5/nachher-wochenliste.png" alt="Wochenliste mit hervorgehobener Einheit, Kristall und Pfeil" width="220">
+</p>
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
@@ -713,7 +794,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Beschreibung & Nutzen:** 78 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
-- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+- **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,
+  207 Tests bestanden ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -724,7 +806,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Beschreibung & Nutzen:** 33 Playwright-Tests (davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
-- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal gegen eine eigene MongoDB auf
+  `127.0.0.1`): 173 bestanden, 11 übersprungen (Screenshot-Skripte, Tastaturtest in WebKit), 0 fehlgeschlagen; ein
+  vorheriger Lauf hatte einen Timeout ohne App-Fehler ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 
   **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
 
@@ -762,7 +846,11 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - **Claude** (Anthropic, Modell Claude Opus 5.5) in der Claude-App mit Zugriff auf meine Projektordner, 29.–30.11. (Plan, Implementierung, Dokumentation, Tutor), dazu am 30.11. ein zweiter Claude-Chat für ein Review.
   - **Claude Code** (Desktop-App, gleiches Modell) ab 04.12.: mit Terminal auf meinem PC (Node.js, npm, Git, Playwright), Websuche, Plan-Modus und einem Browser-Fenster, in dem ich mich selbst bei GitHub angemeldet habe. Am 09.12. arbeitete eine zweite Claude-Code-Sitzung selbstständig an vorbereitenden Aufgaben (Kap. 6.2).
   - **Claude in den Übungen 8–10:** Ideen kritisch vergleichen, Texte überarbeiten, Flowchart.
-  - Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet.
+  - **Codex** (OpenAI) am 20.12.2026 für eine technische Review des Stands `ab0d22b` in einer separaten Kopie
+    (Paket 08.5, [Belege](docs/tests-paket-08-5/codex-review-08/Review.md)); das Modell steht nicht im Bericht. Die
+    Umsetzung der Befunde machte danach Claude Code (Kap. 4.1.14, [KI-Logbuch](docs/ki-einsatz.md)).
+  - Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen,
+    ob vor dem 20.12. weitere Tools wie Codex oder ChatGPT im Einsatz waren]_
 - **Zweck & Umfang**:
   - **Mindestumfang (Übung 11):** Der KI-Agent hat nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben).
   - **Werkzeuge und Qualität (04.12.):** ESLint, Prettier, svelte-check, Vitest- und Playwright-Tests, GitHub Actions, Netlify Deploy Previews, Lighthouse-Messungen und Screenshots.
@@ -830,3 +918,10 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
 - **Testskript & Materialien:** 🔲
 - **Rohdaten/Auswertung:** 🔲
+- **Technische Review durch Codex (Paket 08.5, 20.12.2026):** [Bericht und Belege](docs/tests-paket-08-5/codex-review-08/Review.md),
+  Umsetzung im [Testbericht Paket 08.5](docs/testbericht-paket-08-5.md). Codex vergab 82/100 nach einer selbst gewählten
+  Gewichtung (Kernaufgaben 29/30, Mobilansicht 17/25, Trainingslogik 15/20, Testqualität 14/15, Datenschutz im
+  Demobetrieb 7/10). Das ist eine **subjektive KI-Einschätzung**: keine ZHAW-Note, kein SUS, kein Nutzerergebnis, keine
+  Sicherheitsfreigabe, kein Penetrationstest und kein Beleg für echte Geräte oder Netlify.
+- **Stand gegenüber den ZHAW-Kriterien:** Übersicht mit Nachweisen in der
+  [Abgabe-Checkliste](docs/abgabe-checkliste.md#stand-nach-paket-085-20122026).

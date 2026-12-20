@@ -16,8 +16,11 @@
 	--blau-hell: #123261; /* selected option, info surface, chips */
 	--akzent-text: #8fe3ff; /* links and accent text ("ice" of the prototype, a bit softer) */
 	--eis: #6bebff; /* highlights: progress bars, active tab, small labels */
-	--gelb: #f2c200; /* highlight: today's unit */
-	--gelb-hell: #3a3113;
+	/* Paket 08.5: yellow only for real warnings, gold only for rare rewards (badges, a new jersey);
+	   the next task and other highlights use ice blue (--kante) */
+	--gelb: #f2c200; /* warnings; gold edge of rare rewards */
+	--gelb-hell: #3a3113; /* surface of real warnings only */
+	--gold-flaeche: rgb(242 194 0 / 0.07); /* rare reward: a trace of gold on night blue, no brown */
 	--auf-gelb: #1a1a1a; /* text on yellow */
 	--gruen: #7fd99a; /* status "erledigt": text and lines */
 	--gruen-hell: #143a26;
@@ -27,13 +30,18 @@
 	--rot: #ff9a90; /* errors: text and lines */
 	--rot-hell: #481c1c;
 	--rot-knopf: #b3261e; /* red button with white text */
-	--text: #f4f9ff;
+	--text: #f4f8ff;
 	--text-leise: #aec1db;
 	--rand: #385276;
 	--rand-leicht: #263955;
-	--hintergrund: #050c19;
-	--weiss: #0f2140; /* surface of cards and fields */
-	--karte-verlauf: linear-gradient(140deg, #112441, #0a172c);
+	/* Paket 08.5 (design draft of the project owner, ARDOR XI as inspiration): night blue, surface,
+	   focus gradient, a fine ice-blue edge for the one highlighted card */
+	--hintergrund: #070f20;
+	--flaeche: #112544;
+	--fokus-verlauf: #123967;
+	--kante: #48d9ff;
+	--weiss: #112544; /* surface of cards and fields */
+	--karte-verlauf: linear-gradient(140deg, #112544, #0a1830);
 	--karte-akzent: linear-gradient(120deg, #0e305c, #0b1831);
 	--knopf-verlauf: linear-gradient(114deg, #154ad9, #0b5fd6);
 	--balken-verlauf: linear-gradient(90deg, #2366ff, #42ebff);
@@ -82,6 +90,11 @@
    The Netlify badge or drawer is only shown to logged-in team members (checked on 20.12.2026: the
    HTML for visitors contains no Netlify script), so here the bar takes the place of --platz-unten. */
 @media (max-width: 767px) {
+	/* Paket 08.5 (B1a): when the keyboard moves the focus, the browser scrolls the element above the
+	   fixed bottom navigation instead of behind it */
+	html:has(.mit-navigation) {
+		scroll-padding-bottom: calc(var(--nav-hoehe) + env(safe-area-inset-bottom) + 0.5rem);
+	}
 	.mit-navigation {
 		--nav-unten: calc(var(--nav-hoehe) + env(safe-area-inset-bottom));
 		--platz-unten: 0px;
@@ -100,6 +113,8 @@ body {
 }
 
 body {
+	/* At 200% text, system fonts can make a single German word wider than a card. */
+	overflow-wrap: anywhere;
 	font-family:
 		system-ui,
 		-apple-system,
@@ -116,11 +131,15 @@ body {
 	min-height: 100dvh;
 }
 
+/* Paket 08.5: long German words in titles are hyphenated at syllables (lang="de-CH") instead of
+   running out of the card with large text settings */
 h1,
 h2,
 h3 {
 	line-height: 1.25;
 	margin: 0;
+	hyphens: auto;
+	overflow-wrap: anywhere;
 }
 
 /* Titles like the prototype: italic, condensed, capitals (the DOM text stays as written) */
@@ -279,19 +298,22 @@ a {
 	box-shadow: 0 6px 26px rgb(0 93 255 / 0.13);
 }
 
-.btn-primaer:hover {
-	background: var(--blau-dunkel);
-	border-color: var(--eis);
+/* Paket 08.5: hover only on devices with a mouse; on phones a tapped button kept the hover look
+   (dark surface with ice edge) and looked "pressed" or disabled */
+@media (hover: hover) {
+	.btn-primaer:hover {
+		background: linear-gradient(114deg, #1d58f0, #1170ea);
+		border-color: var(--eis);
+	}
+	.btn-sekundaer:hover {
+		background: var(--blau-hell);
+	}
 }
 
 .btn-sekundaer {
 	background: #132644;
 	border: 1px solid #304869;
 	color: var(--akzent-text);
-}
-
-.btn-sekundaer:hover {
-	background: var(--blau-hell);
 }
 
 .aktionen {

@@ -1,0 +1,46 @@
+﻿startansicht-zusatz.spec.js (B1a, B3) nach den Korrekturen P085-10/11, lokale MongoDB 127.0.0.1, fcwbDB_test, FCWB_HEUTE=Mi, frischer Build, Start 20.12.2026 19:11
+npx.cmd : [WebServer] (node:16872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+In Zeile:1 Zeichen:1048
++ ... ng utf8 $l; npx.cmd playwright test startansicht-zusatz startansicht. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 1 worker
+
+(node:15860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [iphone] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (2.7s)
+  ok  2 [iphone] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (2.0s)
+  -   3 [iphone] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation
+  ok  4 [iphone] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (2.2s)
+  ok  5 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (1.8s)
+  ok  6 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (1.9s)
+  ok  7 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (1.6s)
+  ok  8 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (1.7s)
+  ok  9 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (1.8s)
+  ok 10 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (2.9s)
+(node:17076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 [desktop] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (794ms)
+  ok 12 [desktop] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (640ms)
+  ok 13 [desktop] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation (665ms)
+  ok 14 [desktop] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (729ms)
+  ok 15 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (651ms)
+  ok 16 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (656ms)
+  ok 17 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (654ms)
+  ok 18 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (662ms)
+  ok 19 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (666ms)
+  ok 20 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (764ms)
+
+  1 skipped
+  19 passed (44.9s)
+exit=0

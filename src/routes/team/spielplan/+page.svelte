@@ -135,9 +135,10 @@
 		gap: 0.25rem;
 		padding: 0.75rem 1rem;
 	}
+	/* next game: highlight like the next task (ice blue), not a warning (Paket 08.5) */
 	.spiel.naechstes {
-		border-color: var(--gelb);
-		background: var(--gelb-hell);
+		border-color: var(--kante);
+		background: linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 	}
 	.spiel.vorbei {
 		background: var(--grau-status-hell);
@@ -170,8 +171,8 @@
 		color: var(--auf-farbe);
 	}
 	.naechstes-marke {
-		background: var(--gelb);
-		color: var(--auf-gelb);
+		background: var(--eis);
+		color: var(--hintergrund);
 	}
 	table {
 		width: 100%;

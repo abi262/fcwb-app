@@ -4,10 +4,15 @@
 	// The reward after a completed unit is shown separately (Belohnung.svelte, top of the overview).
 	let { level, serie, xpWoche = null, mitLink = true } = $props();
 
+	// Paket 08.5: with the proposed rule (season plans) the compulsory unit is enough;
+	// the voluntary unit stays voluntary
+	let bedingung = $derived(serie.pflichtRegel ? 'erledigter Pflichteinheit' : 'mind. 2 Einheiten');
 	let serieText = $derived(
 		serie.wochen === 0
-			? 'Serie: neue Serie startet mit 2 Einheiten pro Woche'
-			: `Serie: ${serie.wochen} ${serie.wochen === 1 ? 'Woche' : 'Wochen'} mit mind. 2 Einheiten`
+			? serie.pflichtRegel
+				? 'Serie: neue Serie startet mit deiner Pflichteinheit'
+				: 'Serie: neue Serie startet mit 2 Einheiten pro Woche'
+			: `Serie: ${serie.wochen} ${serie.wochen === 1 ? 'Woche' : 'Wochen'} mit ${bedingung}`
 	);
 	let fehlt = $derived(level.naechstes ? level.naechstes.ab - level.xp : 0);
 </script>
@@ -56,20 +61,24 @@
 
 <style>
 	.level {
-		border-left: 6px solid var(--gelb);
+		border-left: 4px solid var(--kante);
 		display: flex;
 		flex-direction: column;
 		gap: var(--abstand-2);
 	}
 	.kopf {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--abstand-3);
+	}
+	.kopf > div {
+		min-width: 0;
 	}
 	.kopf .label-klein {
 		margin: 0;
 	}
-	/* level number as a small yellow badge; dark text on yellow: contrast 10:1 */
+	/* level number as a small crystal-blue badge (Paket 08.5: no yellow outside warnings) */
 	.abzeichen-nr {
 		display: grid;
 		place-items: center;
@@ -77,8 +86,10 @@
 		height: 44px;
 		flex: none;
 		border-radius: var(--radius);
-		background: var(--gelb);
-		color: var(--auf-gelb);
+		border: 1px solid var(--kante);
+		background: linear-gradient(160deg, #1f5fd6, var(--fokus-verlauf));
+		box-shadow: 0 0 14px rgb(72 217 255 / 0.25);
+		color: var(--auf-farbe);
 		font-size: 1.25rem;
 		font-weight: 900;
 	}
@@ -93,7 +104,7 @@
 	}
 	.fuellung {
 		height: 100%;
-		background: linear-gradient(90deg, var(--blau), var(--blau-dunkel));
+		background: var(--balken-verlauf);
 		border-radius: var(--radius-rund);
 		transition: width var(--dauer-mittel) ease;
 	}

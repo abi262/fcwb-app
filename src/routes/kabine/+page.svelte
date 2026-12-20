@@ -153,8 +153,9 @@
 		color: var(--akzent-text);
 	}
 	.neu {
+		/* newly unlocked jersey = rare reward: gold edge on night blue (Paket 08.5) */
 		border-color: var(--gelb);
-		background: var(--gelb-hell);
+		background: var(--gold-flaeche);
 	}
 	.raster {
 		list-style: none;

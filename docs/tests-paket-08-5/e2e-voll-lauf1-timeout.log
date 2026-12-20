@@ -1,0 +1,248 @@
+Voller Lauf · Branch feat/paket-08-5 (Basis ab0d22b + lokaler Diff, Endstand) · lokale MongoDB 7.0.14 127.0.0.1, fcwbDB_test, FCWB_HEUTE=Mi · Start 20.12.2026 19:13
+npx.cmd : [WebServer] (node:33732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+In Zeile:1 Zeichen:1779
++ ... ncoding utf8 $l; npx.cmd playwright test --reporter=list 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 184 tests using 1 worker
+
+(node:19276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [iphone] › tests\e2e\auslassen.spec.js:6:1 › Einheit heute auslassen und wieder öffnen (5.3s)
+  ok   2 [iphone] › tests\e2e\auslassen.spec.js:28:1 › An einem anderen Tag heisst der Button nur «Auslassen» (2.1s)
+  ok   3 [iphone] › tests\e2e\belohnung.spec.js:17:1 › Erledigen gibt XP und feiert den Levelaufstieg, Rückgängig nimmt ihn zurück (4.2s)
+  ok   4 [iphone] › tests\e2e\belohnung.spec.js:54:1 › Jede erledigte Einheit zeigt ihren Bonus, die Summe stimmt (3.9s)
+  ok   5 [iphone] › tests\e2e\belohnung.spec.js:73:1 › Auslassen gibt keine XP und zieht nichts ab (3.1s)
+  ok   6 [iphone] › tests\e2e\belohnung.spec.js:85:1 › Fortschrittsseite zeigt Abzeichen und Pause-Woche (3.3s)
+  ok   7 [iphone] › tests\e2e\belohnung.spec.js:102:1 › Fortschrittsseite ohne Barrierefreiheits-Fehler (2.5s)
+  ok   8 [iphone] › tests\e2e\design.spec.js:25:1 › all pages at 360 px: dark design without contrast errors, no horizontal scrolling (29.9s)
+  ok   9 [iphone] › tests\e2e\design.spec.js:58:1 › 360 px: navigation fixed at the bottom, never over the actions; desktop at the top (4.5s)
+  ok  10 [iphone] › tests\e2e\design.spec.js:113:1 › «Mehr» leads to Kabine, Spielplan and Übungen (4.8s)
+  ok  11 [iphone] › tests\e2e\design.spec.js:132:1 › motion can be switched off and on again, it stays after a reload (2.5s)
+  ok  12 [iphone] › tests\e2e\erledigt.spec.js:6:1 › Einheit als erledigt markieren und rückgängig machen (3.6s)
+  ok  13 [iphone] › tests\e2e\erledigt.spec.js:31:1 › Erledigte Einheit später wieder als offen markieren (3.0s)
+  ok  14 [iphone] › tests\e2e\ersatz.spec.js:16:1 › Andere Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie (4.3s)
+  ok  15 [iphone] › tests\e2e\ersatz.spec.js:44:1 › Ersetzen lässt sich rückgängig machen (4.0s)
+  ok  16 [iphone] › tests\e2e\ersatz.spec.js:62:1 › 360 px: «Andere Aktivität eintragen» neben Erledigen und Auslassen, Turnier genau einmal (4.6s)
+  ok  17 [iphone] › tests\e2e\ersatz.spec.js:113:1 › Formular prüft die Eingaben und behält sie (3.9s)
+  ok  18 [iphone] › tests\e2e\ersatz.spec.js:133:1 › Ersatz-Formular ohne Barrierefreiheits-Fehler (3.7s)
+  ok  19 [iphone] › tests\e2e\feedback.spec.js:13:1 › Feedback geben: Trainer sieht Bewertung und Kommentar (4.1s)
+  ok  20 [iphone] › tests\e2e\feedback.spec.js:33:1 › Feedback-Link in der Meldung nach dem Erledigen (3.2s)
+  ok  21 [iphone] › tests\e2e\feedback.spec.js:42:1 › Wieder offen: Feedback verschwindet, kein Formular bei offenen Einheiten (3.9s)
+  ok  22 [iphone] › tests\e2e\kabine.spec.js:5:1 › Kabine shows the season points, the equipped jersey and locked ranks (1.3s)
+  ok  23 [iphone] › tests\e2e\kabine.spec.js:14:1 › equip a lower jersey, then the highest one again (2.3s)
+  ok  24 [iphone] › tests\e2e\kabine.spec.js:28:1 › a locked jersey cannot be equipped, even with a forged form (1.3s)
+  ok  25 [iphone] › tests\e2e\kabine.spec.js:39:1 › Trikot-Show starts with SSS, compares with SS and changes nothing (2.0s)
+  ok  26 [iphone] › tests\e2e\kabine.spec.js:50:1 › all eight kit images load and the page fits a 360 px phone (3.0s)
+  ok  27 [iphone] › tests\e2e\kabine.spec.js:63:1 › goalkeepers see the black kit for E and D (1.3s)
+  ok  28 [iphone] › tests\e2e\naechste-aufgabe.spec.js:7:1 › next task on the first screen with time, place, material, reason and points to the next jersey (1.8s)
+  ok  29 [iphone] › tests\e2e\naechste-aufgabe.spec.js:24:1 › the appointment can be moved to a later day, never into the past (3.9s)
+  ok  30 [iphone] › tests\e2e\naechste-aufgabe.spec.js:53:1 › K1 on a team training day: the day is saved and a warning (no automatic change) appears (3.4s)
+  ok  31 [iphone] › tests\e2e\naechste-aufgabe.spec.js:68:1 › planned day already over: today is preselected and saving works (preview on a Sunday, 20.12.2026) (2.7s)
+  ok  32 [iphone] › tests\e2e\naechste-aufgabe.spec.js:99:1 › tournament as own activity: visible exactly once in the overview after reload, undo restores it (4.5s)
+  ok  33 [iphone] › tests\e2e\naechste-aufgabe.spec.js:126:1 › feedback offers «Leicht», «Passend» and «Zu schwer» (2.0s)
+  ok  34 [iphone] › tests\e2e\navigation.spec.js:5:1 › Zurück-Link führt zur Wochenübersicht, ohne den Status zu ändern (2.9s)
+  ok  35 [iphone] › tests\e2e\navigation.spec.js:20:1 › Trainer-Bereich ist ohne Scrollen erreichbar (R1-1) (2.7s)
+  ok  36 [iphone] › tests\e2e\navigation.spec.js:36:1 › «Heute» nur bei der Einheit für den heutigen Wochentag (3.0s)
+  ok  37 [iphone] › tests\e2e\navigation.spec.js:52:1 › Unbekannte Adresse zeigt die deutsche Fehlerseite (1.8s)
+  ok  38 [iphone] › tests\e2e\navigation.spec.js:60:1 › Ungültige Einheit-ID zeigt eine verständliche Meldung (922ms)
+  ok  39 [iphone] › tests\e2e\navigation.spec.js:66:1 › Status einer gelöschten Einheit ändern ergibt eine klare Meldung (507ms)
+  ok  40 [iphone] › tests\e2e\navigation.spec.js:76:1 › Keine automatisch erkennbaren Barrierefreiheits-Fehler (5.9s)
+  ok  41 [iphone] › tests\e2e\profil.spec.js:10:1 › Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche (4.1s)
+  ok  42 [iphone] › tests\e2e\profil.spec.js:58:1 › Spieler wechseln zeigt die Einheiten des anderen Spielers (3.0s)
+  ok  43 [iphone] › tests\e2e\profil.spec.js:72:1 › Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1) (3.2s)
+  ok  44 [iphone] › tests\e2e\profil.spec.js:98:1 › Auswahl und Profil ohne Barrierefreiheits-Fehler (4.0s)
+  ok  45 [iphone] › tests\e2e\profil.spec.js:112:1 › Einrichten ohne seitliches Scrollen, auch auf kleinen Handys (2.8s)
+  -   46 [iphone] › tests\e2e\screenshots-anpfiff.spec.js:10:1 › Screenshots der Anpfiff-Vorschau bei 360 px und am Desktop
+  -   47 [iphone] › tests\e2e\screenshots-paket-08-5.spec.js:10:1 › Paket 08.5 after pictures
+  -   48 [iphone] › tests\e2e\screenshots.spec.js:10:1 › Screenshots der wichtigsten Screens
+  -   49 [iphone] › tests\e2e\screenshots.spec.js:51:1 › Screenshots der Erweiterung
+  -   50 [iphone] › tests\e2e\screenshots.spec.js:93:1 › Screenshots der Trainingspläne
+  ok  51 [iphone] › tests\e2e\spielerkarte.spec.js:13:1 › fill in the card with a seal, it stays after a reload (5.4s)
+  ok  52 [iphone] › tests\e2e\spielerkarte.spec.js:47:1 › own type and no seal: nothing is required beyond the answers (3.4s)
+  ok  53 [iphone] › tests\e2e\spielerkarte.spec.js:64:1 › card page at 360 px: no horizontal scrolling and no accessibility errors (3.4s)
+  ok  54 [iphone] › tests\e2e\spielplan.spec.js:5:1 › schedule shows team, ten games, the Sunday games and the OFV ranking with sources (1.4s)
+  ok  55 [iphone] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (1.9s)
+  ok  56 [iphone] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (2.1s)
+  -   57 [iphone] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation
+  ok  58 [iphone] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (2.2s)
+  ok  59 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (1.5s)
+  ok  60 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (1.9s)
+  ok  61 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (2.0s)
+  ok  62 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (1.7s)
+  ok  63 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (1.9s)
+  ok  64 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (2.8s)
+  ok  65 [iphone] › tests\e2e\team.spec.js:5:1 › team page: 4-3-3, role of the own position, no draft, game of the week (3.9s)
+  ok  66 [iphone] › tests\e2e\teamwoche.spec.js:8:1 › trainer releases week 5, a separate player session sees it only afterwards (7.8s)
+  ok  67 [iphone] › tests\e2e\teamwoche.spec.js:62:1 › a changed draft keeps the released version for players until the next release (3.8s)
+  ok  68 [iphone] › tests\e2e\teamwoche.spec.js:83:1 › Paket 08: the trainer can copy the earlier proposal into the draft, players see nothing yet (2.3s)
+  ok  69 [iphone] › tests\e2e\teamwoche.spec.js:101:1 › an unknown week gives a friendly 404 (1.0s)
+  ok  70 [iphone] › tests\e2e\testdaten.spec.js:16:1 › Abbrechen beim Zurücksetzen ändert nichts (4.5s)
+  ok  71 [iphone] › tests\e2e\testdaten.spec.js:35:1 › Testdaten zurücksetzen stellt die Beispieldaten wieder her (4.3s)
+  ok  72 [iphone] › tests\e2e\testdaten.spec.js:58:1 › Bestätigung zum Zurücksetzen ohne Barrierefreiheits-Fehler (2.7s)
+  ok  73 [iphone] › tests\e2e\trainer.spec.js:11:1 › Leeres Formular zeigt verständliche Fehlermeldungen (1.8s)
+  ok  74 [iphone] › tests\e2e\trainer.spec.js:24:1 › Fehleingaben bleiben erhalten (2.1s)
+  ok  75 [iphone] › tests\e2e\trainer.spec.js:37:1 › Neue Einheit erfassen und bearbeiten (6.0s)
+  ok  76 [iphone] › tests\e2e\trainer.spec.js:76:1 › Einheit löschen nur nach Bestätigung (2.1s)
+  ok  77 [iphone] › tests\e2e\training.spec.js:7:1 › start, pause, finish early and enter the actual minutes once (7.6s)
+  ok  78 [iphone] › tests\e2e\training.spec.js:62:1 › the timer page of a unit that is no longer open leads back to the unit (2.9s)
+  ok  79 [iphone] › tests\e2e\trainingsplan.spec.js:30:1 › Saisonplan über 12 Wochen: eine Pflichteinheit, eine freiwillig, Spielwochen mit Erholung (3.9s)
+  ok  80 [iphone] › tests\e2e\trainingsplan.spec.js:49:1 › Trainer weist einen Plan zu, tauscht eine Übung, der Spieler trainiert damit (8.2s)
+  ok  81 [iphone] › tests\e2e\trainingsplan.spec.js:96:1 › Ohne Gym-Abo keine Gym-Übungen; auf Wunsch mit Warnung sichtbar (2.1s)
+  ok  82 [iphone] › tests\e2e\trainingsplan.spec.js:110:1 › Plan entfernen nur nach Bestätigung (2.0s)
+  ok  83 [iphone] › tests\e2e\trainingsplan.spec.js:122:1 › Trainingsplan-Seiten ohne Barrierefreiheits-Fehler (4.9s)
+  ok  84 [iphone] › tests\e2e\uebungen.spec.js:13:1 › 360 px: all three released clips show with the poster of the same name, or the text (2.0s)
+  ok  85 [iphone] › tests\e2e\uebungen.spec.js:42:1 › the trainer withdraws one clip: text only for it, the others stay; release again (4.7s)
+  ok  86 [iphone] › tests\e2e\wochenabschluss.spec.js:15:1 › quiz: missing answer is refused, then submitted with explanations and 10 points (13.2s)
+  ok  87 [iphone] › tests\e2e\wochenabschluss.spec.js:53:1 › quiz: double and simultaneous submits credit the points only once (3.8s)
+  ok  88 [iphone] › tests\e2e\wochenabschluss.spec.js:70:1 › quiz: a future week or an invalid answer id is not saved (4.2s)
+  ok  89 [iphone] › tests\e2e\wochenabschluss.spec.js:90:1 › review: both choices give 10 points, also without a weekly status (4.5s)
+  x   90 [iphone] › tests\e2e\wochenabschluss.spec.js:118:1 › skipping a unit is neutral: 0 status points, no praise; undo goes back to open (21.0m)
+(node:19004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  91 [iphone] › tests\e2e\wochenabschluss.spec.js:144:1 › done plus another unit skipped keeps the 20 points; undo of the skip changes nothing (12.0s)
+  ok  92 [iphone] › tests\e2e\wochenabschluss.spec.js:175:1 › weekly quiz and review fit a 360 px phone (1.6s)
+(node:12596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  93 [desktop] › tests\e2e\auslassen.spec.js:6:1 › Einheit heute auslassen und wieder öffnen (1.3s)
+  ok  94 [desktop] › tests\e2e\auslassen.spec.js:28:1 › An einem anderen Tag heisst der Button nur «Auslassen» (709ms)
+  ok  95 [desktop] › tests\e2e\belohnung.spec.js:17:1 › Erledigen gibt XP und feiert den Levelaufstieg, Rückgängig nimmt ihn zurück (1.4s)
+  ok  96 [desktop] › tests\e2e\belohnung.spec.js:54:1 › Jede erledigte Einheit zeigt ihren Bonus, die Summe stimmt (1.1s)
+  ok  97 [desktop] › tests\e2e\belohnung.spec.js:73:1 › Auslassen gibt keine XP und zieht nichts ab (892ms)
+  ok  98 [desktop] › tests\e2e\belohnung.spec.js:85:1 › Fortschrittsseite zeigt Abzeichen und Pause-Woche (1.0s)
+  ok  99 [desktop] › tests\e2e\belohnung.spec.js:102:1 › Fortschrittsseite ohne Barrierefreiheits-Fehler (1.7s)
+  ok 100 [desktop] › tests\e2e\design.spec.js:25:1 › all pages at 360 px: dark design without contrast errors, no horizontal scrolling (15.3s)
+  ok 101 [desktop] › tests\e2e\design.spec.js:58:1 › 360 px: navigation fixed at the bottom, never over the actions; desktop at the top (1.4s)
+  ok 102 [desktop] › tests\e2e\design.spec.js:113:1 › «Mehr» leads to Kabine, Spielplan and Übungen (2.0s)
+  ok 103 [desktop] › tests\e2e\design.spec.js:132:1 › motion can be switched off and on again, it stays after a reload (1.2s)
+  ok 104 [desktop] › tests\e2e\erledigt.spec.js:6:1 › Einheit als erledigt markieren und rückgängig machen (1.1s)
+  ok 105 [desktop] › tests\e2e\erledigt.spec.js:31:1 › Erledigte Einheit später wieder als offen markieren (963ms)
+  ok 106 [desktop] › tests\e2e\ersatz.spec.js:16:1 › Andere Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie (2.5s)
+  ok 107 [desktop] › tests\e2e\ersatz.spec.js:44:1 › Ersetzen lässt sich rückgängig machen (1.7s)
+  ok 108 [desktop] › tests\e2e\ersatz.spec.js:62:1 › 360 px: «Andere Aktivität eintragen» neben Erledigen und Auslassen, Turnier genau einmal (1.9s)
+  ok 109 [desktop] › tests\e2e\ersatz.spec.js:113:1 › Formular prüft die Eingaben und behält sie (2.0s)
+  ok 110 [desktop] › tests\e2e\ersatz.spec.js:133:1 › Ersatz-Formular ohne Barrierefreiheits-Fehler (2.0s)
+  ok 111 [desktop] › tests\e2e\feedback.spec.js:13:1 › Feedback geben: Trainer sieht Bewertung und Kommentar (2.2s)
+  ok 112 [desktop] › tests\e2e\feedback.spec.js:33:1 › Feedback-Link in der Meldung nach dem Erledigen (857ms)
+  ok 113 [desktop] › tests\e2e\feedback.spec.js:42:1 › Wieder offen: Feedback verschwindet, kein Formular bei offenen Einheiten (1.7s)
+  ok 114 [desktop] › tests\e2e\kabine.spec.js:5:1 › Kabine shows the season points, the equipped jersey and locked ranks (600ms)
+  ok 115 [desktop] › tests\e2e\kabine.spec.js:14:1 › equip a lower jersey, then the highest one again (831ms)
+  ok 116 [desktop] › tests\e2e\kabine.spec.js:28:1 › a locked jersey cannot be equipped, even with a forged form (671ms)
+  ok 117 [desktop] › tests\e2e\kabine.spec.js:39:1 › Trikot-Show starts with SSS, compares with SS and changes nothing (798ms)
+  ok 118 [desktop] › tests\e2e\kabine.spec.js:50:1 › all eight kit images load and the page fits a 360 px phone (961ms)
+  ok 119 [desktop] › tests\e2e\kabine.spec.js:63:1 › goalkeepers see the black kit for E and D (560ms)
+  ok 120 [desktop] › tests\e2e\naechste-aufgabe.spec.js:7:1 › next task on the first screen with time, place, material, reason and points to the next jersey (680ms)
+  ok 121 [desktop] › tests\e2e\naechste-aufgabe.spec.js:24:1 › the appointment can be moved to a later day, never into the past (1.5s)
+  ok 122 [desktop] › tests\e2e\naechste-aufgabe.spec.js:53:1 › K1 on a team training day: the day is saved and a warning (no automatic change) appears (1.4s)
+  ok 123 [desktop] › tests\e2e\naechste-aufgabe.spec.js:68:1 › planned day already over: today is preselected and saving works (preview on a Sunday, 20.12.2026) (1.3s)
+  ok 124 [desktop] › tests\e2e\naechste-aufgabe.spec.js:99:1 › tournament as own activity: visible exactly once in the overview after reload, undo restores it (2.2s)
+  ok 125 [desktop] › tests\e2e\naechste-aufgabe.spec.js:126:1 › feedback offers «Leicht», «Passend» and «Zu schwer» (680ms)
+  ok 126 [desktop] › tests\e2e\navigation.spec.js:5:1 › Zurück-Link führt zur Wochenübersicht, ohne den Status zu ändern (815ms)
+  ok 127 [desktop] › tests\e2e\navigation.spec.js:20:1 › Trainer-Bereich ist ohne Scrollen erreichbar (R1-1) (1.0s)
+  ok 128 [desktop] › tests\e2e\navigation.spec.js:36:1 › «Heute» nur bei der Einheit für den heutigen Wochentag (947ms)
+  ok 129 [desktop] › tests\e2e\navigation.spec.js:52:1 › Unbekannte Adresse zeigt die deutsche Fehlerseite (635ms)
+  ok 130 [desktop] › tests\e2e\navigation.spec.js:60:1 › Ungültige Einheit-ID zeigt eine verständliche Meldung (400ms)
+  ok 131 [desktop] › tests\e2e\navigation.spec.js:66:1 › Status einer gelöschten Einheit ändern ergibt eine klare Meldung (164ms)
+  ok 132 [desktop] › tests\e2e\navigation.spec.js:76:1 › Keine automatisch erkennbaren Barrierefreiheits-Fehler (3.5s)
+  ok 133 [desktop] › tests\e2e\profil.spec.js:10:1 › Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche (2.7s)
+  ok 134 [desktop] › tests\e2e\profil.spec.js:58:1 › Spieler wechseln zeigt die Einheiten des anderen Spielers (1.3s)
+  ok 135 [desktop] › tests\e2e\profil.spec.js:72:1 › Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1) (2.0s)
+  ok 136 [desktop] › tests\e2e\profil.spec.js:98:1 › Auswahl und Profil ohne Barrierefreiheits-Fehler (2.5s)
+  ok 137 [desktop] › tests\e2e\profil.spec.js:112:1 › Einrichten ohne seitliches Scrollen, auch auf kleinen Handys (1.7s)
+  -  138 [desktop] › tests\e2e\screenshots-anpfiff.spec.js:10:1 › Screenshots der Anpfiff-Vorschau bei 360 px und am Desktop
+  -  139 [desktop] › tests\e2e\screenshots-paket-08-5.spec.js:10:1 › Paket 08.5 after pictures
+  -  140 [desktop] › tests\e2e\screenshots.spec.js:10:1 › Screenshots der wichtigsten Screens
+  -  141 [desktop] › tests\e2e\screenshots.spec.js:51:1 › Screenshots der Erweiterung
+  -  142 [desktop] › tests\e2e\screenshots.spec.js:93:1 › Screenshots der Trainingspläne
+  ok 143 [desktop] › tests\e2e\spielerkarte.spec.js:13:1 › fill in the card with a seal, it stays after a reload (2.6s)
+  ok 144 [desktop] › tests\e2e\spielerkarte.spec.js:47:1 › own type and no seal: nothing is required beyond the answers (1.6s)
+  ok 145 [desktop] › tests\e2e\spielerkarte.spec.js:64:1 › card page at 360 px: no horizontal scrolling and no accessibility errors (2.1s)
+  ok 146 [desktop] › tests\e2e\spielplan.spec.js:5:1 › schedule shows team, ten games, the Sunday games and the OFV ranking with sources (537ms)
+  ok 147 [desktop] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (631ms)
+  ok 148 [desktop] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (655ms)
+  ok 149 [desktop] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation (634ms)
+  ok 150 [desktop] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (750ms)
+  ok 151 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (636ms)
+  ok 152 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (630ms)
+  ok 153 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (634ms)
+  ok 154 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (661ms)
+  ok 155 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (661ms)
+  ok 156 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (755ms)
+  ok 157 [desktop] › tests\e2e\team.spec.js:5:1 › team page: 4-3-3, role of the own position, no draft, game of the week (1.6s)
+  ok 158 [desktop] › tests\e2e\teamwoche.spec.js:8:1 › trainer releases week 5, a separate player session sees it only afterwards (2.3s)
+  ok 159 [desktop] › tests\e2e\teamwoche.spec.js:62:1 › a changed draft keeps the released version for players until the next release (1.7s)
+  ok 160 [desktop] › tests\e2e\teamwoche.spec.js:83:1 › Paket 08: the trainer can copy the earlier proposal into the draft, players see nothing yet (1.3s)
+  ok 161 [desktop] › tests\e2e\teamwoche.spec.js:101:1 › an unknown week gives a friendly 404 (397ms)
+  ok 162 [desktop] › tests\e2e\testdaten.spec.js:16:1 › Abbrechen beim Zurücksetzen ändert nichts (1.3s)
+  ok 163 [desktop] › tests\e2e\testdaten.spec.js:35:1 › Testdaten zurücksetzen stellt die Beispieldaten wieder her (1.4s)
+  ok 164 [desktop] › tests\e2e\testdaten.spec.js:58:1 › Bestätigung zum Zurücksetzen ohne Barrierefreiheits-Fehler (1.5s)
+  ok 165 [desktop] › tests\e2e\trainer.spec.js:11:1 › Leeres Formular zeigt verständliche Fehlermeldungen (1.1s)
+  ok 166 [desktop] › tests\e2e\trainer.spec.js:24:1 › Fehleingaben bleiben erhalten (1.2s)
+  ok 167 [desktop] › tests\e2e\trainer.spec.js:37:1 › Neue Einheit erfassen und bearbeiten (2.5s)
+  ok 168 [desktop] › tests\e2e\trainer.spec.js:76:1 › Einheit löschen nur nach Bestätigung (816ms)
+  ok 169 [desktop] › tests\e2e\training.spec.js:7:1 › start, pause, finish early and enter the actual minutes once (2.2s)
+  ok 170 [desktop] › tests\e2e\training.spec.js:62:1 › the timer page of a unit that is no longer open leads back to the unit (855ms)
+  ok 171 [desktop] › tests\e2e\trainingsplan.spec.js:30:1 › Saisonplan über 12 Wochen: eine Pflichteinheit, eine freiwillig, Spielwochen mit Erholung (2.2s)
+  ok 172 [desktop] › tests\e2e\trainingsplan.spec.js:49:1 › Trainer weist einen Plan zu, tauscht eine Übung, der Spieler trainiert damit (4.0s)
+  ok 173 [desktop] › tests\e2e\trainingsplan.spec.js:96:1 › Ohne Gym-Abo keine Gym-Übungen; auf Wunsch mit Warnung sichtbar (716ms)
+  ok 174 [desktop] › tests\e2e\trainingsplan.spec.js:110:1 › Plan entfernen nur nach Bestätigung (1.1s)
+  ok 175 [desktop] › tests\e2e\trainingsplan.spec.js:122:1 › Trainingsplan-Seiten ohne Barrierefreiheits-Fehler (2.9s)
+  ok 176 [desktop] › tests\e2e\uebungen.spec.js:13:1 › 360 px: all three released clips show with the poster of the same name, or the text (558ms)
+  ok 177 [desktop] › tests\e2e\uebungen.spec.js:42:1 › the trainer withdraws one clip: text only for it, the others stay; release again (1.1s)
+  ok 178 [desktop] › tests\e2e\wochenabschluss.spec.js:15:1 › quiz: missing answer is refused, then submitted with explanations and 10 points (1.4s)
+  ok 179 [desktop] › tests\e2e\wochenabschluss.spec.js:53:1 › quiz: double and simultaneous submits credit the points only once (705ms)
+  ok 180 [desktop] › tests\e2e\wochenabschluss.spec.js:70:1 › quiz: a future week or an invalid answer id is not saved (655ms)
+  ok 181 [desktop] › tests\e2e\wochenabschluss.spec.js:90:1 › review: both choices give 10 points, also without a weekly status (1.2s)
+  ok 182 [desktop] › tests\e2e\wochenabschluss.spec.js:118:1 › skipping a unit is neutral: 0 status points, no praise; undo goes back to open (1.1s)
+  ok 183 [desktop] › tests\e2e\wochenabschluss.spec.js:144:1 › done plus another unit skipped keeps the 20 points; undo of the skip changes nothing (2.7s)
+  ok 184 [desktop] › tests\e2e\wochenabschluss.spec.js:175:1 › weekly quiz and review fit a 360 px phone (621ms)
+
+
+  1) [iphone] › tests\e2e\wochenabschluss.spec.js:118:1 › skipping a unit is neutral: 0 status points, no praise; undo goes back to open 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.karten-liste a').first()
+        - locator resolved to <a href="/einheiten/6b281c2962a1cfb8901f5bd4" class="einheit-karte status-offen svelte-dit7jh">…</a>
+
+
+      123 | 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
+      124 | 	await page.goto('/');
+    > 125 | 	await page.locator('.karten-liste a').first().click();
+          | 	                                              ^
+      126 | 	await page.getByRole('button', { name: /auslassen/i }).click();
+      127 |
+      128 | 	// neutral info, no tick, no XP, no reward card
+        at <Projekt>\tests\e2e\wochenabschluss.spec.js:125:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\wochenabschluss-skipping-a-7fdad-aise-undo-goes-back-to-open-iphone\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\wochenabschluss-skipping-a-7fdad-aise-undo-goes-back-to-open-iphone\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\wochenabschluss-skipping-a-7fdad-aise-undo-goes-back-to-open-iphone\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\wochenabschluss-skipping-a-7fdad-aise-undo-goes-back-to-open-iphone\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone] › tests\e2e\wochenabschluss.spec.js:118:1 › skipping a unit is neutral: 0 status points, no praise; undo goes back to open 
+  11 skipped
+  172 passed (28.9m)
+exit=1 Ende 19:42

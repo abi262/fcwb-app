@@ -1,0 +1,33 @@
+
+> fcwb-app@0.1.0 test:e2e
+> playwright test --config vorher.config.js --reporter=list startansicht.spec.js
+
+[WebServer] (node:23248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+(node:30380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 360x640 (1.8s)
+(node:26296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 360x740 (1.1s)
+  x   3 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 375x667 (1.4s)
+(node:31752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 390x844 (2.3s)
+  ok  5 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 412x915 (1.6s)
+  ok  6 [iphone] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 1280x800 (1.7s)
+(node:21144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 360x640 (937ms)
+(node:15636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 360x740 (755ms)
+  x   9 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 375x667 (864ms)
+(node:28828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 390x844 (784ms)
+  ok 11 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 412x915 (577ms)
+  ok 12 [desktop] › tests\e2e\startansicht.spec.js:6:3 › Erste Ansicht ohne Scrollen 1280x800 (681ms)

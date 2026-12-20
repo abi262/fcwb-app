@@ -81,8 +81,15 @@
 	<section class="karte" aria-labelledby="serie-titel">
 		<h2 id="serie-titel">Wochen-Serie und Pause</h2>
 		<p class="ohne-abstand">
-			Eine Woche zählt für die Serie, wenn du mindestens 2 Einheiten erledigt oder ersetzt hast.
-			Bist du verletzt oder krank, trag eine Pause ein: Die Serie bleibt dann stehen.
+			{#if data.serie.pflichtRegel}
+				<!-- Paket 08.5: proposed rule for season plans (to be confirmed by the trainer) -->
+				Eine Woche zählt für die Serie, wenn du deine Pflichteinheit erledigt oder ersetzt hast. Die freiwillige
+				Einheit bleibt freiwillig. Bist du verletzt oder krank, trag eine Pause ein: Die Serie bleibt
+				dann stehen.
+			{:else}
+				Eine Woche zählt für die Serie, wenn du mindestens 2 Einheiten erledigt oder ersetzt hast.
+				Bist du verletzt oder krank, trag eine Pause ein: Die Serie bleibt dann stehen.
+			{/if}
 		</p>
 		<form method="POST" action="?/pause" {@attach sperreBeimSenden('Bitte warten …')}>
 			{#if data.serie.pause}
@@ -209,8 +216,9 @@
 		padding: 0.7rem 1rem;
 	}
 	.abzeichen-eintrag.erreicht {
+		/* earned badge = rare reward: gold edge on night blue (Paket 08.5) */
 		border-color: var(--gelb);
-		background: var(--gelb-hell);
+		background: var(--gold-flaeche);
 	}
 	.symbol {
 		font-size: 1.5rem;

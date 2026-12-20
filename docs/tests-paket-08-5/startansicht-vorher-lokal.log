@@ -1,0 +1,171 @@
+Basis ab0d22b, Branch feat/paket-08-5 vor P085-01, lokale MongoDB 7.0.14 127.0.0.1:27027, DB fcwbDB_test, 20.12.2026 18:33
+npx.cmd : [WebServer] (node:16648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+In Zeile:1 Zeichen:1083
++ ... ng utf8 $l; npx.cmd playwright test startansicht --reporter=list 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+(node:5652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (1.4s)
+(node:13000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (1.0s)
+  x   3 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (924ms)
+(node:18400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (1.2s)
+  ok  5 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (1.0s)
+  ok  6 [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (1.6s)
+(node:29048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 (543ms)
+(node:5792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x740 (563ms)
+  x   9 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 (459ms)
+(node:9116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 390x844 (916ms)
+  ok 11 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 412x915 (786ms)
+  ok 12 [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 1280x800 (960ms)
+
+
+  1) [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 ───────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 579.015625
+    Received:    631.828125
+
+      48 | 			expect(a.bottom).toBeLessThanOrEqual(height);
+      49 | 			expect(a.h).toBeGreaterThanOrEqual(44);
+    > 50 | 			if (width < 600) expect(a.bottom).toBeLessThanOrEqual(bar.y - 4);
+         | 			                                  ^
+      51 | 			else expect(a.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      52 | 			expect(a.centre).toBe(true);
+      53 | 		}
+        at <Projekt>\tests\e2e\startansicht.spec.js:50:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-360x640-iphone\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-first-screen-without-scrolling-360x640-iphone\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-360x640-iphone\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-first-screen-without-scrolling-360x640-iphone\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 ───────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 606.015625
+    Received:    614.5625
+
+      48 | 			expect(a.bottom).toBeLessThanOrEqual(height);
+      49 | 			expect(a.h).toBeGreaterThanOrEqual(44);
+    > 50 | 			if (width < 600) expect(a.bottom).toBeLessThanOrEqual(bar.y - 4);
+         | 			                                  ^
+      51 | 			else expect(a.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      52 | 			expect(a.centre).toBe(true);
+      53 | 		}
+        at <Projekt>\tests\e2e\startansicht.spec.js:50:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-375x667-iphone\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-first-screen-without-scrolling-375x667-iphone\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-375x667-iphone\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-first-screen-without-scrolling-375x667-iphone\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 ──────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 579.015625
+    Received:    631.859375
+
+      48 | 			expect(a.bottom).toBeLessThanOrEqual(height);
+      49 | 			expect(a.h).toBeGreaterThanOrEqual(44);
+    > 50 | 			if (width < 600) expect(a.bottom).toBeLessThanOrEqual(bar.y - 4);
+         | 			                                  ^
+      51 | 			else expect(a.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      52 | 			expect(a.centre).toBe(true);
+      53 | 		}
+        at <Projekt>\tests\e2e\startansicht.spec.js:50:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-360x640-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-first-screen-without-scrolling-360x640-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-360x640-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-first-screen-without-scrolling-360x640-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 ──────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 606.015625
+    Received:    614.59375
+
+      48 | 			expect(a.bottom).toBeLessThanOrEqual(height);
+      49 | 			expect(a.h).toBeGreaterThanOrEqual(44);
+    > 50 | 			if (width < 600) expect(a.bottom).toBeLessThanOrEqual(bar.y - 4);
+         | 			                                  ^
+      51 | 			else expect(a.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      52 | 			expect(a.centre).toBe(true);
+      53 | 		}
+        at <Projekt>\tests\e2e\startansicht.spec.js:50:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-375x667-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-first-screen-without-scrolling-375x667-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-first-screen-without-scrolling-375x667-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-first-screen-without-scrolling-375x667-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 ────────
+    [iphone] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 ────────
+    [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 360x640 ───────
+    [desktop] › tests\e2e\startansicht.spec.js:17:2 › first screen without scrolling 375x667 ───────
+  8 passed (26.3s)
+exit=1
