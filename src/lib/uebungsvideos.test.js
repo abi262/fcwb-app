@@ -13,11 +13,12 @@ import {
 describe('trainer releases from the database', () => {
 	it('releases or withdraws single clips, the others keep the state of the file', () => {
 		const liste = mitFreigaben({ wandliegestuetz: true, hueftbruecke: false });
-		expect(liste.map((u) => u.freigabe)).toEqual(['freigegeben', 'entwurf', 'entwurf']);
+		expect(liste.map((u) => u.freigabe)).toEqual(['freigegeben', 'freigegeben', 'entwurf']);
 		expect(mitFreigaben(undefined).map((u) => u.freigabe)).toEqual(UEBUNGEN.map((u) => u.freigabe));
 	});
 	it('looks up only the files of the released clip, poster and clip with the same name', () => {
-		expect(zuPruefen(mitFreigaben({ stuhl: true, 'stuhl-aufstehen': true }))).toEqual([
+		const nurStuhl = { stuhl: true, 'stuhl-aufstehen': true, wandliegestuetz: false };
+		expect(zuPruefen(mitFreigaben({ ...nurStuhl, hueftbruecke: false }))).toEqual([
 			'/videos/uebungen/stuhl-aufstehen.mp4',
 			'/videos/uebungen/stuhl-aufstehen.webp'
 		]);
@@ -83,9 +84,17 @@ describe('video only if released and present', () => {
 		).toBe('/videos/uebungen/test.webp');
 		expect(videoHinweis(freigegeben, ['/videos/uebungen/test.mp4'])).toBeNull();
 	});
-	it('currently: all clips are drafts, so the page shows text only and checks no file', () => {
-		expect(zuPruefen()).toEqual([]);
+	it('all three clips are released by the trainer (20.12.2026): clip and poster with the same name', () => {
+		expect(UEBUNGEN.every((u) => u.freigabe === 'freigegeben' && u.freigabeNotiz)).toBe(true);
+		expect(zuPruefen()).toHaveLength(6);
+		for (const u of UEBUNGEN) expect(u.poster).toBe(`videos/uebungen/${u.id}.webp`);
+		const alle = zuPruefen();
+		expect(bibliothek(alle).every((u) => u.video?.poster && u.hinweis === null)).toBe(true);
+	});
+	it('without the files (online preview) every clip keeps its text guide', () => {
 		const b = bibliothek([]);
-		expect(b.every((u) => u.video === null && u.kurztext)).toBe(true);
+		expect(b.every((u) => u.video === null && u.kurztext && u.hinweis === 'Video folgt.')).toBe(
+			true
+		);
 	});
 });

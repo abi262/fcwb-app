@@ -5,7 +5,8 @@
 		"kurztext": "Hände an Wand · Körper bleibt in einer Linie",
 		"video": "videos/uebungen/wandliegestuetz.mp4",
 		"poster": "videos/uebungen/wandliegestuetz.webp",
-		"freigabe": "entwurf"
+		"freigabe": "freigegeben",
+		"freigabeNotiz": "Fachlich freigegeben vom Trainer für die Vorschau (Trainergespräch, 20.12.2026)"
 	},
 	{
 		"id": "stuhl-aufstehen",
@@ -13,7 +14,8 @@
 		"kurztext": "Beide Füsse am Boden · kontrolliert absetzen",
 		"video": "videos/uebungen/stuhl-aufstehen.mp4",
 		"poster": "videos/uebungen/stuhl-aufstehen.webp",
-		"freigabe": "entwurf"
+		"freigabe": "freigegeben",
+		"freigabeNotiz": "Fachlich freigegeben vom Trainer für die Vorschau (Trainergespräch, 20.12.2026)"
 	},
 	{
 		"id": "hueftbruecke",
@@ -21,6 +23,7 @@
 		"kurztext": "Füsse bleiben am Boden · Hüfte ruhig absenken",
 		"video": "videos/uebungen/hueftbruecke.mp4",
 		"poster": "videos/uebungen/hueftbruecke.webp",
-		"freigabe": "entwurf"
+		"freigabe": "freigegeben",
+		"freigabeNotiz": "Fachlich freigegeben vom Trainer für die Vorschau (Trainergespräch, 20.12.2026)"
 	}
 ]
