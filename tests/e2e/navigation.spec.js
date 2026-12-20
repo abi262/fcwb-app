@@ -46,7 +46,8 @@ test('«Heute» nur bei der Einheit für den heutigen Wochentag', async ({ page,
 	await expect(page.getByRole('link', { name: /Antritt und Sprint/ })).toContainText(
 		'Nächste · Freitag'
 	);
-	await expect(page.getByText('Heute', { exact: true })).toHaveCount(0);
+	// ARDOR XI: «Heute» is also the name of the first tab; only the unit cards in main count
+	await expect(page.getByRole('main').getByText('Heute', { exact: true })).toHaveCount(0);
 });
 
 test('Unbekannte Adresse zeigt die deutsche Fehlerseite', async ({ page }) => {

@@ -3,36 +3,33 @@
 	// in the clickable prototype, with icon, visible label and the active item marked; on the desktop at
 	// the top and sticky. The space below the content and the sticky action bar of a unit sit above it
 	// (--nav-unten in app.css), the iPhone home indicator below it (safe-area-inset-bottom).
-	// Paket 08: "Team" is reached from "Woche" and "Mehr", so the bar keeps four items.
+	// ARDOR XI (A1, brief of 21.12.2026): Heute · Training · Team · Profil. The earlier pages stay at their
+	// URLs and belong to one of the four areas: Verlauf, Kabine and the settings ("Mehr") to Profil,
+	// the exercise library to Training, the schedule to Team.
 	import { page } from '$app/state';
+	import { ICON_PFADE } from '#lib/components/icons.js';
 
-	// Simple line icons (24 × 24), decorative: the label names the item
-	const ICONS = {
-		woche: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
-		verlauf: 'M5 20V11M10 20V6M15 20v-9M20 20V9M3 20h18',
-		profil: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',
-		mehr: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z'
-	};
+	const beginntMit = (p, liste) => liste.some((s) => p === s || p.startsWith(`${s}/`));
 
 	const PUNKTE = [
 		{
 			href: '/',
-			text: 'Woche',
-			icon: ICONS.woche,
-			aktiv: (p) => p === '/' || p.startsWith('/einheiten') || p.startsWith('/woche')
+			text: 'Heute',
+			icon: ICON_PFADE.heute,
+			aktiv: (p) => p === '/' || beginntMit(p, ['/einheiten', '/woche'])
 		},
 		{
-			href: '/fortschritt',
-			text: 'Verlauf',
-			icon: ICONS.verlauf,
-			aktiv: (p) => p.startsWith('/fortschritt')
+			href: '/training',
+			text: 'Training',
+			icon: ICON_PFADE.training,
+			aktiv: (p) => beginntMit(p, ['/training', '/uebungen'])
 		},
-		{ href: '/profil', text: 'Profil', icon: ICONS.profil, aktiv: (p) => p.startsWith('/profil') },
+		{ href: '/team', text: 'Team', icon: ICON_PFADE.team, aktiv: (p) => beginntMit(p, ['/team']) },
 		{
-			href: '/mehr',
-			text: 'Mehr',
-			icon: ICONS.mehr,
-			aktiv: (p) => ['/mehr', '/kabine', '/team', '/uebungen'].some((s) => p.startsWith(s))
+			href: '/profil',
+			text: 'Profil',
+			icon: ICON_PFADE.profil,
+			aktiv: (p) => beginntMit(p, ['/profil', '/fortschritt', '/kabine', '/mehr', '/trainer'])
 		}
 	];
 

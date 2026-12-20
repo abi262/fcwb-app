@@ -1,6 +1,6 @@
 // Prototype function for the usability test (Runde 2, issue #32): reset the test data
 // in the trainer area, with a confirmation step. The app resets its own database (here fcwbDB_test).
-// Note: after the reset the first player is called "Abilasan" again (sample data), not "Testspieler".
+// Note: after the reset the first player is called "Flügel Test" again (sample data), not "Testspieler".
 // The next test starts with a fresh test database anyway (fixtures.js).
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, wochenstand } from './fixtures.js';
@@ -47,7 +47,7 @@ test('Testdaten zurücksetzen stellt die Beispieldaten wieder her', async ({ pag
 
 	// The selected player stays selected (fixed ids) and the unit is open again
 	await page.goto('/');
-	await expect(page.getByText('Hallo Abilasan')).toBeVisible();
+	await expect(page.getByText('Hallo Flügel Test')).toBeVisible();
 	await expect(wochenstand(page)).toContainText('1 von 3');
 
 	// The message comes only from the action: a reload of the URL shows nothing

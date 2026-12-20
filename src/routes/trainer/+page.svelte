@@ -25,8 +25,9 @@
 
 <main class="inhalt">
 	<p class="leise hinweis-prototyp">
-		Prototyp: ohne Login. Hier wählt der Trainer Trainingspläne für die Spieler und erfasst,
+		Mit Trainer-Code angemeldet. Hier wählt der Trainer Trainingspläne für die Spieler und erfasst,
 		bearbeitet und löscht einzelne Einheiten.
+		<a href="/trainer/anmelden">Abmelden</a>
 	</p>
 
 	{#if data.meldung}

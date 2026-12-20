@@ -19,6 +19,11 @@ export const variables = defineEnvVars({
 			return name;
 		}
 	},
+	TRAINER_CODE: {
+		description:
+			'ARDOR XI: shared code for the trainer area (secret, at least 8 characters, never commit it). Read at runtime, so it can be set in the Netlify UI. Without it the trainer area stays locked.',
+		schema: (value) => (value ?? '').trim() || undefined
+	},
 	FCWB_HEUTE: {
 		description:
 			'Optional, for tests only: fixed weekday ("Mo".."So") instead of the real day in Europe/Zurich.',

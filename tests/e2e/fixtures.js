@@ -3,16 +3,27 @@
 //  - `startseite()` opens the weekly overview and makes sure the test database is used
 import { test as base, expect } from '@playwright/test';
 import { SPIELER_IDS, bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
+import { TRAINER_COOKIE, trainerToken } from '../../src/lib/server/rolle.js';
 
 export const TEST_SPIELER = 'Testspieler';
-export { SPIELER_IDS };
+export { SPIELER_IDS, TRAINER_COOKIE };
 
 export const test = base.extend({
 	// The test player is selected by default (cookie), like after "Wer bist du?" (README 4.1.2).
-	// Tests for the selection itself clear the cookies first.
+	// ARDOR XI (A2): the trainer is signed in by default too (signed cookie with the test code), so the
+	// earlier trainer tests stay as they are. Tests of the role check remove the trainer cookie
+	// (ohneTrainer). Tests for the selection itself clear the cookies first.
 	context: async ({ context, baseURL }, use) => {
-		await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.abilasan, url: baseURL }]);
+		await context.addCookies([
+			{ name: 'fcwb_spieler', value: SPIELER_IDS.fluegel, url: baseURL },
+			{ name: TRAINER_COOKIE, value: trainerToken(process.env.TRAINER_CODE), url: baseURL }
+		]);
 		await use(context);
+	},
+
+	// Removes the trainer session: the page is seen like a player sees it
+	ohneTrainer: async ({ context }, use) => {
+		await use(() => context.clearCookies({ name: TRAINER_COOKIE }));
 	},
 
 	resetDatenbank: [
@@ -29,7 +40,7 @@ export const test = base.extend({
 	startseite: async ({ page }, use) => {
 		await use(async () => {
 			await page.goto('/');
-			// Safety net: the live database greets "Abilasan". Stop before any click changes data.
+			// Safety net: the live database greets "Flügel Test". Stop before any click changes data.
 			await expect(page.getByText(`Hallo ${TEST_SPIELER}`)).toBeVisible();
 		});
 	}

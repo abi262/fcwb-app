@@ -3,9 +3,22 @@
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import OptionZeile from '#lib/components/OptionZeile.svelte';
 	import { profilZuWerten } from '#lib/validation.js';
 
 	let { data, form } = $props();
+
+	const BEREICHE = [
+		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie', icon: 'verlauf' },
+		{
+			href: '/kabine',
+			titel: 'Kabine',
+			text: 'Saisonpunkte, Trikots, Wochenabschluss',
+			icon: 'pokal'
+		},
+		{ href: '/mehr', titel: 'Einstellungen', text: 'Bewegung und weitere Seiten', icon: 'info' },
+		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
+	];
 
 	let erstesMal = $derived(!data.spieler.profil);
 	let werte = $derived(form?.werte ?? profilZuWerten(data.spieler.profil));
@@ -43,6 +56,17 @@
 		</a>
 	{/if}
 
+	<!-- ARDOR XI (A1): the earlier pages of "Verlauf" and "Mehr" belong to Profil now -->
+	{#if !erstesMal}
+		<nav aria-label="Bereiche im Profil">
+			<ul class="bereiche">
+				{#each BEREICHE as b (b.href)}
+					<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
+				{/each}
+			</ul>
+		</nav>
+	{/if}
+
 	<p class="einleitung">
 		{#if erstesMal}
 			Schön, dass du da bist! Beantworte 4 kurze Fragen und speichere dein Profil. Danach siehst du
@@ -73,6 +97,14 @@
 <style>
 	.einleitung {
 		margin: 0;
+	}
+	.bereiche {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 	.spielerkarte {
 		display: flex;

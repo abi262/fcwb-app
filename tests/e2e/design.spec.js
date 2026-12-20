@@ -4,18 +4,25 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures.js';
 
 const SEITEN = [
-	['/', 'Woche'],
-	['/fortschritt', 'Verlauf'],
+	['/', 'Heute'],
+	['/training', 'Training'],
+	['/training/saisonreise', 'Training'],
+	['/uebungen', 'Training'],
+	['/team', 'Team'],
+	['/team?bereich=spieltag', 'Team'],
+	['/team?bereich=kader', 'Team'],
+	['/team?bereich=statistik', 'Team'],
+	['/team?bereich=trophaeen', 'Team'],
+	['/team/spielplan', 'Team'],
 	['/profil', 'Profil'],
 	['/profil/karte', 'Profil'],
-	['/mehr', 'Mehr'],
-	['/kabine', 'Mehr'],
-	['/kabine/trikots', 'Mehr'],
-	['/team', 'Mehr'],
-	['/team/spielplan', 'Mehr'],
-	['/uebungen', 'Mehr'],
-	['/woche/quiz', 'Woche'],
-	['/woche/rueckblick', 'Woche'],
+	['/fortschritt', 'Profil'],
+	['/mehr', 'Profil'],
+	['/kabine', 'Profil'],
+	['/kabine/trikots', 'Profil'],
+	['/woche/quiz', 'Heute'],
+	['/woche/rueckblick', 'Heute'],
+	['/trainer/anmelden', 'Profil'],
 	['/trainer', null],
 	['/trainer/woche', null],
 	['/trainer/woche/5', null],
@@ -25,7 +32,8 @@ const SEITEN = [
 test('all pages at 360 px: dark design without contrast errors, no horizontal scrolling', async ({
 	page
 }) => {
-	test.setTimeout(120_000);
+	// ARDOR XI: more pages (training, season journey, five team tabs, login): axe on WebKit needs longer
+	test.setTimeout(300_000);
 	await page.setViewportSize({ width: 360, height: 740 });
 	const probleme = [];
 	for (const [pfad, aktiv] of SEITEN) {
@@ -71,7 +79,7 @@ test('360 px: navigation fixed at the bottom, never over the actions; desktop at
 
 	// week overview: the last element of the page ends above the bar
 	const navOben = await unten();
-	await expect(nav.locator('[aria-current="page"]')).toHaveText('Woche');
+	await expect(nav.locator('[aria-current="page"]')).toHaveText('Heute');
 	await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 	const letztes = page.getByRole('main').locator(':scope > *').last();
 	const box = await letztes.boundingBox();
@@ -94,7 +102,7 @@ test('360 px: navigation fixed at the bottom, never over the actions; desktop at
 			expect(b.y + b.height, `${name} bei ${scroll}`).toBeLessThanOrEqual(oben);
 		}
 	}
-	await expect(nav.locator('[aria-current="page"]')).toHaveText('Woche');
+	await expect(nav.locator('[aria-current="page"]')).toHaveText('Heute');
 
 	// timer: start button above the bar
 	await page.goto(page.url() + '/training');
@@ -110,22 +118,27 @@ test('360 px: navigation fixed at the bottom, never over the actions; desktop at
 	expect((await nav.boundingBox()).y).toBe(0);
 });
 
-test('«Mehr» leads to Kabine, Spielplan and Übungen', async ({ page, startseite }) => {
+// ARDOR XI (A1, brief of 21.12.2026): four areas; the earlier pages are reached from their new area
+// (changed requirement: the former tabs Woche, Verlauf, Profil, Mehr)
+test('Heute, Training, Team, Profil lead to all earlier pages', async ({ page, startseite }) => {
 	await startseite();
 	const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
-	await expect(nav.getByRole('link')).toHaveText(['Woche', 'Verlauf', 'Profil', 'Mehr']);
-	for (const [link, titel] of [
-		['Kabine', 'Kabine'],
-		['Spielplan', 'Spielplan'],
-		['Übungen', 'Übungsbibliothek']
+	await expect(nav.getByRole('link')).toHaveText(['Heute', 'Training', 'Team', 'Profil']);
+	for (const [bereich, link, titel] of [
+		['Profil', 'Verlauf', 'Mein Fortschritt'],
+		['Profil', 'Kabine', 'Kabine'],
+		['Profil', 'Einstellungen', 'Mehr'],
+		['Training', 'Übungsbibliothek', 'Übungsbibliothek'],
+		['Team', 'Ganzer Spielplan und Tabelle', 'Spielplan']
 	]) {
-		await nav.getByRole('link', { name: 'Mehr' }).click();
+		await nav.getByRole('link', { name: bereich }).click();
 		await page
 			.getByRole('main')
 			.getByRole('link', { name: new RegExp(`^${link}`) })
+			.first()
 			.click();
 		await expect(page.getByRole('heading', { level: 1 })).toContainText(titel);
-		await expect(nav.getByRole('link', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page');
+		await expect(nav.getByRole('link', { name: bereich })).toHaveAttribute('aria-current', 'page');
 	}
 });
 

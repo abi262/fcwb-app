@@ -14,14 +14,14 @@ export const planvorlagen = planvorlagenJson;
 
 // Fixed ids, so that the E2E tests can select a player with a cookie
 export const SPIELER_IDS = {
-	abilasan: '64b000000000000000000001',
+	fluegel: '64b000000000000000000001',
 	torwart: '64b000000000000000000002',
 	stuermer: '64b000000000000000000003',
 	verteidiger: '64b000000000000000000004'
 };
 
 export const spieler = {
-	name: 'Abilasan',
+	name: 'Flügel Test',
 	// Profile given by the project owner (README 4.1.2); the units below are planned by hand
 	profil: { position: 'fluegel', orte: ['gym', 'zuhause'], niveau: 'fit', fokus: 'gemischt' },
 	plan: null,
@@ -153,12 +153,32 @@ export const einheiten = [
 	}
 ];
 
+// ARDOR XI (A5): team collections. They start empty: call-ups, replies, announcements, line-ups and
+// match reports are entered by the trainer (no invented statistics, no invented results).
+export const TEAM_SAMMLUNGEN = [
+	'spieltage',
+	'rueckmeldungen',
+	'ankuendigungen',
+	'aufstellungen',
+	'spielberichte',
+	'abstimmung_teilnahmen',
+	'abstimmung_zettel',
+	'anerkennungen'
+];
+
 // Delete all data in the given database (a MongoDB Db object) and insert the sample data again.
 // spielerName: the E2E tests use "Testspieler", so a test notices at once if the app
-// would show the live database ("Hallo Abilasan") instead of the test database.
+// would show the live database ("Hallo Flügel Test") instead of the test database.
 // returns: number of inserted units
 export async function schreibeBeispieldaten(db, { spielerName = spieler.name } = {}) {
-	for (const name of ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen']) {
+	for (const name of [
+		'spieler',
+		'team',
+		'einheiten',
+		'uebungen',
+		'planvorlagen',
+		...TEAM_SAMMLUNGEN
+	]) {
 		await db.collection(name).deleteMany({});
 	}
 
@@ -167,14 +187,14 @@ export async function schreibeBeispieldaten(db, { spielerName = spieler.name } =
 	await db
 		.collection('spieler')
 		.insertMany([
-			{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.abilasan), name: spielerName },
+			{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
 			...weitereSpieler()
 		]);
 	await db.collection('team').insertOne(structuredClone(team));
 	await db.collection('einheiten').insertMany(
 		einheiten.map((e) => ({
 			...structuredClone(e),
-			spielerId: SPIELER_IDS.abilasan,
+			spielerId: SPIELER_IDS.fluegel,
 			erstelltAm: new Date()
 		}))
 	);
