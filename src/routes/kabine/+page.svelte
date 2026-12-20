@@ -100,8 +100,8 @@
 		<h2 id="regeln-titel">So kommst du weiter</h2>
 		<ul class="regeln">
 			<li>
-				{PUNKTE.status} Saisonpunkte für deinen Wochenstatus: erledigt, Ersatzaktivität, Pause oder ausdrücklich
-				ausgelassen zählen gleich viel. «Offen» zählt nicht.
+				{PUNKTE.status} Saisonpunkte für deinen Wochenstatus: erledigt, Ersatzaktivität oder Pause zählen
+				gleich viel, einmal pro Woche. «Ausgelassen» gibt keine Statuspunkte und zieht auch keine ab.
 			</li>
 			<li>
 				{PUNKTE.quiz} Punkte für das abgegebene Wochenquiz (auch mit Fehlern) und {PUNKTE.rueckblick}

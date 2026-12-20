@@ -46,6 +46,51 @@ describe('ranks from the manifest', () => {
 	});
 });
 
+// Trainer decision of 20.12.2026: «Ausgelassen» gives 0 status points and never deducts points.
+// The four cases the trainer asked to check, computed from the units of the current week.
+describe('season points: skipped units (decision 20.12.2026)', () => {
+	const e = (id, status, extra = {}) => ({ _id: id, status, dauer: 20, ...extra });
+	const saison = (quiz, rueckblick) => ({
+		quiz: quiz ? { 1: { am: 'x' } } : {},
+		rueckblick: rueckblick ? { 1: { am: 'x' } } : {}
+	});
+	const punkte = (einheiten, s = saison(false, false), pause = false) =>
+		saisonPunkte({ verlauf: [], saison: s, pauseDieseWoche: pause }, einheiten);
+
+	it('only skipped: 0 points, shown as a neutral state', () => {
+		expect(punkte([e('a', 'ausgelassen'), e('b', 'ausgelassen')])).toBe(0);
+		const [woche] = saisonWochen({ verlauf: [] }, [e('a', 'ausgelassen')]);
+		expect(woche).toMatchObject({ status: false, nurAusgelassen: true, punkte: 0 });
+	});
+	it('done and another unit skipped: the 20 points of the week stay', () => {
+		expect(punkte([e('a', 'erledigt'), e('b', 'ausgelassen')])).toBe(20);
+		expect(punkte([e('a', 'ersetzt', { ersatz: { dauer: 35 } }), e('b', 'ausgelassen')])).toBe(20);
+		const [woche] = saisonWochen({ verlauf: [] }, [e('a', 'erledigt'), e('b', 'ausgelassen')]);
+		expect(woche.nurAusgelassen).toBe(false);
+	});
+	it('skipped with quiz and review: 20 points from quiz and review only', () => {
+		expect(punkte([e('a', 'ausgelassen')], saison(true, true))).toBe(20);
+		expect(punkte([e('a', 'ausgelassen')], saison(true, false))).toBe(10);
+	});
+	it('Pause: 20 points, also with skipped units, 40 with quiz and review', () => {
+		expect(punkte([], saison(false, false), true)).toBe(20);
+		expect(punkte([e('a', 'ausgelassen')], saison(false, false), true)).toBe(20);
+		expect(punkte([e('a', 'ausgelassen')], saison(true, true), true)).toBe(40);
+	});
+	it('skipping never lowers the points: same total with or without the skipped unit', () => {
+		const ohne = punkte([e('a', 'erledigt'), e('b', 'offen')], saison(true, true));
+		const mit = punkte([e('a', 'erledigt'), e('b', 'ausgelassen')], saison(true, true));
+		expect([ohne, mit]).toEqual([40, 40]);
+	});
+	it('rank thresholds stay: 0 E, 40 D, 80 C, 140 B, 200 A, 260 S, 320 SS, 380 SSS', () => {
+		expect([0, 40, 80, 140, 200, 260, 320, 380].map((p) => rangAus(p).id)).toEqual(RANG_IDS);
+		expect([39, 79, 139, 199, 259, 319, 379].map((p) => rangAus(p).id)).toEqual(
+			RANG_IDS.slice(0, 7)
+		);
+		expect(regeln.qualifyingWeekStatuses).toEqual(['completed', 'replaced', 'paused']);
+	});
+});
+
 // Acceptance cases from Paket 07 (03-ABNAHME.md)
 describe('season points (Paket 07)', () => {
 	const offen = { erledigt: 0, ersetzt: 0, ausgelassen: 0, xp: 0, pause: false };
@@ -61,11 +106,10 @@ describe('season points (Paket 07)', () => {
 		expect(wochenPunkte(offen)).toBe(0);
 		expect(wochenPunkte(undefined)).toBe(0);
 	});
-	it('gives 20 points for erledigt, ersetzt, Pause or ausgelassen as the only weekly status', () => {
+	it('gives 20 points for erledigt, ersetzt or Pause as the weekly status', () => {
 		expect(wochenPunkte({ ...offen, erledigt: 1, xp: 25 })).toBe(20);
 		expect(wochenPunkte({ ...offen, erledigt: 1, ersetzt: 1, xp: 90 })).toBe(20);
 		expect(wochenPunkte({ ...offen, pause: true })).toBe(20);
-		expect(wochenPunkte({ ...offen, ausgelassen: 1 })).toBe(20);
 	});
 	it('gives at most 20 status points for several statuses in one week', () => {
 		expect(wochenPunkte({ erledigt: 3, ersetzt: 1, ausgelassen: 2, xp: 90, pause: true })).toBe(20);
@@ -73,13 +117,12 @@ describe('season points (Paket 07)', () => {
 	it('adds 10 for the quiz and 10 for the review, also in a pause or skipped week', () => {
 		expect(wochenPunkte(offen, { quiz: true })).toBe(10);
 		expect(wochenPunkte({ ...offen, pause: true }, { rueckblick: true })).toBe(30);
-		expect(wochenPunkte({ ...offen, ausgelassen: 1 }, { quiz: true, rueckblick: true })).toBe(40);
 	});
 	it('reaches exactly 480 and SSS with 40 points in each of the 12 weeks', () => {
 		const nr = Array.from({ length: 12 }, (_, i) => i + 1);
 		const alle = Object.fromEntries(nr.map((n) => [n, { am: 'x' }]));
 		const spieler = { verlauf: Array(11).fill(voll), saison: { quiz: alle, rueckblick: alle } };
-		const einheiten = [{ _id: '1', status: 'ausgelassen', dauer: 20 }];
+		const einheiten = [{ _id: '1', status: 'erledigt', dauer: 20 }];
 		expect(saisonPunkte(spieler, einheiten)).toBe(480);
 		expect(rangAus(saisonPunkte(spieler, einheiten)).id).toBe('SSS');
 	});
@@ -98,16 +141,18 @@ describe('season points (Paket 07)', () => {
 	});
 	it('drops the status part on undo of the last qualifying entry, quiz and review stay', () => {
 		const saison = { quiz: { 1: { am: 'x' } }, rueckblick: { 1: { am: 'x' } } };
-		const mit = saisonPunkte({ verlauf: [], saison }, [{ _id: 'a', status: 'ausgelassen' }]);
+		const mit = saisonPunkte({ verlauf: [], saison }, [
+			{ _id: 'a', status: 'erledigt', dauer: 20 }
+		]);
 		const ohne = saisonPunkte({ verlauf: [], saison }, [{ _id: 'a', status: 'offen' }]);
 		expect([mit, ohne]).toEqual([40, 20]);
 	});
 	it('lists the weeks with their parts; the current week follows the history', () => {
 		const wochen = saisonWochen({ verlauf: [voll, offen], saison: { quiz: { 3: {} } } }, []);
 		expect(wochen).toEqual([
-			{ nr: 1, status: true, quiz: false, rueckblick: false, punkte: 20 },
-			{ nr: 2, status: false, quiz: false, rueckblick: false, punkte: 0 },
-			{ nr: 3, status: false, quiz: true, rueckblick: false, punkte: 10 }
+			{ nr: 1, status: true, nurAusgelassen: false, quiz: false, rueckblick: false, punkte: 20 },
+			{ nr: 2, status: false, nurAusgelassen: false, quiz: false, rueckblick: false, punkte: 0 },
+			{ nr: 3, status: false, nurAusgelassen: false, quiz: true, rueckblick: false, punkte: 10 }
 		]);
 		expect(aktuelleSaisonWoche({ verlauf: [voll, offen] })).toBe(3);
 		expect(wochenstatusErfasst(offen)).toBe(false);

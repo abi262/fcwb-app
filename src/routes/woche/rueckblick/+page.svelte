@@ -39,8 +39,8 @@
 			<p class="label-klein">Woche {data.nr} · {data.punkte} Saisonpunkte</p>
 			<h2 id="rueckblick-titel">Wie lief deine Woche?</h2>
 			<p class="leise">
-				Zwei Auswahlfragen, ohne Freitext. Der Rückblick zählt auch nach einer Pause oder einer
-				ausgelassenen Einheit.
+				Zwei Auswahlfragen, ohne Freitext. Der Rückblick zählt immer, auch nach einer Pause oder
+				einer ausgelassenen Einheit.
 			</p>
 			<AuswahlFragen
 				fragen={data.fragen}

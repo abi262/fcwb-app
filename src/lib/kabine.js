@@ -2,9 +2,11 @@
 // Pure functions, computed from the data like the XP (belohnung.js), so "Rückgängig" stays consistent.
 // The ranks, names, colours, lore and thresholds come unchanged from static/fcwb/manifest.json
 // (design draft 04/06). Season points are separate from the personal XP.
-// Point rules from Paket 07 (src/lib/daten/saisonpunkte.json):
-//   20 for a documented weekly status (erledigt, ersetzt, Pause or explicitly ausgelassen),
+// Point rules from Paket 07 (src/lib/daten/saisonpunkte.json), with the trainer's decision of 20.12.2026:
+//   20 for a weekly status (erledigt, ersetzt or Pause), at most once a week,
 //   10 for a submitted weekly quiz, 10 for a saved weekly review: at most 40 a week, 480 a season.
+//   «Ausgelassen» gives 0 status points and never deducts: if another entry of the same week already
+//   brought the 20 points, they stay. Quiz and review count independently.
 import manifest from '../../static/fcwb/manifest.json';
 import regeln from '#lib/daten/saisonpunkte.json';
 import { aktuelleWoche } from '#lib/belohnung.js';
@@ -47,15 +49,16 @@ export function vorigerRang(id) {
 
 const anzahl = (wert) => Number(wert) || 0;
 
-/** Did the player document a weekly status? One qualifying entry is enough; "offen" is not.
- *  Mapping of the Paket 07 codes: completed = erledigt, replaced = ersetzt, paused = Pause-Woche,
- *  skipped = ausgelassen. Older history entries without "ausgelassen" simply lack that count. */
+/** Does the week bring the status points? One qualifying entry is enough.
+ *  Mapping of the Paket 07 codes: completed = erledigt, replaced = ersetzt, paused = Pause-Woche.
+ *  "skipped" (ausgelassen) and "offen" do not qualify (decision of 20.12.2026); a skipped unit
+ *  neither adds nor removes points. The history (spieler.verlauf) only comes from the sample data
+ *  and never had "ausgelassen", so the change does not recompute any earlier week. */
 export function wochenstatusErfasst(woche) {
 	if (!woche) return false;
 	return (
 		anzahl(woche.erledigt) > 0 ||
 		anzahl(woche.ersetzt) > 0 ||
-		anzahl(woche.ausgelassen) > 0 ||
 		anzahl(woche.xp) > 0 ||
 		Boolean(woche.pause)
 	);
@@ -91,9 +94,12 @@ export function saisonWochen(spieler, einheiten = []) {
 			quiz: Boolean(spieler?.saison?.quiz?.[nr]),
 			rueckblick: Boolean(spieler?.saison?.rueckblick?.[nr])
 		};
+		const status = wochenstatusErfasst(woche);
 		return {
 			nr,
-			status: wochenstatusErfasst(woche),
+			status,
+			// only skipped units so far: shown as a neutral state, without status points
+			nurAusgelassen: !status && anzahl(woche?.ausgelassen) > 0,
 			...abschluss,
 			punkte: wochenPunkte(woche, abschluss)
 		};

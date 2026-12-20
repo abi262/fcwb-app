@@ -113,7 +113,7 @@ test('review: both choices give 10 points, also without a weekly status', async 
 	await expect(abschluss(page)).toContainText('Gespeichert');
 });
 
-test('skipping a unit is a documented status (20 points) without praise; undo removes it', async ({
+test('skipping a unit is neutral: 0 status points, no praise; undo goes back to open', async ({
 	page,
 	context,
 	baseURL
@@ -130,12 +130,44 @@ test('skipping a unit is a documented status (20 points) without praise; undo re
 	await expect(meldung).not.toContainText('XP');
 	// the level card sums up soberly ("diese Woche +0 XP"); a reward would show more than 0 XP
 	await expect(page.getByText(/Stark!|\+[1-9]\d* XP|Neu freigeschaltet/)).toHaveCount(0);
-	await expect(abschluss(page)).toContainText('Eingetragen');
-	await expect(abschluss(page)).toContainText('20 von 40');
+	// trainer decision 20.12.2026: «Ausgelassen» gives 0 status points and deducts nothing
+	await expect(abschluss(page)).toContainText('Ausgelassen · keine Statuspunkte');
+	await expect(abschluss(page)).toContainText('0 von 40');
 
 	await page.getByRole('button', { name: 'Rückgängig' }).click();
 	await expect(abschluss(page)).toContainText('Noch kein Wochenstatus');
 	await expect(abschluss(page)).toContainText('0 von 40');
+});
+
+test('done plus another unit skipped keeps the 20 points; undo of the skip changes nothing', async ({
+	page,
+	context,
+	baseURL
+}) => {
+	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
+	await page.goto('/');
+	const karten = page.locator('.karten-liste a');
+	await karten.nth(0).click();
+	await page.getByRole('button', { name: /auslassen/i }).click();
+	await expect(page.getByRole('status').filter({ hasText: 'ist ausgelassen.' })).toBeVisible();
+	await expect(abschluss(page)).toContainText('0 von 40');
+
+	await page.goto('/');
+	await page.waitForLoadState('networkidle');
+	await karten.nth(1).click();
+	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
+	await expect(page.getByRole('status').filter({ hasText: 'als erledigt markiert' })).toBeVisible();
+	await expect(abschluss(page)).toContainText('Eingetragen');
+	await expect(abschluss(page)).toContainText('20 von 40');
+
+	// undo of the skipped unit changes nothing: skipping never added or removed points
+	await page.goto('/');
+	await page.waitForLoadState('networkidle');
+	await karten.nth(0).click();
+	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
+	await expect(page.getByText('ist wieder offen.')).toBeVisible();
+	await page.goto('/');
+	await expect(abschluss(page)).toContainText('20 von 40');
 });
 
 test('weekly quiz and review fit a 360 px phone', async ({ page }) => {

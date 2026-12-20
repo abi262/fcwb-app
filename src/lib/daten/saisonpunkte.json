@@ -8,7 +8,9 @@
 		"quiz": 10,
 		"review": 10
 	},
-	"qualifyingWeekStatuses": ["completed", "replaced", "paused", "skipped"],
+	"qualifyingWeekStatuses": ["completed", "replaced", "paused"],
+	"skippedGivesPoints": false,
+	"decision": "Trainer, 20.12.2026: skipped gives 0 status points and never deducts points.",
 	"ranks": [
 		{
 			"id": "E",

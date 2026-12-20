@@ -37,7 +37,7 @@ export function aktuelleWoche(einheiten, pause = false) {
 		erledigt: einheiten.filter((e) => zaehltAlsErledigt(e.status)).length,
 		geplant: einheiten.length,
 		ersetzt: einheiten.filter((e) => e.status === STATUS.ERSETZT).length,
-		// explicitly skipped units: no XP, but a documented weekly status (season points, Paket 07)
+		// explicitly skipped units: no XP and no season points, never a deduction (decision 20.12.2026)
 		ausgelassen: einheiten.filter((e) => e.status === STATUS.AUSGELASSEN).length,
 		feedback: einheiten.filter((e) => e.feedback).length,
 		xp: einheiten.reduce((summe, e) => summe + xpFuerEinheit(e), 0),

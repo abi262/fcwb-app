@@ -1,7 +1,7 @@
 <script>
 	// Weekly quiz and review below the units (Paket 07, README 4.1.8). The links come after the
 	// units and do not change their priority. Status always as text and colour; points sober,
-	// without praise (a skipped unit counts for the weekly status, but is no achievement).
+	// without praise. A skipped unit is neutral: no status points, no deduction (decision 20.12.2026).
 	let { woche } = $props();
 </script>
 
@@ -14,7 +14,13 @@
 		<li>
 			<span>Wochenstatus</span>
 			<span class="status" class:fertig={woche.status}>
-				{woche.status ? 'Eingetragen' : 'Noch kein Wochenstatus'}
+				{#if woche.status}
+					Eingetragen
+				{:else if woche.nurAusgelassen}
+					Ausgelassen · keine Statuspunkte
+				{:else}
+					Noch kein Wochenstatus
+				{/if}
 			</span>
 		</li>
 		<li>
