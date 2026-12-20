@@ -542,6 +542,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
   - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [tests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
+- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid.
 - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
@@ -549,9 +550,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 - **Beschreibung & Nutzen:** Die Spieler sehen auf einer Seite die offiziellen Termine der Rückrunde von FC Weinfelden-Bürglen 2a (4. Liga, Gruppe 7), das nächste Spiel, die aktuelle Trainingswoche und unseren Tabellenstand nach der Vorrunde.
 - **Abgrenzung zum Mindestumfang:** Eigene Seite [/team/spielplan](src/routes/team/spielplan/+page.svelte), von den getesteten Seiten aus nicht verlinkt. Ohne Datenbank. Der Spielplan ändert keine Einheiten: Anpassungen am Training rund um ein Spiel gibt der Trainer frei, das steht auch auf der Seite.
-- **Umsetzung:** [src/lib/spielplan.js](src/lib/spielplan.js) enthält die zehn Termine aus dem OFV-Teamspielplan (Stand Paket 06, OFV-Spielnummern als feste IDs) und reine Funktionen. Die Trainingswoche wird aus dem echten Datum in Zürcher Zeit berechnet, gezählt ab dem vorläufigen Trainingsstart Dienstag, 12.01.2027: Das Trainingsspiel am Sonntag, 21.02., liegt in Woche 6, das erste Meisterschaftsspiel am 03.04. in Woche 12. Die beiden Sonntagsspiele (21.02. und 02.05.) sind markiert. Die Tabelle zeigt nur unsere Zeile als «OFV-Stand nach 9 Spielen» (Rang 5, 12 Punkte, 3-3-3, 15:18) mit Links auf Spielplan und Rangliste im OFV-Matchcenter.
-- **Nachweise:** Unit-Tests [src/lib/spielplan.test.js](src/lib/spielplan.test.js) (Wochentage, Woche 6 und 12, anderer Start, nächstes Spiel, Sonntagsspiele) und E2E-Test [tests/e2e/spielplan.spec.js](tests/e2e/spielplan.spec.js) bei 360 px. Lokaler Lauf vom 19.12.2026: bestanden.
-- **Offen:** Trainingsstart, Testspiele und Belastung rund um die Spiele bestätigt der Trainer. Spielverschiebungen muss ich im Matchcenter prüfen und von Hand nachtragen.
+- **Umsetzung:** [src/lib/spielplan.js](src/lib/spielplan.js) enthält die zehn Termine aus dem OFV-Teamspielplan (Stand Paket 06, OFV-Spielnummern als feste IDs) und reine Funktionen. Die Trainingswoche wird aus dem echten Datum in Zürcher Zeit berechnet, gezählt ab dem Saisonstart Montag, 18.01.2027 (Entscheid des Trainers vom 20.12.2026; erstes Training am Dienstag, 19.01., dann Dienstag und Donnerstag je 90 Minuten): Das Trainingsspiel am Sonntag, 21.02., liegt in Woche 5, das erste Meisterschaftsspiel am 03.04. in Woche 11, das Spiel vom 10.04. in Woche 12. Die Teamwochen beim Trainer zeigen diese Spiele an; Woche 11 und 12 sind als Spielwochen markiert. Die OFV-Daten selbst sind unverändert. Die beiden Sonntagsspiele (21.02. und 02.05.) sind markiert. Die Tabelle zeigt nur unsere Zeile als «OFV-Stand nach 9 Spielen» (Rang 5, 12 Punkte, 3-3-3, 15:18) mit Links auf Spielplan und Rangliste im OFV-Matchcenter.
+- **Nachweise:** Unit-Tests [src/lib/spielplan.test.js](src/lib/spielplan.test.js) (Wochentage, Woche 5, 11 und 12, anderer Start, nächstes Spiel, Sonntagsspiele, Spiele pro Teamwoche) und E2E-Test [tests/e2e/spielplan.spec.js](tests/e2e/spielplan.spec.js) bei 360 px. Lokaler Lauf vom 20.12.2026: bestanden.
+- **Offen:** Die Einheiten der Spielwochen 11 und 12 prüft der Trainer noch. Thema und Einheiten von Woche 1 sind nicht entschieden. Spielverschiebungen muss ich im Matchcenter prüfen und von Hand nachtragen.
 - **Bezug zur Evaluation:** Nein, noch nicht getestet.
 
 #### 4.1.7 Übungsbibliothek mit optionalen Videos (Vorschau, Paket 06)
@@ -559,8 +560,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Beschreibung & Nutzen:** Drei einfache Übungen für das private Training (Wandliegestütz, Aufstehen vom Stuhl, Hüftbrücke) mit kurzer Beschreibung. Später soll ein kurzes Video die Bewegung zeigen.
 - **Abgrenzung zum Mindestumfang:** Eigene Seite [/uebungen](src/routes/uebungen/+page.svelte), von den getesteten Seiten aus nicht verlinkt; getrennt von der bestehenden Übungsbibliothek der Trainingspläne (data/uebungen.json).
 - **Umsetzung:** Die Liste mit festen IDs stammt unverändert aus Paket 06 ([data/uebungsvideos.json](data/uebungsvideos.json)). Text ist der Standard und bleibt immer sichtbar. Ein Video erscheint nur, wenn der Clip fachlich freigegeben ist ("freigabe": "freigegeben") **und** die Datei unter static/videos/uebungen/ liegt; die Seite prüft das auf dem Server. Dann zeigt sie das Video stumm, ohne Autoplay, mit der normalen Steuerung des Browsers ([src/lib/uebungsvideos.js](src/lib/uebungsvideos.js)).
-- **Nachweise:** Unit-Tests [src/lib/uebungsvideos.test.js](src/lib/uebungsvideos.test.js) (Entwurf nie sichtbar, fehlende Datei, Poster nur wenn vorhanden) und E2E-Test [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js). Stand 19.12.2026: Die drei Clips mit Vorschaubild liegen nur lokal und sind nicht im Repository (Entscheid E3). Seit der Anpfiff-Vorschau gibt der Trainer jeden Clip einzeln frei (4.1.12). Alle drei sind noch Entwürfe.
-- **Offen:** Die Clips entstehen separat (Video-Briefing in Paket 06). Der Trainer prüft die Bewegung vor der Freigabe.
+- **Nachweise:** Unit-Tests [src/lib/uebungsvideos.test.js](src/lib/uebungsvideos.test.js) (Entwurf nie sichtbar, fehlende Datei, Poster nur wenn vorhanden) und E2E-Test [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js). Stand 19.12.2026: Die drei Clips mit Vorschaubild liegen nur lokal und sind nicht im Repository (Entscheid E3). Seit der Anpfiff-Vorschau gibt der Trainer jeden Clip einzeln frei (4.1.12).
+- **Freigabe (20.12.2026):** Laut Trainergespräch beurteilt Aaron alle drei Clips als gut. Sie sind deshalb in [data/uebungsvideos.json](data/uebungsvideos.json) als fachlich freigegeben für die Vorschau eingetragen, je mit Vorschaubild (.webp). Fehlt die Datei, bleibt die Textanleitung mit «Video folgt.» sichtbar. Der Trainer kann jede Freigabe auf /trainer/videos zurückziehen.
+- **Offen:** Ob die Videodateien ins Repository kommen (heute lokal, Entscheid E3) und damit auch in einer Netlify-Vorschau erscheinen.
 - **Bezug zur Evaluation:** Nein, noch nicht getestet.
 
 > **Anpfiff-Vorschau (4.1.8–4.1.12):** Die folgenden Kapitel bauen die App nach den Entwurfspaketen 06 und 07 zur «Anpfiff»-App aus. Sie liegen auf dem eigenen Branch `feat/anpfiff-vorschau`. Die getestete Version von Runde 2 (Tag `runde2-abgabe`) bleibt unverändert. Alle Screenshots zeigen die Vorschau mit Beispieldaten aus der Testdatenbank («Testspieler»), keine echten Personen. Welche Prüfung woher stammt, steht getrennt:
@@ -579,18 +581,19 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.8 Saisonpunkte, Wochenquiz und Rückblick (Paket 07)
 
-- **Beschreibung & Nutzen:** Unter den Einheiten der Woche stehen ein kurzes Wochenquiz und ein Rückblick. Zusammen mit dem Wochenstatus ergeben sie die Saisonpunkte für die Kabine (4.1.5). So zählt auch eine ehrlich ausgelassene Woche, und Lernen und Nachdenken zählen neben dem Training.
-- **Regeln (aus Paket 07):**
-  - 20 Punkte, wenn in der Woche ein Status erfasst ist: erledigt, ersetzt, Pause-Woche oder bewusst ausgelassen. «Offen» zählt nicht.
-  - 10 Punkte für das abgeschickte Quiz, 10 für den gespeicherten Rückblick. Höchstens 40 pro Woche und 480 pro Saison (12 Wochen).
-  - «Ausgelassen» gibt Saisonpunkte für das Erfassen, zählt aber weiterhin nicht als erledigt und nicht als Erfolg: kein Lob, keine Animation, neutrale Meldung.
+- **Beschreibung & Nutzen:** Unter den Einheiten der Woche stehen ein kurzes Wochenquiz und ein Rückblick. Zusammen mit dem Wochenstatus ergeben sie die Saisonpunkte für die Kabine (4.1.5). Lernen und Nachdenken zählen neben dem Training.
+- **Regeln (Paket 07, geändert nach Aarons Entscheid vom 20.12.2026):**
+  - 20 Statuspunkte, höchstens einmal pro Woche, wenn eine Einheit erledigt oder durch eine andere Aktivität ersetzt ist oder die Woche eine Pause-Woche ist. «Offen» zählt nicht.
+  - «Ausgelassen» gibt 0 Statuspunkte und zieht nie Punkte ab. Ist in derselben Woche eine andere Einheit erledigt, bleiben deren 20 Punkte. Die Meldung bleibt neutral: kein Lob, keine Animation, kein Tadel. Im Wochenabschluss steht «Ausgelassen · keine Statuspunkte».
+  - 10 Punkte für das abgeschickte Quiz, 10 für den gespeicherten Rückblick, je unabhängig vom Training. Höchstens 40 pro Woche und 480 pro Saison (12 Wochen). Die Ranggrenzen bleiben.
+  - Keine rückwirkende Neuberechnung: Die Punkte werden laufend aus den Einträgen berechnet. Der gespeicherte Verlauf der Beispieldaten enthält keine ausgelassenen Wochen, und die getestete App von Runde 2 hat keine Kabine. Bestehende Konten verlieren also keine Punkte.
   - Eine falsche Quizantwort kostet keine Punkte. Die App zeigt dann die Erklärung zur richtigen Antwort.
 - **Umsetzung:**
   - [src/lib/kabine.js](src/lib/kabine.js) und [src/lib/wochenaufgaben.js](src/lib/wochenaufgaben.js) sind reine Funktionen, die Fragen kommen aus den Daten von Paket 07.
   - Die Seiten [/woche/quiz](src/routes/woche/quiz/+page.svelte) und [/woche/rueckblick](src/routes/woche/rueckblick/+page.svelte) prüfen die Eingaben auf dem Server.
   - Die Speicherung ist idempotent: Ein doppelter Klick oder ein zweites Absenden ändert die erste Antwort nicht und gibt keine Doppelpunkte.
-- **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) und [src/lib/wochenaufgaben.test.js](src/lib/wochenaufgaben.test.js). E2E-Tests [tests/e2e/wochenabschluss.spec.js](tests/e2e/wochenabschluss.spec.js) prüfen Quiz, Rückblick, «Ausgelassen» und doppeltes Absenden.
-- **Offen:** Ob die Punktegrenzen und die 20 Punkte für «Ausgelassen» zum Team passen, entscheidet der Trainer.
+- **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) und [src/lib/wochenaufgaben.test.js](src/lib/wochenaufgaben.test.js). E2E-Tests [tests/e2e/wochenabschluss.spec.js](tests/e2e/wochenabschluss.spec.js) prüfen Quiz, Rückblick, «Ausgelassen» (0 Punkte), «erledigt und andere Einheit ausgelassen» und doppeltes Absenden. Die Fälle «nur ausgelassen», «ausgelassen mit Quiz und Rückblick» und «Pause» rechnen die Unit-Tests nach.
+- **Vorschlag, nicht umgesetzt:** Ein freiwilliger Selbsttest alle zwei Wochen, ohne Saisonpunkte für Testresultate. Er bleibt ein Vorschlag, bis Aaron eine Übung ausgewählt hat.
 
 #### 4.1.9 Teamwoche: Trainer plant, prüft und gibt frei
 
@@ -601,7 +604,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Die Freigabe ist ein einziger atomarer Datenbank-Schritt. Ändert der Trainer danach den Entwurf, bleibt die freigegebene Fassung sichtbar, bis er neu freigibt.
   - Ohne Freigabe steht auf der Startseite: «Aaron hat den Schwerpunkt noch nicht freigegeben.»
 - **Nachweise:** Unit-Tests [src/lib/teamwoche.test.js](src/lib/teamwoche.test.js). E2E-Test [tests/e2e/teamwoche.spec.js](tests/e2e/teamwoche.spec.js) mit getrennter Spieler-Sitzung: Ein Entwurf ist unsichtbar, erst nach der Freigabe sieht ihn der Spieler.
-- **Offen:** Der vorläufige Trainingsstart (12.01.2027) und die Inhalte der 12 Wochen sind Vorschläge aus dem Entwurf. Aaron muss sie bestätigen.
+- **Stand 20.12.2026:** Saisonstart 18.01.2027 ist entschieden (4.1.6). Aaron möchte den Wochenfokus und den Fortschritt der Spieler sehen. Welche Fortschrittswerte er sieht, wird vor dem Teampilot geklärt. Private Notizen und Rückblicke bleiben privat.
+- **Offen:** Thema und Einheiten von Woche 1, die Einheiten der Spielwochen 11 und 12, Sichtbarkeit der Fortschrittswerte und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
 
 <p>
   <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.png" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
@@ -637,15 +641,15 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.12 Dunkles FCWB-Design, Navigation «Mehr» und Video-Freigaben
 
-- **Beschreibung & Nutzen:** Die ganze App erscheint im dunkelblauen FCWB-Stil, mobil ab 360 px. Eine feste Navigation oben enthält «Woche · Verlauf · Profil · Mehr». Unter «Mehr» liegen Kabine, Spielplan, Übungen und der Trainer-Bereich. Dort lassen sich auch alle Bewegungen ausschalten. Töne gibt es keine.
+- **Beschreibung & Nutzen:** Die ganze App erscheint im dunkelblauen FCWB-Stil, mobil ab 360 px. Die Hauptnavigation «Woche · Verlauf · Profil · Mehr» steht am Handy fest am unteren Rand, wie im klickbaren Prototyp, am Desktop oben. Unter «Mehr» liegen Kabine, Spielplan, Übungen und der Trainer-Bereich. Dort lassen sich auch alle Bewegungen ausschalten. Töne gibt es keine.
 - **Umsetzung:**
   - Farbrollen statt Einzelfarben in [src/app.css](src/app.css). So wechselte das ganze Design an einer Stelle.
   - [HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte) mit `aria-current`.
   - Der Bewegungsschalter auf [/mehr](src/routes/mehr/+page.svelte) setzt ein Cookie ohne Personendaten.
-  - **Abweichung vom Entwurf:** Die Navigation steht oben statt unten. Unten würde sie vom Netlify-Hinweis verdeckt und läge über der Aktionsleiste der Einheitsseite.
+  - **Navigation unten (20.12.2026):** Unter 768 px ist die Leiste fest unten, mit sichtbaren Beschriftungen und gelb markiertem aktivem Reiter. Inhalt und die Aktionsleiste der Einheit («Als erledigt markieren», «Auslassen», «Andere Aktivität eintragen») enden darüber; unter der Leiste bleibt Platz für den iPhone-Home-Indikator (`viewport-fit=cover`, `safe-area-inset-bottom`). Früher stand sie oben, weil ein Netlify-Hinweis unten hätte überdecken können. Geprüft am 20.12.2026: Die Vorschau-Seite enthält für Besucher ohne Netlify-Login keinen Netlify-Hinweis; eingeloggte Teammitglieder sehen unten eine Netlify-Leiste. Am Handy der Testperson ist das noch zu prüfen.
   - **Videos:** Der Trainer gibt jeden Clip auf [/trainer/videos](src/routes/trainer/videos/+page.svelte) einzeln frei oder zieht die Freigabe zurück. Ein Video erscheint nur nach der Freigabe **und** wenn die Datei vorhanden ist. Der Text bleibt immer sichtbar, bei fehlender Datei steht «Video folgt.».
-- **Nachweise:** E2E-Test [tests/e2e/design.spec.js](tests/e2e/design.spec.js) besucht alle Seiten bei 360 px: keine axe-Fehler (WCAG 2 A/AA inkl. Kontrast), kein Querscroll, richtiger Menüpunkt aktiv. Dazu [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js) und die eigene Browserprüfung B2.
-- **Offen:** Freigabe und Bildrechte der Clips vor einer Veröffentlichung. Die Videodateien sind nicht im Repository und erscheinen deshalb nicht in einer Netlify-Vorschau.
+- **Nachweise:** E2E-Test [tests/e2e/design.spec.js](tests/e2e/design.spec.js) besucht alle Seiten bei 360 px: keine axe-Fehler (WCAG 2 A/AA inkl. Kontrast), kein Querscroll, richtiger Menüpunkt aktiv; ein zweiter Test prüft bei 360 px, dass die Leiste unten liegt und weder die drei Aktionen (oben und am Seitenende) noch den Timer oder das Seitenende überdeckt. Dazu [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js) und die eigene Browserprüfung B2.
+- **Offen:** Bildrechte der Clips vor einer Veröffentlichung (fachlich freigegeben sind sie, 4.1.7). Die Videodateien sind nicht im Repository und erscheinen deshalb nicht in einer Netlify-Vorschau.
 
 <p>
   <img src="docs/screenshots/anpfiff/12-woche-desktop.png" alt="Wochenübersicht am Desktop" width="560">

@@ -350,6 +350,27 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 20.12.2026 – Aaron-Update: Saisonstart, Punkteregel, Clips und Navigation unten (README 4.1.6–4.1.12)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage sind meine Dateien im Ordner
+  `07-App-Entwurf/Aaron-Update` (Entscheide aus dem Trainergespräch, Auftrag, Folgetest-Blatt).
+- **Mein Auftrag:** Aarons neuere Entscheide in der Anpfiff-Vorschau umsetzen: Saisonstart 18.01.2027, «Ausgelassen» ohne
+  Statuspunkte und ohne Abzug, Traineransicht, drei Clips, Handyansicht bei 360 px; Navigation am Handy unten; Selbsttest nur
+  als Vorschlag; README, KI-Log und Aufgabenblatt nachführen. Zuerst Plan zeigen, nur Testdatenbank, kein Push.
+- **Was die KI gemacht hat:**
+  - Kalender auf den Start 18.01.2027 umgestellt (Spiele neu in Woche 5, 11 und 12) und die Spiele in den Teamwochen des
+    Trainers angezeigt, Woche 11 und 12 als Spielwochen markiert;
+  - die Punkteregel geändert: «Ausgelassen» 0 Statuspunkte, nie Abzug; die Fälle «nur ausgelassen», «erledigt und andere
+    Einheit ausgelassen», «ausgelassen mit Quiz und Rückblick» und «Pause» als Unit-Tests, zwei davon auch als E2E-Test;
+    geprüft, dass keine bestehenden Punkte rückwirkend sinken (der gespeicherte Verlauf enthält keine ausgelassenen Wochen);
+  - die drei Clips als fachlich freigegeben eingetragen, mit Test für Vorschaubild und Textanleitung ohne Datei;
+  - die Hauptnavigation am Handy fest unten angeordnet, mit Platz für den Home-Indikator, und einen Test geschrieben, dass sie
+    die drei Aktionen der Einheit, den Timer und das Seitenende nicht überdeckt;
+  - geprüft, dass die Netlify-Vorschau für Besucher ohne Login keinen Netlify-Hinweis enthält;
+  - Wappen-Zustimmung und Clip-Freigabe so dokumentiert, wie ich sie berichtet habe; offene Entscheide getrennt aufgeführt.
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

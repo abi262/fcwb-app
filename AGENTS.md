@@ -22,9 +22,11 @@ for the second half of the season ("Rückrunde").
 - **Rules from the mockup (Übung 10):** only the explicit actions change the status; opening a page or going back is
   navigation only. "Ausgelassen" does not count as done and is never praised. Status is always shown with text AND
   colour. A status message from the URL is only shown if it matches the unit's current status.
-- **Season points (Paket 07, README 4.1.8):** 20 for a documented weekly status (erledigt, ersetzt, Pause-Woche **or
-  ausgelassen**), 10 for the weekly quiz, 10 for the weekly review; at most 40 a week and 480 a season. "Ausgelassen"
-  earns the status points but still is not "done" or a success: sober message, no praise, no animation. A wrong quiz
+- **Season points (Paket 07, README 4.1.8, trainer decision 20.12.2026):** 20 status points at most once a week for
+  erledigt, ersetzt or a Pause-Woche; "ausgelassen" gives **0** status points and never deducts points already earned;
+  10 for the weekly quiz, 10 for the weekly review (each independent of training); at most 40 a week and 480 a season,
+  rank thresholds unchanged. "Ausgelassen" stays neutral: sober message, no praise, no blame, no animation.
+  No retroactive recalculation of existing accounts without a decision. A wrong quiz
   answer shows an explanation and costs no points. Quiz and review are saved once (idempotent).
 - **Trainer release (README 4.1.9, 4.1.12):** players only ever see the released team week and only released exercise
   clips whose file exists; the text instructions are always visible.
