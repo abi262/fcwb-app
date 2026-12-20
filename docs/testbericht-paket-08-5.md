@@ -157,16 +157,31 @@ gehört in die Messung K1–K4.
 
 ## 9. Commit
 
-Lokal auf `feat/paket-08-5` (Basis `ab0d22b`), **nicht gepusht**, kein PR, kein Deployment (Entscheid E6):
+Auf `feat/paket-08-5` (Basis `ab0d22b`). Gepusht nach ausdrücklicher Freigabe vom 20.12.2026; PR #50 gegen
+`feat/anpfiff-vorschau` und PR #51 gegen `main` (für die Netlify-Vorschau). Nichts gemergt, kein
+Produktiv-Deployment.
 
-| Commit    | Inhalt                                                                                |
-| --------- | ------------------------------------------------------------------------------------- |
-| `cfe1d05` | Regressionstest erste Ansicht, Schutz `FCWB_NUR_LOKAL`                                |
-| `9a042a5` | Serienregel als Vorschlag mit Unit-Tests                                              |
-| `8ac85c2` | Startkarte, Kopf, Kristall, Farben, grosse Schrift und Tastatur, angepasste E2E-Tests |
-| `25ae844` | Doku: Testbericht, Codex-Belege, KI-Logbuch, README 3.5/4.1.14, Aufgabenblatt K1      |
-| `4c4fd52` | bereinigte Testprotokolle als Belege                                                  |
+| Commit    | Inhalt                                                                                                   |
+| --------- | -------------------------------------------------------------------------------------------------------- |
+| `cfe1d05` | Regressionstest erste Ansicht, Schutz `FCWB_NUR_LOKAL`                                                   |
+| `9a042a5` | Serienregel als Vorschlag mit Unit-Tests                                                                 |
+| `8ac85c2` | Startkarte, Kopf, Kristall, Farben, grosse Schrift und Tastatur, angepasste E2E-Tests                    |
+| `25ae844` | Doku: Testbericht, Codex-Belege, KI-Logbuch, README 3.5/4.1.14, Aufgabenblatt K1                         |
+| `4c4fd52` | bereinigte Testprotokolle als Belege                                                                     |
+| `18362be` | Korrektur nach rotem GitHub-Lauf: Umbruch langer Wörter bei 200 % Text, Test prüft abgeschnittene Karten |
 
-Der Code-Stand der Läufe N10–N13 entspricht `8ac85c2`; danach wurden nur Dokumente geändert. Für einen Folgetest
-diesen Stand erst nach gemeinsamer Prüfung pushen und den dann gültigen Commit und Vorschau-Link im Aufgabenblatt
-eintragen.
+Der Code-Stand der lokalen Läufe N10–N13 entspricht `8ac85c2`; danach wurden nur Dokumente geändert.
+
+**Roter GitHub-Lauf und Korrektur (nach dem Push):** Der erste CI-Lauf auf `50d02ad` schlug fehl: 171 bestanden,
+11 übersprungen, 2 fehlgeschlagen (`B1a: 200 % text`, iphone und desktop). Auf dem Linux-Runner war die Seite bei
+200 % Text 371 statt höchstens 360 px breit; lokal unter Windows war sie 360 px breit, wegen anderer Systemschrift.
+Der lokale grüne Lauf N13 hatte diese Abweichung also nicht gezeigt. `18362be` (nicht in dieser Claude-Code-Sitzung
+entstanden, sondern von dir gepusht) lässt lange Wörter umbrechen (`overflow-wrap: anywhere`), entfernt `nowrap` bei «Termin ändern» und
+beim Status-Badge und ergänzt im Test eine Prüfung auf abgeschnittene Einheiten-Karten. Danach waren alle drei
+CI-Läufe grün. Dieser Stand wurde von Claude Code **nicht lokal** wiederholt, nur die CI-Ergebnisse und eine
+Sichtprüfung der Vorschau (375 × 667, Torwart Test: Kristall sichtbar, kein Play-Symbol, beide Aktionen über der
+Navigation, keine seitliche Überbreite) liegen vor.
+
+**Vorschau:** https://deploy-preview-51--fcwb-rueckrunde.netlify.app (PR #51). Die Datenbank der Vorschau ist laut
+`netlify.toml` `fcwbDB_preview`; das wurde nicht in der laufenden Vorschau nachgemessen. Eine menschliche
+Sichtprüfung durch dich am Handy ergab «funktioniert, einigermassen logisch»; sie ist kein K1–K4-Ergebnis.
