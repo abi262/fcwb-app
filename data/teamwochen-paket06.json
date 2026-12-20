@@ -1,0 +1,73 @@
+{
+	"quelle": "Paket 06 | frühere Vorlage der Wochen 1, 5, 11 und 12 (bis 20.12.2026). Bleibt als Auswahl für den Trainer.",
+	"wochen": [
+		{
+			"nr": 1,
+			"titel": "Ankommen",
+			"schwerpunkt": "Orientierung und Grundordnung",
+			"dienstag": [
+				"Vier Dreiecke mit je sechs Spielern und einem Springer im Wechsel. Zwei Kontakte, vor der Annahme nächste Farbe nennen.",
+				"5 gegen 5 plus 2 freie Anspieler in zwei Feldern. Punkt für Pass in eine freie Aussenzone.",
+				"Bei jedem Abstoss erst die drei Linien besetzen. Für den ersten Versuch Gegenspieler zurückhalten."
+			],
+			"donnerstag": [
+				"In Elfergruppen Positionen ablaufen. Reserven spiegeln je eine Rolle. Auf Pfiff Ballseite wechseln.",
+				"7 gegen 7 plus 3 Neutrale. Drei Zonen, Punkt für kontrollierte Verbindung aller Linien.",
+				"8 Spielszenen einfrieren. Ist neben und hinter dem Ball eine Anspielstation frei?"
+			],
+			"beobachtung": "Bei fünf Aufbauten die Zahl mit zwei klaren Optionen zählen.",
+			"belastung": "Leicht"
+		},
+		{
+			"nr": 5,
+			"titel": "Gemeinsam anlaufen",
+			"schwerpunkt": "Pressing auf Rückpass",
+			"dienstag": [
+				"Stürmer läuft im Bogen an. Sechserraum im Deckungsschatten halten. Flügel startet beim Pass nach aussen.",
+				"Vier Aufbauspieler plus TW gegen drei Angreifer. Auf schlechten Kontakt oder Rückpass gemeinsam reagieren.",
+				"Aufbau startet immer beim Torwart. Angreifer erhalten einen Punkt für einen erzwungenen Rückpass mit Sicherung."
+			],
+			"donnerstag": [
+				"Trockenübung mit Ruf «Druck» oder «Block». Hintere Linie reagiert auf das Kommando des Sechsers.",
+				"7 gegen 7 auf drei Querzonen. Wird die erste Linie überspielt, geschlossen hinter den Ball fallen.",
+				"Fünf Aufbauten hoch anlaufen, dann fünf aus dem Mittelfeld verteidigen. Aufwand vergleichen."
+			],
+			"beobachtung": "Wie oft rücken bei fünf Starts mindestens zwei Mitspieler passend nach?",
+			"belastung": "Fordernd"
+		},
+		{
+			"nr": 11,
+			"titel": "Generalprobe",
+			"schwerpunkt": "Rollen festigen",
+			"dienstag": [
+				"Die gleichen Orientierungsaufgaben wie Woche 1 wiederholen. Optional kurzer Vergleich im Team.",
+				"Zwei bekannte Spielformen der schwächsten Woche mit denselben Beobachtungskriterien wiederholen.",
+				"Freies Spiel mit Startelf und Rotation. Aaron notiert drei Szenen, ohne sofort zu unterbrechen."
+			],
+			"donnerstag": [
+				"Abstoss, gegnerischer Abstoss und Einwurf im eigenen Drittel wiederholen.",
+				"Ersatzspieler rücken positionsweise ein und erklären den eigenen Auftrag. Drei Startbilder durchspielen.",
+				"Standards einschliesslich zweiter Bälle. Danach freies Spiel mit geringerem Umfang."
+			],
+			"beobachtung": "Die fünf Aufbauszenen aus Woche 1 erneut beobachten und Unterschiede beschreiben.",
+			"belastung": "Reduziert"
+		},
+		{
+			"nr": 12,
+			"titel": "Spielwoche",
+			"schwerpunkt": "Frische und Klarheit",
+			"dienstag": [
+				"Bekannte Passdreiecke ohne Zeitdruck. Spielrichtungen wechseln, keine neuen Laufwege.",
+				"Kurze Sequenzen aus Aufbau und Pressing. Nach jedem Durchgang vollständig erholen.",
+				"Zwei Spielphasen mit wenigen Unterbrechungen. Früh beenden, falls die Qualität nachlässt."
+			],
+			"donnerstag": [
+				"Einwürfe und Ecken im Gehen. Jeder nennt seinen direkten Auftrag.",
+				"Erste drei Minuten des Spiels simulieren. Anstoss, erster Abstoss, erster Ballverlust.",
+				"Kurze freie Sequenz. Restzeit für Standards, Rollen, Fragen und Erholung verwenden."
+			],
+			"beobachtung": "Jeder nennt einen Auftrag mit und einen ohne Ball. Keine zusätzlichen Fitnesstests.",
+			"belastung": "Frisch"
+		}
+	]
+}

@@ -12,15 +12,13 @@
 
 	let { data, form } = $props();
 
+	// Voluntary units (second unit, game weeks; Paket 08) are not part of the weekly target
+	let pflicht = $derived(data.einheiten.filter((e) => !e.freiwillig));
 	// "Ersetzt" (own activity) counts like "erledigt"; "ausgelassen" never counts
-	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
-	let keineOffen = $derived(
-		data.einheiten.length > 0 && !data.einheiten.some((e) => e.status === STATUS.OFFEN)
-	);
+	let anzahlErledigt = $derived(pflicht.filter((e) => zaehltAlsErledigt(e.status)).length);
+	let keineOffen = $derived(pflicht.length > 0 && !pflicht.some((e) => e.status === STATUS.OFFEN));
 	// Praise only if everything was really done; skipped units do not count as done
-	let alleErledigt = $derived(
-		data.einheiten.length > 0 && anzahlErledigt === data.einheiten.length
-	);
+	let alleErledigt = $derived(pflicht.length > 0 && anzahlErledigt === pflicht.length);
 </script>
 
 <svelte:head>
@@ -39,7 +37,11 @@
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt ueberlappend">
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
-		<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
+		{#if pflicht.length > 0}
+			<Wochenstand erledigt={anzahlErledigt} total={pflicht.length} />
+		{:else if data.plan?.hinweis}
+			<p class="wochen-hinweis">{data.plan.hinweis}</p>
+		{/if}
 		{#if data.belohnung}
 			<Belohnung belohnung={data.belohnung} />
 		{/if}
@@ -65,6 +67,19 @@
 					</li>
 				{/each}
 			</ul>
+		{/if}
+		{#if data.plan?.luecken}
+			<!-- Paket 08: nothing in the library fits time, place and level: a clear choice, no dead end -->
+			<div class="karte luecke" role="status">
+				<p class="ohne-abstand">
+					<strong>Für deine Zeit pro Einheit passt diese Woche keine Übung aus dem Plan.</strong>
+				</p>
+				<p class="leise ohne-abstand">
+					Du kannst mehr Zeit in der Spielerkarte wählen, {data.team.trainer} um eine kürzere Übung bitten
+					oder einfach mit dem Team trainieren. Es entsteht kein Nachholdruck.
+				</p>
+				<a class="btn btn-sekundaer" href="/profil/karte">Zeit in der Spielerkarte ändern</a>
+			</div>
 		{/if}
 		{#if alleErledigt}
 			<p class="alles-erledigt">Stark! Du hast alle Einheiten dieser Woche erledigt.</p>
@@ -132,6 +147,20 @@
 	.alles-erledigt {
 		margin: 0.75rem 0 0;
 		color: var(--gruen);
+		font-weight: 600;
+	}
+	.luecke {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+	}
+	.ohne-abstand {
+		margin: 0;
+	}
+	.wochen-hinweis {
+		margin: 0.5rem 0 0;
+		color: var(--akzent-text);
 		font-weight: 600;
 	}
 	.karte-hinweis {

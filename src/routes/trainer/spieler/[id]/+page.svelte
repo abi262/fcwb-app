@@ -173,6 +173,8 @@
 									{#if s.name}
 										{s.name} · {s.dauer} Min.{#if s.extra}<span class="leise zusatz">
 												(ergänzt)
+											</span>{/if}{#if s.freiwillig}<span class="leise zusatz">
+												(freiwillig)
 											</span>{/if}
 									{:else}
 										Keine passende Übung für «{KATEGORIE_LABEL[s.kategorie]}». Bitte von Hand

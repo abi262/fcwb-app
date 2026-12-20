@@ -13,9 +13,18 @@
 				"maxNiveau": "mittel",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "praevention" },
-					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
-					{ "tag": "Fr", "kategorie": "ausdauer" }
+					{
+						"tag": "Mo",
+						"kategorie": "praevention"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "ausdauer"
+					}
 				]
 			},
 			{
@@ -25,9 +34,18 @@
 				"maxNiveau": "fit",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
-					{ "tag": "Mi", "kategorie": "praevention" },
-					{ "tag": "Fr", "kategorie": "ausdauer" }
+					{
+						"tag": "Mo",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "praevention"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "ausdauer"
+					}
 				]
 			},
 			{
@@ -37,9 +55,18 @@
 				"maxNiveau": "fit",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
-					{ "tag": "Mi", "kategorie": "antritt" },
-					{ "tag": "Fr", "kategorie": "ausdauer" }
+					{
+						"tag": "Mo",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "ausdauer"
+					}
 				]
 			},
 			{
@@ -49,9 +76,18 @@
 				"maxNiveau": "mittel",
 				"umfang": 0.6,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "praevention" },
-					{ "tag": "Mi", "kategorie": "antritt" },
-					{ "tag": "Fr", "kategorie": "ausdauer" }
+					{
+						"tag": "Mo",
+						"kategorie": "praevention"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "ausdauer"
+					}
 				]
 			}
 		]
@@ -70,9 +106,18 @@
 				"maxNiveau": "mittel",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "praevention" },
-					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
-					{ "tag": "Fr", "kategorie": "antritt" }
+					{
+						"tag": "Mo",
+						"kategorie": "praevention"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "antritt"
+					}
 				]
 			},
 			{
@@ -82,9 +127,18 @@
 				"maxNiveau": "fit",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "kraft-rumpf" },
-					{ "tag": "Mi", "kategorie": "antritt" },
-					{ "tag": "Fr", "kategorie": "praevention" }
+					{
+						"tag": "Mo",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "praevention"
+					}
 				]
 			},
 			{
@@ -94,9 +148,18 @@
 				"maxNiveau": "fit",
 				"umfang": 1,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "antritt" },
-					{ "tag": "Mi", "kategorie": "kraft-rumpf" },
-					{ "tag": "Fr", "kategorie": "antritt" }
+					{
+						"tag": "Mo",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "kraft-rumpf"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "antritt"
+					}
 				]
 			},
 			{
@@ -106,9 +169,200 @@
 				"maxNiveau": "mittel",
 				"umfang": 0.6,
 				"slots": [
-					{ "tag": "Mo", "kategorie": "praevention" },
-					{ "tag": "Mi", "kategorie": "antritt" },
-					{ "tag": "Fr", "kategorie": "ausdauer" }
+					{
+						"tag": "Mo",
+						"kategorie": "praevention"
+					},
+					{
+						"tag": "Mi",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Fr",
+						"kategorie": "ausdauer"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "saison-gemischt",
+		"name": "Saison 12 Wochen: Gemischt",
+		"fokus": ["gemischt", "ausdauer", "kraft-rumpf", "praevention"],
+		"beschreibung": "Saisonplan ab 18.01.2027: in normalen Wochen eine Einheit, eine zweite freiwillig. In den Spielwochen 5, 11 und 12 Erholung als Standard, Woche 6 nach Einsatzzeit.",
+		"wochen": 12,
+		"saisonplan": true,
+		"quelle": "Paket 08 (Co-Trainer-Entwurf, vorläufig): eine Einheit pro normaler Woche, eine zweite freiwillig.",
+		"phasen": [
+			{
+				"name": "Einstieg",
+				"von": 1,
+				"bis": 4,
+				"maxNiveau": "mittel",
+				"umfang": 1,
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorien": ["praevention", "kraft-rumpf", "ausdauer", "kraft-rumpf"]
+					},
+					{
+						"tag": "Sa",
+						"kategorie": "ausdauer",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Spielwoche",
+				"von": 5,
+				"bis": 5,
+				"maxNiveau": "einstieg",
+				"umfang": 0.6,
+				"hinweis": "Spielwoche: Erholung ist der Standard. Die Einheit ist freiwillig und kurz.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Entlastung",
+				"von": 6,
+				"bis": 6,
+				"maxNiveau": "mittel",
+				"umfang": 0.6,
+				"hinweis": "Nach dem Testspiel: Plane nach deiner Einsatzzeit. Viel gespielt? Dann trag eine Pause ein.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention"
+					}
+				]
+			},
+			{
+				"name": "Aufbau",
+				"von": 7,
+				"bis": 10,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorien": ["kraft-rumpf", "antritt", "ausdauer", "kraft-rumpf"]
+					},
+					{
+						"tag": "Sa",
+						"kategorie": "praevention",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Spielwoche",
+				"von": 11,
+				"bis": 12,
+				"maxNiveau": "einstieg",
+				"umfang": 0.6,
+				"hinweis": "Spielwoche: Erholung ist der Standard. Die Einheit ist freiwillig und kurz.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention",
+						"freiwillig": true
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "saison-antritt",
+		"name": "Saison 12 Wochen: Antritt",
+		"fokus": ["antritt"],
+		"beschreibung": "Saisonplan ab 18.01.2027 mit Schwerpunkt Antritt: in normalen Wochen eine Einheit, eine zweite freiwillig. Spielwochen 5, 11 und 12 mit Erholung als Standard.",
+		"wochen": 12,
+		"saisonplan": true,
+		"quelle": "Paket 08 (Co-Trainer-Entwurf, vorläufig): eine Einheit pro normaler Woche, eine zweite freiwillig.",
+		"phasen": [
+			{
+				"name": "Einstieg",
+				"von": 1,
+				"bis": 4,
+				"maxNiveau": "mittel",
+				"umfang": 1,
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorien": ["praevention", "antritt", "kraft-rumpf", "antritt"]
+					},
+					{
+						"tag": "Sa",
+						"kategorie": "kraft-rumpf",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Spielwoche",
+				"von": 5,
+				"bis": 5,
+				"maxNiveau": "einstieg",
+				"umfang": 0.6,
+				"hinweis": "Spielwoche: Erholung ist der Standard. Die Einheit ist freiwillig und kurz.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Entlastung",
+				"von": 6,
+				"bis": 6,
+				"maxNiveau": "mittel",
+				"umfang": 0.6,
+				"hinweis": "Nach dem Testspiel: Plane nach deiner Einsatzzeit. Viel gespielt? Dann trag eine Pause ein.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention"
+					}
+				]
+			},
+			{
+				"name": "Aufbau",
+				"von": 7,
+				"bis": 10,
+				"maxNiveau": "fit",
+				"umfang": 1,
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "antritt"
+					},
+					{
+						"tag": "Sa",
+						"kategorie": "kraft-rumpf",
+						"freiwillig": true
+					}
+				]
+			},
+			{
+				"name": "Spielwoche",
+				"von": 11,
+				"bis": 12,
+				"maxNiveau": "einstieg",
+				"umfang": 0.6,
+				"hinweis": "Spielwoche: Erholung ist der Standard. Die Einheit ist freiwillig und kurz.",
+				"slots": [
+					{
+						"tag": "Mi",
+						"kategorie": "praevention",
+						"freiwillig": true
+					}
 				]
 			}
 		]

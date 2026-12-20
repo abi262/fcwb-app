@@ -2,11 +2,59 @@
 // it (README 4.1.9). Players only ever see the released version. Pure functions, no database.
 // Template: the 12 team weeks of Paket 06 (data/teamwochen.json, 4-3-3 with possession and pressing),
 // a proposal the trainer adapts; the official match schedule only informs (see spielplan.js).
+// Since Paket 08 (20.12.2026) the template contains the provisional co-trainer drafts for weeks 1, 5, 11
+// and 12; the earlier Paket 06 versions of these weeks stay selectable (data/teamwochen-paket06.json).
+// Changing the template never touches a draft or a released week in the database.
 import vorlagen from '../../data/teamwochen.json' with { type: 'json' };
+import paket06 from '../../data/teamwochen-paket06.json' with { type: 'json' };
 import { datumKurz, spieleInWoche } from '#lib/spielplan.js';
 
 export const SYSTEM = vorlagen.system;
 export const TEAM_WOCHEN = vorlagen.wochen.length;
+
+/** Kind of week from the season plan: Aufbau, Spielwoche (game, recovery as default) or Entlastung */
+export const MODUS_LABEL = {
+	Aufbau: 'Aufbau',
+	Spielwoche: 'Spielwoche · Erholung als Standard',
+	Entlastung: 'Entlastung · nach Einsatzzeit'
+};
+
+const inhaltVon = (w) => ({
+	titel: w.titel,
+	schwerpunkt: w.schwerpunkt,
+	hinweis: '',
+	dienstag: [...w.dienstag],
+	donnerstag: [...w.donnerstag],
+	beobachtung: w.beobachtung,
+	belastung: w.belastung
+});
+
+/** Season plan info of a week (kind of week and the advice for the private training), or null */
+export function saisonInfo(nr) {
+	const w = vorlagen.wochen.find((v) => v.nr === nr);
+	return w
+		? { modus: w.modus, modusLabel: MODUS_LABEL[w.modus] ?? w.modus, privat: w.privat }
+		: null;
+}
+
+/** Proposals the trainer can copy into his draft: the current template (Paket 08) and, for the
+ *  weeks that changed, the earlier Paket 06 version. Copying only creates a draft, never a release. */
+export function vorschlaege(nr) {
+	const liste = [];
+	const aktuell = vorlagen.wochen.find((v) => v.nr === nr);
+	if (aktuell) {
+		liste.push({
+			id: 'paket08',
+			label: 'Vorschlag Paket 08 (Co-Trainer)',
+			inhalt: inhaltVon(aktuell)
+		});
+	}
+	const frueher = paket06.wochen.find((v) => v.nr === nr);
+	if (frueher) {
+		liste.push({ id: 'paket06', label: 'Frühere Vorlage Paket 06', inhalt: inhaltVon(frueher) });
+	}
+	return liste;
+}
 
 export const TEAMWOCHE_STATUS_LABEL = {
 	vorlage: 'Vorlage',
@@ -20,16 +68,7 @@ const GRENZEN = { schwerpunkt: 80, hinweis: 200, zeile: 200, zeilen: 5 };
 /** Template of week 1 … 12 from the plan of Paket 06, or null */
 export function vorlage(nr) {
 	const w = vorlagen.wochen.find((v) => v.nr === nr);
-	if (!w) return null;
-	return {
-		titel: w.titel,
-		schwerpunkt: w.schwerpunkt,
-		hinweis: '',
-		dienstag: [...w.dienstag],
-		donnerstag: [...w.donnerstag],
-		beobachtung: w.beobachtung,
-		belastung: w.belastung
-	};
+	return w ? inhaltVon(w) : null;
 }
 
 /** Week number 1 … 12 from a URL parameter, or null */
@@ -143,6 +182,27 @@ export function spieleDerWoche(nr) {
 	return { spiele, spielwoche };
 }
 
+/** Warnings for the trainer at a glance (only informs, never changes a week):
+ *  - a demanding load in a week with a game (Spielwoche or training game),
+ *  - the week after a league game planned as demanding,
+ *  - a game week whose content still is the unchanged template. */
+export function terminWarnungen(inhalt, nr) {
+	const warnungen = [];
+	const { spiele } = spieleDerWoche(nr);
+	const belastung = String(inhalt?.belastung ?? '');
+	if (spiele.length > 0 && belastung === 'Fordernd') {
+		warnungen.push('Fordernde Belastung in einer Woche mit Spiel.');
+	}
+	const vorwoche = nr > 1 ? spieleDerWoche(nr - 1) : { spielwoche: false };
+	if (vorwoche.spielwoche && belastung === 'Fordernd') {
+		warnungen.push('Fordernde Woche direkt nach einem Meisterschaftsspiel.');
+	}
+	if (spiele.length > 0 && saisonInfo(nr)?.modus !== 'Spielwoche') {
+		warnungen.push('Spiel in dieser Woche, im Saisonplan aber keine Spielwoche.');
+	}
+	return warnungen;
+}
+
 /** Overview of all 12 weeks for the trainer */
 export function teamwochenUebersicht(team) {
 	return Array.from({ length: TEAM_WOCHEN }, (_, i) => {
@@ -154,7 +214,9 @@ export function teamwochenUebersicht(team) {
 			schwerpunkt: teamwocheZumBearbeiten(team, nr).schwerpunkt,
 			status,
 			statusLabel: TEAMWOCHE_STATUS_LABEL[status],
-			...spieleDerWoche(nr)
+			...spieleDerWoche(nr),
+			...saisonInfo(nr),
+			warnungen: terminWarnungen(teamwocheZumBearbeiten(team, nr), nr)
 		};
 	});
 }

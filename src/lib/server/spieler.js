@@ -7,6 +7,7 @@ import {
 	einheitAusSlot,
 	isoWoche,
 	phaseFuerWoche,
+	planProfil,
 	planWoche,
 	planWochenNr
 } from '#lib/planung.js';
@@ -55,13 +56,17 @@ export async function planDieserWoche(spieler, heute = datumInZuerich()) {
 		plan: { name: vorlage.name, nr, wochen: vorlage.wochen, phase: phase?.name ?? null }
 	};
 	if (phase) {
-		const slots = planWoche(vorlage, spieler.profil, uebungen, nr, spieler.plan);
+		const profil = planProfil(spieler);
+		const slots = planWoche(vorlage, profil, uebungen, nr, spieler.plan);
 		const einheiten = slots
 			.filter((s) => s.uebung)
 			.map((s, i) =>
-				einheitAusSlot(s, spieler.profil, { spielerId: spieler._id, woche, reihenfolge: 10 + i })
+				einheitAusSlot(s, profil, { spielerId: spieler._id, woche, reihenfolge: 10 + i })
 			);
 		if (!(await db.erzeugePlanEinheiten(einheiten))) info.fehler = true;
+		// a slot without a suitable exercise (e.g. too little time): the player gets a clear choice
+		info.plan.luecken = slots.filter((s) => !s.uebung && !s.freiwillig).length;
+		info.plan.hinweis = phase.hinweis ?? '';
 	}
 	return info;
 }

@@ -40,11 +40,48 @@
 		{#each data.spiele as spiel (spiel)}
 			<p class="ohne-abstand"><strong>Spiel in dieser Woche:</strong> {spiel}</p>
 		{/each}
-		{#if data.spielwoche}
-			<p class="leise ohne-abstand">
-				Spielwoche: Die Einheiten aus dem Saisonplan sind noch nicht auf das Spiel abgestimmt.
+		{#if data.saison}
+			<p class="ohne-abstand">
+				<span class="chip">{data.saison.modusLabel}</span>
 			</p>
+			<p class="leise ohne-abstand">Privates Training: {data.saison.privat}</p>
 		{/if}
+		{#each data.warnungen as warnung (warnung)}
+			<p class="warnung ohne-abstand"><span aria-hidden="true">⚠</span> {warnung}</p>
+		{/each}
+	</section>
+
+	<!-- Paket 08: proposals to choose from; copying creates a draft and shows the preview -->
+	<section class="karte vorschlaege" aria-labelledby="vorschlaege-titel">
+		<h2 id="vorschlaege-titel">Vorschläge</h2>
+		<p class="leise ohne-abstand">
+			Vorläufige Entwürfe. Übernehmen ersetzt nur deinen Entwurf. Spieler sehen ihn erst nach deiner
+			Freigabe.
+		</p>
+		{#each data.vorschlaege as v (v.id)}
+			<details>
+				<summary>
+					{v.label}{#if v.gleich}<span class="zusatz leise">(steht im Formular)</span>{/if}
+				</summary>
+				<p class="ohne-abstand"><strong>{v.inhalt.schwerpunkt}</strong> · {v.inhalt.belastung}</p>
+				<p class="label-klein">Dienstag</p>
+				<ul>
+					{#each v.inhalt.dienstag as z, i (i)}<li>{z}</li>{/each}
+				</ul>
+				<p class="label-klein">Donnerstag</p>
+				<ul>
+					{#each v.inhalt.donnerstag as z, i (i)}<li>{z}</li>{/each}
+				</ul>
+				{#if !v.gleich}
+					<form method="POST" action="?/vorschlag" {@attach sperreBeimSenden()}>
+						<input type="hidden" name="vorschlag" value={v.id} />
+						<button type="submit" class="btn btn-sekundaer">
+							«{v.label}» in den Entwurf übernehmen
+						</button>
+					</form>
+				{/if}
+			</details>
+		{/each}
 	</section>
 
 	<form
@@ -123,6 +160,34 @@
 	.ohne-abstand,
 	.label-klein {
 		margin: 0;
+	}
+	.warnung {
+		color: var(--gelb);
+		font-weight: 600;
+	}
+	.vorschlaege {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.vorschlaege h2 {
+		margin: 0;
+	}
+	details {
+		border-top: 1px solid var(--rand-leicht);
+		padding-top: 0.25rem;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		cursor: pointer;
+		color: var(--akzent-text);
+		font-weight: 700;
+	}
+	details ul {
+		margin: 0 0 0.5rem;
+		padding-left: 1.2rem;
 	}
 	.formular {
 		display: flex;

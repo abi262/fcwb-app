@@ -25,7 +25,12 @@ export async function load({ url, cookies }) {
 	// Highlight the next open unit. It is labelled "Heute" only if it is planned for today,
 	// otherwise "Nächste · <weekday>" (see README 3.4.1)
 	const heute = heuteInZuerich();
-	const naechste = naechsteOffeneEinheit(einheiten, heute);
+	// the compulsory unit comes first; a voluntary one only when nothing compulsory is open (Paket 08)
+	const naechste =
+		naechsteOffeneEinheit(
+			einheiten.filter((e) => !e.freiwillig),
+			heute
+		) ?? naechsteOffeneEinheit(einheiten, heute);
 
 	// Level, streak and badges are computed from the data (README 4.1.1)
 	const { level, serie, xpWoche } = fortschritt(spieler, einheiten);

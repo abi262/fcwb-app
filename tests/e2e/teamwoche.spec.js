@@ -26,7 +26,7 @@ test('trainer releases week 5, a separate player session sees it only afterwards
 	await page.getByRole('link', { name: 'Teamwochen planen und freigeben' }).click();
 	await page.getByRole('link', { name: /Woche 5/ }).click();
 	await expect(page.getByRole('textbox', { name: /Schwerpunkt/ })).toHaveValue(
-		'Pressing auf Rückpass'
+		'Rückpass als gemeinsames Pressingsignal'
 	);
 	await page.getByRole('textbox', { name: /Schwerpunkt/ }).fill('ab');
 	await page.getByRole('button', { name: /Entwurf speichern/ }).click();
@@ -74,8 +74,28 @@ test('a changed draft keeps the released version for players until the next rele
 	await expect(page.getByText('Bis zur Freigabe sehen sie weiterhin')).toBeVisible();
 
 	await page.goto('/');
-	await expect(page.getByRole('heading', { name: 'Pressing auf Rückpass' })).toBeVisible();
+	await expect(
+		page.getByRole('heading', { name: 'Rückpass als gemeinsames Pressingsignal' })
+	).toBeVisible();
 	await expect(page.getByText('Neuer Entwurf')).toHaveCount(0);
+});
+
+test('Paket 08: the trainer can copy the earlier proposal into the draft, players see nothing yet', async ({
+	page
+}) => {
+	await page.goto('/trainer/woche/1');
+	await expect(page.getByRole('heading', { name: 'Vorschläge' })).toBeVisible();
+	await page.getByText('Frühere Vorlage Paket 06', { exact: true }).click();
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: /«Frühere Vorlage Paket 06» in den Entwurf/ }).click();
+	await expect(page.getByRole('heading', { name: 'Vorschau vor Freigabe' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Orientierung und Grundordnung' })).toBeVisible();
+	await page.goto('/trainer/woche');
+	await expect(page.getByRole('link', { name: /Woche 1 ·/ })).toContainText('Entwurf');
+	// game weeks are marked in the overview
+	await expect(page.getByRole('link', { name: /Woche 11 ·/ })).toContainText(
+		'Spielwoche · Erholung als Standard'
+	);
 });
 
 test('an unknown week gives a friendly 404', async ({ page }) => {

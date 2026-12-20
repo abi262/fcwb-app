@@ -10,7 +10,10 @@ import {
 	teamwocheStatus,
 	teamwocheZuWerten,
 	teamwocheZumBearbeiten,
-	vorlage
+	terminWarnungen,
+	saisonInfo,
+	vorlage,
+	vorschlaege
 } from '#lib/teamwoche.js';
 
 function nrAus(params) {
@@ -25,18 +28,41 @@ export async function load({ params }) {
 	const team = await db.getTeam();
 	if (!team) error(503, DATEN_FEHLER);
 	const status = teamwocheStatus(team, nr);
+	const aktuell = teamwocheZumBearbeiten(team, nr);
+	const werteAktuell = JSON.stringify(teamwocheZuWerten(aktuell));
 	return {
 		nr,
 		system: SYSTEM,
 		vorlage: vorlage(nr),
 		...spieleDerWoche(nr),
+		saison: saisonInfo(nr),
+		warnungen: terminWarnungen(aktuell, nr),
 		status,
 		statusLabel: TEAMWOCHE_STATUS_LABEL[status],
-		werte: teamwocheZuWerten(teamwocheZumBearbeiten(team, nr))
+		werte: teamwocheZuWerten(aktuell),
+		// proposals to choose from (Paket 08); "gleich" marks the one already in the form
+		vorschlaege: vorschlaege(nr).map((v) => ({
+			...v,
+			gleich: JSON.stringify(teamwocheZuWerten(v.inhalt)) === werteAktuell
+		}))
 	};
 }
 
 export const actions = {
+	// Copy a proposal into the draft and show the preview. Never a release: players keep seeing the
+	// released version until the trainer releases again (README 4.1.9).
+	vorschlag: async ({ params, request }) => {
+		const nr = nrAus(params);
+		const id = String((await request.formData()).get('vorschlag') ?? '');
+		const gewaehlt = vorschlaege(nr).find((v) => v.id === id);
+		if (!gewaehlt) return fail(400, { allgemein: 'Diesen Vorschlag gibt es nicht.' });
+		if (!(await db.speichereTeamwocheEntwurf(nr, gewaehlt.inhalt))) {
+			return fail(500, {
+				allgemein: 'Der Vorschlag konnte nicht übernommen werden. Bitte versuche es nochmals.'
+			});
+		}
+		redirect(303, `/trainer/woche/${nr}/vorschau`);
+	},
 	// Save the draft and go to the player preview (nothing is visible to players yet)
 	speichern: async ({ params, request }) => {
 		const nr = nrAus(params);

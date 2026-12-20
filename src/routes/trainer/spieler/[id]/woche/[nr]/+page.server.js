@@ -6,6 +6,7 @@ import {
 	einheitAusSlot,
 	isoWoche,
 	passtZumProfil,
+	planProfil,
 	planWoche,
 	planWochenNr
 } from '#lib/planung.js';
@@ -26,7 +27,7 @@ async function ladeWoche(params) {
 	if (!Number.isInteger(nr) || nr < 1 || nr > vorlage.wochen) {
 		error(404, 'Diese Woche gibt es im Plan nicht.');
 	}
-	const slots = planWoche(vorlage, spieler.profil, uebungen, nr, spieler.plan);
+	const slots = planWoche(vorlage, planProfil(spieler), uebungen, nr, spieler.plan);
 	return { spieler, vorlage, uebungen, nr, slots };
 }
 
@@ -100,18 +101,18 @@ export const actions = {
 		const heute = datumInZuerich();
 		if (ok && planWochenNr(plan.start, heute) === nr) {
 			const woche = isoWoche(heute);
-			const neu = planWoche(vorlage, spieler.profil, uebungen, nr, plan);
+			const neu = planWoche(vorlage, planProfil(spieler), uebungen, nr, plan);
 			const optionen = { spielerId: spieler._id, woche };
 			if (istExtra) {
 				const extras = neu.filter((x) => x.extra);
 				ok = await db.erzeugePlanEinheiten(
 					extras.map((x, i) =>
-						einheitAusSlot(x, spieler.profil, { ...optionen, reihenfolge: 20 + i })
+						einheitAusSlot(x, planProfil(spieler), { ...optionen, reihenfolge: 20 + i })
 					)
 				);
 			} else {
 				const slot = neu.find((x) => x.slot === werte.ziel);
-				const einheit = einheitAusSlot(slot, spieler.profil, optionen);
+				const einheit = einheitAusSlot(slot, planProfil(spieler), optionen);
 				delete einheit.reihenfolge;
 				ok = (await db.ersetzePlanEinheit(einheit)) && (await db.erzeugePlanEinheiten([einheit]));
 			}

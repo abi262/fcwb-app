@@ -33,9 +33,12 @@
 					{#each w.spiele as spiel (spiel)}
 						<span class="spiel">{spiel}</span>
 					{/each}
-					{#if w.spielwoche}
-						<span class="leise">Spielwoche: Einheiten noch auf das Spiel abstimmen.</span>
+					{#if w.modus && w.modus !== 'Aufbau'}
+						<span class="chip">{w.modusLabel}</span>
 					{/if}
+					{#each w.warnungen as warnung (warnung)}
+						<span class="warnung"><span aria-hidden="true">⚠</span> {warnung}</span>
+					{/each}
 					<span class="status status-{w.status}">{w.statusLabel}</span>
 				</a>
 			</li>
@@ -80,6 +83,14 @@
 	}
 	.spiel::before {
 		content: '⚽ ';
+	}
+	.chip {
+		align-self: flex-start;
+	}
+	.warnung {
+		font-size: var(--schrift-klein);
+		font-weight: 600;
+		color: var(--gelb);
 	}
 	.status {
 		align-self: flex-start;

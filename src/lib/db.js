@@ -2,7 +2,7 @@ import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/
 import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
-import { schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
+import { planvorlagen, schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -151,10 +151,15 @@ async function getUebungen() {
 	}
 }
 
-// returns: array or null on database error
+// returns: array or null on database error.
+// Templates from the repo that the database does not have yet (e.g. the 12-week season templates of
+// Paket 08 before the next "npm run seed") are added read-only; existing templates are never changed,
+// so plans already assigned keep their template and history.
 async function getPlanvorlagen() {
 	try {
-		return (await db.collection('planvorlagen').find({}).toArray()).map(toPlain);
+		const ausDb = (await db.collection('planvorlagen').find({}).toArray()).map(toPlain);
+		const ids = new Set(ausDb.map((v) => v.id));
+		return [...ausDb, ...planvorlagen.filter((v) => !ids.has(v.id)).map((v) => structuredClone(v))];
 	} catch (error) {
 		console.log(error.message);
 		return null;

@@ -1,0 +1,11 @@
+{
+	"status": "Vorschlag",
+	"vorrang": "Zuerst Wochenbelastung, passende Stufe, Ort, verfügbare Zeit und Material prüfen. Danach Ziel und Position gewichten. Eine passende Option zeigen. Bei leerer Auswahl Trainer fragen oder Pause.",
+	"ideen": {
+		"torwart": ["torwart-reaktion", "torwart-rumpf-oberkoerper"],
+		"verteidigung": ["zirkel-zuhause", "einbeinkraft-zuhause", "antritt-10m"],
+		"mittelfeld": ["dauerlauf-locker", "zirkel-zuhause"],
+		"fluegel": ["antritt-10m", "stabilitaet-richtungswechsel"],
+		"sturm": ["sturm-tiefe", "antritt-10m"]
+	}
+}

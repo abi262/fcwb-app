@@ -62,7 +62,8 @@
 			{:else}
 				{tag}
 			{/if}
-			· {einheit.dauer} Min. · {einheit.ort}
+			· {einheit.dauer} Min. · {einheit.ort}{#if einheit.freiwillig}
+				· <span class="freiwillig">freiwillig</span>{/if}
 		</span>
 	</span>
 </a>
@@ -182,5 +183,9 @@
 	}
 	.label {
 		color: var(--text);
+	}
+	.freiwillig {
+		color: var(--akzent-text);
+		font-weight: 600;
 	}
 </style>
