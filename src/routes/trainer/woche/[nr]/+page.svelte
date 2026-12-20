@@ -179,6 +179,8 @@
 	}
 	summary {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.4rem;
 		align-items: center;
 		min-height: 44px;
 		cursor: pointer;

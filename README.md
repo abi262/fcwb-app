@@ -256,7 +256,7 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                             |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                    |
-| `npm run test`        | 98 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                     |
+| `npm run test`        | 191 Unit-Tests (Vitest) für die Logik in `src/lib` und das Auswertungsskript                                                                                    |
 | `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                 |
 | `npm run test:e2e`    | 39 End-to-End-Tests (Playwright) je auf **iPhone 13** und Desktop-Chrome, gegen den Produktions-Build; einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                   |
@@ -605,7 +605,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Ohne Freigabe steht auf der Startseite: «Aaron hat den Schwerpunkt noch nicht freigegeben.»
 - **Nachweise:** Unit-Tests [src/lib/teamwoche.test.js](src/lib/teamwoche.test.js). E2E-Test [tests/e2e/teamwoche.spec.js](tests/e2e/teamwoche.spec.js) mit getrennter Spieler-Sitzung: Ein Entwurf ist unsichtbar, erst nach der Freigabe sieht ihn der Spieler.
 - **Stand 20.12.2026:** Saisonstart 18.01.2027 ist entschieden (4.1.6). Aaron möchte den Wochenfokus und den Fortschritt der Spieler sehen. Welche Fortschrittswerte er sieht, wird vor dem Teampilot geklärt. Private Notizen und Rückblicke bleiben privat.
-- **Offen:** Thema und Einheiten von Woche 1, die Einheiten der Spielwochen 11 und 12, Sichtbarkeit der Fortschrittswerte und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
+- **Offen:** Ob die Paket-08-Vorschläge für die Wochen 1, 5, 11 und 12 so gelten (vorläufige Entwürfe des Co-Trainers, siehe 4.1.13), welche Fortschrittswerte Aaron im Teampilot sieht und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
 
 <p>
   <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.png" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
@@ -621,7 +621,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Die Minuten (1–240) prüft der Server ([src/lib/validation.js](src/lib/validation.js)). Gespeichert wird nur, wenn die Einheit noch offen ist. Ein zweites Absenden trägt nichts doppelt ein.
   - «Andere Aktivität eintragen» ist bei 360 px neben dem Timer als gut sichtbarer Knopf angeordnet. Diese Änderung kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht.
 - **Nachweise:** Unit-Tests [src/lib/timer.test.js](src/lib/timer.test.js), E2E-Tests [tests/e2e/training.spec.js](tests/e2e/training.spec.js) und [tests/e2e/ersatz.spec.js](tests/e2e/ersatz.spec.js), eigene Browserprüfung B1.
-- **Offen:** In der Wochenübersicht steht beim ersetzten Tag nur «Ersetzt», nicht die Art der Aktivität (siehe B1).
+- **Erledigt mit Paket 08:** In der Wochenübersicht stand beim ersetzten Tag nur «Ersetzt», nicht die Art der Aktivität (siehe B1). Jetzt steht dort «Ersetzt · Privates Turnier · 35 Min.» (4.1.13). Der Timer führt zusätzlich Schritt für Schritt durch die Einheit.
 
 #### 4.1.11 Spielerkarte (Spieler-Scan Teil 2, freiwillig)
 
@@ -653,6 +653,57 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 <p>
   <img src="docs/screenshots/anpfiff/12-woche-desktop.png" alt="Wochenübersicht am Desktop" width="560">
+</p>
+
+#### 4.1.13 Anpfiff-Fertigstellung (Paket 08, 20.12.2026)
+
+- **Beschreibung & Nutzen:** Die App übernimmt die sinnvollen Teile des klickbaren Prototyps `Anpfiff.html` und die Entscheide des Trainers vom 20.12.2026. Der Spieler sieht auf dem ersten Bildschirm, was diese Woche ansteht und wann er es macht. Der Trainer plant die Teamwochen mit Vorschlägen und sieht den Fortschritt der letzten 4 Wochen.
+- **Umsetzung:**
+  - **Gestaltung:** Nachtblau mit Verläufen, kursive Titel und Navigation unten mit Icons wie im Prototyp ([src/app.css](src/app.css), [HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte)). Die Bewegung bleibt abschaltbar.
+  - **Saisonpläne über 12 Wochen** ([data/planvorlagen.json](data/planvorlagen.json), [src/lib/planung.js](src/lib/planung.js)):
+    - In normalen Wochen gibt es eine Pflichteinheit, eine zweite ist freiwillig. In den Spielwochen 5, 11 und 12 ist Erholung der Standard, mit nur einer kurzen freiwilligen Einheit. Woche 6 richtet sich nach der Einsatzzeit.
+    - Die Übungswahl berücksichtigt Positionsideen ([data/positionsideen.json](data/positionsideen.json)), Zeit pro Einheit aus der Spielerkarte, Ort und Niveau.
+    - Passt nichts, sieht der Spieler eine klare Wahl mit Rückweg.
+    - Alte 10-Wochen-Pläne behalten ihre Übungen. Neue Vorlagen ergänzt die App lesend, ohne die Datenbank zu ändern.
+  - **Teamwochen:** Die Wochen 1, 5, 11 und 12 kommen aus Paket 08 ([data/teamwochen.json](data/teamwochen.json)), die frühere Fassung liegt in [data/teamwochen-paket06.json](data/teamwochen-paket06.json).
+    - Der Trainer kann jeden Vorschlag in seinen Entwurf übernehmen. Eine Übernahme ist nie eine Freigabe, die Spieler sehen weiter nur die freigegebene Fassung.
+    - Die Übersicht zeigt die Wochenart und Warnungen (fordernde Woche mit Spiel oder direkt nach einem Meisterschaftsspiel). Die App ändert dabei nie selbst etwas.
+  - **Spieleransicht:**
+    - Die Karte «Nächste Aufgabe» ([NaechsteAufgabe.svelte](src/lib/components/NaechsteAufgabe.svelte)) zeigt Position, Minuten, Ort, Begründung und Material. Mit «Wann passt es dir?» lässt sich die Einheit auf heute oder einen späteren Tag verschieben, mit Hinweis bei Teamtrainingstagen. Dazu kommt «X von Y Punkten bis Rang».
+    - In der Übersicht steht «Ersetzt · Privates Turnier · 35 Min.».
+    - Freigegebene Clips öffnen direkt in der Einheit.
+    - Das Feedback heisst «Leicht / Passend / Zu schwer».
+  - **Team-Seite** [/team](src/routes/team/+page.svelte): 4-3-3 mit hervorgehobener eigener Position, ein allgemeiner Rollenhinweis (als Entwurf markiert), der freigegebene Schwerpunkt und die Spiele der Woche. Erreichbar über «Mehr» und die Teamwoche auf «Woche».
+  - **Training:** Der Timer führt Schritt für Schritt mit Richtwert pro Schritt. Im Verlauf steht ein Trainingstagebuch mit Minuten pro Woche 1–12 und den Einträgen der Woche mit Feedback ([src/lib/tagebuch.js](src/lib/tagebuch.js)).
+  - **Trainer:**
+    - Pro Spieler sieht er Status, Anzahl Einheiten und Minuten der letzten 4 Wochen.
+    - Notizen, Feedback-Kommentare und Rückblicke verlassen den Server nicht. Die Trainerseite schickt vom ersten Spieler nur noch ID und Name an den Browser.
+  - **Profil und Kabine:** Eine Spielerkarte mit Trikot, Rang und Punkten bis zum nächsten Rang steht oben im Profil. Die Kabine zeigt die Zeile «160 von 200 Punkten bis …» und weiterhin alle 8 Trikots als Vorschau.
+- **Bewusst nicht übernommen** (Abweichungen vom Prototyp): Serien und Schilde, Tabelle und Duelle, Boss-Challenge, Radar mit 8 Attributen, Essen und Schlaf, Teamvergleich der Meter. Der Selbstvergleich bleibt ein inaktiver Vorschlag.
+- **Nachweise:**
+  - Unit-Tests [planung.test.js](src/lib/planung.test.js), [teamwoche.test.js](src/lib/teamwoche.test.js), [tagebuch.test.js](src/lib/tagebuch.test.js) und [spielplan.test.js](src/lib/spielplan.test.js) (inkl. Zeitumstellung 28.03.2027).
+  - E2E-Tests [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js), [team.spec.js](tests/e2e/team.spec.js), [teamwoche.spec.js](tests/e2e/teamwoche.spec.js), [trainingsplan.spec.js](tests/e2e/trainingsplan.spec.js) und [design.spec.js](tests/e2e/design.spec.js) (alle Seiten bei 360 px mit axe).
+  - Die Testläufe sind im KI-Log festgehalten ([docs/ki-einsatz.md](docs/ki-einsatz.md)).
+- **Befund aus Runde 2 (T2):** T2 übersah den Einstieg, um ein privates Turnier einzutragen.
+  - **Vorher:** Ein kurzer Textlink auf der Einheit, und in der Wochenübersicht nur «Ersetzt».
+  - **Änderung:** Ein Knopf «Andere Aktivität» schon auf dem ersten Bildschirm (Karte «Nächste Aufgabe») und auf der Einheit. Die Übersicht zeigt «Ersetzt · Privates Turnier · 35 Min.».
+  - **Neuer Nachweis:** E2E-Test «tournament as own activity …» in [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js) und Bild 20 unten.
+  - Ob die Änderung bei Spielern wirkt, zeigt erst der Folgetest.
+- **Offen:**
+  - Ob die Co-Trainer-Vorschläge so gelten.
+  - Ob die Serie weiterhin 2 Einheiten pro Woche verlangen soll. Mit einer Pflichteinheit pro Woche passt das nicht mehr zusammen, und die Saisonpunkte sind davon nicht betroffen.
+  - Die Zuordnung der Clips zu den Übungen (aus den Übungsschritten abgeleitet, der Trainer sollte sie bestätigen).
+  - Ein Widerspruch im Benchmark: Dort geben Pause und «Ausgelassen» gleich viele Punkte, laut Entscheid vom 20.12. gibt «Ausgelassen» 0 Punkte. Die App folgt dem Entscheid.
+
+<p>
+  <img src="docs/screenshots/anpfiff/13-naechste-aufgabe.png" alt="Erster Bildschirm mit der nächsten Aufgabe und der Terminwahl" width="220">
+  <img src="docs/screenshots/anpfiff/20-ersetzt-turnier.png" alt="Wochenübersicht mit Ersetzt, Privates Turnier, 35 Minuten" width="220">
+  <img src="docs/screenshots/anpfiff/19-timer-schritte.png" alt="Timer mit Schritt 2 von 3" width="220">
+</p>
+<p>
+  <img src="docs/screenshots/anpfiff/14-team.png" alt="Team-Seite mit 4-3-3 und eigener Position" width="220">
+  <img src="docs/screenshots/anpfiff/15-verlauf-tagebuch.png" alt="Trainingstagebuch mit Minuten pro Woche" width="220">
+  <img src="docs/screenshots/anpfiff/17-trainer-vorschlaege.png" alt="Trainer wählt einen Vorschlag für Woche 1" width="220">
 </p>
 
 ### 4.2 Weitere Erweiterungen

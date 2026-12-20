@@ -22,6 +22,8 @@ test('quiz: missing answer is refused, then submitted with explanations and 10 p
 
 	// links come after the units
 	await abschluss(page).getByRole('link', { name: 'Wochenquiz' }).click();
+	// the start page also has headings with "Richtungswechsel" (next task, focus): wait for the quiz
+	await page.waitForURL(/\/woche\/quiz/);
 	await expect(page.getByRole('heading', { name: 'Richtungswechsel' })).toBeVisible();
 	const fragen = page.getByRole('radiogroup');
 	await expect(fragen).toHaveCount(3);

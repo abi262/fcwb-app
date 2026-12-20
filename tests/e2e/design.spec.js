@@ -11,6 +11,7 @@ const SEITEN = [
 	['/mehr', 'Mehr'],
 	['/kabine', 'Mehr'],
 	['/kabine/trikots', 'Mehr'],
+	['/team', 'Mehr'],
 	['/team/spielplan', 'Mehr'],
 	['/uebungen', 'Mehr'],
 	['/woche/quiz', 'Woche'],

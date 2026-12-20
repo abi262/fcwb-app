@@ -107,17 +107,32 @@
 	}
 	.termin-zeile {
 		display: grid;
-		grid-template-columns: 1fr auto;
+		/* stacked on the phone, so the day text is never cut off; side by side from 480 px */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5rem;
 	}
 	select {
+		/* long options («Donnerstag · Teamtraining») must not widen the card at 360 px */
+		width: 100%;
+		min-width: 0;
 		min-height: 48px;
-		padding: 0.5rem 0.75rem;
+		padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+		/* own arrow: some mobile browsers draw the native select grey on dark pages */
+		appearance: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238fe3ff' stroke-width='2'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.75rem center;
+		background-size: 12px 8px;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius-klein);
-		background: var(--weiss);
+		background-color: var(--weiss);
 		color: var(--text);
 		font: inherit;
+	}
+	@media (min-width: 480px) {
+		.termin-zeile {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
 	}
 	.warnung {
 		color: var(--gelb);

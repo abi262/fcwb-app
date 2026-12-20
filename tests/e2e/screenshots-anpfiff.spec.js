@@ -52,6 +52,36 @@ test('Screenshots der Anpfiff-Vorschau bei 360 px und am Desktop', async ({ page
 	await page.goto('/trainer/videos');
 	await foto('11-trainer-videos');
 
+	// Paket 08 (20.12.2026)
+	await page.goto('/');
+	await foto('13-naechste-aufgabe', false); // first screen only
+	await page.goto('/team');
+	await foto('14-team');
+	await page.goto('/fortschritt');
+	await foto('15-verlauf-tagebuch');
+	await page.goto('/profil');
+	await foto('16-profil', false);
+	await page.goto('/trainer/woche/1');
+	await page.getByText('Frühere Vorlage Paket 06', { exact: true }).click();
+	await foto('17-trainer-vorschlaege');
+	await page.goto('/trainer');
+	await foto('18-trainer-verlauf');
+	await page.goto(`${detail}/training`);
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: 'Nächster Schritt' }).click();
+	await expect(page.locator('.schritte li').nth(1)).toHaveAttribute('aria-current', 'step');
+	await page.waitForTimeout(300); // let the browser repaint before the picture
+	await foto('19-timer-schritte', false);
+	await page.goto(`${detail}/ersatz`);
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
+	await page.getByLabel(/Dauer/).fill('35');
+	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
+	await page.waitForURL(/meldung=ersetzt/);
+	await page.goto('/');
+	await page.getByText('Ersetzt · Privates Turnier · 35 Min.').scrollIntoViewIfNeeded();
+	await foto('20-ersetzt-turnier', false);
+
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto('/');
 	await foto('12-woche-desktop');

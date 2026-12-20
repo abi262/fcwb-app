@@ -51,7 +51,8 @@
 	{/if}
 
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
-		{#if pflicht.length > 0}
+		<!-- only voluntary units (game week): the week hint instead of "0 von 0" -->
+		{#if pflicht.length > 0 || data.einheiten.length === 0}
 			<Wochenstand erledigt={anzahlErledigt} total={pflicht.length} />
 		{:else if data.plan?.hinweis}
 			<p class="wochen-hinweis">{data.plan.hinweis}</p>

@@ -13,7 +13,7 @@ test('team page: 4-3-3, role of the own position, no draft, game of the week', a
 		.click();
 	await page.getByRole('link', { name: /^Team/ }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Team' })).toBeVisible();
-	await expect(page.getByRole('heading', { name: '4-3-3' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: '4-3-3', exact: true })).toBeVisible();
 	// the test player plays on the wing
 	await expect(page.getByText('Für dich · Flügel')).toBeVisible();
 	// week 5 is not released in the sample data: no draft content for players

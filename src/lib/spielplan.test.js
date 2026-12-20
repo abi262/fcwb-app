@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { montagVon } from './planung.js';
+import { datumInZuerich, montagVon } from './planung.js';
 import {
 	SAISONSTART,
 	SPIELE,
@@ -45,6 +45,13 @@ describe('dates', () => {
 		expect(spielWoche('2027-04-03')).toBe(11); // first league game
 		expect(spielWoche('2027-04-10')).toBe(12);
 		expect(spielWoche('2027-05-02')).toBe(15); // Sunday game
+	});
+	it('keeps the weeks across the change to summer time (Sunday 28.03.2027, Europe/Zurich)', () => {
+		expect(spielWoche('2027-03-28')).toBe(10);
+		expect(spielWoche('2027-03-29')).toBe(11);
+		// 21:30 UTC on Sunday is 23:30 in Zurich (summer time), still Sunday of week 10
+		expect(spielWoche(datumInZuerich(new Date('2027-03-28T21:30:00Z')))).toBe(10);
+		expect(spielWoche(datumInZuerich(new Date('2027-03-28T22:30:00Z')))).toBe(11);
 	});
 	it('uses the real date, so another start moves the weeks', () => {
 		expect(spielWoche('2027-02-21', '2027-01-12')).toBe(6);

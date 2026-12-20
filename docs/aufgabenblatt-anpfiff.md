@@ -37,11 +37,32 @@ denkst und was du suchst. Es gibt keine falschen Antworten. Wenn du nicht weiter
 | A1  | «Was ist diese Woche der Schwerpunkt der Mannschaft, und was steht heute für dich an?»                                     | Startseite: Teamwoche und hervorgehobene Einheit lesen          | Nennt den freigegebenen Schwerpunkt und die nächste Einheit                    |
 | A2  | «Trainiere die heutige Übung mit Zeitmessung. Mitten drin klingelt das Telefon. Danach hörst du nach etwa der Hälfte auf.» | Einheit → Timer starten → Pause → fortsetzen → früher beenden   | Pausiert ohne Hilfe; trägt die tatsächlichen Minuten ein                       |
 | A3  | «Am Freitag warst du statt der Übung an einem privaten Turnier. Halte das fest.»                                           | Einheit Freitag → andere Aktivität eintragen → Privates Turnier | Ersatz gespeichert, ohne Hilfe gefunden (Befund T2, Runde 2); Zeit notieren    |
-| A4  | «Eine Übung schaffst du diese Woche nicht. Halte das ehrlich fest.»                                                        | Einheit → auslassen                                             | Status «Ausgelassen»; sagt, ob es zählt (Wochenstand nein, Saisonpunkte ja)    |
+| A4  | «Eine Übung schaffst du diese Woche nicht. Halte das ehrlich fest.»                                                        | Einheit → auslassen                                             | Status «Ausgelassen»; sagt, ob es zählt (nein, 0 Punkte, aber kein Abzug)      |
 | A5  | «Mach das Wochenquiz und den Rückblick.»                                                                                   | Startseite unten → Quiz → Rückblick                             | Beides gespeichert; versteht die Erklärung bei einer falschen Antwort          |
 | A6  | «Wie viele Saisonpunkte hast du, und was fehlt bis zum nächsten Trikot? Zieh ein freigeschaltetes Trikot an.»              | Mehr → Kabine → Trikot anlegen                                  | Nennt Punkte und Rest; legt ein Trikot an                                      |
 | A7  | «Ergänze deine Spielerkarte. Du entscheidest selbst, was du angibst.»                                                      | Profil → Spielerkarte → speichern (mit oder ohne Siegel)        | Gespeichert; versteht, dass alles freiwillig ist                               |
 | A8  | «Wann ist das nächste Spiel? Und wo findest du eine Anleitung für die Hüftbrücke?»                                         | Mehr → Spielplan; Mehr → Übungen                                | Nennt Datum und Gegner; findet die Textanleitung (Video nur, wenn freigegeben) |
+
+## 4a. Kernaufgaben Folgetest nach Paket 08 (vorlesen, ohne Knopfnamen)
+
+Vorgabe aus Paket 08 (`02-ABNAHME.md`). Erst nach der technischen Prüfung einen stabilen Commit wählen und die zugehörige
+Vorschau auf einem Handy prüfen. Vor jedem Durchgang ein Testprofil mit offener Einheit und Rang unter SSS herstellen
+(Testdaten zurücksetzen). 3–5 Spieler, nur Codes. Vorher keine Erfolgsaussage.
+
+| Nr. | Aufgabe (vorlesen)                                                                            | Erwarteter Weg                                         | Erfolgskriterium                                                   |
+| --- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
+| K1  | «Was ist deine nächste Einheit, und wann machst du sie?»                                      | Erster Bildschirm: Karte «Nächste Aufgabe», Terminwahl | Nennt Einheit und Tag; speichert einen Termin                      |
+| K2  | «Du warst an einem privaten Turnier, 35 Minuten. Trag das ein und zeig mir, wo man es sieht.» | «Andere Aktivität» → Privates Turnier → 35 → eintragen | Gespeichert; erkennt «Ersetzt · Privates Turnier · 35 Min.» wieder |
+| K3  | «Du hast dich vertan: Das Turnier war gar nicht. Korrigiere den Eintrag.»                     | Einheit → «Wieder als offen markieren» oder Rückgängig | Einheit wieder offen, Original sichtbar                            |
+| K4  | «Wie viele Punkte fehlen dir bis zum nächsten Trikot?»                                        | Karte «Nächste Aufgabe», Profil oder Kabine            | Nennt die richtige Zahl                                            |
+
+Bewertung pro Aufgabe: **O** = ohne Hilfe gelöst, **H** = mit Hinweis gelöst, **A** = abgebrochen, **N** = nicht
+gelöst/falsch. Zeit pro Aufgabe messen. Beobachtung (was ich sehe) und Selbstauskunft (was die Person sagt) getrennt
+notieren. Danach SUS und kurze Nachbefragung (Abschnitt 6).
+
+| Code | K1 O/H/A/N | Zeit | K2 O/H/A/N | Zeit | K3 O/H/A/N | Zeit | K4 O/H/A/N | Zeit | Beobachtung | Selbstauskunft |
+| ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ----------- | -------------- |
+|      |            |      |            |      |            |      |            |      |             |                |
 
 ## 5. Protokoll (pro Person kopieren)
 
@@ -66,7 +87,7 @@ Code: \_\_\_\_ · Rolle: Spieler / Trainer · Position: \_\_\_\_ · Gerät/Brows
 1. Was war am klarsten, was am unklarsten?
 2. Motivieren dich Saisonpunkte und Trikots, oder setzen sie dich unter Druck? Würdest du deswegen mehr trainieren, als
    geplant ist?
-3. Ist es für dich in Ordnung, dass «Ausgelassen» Saisonpunkte gibt, aber nicht als erledigt zählt?
+3. Ist es für dich in Ordnung, dass «Ausgelassen» keine Statuspunkte gibt, aber auch nichts abzieht?
 4. Wer sollte deine Einträge und deine Spielerkarte sehen dürfen: nur du, der Trainer, die Mannschaft?
 5. Fehlt dir etwas, um die App in der Rückrunde wirklich zu benutzen?
 

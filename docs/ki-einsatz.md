@@ -371,6 +371,29 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 20.12.2026 – Paket 08: Anpfiff-Fertigstellung (README 4.1.13)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage sind meine Dateien im Ordner
+  `08-Anpfiff-Fertigstellung` (Auftrag, Entscheide, Abnahme, Teamwochen-Entwurf, `Referenz/Anpfiff.html`).
+- **Mein Auftrag:** Die App an den klickbaren Prototyp angleichen, wo es fachlich passt (Pakete A–H), nur Testdatenbank,
+  kein Push, kein Deployment, kein Start des Nutzertests. Zuerst Plan zeigen.
+- **Was die KI gemacht hat:**
+  - A: Gestaltung (Nachtblau, Verläufe, kursive Titel, Navigation unten mit Icons);
+  - B: Saisonpläne über 12 Wochen mit Phasen, Pflicht- und freiwilliger Einheit, Positionsideen, Zeit pro Einheit; Teamwochen
+    1, 5, 11, 12 als Vorschläge, die der Trainer übernehmen kann (keine automatische Freigabe), Warnungen in der Übersicht;
+  - C: Karte «Nächste Aufgabe» mit Terminwahl, «Ersetzt · Privates Turnier · 35 Min.» in der Übersicht, Clips in der
+    Einheit, Feedback «Leicht / Passend / Zu schwer»;
+  - D: Team-Seite mit 4-3-3 und eigener Position; E: Timer Schritt für Schritt, Trainingstagebuch; F: Verlauf der letzten 4
+    Wochen pro Spieler für den Trainer, dabei ein Datenschutzfehler behoben (Trainerseite schickte die ganze Spielerakte des
+    ersten Spielers an den Browser); G: Spielerkarte im Profil und Punktezeile;
+  - H: Abnahme nach `02-ABNAHME.md` als Tests (Zeitumstellung, Profil mit Platz und Gym, Turnier genau einmal),
+    Screenshots 13–20, README 4.1.13, Aufgabenblatt mit Kernaufgaben K1–K4 (O/H/A/N) vorbereitet, nicht durchgeführt;
+  - Fehler aus dem eigenen Testlauf behoben (leerer Wochenstand, zu breites Auswahlfeld bei 360 px, Wartezeiten in Tests).
+- **Testläufe der KI** (keine Usability-Ergebnisse): Unit 191/191, Lint und Prettier sauber, svelte-check 0 Fehler,
+  Build ok, E2E 150 bestanden, 8 übersprungen (Screenshot-Skripte), 0 fehlgeschlagen (iPhone, Desktop, Pilot; 7,1 Min.).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

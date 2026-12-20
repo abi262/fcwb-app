@@ -50,6 +50,7 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
 	await page.getByLabel(/Dauer/).fill('35');
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
+	await expect(page).toHaveURL(/\/\?meldung=ersetzt/);
 	await page.reload();
 	await expect(page.getByText('Ersetzt · Privates Turnier · 35 Min.')).toHaveCount(1);
 
@@ -59,6 +60,8 @@ test('tournament as own activity: visible exactly once in the overview after rel
 		.first()
 		.click();
 	await page.waitForLoadState('networkidle');
+	// also exactly once on the detail page
+	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
 	await expect(page.getByText('Ersetzt · Privates Turnier')).toHaveCount(0);
 	await expect(page.getByText('Diese Woche · Flügel · 15 Min. Zuhause')).toBeVisible();

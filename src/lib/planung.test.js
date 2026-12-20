@@ -194,6 +194,23 @@ describe('season templates over 12 weeks (Paket 08)', () => {
 		}
 	});
 
+	it('fits a profile with pitch and gym, more time and a higher level differently', () => {
+		const zuhause = profil({ orte: ['zuhause'], niveau: 'einstieg', zeit: 20 });
+		const gym = profil({ orte: ['draussen', 'gym'], niveau: 'fit', zeit: 60 });
+		const a = alleWochen(saison, zuhause).flat();
+		const b = alleWochen(saison, gym).flat();
+		for (const s of b.filter((s) => s.uebung)) {
+			expect(s.uebung.orte.some((o) => ['draussen', 'gym'].includes(o))).toBe(true);
+			expect(s.uebung.dauer).toBeLessThanOrEqual(60);
+		}
+		expect(b.map((s) => s.uebung?.id)).not.toEqual(a.map((s) => s.uebung?.id));
+		// time and place of the unit are taken over into the player's unit
+		const [slot] = planWoche(saison, gym, uebungen, 1);
+		const einheit = einheitAusSlot(slot, gym, { spielerId: 'x', woche: '2027-W03' });
+		expect(einheit.material).toBeTruthy();
+		expect(['Draussen', 'Gym']).toContain(einheit.ort);
+	});
+
 	it('uses the position ideas first: goalkeeper gets the goalkeeper exercises', () => {
 		const tw = profil({ position: 'torwart', orte: ['zuhause', 'draussen'], niveau: 'mittel' });
 		const ids = alleWochen(saisonAntritt, tw)
