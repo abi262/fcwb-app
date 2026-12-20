@@ -201,3 +201,26 @@ entschieden.
     - Kontext: Die E2E-Tests liefen bisher gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Seit 08.5 läuft
       lokal eine eigene MongoDB (Entscheid E1), geschützt durch `FCWB_NUR_LOKAL=1` in `.env.test`.
     - Vorschlag: So beibehalten und im README 3.4.3 als Standard beschreiben (ist ergänzt).
+
+## I) ARDOR XI (21.12.2026)
+
+42. **OVR-Formel, Zusatzmission und Gold-Regel bestätigen.**
+    - Kontext: Vorerst als Vorschlag umgesetzt (dein Entscheid vom 21.12.). Schalter `OVR_VORSCHLAG` in
+      `src/lib/ovr.js`; Mission ohne Punkte in `src/lib/mission.js`; Gold nur für Rang SS (`rahmenFarbe`).
+    - Vorschlag: Dem Trainer vorlegen; bei Ablehnung OVR ausblenden (`OVR_VORSCHLAG = false`).
+43. **Trainer-Code für eine spätere Netlify-Vorschau.**
+    - Kontext: Ohne `TRAINER_CODE` (mindestens 8 Zeichen) ist der Trainer-Bereich gesperrt und die Anmeldung meldet
+      «nicht eingerichtet». Der Code gehört nie ins Repository.
+    - Vorschlag: Vor einem Push den Code selbst im Netlify-UI als Umgebungsvariable setzen.
+44. **Historische Dokumente mit «Abilasan» als Beispielspieler.**
+    - Kontext: README und Seed nennen jetzt «Flügel Test». Testprotokolle, Aufgabenblätter und das Logbuch von Runde 1
+      und 2 beschreiben den damaligen Stand und sind unverändert.
+    - Vorschlag: So lassen (sie dokumentieren die getestete Version). Live zeigt die App erst nach deinem `npm run seed`
+      den neuen Namen.
+45. **Issues A0–A7.**
+    - Kontext: Die GitHub-CLI ist nicht angemeldet; Entwürfe in `docs/issues/ardor-xi.md`, Commits mit «issue pending».
+    - Vorschlag: Issues anlegen und die Nummern im PR nennen.
+46. **Rückmeldungen neben SpielerPlus.**
+    - Kontext: Paket 09 sah SpielerPlus als verbindlich vor. In der App steht deshalb «Vorschau: Verbindlich bleibt
+      SpielerPlus».
+    - Vorschlag: Mit dem Trainer klären, ob die App später SpielerPlus ersetzen oder nur ergänzen soll.

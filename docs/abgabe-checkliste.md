@@ -42,6 +42,23 @@ Bewertung durch Dozierende**. ✅ erfüllt · ⚠️ teilweise · 🔲 offen. De
 | Mindestanforderung: Online-App              | ✅     | Live-App; Deploy Preview #49 zeigt `ab0d22b` (ohne 08.5)                                                                         | 08.5 erst nach Freigabe pushen                                                |
 | Mindestanforderung: KI transparent          | ⚠️     | README 6.1 (Codex ergänzt), [ki-einsatz.md](ki-einsatz.md)                                                                       | Bestätigung der Entwürfe und 🔲-Felder durch mich                             |
 
+## Stand nach ARDOR XI (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Der Stand ist nur lokal (`feat/ardor-xi`, nicht gepusht, nicht
+deployt). Die Runde-2-Version bleibt unverändert (Tag `runde2-abgabe`, `main`).
+
+| Punkt                                | Status | Nachweis / was fehlt                                                               |
+| ------------------------------------ | ------ | ---------------------------------------------------------------------------------- |
+| Pakete 10–12 umgesetzt               | ✅     | README 4.1.15, [Designentscheide](designentscheide-ardor-xi.md)                    |
+| Tests                                | ✅     | [Testbericht ARDOR XI](testbericht-ardor-xi.md)                                    |
+| Vorher/Nachher-Screenshots           | ✅     | `docs/screenshots/ardor-xi/` (ohne Personenbilder)                                 |
+| Usability-Test mit Menschen          | 🔲     | [Aufgabenblatt ARDOR XI](aufgabenblatt-ardor-xi.md), inkl. Frage zu den Ranglisten |
+| Trainer bestätigt OVR, Mission, Gold | 🔲     | [Offene Fragen 42](offene-fragen.md)                                               |
+| Trainer-Code im Netlify-UI           | 🔲     | durch mich, vor einem Push ([Offene Fragen 43](offene-fragen.md))                  |
+| Issues A0–A7                         | 🔲     | Entwürfe in [docs/issues/ardor-xi.md](issues/ardor-xi.md), Commits «issue pending» |
+| KI-Logbuch: persönliche Felder       | 🔲     | nur durch mich                                                                     |
+| Push, PR, Merge, Deployment          | 🔲     | erst nach meiner Freigabe                                                          |
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |

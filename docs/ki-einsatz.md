@@ -445,6 +445,26 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 21.12.2026 – ARDOR XI: Heute, Training, Team (Pakete 10–12, README 4.1.15)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine`, Branch
+  `feat/ardor-xi` (lokal, nicht gepusht).
+- **Mein Auftrag:** Die Entwürfe aus Paket 10, 11 und 12 in die App übernehmen, mit Tests und ZHAW-Doku. Zuerst Plan
+  zeigen; kein Push, Merge oder Deployment.
+- **Was die KI gemacht hat:**
+  - Plan mit Bestandsaufnahme, 11 Widersprüchen zwischen Paketen und Entwürfen und Teilpaketen A0–A7 erstellt; nach
+    meiner Freigabe umgesetzt. Rückfragen zu Rollen, Bildern, OVR und Ranglisten gestellt.
+  - Basislauf aller E2E-Tests vor den Änderungen ([Log](tests-ardor-xi/e2e-basis.log)), Vorher-Screenshots.
+  - Navigation, Trainer-Code, Heute, Training mit Saisonreise und Generator, Team mit Unterreitern und
+    Trainer-Werkzeugen umgesetzt; neue reine Funktionen mit Unit-Tests; neue E2E-Tests.
+  - Beispielspieler «Abilasan» in «Flügel Test» umbenannt (gleiche ID).
+  - Entwürfe für Designentscheide, Testbericht, Aufgabenblatt und offene Fragen geschrieben.
+- **Vorschläge der KI, noch nicht bestätigt:** OVR-Formel, Zusatzmission ohne Punkte, Gold nur für Rang SS, Texte der
+  Missionen und Positionsrollen.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht ARDOR XI](testbericht-ardor-xi.md).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

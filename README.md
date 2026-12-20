@@ -13,7 +13,7 @@
 | GitHub-Repository            | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Aktuelle App                 | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Getestete Version            | **Runde 1 (16.12.):** Tag [`usability-v1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v1) (Commit [`5a19263`](https://github.com/abi262/fcwb-app/tree/usability-v1), 08.12.2026). **Runde 2 (17.–20.12.):** Tag [`usability-v2`](https://github.com/abi262/fcwb-app/releases/tag/usability-v2) (Commit [`3627633`](https://github.com/abi262/fcwb-app/tree/usability-v2), 16.12.2026), deployt auf der [aktuellen App](https://fcwb-rueckrunde.netlify.app). Änderungen dazwischen: [Kap. 4.1.4](#414-korrekturen-nach-runde-1). T1 (17.12.) testete diese Version **ohne** zurückgesetzte Testdaten. Ab der nächsten Person: `usability-v2.1` = `usability-v2` plus Button «Testdaten zurücksetzen» im Trainer-Bereich, sonst unverändert: Tag [`usability-v2.1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v2.1) (Commit [`0f74d59`](https://github.com/abi262/fcwb-app/tree/usability-v2.1), 18.12.2026) |
-| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist oben rechts über «Trainer-Bereich» erreichbar)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist oben rechts über «Trainer-Bereich» erreichbar. Ab ARDOR XI, Branch `feat/ardor-xi`, noch nicht live: Trainer-Bereich nur mit Trainer-Code aus der Umgebungsvariable `TRAINER_CODE`, siehe 4.1.15)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) · Usability-Testplan: [docs/usability-test.md](docs/usability-test.md) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Abgabe-Checkliste: [docs/abgabe-checkliste.md](docs/abgabe-checkliste.md) · Lighthouse/A11y: [docs/lighthouse](docs/lighthouse/README.md) · CI: [GitHub Actions](https://github.com/abi262/fcwb-app/actions)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
@@ -267,7 +267,7 @@ Repository) setzt `DB_URI=mongodb://127.0.0.1:<Port>`, `DB_NAME=fcwbDB_test` und
 [playwright.config.js](playwright.config.js) lädt sie vor `.env` und bricht ab, wenn `DB_URI` dann nicht auf Loopback
 zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests verwenden dieselbe Konfiguration.
 
-**E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Abilasan» (Live-Daten), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
+**E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Flügel Test» (Live-Daten; bis ARDOR XI «Hallo Abilasan»), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
 
 | Test-Datei                                                 | Abgedeckt                                                                                                                                              |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -455,7 +455,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - Eine getauschte Übung ersetzt in der laufenden Woche nur offene Einheiten; erledigte bleiben, wie sie sind.
   - **Komponenten:** `ProfilFormular` (Radio- und Checkbox-Gruppen mit `role="radiogroup"`/`group` und `aria-invalid`), `Gesundheitshinweis` (mit Quelle), `TrainerEinheit`; `FokusKarte` zeigt die Planwoche.
   - **Daten und Seed:** [`data/uebungen.json`](data/uebungen.json) und [`data/planvorlagen.json`](data/planvorlagen.json) liegen versioniert im Repo; [`scripts/seed-data.js`](scripts/seed-data.js) lädt sie und legt vier Beispielspieler an:
-    - Abilasan (Flügel, Gym und Zuhause, mit den bisherigen Einheiten);
+    - «Flügel Test» (Flügel, Gym und Zuhause, mit den bisherigen Einheiten; bis ARDOR XI «Abilasan», seither ein neutraler Beispielname im öffentlichen Repository);
     - «Torwart Test» (Plan läuft seit 3 Wochen → Woche 4, Aufbau);
     - «Stürmer Test» (ohne Profil, zeigt den ersten Start);
     - «Verteidiger Test» (Profil mit Gym, noch ohne Plan).
@@ -785,6 +785,47 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   <img src="docs/screenshots/paket-08-5/nachher-start-360x640.png" alt="Erster Bildschirm bei 360 × 640: Karte mit Kristall, Einheit ansehen und Andere Aktivität über der Navigation" width="220">
   <img src="docs/screenshots/paket-08-5/nachher-termin-offen.png" alt="Aufgeklappte Terminwahl «Wann passt es dir?»" width="220">
   <img src="docs/screenshots/paket-08-5/nachher-wochenliste.png" alt="Wochenliste mit hervorgehobener Einheit, Kristall und Pfeil" width="220">
+</p>
+
+#### 4.1.15 ARDOR XI: Heute, Training und Team (Pakete 10–12, 21.12.2026, Branch `feat/ardor-xi`)
+
+- **Ausgangslage und Quelle:** Drei Gestaltungsentwürfe als Offline-Demos: Paket 10 «Heute», Paket 11 «Saisonreise»,
+  Paket 12 «Team». Übernommen wurden Aufbau, Farbwelt (Nachtblau, elektrisches Blau, Kristalle) und Abläufe, nicht die
+  Demo-Regeln. Details, Abweichungen und die Kennzeichnung «Entscheid / KI-Vorschlag / Trainer offen» stehen in den
+  [Designentscheiden](docs/designentscheide-ardor-xi.md). Noch nicht gepusht, gemergt oder deployt.
+- **Entscheide (von mir, 21.12.2026):** Trainer-Code statt offener Trainer-Bereich; alle Bilder nur lokal; OVR als
+  markierte Simulation; echte Spielstatistik, zusätzliche Ranglisten nur mit fiktiven Spielern und später mit
+  freiwilliger Teilnahme; OVR-Formel, Zusatzmission und Gold-Regel vorerst als Vorschlag; neutrale Beispielnamen im
+  öffentlichen Repository; echte private Spielerdaten erst mit persönlichen Zugängen.
+- **Änderungen:**
+  - **Navigation** ([HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte)): Heute, Training, Team, Profil.
+    Verlauf, Kabine und Einstellungen über Profil, Übungen über Training, Spielplan über Team.
+  - **Rollen** ([rolle.js](src/lib/server/rolle.js), [hooks.server.js](src/hooks.server.js)): `/trainer/**` nur mit
+    Trainer-Code und signiertem Cookie (HMAC, 12 Stunden). Formulare ohne gültige Sitzung erhalten 403.
+  - **Heute** ([+page.svelte](src/routes/+page.svelte)): Spielerkarte mit OVR (Vorschlag), Rang, Level/XP und privatem
+    Ziel; genau eine Hauptaufgabe je Tageslage ([tageslage.js](src/lib/tageslage.js)); Wochenstreifen ohne «0 von 0»;
+    freiwillige Zusatzmission ohne Punkte; Abschluss mit «Überspringen».
+  - **Training** ([training](src/routes/training/+page.svelte)): Wochenkalender, Saisonreise mit 12 Etappen ab
+    18.01.2027 (offen erst mit Freigabe des Trainers), freies Training mit Minuten, Kurzversion, Generator mit
+    Erholungsregel vor Spieltagen, Challenges als Text, Duelle deaktiviert.
+  - **Team** ([team](src/routes/team/+page.svelte), [trainer/team](src/routes/trainer/team/+page.svelte)): Unterreiter
+    Übersicht, Spieltag, Kader, Statistik, Trophäen. Aufgebot, Rückmeldungen (Grund nur für Trainer),
+    Terminänderung mit neuer Bestätigung, Ankündigungen mit Reaktionen und Umfrage, veröffentlichte Aufstellung,
+    Statistik nur aus bestätigten Spielberichten, Ranglisten mit Beispieldaten, Spieler des Spiels (Demo),
+    Anerkennungen, Team-OVR (Simulation).
+- **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), XP-Regel, 6 Level, bestehende Daten.
+- **Tests und Vorher/Nachher:** [Testbericht ARDOR XI](docs/testbericht-ardor-xi.md), Screenshots in
+  [docs/screenshots/ardor-xi](docs/screenshots/ardor-xi).
+- **Weiterentwicklung gegenüber Paket 09:** Ranglisten und neue Navigation, siehe
+  [Designentscheide, Abschnitt 7](docs/designentscheide-ardor-xi.md#7-weiterentwicklung-gegenüber-paket-09).
+- **Restfragen:** Bestätigt der Trainer OVR-Formel, Zusatzmission und Gold-Regel? Motivieren die Ranglisten oder
+  setzen sie unter Druck? Das zeigt erst der nächste Usability-Test
+  ([Aufgabenblatt ARDOR XI](docs/aufgabenblatt-ardor-xi.md)).
+
+<p>
+  <img src="docs/screenshots/ardor-xi/nachher/heute-320.png" alt="Heute bei 320 px: Spielerkarte mit OVR (Vorschlag), Rang, Level und Ziel, darunter die Hauptaufgabe mit Einheit ansehen und Andere Aktivität" width="200">
+  <img src="docs/screenshots/ardor-xi/nachher/training-360.png" alt="Training: Saisonreise, Wochenkalender und Generator «Training zusammenstellen»" width="200">
+  <img src="docs/screenshots/ardor-xi/nachher/team-spieltag-360.png" alt="Team, Unterreiter Spieltag: Spielkarte mit Countdown, Aufgebot und Aufstellung" width="200">
 </p>
 
 ### 4.2 Weitere Erweiterungen
