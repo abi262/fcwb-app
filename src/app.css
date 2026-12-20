@@ -62,6 +62,23 @@
 	/* Free space at the bottom: Netlify shows a fixed "Powered by Netlify" badge (64 px high,
 	   bottom right) to all visitors on the free plan; it must not cover buttons or links */
 	--platz-unten: 64px;
+	/* height of the main navigation: on the phone it is fixed at the bottom (see below) */
+	--nav-hoehe: 3.5rem;
+	--nav-unten: 0px;
+	/* room for the iPhone home indicator below the last fixed bar */
+	--sicher-unten: env(safe-area-inset-bottom, 0px);
+}
+
+/* Phone with the main navigation at the bottom (README 4.1.12): content and the sticky action bar
+   of a unit end above the bar, the bar itself leaves room for the iPhone home indicator.
+   The Netlify badge or drawer is only shown to logged-in team members (checked on 20.12.2026: the
+   HTML for visitors contains no Netlify script), so here the bar takes the place of --platz-unten. */
+@media (max-width: 767px) {
+	.mit-navigation {
+		--nav-unten: calc(var(--nav-hoehe) + env(safe-area-inset-bottom));
+		--platz-unten: 0px;
+		--sicher-unten: 0px;
+	}
 }
 
 * {
@@ -115,7 +132,7 @@ a {
 .inhalt {
 	max-width: 520px;
 	margin: 0 auto;
-	padding: var(--abstand-4) var(--abstand-4) calc(2.5rem + var(--platz-unten));
+	padding: var(--abstand-4) var(--abstand-4) calc(2.5rem + var(--platz-unten) + var(--nav-unten));
 	display: flex;
 	flex-direction: column;
 	gap: var(--abstand-4);

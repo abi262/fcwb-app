@@ -1,6 +1,8 @@
 <script>
-	// Main navigation (README 4.1.12). At the top and sticky, not at the bottom: a bar fixed at the
-	// bottom would sit under the Netlify badge (bottom right) and over the sticky action bar of a unit.
+	// Main navigation (README 4.1.12). On the phone (below 768 px) fixed at the bottom of the screen like
+	// in the clickable prototype, with visible labels and the active item marked; on the desktop at the
+	// top and sticky. The space below the content and the sticky action bar of a unit sit above it
+	// (--nav-unten in app.css), the iPhone home indicator below it (safe-area-inset-bottom).
 	import { page } from '$app/state';
 
 	const PUNKTE = [
@@ -66,5 +68,29 @@
 	}
 	a:focus-visible {
 		outline-offset: -3px;
+	}
+	/* Phone: bar at the bottom, the marker of the active item on top of the label */
+	@media (max-width: 767px) {
+		.hauptnavigation {
+			position: fixed;
+			top: auto;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			z-index: 5;
+			border-bottom: 0;
+			border-top: 1px solid var(--rand);
+			padding-bottom: env(safe-area-inset-bottom);
+			box-shadow: 0 -4px 12px rgb(0 0 0 / 0.25);
+		}
+		a {
+			min-height: var(--nav-hoehe);
+			border-bottom: 0;
+			border-top: 3px solid transparent;
+		}
+		a[aria-current='page'] {
+			border-top-color: var(--gelb);
+			background: var(--blau-hell);
+		}
 	}
 </style>

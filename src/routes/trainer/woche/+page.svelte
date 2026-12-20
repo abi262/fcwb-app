@@ -34,7 +34,7 @@
 						<span class="spiel">{spiel}</span>
 					{/each}
 					{#if w.spielwoche}
-						<span class="leise">Spielwoche: Einheiten noch mit dem Trainer abstimmen.</span>
+						<span class="leise">Spielwoche: Einheiten noch auf das Spiel abstimmen.</span>
 					{/if}
 					<span class="status status-{w.status}">{w.statusLabel}</span>
 				</a>

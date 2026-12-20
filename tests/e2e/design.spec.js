@@ -52,6 +52,63 @@ test('all pages at 360 px: dark design without contrast errors, no horizontal sc
 	expect(probleme).toEqual([]);
 });
 
+// Prototype layout (20.12.2026): on the phone the navigation is fixed at the bottom, on the desktop at
+// the top. It must never cover the actions of a unit, the timer or the end of a page.
+test('360 px: navigation fixed at the bottom, never over the actions; desktop at the top', async ({
+	page,
+	startseite
+}) => {
+	await page.setViewportSize({ width: 360, height: 640 });
+	await startseite();
+	const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
+	const unten = async () => {
+		const box = await nav.boundingBox();
+		expect(box.y + box.height).toBeCloseTo(640, 0);
+		expect(box.width).toBe(360);
+		return box.y;
+	};
+
+	// week overview: the last element of the page ends above the bar
+	const navOben = await unten();
+	await expect(nav.locator('[aria-current="page"]')).toHaveText('Woche');
+	await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+	const letztes = page.getByRole('main').locator(':scope > *').last();
+	const box = await letztes.boundingBox();
+	expect(box.y + box.height).toBeLessThanOrEqual(navOben);
+
+	// unit page: the three actions sit above the bar, at the top and at the end of the page
+	await page.goto('/');
+	await page.getByRole('link', { name: /Antritt und Sprint/ }).click();
+	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
+	const aktionen = page.getByRole('region', { name: 'Status ändern' });
+	for (const scroll of [0, 99999]) {
+		await page.evaluate((y) => window.scrollTo(0, y), scroll);
+		const oben = await unten();
+		for (const name of ['Als erledigt markieren', /auslassen/i, 'Andere Aktivität eintragen']) {
+			const ziel = aktionen.getByRole(name === 'Andere Aktivität eintragen' ? 'link' : 'button', {
+				name
+			});
+			await expect(ziel).toBeInViewport({ ratio: 1 });
+			const b = await ziel.boundingBox();
+			expect(b.y + b.height, `${name} bei ${scroll}`).toBeLessThanOrEqual(oben);
+		}
+	}
+	await expect(nav.locator('[aria-current="page"]')).toHaveText('Woche');
+
+	// timer: start button above the bar
+	await page.goto(page.url() + '/training');
+	const oben = await unten();
+	const start = page.getByRole('button', { name: /starten/i }).first();
+	await start.scrollIntoViewIfNeeded();
+	const s = await start.boundingBox();
+	expect(s.y + s.height).toBeLessThanOrEqual(oben);
+
+	// desktop: at the top again
+	await page.setViewportSize({ width: 1024, height: 768 });
+	await page.goto('/');
+	expect((await nav.boundingBox()).y).toBe(0);
+});
+
 test('«Mehr» leads to Kabine, Spielplan and Übungen', async ({ page, startseite }) => {
 	await startseite();
 	const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });

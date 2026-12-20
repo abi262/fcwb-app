@@ -15,7 +15,7 @@
 	<div class="ladebalken" aria-hidden="true"></div>
 {/if}
 
-<div class="app" class:ohne-bewegung={data.ohneBewegung}>
+<div class="app" class:ohne-bewegung={data.ohneBewegung} class:mit-navigation={mitNavigation}>
 	{#if mitNavigation}
 		<HauptNavigation />
 	{/if}

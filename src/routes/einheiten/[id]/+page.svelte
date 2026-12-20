@@ -225,13 +225,16 @@
 	}
 	/* Sticky action bar: stays at the bottom of the screen while the content is longer than
 	   the screen; at the end of the page it sits directly below the content as in the mockup */
+	/* On the phone it sits directly above the main navigation at the bottom (--nav-unten in app.css),
+	   so the navigation never covers «Erledigen», «Auslassen» or «Andere Aktivität eintragen». */
 	.aktionen-fix {
 		position: sticky;
-		bottom: 0;
+		bottom: var(--nav-unten);
 		z-index: 1;
 		margin: 0 -1rem calc(-2.5rem - var(--platz-unten));
-		/* extra space below the buttons for the Netlify badge (see --platz-unten in app.css) */
-		padding: 0.75rem 1rem calc(0.75rem + var(--platz-unten) + env(safe-area-inset-bottom));
+		/* extra space below the buttons for the Netlify badge (see --platz-unten in app.css); the
+		   home indicator is below the navigation where there is one, else below the buttons */
+		padding: 0.75rem 1rem calc(0.75rem + var(--platz-unten) + var(--sicher-unten));
 		background: var(--hintergrund);
 		border-top: 1px solid var(--rand);
 	}
