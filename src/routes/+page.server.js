@@ -7,8 +7,13 @@ import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
 import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
 import { aktuelleSaisonWoche, kabine, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
 import { POSITION_LABEL } from '#lib/planung.js';
-import { WOCHENTAGE } from '#lib/status.js';
+import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
+import { TEAMTRAINING_TAGE, spieleTage, tageslage, wochenStreifen } from '#lib/tageslage.js';
+import { OVR_VORSCHLAG, ovrSimulation } from '#lib/ovr.js';
+import { missionFuer } from '#lib/mission.js';
+import { SPIELERTYP } from '#lib/spielerkarte.js';
+import { aufgebotFuer } from '#lib/server/team.js';
 
 // Weekly overview (start page of the selected player)
 export async function load({ url, cookies }) {
@@ -48,7 +53,39 @@ export async function load({ url, cookies }) {
 	const nr = aktuelleSaisonWoche(spieler);
 	const saisonwoche = nr ? saisonWochen(spieler, einheiten).at(-1) : null;
 
+	// ARDOR XI (A3): situation of the day from units, team trainings (only in the season) and games of
+	// the official schedule; a game day carries the call-up of this player if the trainer made one (A5)
+	const spiele = await Promise.all(
+		spieleTage(nr).map(async (s) => ({ ...s, aufgebot: await aufgebotFuer(s.id, spieler._id) }))
+	);
+	const teamTage = nr ? TEAMTRAINING_TAGE : [];
+	const tagesInfo = {
+		heute,
+		einheiten,
+		pause: spieler.pauseDieseWoche,
+		spieleTage: spiele,
+		teamTage
+	};
+	const lage = tageslage(tagesInfo);
+	const k = kabine(spieler, einheiten);
+
 	return {
+		lage,
+		streifen: wochenStreifen(tagesInfo),
+		tagLang: WOCHENTAG_LANG[heute] ?? '',
+		karte: {
+			titel: SPIELERTYP[spieler.karte?.typ]?.name ?? POSITION_LABEL[spieler.profil?.position] ?? '',
+			ovr: OVR_VORSCHLAG ? ovrSimulation(spieler, einheiten) : null,
+			rang: { id: k.rang.id, name: k.rang.name },
+			// private goal: the focus of the player (own card only, never shown to the team)
+			ziel: spieler.fokus?.titel ?? ''
+		},
+		mission: missionFuer(lage.art, spieler.profil?.position, WOCHENTAGE.indexOf(heute)),
+		missionErledigt: Boolean(spieler.missionen?.[woche]),
+		missionMeldung:
+			url.searchParams.get('meldung') === 'mission' && spieler.missionen?.[woche]
+				? 'Mission abgehakt. Freiwillig und ohne Punkte.'
+				: null,
 		spieler,
 		wochenabschluss: saisonwoche ? { ...saisonwoche, max: PUNKTE_PRO_WOCHE } : null,
 		// only the released team week, never a draft (README 4.1.9)
@@ -61,9 +98,7 @@ export async function load({ url, cookies }) {
 		naechsteId: naechste?._id ?? null,
 		naechste: naechste ?? null,
 		position: POSITION_LABEL[spieler.profil?.position] ?? '',
-		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(
-			kabine(spieler, einheiten)
-		),
+		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(k),
 		plan,
 		level,
 		serie,
@@ -74,6 +109,18 @@ export async function load({ url, cookies }) {
 }
 
 export const actions = {
+	// ARDOR XI (A3): tick of the voluntary extra mission (private, 0 XP, 0 season points)
+	mission: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const data = await request.formData();
+		const { woche } = await planDieserWoche(spieler);
+		const erledigt = data.get('erledigt') === 'ja';
+		if (!(await db.setzeMission(spieler._id, woche, erledigt))) {
+			return fail(500, { fehler: 'Die Mission konnte nicht gespeichert werden.' });
+		}
+		redirect(303, `/?meldung=${erledigt ? 'mission' : 'mission-offen'}`);
+	},
+
 	// Paket 08: choose or move the appointment of an open unit within the week (no status change,
 	// no points); only today or later, so no appointment lands in the past
 	verschieben: async ({ request, cookies }) => {

@@ -1,89 +1,461 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
+	import Unterreiter from '#lib/components/Unterreiter.svelte';
+	import Meldung from '#lib/components/Meldung.svelte';
+	import OptionZeile from '#lib/components/OptionZeile.svelte';
+	import RueckmeldeFormular from '#lib/components/RueckmeldeFormular.svelte';
 	import { SPOTS } from '#lib/aufstellung.js';
 	import { datumKurz, wochentagVon } from '#lib/spielplan.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
-	let { data } = $props();
+	let { data, form } = $props();
+
+	let t = $derived(data.termin);
+	let titel = $derived(data.bereiche.find((b) => b.id === data.bereich)?.text ?? 'Übersicht');
+	const ZUSAMMEN = [
+		['dabei', 'Dabei'],
+		['verspaetet', 'Verspätet'],
+		['unsicher', 'Unsicher'],
+		['abwesend', 'Abwesend'],
+		['offen', 'Noch offen'],
+		['erneut', 'Erneut bestätigen']
+	];
 </script>
 
 <svelte:head>
-	<title>Team · FCWB Rückrunde</title>
+	<title>Team · {titel} · FCWB Rückrunde</title>
 </svelte:head>
 
 <AppHeader titel="Team" untertitel="{data.team.name} · {data.system}" />
 
 <main class="inhalt">
-	<section class="karte karte-akzent feld-karte" aria-labelledby="feld-titel">
-		<p class="label-klein">Unser System</p>
-		<h2 id="feld-titel">4-3-3</h2>
-		<!-- pitch: text alternative in the list below, the drawing is decorative -->
-		<svg viewBox="0 0 100 140" class="feld" aria-hidden="true" focusable="false">
-			<rect x="2" y="2" width="96" height="136" rx="3" class="linie" />
-			<line x1="2" y1="70" x2="98" y2="70" class="linie" />
-			<circle cx="50" cy="70" r="11" class="linie" />
-			<rect x="26" y="114" width="48" height="24" class="linie" />
-			<rect x="26" y="2" width="48" height="24" class="linie" />
-			{#each SPOTS as s (s.id)}
-				<g class="spot" class:markiert={data.markiert.includes(s.id)}>
-					<circle cx={s.x} cy={s.y} r="7" />
-					<text x={s.x} y={s.y + 2.4} text-anchor="middle">{s.kurz}</text>
-				</g>
-			{/each}
-		</svg>
-		<p class="leise ohne-abstand">
-			Ballbesitz und Pressing: Torwart, Viererkette, drei im Zentrum, zwei Flügel und eine Spitze.
-			{#if data.position}Deine Position ist hervorgehoben.{/if}
-		</p>
-	</section>
+	<Unterreiter reiter={data.bereiche} aktiv={data.bereich} label="Bereiche im Team" basis="/team" />
 
-	{#if data.position}
-		<section class="karte" aria-labelledby="rolle-titel">
-			<p class="label-klein">Für dich · {data.position.label}</p>
-			<h2 id="rolle-titel" class="klein">Deine Rolle im 4-3-3</h2>
-			<p class="ohne-abstand">{data.position.rolle}</p>
-			<p class="leise ohne-abstand klein-text">
-				Allgemeiner Hinweis (Entwurf Co-Trainer). Was diese Woche gilt, steht im Schwerpunkt von
-				{data.team.trainer}.
+	{#if data.meldung}
+		<Meldung text={data.meldung} schliessenHref={`/team?bereich=${data.bereich}`} />
+	{/if}
+	{#if form?.fehler}
+		<Meldung typ="fehler" text={form.fehler} />
+	{/if}
+
+	{#if data.bereich === 'uebersicht'}
+		<section class="karte karte-akzent feld-karte" aria-labelledby="feld-titel">
+			<p class="label-klein">Unser System</p>
+			<h2 id="feld-titel">4-3-3</h2>
+			<!-- pitch: text alternative in the text below, the drawing is decorative -->
+			<svg viewBox="0 0 100 140" class="feld" aria-hidden="true" focusable="false">
+				<rect x="2" y="2" width="96" height="136" rx="3" class="linie" />
+				<line x1="2" y1="70" x2="98" y2="70" class="linie" />
+				<circle cx="50" cy="70" r="11" class="linie" />
+				<rect x="26" y="114" width="48" height="24" class="linie" />
+				<rect x="26" y="2" width="48" height="24" class="linie" />
+				{#each SPOTS as s (s.id)}
+					<g class="spot" class:markiert={data.markiert.includes(s.id)}>
+						<circle cx={s.x} cy={s.y} r="7" />
+						<text x={s.x} y={s.y + 2.4} text-anchor="middle">{s.kurz}</text>
+					</g>
+				{/each}
+			</svg>
+			<p class="leise ohne-abstand">
+				Ballbesitz und Pressing: Torwart, Viererkette, drei im Zentrum, zwei Flügel und eine Spitze.
+				{#if data.position}Deine Position ist hervorgehoben.{/if}
 			</p>
 		</section>
-	{/if}
 
-	{#if data.teamwoche}
-		<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
-	{:else if data.nr}
-		<p class="karte leise ohne-abstand">
-			Teamwoche {data.nr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
-		</p>
-	{:else}
-		<p class="karte leise ohne-abstand">
-			Die Rückrunde beginnt am 18.01.2027. Ab dann steht hier der Schwerpunkt der Woche.
-		</p>
-	{/if}
-
-	<section class="karte" aria-labelledby="spiele-titel">
-		<h2 id="spiele-titel" class="klein">Spiele</h2>
-		{#each data.spiele as spiel (spiel)}
-			<p class="ohne-abstand"><strong>Diese Woche:</strong> {spiel}</p>
-		{/each}
-		{#if data.saison && data.saison.modus !== 'Aufbau'}
-			<p class="ohne-abstand"><span class="chip">{data.saison.modusLabel}</span></p>
+		{#if data.position}
+			<section class="karte" aria-labelledby="rolle-titel">
+				<p class="label-klein">Für dich · {data.position.label}</p>
+				<h2 id="rolle-titel" class="klein">Deine Rolle im 4-3-3</h2>
+				<p class="ohne-abstand">{data.position.rolle}</p>
+				<p class="leise ohne-abstand klein-text">
+					Allgemeiner Hinweis (Entwurf Co-Trainer). Was diese Woche gilt, steht im Schwerpunkt von
+					{data.team.trainer}.
+				</p>
+			</section>
 		{/if}
-		{#if data.naechstesSpiel && data.spiele.length === 0}
-			<p class="ohne-abstand">
-				Nächstes Spiel: <strong>
-					{wochentagVon(data.naechstesSpiel.datum)}, {datumKurz(data.naechstesSpiel.datum)}, {data
-						.naechstesSpiel.zeit} Uhr
-				</strong>
-				· {data.naechstesSpiel.ort === 'Heim' ? 'gegen' : 'bei'}
-				{data.naechstesSpiel.gegner}
+
+		{#if data.teamwoche}
+			<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
+		{:else if data.nr}
+			<p class="karte leise ohne-abstand">
+				Teamwoche {data.nr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
+			</p>
+		{:else}
+			<p class="karte leise ohne-abstand">
+				Die Rückrunde beginnt am 18.01.2027. Ab dann steht hier der Schwerpunkt der Woche.
 			</p>
 		{/if}
-		<a class="btn btn-sekundaer" href="/team/spielplan">Ganzer Spielplan und Tabelle</a>
-	</section>
 
-	{#if data.team.teamziel}
-		<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
+		{#if data.training}
+			<section class="karte" aria-labelledby="training-titel">
+				<p class="label-klein">Für alle · automatisch eingeplant</p>
+				<h2 id="training-titel" class="klein">
+					Teamtraining {wochentagVon(data.training.datum)}, {datumKurz(data.training.datum)}
+				</h2>
+				<p class="ohne-abstand">{data.training.zeit} Uhr · 90 Min.</p>
+				{#if data.training.eigene}
+					<p class="ohne-abstand">
+						Deine Antwort: <strong>{data.antworten[data.training.eigene.antwort]}</strong>
+					</p>
+				{/if}
+				<RueckmeldeFormular
+					terminId={data.training.terminId}
+					antworten={data.antworten}
+					gruende={data.gruende}
+					eigene={data.training.eigene}
+					idPrefix="training"
+				/>
+				<p class="leise ohne-abstand klein-text">Vorschau: Verbindlich bleibt SpielerPlus.</p>
+			</section>
+		{/if}
+
+		<section class="karte" aria-labelledby="ank-titel">
+			<h2 id="ank-titel" class="klein">Ankündigungen</h2>
+			{#if data.ankuendigungen.length === 0}
+				<p class="leise ohne-abstand">{data.team.trainer} hat noch nichts angekündigt.</p>
+			{/if}
+			{#each data.ankuendigungen as a (a._id)}
+				<article class="ankuendigung">
+					<p class="ohne-abstand">{a.text}</p>
+					<form method="POST" action="?/reagieren" class="reaktionen" {@attach sperreBeimSenden()}>
+						<input type="hidden" name="id" value={a._id} />
+						{#each data.reaktionen as r (r)}
+							<button
+								class="reaktion"
+								name="reaktion"
+								value={r}
+								aria-pressed={a.eigeneReaktion === r}
+								aria-label="Reaktion {r}, {a.reaktionen[r]} bisher"
+							>
+								<span aria-hidden="true">{r} {a.reaktionen[r]}</span>
+							</button>
+						{/each}
+					</form>
+					{#if a.umfrage}
+						<form method="POST" action="?/umfrage" class="umfrage" {@attach sperreBeimSenden()}>
+							<input type="hidden" name="id" value={a._id} />
+							<fieldset>
+								<legend>{a.umfrage.frage}</legend>
+								{#each a.umfrage.ergebnis as o, i (i)}
+									<label class="umfrage-option">
+										<input type="radio" name="option" value={i} checked={a.eigeneStimme === i} />
+										{o.option}
+										<span class="leise">· {o.stimmen}</span>
+									</label>
+								{/each}
+							</fieldset>
+							<button class="btn btn-sekundaer">Antwort senden</button>
+						</form>
+					{/if}
+				</article>
+			{/each}
+		</section>
+
+		<section class="karte" aria-labelledby="spiele-titel">
+			<h2 id="spiele-titel" class="klein">Spiele</h2>
+			{#each data.spiele as spiel (spiel)}
+				<p class="ohne-abstand"><strong>Diese Woche:</strong> {spiel}</p>
+			{/each}
+			{#if data.saison && data.saison.modus !== 'Aufbau'}
+				<p class="ohne-abstand"><span class="chip">{data.saison.modusLabel}</span></p>
+			{/if}
+			{#if data.naechstesSpiel && data.spiele.length === 0}
+				<p class="ohne-abstand">
+					Nächstes Spiel: <strong>
+						{wochentagVon(data.naechstesSpiel.datum)}, {datumKurz(data.naechstesSpiel.datum)}, {data
+							.naechstesSpiel.zeit} Uhr
+					</strong>
+					· {data.naechstesSpiel.ort === 'Heim' ? 'gegen' : 'bei'}
+					{data.naechstesSpiel.gegner}
+				</p>
+			{/if}
+			<a class="btn btn-sekundaer" href="/team/spielplan">Ganzer Spielplan und Tabelle</a>
+		</section>
+
+		{#if data.team.teamziel}
+			<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
+		{/if}
+	{:else if data.bereich === 'spieltag'}
+		{#if !t}
+			<p class="karte leise ohne-abstand">Kein Spiel geplant.</p>
+		{:else}
+			<section class="karte karte-akzent" aria-labelledby="spiel-titel">
+				<p class="label-klein">{t.wettbewerb} · {t.ort}</p>
+				<h2 id="spiel-titel">{t.ort === 'Heim' ? 'gegen' : 'bei'} {t.gegner}</h2>
+				<p class="ohne-abstand">
+					<strong>{wochentagVon(t.datum)}, {datumKurz(t.datum)}, {t.zeit} Uhr</strong>
+					{#if t.zeit !== t.zeitOffiziell}<span class="chip zusatz">Zeit geändert</span>{/if}
+				</p>
+				{#if t.countdown}
+					<p class="countdown">
+						Noch {t.countdown.tage}&nbsp;Tage, {t.countdown.stunden}&nbsp;Std. bis zum Anpfiff
+					</p>
+				{/if}
+				{#each t.aenderungen as aend, i (i)}
+					<p class="warnung ohne-abstand">
+						Änderung: {aend.alt} → {aend.neu} Uhr · {aend.grund}
+					</p>
+				{/each}
+			</section>
+
+			<section class="karte" aria-labelledby="aufgebot-titel">
+				<h2 id="aufgebot-titel" class="klein">Aufgebot</h2>
+				{#if !t.aufgebotVorhanden}
+					<p class="ohne-abstand">
+						{data.team.trainer} hat noch nicht aufgeboten. Antworten können nur aufgebotene Spieler.
+					</p>
+				{:else if !t.darfAntworten}
+					<p class="ohne-abstand">Du bist für dieses Spiel nicht aufgeboten.</p>
+				{:else}
+					<p class="ohne-abstand"><strong>Du bist aufgeboten.</strong></p>
+					{#if t.eigeneErneut}
+						<p class="warnung ohne-abstand" role="status">
+							Der Termin hat sich geändert. Bitte bestätige deine Antwort erneut.
+						</p>
+					{:else if !t.gelesen}
+						<form method="POST" action="?/gelesen" {@attach sperreBeimSenden()}>
+							<input type="hidden" name="terminId" value={t.terminId} />
+							<button class="btn btn-sekundaer">Änderung gelesen</button>
+						</form>
+					{/if}
+					{#if t.eigene}
+						<p class="ohne-abstand">
+							Deine Antwort: <strong>{data.antworten[t.eigene.antwort]}</strong>
+							{#if t.eigene.uhrzeit}· ab {t.eigene.uhrzeit} Uhr{/if}
+							{#if t.eigene.grundLabel}· Grund: {t.eigene.grundLabel} (nur für Trainer sichtbar){/if}
+						</p>
+					{/if}
+					<RueckmeldeFormular
+						terminId={t.terminId}
+						antworten={data.antworten}
+						gruende={data.gruende}
+						eigene={t.eigene}
+						idPrefix="spiel"
+					/>
+					<p class="leise ohne-abstand klein-text">Vorschau: Verbindlich bleibt SpielerPlus.</p>
+				{/if}
+				{#if t.aufgebotVorhanden}
+					<dl class="zahlen">
+						{#each ZUSAMMEN as [id, text] (id)}
+							<div>
+								<dt>{text}</dt>
+								<dd>{t.zusammenfassung[id]}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
+			</section>
+
+			{#if data.trainer && t.liste}
+				<!-- only with a trainer session: names and reasons -->
+				<section class="karte nur-trainer" aria-labelledby="trainer-liste-titel">
+					<p class="label-klein">Nur für Trainer</p>
+					<h2 id="trainer-liste-titel" class="klein">Rückmeldungen mit Grund</h2>
+					<ul class="liste">
+						{#each t.liste as r (r.spielerId)}
+							<li>
+								<strong>{r.name}</strong>: {data.antworten[r.antwort] ?? 'keine Antwort'}
+								{#if r.uhrzeit}· ab {r.uhrzeit}{/if}
+								{#if r.grundLabel}· {r.grundLabel}{/if}
+							</li>
+						{/each}
+					</ul>
+					{#if t.offenNamen?.length}
+						<p class="ohne-abstand">Erinnern: {t.offenNamen.join(', ')}</p>
+					{/if}
+					<a class="btn btn-sekundaer" href="/trainer/team">Aufgebot und Aufstellung bearbeiten</a>
+				</section>
+			{/if}
+
+			<section class="karte" aria-labelledby="aufstellung-titel">
+				<h2 id="aufstellung-titel" class="klein">Aufstellung</h2>
+				{#if !data.aufstellung}
+					<p class="leise ohne-abstand">
+						{data.team.trainer} hat die Aufstellung noch nicht veröffentlicht.
+					</p>
+				{:else}
+					<ol class="aufstellung">
+						{#each data.aufstellung.spots as s (s.id)}
+							<li class:eigene={s.eigene}>
+								<span class="kurz">{s.kurz}</span>
+								<span>
+									{s.name ?? 'offen'}{#if s.eigene}&nbsp;(du){/if}
+								</span>
+								{#if s.aufgabe}<span class="leise aufgabe">{s.aufgabe}</span>{/if}
+							</li>
+						{/each}
+					</ol>
+					{#if data.aufstellung.bank.length}
+						<p class="ohne-abstand">
+							<strong>Ersatzbank:</strong>
+							{data.aufstellung.bank.join(', ')}
+						</p>
+					{/if}
+					{#if data.aufstellung.hinweis}
+						<p class="ohne-abstand"><strong>Taktik:</strong> {data.aufstellung.hinweis}</p>
+					{/if}
+				{/if}
+			</section>
+		{/if}
+	{:else if data.bereich === 'kader'}
+		<section class="karte" aria-labelledby="kader-titel">
+			<h2 id="kader-titel" class="klein">Kader · {data.kader.length} Spieler</h2>
+			<p class="leise ohne-abstand">
+				Nur Name und Position. Ziele, Rückblicke und Gesundheit bleiben privat.
+			</p>
+			<ul class="liste kader">
+				{#each data.kader as k (k._id)}
+					<li><strong>{k.name}</strong> <span class="leise">· {k.positionLabel}</span></li>
+				{/each}
+			</ul>
+		</section>
+	{:else if data.bereich === 'statistik'}
+		<section class="karte" aria-labelledby="stat-titel">
+			<h2 id="stat-titel" class="klein">Spielstatistik</h2>
+			{#if data.statistik.spiele === 0}
+				<p class="ohne-abstand">
+					Noch keine bestätigten Spielberichte. Die Statistik entsteht nur aus Berichten, die
+					{data.team.trainer} bestätigt hat.
+				</p>
+			{:else}
+				<p class="ohne-abstand">
+					Basis: {data.statistik.spiele}
+					{data.statistik.spiele === 1 ? 'bestätigtes Spiel' : 'bestätigte Spiele'} · Tore
+					{data.statistik.team.toreFuer}:{data.statistik.team.toreGegen}
+				</p>
+				<div class="tabelle-rahmen">
+					<table>
+						<caption class="sr-only">Statistik pro Spieler aus bestätigten Spielberichten</caption>
+						<thead>
+							<tr>
+								<th scope="col">Spieler</th>
+								<th scope="col">Tore</th>
+								<th scope="col">Assists</th>
+								<th scope="col">Standards</th>
+								<th scope="col">Defensiv</th>
+								<th scope="col">Minuten</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each data.statistik.spieler as s (s.id)}
+								<tr>
+									<th scope="row">{s.name}</th>
+									<td>{s.tor}</td>
+									<td>{s.assist}</td>
+									<td>{s.standard}</td>
+									<td>{s.defensiv}</td>
+									<td>{s.minuten}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+			<p class="leise ohne-abstand klein-text">
+				Vorbereitet: Später kann die Auswertung automatisch aus den Spielberichten entstehen.
+			</p>
+		</section>
+
+		<section class="karte beispiel" aria-labelledby="bsp-titel">
+			<p class="label-klein">Beispieldaten · Studienversion</p>
+			<h2 id="bsp-titel" class="klein">Weitere Ranglisten</h2>
+			<p class="ohne-abstand">{data.beispiel.hinweis}</p>
+			<p class="leise ohne-abstand klein-text">
+				Später freiwillig: Nur wer zustimmt, erscheint im Vergleich.
+			</p>
+			{#each data.beispiel.ranglisten as r (r.id)}
+				<h3>{r.titel}</h3>
+				<ol class="rangliste">
+					{#each r.liste as s (s.id)}
+						<li>
+							<span class="platz">{s.platz ?? '='}</span>
+							<span>{s.name}</span>
+							<span class="leise">{s.text}</span>
+						</li>
+					{/each}
+				</ol>
+			{/each}
+		</section>
+	{:else}
+		<section class="karte" aria-labelledby="ovr-titel">
+			<p class="label-klein">Simulation · Vorschlag</p>
+			<h2 id="ovr-titel" class="klein">Team-OVR {data.teamOvr ?? '–'}</h2>
+			<p class="leise ohne-abstand">
+				Mittel der simulierten OVR aller Spieler aus den abgeschlossenen Wochen. Die Formel ist noch
+				nicht vom Trainer bestätigt.
+			</p>
+		</section>
+
+		{#if t}
+			<section class="karte" aria-labelledby="mvp-titel">
+				<p class="label-klein">Demo</p>
+				<h2 id="mvp-titel" class="klein">Spieler des Spiels · {t.gegner}</h2>
+				<p class="leise ohne-abstand">
+					Anonym: Gespeichert wird nur, dass du abgestimmt hast, nicht für wen. Die Stimme von
+					{data.team.trainer} zählt doppelt. Ergebnis erst ab {data.abstimmung.minimum} Spielerstimmen,
+					keine Zwischenstände.
+				</p>
+				{#if data.abstimmung.gueltig}
+					<p class="ohne-abstand">
+						<strong>Gewählt:</strong>
+						{data.abstimmung.gewinner.join(' und ')}
+					</p>
+				{:else}
+					<p class="ohne-abstand">
+						{data.abstimmung.spielerStimmen} von mindestens {data.abstimmung.minimum} Spielerstimmen.
+					</p>
+				{/if}
+				{#if data.abstimmung.abgestimmt}
+					<p class="ohne-abstand"><strong>Du hast abgestimmt.</strong></p>
+				{:else}
+					<form method="POST" action="?/stimme" class="zeile-form" {@attach sperreBeimSenden()}>
+						<input type="hidden" name="terminId" value={t.terminId} />
+						<label for="mvp-wahl">Deine Stimme</label>
+						<select id="mvp-wahl" name="fuer" required>
+							<option value="">Bitte wählen</option>
+							{#each data.abstimmung.kandidaten as k (k.id)}
+								<option value={k.id}>{k.name}</option>
+							{/each}
+						</select>
+						<button class="btn btn-sekundaer">Abstimmen</button>
+					</form>
+				{/if}
+			</section>
+		{/if}
+
+		<section class="karte" aria-labelledby="anerk-titel">
+			<h2 id="anerk-titel" class="klein">Anerkennung</h2>
+			<form method="POST" action="?/anerkennung" class="zeile-form" {@attach sperreBeimSenden()}>
+				<label for="anerk-an">An</label>
+				<select id="anerk-an" name="an" required>
+					<option value="">Mitspieler wählen</option>
+					{#each data.mitspieler as m (m.id)}
+						<option value={m.id}>{m.name}</option>
+					{/each}
+				</select>
+				<label for="anerk-art">Wofür</label>
+				<select id="anerk-art" name="art" required>
+					{#each Object.entries(data.anerkennungArten) as [id, text] (id)}
+						<option value={id}>{text}</option>
+					{/each}
+				</select>
+				<button class="btn btn-sekundaer">Anerkennung senden</button>
+			</form>
+			{#if data.anerkennungen.length}
+				<ul class="liste">
+					{#each data.anerkennungen as a (a._id)}
+						<li>
+							<strong>{a.art}</strong> für {a.fuerMich ? 'dich' : a.an}
+						</li>
+					{/each}
+				</ul>
+			{:else}
+				<p class="leise ohne-abstand">Noch keine Anerkennungen.</p>
+			{/if}
+		</section>
+
+		<OptionZeile href="/kabine" titel="Kabine" text="Deine Trikots und Saisonpunkte" icon="pokal" />
 	{/if}
 </main>
 
@@ -97,11 +469,16 @@
 		gap: 0.5rem;
 	}
 	section h2,
-	.label-klein {
+	.label-klein,
+	h3 {
 		margin: 0;
 	}
 	h2.klein {
 		font-size: 1.2rem;
+	}
+	h3 {
+		margin-top: 0.4rem;
+		font-size: 1rem;
 	}
 	.klein-text {
 		font-size: var(--schrift-klein);
@@ -137,13 +514,160 @@
 	.spot.markiert text {
 		fill: #04121f;
 	}
-	.chip {
-		display: inline-block;
-	}
 	.teamziel {
 		margin: 0;
 		padding: var(--abstand-3) var(--abstand-4);
 		background: var(--blau-hell);
 		border-radius: var(--radius-gross);
+	}
+	.ankuendigung {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		padding: 0.6rem;
+		border: 1px solid var(--rand-leicht);
+		border-radius: var(--radius);
+	}
+	.reaktionen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+	.reaktion {
+		min-width: 48px;
+		min-height: 44px;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius-rund);
+		background: #0b1a33;
+		color: var(--text);
+		font: inherit;
+		cursor: pointer;
+	}
+	.reaktion[aria-pressed='true'] {
+		border-color: var(--kante);
+		background: var(--blau-hell);
+	}
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	legend {
+		font-weight: 800;
+	}
+	.umfrage {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.umfrage-option {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 44px;
+	}
+	.countdown {
+		margin: 0;
+		color: var(--eis);
+		font-weight: 800;
+	}
+	.warnung {
+		color: var(--gelb);
+		font-weight: 700;
+	}
+	.zahlen {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+		gap: 0.35rem;
+		margin: 0;
+	}
+	.zahlen div {
+		padding: 0.35rem 0.5rem;
+		border: 1px solid var(--rand-leicht);
+		border-radius: var(--radius-klein);
+	}
+	.zahlen dt {
+		font-size: 0.75rem;
+		color: var(--text-leise);
+	}
+	.zahlen dd {
+		margin: 0;
+		font-weight: 800;
+		font-size: 1.15rem;
+	}
+	.nur-trainer {
+		border-color: var(--kante);
+	}
+	.liste,
+	.aufstellung,
+	.rangliste {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+	.aufstellung li,
+	.rangliste li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.2rem 0.5rem;
+		padding: 0.35rem 0.5rem;
+		border: 1px solid var(--rand-leicht);
+		border-radius: var(--radius-klein);
+	}
+	.aufstellung li.eigene {
+		border-color: var(--eis);
+		background: var(--blau-hell);
+	}
+	.kurz,
+	.platz {
+		min-width: 2.2rem;
+		font-weight: 800;
+		color: var(--eis);
+	}
+	.aufgabe {
+		flex-basis: 100%;
+		font-size: 0.85rem;
+	}
+	.beispiel {
+		border-style: dashed;
+	}
+	.tabelle-rahmen {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+	}
+	th,
+	td {
+		padding: 0.35rem 0.4rem;
+		border-bottom: 1px solid var(--rand-leicht);
+		text-align: left;
+	}
+	td {
+		text-align: right;
+	}
+	.zeile-form {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+	.zeile-form label {
+		font-weight: 700;
+	}
+	select {
+		min-height: 48px;
+		padding: 0.5rem 0.6rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius-klein);
+		background: var(--weiss);
+		color: var(--text);
+		font: inherit;
 	}
 </style>

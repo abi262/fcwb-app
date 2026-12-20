@@ -1,21 +1,101 @@
 import db from '#lib/db.js';
-import { error } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER, gewaehlterSpieler } from '#lib/server/spieler.js';
+import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { SYSTEM, freigegebeneTeamwoche, saisonInfo, spieleDerWoche } from '#lib/teamwoche.js';
 import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
-import { ROLLEN, spotsFuer } from '#lib/aufstellung.js';
+import { ROLLEN, SPOTS, spotsFuer } from '#lib/aufstellung.js';
 import { TEAM, naechstesSpiel } from '#lib/spielplan.js';
+import { OVR_VORSCHLAG, ovrSimulation, teamOvr } from '#lib/ovr.js';
+import {
+	ANERKENNUNGEN,
+	ANTWORTEN,
+	EREIGNIS_ARTEN,
+	GRUENDE,
+	MIN_SPIELERSTIMMEN,
+	REAKTIONEN,
+	abstimmungErgebnis,
+	countdown,
+	darfAntworten,
+	pruefeRueckmeldung,
+	statistik
+} from '#lib/teamlogik.js';
+import {
+	aktuellesSpielId,
+	ankuendigungFuer,
+	kaderEintrag,
+	rueckmeldungenFuer,
+	spielTermin,
+	trainingTermin
+} from '#lib/server/team.js';
+import { BEISPIEL_HINWEIS, KATEGORIEN, rangliste } from '#lib/ranglisten-beispiel.js';
 
-// Team page (Paket 08): 4-3-3, the released focus of this week, a hint for the own position and the
-// games. Players only ever see the released team week, never a draft (README 4.1.9).
-export async function load({ cookies }) {
+// Team (ARDOR XI, design draft Paket 12): sub-tabs Übersicht, Spieltag, Kader, Statistik, Trophäen.
+// Players only ever see the released team week and the published line-up, never a draft (4.1.9).
+// Reasons of absences only for trainers (locals.trainer, checked on the server in hooks.server.js).
+const BEREICHE = [
+	{ id: 'uebersicht', text: 'Übersicht' },
+	{ id: 'spieltag', text: 'Spieltag' },
+	{ id: 'kader', text: 'Kader' },
+	{ id: 'statistik', text: 'Statistik' },
+	{ id: 'trophaeen', text: 'Trophäen' }
+];
+
+const MELDUNGEN = {
+	antwort: 'Danke, deine Rückmeldung ist gespeichert. Verbindlich bleibt SpielerPlus.',
+	gelesen: 'Änderung als gelesen markiert.',
+	reaktion: 'Reaktion gespeichert.',
+	umfrage: 'Deine Antwort zur Umfrage ist gespeichert.',
+	stimme: 'Deine Stimme ist gespeichert. Das Ergebnis erscheint erst am Ende.',
+	anerkennung: 'Anerkennung gesendet.'
+};
+
+const mitNamen = (liste, namen) =>
+	liste?.map((r) => ({ ...r, name: namen[r.spielerId] ?? '?' })) ?? null;
+
+export async function load({ cookies, url, locals }) {
 	const spieler = await gewaehlterSpieler(cookies);
-	const team = await db.getTeam();
-	if (!team) error(503, DATEN_FEHLER);
+	const [team, alleSpieler, ankuendigungen, berichte, anerkennungen] = await Promise.all([
+		db.getTeam(),
+		db.getSpielerListe(),
+		db.getAnkuendigungen(),
+		db.getSpielberichte(),
+		db.getAnerkennungen()
+	]);
+	if (!team || !alleSpieler || !ankuendigungen || !berichte || !anerkennungen) {
+		error(503, DATEN_FEHLER);
+	}
+	const gewaehlt = url.searchParams.get('bereich');
+	const bereich = BEREICHE.some((b) => b.id === gewaehlt) ? gewaehlt : 'uebersicht';
 	const nr = aktuelleSaisonWoche(spieler);
+	const heute = heuteInZuerich();
 	const position = spieler.profil?.position ?? null;
+	const trainer = Boolean(locals.trainer);
+	const namen = Object.fromEntries(alleSpieler.map((s) => [s._id, s.name]));
+
+	// game of the week (or the next game) with call-up and replies; the next team training
+	const spielId = aktuellesSpielId(nr, datumInZuerich());
+	const termin = spielId ? await spielTermin(spielId) : null;
+	const spielRueck = termin
+		? await rueckmeldungenFuer(termin, { trainer, spielerId: spieler._id })
+		: null;
+	const aufstellung = termin ? await db.getAufstellung(termin.terminId) : null;
+	const training = trainingTermin(nr, heute);
+	const trainingRueck = training
+		? await rueckmeldungenFuer(training, { trainer, spielerId: spieler._id })
+		: null;
+
+	// player of the match (demo) for the game of the week: no interim results
+	const abstimmung = termin ? await db.getAbstimmung(termin.terminId) : null;
+	const ergebnis = abstimmungErgebnis(abstimmung?.zettel ?? []);
+	const stats = statistik(berichte);
+	const veroeffentlicht = aufstellung?.veroeffentlicht ?? null;
+
 	return {
+		bereich,
+		bereiche: BEREICHE,
+		trainer,
 		team: { name: TEAM.name, trainer: team.trainer, teamziel: team.teamziel },
 		system: SYSTEM,
 		nr,
@@ -24,6 +104,201 @@ export async function load({ cookies }) {
 		spiele: nr ? spieleDerWoche(nr).spiele : [],
 		naechstesSpiel: naechstesSpiel(datumInZuerich()),
 		position: position ? { label: POSITION_LABEL[position], rolle: ROLLEN[position] } : null,
-		markiert: spotsFuer(position)
+		markiert: spotsFuer(position),
+		antworten: ANTWORTEN,
+		gruende: GRUENDE,
+		termin: termin
+			? {
+					terminId: termin.terminId,
+					datum: termin.datum,
+					zeit: termin.zeit,
+					zeitOffiziell: termin.zeitOffiziell,
+					gegner: termin.gegner,
+					ort: termin.ort,
+					wettbewerb: termin.wettbewerb,
+					version: termin.version,
+					aenderungen: termin.aenderungen.map((a) => ({ alt: a.alt, neu: a.neu, grund: a.grund })),
+					darfAntworten: darfAntworten(termin, spieler._id),
+					aufgebotVorhanden: Array.isArray(termin.aufgebot),
+					aufgebotAnzahl: termin.aufgebot?.length ?? 0,
+					countdown: countdown(termin.datum, termin.zeit),
+					...spielRueck,
+					liste: mitNamen(spielRueck.liste, namen),
+					offenNamen: trainer
+						? spielRueck.zusammenfassung.offenIds.map((id) => namen[id] ?? '?')
+						: null
+				}
+			: null,
+		training: training
+			? { ...training, ...trainingRueck, liste: mitNamen(trainingRueck.liste, namen) }
+			: null,
+		// only the published line-up, with names; the draft stays in the trainer area
+		aufstellung: veroeffentlicht
+			? {
+					spots: SPOTS.map((s) => ({
+						id: s.id,
+						kurz: s.kurz,
+						x: s.x,
+						y: s.y,
+						name: namen[veroeffentlicht.spots?.[s.id]] ?? null,
+						aufgabe: veroeffentlicht.aufgaben?.[s.id] ?? null,
+						eigene: veroeffentlicht.spots?.[s.id] === spieler._id
+					})),
+					bank: (veroeffentlicht.bank ?? []).map((id) => namen[id] ?? '?'),
+					hinweis: veroeffentlicht.hinweis ?? ''
+				}
+			: null,
+		ankuendigungen: ankuendigungen.map((a) => ankuendigungFuer(a, spieler._id)),
+		reaktionen: REAKTIONEN,
+		kader: alleSpieler.map((s) => kaderEintrag(s, POSITION_LABEL)),
+		statistik: {
+			spiele: stats.spiele,
+			team: stats.team,
+			spieler: Object.entries(stats.spieler)
+				.map(([id, w]) => ({ id, name: namen[id] ?? 'Ehemaliger Spieler', ...w }))
+				.toSorted((a, b) => b.tor - a.tor || b.assist - a.assist || b.minuten - a.minuten),
+			arten: EREIGNIS_ARTEN
+		},
+		beispiel: {
+			hinweis: BEISPIEL_HINWEIS,
+			ranglisten: Object.entries(KATEGORIEN).map(([id, k]) => ({
+				id,
+				titel: k.titel,
+				liste: rangliste(id)
+			}))
+		},
+		teamOvr: OVR_VORSCHLAG ? teamOvr(alleSpieler.map((s) => ovrSimulation(s, []).wert)) : null,
+		abstimmung: {
+			minimum: MIN_SPIELERSTIMMEN,
+			spielerStimmen: ergebnis.spielerStimmen,
+			gueltig: ergebnis.gueltig,
+			gewinner: ergebnis.gewinner.map((id) => namen[id] ?? '?'),
+			abgestimmt: termin ? await db.hatAbgestimmt(termin.terminId, spieler._id) : false,
+			kandidaten: (termin?.aufgebot ?? alleSpieler.map((s) => s._id))
+				.filter((id) => id !== spieler._id && namen[id])
+				.map((id) => ({ id, name: namen[id] }))
+		},
+		anerkennungen: anerkennungen.map((a) => ({
+			_id: a._id,
+			an: namen[a.an] ?? '?',
+			art: ANERKENNUNGEN[a.art] ?? a.art,
+			fuerMich: a.an === spieler._id
+		})),
+		anerkennungArten: ANERKENNUNGEN,
+		mitspieler: alleSpieler
+			.filter((s) => s._id !== spieler._id)
+			.map((s) => ({ id: s._id, name: s.name })),
+		meldung: MELDUNGEN[url.searchParams.get('meldung')] ?? null
 	};
 }
+
+const zurueck = (bereich, meldung) => redirect(303, `/team?bereich=${bereich}&meldung=${meldung}`);
+
+// The appointment named in a form: the game of the week or the next team training, nothing else
+async function terminAusFormular(daten, spieler) {
+	const terminId = String(daten.get('terminId') ?? '');
+	const nr = aktuelleSaisonWoche(spieler);
+	const spielId = aktuellesSpielId(nr, datumInZuerich());
+	if (spielId && terminId === spielId) return spielTermin(spielId);
+	const training = trainingTermin(nr, heuteInZuerich());
+	if (training && terminId === training.terminId) return training;
+	return null;
+}
+
+export const actions = {
+	antworten: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const termin = await terminAusFormular(daten, spieler);
+		if (!termin) return fail(404, { fehler: 'Diesen Termin gibt es nicht (mehr).' });
+		// only called-up players for a game; everyone for team training
+		if (!darfAntworten(termin, spieler._id)) {
+			return fail(403, { fehler: 'Für dieses Spiel bist du nicht aufgeboten.' });
+		}
+		const { gueltig, rueckmeldung, fehler } = pruefeRueckmeldung(daten);
+		if (!gueltig) return fail(400, { fehler, terminId: termin.terminId });
+		const ok = await db.speichereRueckmeldung(termin.terminId, spieler._id, {
+			...rueckmeldung,
+			version: termin.version,
+			gelesenVersion: termin.version
+		});
+		if (!ok) return fail(500, { fehler: 'Die Rückmeldung konnte nicht gespeichert werden.' });
+		zurueck(termin.art === 'spiel' ? 'spieltag' : 'uebersicht', 'antwort');
+	},
+
+	gelesen: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const termin = await terminAusFormular(await request.formData(), spieler);
+		if (!termin || !darfAntworten(termin, spieler._id)) {
+			return fail(403, { fehler: 'Für dieses Spiel bist du nicht aufgeboten.' });
+		}
+		if (!(await db.markiereGelesen(termin.terminId, spieler._id, termin.version))) {
+			return fail(500, { fehler: 'Konnte nicht gespeichert werden.' });
+		}
+		zurueck('spieltag', 'gelesen');
+	},
+
+	reagieren: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const reaktion = String(daten.get('reaktion') ?? '');
+		if (!REAKTIONEN.includes(reaktion)) return fail(400, { fehler: 'Unbekannte Reaktion.' });
+		const ok = await db.setzeAntwortAufAnkuendigung(
+			String(daten.get('id') ?? ''),
+			'reaktionen',
+			spieler._id,
+			reaktion
+		);
+		if (!ok) return fail(404, { fehler: 'Diese Ankündigung gibt es nicht (mehr).' });
+		zurueck('uebersicht', 'reaktion');
+	},
+
+	umfrage: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const id = String(daten.get('id') ?? '');
+		const ankuendigung = ((await db.getAnkuendigungen()) ?? []).find((a) => a._id === id);
+		const option = Number(daten.get('option'));
+		if (!ankuendigung?.umfrage) return fail(404, { fehler: 'Diese Umfrage gibt es nicht (mehr).' });
+		if (!Number.isInteger(option) || option < 0 || option >= ankuendigung.umfrage.optionen.length) {
+			return fail(400, { fehler: 'Bitte wähle eine der Antworten.' });
+		}
+		if (!(await db.setzeAntwortAufAnkuendigung(id, 'stimmen', spieler._id, option))) {
+			return fail(500, { fehler: 'Die Antwort konnte nicht gespeichert werden.' });
+		}
+		zurueck('uebersicht', 'umfrage');
+	},
+
+	stimme: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const termin = await terminAusFormular(daten, spieler);
+		if (!termin || termin.art !== 'spiel') return fail(404, { fehler: 'Keine Abstimmung offen.' });
+		const fuer = String(daten.get('fuer') ?? '');
+		const kandidaten = termin.aufgebot ?? ((await db.getSpielerListe()) ?? []).map((s) => s._id);
+		if (fuer === spieler._id || !kandidaten.includes(fuer)) {
+			return fail(400, { fehler: 'Bitte wähle einen Mitspieler aus der Liste.' });
+		}
+		const ergebnis = await db.gibStimme(termin.terminId, spieler._id, fuer, 1);
+		if (ergebnis === 'vorhanden') {
+			return fail(409, { fehler: 'Du hast für dieses Spiel schon abgestimmt.' });
+		}
+		if (!ergebnis) return fail(500, { fehler: 'Die Stimme konnte nicht gespeichert werden.' });
+		zurueck('trophaeen', 'stimme');
+	},
+
+	anerkennung: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const an = String(daten.get('an') ?? '');
+		const art = String(daten.get('art') ?? '');
+		const ids = ((await db.getSpielerListe()) ?? []).map((s) => s._id);
+		if (an === spieler._id || !ids.includes(an) || !(art in ANERKENNUNGEN)) {
+			return fail(400, { fehler: 'Bitte wähle einen Mitspieler und eine Anerkennung.' });
+		}
+		if (!(await db.gibAnerkennung(spieler._id, an, art))) {
+			return fail(500, { fehler: 'Die Anerkennung konnte nicht gespeichert werden.' });
+		}
+		zurueck('trophaeen', 'anerkennung');
+	}
+};

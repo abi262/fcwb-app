@@ -41,7 +41,7 @@ function sortByWeekday(a, b) {
 // Example player:
 /*
 {
-  name: "Abilasan",
+  name: "Flügel Test",
   profil: { position: "fluegel", orte: ["gym", "zuhause"], niveau: "fit", fokus: "gemischt" }, // or null
   plan: { vorlageId: "gemischt", start: "2026-12-07", anpassungen: [{ woche, slot, uebungId }],
           extras: [{ woche, tag, uebungId }] },                                                 // or null
@@ -108,6 +108,12 @@ const setzeSpielerkarte = (id, karte) =>
 // Equipped jersey in the Kabine (stable rank id "E" … "SSS"; the route checks that it is unlocked)
 // and the highest rank at that moment (to show a newly unlocked rank later)
 const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
+// ARDOR XI (A3): voluntary extra mission of a calendar week ("2026-W51"), private, 0 XP and 0 points.
+// Only a tick in the player's own document; it never changes units, XP or season points.
+const setzeMission = (id, woche, erledigt) =>
+	/^\d{4}-W\d{2}$/.test(woche)
+		? updateSpieler(id, { [`missionen.${woche}`]: Boolean(erledigt) })
+		: Promise.resolve(false);
 
 // Weekly quiz or review of one season week (Paket 07, README 4.1.8): saved once, never overwritten.
 // The filter only matches while this week has no entry yet, so a double click or two requests at the
@@ -234,6 +240,251 @@ async function setzeVideoFreigabe(id, freigegeben) {
 		return false;
 	}
 }
+
+//////////////////////////////////////////
+// ARDOR XI (A5): team area – game days, replies, announcements, line-up, match reports, vote,
+// recognition. The routes validate every value (src/lib/teamlogik.js) and check the role on the
+// server; these functions only store. Ids of games are the OFV game numbers (spielplan.js),
+// ids of team trainings "training-YYYY-MM-DD".
+//////////////////////////////////////////
+
+// Run a database call; on an error log it and return the fallback (null or false)
+async function versuch(aufruf, fallback) {
+	try {
+		return await aufruf();
+	} catch (error) {
+		console.log(error.message);
+		return fallback;
+	}
+}
+
+const ohneId = ({ _id, ...rest }) => ({ ...rest, _id: _id?.toString() });
+
+// Example game day:
+/*
+{ terminId: "711975", aufgebot: ["64b…01", …], aufgebotAm: Date, version: 2,
+  zeit: "17:00", aenderungen: [{ am, alt: "16:30", neu: "17:00", grund }] }
+*/
+
+// returns: game day document of one appointment, null if none (or on error)
+const getSpieltag = (terminId) =>
+	versuch(async () => {
+		const doc = await db.collection('spieltage').findOne({ terminId: String(terminId) });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+// returns: all game day documents ([] on error is avoided: null so the page can show an error)
+const getSpieltage = () =>
+	versuch(async () => (await db.collection('spieltage').find({}).toArray()).map(ohneId), null);
+
+// Call-up by the trainer (players chosen by id). Saves a new version only for the call-up list.
+// returns: true if saved
+const setzeAufgebot = (terminId, spielerIds) =>
+	versuch(async () => {
+		const result = await db
+			.collection('spieltage')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { aufgebot: spielerIds, aufgebotAm: new Date() }, $setOnInsert: { version: 1 } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Short-notice change of the kick-off time: keeps the old time in the history and raises the
+// version, so earlier replies must be confirmed again. returns: true if saved
+const aendereSpielzeit = (terminId, altZeit, neuZeit, grund) =>
+	versuch(async () => {
+		const result = await db.collection('spieltage').updateOne(
+			{ terminId: String(terminId) },
+			{
+				$set: { zeit: neuZeit },
+				$inc: { version: 1 },
+				$push: { aenderungen: { am: new Date(), alt: altZeit, neu: neuZeit, grund } }
+			},
+			{ upsert: true }
+		);
+		return result.acknowledged;
+	}, false);
+
+// Reply of a player to an appointment (one per player and appointment, replaced on change).
+// grund is stored for the trainers only; the routes never send it to players.
+// returns: true if saved
+const speichereRueckmeldung = (terminId, spielerId, rueckmeldung) =>
+	versuch(async () => {
+		const result = await db
+			.collection('rueckmeldungen')
+			.updateOne(
+				{ terminId: String(terminId), spielerId },
+				{ $set: { ...rueckmeldung, terminId: String(terminId), spielerId, am: new Date() } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Read receipt of a changed appointment: the player saw version n
+const markiereGelesen = (terminId, spielerId, version) =>
+	versuch(async () => {
+		const result = await db
+			.collection('rueckmeldungen')
+			.updateOne(
+				{ terminId: String(terminId), spielerId },
+				{ $set: { gelesenVersion: version } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// returns: replies of one appointment, or of one player when spielerId is given; null on error
+const getRueckmeldungen = (terminId, spielerId = null) =>
+	versuch(async () => {
+		const filter = { terminId: String(terminId), ...(spielerId ? { spielerId } : {}) };
+		return (await db.collection('rueckmeldungen').find(filter).toArray()).map(ohneId);
+	}, null);
+
+// Announcements of the trainer with reactions and an optional poll.
+// { text, umfrage: { frage, optionen: [..] } | null, am, reaktionen: { spielerId: "👍" },
+//   stimmen: { spielerId: optionIndex } }
+const getAnkuendigungen = () =>
+	versuch(
+		async () =>
+			(await db.collection('ankuendigungen').find({}).sort({ am: -1 }).limit(20).toArray()).map(
+				ohneId
+			),
+		null
+	);
+
+const erstelleAnkuendigung = (ankuendigung) =>
+	versuch(async () => {
+		const result = await db
+			.collection('ankuendigungen')
+			.insertOne({ ...ankuendigung, am: new Date(), reaktionen: {}, stimmen: {} });
+		return result.acknowledged;
+	}, false);
+
+// one reaction or one poll answer per player (replaced on change); feld: "reaktionen" | "stimmen"
+const setzeAntwortAufAnkuendigung = (id, feld, spielerId, wert) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId || !['reaktionen', 'stimmen'].includes(feld)) return false;
+		const result = await db
+			.collection('ankuendigungen')
+			.updateOne({ _id: objectId }, { $set: { [`${feld}.${spielerId}`]: wert } });
+		return result.matchedCount === 1;
+	}, false);
+
+// Line-up of a game: { terminId, entwurf: { spots: { tw: spielerId, … }, bank: [ids], hinweis,
+//   aufgaben: { spotId: text } }, veroeffentlicht: { …same, am } | null }
+const getAufstellung = (terminId) =>
+	versuch(async () => {
+		const doc = await db.collection('aufstellungen').findOne({ terminId: String(terminId) });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+const speichereAufstellungsEntwurf = (terminId, entwurf) =>
+	versuch(async () => {
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { entwurf: { ...entwurf, gespeichertAm: new Date() } } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Publish the saved draft in one atomic step (players only ever see the published version)
+const veroeffentlicheAufstellung = (terminId) =>
+	versuch(async () => {
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne({ terminId: String(terminId), entwurf: { $exists: true } }, [
+				{ $set: { veroeffentlicht: { $mergeObjects: ['$entwurf', { am: '$$NOW' }] } } }
+			]);
+		return result.matchedCount === 1;
+	}, false);
+
+// Match report entered by the trainer: { terminId, toreFuer, toreGegen, ereignisse: [{ spielerId,
+//   art, minute }], minuten: { spielerId: n }, bestaetigt: true|false }. Only confirmed reports count.
+const getSpielberichte = () =>
+	versuch(async () => (await db.collection('spielberichte').find({}).toArray()).map(ohneId), null);
+
+const speichereSpielbericht = (terminId, bericht) =>
+	versuch(async () => {
+		const result = await db
+			.collection('spielberichte')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { ...bericht, terminId: String(terminId), gespeichertAm: new Date() } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Player of the match (demo): who voted is stored apart from the ballots, so a ballot carries no
+// voter. A unique index on (terminId, waehler) makes a second vote of the same person fail.
+// returns: "gespeichert", "vorhanden" or null on error
+async function gibStimme(terminId, waehler, fuer, gewicht) {
+	try {
+		const teilnahmen = db.collection('abstimmung_teilnahmen');
+		await teilnahmen.createIndex({ terminId: 1, waehler: 1 }, { unique: true });
+		try {
+			await teilnahmen.insertOne({ terminId: String(terminId), waehler, am: new Date() });
+		} catch (error) {
+			if (error.code === 11000) return 'vorhanden';
+			throw error;
+		}
+		await db
+			.collection('abstimmung_zettel')
+			.insertOne({ terminId: String(terminId), fuer, gewicht });
+		return 'gespeichert';
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+const hatAbgestimmt = (terminId, waehler) =>
+	versuch(
+		async () =>
+			Boolean(
+				await db
+					.collection('abstimmung_teilnahmen')
+					.findOne({ terminId: String(terminId), waehler })
+			),
+		false
+	);
+
+// ballots only (no voter), plus the number of participants
+const getAbstimmung = (terminId) =>
+	versuch(async () => {
+		const zettel = await db
+			.collection('abstimmung_zettel')
+			.find({ terminId: String(terminId) }, { projection: { _id: 0, fuer: 1, gewicht: 1 } })
+			.toArray();
+		return { zettel };
+	}, null);
+
+// Recognition between players: { von, an, art, am } – shown to the team without the sender
+const getAnerkennungen = () =>
+	versuch(
+		async () =>
+			(
+				await db
+					.collection('anerkennungen')
+					.find({}, { projection: { von: 0 } })
+					.sort({ am: -1 })
+					.limit(30)
+					.toArray()
+			).map(ohneId),
+		null
+	);
+
+const gibAnerkennung = (von, an, art) =>
+	versuch(async () => {
+		const result = await db.collection('anerkennungen').insertOne({ von, an, art, am: new Date() });
+		return result.acknowledged;
+	}, false);
 
 //////////////////////////////////////////
 // Einheiten (training units)
@@ -526,6 +777,7 @@ export default {
 	setzePlan,
 	setzeSpielerkarte,
 	setzeTrikot,
+	setzeMission,
 	speichereWochenabschluss,
 	getUebungen,
 	getPlanvorlagen,
@@ -533,6 +785,26 @@ export default {
 	speichereTeamwocheEntwurf,
 	gibTeamwocheFrei,
 	setzeVideoFreigabe,
+	getSpieltag,
+	getSpieltage,
+	setzeAufgebot,
+	aendereSpielzeit,
+	speichereRueckmeldung,
+	markiereGelesen,
+	getRueckmeldungen,
+	getAnkuendigungen,
+	erstelleAnkuendigung,
+	setzeAntwortAufAnkuendigung,
+	getAufstellung,
+	speichereAufstellungsEntwurf,
+	veroeffentlicheAufstellung,
+	getSpielberichte,
+	speichereSpielbericht,
+	gibStimme,
+	hatAbgestimmt,
+	getAbstimmung,
+	getAnerkennungen,
+	gibAnerkennung,
 	getEinheiten,
 	erzeugePlanEinheiten,
 	ersetzePlanEinheit,

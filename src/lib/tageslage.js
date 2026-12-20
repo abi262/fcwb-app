@@ -1,0 +1,136 @@
+// ARDOR XI (A3): situation of the day for "Heute". Exactly one main task, derived from the data:
+// the player's units of the week, the pause week, the team trainings and the games of the official
+// schedule. Pure function, unit-tested. Order (first match wins):
+//   1 pause        – pause week: no training request, the streak is protected
+//   2 spieltag     – a game today (with or without call-up)
+//   3 spielvortag  – a game tomorrow: recovery first, no extra load (open units can wait or be moved)
+//   4 training     – an open unit planned for today
+//   5 teamtraining – team training today and no own unit today
+//   6 training     – the next open unit later this week or to catch up
+//   7 erledigt     – every compulsory unit of the week is done or replaced
+//   8 ausgelassen  – nothing open, at least one unit skipped and not all done: neutral, no praise
+//   9 ruhetag      – nothing planned
+// Voluntary units never decide the weekly target (Paket 08, finding 08.6: never "0 von 0").
+import {
+	STATUS,
+	WOCHENTAGE,
+	WOCHENTAG_LANG,
+	naechsteOffeneEinheit,
+	zaehltAlsErledigt
+} from '#lib/status.js';
+import { spieleInWoche } from '#lib/spielplan.js';
+
+/** Team trainings of the 2a (Paket 09: Tuesday and Thursday, 90 minutes, 19.30) */
+export const TEAMTRAINING_TAGE = ['Di', 'Do'];
+export const TEAMTRAINING_ZEIT = '19:30';
+
+const KURZ = Object.fromEntries(Object.entries(WOCHENTAG_LANG).map(([k, v]) => [v, k]));
+
+/** Games of the official schedule in season week nr as weekdays "Mo".."So" (empty without a week) */
+export function spieleTage(nr) {
+	if (!nr) return [];
+	return spieleInWoche(nr).map((s) => ({
+		tag: KURZ[s.wochentag],
+		id: s.id,
+		datum: s.datum,
+		zeit: s.zeit,
+		gegner: s.gegner,
+		ort: s.ort,
+		wettbewerb: s.wettbewerb
+	}));
+}
+
+const MOTIVATION = {
+	pause: 'Pause ist Teil des Plans. Deine Serie bleibt geschützt.',
+	spieltag: 'Heute zählt das Spiel. Kein Zusatztraining.',
+	spielvortag: 'Morgen ist Spieltag. Erholung hat heute Vorrang.',
+	training: 'Ein klarer Schritt reicht für heute.',
+	teamtraining: 'Heute trainiert ihr gemeinsam.',
+	erledigt: 'Wochenziel erreicht. Plane Zeit für Erholung ein.',
+	ausgelassen: 'Diese Woche ist nichts mehr offen.',
+	ruhetag: 'Heute ist nichts geplant. Erholung zählt auch.'
+};
+
+/** Weekday "Mo".."So" one day after the given one, or null after Sunday (week ends) */
+export function folgetag(tag) {
+	const i = WOCHENTAGE.indexOf(tag);
+	return i >= 0 && i < 6 ? WOCHENTAGE[i + 1] : null;
+}
+
+/** Progress of the compulsory units: { erledigt, total, text } – text is null without compulsory units */
+export function pflichtStand(einheiten) {
+	const pflicht = (einheiten ?? []).filter((e) => !e.freiwillig);
+	const erledigt = pflicht.filter((e) => zaehltAlsErledigt(e.status)).length;
+	const total = pflicht.length;
+	const text =
+		total === 0
+			? null
+			: `${erledigt} von ${total} ${total === 1 ? 'Pflichteinheit' : 'Pflichteinheiten'} erledigt`;
+	return { erledigt, total, text };
+}
+
+/**
+ * @param {object} p
+ * @param {string} p.heute weekday "Mo".."So"
+ * @param {Array} p.einheiten units of the week
+ * @param {boolean} [p.pause] pause week
+ * @param {Array} [p.spieleTage] weekdays with a game this week, e.g. [{ tag: 'Sa', aufgeboten: true }]
+ * @param {Array} [p.teamTage] weekdays with team training (default Di, Do; empty before the season)
+ */
+export function tageslage({ heute, einheiten = [], pause = false, spieleTage = [], teamTage }) {
+	const team = teamTage ?? TEAMTRAINING_TAGE;
+	const pflicht = einheiten.filter((e) => !e.freiwillig);
+	const stand = pflichtStand(einheiten);
+	const lage = (art, extra = {}) => ({ art, motivation: MOTIVATION[art], stand, ...extra });
+
+	if (pause) return lage('pause');
+	const spielHeute = spieleTage.find((s) => s.tag === heute);
+	if (spielHeute) return lage('spieltag', { spiel: spielHeute });
+	const spielMorgen = spieleTage.find((s) => s.tag === folgetag(heute));
+	if (spielMorgen) {
+		return lage('spielvortag', {
+			spiel: spielMorgen,
+			einheit: naechsteOffeneEinheit(pflicht, heute) ?? null
+		});
+	}
+	const heuteOffen = pflicht.find((e) => e.wochentag === heute && e.status === STATUS.OFFEN);
+	if (heuteOffen) return lage('training', { einheit: heuteOffen });
+	if (team.includes(heute)) return lage('teamtraining');
+	const naechste =
+		naechsteOffeneEinheit(pflicht, heute) ?? naechsteOffeneEinheit(einheiten, heute) ?? null;
+	if (naechste) return lage('training', { einheit: naechste });
+	if (stand.total > 0 && stand.erledigt === stand.total) return lage('erledigt');
+	if (einheiten.some((e) => e.status === STATUS.AUSGELASSEN)) return lage('ausgelassen');
+	return lage('ruhetag');
+}
+
+/** The seven days of the week for the compact strip: kind of day and state of the own units */
+export function wochenStreifen({
+	heute,
+	einheiten = [],
+	spieleTage = [],
+	teamTage,
+	pause = false
+}) {
+	const team = teamTage ?? TEAMTRAINING_TAGE;
+	return WOCHENTAGE.map((tag) => {
+		const eigene = einheiten.filter((e) => e.wochentag === tag);
+		const pflicht = eigene.filter((e) => !e.freiwillig);
+		const art = spieleTage.some((s) => s.tag === tag)
+			? 'spiel'
+			: pflicht.length > 0
+				? 'training'
+				: team.includes(tag)
+					? 'team'
+					: 'frei';
+		const erledigt = pflicht.length > 0 && pflicht.every((e) => zaehltAlsErledigt(e.status));
+		const ausgelassen = pflicht.length > 0 && pflicht.every((e) => e.status === STATUS.AUSGELASSEN);
+		return {
+			tag,
+			art: pause && art === 'training' ? 'pause' : art,
+			heute: tag === heute,
+			erledigt,
+			ausgelassen
+		};
+	});
+}

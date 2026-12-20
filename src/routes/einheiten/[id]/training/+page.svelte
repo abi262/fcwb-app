@@ -78,7 +78,18 @@
 <main class="inhalt">
 	<section class="karte timer" aria-labelledby="timer-titel">
 		<h2 id="timer-titel" class="sr-only">Timer</h2>
-		<p class="label-klein">Geplant {einheit.dauer} Min. · {einheit.ort}</p>
+		<p class="label-klein">
+			{data.kurz ? 'Kurzversion' : 'Geplant'}
+			{einheit.dauer} Min. · {einheit.ort}
+		</p>
+		{#if startMs === null}
+			<!-- ARDOR XI (A4): same unit, shorter; links work without JavaScript -->
+			<a class="kurz-link" href={data.kurz ? '?' : '?kurz=1'}>
+				{data.kurz
+					? `Ganze Einheit (${data.dauerVoll} Min.)`
+					: `Kurzversion (${Math.max(5, Math.round(einheit.dauer / 2 / 5) * 5)} Min.)`}
+			</a>
+		{/if}
 		<p class="zeit" aria-live="off">{zeitText(restSek)}</p>
 		<!-- announced only on state changes, not every second -->
 		<p class="zustand" role="status">
@@ -183,6 +194,12 @@
 </main>
 
 <style>
+	.kurz-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
+	}
 	.timer {
 		display: flex;
 		flex-direction: column;

@@ -1,5 +1,4 @@
 <script>
-	import AppHeader from '#lib/components/AppHeader.svelte';
 	import FokusKarte from '#lib/components/FokusKarte.svelte';
 	import Wochenstand from '#lib/components/Wochenstand.svelte';
 	import EinheitKarte from '#lib/components/EinheitKarte.svelte';
@@ -9,6 +8,10 @@
 	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
 	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
 	import NaechsteAufgabe from '#lib/components/NaechsteAufgabe.svelte';
+	import Spielerkarte from '#lib/components/Spielerkarte.svelte';
+	import TagesKarte from '#lib/components/TagesKarte.svelte';
+	import Wochenstreifen from '#lib/components/Wochenstreifen.svelte';
+	import { sperreBeimSenden } from '#lib/formular.js';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
@@ -23,22 +26,26 @@
 </script>
 
 <svelte:head>
-	<title>Meine Woche · FCWB Rückrunde</title>
+	<title>Heute · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader
-	titel="Meine Woche"
-	untertitel={`Hallo ${data.spieler.name}`}
-	aktionHref="/trainer"
-	aktionText="Trainer-Bereich"
-	ueberlappend
+<!-- ARDOR XI (A3, design draft Paket 10): player card instead of the blue header -->
+<Spielerkarte
+	name={data.spieler.name}
+	titel={data.karte.titel}
+	ovr={data.karte.ovr}
+	rang={data.karte.rang}
+	level={data.level}
+	ziel={data.karte.ziel}
+	tag={data.tagLang}
 />
 
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
-<main class="inhalt ueberlappend">
+<main class="inhalt">
 	<!-- Paket 08: the next task on the first screen; the confirmation message right below it -->
-	{#if data.naechste}
+	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
+	{#if data.lage.art === 'training' && data.naechste}
 		<NaechsteAufgabe
 			einheit={data.naechste}
 			position={data.position}
@@ -46,6 +53,8 @@
 			heute={data.heute}
 			woche={data.teamwocheNr}
 		/>
+	{:else}
+		<TagesKarte lage={data.lage} trainer={data.team.trainer} />
 	{/if}
 	{#if data.meldung?.art === 'verschoben'}
 		<Meldung typ="erfolg" text={data.meldung.text} schliessenHref="/" />
@@ -103,6 +112,33 @@
 			<p class="keine-offen">Für diese Woche ist keine Einheit mehr offen.</p>
 		{/if}
 	</section>
+
+	<!-- ARDOR XI (A3): compact week; the count only for compulsory units (never «0 von 0») -->
+	<div class="karte">
+		<Wochenstreifen tage={data.streifen} stand={data.lage.stand} />
+	</div>
+
+	{#if data.mission}
+		<!-- voluntary extra mission (proposal): private tick, 0 XP, 0 season points -->
+		<section class="karte mission" aria-labelledby="mission-titel">
+			<p class="label-klein">Zusatzmission · freiwillig</p>
+			<h2 id="mission-titel" class="klein-titel">{data.mission.titel}</h2>
+			<p class="ohne-abstand">{data.mission.text}</p>
+			<form method="POST" action="?/mission" {@attach sperreBeimSenden()}>
+				<input type="hidden" name="erledigt" value={data.missionErledigt ? 'nein' : 'ja'} />
+				<button class="btn btn-sekundaer" aria-pressed={data.missionErledigt}>
+					{data.missionErledigt ? 'Abgehakt · wieder öffnen' : 'Abhaken'}
+				</button>
+			</form>
+			<p class="leise ohne-abstand klein">
+				Vorschlag: Die Mission bringt keine XP, keine Saisonpunkte und verändert den OVR nicht. Nur
+				du siehst sie.
+			</p>
+		</section>
+	{/if}
+	{#if data.missionMeldung}
+		<Meldung typ="erfolg" text={data.missionMeldung} schliessenHref="/" />
+	{/if}
 
 	<!-- Message directly below the list (learning from the mockup tests, Übung 10, round 1) -->
 	{#if form?.fehler}
@@ -178,6 +214,21 @@
 	}
 	.ohne-abstand {
 		margin: 0;
+	}
+	.mission {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.mission .label-klein,
+	.klein-titel {
+		margin: 0;
+	}
+	.klein-titel {
+		font-size: 1.2rem;
+	}
+	.klein {
+		font-size: var(--schrift-klein);
 	}
 	.wochen-hinweis {
 		margin: 0.5rem 0 0;
