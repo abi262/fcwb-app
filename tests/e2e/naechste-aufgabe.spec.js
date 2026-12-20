@@ -10,7 +10,10 @@ test('next task on the first screen with time, place, material, reason and point
 }) => {
 	await startseite();
 	const karte = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' }).first();
-	await expect(karte).toContainText('Diese Woche · Flügel · 15 Min. Zuhause');
+	// Paket 08.5: week and position in the head, minutes and place below the title
+	await expect(karte).toContainText('Woche 5 · Flügel');
+	await expect(karte).toContainText('15 Min. · Zuhause');
+	await expect(karte).toContainText('Termin: Mittwoch (heute)');
 	await expect(karte).toContainText('Warum:');
 	await expect(karte).toContainText('Material:');
 	await expect(karte).toContainText(/\d+ von \d+ Punkten bis /);
@@ -24,6 +27,8 @@ test('the appointment can be moved to a later day, never into the past', async (
 }) => {
 	await startseite();
 	await page.waitForLoadState('networkidle');
+	// Paket 08.5: the choice opens on demand
+	await page.getByText('Termin ändern').click();
 	const tag = page.getByLabel('Wann passt es dir?');
 	// FCWB_HEUTE = Mi: Monday and Tuesday are not offered
 	await expect(tag.locator('option')).toHaveText([
@@ -39,7 +44,25 @@ test('the appointment can be moved to a later day, never into the past', async (
 		'Termin gespeichert: «Stabilität für Richtungswechsel» am Freitag.'
 	);
 	await page.reload();
+	// the own choice stays after saving and reloading (no jump back)
+	await expect(page.getByText('Termin: Freitag')).toBeVisible();
+	await page.getByText('Termin ändern').click();
 	await expect(page.getByLabel('Wann passt es dir?')).toHaveValue('Fr');
+});
+
+test('K1 on a team training day: the day is saved and a warning (no automatic change) appears', async ({
+	page,
+	startseite
+}) => {
+	await startseite();
+	await page.waitForLoadState('networkidle');
+	await page.getByText('Termin ändern').click();
+	await page.getByLabel('Wann passt es dir?').selectOption('Do');
+	await page.getByRole('button', { name: 'Termin speichern' }).click();
+	await expect(page.getByRole('status')).toContainText('am Donnerstag.');
+	await page.reload();
+	await expect(page.getByText('Termin: Donnerstag')).toBeVisible();
+	await expect(page.getByText('Am Donnerstag ist Teamtraining.')).toBeVisible();
 });
 
 test('planned day already over: today is preselected and saving works (preview on a Sunday, 20.12.2026)', async ({
@@ -97,7 +120,7 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
 	await expect(page.getByText('Ersetzt · Privates Turnier')).toHaveCount(0);
-	await expect(page.getByText('Diese Woche · Flügel · 15 Min. Zuhause')).toBeVisible();
+	await expect(page.getByText('15 Min. · Zuhause', { exact: true })).toBeVisible();
 });
 
 test('feedback offers «Leicht», «Passend» and «Zu schwer»', async ({ page, startseite }) => {

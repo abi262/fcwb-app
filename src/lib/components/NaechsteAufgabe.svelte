@@ -1,11 +1,16 @@
 <script>
 	// Paket 08: the next task on the first screen (like the "Private Quest" card of the clickable
-	// prototype): position, time, place, material, a short reason, the appointment that can be moved,
-	// and the way to the unit, an own activity or skipping. Below: points to the next jersey.
+	// prototype). Paket 08.5 (P085-01, finding B1 of the Codex review): new order, so both actions are
+	// visible above the bottom navigation before any scrolling, also at 360 × 640:
+	//   week · position → title → minutes and place → «Einheit ansehen» / «Andere Aktivität»
+	//   → appointment as one line with «Termin ändern» (the choice opens on demand) → reason, material
+	//   → points to the next jersey.
+	// Space for a player figure next to the head is kept free for later (decision E3: not yet).
+	import Kristall from './Kristall.svelte';
 	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
-	let { einheit, position = '', kabine = null, heute = '' } = $props();
+	let { einheit, position = '', kabine = null, heute = '', woche = null } = $props();
 
 	// collision warning only (never an automatic change): team training on Tuesday and Thursday
 	const TEAMTAGE = ['Di', 'Do'];
@@ -15,56 +20,86 @@
 	// planned day already over: preselect the first allowed day (today), so «Termin speichern» works
 	let vorbei = $derived(!tage.includes(einheit.wochentag));
 	let auswahl = $derived(vorbei ? tage[0] : einheit.wochentag);
+	let tagText = $derived(
+		(WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag) +
+			(einheit.wochentag === heute ? ' (heute)' : '')
+	);
+	// progress to the next jersey in percent of the way from the current to the next rank
+	let fortschritt = $derived(
+		kabine?.naechster
+			? Math.round(
+					((kabine.punkte - kabine.rang.ab) / (kabine.naechster.rang.ab - kabine.rang.ab)) * 100
+				)
+			: 100
+	);
 </script>
 
-<section class="karte karte-akzent aufgabe" aria-labelledby="aufgabe-titel">
-	<p class="label-klein">
-		Diese Woche{#if position}&nbsp;· {position}{/if} · {einheit.dauer} Min. {einheit.ort}
-		{#if einheit.freiwillig}· freiwillig{/if}
-	</p>
-	<h2 id="aufgabe-titel">{einheit.titel}</h2>
-	{#if einheit.ziel}
-		<p class="warum"><strong>Warum:</strong> {einheit.ziel}</p>
-	{/if}
-	<p class="material"><strong>Material:</strong> {einheit.material}</p>
-
-	<form method="POST" action="?/verschieben" class="termin" {@attach sperreBeimSenden()}>
-		<input type="hidden" name="id" value={einheit._id} />
-		<label for="termin-tag">Wann passt es dir?</label>
-		{#if vorbei}
-			<p class="leise klein" id="termin-hinweis">
-				Geplant war {WOCHENTAG_LANG[einheit.wochentag]}. Wähle einen neuen Tag.
+<section class="karte aufgabe" aria-labelledby="aufgabe-titel">
+	<div class="kopf">
+		<Kristall groesse={30} />
+		<div class="kopf-text">
+			<p class="label-klein">
+				{woche ? `Woche ${woche}` : 'Diese Woche'}{#if position}&nbsp;· {position}{/if}
+				{#if einheit.freiwillig}· freiwillig{/if}
 			</p>
-		{/if}
-		<div class="termin-zeile">
-			<select
-				id="termin-tag"
-				name="wochentag"
-				value={auswahl}
-				aria-describedby={vorbei ? 'termin-hinweis' : undefined}
-			>
-				{#each tage as tag (tag)}
-					<option value={tag}>
-						{WOCHENTAG_LANG[tag]}{tag === heute ? ' (heute)' : ''}{TEAMTAGE.includes(tag)
-							? ' · Teamtraining'
-							: ''}
-					</option>
-				{/each}
-			</select>
-			<button type="submit" class="btn btn-sekundaer">Termin speichern</button>
+			<h2 id="aufgabe-titel">{einheit.titel}</h2>
+			<p class="meta">{einheit.dauer} Min. · {einheit.ort}</p>
 		</div>
-		{#if TEAMTAGE.includes(einheit.wochentag)}
-			<p class="warnung">
-				<span aria-hidden="true">⚠</span> Am {WOCHENTAG_LANG[einheit.wochentag]} ist Teamtraining. Plane
-				die Einheit besser an einem anderen Tag.
-			</p>
-		{/if}
-	</form>
+	</div>
 
 	<div class="aktionen">
 		<a class="btn btn-primaer" href={`/einheiten/${einheit._id}`}>Einheit ansehen →</a>
 		<a class="btn btn-sekundaer" href={`/einheiten/${einheit._id}/ersatz`}>Andere Aktivität</a>
 	</div>
+
+	<!-- the appointment stays one visible line; the choice opens on demand (and right away if the
+	     planned day is over, so the player sees why) -->
+	<details class="termin" open={vorbei}>
+		<summary>
+			<span class="termin-text">
+				<span class="leise">Termin:</span>
+				<strong>{tagText}</strong>
+			</span>
+			<span class="termin-aendern">Termin ändern</span>
+		</summary>
+		<form method="POST" action="?/verschieben" class="termin-form" {@attach sperreBeimSenden()}>
+			<input type="hidden" name="id" value={einheit._id} />
+			<label for="termin-tag">Wann passt es dir?</label>
+			{#if vorbei}
+				<p class="leise klein" id="termin-hinweis">
+					Geplant war {WOCHENTAG_LANG[einheit.wochentag]}. Wähle einen neuen Tag.
+				</p>
+			{/if}
+			<div class="termin-zeile">
+				<select
+					id="termin-tag"
+					name="wochentag"
+					value={auswahl}
+					aria-describedby={vorbei ? 'termin-hinweis' : undefined}
+				>
+					{#each tage as tag (tag)}
+						<option value={tag}>
+							{WOCHENTAG_LANG[tag]}{tag === heute ? ' (heute)' : ''}{TEAMTAGE.includes(tag)
+								? ' · Teamtraining'
+								: ''}
+						</option>
+					{/each}
+				</select>
+				<button type="submit" class="btn btn-sekundaer">Termin speichern</button>
+			</div>
+		</form>
+	</details>
+	{#if TEAMTAGE.includes(einheit.wochentag)}
+		<p class="warnung">
+			<span aria-hidden="true">⚠</span> Am {WOCHENTAG_LANG[einheit.wochentag]} ist Teamtraining. Plane
+			die Einheit besser an einem anderen Tag.
+		</p>
+	{/if}
+
+	{#if einheit.ziel}
+		<p class="warum"><strong>Warum:</strong> {einheit.ziel}</p>
+	{/if}
+	<p class="material"><strong>Material:</strong> {einheit.material}</p>
 	<p class="leise klein">
 		Keine Zeit? In der Einheit kannst du sie auslassen. Es entsteht kein Nachholdruck.
 	</p>
@@ -72,46 +107,118 @@
 	{#if kabine}
 		<a class="spielerkarte" href="/kabine">
 			<span class="label-klein">Meine Kabine</span>
-			<span>
-				{#if kabine.naechster}
-					<strong>
-						{kabine.punkte} von {kabine.naechster.rang.ab} Punkten bis {kabine.naechster.rang.name}
-					</strong>
-					<br /><span class="leise">
-						Rang {kabine.rang.name} · noch {kabine.naechster.fehlen} Punkte bis zum nächsten Trikot
-					</span>
-				{:else}
-					<strong>{kabine.punkte} Saisonpunkte</strong> · höchster Rang {kabine.rang.name}
-				{/if}
-			</span>
+			{#if kabine.naechster}
+				<strong>
+					{kabine.punkte} von {kabine.naechster.rang.ab} Punkten bis {kabine.naechster.rang.name}
+				</strong>
+				<span class="balken" aria-hidden="true"><i style:width="{fortschritt}%"></i></span>
+				<span class="leise">
+					Noch {kabine.naechster.fehlen} Punkte bis Rang {kabine.naechster.rang.id} · jetzt Rang
+					{kabine.rang.id}
+					«{kabine.rang.name}»
+				</span>
+			{:else}
+				<strong>{kabine.punkte} Saisonpunkte</strong>
+				<span class="leise">Höchster Rang {kabine.rang.id} «{kabine.rang.name}»</span>
+			{/if}
 		</a>
 	{/if}
 </section>
 
 <style>
+	/* focus card of the week (P085-03 design): night blue with an ice-blue light edge, no yellow */
 	.aufgabe {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.6rem;
+		background:
+			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 38%),
+			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
+		border: 1px solid var(--kante);
+		box-shadow:
+			var(--schatten-hoch),
+			0 0 0 1px rgb(72 217 255 / 0.12),
+			0 0 24px rgb(72 217 255 / 0.12);
 	}
 	.aufgabe p,
 	h2 {
 		margin: 0;
 	}
-	.warum,
-	.material {
+	.kopf {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+	.kopf :global(.kristall) {
+		margin-top: 0.15rem;
+	}
+	.kopf-text {
+		min-width: 0;
+	}
+	.kopf .label-klein {
+		margin-bottom: 0.15rem;
+	}
+	h2 {
+		font-size: 1.35rem;
+		overflow-wrap: anywhere;
+	}
+	.meta {
+		margin-top: 0.15rem;
 		color: var(--text-leise);
 	}
-	.warum strong,
-	.material strong {
-		color: var(--text);
+	/* side by side (about 3 : 2) on a phone; with large text settings each action gets its own row
+	   instead of running out of the card (B1a) */
+	.aktionen {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.aktionen .btn:first-child {
+		flex: 3 1 9.5em;
+	}
+	.aktionen .btn:last-child {
+		flex: 2 1 6.5em;
+	}
+	.aktionen .btn {
+		text-align: center;
+		padding: 0.6rem 0.5rem;
 	}
 	.termin {
+		border-top: 1px solid var(--rand-leicht);
+		padding-top: 0.15rem;
+	}
+	summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-height: 44px;
+		cursor: pointer;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	.termin-aendern {
+		flex: none;
+		white-space: nowrap;
+		color: var(--akzent-text);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.termin[open] .termin-aendern {
+		text-decoration: none;
+	}
+	.termin-form {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
+		padding-bottom: 0.25rem;
 	}
-	.termin label {
+	.termin-form label {
 		font-weight: 700;
 	}
 	.termin-zeile {
@@ -143,23 +250,19 @@
 			grid-template-columns: minmax(0, 1fr) auto;
 		}
 	}
+	/* a real warning keeps the warning colour */
 	.warnung {
 		color: var(--gelb);
 		font-weight: 600;
 		font-size: var(--schrift-klein);
 	}
-	.aktionen {
-		display: grid;
-		grid-template-columns: 3fr 2fr;
-		gap: 0.5rem;
+	.warum,
+	.material {
+		color: var(--text-leise);
 	}
-	.aktionen .btn {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		text-decoration: none;
-		padding: 0.6rem 0.5rem;
+	.warum strong,
+	.material strong {
+		color: var(--text);
 	}
 	.klein {
 		font-size: var(--schrift-klein);
@@ -167,16 +270,25 @@
 	.spielerkarte {
 		display: flex;
 		flex-direction: column;
-		gap: 0.15rem;
-		margin-top: 0.25rem;
+		gap: 0.35rem;
+		margin-top: 0.15rem;
 		padding: 0.75rem;
-		border: 1px solid var(--rand);
+		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius);
-		background: var(--blau-tief);
+		background: rgb(7 15 32 / 0.55);
 		color: var(--text);
 		text-decoration: none;
 	}
+	.spielerkarte .label-klein {
+		margin: 0;
+	}
 	.spielerkarte:hover strong {
 		text-decoration: underline;
+	}
+	.spielerkarte .balken {
+		display: block;
+	}
+	.spielerkarte .balken i {
+		transition: width var(--dauer-mittel) ease;
 	}
 </style>

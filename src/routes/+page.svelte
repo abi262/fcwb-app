@@ -44,6 +44,7 @@
 			position={data.position}
 			kabine={data.kabine}
 			heute={data.heute}
+			woche={data.teamwocheNr}
 		/>
 	{/if}
 	{#if data.meldung?.art === 'verschoben'}

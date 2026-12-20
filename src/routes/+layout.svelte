@@ -30,7 +30,7 @@
 		right: 0;
 		z-index: 10;
 		height: 4px;
-		background: var(--gelb);
+		background: var(--balken-verlauf);
 		transform-origin: left;
 		opacity: 0;
 		animation:

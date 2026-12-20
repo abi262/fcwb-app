@@ -227,8 +227,9 @@
 	}
 	.hinweis {
 		padding: 0.9rem 1rem;
-		background: var(--gelb-hell);
-		border-left: 5px solid var(--gelb);
+		/* a hint, not a warning: ice blue (Paket 08.5) */
+		background: var(--blau-hell);
+		border-left: 4px solid var(--kante);
 		border-radius: var(--radius);
 	}
 	.status-info {
