@@ -1,0 +1,16 @@
+﻿Kontrast nach WCAG 2.x (relative Luminanz), berechnet am 20.12.2026 19:03 aus den Farbwerten in src/app.css (Paket 08.5). Grenzwerte: Text 4.5:1, grosse Schrift und Nicht-Text 3:1. Verläufe: beide Endfarben einzeln gemessen.
+17.95:1  Text #f4f8ff auf Hintergrund #070f20
+14.37:1  Text #f4f8ff auf Fläche #112544
+10.91:1  Text #f4f8ff auf Fokuskarte #123967
+9.22:1  Kante #48d9ff auf Fläche #112544 (Nicht-Text, min. 3:1)
+7.00:1  Kante #48d9ff auf Fokuskarte #123967
+6.97:1  Weiss auf Primärknopf #154ad9
+5.80:1  Weiss auf Primärknopf-Ende #0b5fd6
+5.67:1  Weiss auf Hover #1d58f0
+4.64:1  Weiss auf Hover-Ende #1170ea
+8.08:1  Akzent #8fe3ff auf Fokuskarte #123967
+10.64:1  Akzent #8fe3ff auf Fläche #112544
+8.28:1  Eis #6bebff (Wochenlabel) auf Fokuskarte #123967
+6.34:1  Leise #aec1db auf Fokuskarte #123967
+8.35:1  Leise #aec1db auf Fläche #112544
+10.43:1  Leise #aec1db auf Hintergrund #070f20

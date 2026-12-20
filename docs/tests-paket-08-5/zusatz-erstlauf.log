@@ -1,0 +1,137 @@
+startansicht-zusatz.spec.js (B1a, B3), lokale MongoDB 127.0.0.1, fcwbDB_test, FCWB_HEUTE=Mi, frischer Build, Start 20.12.2026 19:08
+npx.cmd : [WebServer] (node:2092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+In Zeile:1 Zeichen:922
++ ... ng utf8 $l; npx.cmd playwright test startansicht-zusatz --reporter=li ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:33088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [iphone] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (3.2s)
+  x  2 [iphone] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (1.6s)
+(node:29920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  3 [iphone] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation
+  ok 4 [iphone] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (2.0s)
+(node:31684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [desktop] › tests\e2e\startansicht-zusatz.spec.js:22:1 › B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolling (799ms)
+  x  6 [desktop] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page (696ms)
+(node:32992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 [desktop] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation (2.0s)
+(node:28428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 8 [desktop] › tests\e2e\startansicht-zusatz.spec.js:62:1 › B3: overdue unit shows «Nachholen», a crystal and no play symbol; the card opens the details (983ms)
+
+
+  1) [iphone] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 360
+    Received:    605
+
+      38 | 	await startseite();
+      39 | 	await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    > 40 | 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+         | 	                                                                        ^
+      41 | 	const link = page.getByRole('link', { name: /^Einheit ansehen/ });
+      42 | 	await link.scrollIntoViewIfNeeded();
+      43 | 	await expect(link).toBeInViewport({ ratio: 1 });
+        at <Projekt>\tests\e2e\startansicht-zusatz.spec.js:40:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-iphone\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-iphone\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-iphone\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-iphone\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 360
+    Received:    605
+
+      38 | 	await startseite();
+      39 | 	await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    > 40 | 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+         | 	                                                                        ^
+      41 | 	const link = page.getByRole('link', { name: /^Einheit ansehen/ });
+      42 | 	await link.scrollIntoViewIfNeeded();
+      43 | 	await expect(link).toBeInViewport({ ratio: 1 });
+        at <Projekt>\tests\e2e\startansicht-zusatz.spec.js:40:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-zusatz-B1a-20-b37a6--overflow-on-the-start-page-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation 
+
+    Error: tab stop 9: Meine Kabine 100 von 140 Punkten bis Stu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      56 | 		await page.keyboard.press('Tab');
+      57 | 		const r = await fokusFrei(page);
+    > 58 | 		expect(r.ok, `tab stop ${i + 1}: ${r.text}`).toBe(true);
+         | 		                                             ^
+      59 | 	}
+      60 | });
+      61 |
+        at <Projekt>\tests\e2e\startansicht-zusatz.spec.js:58:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-ke-5ae67-er-hidden-by-the-navigation-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\startansicht-zusatz-B1a-ke-5ae67-er-hidden-by-the-navigation-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\startansicht-zusatz-B1a-ke-5ae67-er-hidden-by-the-navigation-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\startansicht-zusatz-B1a-ke-5ae67-er-hidden-by-the-navigation-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [iphone] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page 
+    [desktop] › tests\e2e\startansicht-zusatz.spec.js:36:1 › B1a: 200 % text, no horizontal overflow on the start page 
+    [desktop] › tests\e2e\startansicht-zusatz.spec.js:46:1 › B1a: keyboard, the first 12 tab stops on the start page are never hidden by the navigation 
+  1 skipped
+  4 passed (37.8s)
+exit=1

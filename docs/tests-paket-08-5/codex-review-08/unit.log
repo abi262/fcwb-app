@@ -1,0 +1,16 @@
+
+> fcwb-app@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <Testkopie>
+
+
+ Test Files  15 passed (15)
+      Tests  191 passed (191)
+   Start at  18:07:00
+   Duration  2.14s (transform 53%, import 30%, tests 11%, worker 6%)
+
+    Isolate  15 workers spawned · ~489ms startup each (spawn + environment, per file)
+             at least ~559ms faster with isolate: false — reuses workers across files instead of one per file
+

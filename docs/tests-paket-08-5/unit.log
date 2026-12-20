@@ -1,0 +1,18 @@
+unit · Basis ab0d22b + lokaler Diff · 20.12.2026 19:12
+
+> fcwb-app@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <Projekt>
+
+
+ Test Files  17 passed (17)
+      Tests  207 passed (207)
+   Start at  19:12:48
+   Duration  1.40s (import 53%, tests 24%, transform 14%, worker 9%)
+
+    Isolate  17 workers spawned · ~360ms startup each (spawn + environment, per file)
+             at least ~514ms faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0
