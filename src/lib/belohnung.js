@@ -31,9 +31,24 @@ export function xpFuerEinheit(einheit) {
 	return 0;
 }
 
+// Paket 08.5 (P085-04, finding B2 of the Codex review): PROPOSAL for the weekly streak, active in the
+// preview, to be confirmed by the trainer. Only in weeks whose units carry the stored marker
+// `freiwillig: true` (12-week season plans, Paket 08): the compulsory units are the units without this
+// marker. The streak week counts once every compulsory unit is done or replaced; an open or skipped
+// voluntary unit does not prevent it, and voluntary units alone never replace the compulsory one.
+// A marked week without compulsory units (game week) is neutral. Weeks without the marker (old plans,
+// the stored history) keep the previous rule. No migration, no retroactive change.
+// Season points (kabine.js) and XP do not depend on this.
+export const SERIENREGEL_VORSCHLAG = true;
+
 // Summary of the current week, computed live from the units
 export function aktuelleWoche(einheiten, pause = false) {
+	const pflicht = einheiten.filter((e) => e.freiwillig !== true);
 	return {
+		// marker of the new plans: at least one unit is explicitly voluntary
+		mitKennzeichen: einheiten.some((e) => e.freiwillig === true),
+		pflichtGeplant: pflicht.length,
+		pflichtErfuellt: pflicht.filter((e) => zaehltAlsErledigt(e.status)).length,
 		erledigt: einheiten.filter((e) => zaehltAlsErledigt(e.status)).length,
 		geplant: einheiten.length,
 		ersetzt: einheiten.filter((e) => e.status === STATUS.ERSETZT).length,
@@ -73,23 +88,44 @@ export function levelAus(xp) {
 }
 
 // A week counts for the streak if at least 2 units (or all, if fewer are planned) were done or replaced
-export function wocheZaehlt(woche) {
+// Does the proposed compulsory rule apply to this week? (only with the explicit marker)
+export function pflichtRegelGilt(woche, regel = SERIENREGEL_VORSCHLAG) {
+	return Boolean(regel && woche?.mitKennzeichen);
+}
+
+// marked week without compulsory units (game week): neither counts nor breaks the streak
+function neutral(woche, regel) {
+	return pflichtRegelGilt(woche, regel) && woche.pflichtGeplant === 0;
+}
+
+export function wocheZaehlt(woche, regel = SERIENREGEL_VORSCHLAG) {
+	if (pflichtRegelGilt(woche, regel)) {
+		return woche.pflichtGeplant > 0 && woche.pflichtErfuellt >= woche.pflichtGeplant;
+	}
+	// previous rule (old plans and stored history): at least 2 done, or all if fewer are planned
 	return woche.geplant > 0 && woche.erledigt >= Math.min(2, woche.geplant);
 }
 
 // Weekly streak. A pause week (injured/ill) neither counts nor breaks the streak.
 // The current week is still running: it can add to the streak, but never breaks it.
-export function wochenSerie(verlauf, aktuell) {
+export function wochenSerie(verlauf, aktuell, regel = SERIENREGEL_VORSCHLAG) {
 	let serie = 0;
 	let beste = 0;
 	for (const woche of verlauf ?? []) {
-		if (woche.pause) continue;
-		serie = wocheZaehlt(woche) ? serie + 1 : 0;
+		if (woche.pause || neutral(woche, regel)) continue;
+		serie = wocheZaehlt(woche, regel) ? serie + 1 : 0;
 		beste = Math.max(beste, serie);
 	}
-	const aktuellZaehlt = wocheZaehlt(aktuell);
+	const aktuellZaehlt = wocheZaehlt(aktuell, regel);
 	const wochen = serie + (aktuellZaehlt ? 1 : 0);
-	return { wochen, beste: Math.max(beste, wochen), aktuellZaehlt, pause: aktuell.pause };
+	return {
+		wochen,
+		beste: Math.max(beste, wochen),
+		aktuellZaehlt,
+		pause: aktuell.pause,
+		// for the text: which rule applies to the current week
+		pflichtRegel: pflichtRegelGilt(aktuell, regel)
+	};
 }
 
 export const ABZEICHEN = [
