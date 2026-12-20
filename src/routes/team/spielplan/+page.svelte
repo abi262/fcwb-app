@@ -25,8 +25,8 @@
 			{#if data.aktuelleWoche}
 				Heute ist <strong>Trainingswoche {data.aktuelleWoche}</strong> der Rückrunde.
 			{:else}
-				Die Rückrunde hat noch nicht begonnen. Teamtraining voraussichtlich ab
-				{wochentagVon(data.trainingsstart)}, {datumKurz(data.trainingsstart)} (noch nicht bestätigt).
+				Die Rückrunde hat noch nicht begonnen. Erstes Teamtraining am
+				{wochentagVon(data.trainingsstart)}, {datumKurz(data.trainingsstart)}.
 			{/if}
 		</p>
 		{#if naechstes}

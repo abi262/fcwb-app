@@ -30,6 +30,12 @@
 				<a class="karte zeile" href={`/trainer/woche/${w.nr}`}>
 					<span class="label-klein">Woche {w.nr} · {w.titel}</span>
 					<span class="titel">{w.schwerpunkt}</span>
+					{#each w.spiele as spiel (spiel)}
+						<span class="spiel">{spiel}</span>
+					{/each}
+					{#if w.spielwoche}
+						<span class="leise">Spielwoche: Einheiten noch mit dem Trainer abstimmen.</span>
+					{/if}
 					<span class="status status-{w.status}">{w.statusLabel}</span>
 				</a>
 			</li>
@@ -67,6 +73,13 @@
 	.titel {
 		font-weight: 700;
 		color: var(--akzent-text);
+	}
+	.spiel {
+		font-size: var(--schrift-klein);
+		font-weight: 600;
+	}
+	.spiel::before {
+		content: '⚽ ';
 	}
 	.status {
 		align-self: flex-start;

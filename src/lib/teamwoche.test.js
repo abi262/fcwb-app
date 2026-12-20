@@ -7,9 +7,24 @@ import {
 	teamwocheStatus,
 	teamwocheZuWerten,
 	teamwocheZumBearbeiten,
+	spieleDerWoche,
 	teamwochenUebersicht,
 	vorlage
 } from './teamwoche.js';
+
+describe('games in the team weeks (season start 18.01.2027)', () => {
+	it('shows the training game in week 5 and league games in weeks 11 and 12', () => {
+		expect(spieleDerWoche(5)).toEqual({
+			spiele: ['Trainingsspiel: Sonntag, 21.02.2027, 16:30 Uhr, gegen FC Amriswil 3b'],
+			spielwoche: false
+		});
+		expect(spieleDerWoche(11).spiele[0]).toContain('Meisterschaft: Samstag, 03.04.2027');
+		expect(spieleDerWoche(11).spielwoche).toBe(true);
+		expect(spieleDerWoche(12).spielwoche).toBe(true);
+		expect(spieleDerWoche(1)).toEqual({ spiele: [], spielwoche: false });
+		expect(teamwochenUebersicht({})[10].spielwoche).toBe(true);
+	});
+});
 
 const formular = (werte) => new Map(Object.entries(werte));
 const gueltig = {

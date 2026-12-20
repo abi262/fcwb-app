@@ -37,6 +37,14 @@
 		</p>
 		<p class="ohne-abstand">Stand: <strong>{data.statusLabel}</strong></p>
 		<p class="leise ohne-abstand">Beobachtung: {data.vorlage.beobachtung}</p>
+		{#each data.spiele as spiel (spiel)}
+			<p class="ohne-abstand"><strong>Spiel in dieser Woche:</strong> {spiel}</p>
+		{/each}
+		{#if data.spielwoche}
+			<p class="leise ohne-abstand">
+				Spielwoche: Die Einheiten aus dem Saisonplan sind noch nicht auf das Spiel abgestimmt.
+			</p>
+		{/if}
 	</section>
 
 	<form

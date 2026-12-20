@@ -3,6 +3,7 @@
 // Template: the 12 team weeks of Paket 06 (data/teamwochen.json, 4-3-3 with possession and pressing),
 // a proposal the trainer adapts; the official match schedule only informs (see spielplan.js).
 import vorlagen from '../../data/teamwochen.json' with { type: 'json' };
+import { datumKurz, spieleInWoche } from '#lib/spielplan.js';
 
 export const SYSTEM = vorlagen.system;
 export const TEAM_WOCHEN = vorlagen.wochen.length;
@@ -129,6 +130,19 @@ export function freigegebeneTeamwoche(team, nr) {
 	return freigabe ? { nr, ...freigabe } : null;
 }
 
+/** Games of the OFV schedule in this team week, as short text for the trainer (only informs).
+ *  With the season start 18.01.2027: week 5 training game, weeks 11 and 12 league games.
+ *  spielwoche: a league game falls in this week; the trainer still checks the units for it. */
+export function spieleDerWoche(nr) {
+	const spiele = spieleInWoche(nr).map(
+		(s) =>
+			`${s.wettbewerb}: ${s.wochentag}, ${datumKurz(s.datum)}, ${s.zeit} Uhr, ` +
+			`${s.ort === 'Heim' ? 'gegen' : 'bei'} ${s.gegner}`
+	);
+	const spielwoche = spieleInWoche(nr).some((s) => s.wettbewerb === 'Meisterschaft');
+	return { spiele, spielwoche };
+}
+
 /** Overview of all 12 weeks for the trainer */
 export function teamwochenUebersicht(team) {
 	return Array.from({ length: TEAM_WOCHEN }, (_, i) => {
@@ -139,7 +153,8 @@ export function teamwochenUebersicht(team) {
 			titel: vorlage(nr).titel,
 			schwerpunkt: teamwocheZumBearbeiten(team, nr).schwerpunkt,
 			status,
-			statusLabel: TEAMWOCHE_STATUS_LABEL[status]
+			statusLabel: TEAMWOCHE_STATUS_LABEL[status],
+			...spieleDerWoche(nr)
 		};
 	});
 }

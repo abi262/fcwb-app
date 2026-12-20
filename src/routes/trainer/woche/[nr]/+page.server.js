@@ -5,6 +5,7 @@ import {
 	SYSTEM,
 	TEAMWOCHE_STATUS_LABEL,
 	pruefeTeamwoche,
+	spieleDerWoche,
 	teamWochenNr,
 	teamwocheStatus,
 	teamwocheZuWerten,
@@ -28,6 +29,7 @@ export async function load({ params }) {
 		nr,
 		system: SYSTEM,
 		vorlage: vorlage(nr),
+		...spieleDerWoche(nr),
 		status,
 		statusLabel: TEAMWOCHE_STATUS_LABEL[status],
 		werte: teamwocheZuWerten(teamwocheZumBearbeiten(team, nr))

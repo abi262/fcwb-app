@@ -27,8 +27,11 @@ export const TABELLE = {
 	tore: '15:18'
 };
 
-// Provisional start of the team training (Tuesday). Still to be confirmed by the trainer.
-export const TRAININGSSTART = '2027-01-12';
+// Season start confirmed by the trainer (Aaron update, 20.12.2026): week 1 starts on Monday 18 January
+// 2027, the first team training is on Tuesday 19 January (Tuesday and Thursday, 90 minutes each).
+// So the training game on 21 February falls in week 5 and the first league game on 3 April in week 11.
+export const SAISONSTART = '2027-01-18';
+export const TRAININGSSTART = '2027-01-19';
 
 // Stable ids = OFV game numbers
 export const SPIELE = [
@@ -130,6 +133,13 @@ export function datumKurz(iso) {
 /** Training week of a date, counted from the week of the training start (1 = first week, < 1 = before) */
 export function spielWoche(iso, start = TRAININGSSTART) {
 	return planWochenNr(montagVon(start), iso);
+}
+
+/** Games in training week nr (for the team weeks: week 5 training game, weeks 11 and 12 league) */
+export function spieleInWoche(nr, start = TRAININGSSTART, spiele = SPIELE) {
+	return spiele
+		.filter((s) => spielWoche(s.datum, start) === nr)
+		.map((s) => ({ ...s, wochentag: wochentagVon(s.datum) }));
 }
 
 /** Next game on or after today, or null after the last game */
