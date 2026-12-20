@@ -30,6 +30,13 @@ vite.config.ts.timestamp-*
 *-log.txt
 # except the cleaned test evidence of Paket 08.5 (no secrets, no local paths), linked in the docs
 !docs/tests-paket-08-5/**/*.log
+# and of ARDOR XI (cleaned before committing)
+!docs/tests-ardor-xi/**/*.log
+
+# ARDOR XI: personal character images, the ARDOR logo and the season map stay on this computer only
+# (decision of the project owner, 21.12.2026: no publication without a confirmed release).
+# The app falls back to SVG/CSS when a file is missing.
+/static/lokal/
 
 # Exercise clips and posters: local only until the trainer released them and their publication
 # in this public repository is cleared (decision E3, README 4.1.7)
