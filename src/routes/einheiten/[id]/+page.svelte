@@ -73,6 +73,27 @@
 		{/if}
 	</section>
 
+	{#if data.clips.length > 0}
+		<!-- Paket 08: released clips open directly from the unit; text stays the default -->
+		<section class="karte clips" aria-labelledby="clips-titel">
+			<h2 id="clips-titel">So sieht die Bewegung aus</h2>
+			{#each data.clips as clip (clip.id)}
+				<figure>
+					<!-- svelte-ignore a11y_media_has_caption -->
+					<video
+						src={clip.video.src}
+						poster={clip.video.poster}
+						controls
+						preload="none"
+						playsinline
+						aria-label={`Clip: ${clip.titel}`}
+					></video>
+					<figcaption><strong>{clip.titel}</strong> · {clip.kurztext}</figcaption>
+				</figure>
+			{/each}
+		</section>
+	{/if}
+
 	{#if einheit.hinweis}
 		<aside class="hinweis" aria-label="Hinweis des Trainers">
 			<p class="label-klein">
@@ -179,6 +200,27 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+	.clips {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.clips h2,
+	figure {
+		margin: 0;
+	}
+	video {
+		display: block;
+		width: 100%;
+		max-height: 60vh;
+		border-radius: var(--radius);
+		background: #000;
+	}
+	figcaption {
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: var(--text-leise);
 	}
 	.timer-link {
 		margin-top: 0.75rem;

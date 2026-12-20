@@ -6,6 +6,7 @@
 	let { data } = $props();
 
 	const BEREICHE = [
+		{ href: '/team', titel: 'Team', text: '4-3-3, Schwerpunkt der Woche und deine Rolle' },
 		{ href: '/kabine', titel: 'Kabine', text: 'Saisonpunkte, Trikots und dein Wochenabschluss' },
 		{
 			href: '/team/spielplan',

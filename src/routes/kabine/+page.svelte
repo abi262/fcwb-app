@@ -53,8 +53,12 @@
 			</div>
 			<p class="leise ohne-abstand">
 				{#if data.naechster}
-					Noch {data.naechster.fehlen} Punkte bis {data.naechster.rang.id} «{data.naechster.rang
-						.name}».
+					<!-- Paket 08: e.g. «160 von 200 Punkten bis Mondwächter» -->
+					<strong class="bis">
+						{data.punkte} von {data.naechster.rang.ab} Punkten bis {data.naechster.rang.name}
+					</strong>
+					<br />Noch {data.naechster.fehlen} Punkte bis {data.naechster.rang.id} «{data.naechster
+						.rang.name}».
 				{:else}
 					Höchste Stufe erreicht.
 				{/if}
@@ -144,6 +148,9 @@
 		display: block;
 		height: 100%;
 		background: var(--blau);
+	}
+	.bis {
+		color: var(--akzent-text);
 	}
 	.neu {
 		border-color: var(--gelb);

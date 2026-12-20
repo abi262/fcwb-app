@@ -82,6 +82,28 @@
 						</span>
 						<span class="leise">{s.erledigt} von {s.total} Einheiten erledigt</span>
 					</a>
+					<!-- Paket 08: progress of the last 4 weeks; private notes stay private -->
+					<table class="verlauf-tabelle">
+						<caption class="sr-only">Verlauf {s.name}, letzte 4 Wochen</caption>
+						<thead>
+							<tr>
+								<th scope="col">Woche</th>
+								<th scope="col">Status</th>
+								<th scope="col">Einh.</th>
+								<th scope="col">Min.</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each s.wochen as w (w.nr)}
+								<tr class:aktuell={w.aktuell}>
+									<th scope="row">W{w.nr}</th>
+									<td>{w.status}</td>
+									<td>{w.einheiten}</td>
+									<td>{w.minuten}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
 				</li>
 			{/each}
 		</ul>
@@ -161,6 +183,26 @@
 	}
 	.plan {
 		font-weight: 600;
+	}
+	.verlauf-tabelle {
+		width: 100%;
+		margin-top: 0.35rem;
+		border-collapse: collapse;
+		font-size: var(--schrift-klein);
+		font-variant-numeric: tabular-nums;
+	}
+	.verlauf-tabelle th,
+	.verlauf-tabelle td {
+		padding: 0.3rem 0.4rem;
+		border-bottom: 1px solid var(--rand-leicht);
+		text-align: left;
+	}
+	.verlauf-tabelle thead th {
+		color: var(--text-leise);
+		font-weight: 600;
+	}
+	.verlauf-tabelle tr.aktuell {
+		background: var(--blau-hell);
 	}
 	.ohne-plan {
 		color: var(--text-leise);

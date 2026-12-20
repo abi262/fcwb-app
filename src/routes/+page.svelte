@@ -8,6 +8,7 @@
 	import Belohnung from '#lib/components/Belohnung.svelte';
 	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
 	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
+	import NaechsteAufgabe from '#lib/components/NaechsteAufgabe.svelte';
 	import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 
 	let { data, form } = $props();
@@ -36,6 +37,19 @@
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt ueberlappend">
+	<!-- Paket 08: the next task on the first screen; the confirmation message right below it -->
+	{#if data.naechste}
+		<NaechsteAufgabe
+			einheit={data.naechste}
+			position={data.position}
+			kabine={data.kabine}
+			heute={data.heute}
+		/>
+	{/if}
+	{#if data.meldung?.art === 'verschoben'}
+		<Meldung typ="erfolg" text={data.meldung.text} schliessenHref="/" />
+	{/if}
+
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
 		{#if pflicht.length > 0}
 			<Wochenstand erledigt={anzahlErledigt} total={pflicht.length} />
@@ -91,7 +105,7 @@
 	<!-- Message directly below the list (learning from the mockup tests, Übung 10, round 1) -->
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.meldung}
+	{:else if data.meldung && data.meldung.art !== 'verschoben'}
 		<Meldung
 			typ={data.meldung.typ}
 			text={data.meldung.text}
@@ -105,7 +119,12 @@
 	{/if}
 
 	{#if data.teamwoche}
-		<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
+		<TeamwocheKarte
+			woche={data.teamwoche}
+			trainer={data.team.trainer}
+			system={data.system}
+			teamLink
+		/>
 	{:else if data.teamwocheNr}
 		<p class="karte leise teamwoche-offen">
 			Teamwoche {data.teamwocheNr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.

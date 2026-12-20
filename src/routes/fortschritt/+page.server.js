@@ -2,6 +2,7 @@ import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { fortschritt } from '#lib/belohnung.js';
 import { pauseMeldung } from '#lib/meldungen.js';
+import { tagebuch } from '#lib/tagebuch.js';
 import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
 
 // Progress page: level, weekly streak, badges and the pause week (README 4.1.1)
@@ -17,6 +18,7 @@ export async function load({ url, cookies }) {
 	}
 	return {
 		...fortschritt(spieler, einheiten),
+		tagebuch: tagebuch(spieler, einheiten),
 		meldung: pauseMeldung(url, Boolean(spieler.pauseDieseWoche))
 	};
 }

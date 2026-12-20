@@ -3,16 +3,29 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 import { heute } from '#lib/server/heute.js';
 import { pruefeFeedback } from '#lib/validation.js';
+import {
+	CLIPS_ZUR_UEBUNG,
+	clipsFuer,
+	mitFreigaben,
+	vorhandeneDateien
+} from '#lib/uebungsvideos.js';
 
 // Detail page of a unit
-export async function load({ params, url }) {
+export async function load({ params, url, fetch }) {
 	const einheit = await db.getEinheit(params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
 	const team = await db.getTeam();
+	// released clips of this exercise (Paket 08), only looked up if the exercise has any
+	const liste = mitFreigaben(team?.videoFreigaben);
+	const clips =
+		einheit.uebungId && CLIPS_ZUR_UEBUNG[einheit.uebungId]
+			? clipsFuer(einheit.uebungId, await vorhandeneDateien(fetch, liste), liste)
+			: [];
 	return {
 		einheit,
+		clips,
 		trainer: team?.trainer ?? 'Trainer',
 		istHeute: einheit.wochentag === heute(),
 		// "Thanks" only if the feedback is really saved (the URL alone proves nothing)

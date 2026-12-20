@@ -1,7 +1,8 @@
 <script>
 	// Released team week as the players see it (README 4.1.9); also used for the trainer preview.
 	// The two team trainings (Tuesday, Thursday) are the trainer's; private units stay on top.
-	let { woche, trainer = 'Trainer', system, vorschau = false } = $props();
+	// teamLink: on the weekly overview a link to the team page (4-3-3 and own role, Paket 08)
+	let { woche, trainer = 'Trainer', system, vorschau = false, teamLink = false } = $props();
 </script>
 
 <section class="karte teamwoche" class:vorschau aria-labelledby="teamwoche-titel">
@@ -25,6 +26,9 @@
 			{#each woche.donnerstag as inhalt, i (i)}<li>{inhalt}</li>{/each}
 		</ul>
 	</details>
+	{#if teamLink}
+		<a class="team-link" href="/team">4-3-3 und deine Rolle ansehen →</a>
+	{/if}
 </section>
 
 <style>
@@ -50,6 +54,12 @@
 		font-weight: 600;
 		color: var(--akzent-text);
 		cursor: pointer;
+	}
+	.team-link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
 	}
 	h3 {
 		font-size: 1rem;

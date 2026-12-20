@@ -31,17 +31,18 @@ export const ERSATZ_ART_LABEL = {
 	andere: 'Etwas anderes'
 };
 
-// Short text of an own activity, e.g. "Gym, 60 Min." (free text for "andere")
-export function ersatzText(ersatz) {
+// Short text of an own activity, e.g. "Gym, 60 Min." (free text for "andere");
+// trenner ' · ' for the overview: "Privates Turnier · 35 Min."
+export function ersatzText(ersatz, trenner = ', ') {
 	if (!ersatz) return '';
 	const art =
 		ersatz.art === 'andere' && ersatz.artText ? ersatz.artText : ERSATZ_ART_LABEL[ersatz.art];
-	return `${art ?? 'Andere Aktivität'}, ${ersatz.dauer} Min.`;
+	return `${art ?? 'Andere Aktivität'}${trenner}${ersatz.dauer} Min.`;
 }
 
 // Feedback of the player on a completed unit
 export const BEWERTUNG_LABEL = {
-	'zu-leicht': 'Zu leicht',
+	'zu-leicht': 'Leicht',
 	passend: 'Passend',
 	'zu-schwer': 'Zu schwer'
 };

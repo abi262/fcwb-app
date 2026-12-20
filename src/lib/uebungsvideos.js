@@ -42,6 +42,34 @@ export function mitFreigaben(freigaben = {}) {
 	);
 }
 
+/**
+ * Clips that show a movement of a plan exercise (Paket 08: clips open directly from the unit).
+ * Assignment by content of the steps (Hüftheben, Aufstehen vom Stuhl, Liegestütz); the trainer
+ * should confirm it. Hand-made units without uebungId get no clip.
+ */
+export const CLIPS_ZUR_UEBUNG = {
+	'einbeinkraft-zuhause': ['stuhl-aufstehen', 'hueftbruecke'],
+	'torwart-rumpf-oberkoerper': ['wandliegestuetz']
+};
+
+/** Released clips with an existing file for one plan exercise (same rules as the library) */
+export function clipsFuer(uebungId, vorhanden, liste = UEBUNGEN) {
+	const ids = CLIPS_ZUR_UEBUNG[uebungId] ?? [];
+	return bibliothek(vorhanden, liste).filter((c) => ids.includes(c.id) && c.video);
+}
+
+/** Look up which released clip files exist (HEAD request, works locally and on Netlify) */
+export async function vorhandeneDateien(fetch, liste) {
+	const ergebnisse = await Promise.all(
+		zuPruefen(liste).map((pfad) =>
+			fetch(pfad, { method: 'HEAD' })
+				.then((r) => (r.ok ? pfad : null))
+				.catch(() => null)
+		)
+	);
+	return ergebnisse.filter(Boolean);
+}
+
 /** Is this id one of the clips in the list? (checked before saving a release) */
 export const istUebung = (id) => UEBUNGEN.some((u) => u.id === id);
 

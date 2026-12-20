@@ -1,6 +1,6 @@
 <script>
 	import StatusBadge from './StatusBadge.svelte';
-	import { STATUS, WOCHENTAG_LANG, hervorhebungLabel } from '#lib/status.js';
+	import { STATUS, WOCHENTAG_LANG, ersatzText, hervorhebungLabel } from '#lib/status.js';
 
 	// Clickable card of a unit in the weekly overview.
 	// The next open unit is highlighted in yellow: "Heute" if it is planned for today,
@@ -57,13 +57,18 @@
 			<StatusBadge status={einheit.status} pfeil />
 		</span>
 		<span class="details">
-			{#if istNaechste}
+			{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
+				<!-- Paket 08 / T2 in Runde 2: the own activity is visible in the overview -->
+				<strong class="ersatz">Ersetzt · {ersatzText(einheit.ersatz, ' · ')}</strong>
+			{:else if istNaechste}
 				<strong class="label">{hervorhebungLabel(einheit.wochentag, heute)}</strong>
 			{:else}
 				{tag}
 			{/if}
-			· {einheit.dauer} Min. · {einheit.ort}{#if einheit.freiwillig}
-				· <span class="freiwillig">freiwillig</span>{/if}
+			{#if !(einheit.status === STATUS.ERSETZT && einheit.ersatz)}
+				· {einheit.dauer} Min. · {einheit.ort}{#if einheit.freiwillig}
+					· <span class="freiwillig">freiwillig</span>{/if}
+			{/if}
 		</span>
 	</span>
 </a>
@@ -183,6 +188,9 @@
 	}
 	.label {
 		color: var(--text);
+	}
+	.ersatz {
+		color: var(--gruen);
 	}
 	.freiwillig {
 		color: var(--akzent-text);

@@ -44,6 +44,12 @@
 		jetztMs = nun;
 	}
 
+	// Step by step (Paket 08, like the clickable prototype): the current step is shown big, the
+	// guide time per step is the planned time divided evenly; moving on is up to the player
+	let schritt = $state(0);
+	let anzahlSchritte = $derived(einheit.schritte.length);
+	let richtSek = $derived(Math.round(geplantSek / Math.max(1, anzahlSchritte)));
+
 	// Minutes field: typed value, else the value after an error, else the planned duration
 	let eingabe = $state(null);
 	let minutenWert = $derived(eingabe ?? form?.werte?.minuten ?? String(einheit.dauer));
@@ -102,10 +108,35 @@
 		</div>
 	</section>
 
-	<section class="karte" aria-labelledby="schritte-titel">
-		<h2 id="schritte-titel">So gehst du vor</h2>
+	<section class="karte karte-akzent schritt-karte" aria-labelledby="schritte-titel">
+		<h2 id="schritte-titel" class="label-klein">
+			Schritt {schritt + 1} von {anzahlSchritte} · Richtwert {zeitText(richtSek)}
+		</h2>
+		<p class="schritt-text" aria-live="polite">{einheit.schritte[schritt]}</p>
+		<div class="schritt-knoepfe">
+			<button
+				type="button"
+				class="btn btn-sekundaer"
+				disabled={schritt === 0}
+				onclick={() => (schritt -= 1)}
+			>
+				Zurück
+			</button>
+			<button
+				type="button"
+				class="btn btn-sekundaer"
+				disabled={schritt >= anzahlSchritte - 1}
+				onclick={() => (schritt += 1)}
+			>
+				Nächster Schritt
+			</button>
+		</div>
 		<ol class="schritte">
-			{#each einheit.schritte as schritt, i (i)}<li>{schritt}</li>{/each}
+			{#each einheit.schritte as text, i (i)}
+				<li class:aktiv={i === schritt} aria-current={i === schritt ? 'step' : undefined}>
+					{text}
+				</li>
+			{/each}
 		</ol>
 	</section>
 
@@ -180,12 +211,38 @@
 		flex-direction: column;
 		gap: 0.6rem;
 	}
+	.schritt-karte {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.schritt-karte h2 {
+		margin: 0;
+	}
+	.schritt-text {
+		margin: 0;
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+	.schritt-knoepfe {
+		display: grid;
+		grid-template-columns: 1fr 2fr;
+		gap: 0.5rem;
+	}
+	.schritt-knoepfe .btn:disabled {
+		opacity: 0.5;
+	}
 	.schritte {
 		margin: 0;
 		padding-left: 1.4rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
+		color: var(--text-leise);
+	}
+	.schritte .aktiv {
+		color: var(--text);
+		font-weight: 700;
 	}
 	.eintragen {
 		display: flex;

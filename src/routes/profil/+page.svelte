@@ -23,6 +23,26 @@
 />
 
 <main class="inhalt">
+	{#if data.karte}
+		<a class="karte karte-akzent spielerkarte" href="/kabine">
+			<img src={data.karte.bild} alt="Trikot {data.karte.trikot}" width="96" height="96" />
+			<span class="infos">
+				<span class="label-klein">
+					{data.karte.position}{#if data.karte.typ}&nbsp;· {data.karte.typ}{/if}
+				</span>
+				<span class="name">{data.spieler.name}</span>
+				<span>Rang {data.karte.rang} · {data.karte.punkte} Saisonpunkte</span>
+				{#if data.karte.naechster}
+					<span class="leise">
+						{data.karte.punkte} von {data.karte.naechster.ab} Punkten bis {data.karte.naechster
+							.name}
+					</span>
+				{/if}
+				<span class="weiter">Zur Kabine →</span>
+			</span>
+		</a>
+	{/if}
+
 	<p class="einleitung">
 		{#if erstesMal}
 			Schön, dass du da bist! Beantworte 4 kurze Fragen und speichere dein Profil. Danach siehst du
@@ -53,5 +73,39 @@
 <style>
 	.einleitung {
 		margin: 0;
+	}
+	.spielerkarte {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		color: var(--text);
+		text-decoration: none;
+	}
+	.spielerkarte img {
+		flex: none;
+		width: 96px;
+		height: 96px;
+		object-fit: contain;
+		border-radius: var(--radius);
+		background: var(--blau-tief);
+	}
+	.infos {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		min-width: 0;
+	}
+	.name {
+		font: var(--titel-schrift);
+		font-size: 1.5rem;
+		text-transform: uppercase;
+		overflow-wrap: anywhere;
+	}
+	.weiter {
+		color: var(--akzent-text);
+		font-weight: 700;
+	}
+	.spielerkarte:hover .weiter {
+		text-decoration: underline;
 	}
 </style>
