@@ -38,6 +38,10 @@
 	level={data.level}
 	ziel={data.karte.ziel}
 	tag={data.tagLang}
+	figur={data.karte.figur}
+	kit={data.karte.kit}
+	aura={data.karte.aura}
+	effekte={data.karte.effekte}
 />
 
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
@@ -53,6 +57,10 @@
 			heute={data.heute}
 			woche={data.teamwocheNr}
 		/>
+		{#if data.zielHinweis}
+			<!-- Paket 13: a hint only, the plan stays the same (no extra unit) -->
+			<p class="ziel-hinweis">Passt zu deinem Ziel «{data.zielHinweis}».</p>
+		{/if}
 	{:else}
 		<TagesKarte lage={data.lage} trainer={data.team.trainer} />
 	{/if}
@@ -176,6 +184,21 @@
 
 	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
 
+	{#if data.erwachen}
+		<!-- Paket 14: quiet, dismissable invitation below the tasks; skipping it has no disadvantage -->
+		<section class="karte erwachen" aria-labelledby="erwachen-titel">
+			<p class="label-klein">ARDOR XI · Freiwillig</p>
+			<h2 id="erwachen-titel" class="klein-titel">Dein Erwachen</h2>
+			<p class="ohne-abstand">{data.erwachen.text}</p>
+			<div class="erwachen-aktionen">
+				<a class="btn btn-sekundaer" href="/erwachen">{data.erwachen.knopf}</a>
+				<form method="POST" action="?/erwachenAusblenden" {@attach sperreBeimSenden()}>
+					<button class="btn-link" type="submit">Nicht mehr anzeigen</button>
+				</form>
+			</div>
+		</section>
+	{/if}
+
 	{#if !data.spieler.karte}
 		<!-- Player card (README 4.1.11): optional, a quiet hint until it is saved -->
 		<a class="karte-hinweis" href="/profil/karte">Spielerkarte ergänzen (freiwillig, 2 Min.)</a>
@@ -190,6 +213,33 @@
 </main>
 
 <style>
+	.ziel-hinweis {
+		margin: calc(-1 * var(--abstand-2)) 0 var(--abstand-3);
+		color: var(--akzent-text);
+		font-size: var(--schrift-klein);
+		font-weight: 600;
+	}
+	.erwachen {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.erwachen-aktionen {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+	}
+	.btn-link {
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--akzent-text);
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
 	.karten-liste {
 		list-style: none;
 		margin: 0;

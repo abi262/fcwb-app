@@ -25,6 +25,7 @@ import {
 	aktuellesSpielId,
 	ankuendigungFuer,
 	kaderEintrag,
+	kaderKarte,
 	rueckmeldungenFuer,
 	spielTermin,
 	trainingTermin
@@ -150,7 +151,10 @@ export async function load({ cookies, url, locals }) {
 			: null,
 		ankuendigungen: ankuendigungen.map((a) => ankuendigungFuer(a, spieler._id)),
 		reaktionen: REAKTIONEN,
-		kader: alleSpieler.map((s) => kaderEintrag(s, POSITION_LABEL)),
+		kader: alleSpieler.map((s) => ({
+			...kaderEintrag(s, POSITION_LABEL),
+			karte: kaderKarte(s, POSITION_LABEL)
+		})),
 		statistik: {
 			spiele: stats.spiele,
 			team: stats.team,

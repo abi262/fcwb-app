@@ -14,6 +14,11 @@ import { OVR_VORSCHLAG, ovrSimulation } from '#lib/ovr.js';
 import { missionFuer } from '#lib/mission.js';
 import { SPIELERTYP } from '#lib/spielerkarte.js';
 import { aufgebotFuer } from '#lib/server/team.js';
+import { auraFuer, charakterInfo, effekteFuer } from '#lib/ardor.js';
+import { figurFuer } from '#lib/aussehen.js';
+import { einladung } from '#lib/erwachen.js';
+import { passtZuZiel } from '#lib/entwicklung.js';
+import { uebungenNachId } from '#lib/server/ardorKarte.js';
 
 // Weekly overview (start page of the selected player)
 export async function load({ url, cookies }) {
@@ -68,13 +73,29 @@ export async function load({ url, cookies }) {
 	};
 	const lage = tageslage(tagesInfo);
 	const k = kabine(spieler, einheiten);
+	// ARDOR XI Pakete 13–15: character, kit and aura on the card; a goal hint only from goals the player
+	// saved (no extra unit, no extra load); the Erwachen invitation until done or dismissed
+	const c = charakterInfo(spieler);
+	const aura = auraFuer(spieler);
+	const ziele = spieler.ardor?.ziele ?? null;
+	const zielHinweis =
+		naechste && ziele ? (passtZuZiel(naechste, ziele, await uebungenNachId())?.name ?? null) : null;
 
 	return {
 		lage,
 		streifen: wochenStreifen(tagesInfo),
 		tagLang: WOCHENTAG_LANG[heute] ?? '',
 		karte: {
-			titel: SPIELERTYP[spieler.karte?.typ]?.name ?? POSITION_LABEL[spieler.profil?.position] ?? '',
+			// character title from «Das Erwachen»; before it the training style (W3) or the position
+			titel:
+				c.haupt?.titel ??
+				SPIELERTYP[spieler.karte?.typ]?.name ??
+				POSITION_LABEL[spieler.profil?.position] ??
+				'',
+			figur: figurFuer(spieler),
+			kit: k.ausgeruestet.id,
+			aura: { haupt: aura.farbe, neben: aura.akzent },
+			effekte: effekteFuer(spieler),
 			ovr: OVR_VORSCHLAG ? ovrSimulation(spieler, einheiten) : null,
 			rang: { id: k.rang.id, name: k.rang.name },
 			// private goal: the focus of the player (own card only, never shown to the team)
@@ -99,6 +120,8 @@ export async function load({ url, cookies }) {
 		naechste: naechste ?? null,
 		position: POSITION_LABEL[spieler.profil?.position] ?? '',
 		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(k),
+		zielHinweis,
+		erwachen: spieler.ardor?.erwachen?.einladungAus ? null : einladung(spieler),
 		plan,
 		level,
 		serie,
@@ -109,6 +132,14 @@ export async function load({ url, cookies }) {
 }
 
 export const actions = {
+	// Paket 14: hide the Erwachen invitation on «Heute» (it stays reachable in the profile, no disadvantage)
+	erwachenAusblenden: async ({ cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		if (!(await db.setzeArdor(spieler._id, { 'erwachen.einladungAus': true }))) {
+			return fail(500, { fehler: 'Das hat nicht geklappt. Bitte versuche es nochmals.' });
+		}
+		redirect(303, '/');
+	},
 	// ARDOR XI (A3): tick of the voluntary extra mission (private, 0 XP, 0 season points)
 	mission: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);

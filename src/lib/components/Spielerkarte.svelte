@@ -6,6 +6,7 @@
 	// Kept low on purpose: the next task below must stay on the first screen (P085-01).
 	import { onMount } from 'svelte';
 	import { rahmenFarbe } from '#lib/ovr.js';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
 	let {
 		name,
@@ -15,7 +16,12 @@
 		level,
 		ziel = '',
 		tag = '',
-		trainerHref = '/trainer'
+		trainerHref = '/trainer',
+		// Pakete 13–15: drawn figure in the worn kit with the aura (fallback when no local picture exists)
+		figur = null,
+		kit = 'E',
+		aura = null,
+		effekte = 1
 	} = $props();
 
 	let bild = $state(null);
@@ -28,7 +34,11 @@
 	let xpProzent = $derived(level?.naechstes ? level.prozent : 100);
 </script>
 
-<header class="spielerkarte" style:--rahmen={rahmenFarbe(rang?.id)}>
+<header
+	class="spielerkarte"
+	style:--rahmen={rahmenFarbe(rang?.id)}
+	style:--aura={aura?.haupt ?? 'rgb(66 235 255)'}
+>
 	<div class="aura" aria-hidden="true"></div>
 	<div class="oben">
 		<p class="marke">
@@ -68,6 +78,8 @@
 					height="120"
 					onerror={() => (bildFehlt = true)}
 				/>
+			{:else if figur}
+				<CharakterFigur {figur} {kit} {aura} {effekte} ansicht="portrait" />
 			{:else}
 				<svg viewBox="0 0 60 60" class="kristallfigur" focusable="false">
 					<path d="M30 4l14 20-14 32-14-32z" />
@@ -115,7 +127,11 @@
 		position: absolute;
 		inset: auto -30% -60% 30%;
 		height: 120%;
-		background: radial-gradient(circle, rgb(66 235 255 / 0.12), transparent 60%);
+		background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--aura) 14%, transparent),
+			transparent 60%
+		);
 		pointer-events: none;
 	}
 	@media (prefers-reduced-motion: no-preference) {

@@ -8,6 +8,7 @@
 	import { SPOTS } from '#lib/aufstellung.js';
 	import { datumKurz, wochentagVon } from '#lib/spielplan.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
 	let { data, form } = $props();
 
@@ -117,6 +118,9 @@
 			{/if}
 			{#each data.ankuendigungen as a (a._id)}
 				<article class="ankuendigung">
+					{#if a.art === 'aufstieg'}
+						<p class="label-klein ohne-abstand">Aufstieg · vom Spieler selbst geteilt</p>
+					{/if}
 					<p class="ohne-abstand">{a.text}</p>
 					<form method="POST" action="?/reagieren" class="reaktionen" {@attach sperreBeimSenden()}>
 						<input type="hidden" name="id" value={a._id} />
@@ -302,11 +306,29 @@
 		<section class="karte" aria-labelledby="kader-titel">
 			<h2 id="kader-titel" class="klein">Kader · {data.kader.length} Spieler</h2>
 			<p class="leise ohne-abstand">
-				Nur Name und Position. Ziele, Rückblicke und Gesundheit bleiben privat.
+				Name und Figur, dazu nur, was jeder selbst freigibt. Ziele, Rückblicke und Gesundheit
+				bleiben privat.
 			</p>
 			<ul class="liste kader">
 				{#each data.kader as k (k._id)}
-					<li><strong>{k.name}</strong> <span class="leise">· {k.positionLabel}</span></li>
+					<li class="kader-eintrag">
+						<span class="kader-figur">
+							<CharakterFigur
+								figur={k.karte.figur}
+								kit={k.karte.trikot}
+								aura={k.karte.aura}
+								effekte={0}
+								ansicht="portrait"
+							/>
+						</span>
+						<span class="kader-text">
+							<strong>{k.karte.name}</strong>
+							{#if k.karte.position}<span class="leise">{k.karte.position}</span>{/if}
+							{#each ['titel', 'rang', 'faehigkeit', 'leitspruch'] as feld (feld)}
+								{#if k.karte[feld]}<span class="kader-feld">{k.karte[feld]}</span>{/if}
+							{/each}
+						</span>
+					</li>
 				{/each}
 			</ul>
 		</section>
@@ -669,5 +691,28 @@
 		background: var(--weiss);
 		color: var(--text);
 		font: inherit;
+	}
+	/* Paket 13: roster card with the released fields of each player */
+	.kader-eintrag {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.kader-figur {
+		flex: none;
+		width: 48px;
+		height: 48px;
+		overflow: hidden;
+		border-radius: 50%;
+		background: #0e203b;
+	}
+	.kader-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.kader-feld {
+		font-size: var(--schrift-klein);
+		color: var(--akzent-text);
 	}
 </style>
