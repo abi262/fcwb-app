@@ -71,7 +71,9 @@
 
 <div
 	class="figur"
-	class:portrait={ansicht === 'portrait'}
+	style:--px={(((f.nr - 1) % 4) * 100) / 3 + '%'}
+	style:--py={f.nr > 4 ? '100%' : '0%'}
+	class:portrait={ansicht === 'portrait' && !silhouette && !sprite && !!figurVon(figur)}
 	class:effekt-aus={effekte === 0}
 	class:episch={effekte === 2}
 	style:--auge={augen}
@@ -100,7 +102,9 @@
 					<stop offset="1" stop-color="#ff9d2e" stop-opacity="0.05" />
 				</linearGradient>
 				<clipPath id="{uid}-trikot">
-					<path d="M70 100 Q100 92 130 100 L134 200 L66 200Z" />
+					<path
+						d="M67 100 Q100 88 133 100 L138 135 129 165 133 198 114 203 68 198 71 168 62 135Z"
+					/>
 					<path d="M70 100 L44 118 L52 150 L68 142Z" />
 					<path d="M130 100 L156 118 L148 150 L132 142Z" />
 				</clipPath>
@@ -146,6 +150,13 @@
 			{/if}
 
 			<g filter={silhouette ? `url(#${uid}-sil)` : undefined}>
+				{#if mitFluegeln && !silhouette}
+					<g stroke="#ffea98" fill="none">
+						<ellipse cx="100" cy="20" rx="33" ry="7" stroke-width="2.5" /><path
+							d="M100 2 108 17 100 32 92 17Z"
+							fill="white"
+						/>
+					</g>{/if}
 				<!-- energy wings of the divine kit (SSS) -->
 				{#if mitFluegeln}
 					<g class="fluegel" stroke="#ffdf83" stroke-width="1.2" fill="url(#{uid}-fluegel)">
@@ -158,32 +169,67 @@
 					</g>
 				{/if}
 
-				<!-- legs, socks, boots -->
-				<path d="M84 238 h14 v62 h-14z M102 238 h14 v62 h-14z" fill={f.hautFarbe} />
-				<path d="M83 296 h16 v40 h-16z M101 296 h16 v40 h-16z" fill={k.stutzen} />
-				<path d="M83 304 h16 v4 h-16z M101 304 h16 v4 h-16z" fill={k.rand} opacity="0.9" />
-				<path
-					d="M80 334 h20 q4 0 4 6 v6 h-26 q-2 -10 2 -12z M100 334 h20 q4 2 2 12 h-26 v-6 q0 -6 4 -6z"
-					fill="#0b1020"
-				/>
-				<path d="M80 344 h22 M100 344 h22" stroke={k.rand} stroke-width="1.5" />
-
+				<!-- Mirrored legs with shin highlights, cleats and separate cuffs. -->
+				{#each [false, true] as flip (flip)}
+					<g transform={flip ? 'translate(200 0) scale(-1 1)' : undefined}>
+						<path d="M66 227 95 233 86 272 84 285 63 282 65 269Z" fill={f.hautFarbe} />
+						<path
+							d="M93 237 84 270 78 278 76 263 67 253 76 256 75 240Z"
+							fill="#07132c"
+							opacity=".32"
+						/>
+						<path
+							d="M64 275 86 277Q86 292 77 309L73 333 57 331Z"
+							fill={k.stutzen}
+							stroke={k.rand}
+							stroke-opacity=".52"
+							stroke-width="1.25"
+						/>
+						<path d="M64 280 85 282M63 285 84 287" stroke={k.rand} stroke-width="2" />
+						<path d="M78 290 83 289 73 331 66 331Z" fill="#08112e" opacity=".38" />
+						<path
+							d="M57 325 66 330 75 326 77 342 44 347 34 345Q33 340 45 337Z"
+							fill="#071122"
+							stroke={k.rand}
+							stroke-width="1.4"
+						/>
+						<path
+							d="M49 341 63 334 57 341 71 336M44 347v3m23-6v3"
+							stroke={k.rand}
+							stroke-width="2"
+							fill="none"
+						/>
+					</g>
+				{/each}
 				<!-- shorts -->
-				<path d="M68 196 L132 196 L136 244 L104 246 L100 228 L96 246 L64 244Z" fill={k.hose} />
+				<path d="M68 196H132L145 243 106 251 100 226 94 251 55 243Z" fill={k.hose} />
 				<path d="M68 196 L132 196 L132.6 203 L67.4 203Z" fill={k.rand} opacity="0.5" />
 
-				<!-- left arm (viewer's left) -->
-				<path d="M46 146 L62 146 L60 200 Q55 212 48 206 Z" fill={f.hautFarbe} />
+				<path d="M66 203 56 242 61 243 71 204M134 203 144 242 139 243 129 204" fill={k.rand} /><path
+					d="M70 211 97 226 91 243 86 227M130 211 103 226 109 243 114 227"
+					fill="#020719"
+					opacity=".4"
+				/>
+				<path
+					d="M51 139 66 143 59 165 57 180 48 201 49 211 42 220 33 215 34 202 40 193 42 168Z"
+					fill={f.hautFarbe}
+				/>
 				<!-- right arm, raised in the victory pose -->
 				<g transform={pose === 'sieg' ? 'rotate(-150 140 112)' : undefined}>
-					<path d="M138 146 L154 146 L152 206 Q145 212 140 200 Z" fill={f.hautFarbe} />
+					<path
+						d="M149 139 134 143 141 165 143 180 152 201 151 211 158 220 167 215 166 202 160 193 158 168Z"
+						fill={f.hautFarbe}
+					/>
 					<path d="M130 100 L156 118 L148 150 L132 142Z" fill="url(#{uid}-stoff)" />
 				</g>
 
 				<!-- neck and shirt -->
 				<path d="M91 78 h18 v24 h-18z" fill={f.hautFarbe} />
 				<path d="M91 92 h18 v6 h-18z" fill="#000" opacity="0.12" />
-				<path d="M70 100 Q100 92 130 100 L134 200 L66 200Z" fill="url(#{uid}-stoff)" />
+				<path
+					d="M67 100 Q100 88 133 100 L138 135 129 165 133 198 114 203 68 198 71 168 62 135Z"
+					fill="url(#{uid}-stoff)"
+				/>
 				<path d="M70 100 L44 118 L52 150 L68 142Z" fill="url(#{uid}-stoff)" />
 
 				<!-- kit pattern, clipped to the shirt -->
@@ -246,6 +292,23 @@
 					{/if}
 				</g>
 
+				<g clip-path="url(#{uid}-trikot)">
+					<path
+						d="M56 107 76 132 72 161 95 187 76 178 87 202 60 198ZM144 107 126 134 128 162 106 180 126 172 115 203 139 199Z"
+						fill="#02081a"
+						opacity=".32"
+					/>
+					<path
+						d="M48 119 70 103 92 113 72 109 67 121ZM152 119 130 103 108 113 128 109 133 121Z"
+						fill="#efffff"
+						opacity=".38"
+					/>
+					<path
+						d="M44 134 67 128M44 139 67 133M156 134 133 128M156 139 133 133"
+						stroke={k.rand}
+						stroke-width="2.2"
+					/>
+				</g>
 				<!-- collar and crest (FCWB shield, simple) -->
 				<path d="M86 96 L100 113 L114 96" stroke={k.kragen} stroke-width="5" fill="none" />
 				<g transform="translate(110 114)">
@@ -259,87 +322,89 @@
 				</g>
 
 				<!-- head -->
-				{#if f.frisur === 'lang' || f.frisur === 'zoepfe'}
+				<g transform={ansicht === 'ganz' ? 'translate(20 15) scale(.8)' : undefined}>
+					{#if f.frisur === 'lang' || f.frisur === 'zoepfe'}
+						<path
+							d={f.frisur === 'lang'
+								? 'M78 60 Q72 90 80 104 L120 104 Q128 90 122 60Z'
+								: 'M76 62 Q72 84 74 120 h7 Q80 90 82 66Z M124 62 Q128 84 126 120 h-7 Q120 90 118 66Z'}
+							fill={f.haar}
+						/>
+					{/if}
+					<ellipse cx="79" cy="64" rx="4" ry="6" fill={f.hautFarbe} />
+					<ellipse cx="121" cy="64" rx="4" ry="6" fill={f.hautFarbe} />
 					<path
-						d={f.frisur === 'lang'
-							? 'M78 60 Q72 90 80 104 L120 104 Q128 90 122 60Z'
-							: 'M76 62 Q72 84 74 120 h7 Q80 90 82 66Z M124 62 Q128 84 126 120 h-7 Q120 90 118 66Z'}
-						fill={f.haar}
+						d="M79 52 Q79 32 100 32 Q121 32 121 52 L120 72 Q116 88 100 92 Q84 88 80 72Z"
+						fill={f.hautFarbe}
 					/>
-				{/if}
-				<ellipse cx="79" cy="64" rx="4" ry="6" fill={f.hautFarbe} />
-				<ellipse cx="121" cy="64" rx="4" ry="6" fill={f.hautFarbe} />
-				<path
-					d="M79 52 Q79 32 100 32 Q121 32 121 52 L120 72 Q116 88 100 92 Q84 88 80 72Z"
-					fill={f.hautFarbe}
-				/>
-				{#if f.bart}
+					{#if f.bart}
+						<path
+							d="M81 70 Q84 90 100 92 Q116 90 119 70 Q114 84 100 86 Q86 84 81 70Z"
+							fill={f.haar}
+							opacity="0.85"
+						/>
+					{/if}
+					<path d="M80 48 105 53 96 59 99 75 92 81 100 90 84 81Z" fill="#100926" opacity=".19" />
+					{#each [false, true] as flip (flip)}
+						<g transform={flip ? 'translate(200 0) scale(-1 1)' : undefined}>
+							<path d="M84 60 97 64 95 68 88 67Z" fill="#fff" />
+							<path d="M85 61 97 64" stroke="#080f23" stroke-width="1.7" />
+							<path d="M83 55 98 61 95 57 86 53Z" fill={f.haar} />
+							<circle cx="92" cy="65" r="2.5" fill={augen} /><circle
+								cx="92"
+								cy="65"
+								r="1.6"
+							/><circle cx="93" cy="64" r=".65" fill="white" />
+						</g>
+					{/each}
 					<path
-						d="M81 70 Q84 90 100 92 Q116 90 119 70 Q114 84 100 86 Q86 84 81 70Z"
-						fill={f.haar}
-						opacity="0.85"
-					/>
-				{/if}
-				<!-- eyes: anime style, iris in the aura colour -->
-				<g>
-					<path d="M86 64 Q91 58 96 63 Q95 70 91 70 Q87 70 86 64Z" fill="#ffffff" />
-					<path d="M104 63 Q109 58 114 64 Q113 70 109 70 Q105 70 104 63Z" fill="#ffffff" />
-					<circle cx="91.4" cy="65" r="3.6" fill={augen} />
-					<circle cx="108.6" cy="65" r="3.6" fill={augen} />
-					<circle cx="91.4" cy="65.4" r="1.8" fill="#0b1020" />
-					<circle cx="108.6" cy="65.4" r="1.8" fill="#0b1020" />
-					<circle cx="92.6" cy="63.6" r="1" fill="#ffffff" />
-					<circle cx="109.8" cy="63.6" r="1" fill="#ffffff" />
-					<path
-						d="M85 62.5 Q91 57 97 62 M103 62 Q109 57 115 62.5"
-						stroke="#0b1020"
-						stroke-width="1.6"
+						d="M100 67 97 74 101 75 M94 81 106 80"
 						fill="none"
+						stroke="#321f28"
+						stroke-width="1.35"
 					/>
-					<path
-						d="M85 55 Q91 52 96 54.5 M104 54.5 Q109 52 115 55"
-						stroke={f.haar}
-						stroke-width="2.2"
-						fill="none"
-						stroke-linecap="round"
-					/>
+					<!-- hair -->
+					{#if f.frisur === 'locken'}
+						<g fill={f.haar}>
+							{#each locken as [x, y, r] (`${x}-${y}`)}<circle cx={x} cy={y} {r} />{/each}
+						</g>
+					{:else}
+						<path d={haarPfade[f.frisur]} fill={f.haar} />
+					{/if}
+					{#if f.frisur === 'fade'}
+						<path
+							d="M80 54 Q79 64 80 70 M120 54 Q121 64 120 70"
+							stroke={f.haar}
+							stroke-width="2"
+							opacity="0.5"
+						/>
+					{/if}
 				</g>
-				<path
-					d="M100 68 l-1.5 6 h3"
-					stroke="#000"
-					stroke-opacity="0.2"
-					stroke-width="1"
-					fill="none"
-				/>
-				<path
-					d="M95 79 Q100 82 105 79"
-					stroke="#6b2b22"
-					stroke-width="1.6"
-					fill="none"
-					stroke-linecap="round"
-				/>
-				<!-- hair -->
-				{#if f.frisur === 'locken'}
-					<g fill={f.haar}>
-						{#each locken as [x, y, r] (`${x}-${y}`)}<circle cx={x} cy={y} {r} />{/each}
-					</g>
-				{:else}
-					<path d={haarPfade[f.frisur]} fill={f.haar} />
-				{/if}
-				{#if f.frisur === 'fade'}
-					<path
-						d="M80 54 Q79 64 80 70 M120 54 Q121 64 120 70"
-						stroke={f.haar}
-						stroke-width="2"
-						opacity="0.5"
-					/>
-				{/if}
 			</g>
 		</svg>
 	{/if}
 </div>
 
 <style>
+	/* One shared atlas for all eight fictional looks. Keep the SVG beneath it for offline use. */
+	.portrait {
+		container-type: size;
+		overflow: hidden;
+	}
+	.portrait::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: max(100cqw, 100cqh);
+		aspect-ratio: 1;
+		transform: translate(-50%, -50%);
+		background-image: url('/ardor17/portraits.webp');
+		background-size: max(400cqw, 400cqh) max(200cqw, 200cqh);
+		background-position: var(--px) var(--py);
+		pointer-events: none;
+	}
+
 	.figur {
 		position: relative;
 		display: block;
@@ -369,7 +434,7 @@
 			transform-origin: 100px 170px;
 			animation: drehen 40s linear infinite reverse;
 		}
-		.fluegel {
+		.figur:not(.effekt-aus) .fluegel {
 			transform-origin: 100px 120px;
 			animation: schweben 4s ease-in-out infinite alternate;
 		}

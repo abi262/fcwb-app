@@ -1,10 +1,9 @@
 <script>
 	// ARDOR XI (A3, design draft Paket 10 «Heute»): compact player card at the top of «Heute».
 	// Name, title, OVR (simulation, marked as proposal), rank from the season points, level and XP,
-	// the private goal (only the player's own card) and a figure. The figure picture is local only
-	// (static/lokal/, never in git, decision 21.12.2026); without it a drawn crystal figure is shown.
+	// Fictional portraits only.
 	// Kept low on purpose: the next task below must stay on the first screen (P085-01).
-	import { onMount } from 'svelte';
+
 	import { rahmenFarbe } from '#lib/ovr.js';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
@@ -24,25 +23,21 @@
 		effekte = 1
 	} = $props();
 
-	let bild = $state(null);
-	let bildFehlt = $state(false);
-	// the picture may already have failed before hydration: check once after mounting
-	onMount(() => {
-		if (bild && bild.complete && bild.naturalWidth === 0) bildFehlt = true;
-	});
-
 	let xpProzent = $derived(level?.naechstes ? level.prozent : 100);
 </script>
 
 <header
 	class="spielerkarte"
+	class:ruhig={effekte === 0}
 	style:--rahmen={rahmenFarbe(rang?.id)}
 	style:--aura={aura?.haupt ?? 'rgb(66 235 255)'}
 >
 	<div class="aura" aria-hidden="true"></div>
 	<div class="oben">
 		<p class="marke">
-			ARDOR XI · FCWB 2a{#if tag}&nbsp;· {tag}{/if}
+			<img src="/ardor17/flamme.svg" alt="" width="22" height="22" /> ARDOR XI
+			<span class="club">· FCWB 2a</span>{#if tag}&nbsp;·
+				{tag}{/if}
 		</p>
 		<a class="trainer" href={trainerHref}>Trainer-Bereich</a>
 	</div>
@@ -69,16 +64,7 @@
 			</dl>
 		</div>
 		<div class="figur" aria-hidden="true">
-			{#if !bildFehlt}
-				<img
-					bind:this={bild}
-					src="/lokal/spieler.png"
-					alt=""
-					width="120"
-					height="120"
-					onerror={() => (bildFehlt = true)}
-				/>
-			{:else if figur}
+			{#if figur}
 				<CharakterFigur {figur} {kit} {aura} {effekte} ansicht="portrait" />
 			{:else}
 				<svg viewBox="0 0 60 60" class="kristallfigur" focusable="false">
@@ -102,6 +88,11 @@
 </header>
 
 <style>
+	@media (max-width: 460px) {
+		.club {
+			display: none;
+		}
+	}
 	.spielerkarte {
 		position: relative;
 		overflow: hidden;
@@ -135,7 +126,7 @@
 		pointer-events: none;
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		.aura {
+		.spielerkarte:not(.ruhig) .aura {
 			animation: pulsieren 6s ease-in-out infinite alternate;
 		}
 	}
@@ -161,6 +152,9 @@
 	dl,
 	dd {
 		margin: 0;
+	}
+	.marke img {
+		vertical-align: middle;
 	}
 	.marke {
 		font-size: 0.72rem;
@@ -190,7 +184,7 @@
 		flex: 1;
 	}
 	h1 {
-		font-size: clamp(1.6rem, 8vw, 2.1rem);
+		font-size: clamp(1.4rem, 6.6vw, 2.1rem);
 		text-shadow: 0 2px 18px rgb(0 0 0 / 0.4);
 	}
 	.titel {
@@ -237,20 +231,23 @@
 		text-transform: none;
 	}
 	.figur {
-		flex: none;
-		width: 96px;
-		height: 96px;
-		border-radius: 50%;
-		border: 2px solid var(--rahmen);
-		box-shadow: 0 0 22px rgb(72 217 255 / 0.25);
-		overflow: hidden;
-		background: radial-gradient(circle, #123a74, #070f20);
+		position: absolute;
+		right: -1rem;
+		top: -0.25rem;
+		bottom: -0.25rem;
+		width: 50%;
+		mask-image: linear-gradient(90deg, transparent, black 42%);
+		pointer-events: none;
 	}
-	.figur img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 70% 20%;
+	.mitte {
+		isolation: isolate;
+		min-height: 100px;
+	}
+	.mitte .text {
+		position: relative;
+		z-index: 1;
+		flex: 0 1 68%;
+		text-shadow: 0 2px 6px #021327;
 	}
 	.kristallfigur {
 		width: 100%;

@@ -4,6 +4,7 @@
 	// git or a build). Without it the public version shows a drawn SVG scene: floodlight in the rain,
 	// the tunnel, the pitch – with the player's own figure. Always decorative.
 	import { onMount } from 'svelte';
+	import { dev } from '$app/environment';
 	import CharakterFigur from './CharakterFigur.svelte';
 
 	let { art = 'cover', panel = 0, figur = 'f1', kit = 'E', farbe = '#6eeaff' } = $props();
@@ -12,6 +13,7 @@
 	const uid = $props.id();
 	let bildDa = $state(false);
 	onMount(() => {
+		if (!dev) return;
 		const b = new Image();
 		b.onload = () => (bildDa = b.naturalWidth > 0);
 		b.src = BILD;
@@ -31,7 +33,11 @@
 	style:--farbe={farbe}
 	aria-hidden="true"
 >
-	{#if !bildDa}
+	{#if !bildDa && art === 'cover'}<CharakterFigur
+			{figur}
+			ansicht="portrait"
+			effekte={0}
+		/>{:else if !bildDa}
 		<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" focusable="false">
 			<defs>
 				<linearGradient id="{uid}-himmel" x1="0" y1="0" x2="0" y2="1">
@@ -77,8 +83,14 @@
 				{/each}
 			</g>
 		</svg>
-		<div class="figur">
-			<CharakterFigur {figur} {kit} aura={{ haupt: farbe, neben: null }} effekte={1} />
+		<div class="figur" class:augen={art === 'strip'}>
+			<CharakterFigur
+				ansicht={art === 'strip' ? 'portrait' : 'ganz'}
+				{figur}
+				{kit}
+				aura={{ haupt: farbe, neben: null }}
+				effekte={1}
+			/>
 		</div>
 	{/if}
 </div>
@@ -131,5 +143,12 @@
 	.strip .figur {
 		height: 150%;
 		bottom: -60%;
+	}
+	.strip .figur.augen {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		mask-image: linear-gradient(115deg, transparent 2%, black 22%, black 76%, transparent 97%);
+		transform: translateY(10%) scale(1.3);
 	}
 </style>

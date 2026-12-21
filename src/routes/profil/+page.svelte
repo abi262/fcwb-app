@@ -102,6 +102,9 @@
 
 		{#if a.ansicht === 'ganz'}
 			<section class="buehne" aria-label="Ganzkörper">
+				<div class="kulisse" aria-hidden="true">
+					<CharakterFigur figur={a.karte.figur} ansicht="portrait" effekte={0} />
+				</div>
 				<div class="figur-gross">
 					<CharakterFigur
 						figur={a.karte.figur}
@@ -204,6 +207,28 @@
 </main>
 
 <style>
+	.kulisse {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 65%;
+		pointer-events: none;
+		mask-image: linear-gradient(120deg, transparent 16%, #000 72%);
+		opacity: 0.36;
+		filter: saturate(0.75);
+	}
+	.buehne {
+		position: relative;
+		isolation: isolate;
+	}
+	.buehne .kulisse {
+		bottom: 26%;
+	}
+	.figur-gross,
+	.buehne h2,
+	.buehne p {
+		position: relative;
+	}
+
 	.einleitung {
 		margin: 0;
 	}

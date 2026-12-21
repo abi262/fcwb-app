@@ -66,6 +66,9 @@
 				{#each [0, 1, 2, 3, 4, 5] as i (i)}<span style:--i={i}></span>{/each}
 			</div>
 		{/if}
+		<div class="kulisse" aria-hidden="true">
+			<CharakterFigur figur={data.figur} ansicht="portrait" effekte={0} />
+		</div>
 		<div class="figur">
 			<CharakterFigur
 				figur={data.figur}
@@ -272,6 +275,16 @@
 </main>
 
 <style>
+	.kulisse {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 65%;
+		pointer-events: none;
+		mask-image: linear-gradient(120deg, transparent 16%, #000 72%);
+		opacity: 0.36;
+		filter: saturate(0.75);
+	}
+
 	.kopf {
 		display: flex;
 		align-items: center;

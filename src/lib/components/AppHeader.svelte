@@ -4,7 +4,9 @@
 	// so the first card of the weekly overview can overlap the header.
 	// aktionHref/aktionText: optional link next to the title, visible without scrolling
 	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
+	import CharakterFigur from './CharakterFigur.svelte';
 	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
+	import { dev } from '$app/environment';
 	let {
 		titel,
 		untertitel = '',
@@ -17,11 +19,17 @@
 </script>
 
 <header class="app-header" class:ueberlappend>
-	<div class="header-inhalt">
+	<div class="header-inhalt" class:team={titel === 'Team'}>
+		{#if titel === 'Team'}<div class="banner" aria-hidden="true">
+				<CharakterFigur figur="f6" ansicht="portrait" effekte={0} />
+			</div>{/if}
 		<p class="marke">
-			<!-- Since 21.12.2026 a neutral badge in public builds; the crest stays local until the club
-			     releases it for public use (Vereinsabzeichen.svelte) -->
-			<Vereinsabzeichen />
+			{#if dev}<Vereinsabzeichen />{:else}<img
+					src="/ardor17/flamme.svg"
+					width="38"
+					height="38"
+					alt="ARDOR XI"
+				/>{/if}
 			<span>FCWB · 2. Mannschaft · Rückrunde</span>
 		</p>
 		{#if zurueckHref}
@@ -44,6 +52,26 @@
 </header>
 
 <style>
+	.team {
+		position: relative;
+		isolation: isolate;
+		background: #051831;
+		overflow: hidden;
+	}
+	.team .marke,
+	.team h1,
+	.team .unterzeile {
+		position: relative;
+		width: 64%;
+		text-shadow: 0 2px 4px #020a1d;
+	}
+	.banner {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 46%;
+		mask-image: linear-gradient(90deg, transparent, black 42%);
+		pointer-events: none;
+	}
 	.app-header {
 		color: var(--auf-farbe);
 		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the

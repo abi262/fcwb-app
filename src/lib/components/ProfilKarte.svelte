@@ -18,7 +18,7 @@
 			<CharakterFigur
 				figur={karte.figur}
 				kit={karte.trikot ?? 'E'}
-				ansicht="ganz"
+				ansicht="portrait"
 				aura={{ haupt: karte.aura?.farbe, neben: karte.aura?.akzent }}
 				{effekte}
 			/>
@@ -85,10 +85,11 @@
 	}
 	.figur {
 		position: absolute;
-		right: -2%;
-		bottom: -14%;
-		width: 44%;
-		height: 120%;
+		right: 0;
+		top: 0;
+		width: 50%;
+		height: 100%;
+		mask-image: linear-gradient(90deg, transparent, #000 40%);
 	}
 	.text {
 		position: relative;
@@ -106,7 +107,7 @@
 	h2 {
 		margin: 0.3rem 0 0;
 		font:
-			italic 900 1.9rem/1.05 Arial,
+			italic 900 clamp(1.25rem, 6vw, 1.9rem)/1.05 Arial,
 			sans-serif;
 		letter-spacing: -1px;
 		overflow-wrap: anywhere;

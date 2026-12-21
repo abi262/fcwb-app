@@ -98,6 +98,13 @@ gepusht, nicht gemergt, nicht deployt.
 | KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                |
 | Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                     |
 
+## Paket 17 · Lokaler Stand
+
+- [x] [Gestaltung und Bildherkunft](designentscheide-17.md) sowie [technische Prüfungen](testbericht-ardor-xi-17.md) dokumentiert.
+- [ ] Persönliche Bewertung im KI-Log und Reflexion ergänzen. Bildnutzung für die Abgabe prüfen.
+- [x] Vollständige E2E-Prüfung vor dem Push (321 bestanden, 11 übersprungen, Exit 0).
+- [ ] Veröffentlichung prüfen, Vorschau auf echtem Handy und Folgetest mit Versionsangabe.
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |

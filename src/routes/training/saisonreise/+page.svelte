@@ -1,5 +1,5 @@
 <script>
-	// The map picture of the design draft is local only (static/lokal/saisonreise-karte.png, not in git);
+	import { dev } from '$app/environment';
 	// without it the drawn crystal path is shown. The list is the content, the drawing is decorative.
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -51,11 +51,21 @@
 		</p>
 	</section>
 
-	<div class="karte-bild" aria-hidden="true">
+	<div
+		style:--welt={dev ? 'url(/lokal/saisonreise-karte.png)' : 'none'}
+		class="karte-bild"
+		aria-hidden="true"
+	>
 		<svg viewBox="0 0 100 240" focusable="false">
 			<path d={PFAD} class="pfad" />
 			{#each PUNKTE as p, i (i)}
 				<g class="punkt {data.etappen[i].zustand}">
+					{#if i + 1 === data.nr}<path
+							d={`M${p.x} ${p.y - 9}l9 9 -9 9 -9 -9Z`}
+							fill="#00cfff"
+							stroke="#fff"
+							stroke-width="0.7"
+						/>{/if}
 					<circle cx={p.x} cy={p.y} r="6" />
 					<text x={p.x} y={p.y + 2.2} text-anchor="middle">{i + 1}</text>
 				</g>
@@ -97,12 +107,13 @@
 	}
 	.karte-bild {
 		position: relative;
-		height: 260px;
+		height: clamp(320px, 54vh, 480px);
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius-gross);
 		background:
 			linear-gradient(180deg, rgb(3 17 42 / 0.2), rgb(8 21 44 / 0.85)),
-			url('/lokal/saisonreise-karte.png') center / cover no-repeat,
+			var(--welt, none) center / cover no-repeat,
+			url('/ardor17/berge.svg') center / cover no-repeat,
 			radial-gradient(circle at 50% 20%, #17407a, #070f20 70%);
 		overflow: hidden;
 	}

@@ -1,6 +1,6 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand:** 18.12.2026 – Runde 2 läuft: erste Testperson (T1) und ein Experten-Review (E1) in Kap. 3.5 eingetragen; Reset der Testdaten im Trainer-Bereich ab `usability-v2.1`. 16.12.: Usability-Test Runde 1 (Peer-Test) in Kap. 3.5 eingetragen, die drei Befunde korrigiert (Kap. 4.1.4), Runde 2 mit der Zielgruppe vorbereitet (17.–20.12.). 09.12.: Skizzen in Kap. 3.2, KI-Deklaration (Kap. 6.1/6.2) aktualisiert. 08.12.: Feature-Freeze bis nach dem Usability-Test; Testunterlagen (Kap. 3.5), User Stories und Kano (Kap. 4.2.3) und [Abgabe-Checkliste](docs/abgabe-checkliste.md) vorbereitet. Vorher (06.12.): Lint/Format/Check, 78 Unit-Tests, 33 E2E-Tests (iPhone + Desktop), Erweiterungen «Motivation und eigene Aktivitäten» (Kap. 4.1.1) und «Trainingspläne nach Profil und Position» (Kap. 4.1.2, Phase 1), überarbeitete Gestaltung «Trikot» (Kap. 4.1.3), CI mit GitHub Actions, Netlify Deploy Previews, Lighthouse- und Barrierefreiheits-Check, Testplan für die Usability-Evaluation. Mit 🔲 markierte Stellen werden nach der Evaluation (SW14) ergänzt.
+> **Arbeitsstand 21.12.2026** · [Paket 17 mit Screenshots](docs/designentscheide-17.md) baut auf Paket 16 auf. [Vorschau #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem Stand des letzten erfolgreichen Netlify-Builds. Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -899,6 +899,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   subjektive technische KI-Einschätzung.
 - **Neue Umgebungsvariable:** `CO_TRAINER_CODE` (optional; ohne sie gibt es nur den Trainer). In Netlify setzt sie nur
   die Projektleitung.
+
+#### 4.1.18 ARDOR XI · Paket 17 · Visuelle Überarbeitung
+
+**[PL]** In der veröffentlichten Vorschau von Paket 16 fehlten die Anime-Motive und das entworfene Logo. **[KI]** Die lokale Umsetzung trennt nun persönliche Referenzen von acht neuen fiktiven Porträts. Das Signet, die Karte der Saisonreise und die dynamischen Trikots funktionieren ohne persönliche Bilder. Die fünf Teamreiter umbrechen auf kleinen Geräten.
+
+[Vorher und nachher mit acht Ansichten](docs/designentscheide-17.md) · [Technische Prüfung und Grenzen](docs/testbericht-ardor-xi-17.md). Noch keine Usability-Ergebnisse für diesen Stand.
 
 ### 4.2 Weitere Erweiterungen
 

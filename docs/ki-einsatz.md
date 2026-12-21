@@ -538,6 +538,13 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **[KI]** Platz für «Aufstellung» nach Textlänge verteilen und im Screenshot-Beispiel zwei Halbzeiten verwenden. Lokal umgesetzt. Keine Freigabe durch Testpersonen abgeleitet.
 - **Persönliche Prüfung und Reflexion:** _[von mir auszufüllen]_
 
+### Paket 17 · Visuelle Überarbeitung · 21.12.2026
+
+- **[PL]** Auftrag nach eigenem Durchklicken der Vorschau. Näher an die Entwürfe kommen und vorhandene Motive wiederverwenden.
+- **[KI]** ChatGPT erstellte acht fiktive Porträts in einem Bildauftrag. Codex setzte den Porträtausschnitt, das Flammenzeichen, den Hintergrund der Saisonreise, die Vektorfigur, die Teamnavigation und die Tests um. Für den Abschluss war keine weitere Bilderzeugung nötig.
+- **[TEST]** [Prüfbericht](testbericht-ardor-xi-17.md) und [Gestaltungsvergleich](designentscheide-17.md). Die Wirkung auf die Motivation ist offen.
+- **Meine eigene Prüfung und Bewertung:** _[persönlich ergänzen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
