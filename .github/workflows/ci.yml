@@ -15,7 +15,9 @@ concurrency:
 jobs:
   qualitaet-und-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 30 min since Paket 20: the E2E suite (about 330 runs) needs 14–20 min; the PR run of d57069f hit the old
+    # 20-minute limit and was cancelled although no test failed.
+    timeout-minutes: 30
 
     services:
       mongo:
