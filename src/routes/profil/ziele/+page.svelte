@@ -1,4 +1,5 @@
 <script>
+	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
@@ -25,7 +26,7 @@
 
 <AppHeader
 	titel="Meine Ziele"
-	untertitel="Privat · nur du siehst sie"
+	untertitel="Persönlich · nicht in der Teamansicht"
 	zurueckHref="/profil"
 	zurueckText="Zum Profil"
 />
@@ -39,10 +40,11 @@
 	{/if}
 
 	<p>
-		Ein Hauptziel und zwei Nebenziele. Sie bleiben privat, erscheinen nie in der Teamansicht oder im
-		Bild und geben keine Punkte. Deine nächsten Aufgaben zeigen einen Hinweis, wenn sie zu einem
-		Ziel passen. Es kommt keine zusätzliche Einheit dazu.
+		Ein Hauptziel und zwei Nebenziele. Sie erscheinen nicht im Bild und geben keine Punkte. Deine
+		nächsten Aufgaben zeigen einen Hinweis, wenn sie zu einem Ziel passen. Es kommt keine
+		zusätzliche Einheit dazu.
 	</p>
+	<p class="leise">{DATENSCHUTZ_HINWEIS}</p>
 	{#if !data.gespeichert}
 		<p class="leise">Noch nicht gespeichert: Die Vorauswahl passt zu deiner Position.</p>
 	{/if}

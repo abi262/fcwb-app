@@ -9,6 +9,8 @@
 	import { datumKurz, wochentagVon } from '#lib/spielplan.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	import { FELDER } from '#lib/sichtbarkeit.js';
+	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 
 	let { data, form } = $props();
 
@@ -306,26 +308,29 @@
 		<section class="karte" aria-labelledby="kader-titel">
 			<h2 id="kader-titel" class="klein">Kader · {data.kader.length} Spieler</h2>
 			<p class="leise ohne-abstand">
-				Name und Figur, dazu nur, was jeder selbst freigibt. Ziele, Rückblicke und Gesundheit
-				bleiben privat.
+				Name und Figur, dazu nur, was jeder selbst freigibt. {DATENSCHUTZ_HINWEIS}
 			</p>
 			<ul class="liste kader">
 				{#each data.kader as k (k._id)}
 					<li class="kader-eintrag">
 						<span class="kader-figur">
 							<CharakterFigur
-								figur={k.karte.figur}
-								kit={k.karte.trikot}
-								aura={k.karte.aura}
+								figur={k.figur}
+								kit={k.trikot}
+								aura={k.aura}
 								effekte={0}
 								ansicht="portrait"
 							/>
 						</span>
 						<span class="kader-text">
-							<strong>{k.karte.name}</strong>
-							{#if k.karte.position}<span class="leise">{k.karte.position}</span>{/if}
-							{#each ['titel', 'rang', 'faehigkeit', 'leitspruch'] as feld (feld)}
-								{#if k.karte[feld]}<span class="kader-feld">{k.karte[feld]}</span>{/if}
+							<strong>{k.name}</strong>
+							<!-- every released field, in the order of the settings (same as the profile preview) -->
+							{#each FELDER as f (f.id)}
+								{#if k[f.id]}
+									<span class={f.id === 'position' ? 'leise' : 'kader-feld'}>
+										<span class="sr-only">{f.name}: </span>{k[f.id]}
+									</span>
+								{/if}
 							{/each}
 						</span>
 					</li>
@@ -346,33 +351,44 @@
 					{data.statistik.spiele === 1 ? 'bestätigtes Spiel' : 'bestätigte Spiele'} · Tore
 					{data.statistik.team.toreFuer}:{data.statistik.team.toreGegen}
 				</p>
-				<div class="tabelle-rahmen">
-					<table>
-						<caption class="sr-only">Statistik pro Spieler aus bestätigten Spielberichten</caption>
-						<thead>
-							<tr>
-								<th scope="col">Spieler</th>
-								<th scope="col">Tore</th>
-								<th scope="col">Assists</th>
-								<th scope="col">Standards</th>
-								<th scope="col">Defensiv</th>
-								<th scope="col">Minuten</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each data.statistik.spieler as s (s.id)}
+				{#if data.statistik.spieler.length > 0}
+					<div class="tabelle-rahmen">
+						<table>
+							<caption class="sr-only">
+								Statistik pro Spieler aus bestätigten Spielberichten
+							</caption>
+							<thead>
 								<tr>
-									<th scope="row">{s.name}</th>
-									<td>{s.tor}</td>
-									<td>{s.assist}</td>
-									<td>{s.standard}</td>
-									<td>{s.defensiv}</td>
-									<td>{s.minuten}</td>
+									<th scope="col">Spieler</th>
+									<th scope="col">Tore</th>
+									<th scope="col">Assists</th>
+									<th scope="col">Standards</th>
+									<th scope="col">Defensiv</th>
+									<th scope="col">Minuten</th>
 								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
+							</thead>
+							<tbody>
+								{#each data.statistik.spieler as s (s.id)}
+									<tr>
+										<th scope="row">{s.name}</th>
+										<td>{s.tor}</td>
+										<td>{s.assist}</td>
+										<td>{s.standard}</td>
+										<td>{s.defensiv}</td>
+										<td>{s.minuten}</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+				{/if}
+				{#if data.statistik.verborgen > 0}
+					<p class="leise ohne-abstand klein-text">
+						{data.statistik.verborgen}
+						{data.statistik.verborgen === 1 ? 'Spieler zeigt' : 'Spieler zeigen'} die eigene Statistik
+						nicht im Team. Die Teamtore oben zählen trotzdem alle Spiele.
+					</p>
+				{/if}
 			{/if}
 			<p class="leise ohne-abstand klein-text">
 				Vorbereitet: Später kann die Auswertung automatisch aus den Spielberichten entstehen.

@@ -5,7 +5,7 @@
 import db from '#lib/db.js';
 import { POSITION_LABEL } from '#lib/planung.js';
 import { SONDEREDITIONEN, VERGEBBAR_DURCH_TRAINER } from '#lib/kabine.js';
-import { kaderKarte } from '#lib/server/team.js';
+import { teamKarten } from '#lib/server/ardorKarte.js';
 
 /** Award a special edition to a player.
  *  returns: { ok: true } | { ok: false, status: 403|400|404|500, fehler } */
@@ -28,15 +28,18 @@ export async function editionVergeben(locals, spielerId, editionId, jetzt = new 
 export const captainErnennen = (locals, spielerId, jetzt) =>
 	editionVergeben(locals, spielerId, 'captain', jetzt);
 
-/** What the trainer area may read about a player: the released team card and the awarded editions.
- *  Goals, pact, reviews and the raw answers of the test are never part of it. */
+/** What the trainer area may read about a player: the released team card, the position (the trainers plan
+ *  the line-up with it) and the awarded editions. Goals, pact, reviews and the raw answers of the test are
+ *  never part of it. */
 export async function spielerProfilFuerTrainer(locals, spielerId) {
 	if (!locals?.trainer) return null;
 	const spieler = await db.getSpieler(String(spielerId ?? ''));
 	if (!spieler) return null;
 	const erfolge = spieler.ardor?.erfolge ?? {};
+	const [karte] = await teamKarten([spieler]);
 	return {
-		karte: kaderKarte(spieler, POSITION_LABEL),
+		karte,
+		position: POSITION_LABEL[spieler.profil?.position] ?? null,
 		editionen: SONDEREDITIONEN.filter((e) => erfolge[e.id]).map((e) => e.name)
 	};
 }

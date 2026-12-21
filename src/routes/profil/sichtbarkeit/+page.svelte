@@ -1,4 +1,5 @@
 <script>
+	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import ProfilKarte from '#lib/components/ProfilKarte.svelte';
@@ -101,8 +102,8 @@
 		<h3>Vorschau: So sieht dich das Team</h3>
 		<ProfilKarte karte={data.team} effekte={data.effekte} />
 		<p class="hilfe">
-			Hinweis: In dieser Studienversion kann jede Person jeden Beispielspieler wählen. Die Auswahl
-			ist kein Zugriffsschutz, darum enthält die App nur Beispieldaten.
+			{DATENSCHUTZ_HINWEIS} In dieser Studienversion kann jede Person jeden Beispielspieler wählen. Die
+			Auswahl ist kein Zugriffsschutz, darum enthält die App nur Beispieldaten.
 		</p>
 	</section>
 

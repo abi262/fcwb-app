@@ -15,7 +15,10 @@ const setzeArdor = vi.fn(async () => true);
 vi.mock('#lib/db.js', () => ({
 	default: {
 		getSpieler: vi.fn(async (id) => (id === 'abc' ? spieler : null)),
-		setzeArdor: (...a) => setzeArdor(...a)
+		setzeArdor: (...a) => setzeArdor(...a),
+		getErsterSpielerId: vi.fn(async () => 'abc'),
+		getEinheiten: vi.fn(async () => []),
+		getSpielberichte: vi.fn(async () => [])
 	}
 }));
 

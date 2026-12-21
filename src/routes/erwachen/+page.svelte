@@ -1,6 +1,7 @@
 <script>
 	// Paket 14 «Das Erwachen» (draft Erwachen.html): cinematic, voluntary start. One step per URL; the
 	// server decides what is shown and saves every choice (resumable). «Später» is always possible.
+	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
@@ -239,7 +240,7 @@
 					{/each}
 				</select>
 			</label>
-			<p class="klein">Das Ziel bleibt privat. Nur du siehst es.</p>
+			<p class="klein">{DATENSCHUTZ_HINWEIS}</p>
 			<button class="knopf go" type="submit" name="weiter" value="pakt">
 				Zum persönlichen Pakt
 			</button>

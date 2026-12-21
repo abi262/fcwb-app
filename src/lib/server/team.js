@@ -16,9 +16,6 @@ import { TEAMTRAINING_TAGE, TEAMTRAINING_ZEIT, spieleTage } from '#lib/tageslage
 import { wochenDaten } from '#lib/saisonreise.js';
 import { plusTage } from '#lib/planung.js';
 import { WOCHENTAGE } from '#lib/status.js';
-import { kabine } from '#lib/kabine.js';
-import { sichtbarkeitFuer, spielerKarte } from '#lib/ardor.js';
-import { teamAnsicht } from '#lib/sichtbarkeit.js';
 
 /** Appointment of a game from the official schedule with the stored game day (call-up, changed time) */
 export async function spielTermin(spielId) {
@@ -102,34 +99,5 @@ export function ankuendigungFuer(a, spielerId) {
 		reaktionen: reaktionenZaehlen(a.reaktionen),
 		eigeneReaktion: a.reaktionen?.[spielerId] ?? null,
 		eigeneStimme: a.stimmen?.[spielerId] ?? null
-	};
-}
-
-/** Paket 13: the card of a team mate as the team sees it, only with the fields the player released.
- *  Built from the player document alone: the week of another player is never loaded or created here,
- *  so the rank counts the finished weeks; level, OVR and trophies are not shown in the roster. */
-export function kaderKarte(spieler, positionLabel) {
-	const karte = spielerKarte(spieler, {
-		kabine: kabine(spieler, []),
-		level: null,
-		ovr: null,
-		positionLabel: positionLabel[spieler.profil?.position] ?? null,
-		statistik: null,
-		trophaeen: null
-	});
-	return {
-		...teamAnsicht(karte, sichtbarkeitFuer(spieler)),
-		trikot: karte.trikot,
-		aura: { haupt: karte.aura.farbe, neben: karte.aura.akzent }
-	};
-}
-
-/** Public team view of a player (Kader): name, position, nothing private */
-export function kaderEintrag(spieler, positionLabel) {
-	return {
-		_id: spieler._id,
-		name: spieler.name,
-		position: spieler.profil?.position ?? null,
-		positionLabel: positionLabel[spieler.profil?.position] ?? 'Position offen'
 	};
 }

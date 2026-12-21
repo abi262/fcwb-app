@@ -1,4 +1,5 @@
 <script>
+	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
@@ -124,8 +125,8 @@
 			<section class="kasten">
 				<h2>So sieht dich das Team</h2>
 				<p>
-					Name und Figur bleiben erkennbar. Alles andere zeigst du nur, wenn du es freigibst. Ziele,
-					Rückblicke und dein Pakt sind immer privat.
+					Name und Figur bleiben erkennbar. Alles andere zeigst du nur, wenn du es freigibst.
+					{DATENSCHUTZ_HINWEIS}
 				</p>
 				<a class="btn btn-sekundaer" href="/profil/sichtbarkeit">Sichtbarkeit ändern</a>
 			</section>

@@ -24,12 +24,12 @@ import {
 import {
 	aktuellesSpielId,
 	ankuendigungFuer,
-	kaderEintrag,
-	kaderKarte,
 	rueckmeldungenFuer,
 	spielTermin,
 	trainingTermin
 } from '#lib/server/team.js';
+import { teamKarten } from '#lib/server/ardorKarte.js';
+import { sichtbarkeitFuer } from '#lib/ardor.js';
 import { BEISPIEL_HINWEIS, KATEGORIEN, rangliste } from '#lib/ranglisten-beispiel.js';
 
 // Team (ARDOR XI, design draft Paket 12): sub-tabs Übersicht, Spieltag, Kader, Statistik, Trophäen.
@@ -91,6 +91,9 @@ export async function load({ cookies, url, locals }) {
 	const abstimmung = termin ? await db.getAbstimmung(termin.terminId) : null;
 	const ergebnis = abstimmungErgebnis(abstimmung?.zettel ?? []);
 	const stats = statistik(berichte);
+	const statistikFrei = new Set(
+		alleSpieler.filter((s) => sichtbarkeitFuer(s).statistik).map((s) => s._id)
+	);
 	const veroeffentlicht = aufstellung?.veroeffentlicht ?? null;
 
 	return {
@@ -151,16 +154,18 @@ export async function load({ cookies, url, locals }) {
 			: null,
 		ankuendigungen: ankuendigungen.map((a) => ankuendigungFuer(a, spieler._id)),
 		reaktionen: REAKTIONEN,
-		kader: alleSpieler.map((s) => ({
-			...kaderEintrag(s, POSITION_LABEL),
-			karte: kaderKarte(s, POSITION_LABEL)
-		})),
+		// Codex review P1: only the released fields leave the server (no position of hidden players)
+		kader: bereich === 'kader' ? await teamKarten(alleSpieler) : [],
 		statistik: {
 			spiele: stats.spiele,
 			team: stats.team,
+			// per player only for those who released «Spielstatistik» (same rule as the roster)
 			spieler: Object.entries(stats.spieler)
+				.filter(([id]) => statistikFrei.has(id))
 				.map(([id, w]) => ({ id, name: namen[id] ?? 'Ehemaliger Spieler', ...w }))
 				.toSorted((a, b) => b.tor - a.tor || b.assist - a.assist || b.minuten - a.minuten),
+			verborgen: Object.keys(stats.spieler).filter((id) => namen[id] && !statistikFrei.has(id))
+				.length,
 			arten: EREIGNIS_ARTEN
 		},
 		beispiel: {

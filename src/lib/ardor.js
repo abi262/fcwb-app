@@ -85,6 +85,22 @@ export function pruefeSpitzname(wert) {
 	return { gueltig: true, wert: s };
 }
 
+/** Codex review P3: one honest privacy note for every page that talks about private data. The study
+ *  version has no personal accounts (anybody can pick any sample player), so no text may promise more. */
+export const DATENSCHUTZ_HINWEIS =
+	'Deine Ziele, Rückblicke und dein Pakt erscheinen nicht in der Teamansicht. Diese Studienversion verwendet Beispieldaten und besitzt noch keine persönlichen Spielerzugänge.';
+
+/** Short text of the confirmed match statistics of one player, or null without any confirmed data.
+ *  w: { einsaetze, tor, assist } from statistik() in teamlogik.js */
+export function statistikText(w) {
+	if (!w || (w.einsaetze ?? 0) + (w.tor ?? 0) + (w.assist ?? 0) === 0) return null;
+	const teile = [];
+	if (w.einsaetze) teile.push(`${w.einsaetze} ${w.einsaetze === 1 ? 'Einsatz' : 'Einsätze'}`);
+	teile.push(`${w.tor ?? 0} ${w.tor === 1 ? 'Tor' : 'Tore'}`);
+	teile.push(`${w.assist ?? 0} ${w.assist === 1 ? 'Assist' : 'Assists'}`);
+	return teile.join(' · ');
+}
+
 /** The full card of a player (own view). Private data (goals, pact, reviews) is NOT part of it.
  *  quellen: { kabine (result of kabine()), level, ovr (result of ovrSimulation or null), positionLabel,
  *             statistik (text or null), trophaeen (number) } */
