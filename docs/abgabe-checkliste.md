@@ -4,7 +4,25 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Offene Punkte (Stand 08.12.2026)
+## Aktueller Stand (21.12.2026, Paket 18)
+
+Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
+darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
+
+| Punkt                                                                   | Status | Wo / wer                                                                                            |
+| ----------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
+| Paket 18 lokal umgesetzt und geprüft                                    | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
+| Lokaler Commit Paket 18                                                 | ✅/🔲  | siehe [Prüfbericht 18](testbericht-ardor-xi-18.md), Abschnitt «Stand»                               |
+| Push nach `feat/ardor-xi`, Merge, Deployment                            | 🔲     | ich, nur nach eigener Freigabe                                                                      |
+| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)         | 🔲     | ich                                                                                                 |
+| Folgetest mit Spielern durchführen und auswerten                        | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
+| Persönliche Felder im KI-Logbuch, Reflexion 6.3                         | 🔲     | ich                                                                                                 |
+| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen | 🔲     | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
+| Issues aus [Entwürfen](issues/paket-18.md) anlegen                      | 🔲     | ich                                                                                                 |
+| Video (5–10 Min., selbst gesprochen, alle Workflows)                    | 🔲     | ich                                                                                                 |
+| Finales ZIP aus dem abgegebenen Commit (`git archive`)                  | 🔲     | nach dem letzten Test                                                                               |
+
+## Offene Punkte (Stand 08.12.2026, historisch)
 
 | Punkt                                                                            | Wann                 | Wo                                                             |
 | -------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |

@@ -1,6 +1,12 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Arbeitsstand 21.12.2026** · [Paket 17 mit Screenshots](docs/designentscheide-17.md) baut auf Paket 16 auf. [Vorschau #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem Stand des letzten erfolgreichen Netlify-Builds. Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
+> **Versionen (Stand 21.12.2026):**
+>
+> - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt den Stand der Usability-Runde 2 (siehe «Getestete Version»).
+> - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
+> - **Lokaler Arbeitsstand:** Paket 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md), [Nachweismatrix](docs/nachweismatrix.md)) ist noch nicht gepusht.
+>
+> Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -13,7 +19,7 @@
 | GitHub-Repository            | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Aktuelle App                 | [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Getestete Version            | **Runde 1 (16.12.):** Tag [`usability-v1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v1) (Commit [`5a19263`](https://github.com/abi262/fcwb-app/tree/usability-v1), 08.12.2026). **Runde 2 (17.–20.12.):** Tag [`usability-v2`](https://github.com/abi262/fcwb-app/releases/tag/usability-v2) (Commit [`3627633`](https://github.com/abi262/fcwb-app/tree/usability-v2), 16.12.2026), deployt auf der [aktuellen App](https://fcwb-rueckrunde.netlify.app). Änderungen dazwischen: [Kap. 4.1.4](#414-korrekturen-nach-runde-1). T1 (17.12.) testete diese Version **ohne** zurückgesetzte Testdaten. Ab der nächsten Person: `usability-v2.1` = `usability-v2` plus Button «Testdaten zurücksetzen» im Trainer-Bereich, sonst unverändert: Tag [`usability-v2.1`](https://github.com/abi262/fcwb-app/releases/tag/usability-v2.1) (Commit [`0f74d59`](https://github.com/abi262/fcwb-app/tree/usability-v2.1), 18.12.2026) |
-| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist oben rechts über «Trainer-Bereich» erreichbar. Ab ARDOR XI, Branch `feat/ardor-xi`, noch nicht live: Trainer-Bereich nur mit Trainer-Code aus der Umgebungsvariable `TRAINER_CODE`, siehe 4.1.15)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Testzugänge                  | Nicht erforderlich (Prototyp ohne Login: Beim ersten Öffnen wählt man unter «Wer bist du?» einen Beispielspieler, ohne Passwort; der Trainer-Bereich ist oben rechts über «Trainer-Bereich» erreichbar. Ab ARDOR XI, Branch `feat/ardor-xi`, noch nicht live: Trainer-Bereich nur mit Trainer-Code aus der Umgebungsvariable `TRAINER_CODE`, siehe 4.1.15. Der Code steht bewusst nicht im Repository; Dozierende erhalten ihn auf dem vereinbarten Weg 🔲 _[Weg festlegen]_. Ohne gesetzten Code meldet die App, dass der Trainer-Bereich nicht eingerichtet ist)                                                                                                                                                                                                                                                                                                                                                                         |
 | Figma / Referenz-Mockup      | [Figma-Prototyp](https://www.figma.com/proto/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=1-534&p=f&t=X9GgEnbdMC72f4wJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A534) · [Figma-Datei](https://www.figma.com/design/2nRMwmekWi2jD5dUrX6hM3/FCWB-R%C3%BCckrunde-Mockup?node-id=0-1&p=f&t=Vpk89NGfY1JOnD9j-0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Weitere Artefakte [Optional] | Agenten-Anweisungen: [AGENTS.md](AGENTS.md) · KI-Logbuch: [docs/ki-einsatz.md](docs/ki-einsatz.md) · Usability-Testplan: [docs/usability-test.md](docs/usability-test.md) · User Stories: [docs/user-stories.md](docs/user-stories.md) · Abgabe-Checkliste: [docs/abgabe-checkliste.md](docs/abgabe-checkliste.md) · Lighthouse/A11y: [docs/lighthouse](docs/lighthouse/README.md) · CI: [GitHub Actions](https://github.com/abi262/fcwb-app/actions)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
@@ -68,6 +74,12 @@
 - **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (Spielerauswahl ohne Passwort, nur Beispieldaten), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen. Mehrere Wochen gibt es nur über die Trainingspläne (Kap. 4.1.2); von Hand erfasste Einheiten gelten weiterhin für die aktuelle Woche.
 
 ## 3. Vorgehen & Artefakte
+
+> **Überblick:** Die Entwicklung vom Trainingstagebuch über die Wochenübersicht bis zu «Heute» in ARDOR XI, inklusive
+> der Inspiration durch die App «Life Reset» und den angepassten Regeln für Teamwochen und Erholung, steht mit
+> Kennzeichnung der Quelle im [Entwicklungsprozess](docs/entwicklungsprozess.md#1-die-stationen). Vergleich:
+> [ursprüngliche Wochenübersicht](docs/screenshots/1-wochenuebersicht.png) ·
+> [«Heute» bei 360 × 640](docs/screenshots/ardor-xi-18/01-heute-360x640.png).
 
 ### 3.1 Understand & Define
 
@@ -304,7 +316,8 @@ Die Usability-Evaluation hat zwei Runden:
 
 - **Runde 1 (durchgeführt, 16.12.2026, `usability-v1`):** Peer-Test mit zwei Mitstudierenden in der Vorlesung SW14.
 - **Dazwischen:** Die drei Befunde aus Runde 1 sind korrigiert (Kap. 4.1.4).
-- **Runde 2 (läuft, 17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** Test mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. Er zeigt auch, ob die Korrekturen helfen. Stand 18.12.: eine Person getestet (T1, mit Einschränkungen). Resultate über alle Personen sind mit 🔲 markiert und folgen nach dem Test.
+- **Runde 2 (17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** geplant mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. **Stand 21.12.2026:** Protokolliert ist eine Person (T1, mit Einschränkungen). T2 testete selbstständig zu Hause, ohne Live-Beobachtung und ohne ausgefülltes Protokoll; dokumentiert ist nur ein Befund: T2 übersah den Einstieg für eine andere Aktivität (Ersatz). Daraus entstand ein sichtbarer Knopf «Andere Aktivität» (Kap. 4.1.13); ob er wirkt, ist **noch nicht erneut geprüft**. Resultate über weitere Personen liegen nicht vor (🔲).
+- **Folgetest ARDOR XI:** vorbereitet, nicht durchgeführt (Aufgabenblätter [ARDOR XI](docs/aufgabenblatt-ardor-xi.md), [13–15](docs/aufgabenblatt-ardor-xi-13-15.md), [Trainer 16](docs/aufgabenblatt-ardor-xi-16.md)). Für diesen Stand gibt es nur automatisierte Prüfungen ([Nachweismatrix](docs/nachweismatrix.md)).
 - **Zusätzliche Methode – Experten-Review E1 (17.12.2026):** Expert Walkthrough aller Aufgaben S1–S12 durch eine Person mit Informatik-Hintergrund (dieselbe Person wie T1). 34 Befunde: 5 hoch, 16 mittel, 7 niedrig, 6 gut gelöst. Zählt nicht als Usability-Test und nicht in SUS oder Erfolgsquote. Zusammenfassung: [docs/usability-test.md, Abschnitt 11](docs/usability-test.md#11-experten-review-e1-17122026).
 
 Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md) · Unterlagen pro Person für Runde 2 als PDF: [Spieler](docs/usability/aufgabenblatt-runde2.pdf), [Trainer](docs/usability/aufgabenblatt-runde2-trainer.pdf).
@@ -906,6 +919,27 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 [Vorher und nachher mit acht Ansichten](docs/designentscheide-17.md) · [Technische Prüfung und Grenzen](docs/testbericht-ardor-xi-17.md). Noch keine Usability-Ergebnisse für diesen Stand.
 
+#### 4.1.19 ARDOR XI · Paket 18 · Ganzkörper-Illustration (21.12.2026, lokal)
+
+- **Beschreibung & Nutzen:** Die acht frei wählbaren Looks erscheinen in Profil › Ganzkörper und in der Enthüllung des
+  Erwachens als Anime-Ganzkörperillustration. Ziel ist eine Charakterfigur, die stärker motiviert als die schlichte
+  Vektorfigur. Die tatsächlich angelegte Ausstattung (Rangtrikot, Aura) bleibt im Kasten «Angelegte Ausstattung» mit
+  Text sichtbar und führt zur Kabine.
+- **Abgrenzung zum Mindestumfang:** Reine Gestaltung im optionalen Bereich ARDOR XI; Workflows A–C sind unverändert.
+  Kabine, gesperrte Stufen, kleiner Wochenkopf und PNG-Export behalten die dynamische Vektorfigur. Torhüter sehen
+  weiterhin die Vektorfigur, weil ihr Basistrikot schwarz ist.
+- **Umsetzung:** [`AnimeGanz.svelte`](src/lib/components/AnimeGanz.svelte) schneidet die Kachel aus dem Bildbogen
+  [`static/ardor17/kader.webp`](static/ardor17/kader.webp) und fällt bei einem Ladefehler auf `CharakterFigur` zurück;
+  eingebunden in [`profil/+page.svelte`](src/routes/profil/+page.svelte) und
+  [`erwachen/+page.svelte`](src/routes/erwachen/+page.svelte). Keine neue Abhängigkeit, keine neue Bilderzeugung.
+- **Nachweise:** [Designentscheide 18 mit beschrifteten Screenshots aller acht Figuren, Ausfall, 320 px und Desktop](docs/designentscheide-18.md) ·
+  [Prüfbericht](docs/testbericht-ardor-xi-18.md) · Tests [`paket18.spec.js`](tests/e2e/paket18.spec.js).
+
+  ![Profil › Ganzkörper mit Illustration, Hinweis «Basistrikot» und Kasten «Angelegte Ausstattung»](docs/screenshots/ardor-xi-18/02-profil-ganzkoerper.png)
+
+- **Bezug zur Evaluation:** Nein. Wunsch der Projektleitung nach eigenem Durchklicken; noch mit niemandem getestet.
+  Im Folgetest soll geprüft werden, ob Spieler Illustration und tatsächliche Ausrüstung unterscheiden.
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
@@ -957,6 +991,10 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
+> **Nachtrag 21.12.2026 (Paket 18):** Kap. 6.1 um Codex, ChatGPT und den Abschluss mit Claude Code ergänzt. Die
+> Einträge zu den Paketen 08.5–18 stehen im [KI-Logbuch](docs/ki-einsatz.md). Die Reflexion in 6.3 ist meine eigene
+> und wurde von der KI nicht verändert. 🔲 _[Reflexion für ARDOR XI selbst ergänzen]_
+>
 > **Stand 09.12.2026 (vor dem Usability-Test).** Kap. 6.1 und 6.2 sind auf den aktuellen Stand gebracht (vorher: Stand 30.11., Zwischenabgabe Übung 11). Die Reflexion in 6.3 stammt vom 30.11. und wird nach dem Test ergänzt. Alle Schritte stehen mit Datum und Commit im [KI-Logbuch](docs/ki-einsatz.md); dieses Kapitel fasst sie zusammen. Mit 🔲 markierte Stellen muss ich noch bestätigen.
 
 ### 6.1 KI-Tools
@@ -968,8 +1006,14 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - **Codex** (OpenAI) am 20.12.2026 für eine technische Review des Stands `ab0d22b` in einer separaten Kopie
     (Paket 08.5, [Belege](docs/tests-paket-08-5/codex-review-08/Review.md)); das Modell steht nicht im Bericht. Die
     Umsetzung der Befunde machte danach Claude Code (Kap. 4.1.14, [KI-Logbuch](docs/ki-einsatz.md)).
-  - Andere KI-Tools habe ich nicht verwendet. Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen,
-    ob vor dem 20.12. weitere Tools wie Codex oder ChatGPT im Einsatz waren]_
+  - **Codex und ChatGPT (OpenAI) ab 21.12.2026 (ARDOR XI):** Codex für die Review vor Paket 16, die visuelle
+    Überarbeitung (Paket 17) und die Vorbereitung des Abschlusspakets 18; ChatGPT für die Bildaufträge der fiktiven
+    Porträts (Paket 17) und laut Übergabe auch der acht Ganzkörperfiguren (Paket 18). 🔲 _[Werkzeug und Datum der
+    Bildaufträge bestätigen]_
+  - **Claude Code (Paket 18, 21.12.2026):** Integration der Ganzkörperfiguren, Tests, Nachweismatrix und Abgleich der
+    Dokumentation ([KI-Logbuch](docs/ki-einsatz.md)).
+  - Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen, ob vor dem 20.12. weitere Tools im Einsatz
+    waren]_
 - **Zweck & Umfang**:
   - **Mindestumfang (Übung 11):** Der KI-Agent hat nach meinem freigegebenen Plan den Code der App geschrieben (Routen, Komponenten, Datenbankzugriff, Validierung, Seed-Skript, Konfiguration), ebenso Entwürfe von `AGENTS.md`, dieser README und des KI-Logbuchs. Grundlage waren meine eigenen Unterlagen (Übungen 8–10, Mockup, Code von Übung 6, Kursvorgaben).
   - **Werkzeuge und Qualität (04.12.):** ESLint, Prettier, svelte-check, Vitest- und Playwright-Tests, GitHub Actions, Netlify Deploy Previews, Lighthouse-Messungen und Screenshots.

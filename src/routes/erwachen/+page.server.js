@@ -128,6 +128,8 @@ export async function load({ cookies, url }) {
 		neben: typInfo(typVon(charakter?.nebentyp)),
 		wiederholungen: charakter?.wiederholungen?.length ?? 0,
 		figur: figurFuer(spieler),
+		// Paket 18: the full-body illustration wears the blue outfield kit, so goalkeepers keep the drawing
+		torwart: position === 'torwart',
 		figuren: FIGUREN.map((f) => ({ id: f.id, nr: f.nr, beschreibung: figurBeschreibung(f.id) })),
 		zielOptionen: ZIEL_OPTIONEN.map(({ id, name }) => ({ id, name })),
 		hauptziel: ziele.haupt,

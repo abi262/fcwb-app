@@ -545,6 +545,29 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **[TEST]** [Prüfbericht](testbericht-ardor-xi-17.md) und [Gestaltungsvergleich](designentscheide-17.md). Die Wirkung auf die Motivation ist offen.
 - **Meine eigene Prüfung und Bewertung:** _[persönlich ergänzen]_
 
+### Paket 18 · Abschluss mit Claude Code · 21.12.2026
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine` auf
+  `feat/ardor-xi-16-quality` ab `37229f2`. Nicht gepusht, nicht deployt.
+- **[PL] Mein Auftrag (Beispiel-Prompt, gekürzt):** «Übernimm den lokalen Abschluss … Priorität 1: Bestehensvoraussetzungen,
+  Kernabläufe, Daten- und Bildschutz sowie widersprüchliche Dokumentation. Priorität 2: mobile Bedienbarkeit … und die acht
+  neuen Anime-Ganzkörpergrafiken … Niemals Tests lockern oder Ergebnisse erfinden.» Dazu die Abnahmelisten
+  `02-ABNAHME.md` und `03-ZHAW.md` aus dem Übergabepaket. Plan mit 8 Schritten, von mir freigegeben.
+- **[KI] Umgesetzt:**
+  - Ganzkörper-Illustration in Profil und Enthüllung mit Ersatz durch die Vektorfigur, Kasten «Angelegte Ausstattung»
+    und Ausnahme für Torhüter ([Designentscheide 18](designentscheide-18.md)).
+  - Selbst gefundene Probleme: Der Bildbogen hat einen hellen Hintergrund und wirkte als grauer Kasten → Rahmen mit
+    Randverlauf; die blaue Illustration hätte Torhütern ein falsches Basistrikot gezeigt → Vektorfigur.
+  - Tests: neu `paket18.spec.js` (acht Zuordnungen, Wechsel, Ausfall, Torhüter, Laden nur in sichtbaren Ansichten);
+    in `ardor-design.spec.js` die Ganzkörperansicht in die Breiten- und Textgrössenprüfung aufgenommen. Zwei bestehende
+    Prüfungen angepasst, ohne sie zu lockern: «Figur vorhanden» akzeptiert jetzt SVG **oder** die geladene
+    Illustration; vor der Messung wird auf das Ende des Ladens gewartet (sonst unterbrach SvelteKits
+    Verlaufsaktualisierung den nächsten Seitenaufruf im Test).
+  - Dokumentation: [Nachweismatrix](nachweismatrix.md), README-Kopf mit getrennten Versionen, Kap. 3.5 ohne
+    «Runde 2 läuft», Kap. 4.1.19, Kap. 6.1 (Codex und ChatGPT ergänzt), [Issue-Entwürfe](issues/paket-18.md).
+- **[TEST]** [Prüfbericht Paket 18](testbericht-ardor-xi-18.md). Keine Usability-Ergebnisse.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

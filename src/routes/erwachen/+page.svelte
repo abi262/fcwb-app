@@ -4,6 +4,7 @@
 	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import HaltenKnopf from '#lib/components/HaltenKnopf.svelte';
 	import MangaSzene from '#lib/components/MangaSzene.svelte';
@@ -287,12 +288,13 @@
 			</p>
 			<div class="buehne">
 				<div class="enthuellt">
-					<CharakterFigur
+					<AnimeGanz
 						figur={data.figur}
+						nurVektor={data.torwart}
+						beschreibung="Illustration deiner Figur, Spielertyp {data.haupt?.name}"
 						pose="sieg"
 						aura={{ haupt: data.haupt?.farbe, neben: data.neben?.farbe }}
 						effekte={2}
-						beschreibung="Deine Figur mit der Aura von {data.haupt?.name}"
 					/>
 				</div>
 				{#each Array.from({ length: 14 }, (_, i) => i) as i (i)}

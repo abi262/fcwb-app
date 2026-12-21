@@ -1,6 +1,7 @@
 <script>
 	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
 	import ProfilKarte from '#lib/components/ProfilKarte.svelte';
@@ -25,6 +26,9 @@
 	let erstesMal = $derived(!data.spieler.profil);
 	let werte = $derived(form?.werte ?? profilZuWerten(data.spieler.profil));
 	let a = $derived(data.ardor);
+	// Paket 18: the illustration wears the blue outfield base kit; a goalkeeper's base kit is black,
+	// so goalkeepers keep the drawn figure in their real kit
+	let torwart = $derived(data.spieler.profil?.position === 'torwart');
 	let bereiche = $derived(
 		a
 			? [
@@ -106,6 +110,24 @@
 					<CharakterFigur figur={a.karte.figur} ansicht="portrait" effekte={0} />
 				</div>
 				<div class="figur-gross">
+					<AnimeGanz
+						figur={a.karte.figur}
+						nurVektor={torwart}
+						beschreibung={torwart
+							? `Deine Figur im Trikot ${a.karte.trikotName ?? a.karte.trikot}`
+							: 'Illustration deiner Figur im blauen Basistrikot'}
+						kit={torwart ? a.karte.trikot : 'E'}
+					/>
+				</div>
+				{#if !torwart}
+					<p class="leise bildhinweis">Illustration · Basistrikot für alle Stufen</p>
+				{/if}
+				<h2>
+					{a.karte.titel ?? a.karte.name}{#if a.karte.faehigkeit}&nbsp;· {a.karte.faehigkeit}{/if}
+				</h2>
+			</section>
+			<section class="kasten ausstattung" aria-labelledby="ausstattung-titel">
+				<div class="figur-klein">
 					<CharakterFigur
 						figur={a.karte.figur}
 						kit={a.karte.trikot}
@@ -114,14 +136,15 @@
 						beschreibung="Deine Figur im Trikot {a.karte.trikotName ?? a.karte.trikot}"
 					/>
 				</div>
-				<h2>
-					{a.karte.titel ?? a.karte.name}{#if a.karte.faehigkeit}&nbsp;· {a.karte.faehigkeit}{/if}
-				</h2>
-				<p class="leise">
-					Trikot {a.karte.trikotName} · Aura {a.karte.aura
-						?.name}{#if a.karte.aura?.nebenName}&nbsp;+
-						{a.karte.aura.nebenName}{/if}
-				</p>
+				<div>
+					<h2 id="ausstattung-titel">Angelegte Ausstattung</h2>
+					<p>Trikot {a.karte.trikotName ?? a.karte.trikot}</p>
+					<p>
+						Aura {a.karte.aura?.name ?? 'noch offen'}{#if a.karte.aura?.nebenName}&nbsp;+
+							{a.karte.aura.nebenName}{/if}
+					</p>
+					<a class="textlink" href="/kabine">Ausrüstung in der Kabine</a>
+				</div>
 			</section>
 		{:else if a.ansicht === 'team'}
 			<ProfilKarte karte={a.team} effekte={a.effekte} />
@@ -295,6 +318,28 @@
 	}
 	.buehne h2 {
 		margin: 0.5rem 0 0;
+	}
+	.bildhinweis {
+		margin: 0.25rem 0 0;
+	}
+	.ausstattung {
+		display: flex;
+		gap: 0.9rem;
+		align-items: center;
+	}
+	.ausstattung p {
+		margin: 0.15rem 0;
+	}
+	.figur-klein {
+		flex: none;
+		width: 72px;
+		height: 128px;
+	}
+	.textlink {
+		display: inline-block;
+		min-height: 44px;
+		padding-top: 0.6rem;
+		color: var(--akzent-text);
 	}
 	.leise {
 		color: var(--text-leise);

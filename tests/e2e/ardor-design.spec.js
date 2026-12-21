@@ -33,6 +33,7 @@ async function mitCharakter() {
 
 const NEUE_SEITEN = [
 	'/profil',
+	'/profil?ansicht=ganz',
 	'/profil/entwicklung',
 	'/profil/ziele',
 	'/profil/sichtbarkeit',
@@ -81,6 +82,8 @@ test('new pages fit 320, 375, 390 and 412 px and the desktop without horizontal 
 		await page.setViewportSize({ width: breite, height: 800 });
 		for (const pfad of NEUE_SEITEN) {
 			await page.goto(pfad);
+			// wait for hydration (SvelteKit's history update would interrupt the next goto)
+			await page.waitForLoadState('networkidle');
 			const b = await page.evaluate(() => document.documentElement.scrollWidth);
 			if (b > breite) probleme.push(`${pfad} bei ${breite}: ${b} px`);
 		}
@@ -97,6 +100,7 @@ test('200 % text: the new pages stay readable without horizontal scrolling at 36
 	const probleme = [];
 	for (const pfad of NEUE_SEITEN) {
 		await page.goto(pfad);
+		await page.waitForLoadState('networkidle');
 		await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
 		const b = await page.evaluate(() => document.documentElement.scrollWidth);
 		if (b > 360) probleme.push(`${pfad}: ${b} px`);
@@ -154,7 +158,11 @@ test('without the local pictures every page shows drawn figures and no broken im
 				.map((i) => i.src)
 		);
 		if (kaputt.length) probleme.push(`: ${kaputt.join(', ')}`);
-		if ((await page.locator('svg').count()) === 0) probleme.push(`: keine Figur`);
+		// a figure is either drawn (SVG) or the public full-body illustration of Paket 18 (not local)
+		const figuren =
+			(await page.locator('svg').count()) +
+			(await page.locator('.motiv[data-quelle="illustration"] img').count());
+		if (figuren === 0) probleme.push(`: keine Figur`);
 	}
 	expect(probleme).toEqual([]);
 });
