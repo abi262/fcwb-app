@@ -33,7 +33,7 @@ describe('Repo-Prüfung (Codex-Review P6)', () => {
 	});
 
 	it('erkennt Rasterbilder als Daten-URI, nicht aber SVG', () => {
-		expect(hatDatenbild('src="data:image/jpeg;base64,/9j/4AAQ"')).toBe(true);
+		expect(hatDatenbild('src="data:' + 'image/jpeg;base64,/9j/4AAQ"')).toBe(true);
 		expect(hatDatenbild('url("data:image/svg+xml,%3Csvg")')).toBe(false);
 	});
 });

@@ -489,6 +489,55 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht 13–15](testbericht-ardor-xi-13-15.md).
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 21.12.2026 – Codex-Review und Paket 16 Trainerbereich (README 4.1.17)
+
+- **Tool / Modell:** ChatGPT Codex für das Review des Stands `cdc3500`. Claude Code (Desktop-App), Modell Claude
+  Opus 5.5, im Worktree `fcwb-wt-kabine` für die Umsetzung. Neuer Branch `feat/ardor-xi-16-quality` ab `cdc3500`
+  (lokal, nicht gepusht).
+- **Mein Auftrag:**
+  - Die acht Codex-Befunde (P1–P8) beheben.
+  - Paket 16 nach dem Prototyp `Trainer.html` umsetzen.
+  - Dann Gestaltung vergleichen, alle Tests laufen lassen, die Doku nachführen und einen Abschlussbericht mit
+    Bewertung schreiben.
+  - Kein Push, Merge oder Deployment. Keine neuen Abhängigkeiten. Nur die lokale `fcwbDB_test`.
+  - Keine erfundenen Ergebnisse oder Reflexionen.
+- **Was ich im Chat entschieden habe:**
+  - Zwei Codes mit gleichen Rechten.
+  - P0 und P1 vollständig, P2 nur bei stabilem Kern.
+  - Wappen lokal bis zur schriftlichen Freigabe; öffentliche Builds mit neutralem SVG-Abzeichen.
+  - Trikotbilder lokal.
+  - Auch `npm run seed` nur auf die lokale Testdatenbank.
+  - Trainerstimme und Helferzusagen auch mit konkurrierenden Anfragen prüfen.
+  - Die Ergänzungen 1–10 zum Plan (Abschnitt 2a).
+- **Was die KI gemacht hat:**
+  - Befunde geprüft und bestätigt, Plan mit Phasen A und B; nach meiner Freigabe umgesetzt in Teilcommits.
+  - Phase A: Teamdaten, Texte, Test-DB-Prüfung, modaler Dialog, Build-Schutz mit Hashes, Repo-Prüfung, reine
+    Beispieldaten, Fehlerfokus ohne `$effect`.
+  - Phase B:
+    - Rollen und die gemeinsame Trainerstimme mit Übernahme alter Stimmen.
+    - Dashboard, Erinnerungen ohne Versand und Helfereinsätze.
+    - Taktiktafel, Live-Modus und Versionen für die Teamwochen.
+  - Neue Unit- und E2E-Tests, u. a. mit parallelen Anfragen und zwei Browser-Kontexten. Bestehende Tests nur dort
+    angepasst, wo sich das Verhalten gewollt geändert hat (Trikotfotos → SVG; Begründung im
+    [Testbericht](testbericht-ardor-xi-16.md)).
+  - Dabei selbst gefundene Fehler: doppelte Id auf der Einsatzseite, abgesagte Spieler auf der veröffentlichten Bank,
+    horizontales Scrollen bei 360 px auf zwei neuen Seiten, eine durch einen Schreibfehler der KI beschädigte Zeile in
+    den offenen Fragen (Punkt 55). Alle korrigiert.
+- **Vorschläge der KI, noch nicht bestätigt:**
+  - Reihenfolge der Ersatzvorschläge.
+  - Regeln des Trainingshinweises (nach der 75. Minute, erste 15 Minuten, mindestens 3 Berichte).
+  - Spieldauer für Überschneidungen (60 Minuten vor bis 120 Minuten nach Anpfiff).
+  - Dashboard oben auf `/trainer` statt `/trainer/kader`.
+- **Codex-Note 86/100:** subjektive technische KI-Einschätzung des Stands vorher, keine menschliche Bewertung.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht Paket 16](testbericht-ardor-xi-16.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Codex · lokaler Abschluss Paket 16 (21.12.2026)
+
+- **[TEST]** Vorhandene E2E-Protokolle geprüft, lokale Bilder mit Beispieldaten neu erstellt, Layout mit Entwürfen verglichen und Navigation in zwei Browsern nachgemessen. [Testbericht](testbericht-ardor-xi-16.md).
+- **[KI]** Platz für «Aufstellung» nach Textlänge verteilen und im Screenshot-Beispiel zwei Halbzeiten verwenden. Lokal umgesetzt. Keine Freigabe durch Testpersonen abgeleitet.
+- **Persönliche Prüfung und Reflexion:** _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

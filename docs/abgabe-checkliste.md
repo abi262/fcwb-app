@@ -78,6 +78,26 @@ gepusht, nicht gemergt, nicht deployt.
 | KI-Logbuch: persönliche Felder                          | 🔲     | nur durch mich                                                                    |
 | Push, PR, Merge, Deployment                             | 🔲     | erst nach meiner Freigabe                                                         |
 
+## Stand nach Codex-Review und Paket 16 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-16-quality` (ab `cdc3500`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                  | Status | Nachweis / was fehlt                                          |
+| ------------------------------------------------------ | ------ | ------------------------------------------------------------- |
+| Codex-Befunde P1–P8 behoben                            | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md), Abschnitt 1     |
+| Paket 16 P1 umgesetzt (B1–B7)                          | ✅     | README 4.1.17, [Designentscheide 16](designentscheide-16.md)  |
+| Paket 16 P2 (B8, B9, Planungsfelder)                   | 🔲     | [Offene Frage 61](offene-fragen.md)                           |
+| Tests inkl. paralleler Anfragen                        | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md)                  |
+| Screenshots als JPEG                                   | ✅     | `docs/screenshots/ardor-xi-16/` (Beispieldaten)               |
+| Wappen und Trikotbilder lokal, Build geprüft           | ✅     | `npm run build`, `npm run pruefe:repo`                        |
+| Schriftliche Freigabe Wappen, Rechte Trikotbilder      | 🔲     | [Offene Fragen 56, 57](offene-fragen.md)                      |
+| `CO_TRAINER_CODE` in Netlify                           | 🔲     | nur durch mich ([Offene Frage 58](offene-fragen.md))          |
+| Trainertest mit Menschen                               | 🔲     | [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md)     |
+| Issues für Paket 16                                    | 🔲     | Commits «issue pending» ([Offene Frage 62](offene-fragen.md)) |
+| KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                |
+| Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                     |
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |

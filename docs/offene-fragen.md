@@ -257,9 +257,45 @@ entschieden.
     - Vorschlag: Issues anlegen und im PR nennen.
 55. **Übungsclips in einem Build.**
     - Kontext: Die Clips liegen im git-ignorierten Ordner static/videos/. Seit dem Build-Schutz (Pakete 13–15)
-      entfernt
-      pm run build diesen Ordner aus jedem Build; die App zeigt dort deshalb überall «Video folgt.».
-      Mit
-      pm run dev erscheinen die Clips lokal weiterhin. Auf Netlify war das schon vorher so (Ordner nicht im Repo).
+      fehlt dieser Ordner in jedem Build von `npm run build`; die App zeigt dort deshalb überall «Video folgt.».
+      Mit `npm run dev` erscheinen die Clips lokal weiterhin. Auf Netlify war das schon vorher so (Ordner nicht im
+      Repo). Seit Paket 16 kopiert der Build nur eine öffentliche Kopie von static/ ohne lokale Ordner.
     - Vorschlag: Erst wenn Trainer und gefilmte Person die Veröffentlichung freigeben, die Clips in einen öffentlichen
-      Ordner verschieben und ideos aus scripts/build-schutz.js streichen.
+      Ordner verschieben und `videos` aus scripts/build-schutz.js streichen.
+    - (Text am 21.12.2026 repariert: Eine frühere Fassung enthielt durch einen Schreibfehler der KI Steuerzeichen.)
+
+## Paket 16 · Trainerbereich und Codex-Review (21.12.2026)
+
+56. **Schriftliche Freigabe für das Vereinswappen.**
+    - Kontext: Laut Projektleitung hat der Präsident der App mündlich zugestimmt. Ob das auch die öffentliche
+      Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
+      seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
+      Die Git-Historie enthält die früheren Fassungen weiterhin (bewusst nicht umgeschrieben).
+    - Vorschlag: Schriftliche Bestätigung einholen; danach Wappen zurück nach static/ und Abzeichen ersetzen.
+57. **Rechte an den Trikotbildern.**
+    - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
+      nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
+    - Vorschlag: Herkunft und Nutzungsrechte klären, erst dann wieder öffentlich verwenden.
+58. **CO_TRAINER_CODE in Netlify.**
+    - Kontext: Ohne gesetzten Code gibt es nur den Trainer. Setzen kann ihn nur die Projektleitung.
+    - Vorschlag: Vor dem Trainertest in Netlify (und lokal in .env) einen eigenen Code setzen, nicht denselben wie
+      TRAINER_CODE.
+59. **Lighthouse-Berichte und ältere Screenshots mit dem Wappen.**
+    - Kontext: Die Berichte in docs/lighthouse/ enthalten Bildschirmfotos mit dem Wappen als eingebettete Bilder.
+      `npm run pruefe:repo` meldet sie als dokumentierte Ausnahme, bricht aber nicht ab. Auch die Screenshots in
+      docs/screenshots/ (runde1, vorher, anpfiff, paket-08-5, ardor-xi) zeigen das Wappen im Kopf. Die Screenshots
+      der Pakete 13–15 sind seit Paket 16 neu aufgenommen (JPEG, neutrales Abzeichen); die alten PNG liegen lokal
+      ausserhalb des Repos.
+    - Vorschlag: Mit Punkt 56 entscheiden; bei fehlender Freigabe Berichte und Screenshots neu erzeugen.
+60. **Fachliche Freigabe der Trainingsvorlagen und Ersatzvorschläge.**
+    - Kontext: Vorschläge der Teamwochen sind als «KI-Vorlage, fachlich nicht freigegeben» markiert. Die Reihenfolge
+      der Ersatzvorschläge (Stammposition vor positionsfremd vor eingesetzt) ist ein KI-Vorschlag.
+    - Vorschlag: Im Trainertest mit dem Trainer prüfen.
+61. **Nicht umgesetzt aus Paket 16 (P2/P3).**
+    - Zusätzliche Planungsfelder (Intensität, Spieleranzahl, Material, Aufbau, Coaching, einfacher/schwerer) und
+      kombinierbare Philosophien; eigene Formation, Laufwege; Spielerentwicklung und gezieltes Feedback (B8);
+      Druck-CSS, CSV- und PNG-Export (B9); echte Benachrichtigungen, persönliche Zugänge, weitere Teams.
+    - Vorschlag: Nach dem Trainertest priorisieren.
+62. **Issues für Paket 16.**
+    - Kontext: Commits tragen «issue pending». Branch `feat/ardor-xi-16-quality` ist lokal, nicht gepusht.
+    - Vorschlag: Issues anlegen und im PR nennen.

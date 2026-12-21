@@ -46,12 +46,16 @@
 		list-style: none;
 		margin: 0;
 		padding: 0.25rem;
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: 0.25rem;
 		border-radius: var(--radius);
 		background: var(--weiss);
 		border: 1px solid var(--rand);
+	}
+	li {
+		flex: 1 1 auto;
+		min-width: 0;
 	}
 	a {
 		display: flex;

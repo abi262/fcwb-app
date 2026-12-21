@@ -183,6 +183,14 @@
   - **Sichtbarer Fokus:** Fokusring dunkelblau (Kontrast 6.3:1), im blauen Header weiss – für die Bedienung mit Tastatur.
   - **Abweichungen für die Trainingspläne (4.1.2), nicht im Mockup:** Vor der Wochenübersicht stehen beim ersten Öffnen die Seiten «Wer bist du?» und «Mein Profil». Die Fokus-Karte zeigt bei einem Plan zusätzlich «Trainingsplan: Woche 4 von 10 · Aufbau». Unten auf der Wochenübersicht stehen neu «Mein Profil» und «Spieler wechseln». Plan-Übungen tragen auf der Detailseite einen Gesundheitshinweis und die Quelle («Basierend auf …»). Farben, Karten, Status und Aktionen bleiben wie im Mockup.
   - **Abweichungen für die Kabine (4.1.5, Vorschau, nicht im Mockup):** Zwei neue Seiten /kabine und /kabine/trikots mit dunklen Sammelkarten für die Trikots. Sie sind von den getesteten Seiten aus nicht verlinkt, damit Runde 2 unverändert bleibt. Im blauen Kopf aller Seiten steht neu das vollständige Vereinswappen als PNG (static/fcwb/vereinswappen.png) statt des bisherigen JPG; das Original static/fcwb-logo.jpg bleibt im Repository.
+  - **Abweichungen für Paket 16 (Trainerbereich, 21.12.2026, Kap. 4.1.17):**
+    - Wappen und Trikotfotos sind nur noch lokal. Öffentlich zeigt der Kopf ein neutrales SVG-Abzeichen «FCWB», und die Trikots sind gezeichnete Figuren.
+    - Der Trainer-Bereich hat eine eigene Navigation: Übersicht | Planung | Aufstellung | Live.
+    - Das Dashboard steht oben auf `/trainer`. Kader und Einheiten folgen darunter unter derselben Adresse; der Plan sah dafür `/trainer/kader` vor.
+    - Statt des Rollenumschalters im Prototyp gibt es eine Anmeldung mit zwei Codes.
+    - Statt simulierter Antworten gibt es echte Formulare.
+    - Erinnerungen werden nur vorbereitet, nicht verschickt.
+    - Druckansicht und Exporte aus dem Prototyp sind nicht umgesetzt.
 
 #### 3.4.2. Umsetzung (Technik)
 
@@ -567,7 +575,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
   - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [tests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
-- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid.
+- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. Die Git-Historie enthält die früheren Dateien weiterhin.
 - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
@@ -860,6 +868,38 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Restfragen:** Gewichte TW/IV/ST, Attributquellen, Captain-Vergabe, OVR beim Saisonwechsel
   ([offene Fragen 47–54](docs/offene-fragen.md)).
 
+#### 4.1.17 ARDOR XI: Codex-Review und Trainerbereich (Paket 16, 21.12.2026, Branch `feat/ardor-xi-16-quality`)
+
+- **Ausgangslage:** Codex hat den Stand `cdc3500` geprüft und acht Befunde gemeldet (P1–P8). Danach folgte Paket 16
+  nach dem Offline-Prototyp `Trainer.html`, ausgehend von meiner Erfahrung als Co-Trainer: Nachfragen nach Zusagen,
+  unbesetzte Helfereinsätze, untergehende Zusagen, kurzfristige Ausfälle, wechselnde Positionen. Details:
+  [Designentscheide 16](docs/designentscheide-16.md), [Entwicklungsprozess 3a](docs/entwicklungsprozess.md).
+  Lokal committet, **nicht gepusht, gemergt oder deployt**.
+- **Codex-Befunde, umgesetzt:**
+  - Teamdaten minimiert: Der Kader sendet nur freigegebene Felder; alle neun Sichtbarkeitsfelder sind wirksam.
+  - Ehrliche Texte statt «nur du siehst es».
+  - E2E-Tests und `npm run seed` laufen nur auf der lokalen `fcwbDB_test`.
+  - Der Freischaltungsdialog ist ein natives modales `<dialog>`.
+  - Der Build-Schutz greift schon vor dem Kopieren und prüft danach Hashes und eingebettete Bilder; dazu kommt
+    neu `npm run pruefe:repo`.
+  - Beispieldaten werden nur über `db.js` geschrieben.
+  - Kein `$effect` mehr.
+- **Paket 16:**
+  - Trainer und Co-Trainer haben je einen eigenen Code und dieselben Rechte, aber eine gemeinsame Trainerstimme.
+  - Dashboard mit nächstem Termin, Aufgaben, Beteiligung und Mannschaftsziel.
+  - Erinnerungen werden vorbereitet und markiert, ohne Versand.
+  - Helfereinsätze haben atomare Zusagen und eine Prüfung auf Überschneidungen.
+  - Taktiktafel mit vier Formationen und Ersatzvorschlägen nach Stammposition.
+  - Live-Modus mit Serveruhr, Ereignissen und Spielbericht, der erst nach der Bestätigung zählt.
+  - Alle Trainerobjekte haben Versionen: Eine gleichzeitige Änderung gibt 409, und die Eingaben bleiben.
+- **Nicht umgesetzt (P2/P3):** zusätzliche Planungsfelder, eigene Formation, gezieltes Feedback, Exporte, echte
+  Benachrichtigungen ([offene Fragen 56–62](docs/offene-fragen.md)).
+- **Tests:** [Testbericht Paket 16](docs/testbericht-ardor-xi-16.md). **Kein Trainertest durchgeführt**; vorbereitet:
+  [Aufgabenblatt Trainertest](docs/aufgabenblatt-ardor-xi-16.md). Die Codex-Note 86/100 zum Stand vorher ist eine
+  subjektive technische KI-Einschätzung.
+- **Neue Umgebungsvariable:** `CO_TRAINER_CODE` (optional; ohne sie gibt es nur den Trainer). In Netlify setzt sie nur
+  die Projektleitung.
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
@@ -985,7 +1025,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Netlify-Konfiguration nach dem Kurs-Tutorial «Deployment auf Netlify» (SW07) und der [SvelteKit-Dokumentation zu adapter-netlify](https://svelte.dev/docs/kit/adapter-netlify).
   - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
   - Übungsbibliothek und Planvorlagen (4.1.2): Schritte in eigenen Worten, jeweils «basierend auf» der angegebenen Studie oder dem FIFA-11+-Manual; nichts wörtlich übernommen. Quellenliste: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md).
-  - Vereinswappen des FC Weinfelden-Bürglen im Header (`static/fcwb-logo.jpg`, seit 4.1.3), verwendet mit Zustimmung des Vereins; sonst keine fremden Bilder. Das Favicon ist ein eigenes, einfaches SVG.
+  - Vereinswappen des FC Weinfelden-Bürglen im Header (seit 4.1.3), laut Projektleitung mündlich vom Verein für die App erlaubt. Seit Paket 16 nur noch lokal (`static/lokal/fcwb/`, nicht im Repository); öffentliche Builds zeigen ein neutrales SVG-Abzeichen (Kap. 4.1.17). Sonst keine fremden Bilder. Das Favicon ist ein eigenes, einfaches SVG.
   - Usability-Evaluation: SUS nach Brooke (1996), deutsche Fassung von Ruegenhagen und Rummel ([SAP Community, gemeinfrei](https://community.sap.com/t5/additional-blog-posts-by-sap/system-usability-scale-jetzt-auch-auf-deutsch/ba-p/13487686)); Einordnung nach Bangor, A., Kortum, P. & Miller, J. (2009). Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale. _Journal of Usability Studies_, 4(3), 114–123. [uxpajournal.org/?p=1440](https://uxpajournal.org/?p=1440); Kano-Auswertung nach Berger et al. (1993). Details in [docs/usability-test.md](docs/usability-test.md), Abschnitt 6.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)

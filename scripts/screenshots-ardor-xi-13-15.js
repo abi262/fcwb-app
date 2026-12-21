@@ -1,4 +1,5 @@
 // ARDOR XI Pakete 13–15: after screenshots of the new pages (docs only), sample data and drawn figures only.
+// Since Paket 16 as JPEG (quality 80) and with the neutral badge instead of the crest.
 // Usage (a server with the TEST database must run; the script refuses any other database):
 //   node --env-file=.env.test scripts/screenshots-ardor-xi-13-15.js http://localhost:4174 \
 //        docs/screenshots/ardor-xi-13-15/nachher
@@ -79,7 +80,12 @@ for (const [pfad, name] of SEITEN) {
 		const page = await context.newPage();
 		const antwort = await page.goto(basis + pfad);
 		await page.waitForLoadState('networkidle');
-		await page.screenshot({ path: `${ordner}/${name}-${breite}.png`, fullPage: true });
+		await page.screenshot({
+			path: `${ordner}/${name}-${breite}.jpg`,
+			fullPage: true,
+			type: 'jpeg',
+			quality: 80
+		});
 		ergebnisse.push(`${pfad} @ ${breite}: ${antwort?.status()}`);
 		await context.close();
 	}
@@ -101,7 +107,12 @@ for (const [pfad, name] of SEITEN) {
 		['/erwachen?schritt=frage', 'erwachen-frage']
 	]) {
 		const antwort = await page.goto(basis + pfad);
-		await page.screenshot({ path: `${ordner}/${name}-360.png`, fullPage: true });
+		await page.screenshot({
+			path: `${ordner}/${name}-360.jpg`,
+			fullPage: true,
+			type: 'jpeg',
+			quality: 80
+		});
 		ergebnisse.push(`${pfad} @ 360: ${antwort?.status()}`);
 	}
 	await context.close();

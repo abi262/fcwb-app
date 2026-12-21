@@ -49,6 +49,43 @@ Kapitel 1–4 und die Commits. Wo eine Angabe fehlt, steht «offen».
 - **[HYP]** Getrennte Werte (XP, Saisonpunkte, OVR, Trophäen) verwirren nicht.
 - **[HYP]** Die freiwillige Teammeldung eines Aufstiegs wird geschätzt und nicht als Vergleich erlebt.
 
+## 3a. Paket 16: Trainerbereich und Codex-Review (21.12.2026, Branch `feat/ardor-xi-16-quality`)
+
+- **Ausgangsprobleme [PL]:** Aus der eigenen Erfahrung als Co-Trainer: wiederholtes Nachfragen nach Zusagen,
+  unterbesetzte Helfereinsätze im Chat, Zusagen, die untergehen, kurzfristige Ausfälle und häufig wechselnde
+  Positionen. Das ist eine Erfahrung, keine geprüfte Ursache und keine Bewertung bestehender Vereinslösungen.
+- **[HYP]** Klare Aufgaben, Ersatzvorschläge auf der Stammposition und eine verbindlich freigegebene Woche erleichtern
+  die Organisation. Prüfung: [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md).
+- **Berechtigungen früher und neu:**
+
+  | Stand             | Trainer-Bereich                                  | Trainerstimme          | Freigaben               |
+  | ----------------- | ------------------------------------------------ | ---------------------- | ----------------------- |
+  | bis Paket 08      | offen, ohne Login                                | –                      | ohne Angabe, wer        |
+  | Pakete 10–15      | ein Trainer-Code, signiertes Cookie              | eine Stimme `trainer`  | ohne Angabe, wer        |
+  | Paket 16 **[PL]** | zwei Codes (Trainer, Co-Trainer), gleiche Rechte | eine gemeinsame Stimme | mit `von` und Versionen |
+
+- **Entscheide dieser Runde:**
+
+  | Thema              | Alternativen                                      | Entscheid                                                     | Kennz. |
+  | ------------------ | ------------------------------------------------- | ------------------------------------------------------------- | ------ |
+  | Rollen             | ein Code · zwei Codes · persönliche Konten        | zwei Codes mit gleichen Rechten                               | [PL]   |
+  | Umfang             | alles · P0 + P1 · P0 + P1 + Teile P2              | P0 und P1 vollständig, P2 nur bei stabilem Kern               | [PL]   |
+  | Wappen             | öffentlich lassen · lokal und neutrales Abzeichen | lokal bis zur schriftlichen Freigabe; neutrales SVG-Abzeichen | [PL]   |
+  | Trikotbilder       | öffentlich lassen · lokal und SVG-Figur           | lokal, Rechte ungeklärt                                       | [PL]   |
+  | Testdatenbank      | Ausnahme für `npm run seed` · keine Ausnahme      | auch `npm run seed` nur auf die lokale `fcwbDB_test`          | [PL]   |
+  | Erinnerungen       | Versand · vorbereiten und markieren               | nur vorbereiten und markieren, kein Versand                   | [PL]   |
+  | Ort des Dashboards | `/trainer/kader` neu · oben auf `/trainer`        | oben auf `/trainer`, Adressen unverändert                     | [KI]   |
+
+- **Verworfen oder zurückgestellt:** Demo-Rollenumschalter des Prototyps (ersetzt durch Code-Anmeldung), simulierte
+  Antworten (ersetzt durch echte Formulare), Druckfenster und Exporte (offen), automatische Benachrichtigungen,
+  Vereinsleitung und weitere Teams (P3).
+- **Grenzen:** Wer einen Code kennt, gilt als diese Rolle. Die Spielerwahl ist frei (keine persönlichen Konten).
+  Spielminuten und Trainingshinweise nur mit ausreichend bestätigten Daten.
+- **Abgrenzung zur Vereinslösung:** Die App ersetzt keine Vereinssoftware; sie bündelt nur die Abläufe dieses Teams.
+- **[TEST]** Ergebnisse: [Testbericht Paket 16](testbericht-ardor-xi-16.md). **[UX]** Noch kein Trainertest.
+- Codex-Review des Stands `cdc3500`: acht Befunde (P1–P8), alle umgesetzt (Testbericht, Abschnitt 1). Die Codex-Note
+  86/100 ist eine **subjektive technische KI-Einschätzung**, keine Bewertung durch Menschen.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
