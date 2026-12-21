@@ -15,7 +15,7 @@
 <main class="inhalt">
 	{#if data.angemeldet}
 		<section class="karte" aria-labelledby="angemeldet-titel">
-			<h2 id="angemeldet-titel">Du bist als Trainer angemeldet</h2>
+			<h2 id="angemeldet-titel">Du bist als {data.angemeldet.name} angemeldet</h2>
 			<div class="aktionen">
 				<a class="btn btn-primaer" href={data.ziel}>Zum Trainer-Bereich</a>
 				<form method="POST" action="?/abmelden" {@attach sperreBeimSenden()}>
@@ -25,8 +25,10 @@
 		</section>
 	{:else}
 		<p class="ohne-abstand">
-			Der Trainer-Bereich ist nur für Trainer. Gib den Trainer-Code ein, den du vom Verein erhalten
-			hast. Spieler brauchen keinen Code.
+			Der Trainer-Bereich ist nur für {data.mitCo ? 'Trainer und Co-Trainer' : 'Trainer'}. Gib den
+			Code ein, den du vom Verein erhalten hast{data.mitCo
+				? ': Trainer und Co-Trainer haben je einen eigenen Code und dieselben Rechte'
+				: ''}. Spieler brauchen keinen Code.
 		</p>
 		{#if !data.eingerichtet}
 			<Meldung typ="fehler" text="Der Trainer-Code ist auf diesem Server nicht eingerichtet." />

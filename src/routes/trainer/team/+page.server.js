@@ -10,6 +10,7 @@ import {
 	ANTWORTEN,
 	EREIGNIS_ARTEN,
 	TRAINER_GEWICHT,
+	TRAINERTEAM,
 	pruefeAnkuendigung,
 	pruefeAufstellung,
 	pruefeSpielbericht,
@@ -28,7 +29,7 @@ const MELDUNGEN = {
 	entwurf: 'Entwurf gespeichert. Die Spieler sehen ihn noch nicht.',
 	bericht: 'Spielbericht bestätigt. Er zählt in der Statistik.',
 	'bericht-entwurf': 'Spielbericht als Entwurf gespeichert. Er zählt noch nicht.',
-	stimme: 'Trainerstimme gespeichert (zählt doppelt).'
+	stimme: 'Trainerstimme gespeichert (zählt doppelt, eine Stimme für Trainer und Co-Trainer).'
 };
 
 async function gewaehltesSpiel(url, cookies) {
@@ -48,6 +49,8 @@ export async function load({ url, cookies }) {
 		db.getSpielberichte()
 	]);
 	if (!termin || !alleSpieler || !berichte) error(503, DATEN_FEHLER);
+	// Paket 16 (B1): one shared vote of trainer and co-trainer (an old vote of A2 counts too)
+	const trainerGestimmt = await db.hatAbgestimmt(termin.terminId, TRAINERTEAM);
 	const namen = Object.fromEntries(alleSpieler.map((s) => [s._id, s.name]));
 	const rueck = await rueckmeldungenFuer(termin, { trainer: true });
 	return {
@@ -73,6 +76,7 @@ export async function load({ url, cookies }) {
 		veroeffentlichtAm: aufstellung?.veroeffentlicht?.am ?? null,
 		bericht: berichte.find((b) => b.terminId === spielId) ?? null,
 		arten: EREIGNIS_ARTEN,
+		trainerGestimmt,
 		meldung: MELDUNGEN[url.searchParams.get('meldung')] ?? null
 	};
 }
@@ -153,16 +157,25 @@ export const actions = {
 		zurueck(termin.terminId, bericht.bestaetigt ? 'bericht' : 'bericht-entwurf');
 	},
 
-	trainerstimme: async ({ request }) => {
+	trainerstimme: async ({ request, locals }) => {
 		const daten = await request.formData();
 		const termin = await spielAusFormular(daten);
 		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
 		const fuer = String(daten.get('fuer') ?? '');
 		const kandidaten = termin.aufgebot ?? ((await db.getSpielerListe()) ?? []).map((s) => s._id);
 		if (!kandidaten.includes(fuer)) return fail(400, { fehler: 'Bitte wähle einen Spieler.' });
-		const ergebnis = await db.gibStimme(termin.terminId, 'trainer', fuer, TRAINER_GEWICHT);
+		const ergebnis = await db.gibStimme(
+			termin.terminId,
+			TRAINERTEAM,
+			fuer,
+			TRAINER_GEWICHT,
+			locals.trainer?.rolle ?? null
+		);
 		if (ergebnis === 'vorhanden')
-			return fail(409, { fehler: 'Die Trainerstimme ist schon abgegeben.' });
+			return fail(409, {
+				fehler:
+					'Die Trainerstimme ist schon abgegeben (Trainer und Co-Trainer haben zusammen eine Stimme).'
+			});
 		if (!ergebnis) return fail(500, { fehler: 'Die Stimme konnte nicht gespeichert werden.' });
 		zurueck(termin.terminId, 'stimme');
 	}

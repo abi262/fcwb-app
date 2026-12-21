@@ -14,6 +14,8 @@ process.env.FCWB_HEUTE = 'Mi';
 // ARDOR XI (A2): trainer code of the test server only (no secret: it only opens the trainer area of the
 // server Playwright builds itself against the test database). Locally it may come from .env.test.
 process.env.TRAINER_CODE ||= 'e2e-trainer-code';
+// Paket 16 (B1): second code for the co-trainer, same rights (test server only, no secret)
+process.env.CO_TRAINER_CODE ||= 'e2e-co-trainer-code';
 
 const PORT = 4173;
 const CI = !!process.env.CI;

@@ -236,14 +236,22 @@
 		<h2 id="stimme-titel">Trainerstimme Spieler des Spiels</h2>
 		<form method="POST" action="?/trainerstimme" class="formular" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
-			<label for="stimme-fuer">Stimme (zählt doppelt)</label>
-			<select id="stimme-fuer" name="fuer" required>
-				<option value="">Bitte wählen</option>
-				{#each aufgeboten.length ? aufgeboten : data.spieler as s (s.id)}
-					<option value={s.id}>{s.name}</option>
-				{/each}
-			</select>
-			<button class="btn btn-sekundaer">Stimme abgeben</button>
+			{#if data.trainerGestimmt}
+				<p class="ohne-abstand">
+					Die Trainerstimme für dieses Spiel ist abgegeben. Trainer und Co-Trainer haben zusammen
+					eine Stimme.
+				</p>
+			{:else}
+				<p class="leise ohne-abstand">Eine gemeinsame Stimme für Trainer und Co-Trainer.</p>
+				<label for="stimme-fuer">Stimme (zählt doppelt)</label>
+				<select id="stimme-fuer" name="fuer" required>
+					<option value="">Bitte wählen</option>
+					{#each aufgeboten.length ? aufgeboten : data.spieler as s (s.id)}
+						<option value={s.id}>{s.name}</option>
+					{/each}
+				</select>
+				<button class="btn btn-sekundaer">Stimme abgeben</button>
+			{/if}
 		</form>
 	</section>
 </main>

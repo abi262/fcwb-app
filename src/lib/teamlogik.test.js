@@ -13,6 +13,9 @@ import {
 	sichtbareRueckmeldung,
 	statistik,
 	umfrageErgebnis,
+	waehlerSchluessel,
+	berichtNachKorrektur,
+	TRAINERTEAM,
 	zusammenfassung
 } from './teamlogik.js';
 
@@ -214,5 +217,54 @@ describe('Countdown', () => {
 			minuten: 0
 		});
 		expect(countdown('2027-02-21', '16:30', new Date('2027-03-01T00:00:00Z'))).toBeNull();
+	});
+});
+
+describe('gemeinsame Trainerstimme (Paket 16, B1)', () => {
+	it('fasst die alte Trainerstimme und die neue Trainerteam-Stimme zusammen', () => {
+		expect(TRAINERTEAM).toBe('trainerteam');
+		expect(waehlerSchluessel(TRAINERTEAM)).toEqual(['trainerteam', 'trainer']);
+	});
+	it('ändert nichts an den Schlüsseln der Spieler', () => {
+		expect(waehlerSchluessel('65a000000000000000000001')).toEqual(['65a000000000000000000001']);
+	});
+});
+
+describe('Spielbericht korrigieren (Paket 16, Entscheid 2a/5)', () => {
+	const alt = {
+		terminId: 's1',
+		toreFuer: 2,
+		toreGegen: 1,
+		ereignisse: [{ art: 'tor', spielerId: 'a' }],
+		minuten: {},
+		bestaetigt: true
+	};
+
+	it('eine Korrektur nach der Bestätigung verlangt eine neue Bestätigung', () => {
+		const neu = berichtNachKorrektur(alt, { ...alt, toreFuer: 3, bestaetigt: true });
+		expect(neu.bestaetigt).toBe(false);
+		expect(neu.korrigiert).toBe(true);
+		// it no longer counts until it is confirmed again
+		expect(statistik([neu]).spiele).toBe(0);
+	});
+
+	it('speichern ohne inhaltliche Änderung lässt die Bestätigung stehen', () => {
+		const gleich = berichtNachKorrektur(alt, { ...alt, bestaetigt: false });
+		expect(gleich.bestaetigt).toBe(true);
+	});
+
+	it('ein unbestätigter Bericht darf beim Speichern bestätigt werden', () => {
+		expect(berichtNachKorrektur({ ...alt, bestaetigt: false }, { ...alt }).bestaetigt).toBe(true);
+		expect(berichtNachKorrektur(null, { ...alt, bestaetigt: false }).bestaetigt).toBe(false);
+	});
+
+	it('ein Spiel zählt nie doppelt, auch wenn es zwei bestätigte Berichte gäbe', () => {
+		const s = statistik([
+			{ ...alt, gespeichertAm: '2027-03-06T18:00:00Z' },
+			{ ...alt, toreFuer: 4, gespeichertAm: '2027-03-06T19:00:00Z' },
+			{ ...alt, terminId: 's2', toreFuer: 1, toreGegen: 0, ereignisse: [] }
+		]);
+		expect(s.spiele).toBe(2);
+		expect(s.team).toEqual({ toreFuer: 5, toreGegen: 1 });
 	});
 });

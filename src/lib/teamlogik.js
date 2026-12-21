@@ -35,6 +35,17 @@ export const ANERKENNUNGEN = {
 export const MIN_SPIELERSTIMMEN = 5;
 export const TRAINER_GEWICHT = 2;
 
+// Paket 16 (B1): trainer and co-trainer share ONE vote per game (same rights, never twice the weight).
+// The voter key of that vote is "trainerteam"; votes saved before Paket 16 used "trainer" and count as the
+// same vote (db.js migrates them before a new trainer vote, so the unique index covers both).
+export const TRAINERTEAM = 'trainerteam';
+export const ALTE_TRAINERSCHLUESSEL = ['trainer'];
+
+/** All voter keys that mean the same voter (the trainer team includes the old key) */
+export function waehlerSchluessel(waehler) {
+	return waehler === TRAINERTEAM ? [TRAINERTEAM, ...ALTE_TRAINERSCHLUESSEL] : [waehler];
+}
+
 export const GRENZEN = {
 	text: 500,
 	frage: 120,
@@ -242,7 +253,17 @@ export function pruefeSpielbericht(daten, spielerIds) {
  *  returns: { spiele, team: { toreFuer, toreGegen }, spieler: { id: { tor, assist, standard,
  *  defensiv, minuten, einsaetze } } } */
 export function statistik(berichte) {
-	const bestaetigt = (berichte ?? []).filter((b) => b.bestaetigt === true);
+	// Paket 16 (decision 2a/5): one report per game. Should a game ever appear twice, only its newest
+	// confirmed report counts, so a game never counts twice.
+	const proSpiel = new Map();
+	for (const b of berichte ?? []) {
+		if (b.bestaetigt !== true) continue;
+		const schluessel = b.terminId ?? Symbol('ohne-spiel');
+		const alt = proSpiel.get(schluessel);
+		if (!alt || new Date(b.gespeichertAm ?? 0) >= new Date(alt.gespeichertAm ?? 0))
+			proSpiel.set(schluessel, b);
+	}
+	const bestaetigt = [...proSpiel.values()];
 	const spieler = {};
 	const von = (id) =>
 		(spieler[id] ??= { tor: 0, assist: 0, standard: 0, defensiv: 0, minuten: 0, einsaetze: 0 });
@@ -289,4 +310,24 @@ export function countdown(datum, zeit, jetzt = new Date()) {
 		stunden: Math.floor((minutenGesamt % 1440) / 60),
 		minuten: minutenGesamt % 60
 	};
+}
+
+// Paket 16 (decision 2a/5): a confirmed report that is corrected later must be confirmed again.
+const inhalt = (b) =>
+	JSON.stringify({
+		toreFuer: b?.toreFuer ?? null,
+		toreGegen: b?.toreGegen ?? null,
+		ereignisse: [...(b?.ereignisse ?? [])]
+			.map((e) => `${e.art}:${e.spielerId}:${e.minute ?? ''}`)
+			.sort(),
+		minuten: Object.entries(b?.minuten ?? {}).sort(([a], [c]) => a.localeCompare(c))
+	});
+
+/** The report to save after a change. A confirmed report whose content changes loses the confirmation
+ *  ("korrigiert", it stops counting until it is confirmed again); confirming happens in its own step.
+ *  An unconfirmed report may be confirmed when it is saved (as before Paket 16). */
+export function berichtNachKorrektur(alt, neu) {
+	if (!alt?.bestaetigt) return { ...neu, korrigiert: false };
+	if (inhalt(alt) === inhalt(neu)) return { ...neu, bestaetigt: true, korrigiert: false };
+	return { ...neu, bestaetigt: false, korrigiert: true };
 }

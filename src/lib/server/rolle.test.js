@@ -3,8 +3,12 @@ import {
 	TRAINER_DAUER_MS,
 	codeKonfiguriert,
 	codeStimmt,
+	rolleFuerCode,
+	rollenCodes,
 	sicheresZiel,
 	tokenGueltig,
+	tokenRolle,
+	trainerAus,
 	trainerToken
 } from './rolle.js';
 
@@ -35,9 +39,12 @@ describe('Trainer-Code (ARDOR XI, A2)', () => {
 
 	it('lehnt gefälschte und fremde Tokens ab', () => {
 		const token = trainerToken(CODE, JETZT);
-		const [ablauf, sig] = token.split('.');
-		expect(tokenGueltig(`${Number(ablauf) + 1}.${sig}`, CODE, JETZT)).toBe(false);
-		expect(tokenGueltig(`${ablauf}.${'0'.repeat(64)}`, CODE, JETZT)).toBe(false);
+		const [ablauf, rolle, sig] = token.split('.');
+		expect(rolle).toBe('trainer');
+		expect(tokenGueltig(`${Number(ablauf) + 1}.${rolle}.${sig}`, CODE, JETZT)).toBe(false);
+		expect(tokenGueltig(`${ablauf}.${rolle}.${'0'.repeat(64)}`, CODE, JETZT)).toBe(false);
+		// the format of A2 (without role) is no longer accepted: sign in again
+		expect(tokenGueltig(`${ablauf}.${sig}`, CODE, JETZT)).toBe(false);
 		expect(tokenGueltig(token, 'anderer-code-456', JETZT)).toBe(false);
 		expect(tokenGueltig('kein-token', CODE, JETZT)).toBe(false);
 		expect(tokenGueltig(undefined, CODE, JETZT)).toBe(false);
@@ -47,10 +54,53 @@ describe('Trainer-Code (ARDOR XI, A2)', () => {
 	});
 
 	it('leitet nach der Anmeldung nur innerhalb der App weiter', () => {
+		expect(sicheresZiel('/trainer/kader')).toBe('/trainer/kader');
 		expect(sicheresZiel('/trainer/woche')).toBe('/trainer/woche');
 		expect(sicheresZiel('https://example.org')).toBe('/trainer');
 		expect(sicheresZiel('//example.org')).toBe('/trainer');
 		expect(sicheresZiel('/\\example.org')).toBe('/trainer');
 		expect(sicheresZiel(null)).toBe('/trainer');
+	});
+});
+
+const CO = 'co-trainer-code-789';
+
+describe('Trainer und Co-Trainer (Paket 16, B1)', () => {
+	it('kennt beide Rollen nur mit konfiguriertem, unterschiedlichem Code', () => {
+		expect(rollenCodes(CODE, CO)).toEqual({ trainer: CODE, co: CO });
+		expect(rollenCodes(CODE, undefined)).toEqual({ trainer: CODE });
+		expect(rollenCodes(CODE, 'kurz')).toEqual({ trainer: CODE });
+		// the same code for both would make the role ambiguous: only the trainer
+		expect(rollenCodes(CODE, ` ${CODE} `)).toEqual({ trainer: CODE });
+		expect(rollenCodes(undefined, CO)).toEqual({ co: CO });
+	});
+
+	it('ordnet den eingegebenen Code der richtigen Rolle zu', () => {
+		const codes = rollenCodes(CODE, CO);
+		expect(rolleFuerCode(CODE, codes)).toBe('trainer');
+		expect(rolleFuerCode(` ${CO} `, codes)).toBe('co');
+		expect(rolleFuerCode('falsch-falsch', codes)).toBeNull();
+		expect(rolleFuerCode(CO, rollenCodes(CODE))).toBeNull();
+	});
+
+	it('das Token trägt die Rolle und ist nur mit deren Code gültig', () => {
+		const codes = rollenCodes(CODE, CO);
+		expect(tokenRolle(trainerToken(CO, JETZT, 'co'), codes, JETZT)).toBe('co');
+		expect(tokenRolle(trainerToken(CODE, JETZT), codes, JETZT)).toBe('trainer');
+		// role switched in the cookie, signature of the other role: refused
+		const [ablauf, , sig] = trainerToken(CO, JETZT, 'co').split('.');
+		expect(tokenRolle(`${ablauf}.trainer.${sig}`, codes, JETZT)).toBeNull();
+		// co token signed with the trainer code: refused
+		expect(tokenRolle(trainerToken(CODE, JETZT, 'co'), codes, JETZT)).toBeNull();
+		// unknown role or a role without code
+		expect(tokenRolle(trainerToken(CODE, JETZT, 'admin'), codes, JETZT)).toBeNull();
+		expect(tokenRolle(trainerToken(CO, JETZT, 'co'), rollenCodes(CODE), JETZT)).toBeNull();
+		expect(tokenRolle(trainerToken(CO, JETZT, '__proto__'), codes, JETZT)).toBeNull();
+	});
+
+	it('liefert für locals Rolle und Bezeichnung', () => {
+		expect(trainerAus('co')).toEqual({ rolle: 'co', name: 'Co-Trainer' });
+		expect(trainerAus('trainer')).toEqual({ rolle: 'trainer', name: 'Trainer' });
+		expect(trainerAus(null)).toBeNull();
 	});
 });
