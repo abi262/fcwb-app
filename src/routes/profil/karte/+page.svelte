@@ -57,6 +57,12 @@
 			Dein Profil steht schon. Hier ergänzt du freiwillig, wie viel Zeit du hast, welcher Typ du
 			bist und mit welcher Figur du in der Kabine auftauchst. Am Plan ändert das nichts.
 		</p>
+		<!-- Decision W3 (Pakete 13–15): this type is the «Trainingsstil»; the character type comes from
+		     «Das Erwachen». The saved answers stay as they are. -->
+		<p class="leise ohne-abstand">
+			Dieser Typ ist dein <strong>Trainingsstil</strong> für den Motivationstipp. Deinen
+			Charaktertyp mit Aura und Titel zeigt dir <a href="/erwachen">das Erwachen</a>.
+		</p>
 	{/if}
 
 	{#snippet auswahl(name, legende, optionen, hilfe = '')}

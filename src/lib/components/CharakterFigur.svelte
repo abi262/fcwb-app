@@ -284,8 +284,8 @@
 				<g>
 					<path d="M86 64 Q91 58 96 63 Q95 70 91 70 Q87 70 86 64Z" fill="#ffffff" />
 					<path d="M104 63 Q109 58 114 64 Q113 70 109 70 Q105 70 104 63Z" fill="#ffffff" />
-					<circle cx="91.4" cy="65" r="3.6" fill="var(--auge)" />
-					<circle cx="108.6" cy="65" r="3.6" fill="var(--auge)" />
+					<circle cx="91.4" cy="65" r="3.6" fill={augen} />
+					<circle cx="108.6" cy="65" r="3.6" fill={augen} />
 					<circle cx="91.4" cy="65.4" r="1.8" fill="#0b1020" />
 					<circle cx="108.6" cy="65.4" r="1.8" fill="#0b1020" />
 					<circle cx="92.6" cy="63.6" r="1" fill="#ffffff" />

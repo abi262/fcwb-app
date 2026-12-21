@@ -1,6 +1,8 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
+	import ProfilKarte from '#lib/components/ProfilKarte.svelte';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import OptionZeile from '#lib/components/OptionZeile.svelte';
@@ -8,63 +10,169 @@
 
 	let { data, form } = $props();
 
-	const BEREICHE = [
+	const WEITERE = [
 		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie', icon: 'verlauf' },
-		{
-			href: '/kabine',
-			titel: 'Kabine',
-			text: 'Saisonpunkte, Trikots, Wochenabschluss',
-			icon: 'pokal'
-		},
 		{ href: '/mehr', titel: 'Einstellungen', text: 'Bewegung und weitere Seiten', icon: 'info' },
 		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
+	];
+	const ANSICHTEN = [
+		{ id: 'karte', name: 'Karte' },
+		{ id: 'ganz', name: 'Ganzkörper' },
+		{ id: 'team', name: 'Teamansicht' }
 	];
 
 	let erstesMal = $derived(!data.spieler.profil);
 	let werte = $derived(form?.werte ?? profilZuWerten(data.spieler.profil));
+	let a = $derived(data.ardor);
+	let bereiche = $derived(
+		a
+			? [
+					{
+						href: '/profil/entwicklung',
+						titel: 'Entwicklung',
+						text: '6 Attribute · Simulation',
+						icon: 'verlauf'
+					},
+					{
+						href: '/profil/ziele',
+						titel: 'Meine Ziele · Privat',
+						text: a.hauptziel ? `${a.hauptziel} · 2 Nebenziele` : 'Hauptziel und 2 Nebenziele',
+						icon: 'stern'
+					},
+					{
+						href: '/kabine',
+						titel: 'Kabine & Sammlung',
+						text: `${a.punkte} Saisonpunkte · Trikots, Aura, Trophäen`,
+						icon: 'pokal'
+					},
+					{
+						href: '/profil/sichtbarkeit',
+						titel: 'Privatsphäre & Effekte',
+						text: 'Spitzname, Leitspruch, Teamkarte, Effekte',
+						icon: 'schloss'
+					},
+					{
+						href: '/profil/bild',
+						titel: 'Karte als Bild speichern',
+						text: 'PNG mit Feldern deiner Wahl, nur lokal',
+						icon: 'karte'
+					}
+				]
+			: []
+	);
 </script>
 
 <svelte:head>
 	<title>Mein Profil · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader
-	titel="Mein Profil"
-	untertitel={`Hallo ${data.spieler.name}`}
-	zurueckHref={erstesMal ? '/wer-bist-du' : '/'}
-	zurueckText={erstesMal ? 'Anderen Spieler wählen' : 'Zur Wochenübersicht'}
-/>
+{#if erstesMal}
+	<AppHeader
+		titel="Mein Profil"
+		untertitel={`Hallo ${data.spieler.name}`}
+		zurueckHref="/wer-bist-du"
+		zurueckText="Anderen Spieler wählen"
+	/>
+{/if}
 
-<main class="inhalt">
-	{#if data.karte}
-		<a class="karte karte-akzent spielerkarte" href="/kabine">
-			<img src={data.karte.bild} alt="Trikot {data.karte.trikot}" width="96" height="96" />
-			<span class="infos">
-				<span class="label-klein">
-					{data.karte.position}{#if data.karte.typ}&nbsp;· {data.karte.typ}{/if}
-				</span>
-				<span class="name">{data.spieler.name}</span>
-				<span>Rang {data.karte.rang} · {data.karte.punkte} Saisonpunkte</span>
-				{#if data.karte.naechster}
-					<span class="leise">
-						{data.karte.punkte} von {data.karte.naechster.ab} Punkten bis {data.karte.naechster
-							.name}
-					</span>
-				{/if}
-				<span class="weiter">Zur Kabine →</span>
-			</span>
-		</a>
-	{/if}
+<main class="inhalt" class:ardor={a} style:--c={a?.karte.aura?.farbe}>
+	{#if a}
+		<header class="kopf">
+			<p class="marke">ARDOR <i>XI</i> · Profil</p>
+			<a class="zurueck" href="/">Zur Wochenübersicht</a>
+		</header>
+		<h1 class="sr-only">Mein Profil</h1>
 
-	<!-- ARDOR XI (A1): the earlier pages of "Verlauf" and "Mehr" belong to Profil now -->
-	{#if !erstesMal}
+		{#if a.meldung}
+			<Meldung typ="erfolg" text={a.meldung} schliessenHref="/profil" />
+		{/if}
+
+		<nav class="reiter" aria-label="Ansicht der Spielerkarte">
+			{#each ANSICHTEN as v (v.id)}
+				<a
+					href="?ansicht={v.id}"
+					class:aktiv={a.ansicht === v.id}
+					aria-current={a.ansicht === v.id ? 'page' : undefined}
+				>
+					{v.name}
+				</a>
+			{/each}
+		</nav>
+
+		{#if a.ansicht === 'ganz'}
+			<section class="buehne" aria-label="Ganzkörper">
+				<div class="figur-gross">
+					<CharakterFigur
+						figur={a.karte.figur}
+						kit={a.karte.trikot}
+						aura={{ haupt: a.karte.aura?.farbe, neben: a.karte.aura?.akzent }}
+						effekte={a.effekte}
+						beschreibung="Deine Figur im Trikot {a.karte.trikotName ?? a.karte.trikot}"
+					/>
+				</div>
+				<h2>
+					{a.karte.titel ?? a.karte.name}{#if a.karte.faehigkeit}&nbsp;· {a.karte.faehigkeit}{/if}
+				</h2>
+				<p class="leise">
+					Trikot {a.karte.trikotName} · Aura {a.karte.aura
+						?.name}{#if a.karte.aura?.nebenName}&nbsp;+
+						{a.karte.aura.nebenName}{/if}
+				</p>
+			</section>
+		{:else if a.ansicht === 'team'}
+			<ProfilKarte karte={a.team} effekte={a.effekte} />
+			<section class="kasten">
+				<h2>So sieht dich das Team</h2>
+				<p>
+					Name und Figur bleiben erkennbar. Alles andere zeigst du nur, wenn du es freigibst. Ziele,
+					Rückblicke und dein Pakt sind immer privat.
+				</p>
+				<a class="btn btn-sekundaer" href="/profil/sichtbarkeit">Sichtbarkeit ändern</a>
+			</section>
+		{:else}
+			<ProfilKarte karte={a.karte} level={a.level} effekte={a.effekte} />
+		{/if}
+
+		{#if a.erwachen !== 'fertig'}
+			<section class="kasten einladung">
+				<p class="tag">Freiwillig · ca. 3–5 Minuten</p>
+				<h2>Dein Erwachen</h2>
+				<p>
+					Zwölf Entscheidungen zeigen deinen Spielertyp, deine Aura und deinen Titel. Ohne Test
+					fehlt dir nichts: Punkte und Training bleiben gleich.
+				</p>
+				<a class="btn btn-primaer" href="/erwachen">
+					{a.erwachen === 'offen' ? 'Erwachen starten' : 'Erwachen fortsetzen'}
+				</a>
+			</section>
+		{/if}
+
 		<nav aria-label="Bereiche im Profil">
 			<ul class="bereiche">
-				{#each BEREICHE as b (b.href)}
+				{#each bereiche as b (b.href)}
 					<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
 				{/each}
+				{#if a.erwachen === 'fertig'}
+					<li>
+						<OptionZeile
+							href="/erwachen?schritt=kraefte"
+							titel="Spielertyp & Erwachen"
+							text="Deine zwei Kräfte, Figur wechseln, Test wiederholen"
+							icon="stern"
+						/>
+					</li>
+				{/if}
 			</ul>
 		</nav>
+
+		<h2 class="abschnitt">Weitere Bereiche</h2>
+		<ul class="bereiche">
+			{#each WEITERE as b (b.href)}
+				<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
+			{/each}
+		</ul>
+
+		<h2 class="abschnitt" id="trainingsprofil">Trainingsprofil</h2>
 	{/if}
 
 	<p class="einleitung">
@@ -82,12 +190,12 @@
 
 	<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
 
-	<!-- Player card (README 4.1.11): optional second part, only once the profile exists -->
+	<!-- Player card of Paket 06 (README 4.1.11): now called «Trainingsstil» (decision W3), data unchanged -->
 	{#if !erstesMal}
 		<a class="btn btn-sekundaer" href="/profil/karte">
 			{data.spieler.karte
-				? 'Spielerkarte ansehen und ändern'
-				: 'Spielerkarte ergänzen (freiwillig)'}
+				? `Trainingsstil ansehen und ändern${a?.trainingsstil ? ` (${a.trainingsstil})` : ''}`
+				: 'Trainingsstil ergänzen (freiwillig)'}
 		</a>
 	{/if}
 
@@ -98,6 +206,98 @@
 	.einleitung {
 		margin: 0;
 	}
+	.ardor {
+		background: linear-gradient(#102748, #060d1d 420px);
+	}
+	.kopf {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+	.marke {
+		margin: 0;
+		font:
+			italic 900 1.2rem Arial,
+			sans-serif;
+	}
+	.marke i,
+	.tag {
+		color: var(--c, var(--eis));
+	}
+	.zurueck {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-size: 0.9rem;
+	}
+	.reiter {
+		display: flex;
+		gap: 0.4rem;
+	}
+	.reiter a {
+		flex: 1;
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		padding: 0.3rem;
+		border: 1px solid #304c70;
+		border-radius: 12px;
+		background: #162d4b;
+		color: var(--text);
+		font-size: 0.85rem;
+		font-weight: 650;
+		text-decoration: none;
+	}
+	.reiter a.aktiv {
+		border-color: #67d4ff;
+		background: #17488a;
+	}
+	.buehne {
+		overflow: hidden;
+		padding-bottom: 0.75rem;
+		border-radius: 16px;
+		background: radial-gradient(ellipse, #123566, #020a1b);
+		text-align: center;
+	}
+	.figur-gross {
+		height: min(57vh, 480px);
+		max-width: 300px;
+		margin: 0 auto;
+	}
+	.buehne h2 {
+		margin: 0.5rem 0 0;
+	}
+	.leise {
+		color: var(--text-leise);
+		font-size: 0.9rem;
+	}
+	.kasten {
+		padding: 0.9rem;
+		border: 1px solid #243e61;
+		border-radius: 16px;
+		background: #101e35;
+	}
+	.kasten h2 {
+		margin: 0.2rem 0 0.4rem;
+	}
+	.kasten p {
+		color: var(--text-leise);
+	}
+	.tag {
+		margin: 0;
+		font:
+			bold 0.72rem Arial,
+			sans-serif;
+		letter-spacing: 1.6px;
+		text-transform: uppercase;
+	}
+	.abschnitt {
+		margin: var(--abstand-3) 0 0;
+		font-size: 1.05rem;
+	}
 	.bereiche {
 		display: flex;
 		flex-direction: column;
@@ -105,39 +305,5 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-	.spielerkarte {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		color: var(--text);
-		text-decoration: none;
-	}
-	.spielerkarte img {
-		flex: none;
-		width: 96px;
-		height: 96px;
-		object-fit: contain;
-		border-radius: var(--radius);
-		background: var(--blau-tief);
-	}
-	.infos {
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-		min-width: 0;
-	}
-	.name {
-		font: var(--titel-schrift);
-		font-size: 1.5rem;
-		text-transform: uppercase;
-		overflow-wrap: anywhere;
-	}
-	.weiter {
-		color: var(--akzent-text);
-		font-weight: 700;
-	}
-	.spielerkarte:hover .weiter {
-		text-decoration: underline;
 	}
 </style>
