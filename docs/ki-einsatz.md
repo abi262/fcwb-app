@@ -568,6 +568,34 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **[TEST]** [Prüfbericht Paket 18](testbericht-ardor-xi-18.md). Keine Usability-Ergebnisse.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### Paket 19 · Endkontrolle mit Claude Code · 21.12.2026
+
+Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Entscheid · KI-Werkzeug und Auftrag ·
+übernommener oder verworfener Anteil · Prüfung mit Beleg · Konsequenz.
+
+- **Datum:** 21.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `ff06e33`. Nicht gepusht, nicht deployt.
+- **Anlass:** Letzter Feinschliff vor der Abgabe; Abnahmeliste `08-Abnahme.md` mit 12 Prüffällen.
+- **Quelle:** `Prototyping/FCWB-Paket-19-Endkontrolle/` (00-START, 01-CLAUDE, 07-Entscheide, 08-Abnahme), Screens der
+  Pakete 16 und 17, `Prototyping/Projektarbeit/VORLAGE_README.md`.
+- **[PL] Eigener Entscheid:** 7-Schritte-Plan freigegeben; persönliche Figur bleibt in der separaten Privatvorschau,
+  die Einbindung mit Login wird als Ausblick dokumentiert.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.5. Auftrag: Endkontrolle aller Reiter,
+  Abnahme 08, Datenschutz-Stichprobe, README gegen Vorlage, Prozessdoku, Gesamtprüfung, lokaler Commit und ZIP.
+- **[KI] Übernommener Anteil:**
+  - Profilfragebogen eingeklappt hinter «Trainingsprofil bearbeiten» (Vorschlag aus 07, keine bestätigte
+    Nutzeranforderung). Ein bestehender Test erwartete den offenen Fragebogen; er öffnet ihn jetzt zuerst und prüft
+    danach unverändert.
+  - Trainer-Übersicht: Hauptaktion auf der Terminkarte, Untertitel des Bereichs statt Spielername.
+  - README: Selbst gefundener Befund: Kap. 4.1.8–4.1.18 hatten nicht die fünf Pflichtfelder der Vorlage. Laut Vorlage
+    gibt es dann keine Punkte. Inhalte in die Pflichtfelder umgeordnet; «Bezug zur Evaluation» nur aus Kap. 3.5
+    abgeleitet. Neue Befundübersicht in Kap. 3.5.
+  - Entwicklungsprozess Abschnitt 3b, Screenshots aller Hauptreiter.
+- **[KI] Verworfen:** Aufgabenliste des Trainers nach Dringlichkeit neu ordnen (bestehende Aufgabenreihenfolge kommt
+  aus den Daten; ohne Trainertest kein Anlass); private Porträtvorschau in der App (freie Spielerwahl).
+- **[TEST] Prüfung mit Beleg:** [Testbericht Paket 19](testbericht-ardor-xi-19.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Beide Gestaltungsänderungen gehören in den nächsten Test mit Spielern und Trainer.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

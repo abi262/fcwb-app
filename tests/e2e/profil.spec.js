@@ -125,3 +125,34 @@ test('Einrichten ohne seitliches Scrollen, auch auf kleinen Handys', async ({ pa
 		expect(await seitenbreite()).toBe(breite);
 	}
 });
+
+// Paket 19: with an existing profile the long questionnaire is folded behind «Trainingsprofil bearbeiten»
+test('Bestehendes Profil: Fragebogen eingeklappt, per Tastatur, Direktlink und bei Fehlern offen', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('/profil');
+	await page.waitForLoadState('networkidle');
+	const zusammenfassung = page.getByText('Trainingsprofil bearbeiten', { exact: true });
+	await expect(zusammenfassung).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeHidden();
+
+	// keyboard: focus the summary and open it with Enter
+	await page.locator('#trainingsprofil > summary').focus();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeVisible();
+
+	// a server error keeps the questionnaire open and focuses the first wrong group
+	for (const ort of ['Gym (Abo)', 'Zuhause', 'Draussen']) {
+		const box = page.getByRole('checkbox', { name: ort });
+		if (await box.isChecked()) await box.uncheck();
+	}
+	await page.getByRole('button', { name: 'Profil speichern' }).click();
+	await expect(page.getByText('Bitte wähle mindestens einen Ort')).toBeVisible();
+	await expect(page.locator('#trainingsprofil')).toHaveAttribute('open', '');
+	await keineAxeFehler(page);
+
+	// direct link opens it as well
+	await page.goto('/profil?bearbeiten=1#trainingsprofil');
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeVisible();
+});

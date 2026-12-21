@@ -87,6 +87,45 @@ Kapitel 1–4 und die Commits. Wo eine Angabe fehlt, steht «offen».
 - Codex-Review des Stands `cdc3500`: acht Befunde (P1–P8), alle umgesetzt (Testbericht, Abschnitt 1). Die Codex-Note
   86/100 ist eine **subjektive technische KI-Einschätzung**, keine Bewertung durch Menschen.
 
+## 3b. Paket 19: Endkontrolle (21.12.2026, lokal, nicht gepusht)
+
+Grundlage ist das Entscheidregister der Projektleitung (`Prototyping/FCWB-Paket-19-Endkontrolle/07-Entscheide.md`,
+ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen abzugleichen.
+
+- **Informationssuche (getrennt nach Herkunft):**
+  - **[PL]** Erfahrung als Co-Trainer: häufiges Nachfragen in SpielerPlus und im Chat, zu wenige Helfer, wechselnde
+    Positionen. Konsequenz: Aufgebot, Rückmeldungen, freie Plätze und Wochenziel sichtbar machen. Grenze: Wirkung mit
+    dem Trainer noch nicht geprüft.
+  - **[PL]** Inspiration: Life Reset für Fortschritt (Station 2), Sport-Anime als Stilreferenz, ARDOR XI mit Kristall,
+    Flamme, geometrischen Linien, Nachtblau und Eisblau. Belegt durch App-Store-Screenshot und Entwürfe; **keine
+    Marktanalyse**.
+  - **[PL]** Eigenes Feedback ab Paket 08.5: Gelb unpassend, Dreieck wie Videostart, «Heute» soll direkt zur nächsten
+    Aktion führen, Navigation mobil unten. Kein Spielerzitat.
+  - **[TR]** laut Projektbericht: Start 18.01.2027, 4-3-3, positionsbezogene Fitness, Schwächen, Regeneration,
+    Auslassen neutral ohne Statuspunkte. Gesprächsnotizen sind noch zu prüfen.
+  - **[UX]** Frühere Runde: T2 übersah den Einstieg zur Ersatzaktivität (zu Hause, ohne Live-Beobachtung). T1 und E1
+    sind dieselbe Person in zwei Rollen. Erneuter Erfolg offen.
+- **Gestaltungsalternativen:**
+
+  | Thema                | Alternativen                                                             | Gewählt                                                                                                  | Kennz.                                       |
+  | -------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+  | Profilfragebogen     | immer offen · eigene Seite · eingeklappt                                 | eingeklappt hinter «Trainingsprofil bearbeiten», offen beim ersten Start, bei Fehlern und per Direktlink | [KI]-Vorschlag, im Plan von [PL] freigegeben |
+  | Trainer-Dashboard    | Aufgaben nach Dringlichkeit neu ordnen · Hauptaktion auf die Terminkarte | Hauptaktion auf die Terminkarte wie im Prototyp `Trainer.html`; Aufgabenliste bleibt                     | [KI]                                         |
+  | Persönliches Porträt | in der App bei Profilzuordnung · separate Privatvorschau                 | separate Privatvorschau, weil die Spielerwahl frei ist und keine eindeutige private Zuordnung besteht    | [PL]                                         |
+
+- **Umsetzung:** [profil/+page.svelte](../src/routes/profil/+page.svelte) (`<details>` mit Tastaturbedienung),
+  [trainer/+page.svelte](../src/routes/trainer/+page.svelte) (Terminkarte, Untertitel des Bereichs statt Spielername).
+  Ausserdem README Kap. 4.1.8–4.1.18 exakt nach dem Schema der Vorlage und eine Befundübersicht in Kap. 3.5.
+- **[TEST] Wirkung, soweit belegt:** E2E-Tests für eingeklappt, Tastatur, Fehlerfall und Direktlink
+  ([profil.spec.js](../tests/e2e/profil.spec.js)); axe und 360 px für alle Seiten
+  ([design.spec.js](../tests/e2e/design.spec.js)); Screenshots aller Hauptreiter in
+  [screenshots/ardor-xi-19](screenshots/ardor-xi-19). Ergebnisse: [Testbericht Paket 19](testbericht-ardor-xi-19.md).
+- **[UX]** Zu Paket 19 gibt es **kein Ergebnis mit Menschen**. Beide Änderungen sind keine bestätigten
+  Nutzeranforderungen.
+- **Ausblick [PL]:** Die eigene Figur bleibt vorerst in der separaten Privatvorschau ausserhalb der App. Erst mit
+  persönlichen Zugängen (Login pro Spieler) liesse sich ein Porträt eindeutig einer Person zuordnen und freiwillig in
+  der App anzeigen, weiterhin ohne Upload, Export und Teamansicht.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
@@ -95,3 +134,7 @@ Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
 - 🔲 Welche Entscheidung würde ich heute anders treffen?
 - 🔲 Wo hat die KI geholfen, wo musste ich korrigieren?
 - 🔲 Was nehme ich aus dem nächsten Usability-Test mit?
+- 🔲 Welche Alternative habe ich verworfen und warum? (Frage aus dem Entscheidregister, Paket 19)
+- 🔲 Was hat mich im Test überrascht?
+- 🔲 Welche KI-Ausgabe habe ich wie korrigiert?
+- 🔲 Was würde ich anders machen?

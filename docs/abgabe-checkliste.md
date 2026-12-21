@@ -4,7 +4,7 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (21.12.2026, Paket 18)
+## Aktueller Stand (21.12.2026, Paket 19)
 
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
@@ -12,7 +12,11 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Punkt                                                                   | Status | Wo / wer                                                                                            |
 | ----------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
 | Paket 18 lokal umgesetzt und geprüft                                    | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
-| Lokaler Commit Paket 18                                                 | ✅/🔲  | siehe [Prüfbericht 18](testbericht-ardor-xi-18.md), Abschnitt «Stand»                               |
+| Lokaler Commit Paket 18                                                 | ✅     | `ff06e33`                                                                                           |
+| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                     | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
+| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                    | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)     | 🔲     | ich                                                                                                 |
+| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen    | 🔲     | ich (README 6.1)                                                                                    |
 | Push nach `feat/ardor-xi`, Merge, Deployment                            | 🔲     | ich, nur nach eigener Freigabe                                                                      |
 | Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)         | 🔲     | ich                                                                                                 |
 | Folgetest mit Spielern durchführen und auswerten                        | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |

@@ -4,7 +4,7 @@
 >
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt den Stand der Usability-Runde 2 (siehe «Getestete Version»).
 > - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
-> - **Lokaler Arbeitsstand:** Paket 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md), [Nachweismatrix](docs/nachweismatrix.md)) ist noch nicht gepusht.
+> - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind noch nicht gepusht.
 >
 > Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
@@ -366,9 +366,22 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
     | R1-2 Orientierung beim Einrichten (2)     | [#27](https://github.com/abi262/fcwb-app/issues/27) | Einleitung sagt, was folgt; «Frage 1 von 4»            | 🔲                  |
     | R1-3 Formulierung zu lang (2)             | [#28](https://github.com/abi262/fcwb-app/issues/28) | «Andere Aktivität», überall gleich                     | 🔲                  |
 
-    Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
+    Stand 16.12.2026 (die Navigation unten folgte am 20.12., Kap. 4.1.12): Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
 
   - _Runde 2:_ 🔲 _[Befunde mit Schwere und GitHub-Issue; gewählte Erweiterung nach Kano]_
+  - _Übersicht aller Befunde bis Paket 19 (Stand 21.12.2026):_ Quelle in Klammern. «Automatisiert» heisst: ein Test
+    prüft, dass die Änderung vorhanden ist und funktioniert, nicht, dass Menschen sie verstehen.
+
+    | Befund (Quelle)                                                                                                                                                               | Änderung                                                                                         | Beleg                                                                                                 | Stand der Nachprüfung                                                                    |
+    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+    | R1-1 Trainer-Bereich schwer zu finden (P1, Runde 1)                                                                                                                           | Link im Kopf (4.1.4), später Navigation unten (4.1.12) und Trainer-Code (4.1.15)                 | [#26](https://github.com/abi262/fcwb-app/issues/26), [design.spec.js](tests/e2e/design.spec.js)       | T1 fand den Link im Kopf (n = 1). Die heutige Navigation ist mit Menschen nicht geprüft. |
+    | R1-2 Orientierung beim Einrichten (P1, Runde 1)                                                                                                                               | Einleitung und «Frage 1 von 4» (4.1.4)                                                           | [#27](https://github.com/abi262/fcwb-app/issues/27)                                                   | Bei T1 nur teilweise beurteilbar, weil die Testdaten nicht zurückgesetzt waren.          |
+    | R1-3 Formulierung zu lang (P2, Runde 1)                                                                                                                                       | «Andere Aktivität», überall gleich (4.1.4)                                                       | [#28](https://github.com/abi262/fcwb-app/issues/28)                                                   | T1: Erwartung hinter «Andere Aktivität» stimmte (n = 1).                                 |
+    | Einstieg für eigene Aktivität übersehen (T2, Runde 2, ohne Protokoll)                                                                                                         | Knopf «Andere Aktivität» auf der ersten Ansicht (4.1.13)                                         | [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js)                                        | Automatisiert. Mit Menschen nicht erneut geprüft.                                        |
+    | B1 Navigation verdeckt Aktionen bei 360 × 640 (Codex, technisch)                                                                                                              | Layout der Startkarte (4.1.14)                                                                   | [startansicht.spec.js](tests/e2e/startansicht.spec.js)                                                | Automatisiert in 6 Grössen.                                                              |
+    | B2 Serie verlangt zwei Einheiten (Codex, technisch)                                                                                                                           | Serienregel als Vorschlag (4.1.14)                                                               | [serienregel.test.js](src/lib/serienregel.test.js)                                                    | Automatisiert. Bestätigung durch den Trainer offen.                                      |
+    | Profilbogen verlängert die Profilseite deutlich (Sichtung der Screens von Paket 18; Lösung als KI-Vorschlag, im Plan von mir freigegeben, keine bestätigte Nutzeranforderung) | Fragebogen eingeklappt hinter «Trainingsprofil bearbeiten»; offen bei Fehlern und per Direktlink | [profil.spec.js](tests/e2e/profil.spec.js), [Screenshot](docs/screenshots/ardor-xi-19/06-profil.png)  | Automatisiert inkl. Tastatur und axe. Mit Menschen nicht geprüft.                        |
+    | Hauptaktion im Trainer-Dashboard nicht beim nächsten Termin (KI-Durchsicht gegen den Prototyp `Trainer.html` von Paket 16; keine bestätigte Nutzeranforderung)                | Knopf «Aufgebot festlegen» bzw. «Rückmeldungen verwalten» direkt auf der Terminkarte             | [Screenshot](docs/screenshots/ardor-xi-19/08-trainer.png), [design.spec.js](tests/e2e/design.spec.js) | Automatisiert (axe, 360 px). Trainertest nicht durchgeführt.                             |
 
 #### Technische Vorprüfung der Anpfiff-Vorschau (Codex, 20.12.2026)
 
@@ -628,30 +641,34 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 #### 4.1.8 Saisonpunkte, Wochenquiz und Rückblick (Paket 07)
 
 - **Beschreibung & Nutzen:** Unter den Einheiten der Woche stehen ein kurzes Wochenquiz und ein Rückblick. Zusammen mit dem Wochenstatus ergeben sie die Saisonpunkte für die Kabine (4.1.5). Lernen und Nachdenken zählen neben dem Training.
-- **Regeln (Paket 07, geändert nach Aarons Entscheid vom 20.12.2026):**
-  - 20 Statuspunkte, höchstens einmal pro Woche, wenn eine Einheit erledigt oder durch eine andere Aktivität ersetzt ist oder die Woche eine Pause-Woche ist. «Offen» zählt nicht.
-  - «Ausgelassen» gibt 0 Statuspunkte und zieht nie Punkte ab. Ist in derselben Woche eine andere Einheit erledigt, bleiben deren 20 Punkte. Die Meldung bleibt neutral: kein Lob, keine Animation, kein Tadel. Im Wochenabschluss steht «Ausgelassen · keine Statuspunkte».
-  - 10 Punkte für das abgeschickte Quiz, 10 für den gespeicherten Rückblick, je unabhängig vom Training. Höchstens 40 pro Woche und 480 pro Saison (12 Wochen). Die Ranggrenzen bleiben.
-  - Keine rückwirkende Neuberechnung: Die Punkte werden laufend aus den Einträgen berechnet. Der gespeicherte Verlauf der Beispieldaten enthält keine ausgelassenen Wochen, und die getestete App von Runde 2 hat keine Kabine. Bestehende Konten verlieren also keine Punkte.
-  - Eine falsche Quizantwort kostet keine Punkte. Die App zeigt dann die Erklärung zur richtigen Antwort.
+- **Abgrenzung zum Mindestumfang:** Geht über die Workflows A–C hinaus: ein Punktesystem über die ganze Saison mit Quiz und Rückblick. Workflow A und B ändern sich nur darin, dass «erledigt» Punkte gibt und «ausgelassen» keine.
 - **Umsetzung:**
+  - Regeln (Paket 07, geändert nach Aarons Entscheid vom 20.12.2026):
+    - 20 Statuspunkte, höchstens einmal pro Woche, wenn eine Einheit erledigt oder durch eine andere Aktivität ersetzt ist oder die Woche eine Pause-Woche ist. «Offen» zählt nicht.
+    - «Ausgelassen» gibt 0 Statuspunkte und zieht nie Punkte ab. Ist in derselben Woche eine andere Einheit erledigt, bleiben deren 20 Punkte. Die Meldung bleibt neutral: kein Lob, keine Animation, kein Tadel. Im Wochenabschluss steht «Ausgelassen · keine Statuspunkte».
+    - 10 Punkte für das abgeschickte Quiz, 10 für den gespeicherten Rückblick, je unabhängig vom Training. Höchstens 40 pro Woche und 480 pro Saison (12 Wochen). Die Ranggrenzen bleiben.
+    - Keine rückwirkende Neuberechnung: Die Punkte werden laufend aus den Einträgen berechnet. Der gespeicherte Verlauf der Beispieldaten enthält keine ausgelassenen Wochen, und die getestete App von Runde 2 hat keine Kabine. Bestehende Konten verlieren also keine Punkte.
+    - Eine falsche Quizantwort kostet keine Punkte. Die App zeigt dann die Erklärung zur richtigen Antwort.
   - [src/lib/kabine.js](src/lib/kabine.js) und [src/lib/wochenaufgaben.js](src/lib/wochenaufgaben.js) sind reine Funktionen, die Fragen kommen aus den Daten von Paket 07.
   - Die Seiten [/woche/quiz](src/routes/woche/quiz/+page.svelte) und [/woche/rueckblick](src/routes/woche/rueckblick/+page.svelte) prüfen die Eingaben auf dem Server.
   - Die Speicherung ist idempotent: Ein doppelter Klick oder ein zweites Absenden ändert die erste Antwort nicht und gibt keine Doppelpunkte.
+  - Vorschlag, nicht umgesetzt: Ein freiwilliger Selbsttest alle zwei Wochen, ohne Saisonpunkte für Testresultate. Er bleibt ein Vorschlag, bis Aaron eine Übung ausgewählt hat.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) und [src/lib/wochenaufgaben.test.js](src/lib/wochenaufgaben.test.js). E2E-Tests [tests/e2e/wochenabschluss.spec.js](tests/e2e/wochenabschluss.spec.js) prüfen Quiz, Rückblick, «Ausgelassen» (0 Punkte), «erledigt und andere Einheit ausgelassen» und doppeltes Absenden. Die Fälle «nur ausgelassen», «ausgelassen mit Quiz und Rückblick» und «Pause» rechnen die Unit-Tests nach.
-- **Vorschlag, nicht umgesetzt:** Ein freiwilliger Selbsttest alle zwei Wochen, ohne Saisonpunkte für Testresultate. Er bleibt ein Vorschlag, bis Aaron eine Übung ausgewählt hat.
+- **Bezug zur Evaluation:** Teilweise. In der Kano-Befragung von T1 (n = 1, Kap. 3.5) stehen Wochenrückblick und Level-System unter «Begeisterung»; die Regeln selbst folgen dem Trainerentscheid vom 20.12.2026. Mit Spielern noch nicht geprüft.
 
 #### 4.1.9 Teamwoche: Trainer plant, prüft und gibt frei
 
 - **Beschreibung & Nutzen:** Aaron legt für jede der 12 Wochen einen Schwerpunkt im 4-3-3 fest, mit Training am Dienstag und Donnerstag. Er sieht vor der Freigabe eine Vorschau, genau so wie die Spieler. Die Spieler sehen nur die freigegebene Fassung, nie einen Entwurf.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflow C) kennt nur einzelne Einheiten. Neu ist ein Wochenschwerpunkt für das ganze Team mit Entwurf, Vorschau und Freigabe.
 - **Umsetzung:**
   - Vorlage für 12 Wochen in [data/teamwochen.json](data/teamwochen.json), Prüfung und Status (Vorlage, Entwurf, geändert, freigegeben) in [src/lib/teamwoche.js](src/lib/teamwoche.js).
   - Trainer-Seiten [/trainer/woche](src/routes/trainer/woche/+page.svelte), Bearbeiten und Vorschau.
   - Die Freigabe ist ein einziger atomarer Datenbank-Schritt. Ändert der Trainer danach den Entwurf, bleibt die freigegebene Fassung sichtbar, bis er neu freigibt.
   - Ohne Freigabe steht auf der Startseite: «Aaron hat den Schwerpunkt noch nicht freigegeben.»
-- **Nachweise:** Unit-Tests [src/lib/teamwoche.test.js](src/lib/teamwoche.test.js). E2E-Test [tests/e2e/teamwoche.spec.js](tests/e2e/teamwoche.spec.js) mit getrennter Spieler-Sitzung: Ein Entwurf ist unsichtbar, erst nach der Freigabe sieht ihn der Spieler.
-- **Stand 20.12.2026:** Saisonstart 18.01.2027 ist entschieden (4.1.6). Aaron möchte den Wochenfokus und den Fortschritt der Spieler sehen. Welche Fortschrittswerte er sieht, wird vor dem Teampilot geklärt. Private Notizen und Rückblicke bleiben privat.
-- **Offen:** Ob die Paket-08-Vorschläge für die Wochen 1, 5, 11 und 12 so gelten (vorläufige Entwürfe des Co-Trainers, siehe 4.1.13), welche Fortschrittswerte Aaron im Teampilot sieht und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
+  - Stand 20.12.2026: Saisonstart 18.01.2027 ist entschieden (4.1.6). Aaron möchte den Wochenfokus und den Fortschritt der Spieler sehen. Welche Fortschrittswerte er sieht, wird vor dem Teampilot geklärt. Private Notizen und Rückblicke bleiben privat.
+  - Offen: Ob die Paket-08-Vorschläge für die Wochen 1, 5, 11 und 12 so gelten (vorläufige Entwürfe des Co-Trainers, siehe 4.1.13), welche Fortschrittswerte Aaron im Teampilot sieht und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
+- **Nachweise:** Unit-Tests [src/lib/teamwoche.test.js](src/lib/teamwoche.test.js). E2E-Test [tests/e2e/teamwoche.spec.js](tests/e2e/teamwoche.spec.js) mit getrennter Spieler-Sitzung: Ein Entwurf ist unsichtbar, erst nach der Freigabe sieht ihn der Spieler. Screenshot unten links: Vorschau vor der Freigabe.
+- **Bezug zur Evaluation:** Nein. Grundlage sind Wünsche und Entscheide des Trainers; mit Spielern oder dem Trainer noch nicht getestet.
 
 <p>
   <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.png" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
@@ -662,22 +679,26 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 #### 4.1.10 Trainings-Timer und tatsächliche Dauer
 
 - **Beschreibung & Nutzen:** Auf der Einheit startet «Mit Timer trainieren» eine Zeitmessung mit Pause und Fortsetzen. Wer früher aufhört, trägt die tatsächlich trainierten Minuten ein. Die XP richten sich dann nach der echten Dauer.
+- **Abgrenzung zum Mindestumfang:** Im Mindestumfang wird eine Einheit nur als erledigt markiert. Neu sind eine Zeitmessung mit Schritten und das Eintragen der tatsächlichen Minuten.
 - **Umsetzung:**
   - Seite [/einheiten/[id]/training](src/routes/einheiten/%5Bid%5D/training/+page.svelte). Das Öffnen der Seite und der Timer ändern nichts, erst «Eintragen» setzt den Status.
   - Die Minuten (1–240) prüft der Server ([src/lib/validation.js](src/lib/validation.js)). Gespeichert wird nur, wenn die Einheit noch offen ist. Ein zweites Absenden trägt nichts doppelt ein.
   - «Andere Aktivität eintragen» ist bei 360 px neben dem Timer als gut sichtbarer Knopf angeordnet. Diese Änderung kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht.
-- **Nachweise:** Unit-Tests [src/lib/timer.test.js](src/lib/timer.test.js), E2E-Tests [tests/e2e/training.spec.js](tests/e2e/training.spec.js) und [tests/e2e/ersatz.spec.js](tests/e2e/ersatz.spec.js), eigene Browserprüfung B1.
-- **Erledigt mit Paket 08:** In der Wochenübersicht stand beim ersetzten Tag nur «Ersetzt», nicht die Art der Aktivität (siehe B1). Jetzt steht dort «Ersetzt · Privates Turnier · 35 Min.» (4.1.13). Der Timer führt zusätzlich Schritt für Schritt durch die Einheit.
+  - Erledigt mit Paket 08: In der Wochenübersicht stand beim ersetzten Tag nur «Ersetzt», nicht die Art der Aktivität (siehe B1). Jetzt steht dort «Ersetzt · Privates Turnier · 35 Min.» (4.1.13). Der Timer führt zusätzlich Schritt für Schritt durch die Einheit.
+- **Nachweise:** Unit-Tests [src/lib/timer.test.js](src/lib/timer.test.js), E2E-Tests [tests/e2e/training.spec.js](tests/e2e/training.spec.js) und [tests/e2e/ersatz.spec.js](tests/e2e/ersatz.spec.js), eigene Browserprüfung B1. Screenshots in 4.1.9 (Timer in der Pause, Formular «Andere Aktivität»).
+- **Bezug zur Evaluation:** Teilweise. Der Timer selbst nein. Die Anordnung von «Andere Aktivität» kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht (Kap. 3.5); ob die Änderung wirkt, ist nicht erneut geprüft.
 
 #### 4.1.11 Spielerkarte (Spieler-Scan Teil 2, freiwillig)
 
 - **Beschreibung & Nutzen:** Nach dem Profil (Position, Ziel, Niveau, Ort) kann der Spieler freiwillig eine Spielerkarte ergänzen. Sie umfasst Zeitbudget, Spielertyp aus vier kurzen Fragen (oder selbst gewählt), eine Figur und ein freiwilliges Siegel. Die Figur ist frei wählbar und hängt nicht von der Position ab. Die Karte erfasst keine biometrischen Daten.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang braucht nur das Profil für den Trainingsplan. Die Spielerkarte ist eine freiwillige Ergänzung ohne Einfluss auf die Workflows A–C.
 - **Umsetzung:**
   - Reine Logik in [src/lib/spielerkarte.js](src/lib/spielerkarte.js), Seite [/profil/karte](src/routes/profil/karte/+page.svelte).
   - Zwei Knöpfe: «Besiegeln und speichern» oder «Ohne Siegel speichern».
   - Die Figuren erscheinen als Monogramm, weil die Bildrechte der Avatare aus Paket 06 offen sind.
-- **Nachweise:** Unit-Tests [src/lib/spielerkarte.test.js](src/lib/spielerkarte.test.js), E2E-Tests [tests/e2e/spielerkarte.spec.js](tests/e2e/spielerkarte.spec.js).
-- **Offen:** Rechte an den Figurenbildern. Im dunklen Modus von Chromium erscheint das Auswahlfeld «Typ selbst wählen» grau statt dunkelblau, ein reiner Schönheitsfehler.
+  - Offen: Rechte an den Figurenbildern. Im dunklen Modus von Chromium erscheint das Auswahlfeld «Typ selbst wählen» grau statt dunkelblau, ein reiner Schönheitsfehler.
+- **Nachweise:** Unit-Tests [src/lib/spielerkarte.test.js](src/lib/spielerkarte.test.js), E2E-Tests [tests/e2e/spielerkarte.spec.js](tests/e2e/spielerkarte.spec.js). Screenshot unten links: Spielerkarte.
+- **Bezug zur Evaluation:** Nein.
 
 <p>
   <img src="docs/screenshots/anpfiff/07-spielerkarte.png" alt="Spielerkarte mit Zeit, Typ, Figur und Siegel" width="220">
@@ -688,14 +709,16 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 #### 4.1.12 Dunkles FCWB-Design, Navigation «Mehr» und Video-Freigaben
 
 - **Beschreibung & Nutzen:** Die ganze App erscheint im dunkelblauen FCWB-Stil, mobil ab 360 px. Die Hauptnavigation «Woche · Verlauf · Profil · Mehr» steht am Handy fest am unteren Rand, wie im klickbaren Prototyp, am Desktop oben. Unter «Mehr» liegen Kabine, Spielplan, Übungen und der Trainer-Bereich. Dort lassen sich auch alle Bewegungen ausschalten. Töne gibt es keine.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt eine bedienbare Oberfläche, aber kein eigenes Farbsystem, keine feste Navigation und keine Freigabe von Videos durch den Trainer.
 - **Umsetzung:**
   - Farbrollen statt Einzelfarben in [src/app.css](src/app.css). So wechselte das ganze Design an einer Stelle.
   - [HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte) mit `aria-current`.
   - Der Bewegungsschalter auf [/mehr](src/routes/mehr/+page.svelte) setzt ein Cookie ohne Personendaten.
   - **Navigation unten (20.12.2026):** Unter 768 px ist die Leiste fest unten, mit sichtbaren Beschriftungen und gelb markiertem aktivem Reiter. Inhalt und die Aktionsleiste der Einheit («Als erledigt markieren», «Auslassen», «Andere Aktivität eintragen») enden darüber; unter der Leiste bleibt Platz für den iPhone-Home-Indikator (`viewport-fit=cover`, `safe-area-inset-bottom`). Früher stand sie oben, weil ein Netlify-Hinweis unten hätte überdecken können. Geprüft am 20.12.2026: Die Vorschau-Seite enthält für Besucher ohne Netlify-Login keinen Netlify-Hinweis; eingeloggte Teammitglieder sehen unten eine Netlify-Leiste. Am Handy der Testperson ist das noch zu prüfen.
   - **Videos:** Der Trainer gibt jeden Clip auf [/trainer/videos](src/routes/trainer/videos/+page.svelte) einzeln frei oder zieht die Freigabe zurück. Ein Video erscheint nur nach der Freigabe **und** wenn die Datei vorhanden ist. Der Text bleibt immer sichtbar, bei fehlender Datei steht «Video folgt.».
-- **Nachweise:** E2E-Test [tests/e2e/design.spec.js](tests/e2e/design.spec.js) besucht alle Seiten bei 360 px: keine axe-Fehler (WCAG 2 A/AA inkl. Kontrast), kein Querscroll, richtiger Menüpunkt aktiv; ein zweiter Test prüft bei 360 px, dass die Leiste unten liegt und weder die drei Aktionen (oben und am Seitenende) noch den Timer oder das Seitenende überdeckt. Dazu [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js) und die eigene Browserprüfung B2.
-- **Offen:** Bildrechte der Clips vor einer Veröffentlichung (fachlich freigegeben sind sie, 4.1.7). Die Videodateien sind nicht im Repository und erscheinen deshalb nicht in einer Netlify-Vorschau.
+  - Offen: Bildrechte der Clips vor einer Veröffentlichung (fachlich freigegeben sind sie, 4.1.7). Die Videodateien sind nicht im Repository und erscheinen deshalb nicht in einer Netlify-Vorschau.
+- **Nachweise:** E2E-Test [tests/e2e/design.spec.js](tests/e2e/design.spec.js) besucht alle Seiten bei 360 px: keine axe-Fehler (WCAG 2 A/AA inkl. Kontrast), kein Querscroll, richtiger Menüpunkt aktiv; ein zweiter Test prüft bei 360 px, dass die Leiste unten liegt und weder die drei Aktionen (oben und am Seitenende) noch den Timer oder das Seitenende überdeckt. Dazu [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js) und die eigene Browserprüfung B2. Screenshots: Wochenübersicht am Desktop (unten), Seite «Mehr» und Video-Freigabe (in 4.1.11).
+- **Bezug zur Evaluation:** Teilweise. Die Navigation unten setzt Vorschlag 1 aus Runde 1 um (Tab-Leiste, Befund R1-1, Kap. 3.5); ob sie wirkt, ist nicht erneut geprüft. Farbsystem und Video-Freigabe: Nein.
 
 <p>
   <img src="docs/screenshots/anpfiff/12-woche-desktop.png" alt="Wochenübersicht am Desktop" width="560">
@@ -704,6 +727,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 #### 4.1.13 Anpfiff-Fertigstellung (Paket 08, 20.12.2026)
 
 - **Beschreibung & Nutzen:** Die App übernimmt die sinnvollen Teile des klickbaren Prototyps `Anpfiff.html` und die Entscheide des Trainers vom 20.12.2026. Der Spieler sieht auf dem ersten Bildschirm, was diese Woche ansteht und wann er es macht. Der Trainer plant die Teamwochen mit Vorschlägen und sieht den Fortschritt der letzten 4 Wochen.
+- **Abgrenzung zum Mindestumfang:** Geht über A–C hinaus: Saisonpläne über 12 Wochen, Terminwahl, Team-Seite, Trainingstagebuch und Fortschritt pro Spieler für den Trainer.
 - **Umsetzung:**
   - **Gestaltung:** Nachtblau mit Verläufen, kursive Titel und Navigation unten mit Icons wie im Prototyp ([src/app.css](src/app.css), [HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte)). Die Bewegung bleibt abschaltbar.
   - **Saisonpläne über 12 Wochen** ([data/planvorlagen.json](data/planvorlagen.json), [src/lib/planung.js](src/lib/planung.js)):
@@ -725,21 +749,18 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     - Pro Spieler sieht er Status, Anzahl Einheiten und Minuten der letzten 4 Wochen.
     - Notizen, Feedback-Kommentare und Rückblicke verlassen den Server nicht. Die Trainerseite schickt vom ersten Spieler nur noch ID und Name an den Browser.
   - **Profil und Kabine:** Eine Spielerkarte mit Trikot, Rang und Punkten bis zum nächsten Rang steht oben im Profil. Die Kabine zeigt die Zeile «160 von 200 Punkten bis …» und weiterhin alle 8 Trikots als Vorschau.
-- **Bewusst nicht übernommen** (Abweichungen vom Prototyp): Serien und Schilde, Tabelle und Duelle, Boss-Challenge, Radar mit 8 Attributen, Essen und Schlaf, Teamvergleich der Meter. Der Selbstvergleich bleibt ein inaktiver Vorschlag.
+  - **Bewusst nicht übernommen** (Abweichungen vom Prototyp): Serien und Schilde, Tabelle und Duelle, Boss-Challenge, Radar mit 8 Attributen, Essen und Schlaf, Teamvergleich der Meter. Der Selbstvergleich bleibt ein inaktiver Vorschlag.
+  - **Offen:** Ob die Co-Trainer-Vorschläge so gelten; ob die Serie weiterhin 2 Einheiten pro Woche verlangen soll (passt nicht mehr zu einer Pflichteinheit, Saisonpunkte nicht betroffen); die Zuordnung der Clips zu den Übungen (aus den Übungsschritten abgeleitet, der Trainer sollte sie bestätigen); ein Widerspruch im Benchmark (dort geben Pause und «Ausgelassen» gleich viele Punkte, laut Entscheid vom 20.12. gibt «Ausgelassen» 0 Punkte; die App folgt dem Entscheid).
 - **Nachweise:**
   - Unit-Tests [planung.test.js](src/lib/planung.test.js), [teamwoche.test.js](src/lib/teamwoche.test.js), [tagebuch.test.js](src/lib/tagebuch.test.js) und [spielplan.test.js](src/lib/spielplan.test.js) (inkl. Zeitumstellung 28.03.2027).
   - E2E-Tests [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js), [team.spec.js](tests/e2e/team.spec.js), [teamwoche.spec.js](tests/e2e/teamwoche.spec.js), [trainingsplan.spec.js](tests/e2e/trainingsplan.spec.js) und [design.spec.js](tests/e2e/design.spec.js) (alle Seiten bei 360 px mit axe).
   - Die Testläufe sind im KI-Log festgehalten ([docs/ki-einsatz.md](docs/ki-einsatz.md)).
-- **Befund aus Runde 2 (T2):** T2 übersah den Einstieg, um ein privates Turnier einzutragen.
+  - Screenshots unten (nächste Aufgabe, Ersetzt-Zeile, Timer, Team, Tagebuch, Trainer-Vorschläge).
+- **Bezug zur Evaluation:** Ja, für den Knopf «Andere Aktivität». Befund aus Runde 2 (T2): T2 übersah den Einstieg, um ein privates Turnier einzutragen.
   - **Vorher:** Ein kurzer Textlink auf der Einheit, und in der Wochenübersicht nur «Ersetzt».
   - **Änderung:** Ein Knopf «Andere Aktivität» schon auf dem ersten Bildschirm (Karte «Nächste Aufgabe») und auf der Einheit. Die Übersicht zeigt «Ersetzt · Privates Turnier · 35 Min.».
   - **Neuer Nachweis:** E2E-Test «tournament as own activity …» in [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js) und Bild 20 unten.
-  - Ob die Änderung bei Spielern wirkt, zeigt erst der Folgetest.
-- **Offen:**
-  - Ob die Co-Trainer-Vorschläge so gelten.
-  - Ob die Serie weiterhin 2 Einheiten pro Woche verlangen soll. Mit einer Pflichteinheit pro Woche passt das nicht mehr zusammen, und die Saisonpunkte sind davon nicht betroffen.
-  - Die Zuordnung der Clips zu den Übungen (aus den Übungsschritten abgeleitet, der Trainer sollte sie bestätigen).
-  - Ein Widerspruch im Benchmark: Dort geben Pause und «Ausgelassen» gleich viele Punkte, laut Entscheid vom 20.12. gibt «Ausgelassen» 0 Punkte. Die App folgt dem Entscheid.
+  - Ob die Änderung bei Spielern wirkt, zeigt erst der Folgetest. Die übrigen Teile übernehmen den Prototyp `Anpfiff.html` und Trainerentscheide, nicht Testbefunde.
 
 <p>
   <img src="docs/screenshots/anpfiff/13-naechste-aufgabe.png" alt="Erster Bildschirm mit der nächsten Aufgabe und der Terminwahl" width="220">
@@ -754,16 +775,20 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.14 Startansicht, Kristall und Wochenserie (Paket 08.5, 20.12.2026)
 
-- **Ausgangslage und Quelle:** Eine technische Review durch Codex (KI) auf `ab0d22b` fand zwei Befunde: **B1** – bei
+- **Beschreibung & Nutzen:** Die erste Ansicht zeigt beide Aktionen der Startkarte auch bei 360 × 640, der Kristall
+  ersetzt das Play-Dreieck, und die Wochenserie passt zur freiwilligen zweiten Einheit. Ausgangslage und Quelle: Eine
+  technische Review durch Codex (KI) auf `ab0d22b` fand zwei Befunde: **B1** – bei
   360 × 640 und 375 × 667 Pixeln verdeckte die Navigation unten beim ersten Laden beide Aktionen der Karte «Nächste
   Aufgabe»; **B2** – die Wochenserie verlangte zwei Einheiten, obwohl die zweite Einheit seit Paket 08 freiwillig ist.
   Dazu kam mein Gestaltungsfeedback: Das Play-Dreieck wirkte wie «Video abspielen», die gelb-braune Karte passte nicht
   zum blauen Auftritt. B1 und B2 sind technische Befunde, keine Testpersonen. Bericht und Belege:
   [docs/tests-paket-08-5/codex-review-08](docs/tests-paket-08-5/codex-review-08/Review.md).
-- **Entscheide (E1–E6, von mir):** lokale Testdatenbank statt Atlas (E1); Serienregel umsetzen und in der Vorschau
+- **Abgrenzung zum Mindestumfang:** Überarbeitet die Erweiterungen Startkarte (4.1.13) und Serie (4.1.1); die
+  Workflows A–C bleiben unverändert.
+- **Umsetzung:** Entscheide (E1–E6, von mir): lokale Testdatenbank statt Atlas (E1); Serienregel umsetzen und in der Vorschau
   aktivieren, als Vorschlag für den Trainer (E2); vorerst keine Spielerfigur, aber Platz dafür (E3); K1 eindeutiger
   formulieren (E4); KI-Log als Entwurf (E5); kein Push, Merge oder Deployment vor der gemeinsamen Prüfung (E6).
-- **Änderungen** (IDs P085-01 bis P085-11, Details im [Testbericht](docs/testbericht-paket-08-5.md#2-befunde-und-änderungen)):
+  Änderungen (IDs P085-01 bis P085-11, Details im [Testbericht](docs/testbericht-paket-08-5.md#2-befunde-und-änderungen)):
   - **Startkarte** ([NaechsteAufgabe.svelte](src/lib/components/NaechsteAufgabe.svelte)): Kopf «Woche 5 · Flügel»,
     Titel, «15 Min. · Zuhause», direkt danach «Einheit ansehen» und «Andere Aktivität». Der Termin steht als Zeile
     «Termin: Mittwoch (heute)» mit «Termin ändern»; die Auswahl klappt erst bei Bedarf auf (bei vergangenem Tag offen,
@@ -785,7 +810,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     freiwillige Einheit bleibt freiwillig und ersetzt die Pflicht nicht. Pause schützt die Serie, eine laufende Woche
     beendet sie nicht, Spielwochen ohne Pflicht zählen neutral. Alte Wochen ohne Kennzeichen behalten die Regel «mind.
     2 Einheiten». Saisonpunkte unverändert.
-- **Vorher / Nachher:**
+- **Nachweise:** Vorher / Nachher (Screenshots unten):
 
   | Ansicht           | Vorher                                                                                | Nachher                                                                      |
   | ----------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -794,12 +819,15 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   | Wochenliste       | gelbe Karte mit Play-Dreieck (Bild 13 in 4.1.13)                                      | [Kristall, blaue Karte](docs/screenshots/paket-08-5/nachher-wochenliste.png) |
   | Serie (Unit-Test) | Pflicht erledigt + freiwillig offen: zählt nicht                                      | zählt (Vorschlag)                                                            |
 
-- **Durchgeführte Tests:** Vorher-Test der ersten Ansicht 8 bestanden / 4 fehlgeschlagen; nachher siehe
+  Durchgeführte Tests: Vorher-Test der ersten Ansicht 8 bestanden / 4 fehlgeschlagen; nachher siehe
   [Testbericht, Abschnitt 3](docs/testbericht-paket-08-5.md#3-testläufe). Neue Tests:
   [startansicht.spec.js](tests/e2e/startansicht.spec.js) (6 Grössen, Vorlage von Codex, Assertions unverändert),
   [startansicht-zusatz.spec.js](tests/e2e/startansicht-zusatz.spec.js) (320 px, 200 % Text, Tastatur, überfällige
   Einheit), [serienregel.test.js](src/lib/serienregel.test.js), [punkte-grenzen.test.js](src/lib/punkte-grenzen.test.js).
-- **Restfragen:** Bestätigt der Trainer die Serienregel? Verstehen die Spieler den Kristall (Frage erst nach K1–K4)?
+
+- **Bezug zur Evaluation:** Nein. B1 und B2 stammen aus einer technischen KI-Review, nicht aus einem Test mit Menschen
+  (Kap. 3.5, «Technische Vorprüfung»); der Kristall geht auf mein Gestaltungsfeedback zurück. Restfragen: Bestätigt der
+  Trainer die Serienregel? Verstehen die Spieler den Kristall (Frage erst nach K1–K4)?
   Finden sie «Termin ändern»? Das zeigt erst der Folgetest mit Menschen.
 
 <p>
@@ -810,15 +838,19 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.15 ARDOR XI: Heute, Training und Team (Pakete 10–12, 21.12.2026, Branch `feat/ardor-xi`)
 
-- **Ausgangslage und Quelle:** Drei Gestaltungsentwürfe als Offline-Demos: Paket 10 «Heute», Paket 11 «Saisonreise»,
+- **Beschreibung & Nutzen:** Heute, Training und Team im ARDOR-XI-Auftritt: genau eine Hauptaufgabe pro Tag, eine
+  Saisonreise über 12 Etappen und ein Teambereich mit Spieltag, Aufgebot und Statistik. Ausgangslage und Quelle: Drei
+  Gestaltungsentwürfe als Offline-Demos: Paket 10 «Heute», Paket 11 «Saisonreise»,
   Paket 12 «Team». Übernommen wurden Aufbau, Farbwelt (Nachtblau, elektrisches Blau, Kristalle) und Abläufe, nicht die
   Demo-Regeln. Details, Abweichungen und die Kennzeichnung «Entscheid / KI-Vorschlag / Trainer offen» stehen in den
   [Designentscheiden](docs/designentscheide-ardor-xi.md). Noch nicht gepusht, gemergt oder deployt.
-- **Entscheide (von mir, 21.12.2026):** Trainer-Code statt offener Trainer-Bereich; alle Bilder nur lokal; OVR als
+- **Abgrenzung zum Mindestumfang:** Geht über A–C hinaus: Rollen mit Trainer-Code, Saisonreise, Generator,
+  Teamfunktionen (Aufgebot, Rückmeldungen, Statistik, Ranglisten). Die Workflows A–C laufen weiterhin über «Heute» und
+  die Einheit.
+- **Umsetzung:** Entscheide (von mir, 21.12.2026): Trainer-Code statt offener Trainer-Bereich; alle Bilder nur lokal; OVR als
   markierte Simulation; echte Spielstatistik, zusätzliche Ranglisten nur mit fiktiven Spielern und später mit
   freiwilliger Teilnahme; OVR-Formel, Zusatzmission und Gold-Regel vorerst als Vorschlag; neutrale Beispielnamen im
-  öffentlichen Repository; echte private Spielerdaten erst mit persönlichen Zugängen.
-- **Änderungen:**
+  öffentlichen Repository; echte private Spielerdaten erst mit persönlichen Zugängen. Änderungen:
   - **Navigation** ([HauptNavigation.svelte](src/lib/components/HauptNavigation.svelte)): Heute, Training, Team, Profil.
     Verlauf, Kabine und Einstellungen über Profil, Übungen über Training, Spielplan über Team.
   - **Rollen** ([rolle.js](src/lib/server/rolle.js), [hooks.server.js](src/hooks.server.js)): `/trainer/**` nur mit
@@ -834,12 +866,13 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     Terminänderung mit neuer Bestätigung, Ankündigungen mit Reaktionen und Umfrage, veröffentlichte Aufstellung,
     Statistik nur aus bestätigten Spielberichten, Ranglisten mit Beispieldaten, Spieler des Spiels (Demo),
     Anerkennungen, Team-OVR (Simulation).
-- **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), XP-Regel, 6 Level, bestehende Daten.
-- **Tests und Vorher/Nachher:** [Testbericht ARDOR XI](docs/testbericht-ardor-xi.md), Screenshots in
-  [docs/screenshots/ardor-xi](docs/screenshots/ardor-xi).
-- **Weiterentwicklung gegenüber Paket 09:** Ranglisten und neue Navigation, siehe
-  [Designentscheide, Abschnitt 7](docs/designentscheide-ardor-xi.md#7-weiterentwicklung-gegenüber-paket-09).
-- **Restfragen:** Bestätigt der Trainer OVR-Formel, Zusatzmission und Gold-Regel? Motivieren die Ranglisten oder
+  - **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), XP-Regel, 6 Level, bestehende Daten.
+  - **Weiterentwicklung gegenüber Paket 09:** Ranglisten und neue Navigation, siehe
+    [Designentscheide, Abschnitt 7](docs/designentscheide-ardor-xi.md#7-weiterentwicklung-gegenüber-paket-09).
+- **Nachweise:** Tests und Vorher/Nachher im [Testbericht ARDOR XI](docs/testbericht-ardor-xi.md), Screenshots in
+  [docs/screenshots/ardor-xi](docs/screenshots/ardor-xi) und unten (Heute 320 px, Training, Team › Spieltag).
+- **Bezug zur Evaluation:** Nein. Grundlage sind eigene Gestaltungsentwürfe; noch mit niemandem getestet. Restfragen:
+  Bestätigt der Trainer OVR-Formel, Zusatzmission und Gold-Regel? Motivieren die Ranglisten oder
   setzen sie unter Druck? Das zeigt erst der nächste Usability-Test
   ([Aufgabenblatt ARDOR XI](docs/aufgabenblatt-ardor-xi.md)).
 
@@ -851,14 +884,17 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.1.16 ARDOR XI: Profil, Erwachen und Kabine (Pakete 13–15, 21.12.2026, Branch `feat/ardor-xi-13-15`)
 
-- **Ausgangslage und Quelle:** Drei Offline-Entwürfe: Paket 13 «Profil/Spielerkarte», Paket 14 «Das Erwachen»,
+- **Beschreibung & Nutzen:** Eine persönliche Spielerkarte, ein freiwilliger Typentest («Erwachen») und eine Kabine
+  mit Trikotstufen geben dem Training eine Geschichte und ein sichtbares Ziel. Ausgangslage und Quelle: Drei
+  Offline-Entwürfe: Paket 13 «Profil/Spielerkarte», Paket 14 «Das Erwachen»,
   Paket 15 «Kabine». Übernommen wurden Aufbau, Farbwelt und Abläufe; die Demo-Logik ist durch serverseitige Logik
   ersetzt. Details: [Designentscheide 13–15](docs/designentscheide-13-15.md), Werdegang vom Trainingstagebuch bis
   ARDOR XI: [Entwicklungsprozess](docs/entwicklungsprozess.md). Noch nicht gepusht, gemergt oder deployt.
-- **Entscheide (von mir, 21.12.2026):** OVR aus Paket 09 bleibt angezeigt, Paket 13 ist das «Entwicklungsprofil
+- **Abgrenzung zum Mindestumfang:** Vollständig optional; die Workflows A–C funktionieren ohne Erwachen, Karte und
+  Kabine.
+- **Umsetzung:** Entscheide (von mir, 21.12.2026): OVR aus Paket 09 bleibt angezeigt, Paket 13 ist das «Entwicklungsprofil
   (Simulation)»; Testauswertung ausgeglichen, bei Gleichstand wählt die Person selbst; der alte Spielertyp heisst
-  «Trainingsstil»; personalisierte Bilder bleiben lokal; nur Beispieldaten.
-- **Änderungen:**
+  «Trainingsstil»; personalisierte Bilder bleiben lokal; nur Beispieldaten. Änderungen:
   - **Profil** ([profil](src/routes/profil/+page.svelte)): Spielerkarte (Karte, Ganzkörper, Teamansicht) mit Figur,
     Charaktertitel, Rang, OVR (Simulation), Fähigkeit, Leitspruch; Bereiche Entwicklung (sechs Attribute,
     Netzdiagramm, Vergleiche nur mit Daten), Meine Ziele (privat, Vorschlag nur nach Zustimmung), Privatsphäre &
@@ -874,21 +910,26 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     zeigt nur Freigegebenes; Schnittstelle für Paket 16 ([trainerAktionen.js](src/lib/server/trainerAktionen.js)).
   - **Bilder:** Öffentlich nur gezeichnete SVG-Figuren. `npm run build` entfernt lokale Bilder aus jedem Build
     ([build-schutz.js](scripts/build-schutz.js)).
-- **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), Ranggrenzen, XP-Regel, Navigation
-  Heute | Training | Team | Profil, Torwart-Trikots E und D, bestehende Daten.
-- **Tests:** [Testbericht 13–15](docs/testbericht-ardor-xi-13-15.md). **Kein Usability-Ergebnis** zu diesen Paketen;
-  vorbereitet: [Aufgabenblatt 13–15](docs/aufgabenblatt-ardor-xi-13-15.md).
-- **Restfragen:** Gewichte TW/IV/ST, Attributquellen, Captain-Vergabe, OVR beim Saisonwechsel
+  - **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), Ranggrenzen, XP-Regel, Navigation
+    Heute | Training | Team | Profil, Torwart-Trikots E und D, bestehende Daten.
+- **Nachweise:** [Testbericht 13–15](docs/testbericht-ardor-xi-13-15.md) mit Screenshots; aktuelle Ansichten von
+  Profil und Kabine in [docs/screenshots/ardor-xi-19](docs/screenshots/ardor-xi-19).
+- **Bezug zur Evaluation:** Nein. **Kein Usability-Ergebnis** zu diesen Paketen; vorbereitet:
+  [Aufgabenblatt 13–15](docs/aufgabenblatt-ardor-xi-13-15.md). Restfragen: Gewichte TW/IV/ST, Attributquellen, Captain-Vergabe, OVR beim Saisonwechsel
   ([offene Fragen 47–54](docs/offene-fragen.md)).
 
 #### 4.1.17 ARDOR XI: Codex-Review und Trainerbereich (Paket 16, 21.12.2026, Branch `feat/ardor-xi-16-quality`)
 
-- **Ausgangslage:** Codex hat den Stand `cdc3500` geprüft und acht Befunde gemeldet (P1–P8). Danach folgte Paket 16
+- **Beschreibung & Nutzen:** Ein Trainerbereich für den Alltag eines Amateurteams (Termin, Aufgaben, Aufgebot,
+  Helfereinsätze, Taktiktafel, Live-Modus) und die Korrektur von acht Review-Befunden. Ausgangslage: Codex hat den Stand
+  `cdc3500` geprüft und acht Befunde gemeldet (P1–P8). Danach folgte Paket 16
   nach dem Offline-Prototyp `Trainer.html`, ausgehend von meiner Erfahrung als Co-Trainer: Nachfragen nach Zusagen,
   unbesetzte Helfereinsätze, untergehende Zusagen, kurzfristige Ausfälle, wechselnde Positionen. Details:
   [Designentscheide 16](docs/designentscheide-16.md), [Entwicklungsprozess 3a](docs/entwicklungsprozess.md).
   Lokal committet, **nicht gepusht, gemergt oder deployt**.
-- **Codex-Befunde, umgesetzt:**
+- **Abgrenzung zum Mindestumfang:** Workflow C (Einheiten verwalten) bleibt; neu sind Rollen für zwei Trainer,
+  Dashboard, Helfereinsätze, Taktiktafel und Live-Modus.
+- **Umsetzung:** Codex-Befunde, umgesetzt:
   - Teamdaten minimiert: Der Kader sendet nur freigegebene Felder; alle neun Sichtbarkeitsfelder sind wirksam.
   - Ehrliche Texte statt «nur du siehst es».
   - E2E-Tests und `npm run seed` laufen nur auf der lokalen `fcwbDB_test`.
@@ -897,7 +938,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     neu `npm run pruefe:repo`.
   - Beispieldaten werden nur über `db.js` geschrieben.
   - Kein `$effect` mehr.
-- **Paket 16:**
+  - **Paket 16:**
   - Trainer und Co-Trainer haben je einen eigenen Code und dieselben Rechte, aber eine gemeinsame Trainerstimme.
   - Dashboard mit nächstem Termin, Aufgaben, Beteiligung und Mannschaftsziel.
   - Erinnerungen werden vorbereitet und markiert, ohne Versand.
@@ -905,19 +946,34 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Taktiktafel mit vier Formationen und Ersatzvorschlägen nach Stammposition.
   - Live-Modus mit Serveruhr, Ereignissen und Spielbericht, der erst nach der Bestätigung zählt.
   - Alle Trainerobjekte haben Versionen: Eine gleichzeitige Änderung gibt 409, und die Eingaben bleiben.
-- **Nicht umgesetzt (P2/P3):** zusätzliche Planungsfelder, eigene Formation, gezieltes Feedback, Exporte, echte
-  Benachrichtigungen ([offene Fragen 56–62](docs/offene-fragen.md)).
-- **Tests:** [Testbericht Paket 16](docs/testbericht-ardor-xi-16.md). **Kein Trainertest durchgeführt**; vorbereitet:
-  [Aufgabenblatt Trainertest](docs/aufgabenblatt-ardor-xi-16.md). Die Codex-Note 86/100 zum Stand vorher ist eine
-  subjektive technische KI-Einschätzung.
-- **Neue Umgebungsvariable:** `CO_TRAINER_CODE` (optional; ohne sie gibt es nur den Trainer). In Netlify setzt sie nur
-  die Projektleitung.
+  - **Nicht umgesetzt (P2/P3):** zusätzliche Planungsfelder, eigene Formation, gezieltes Feedback, Exporte, echte
+    Benachrichtigungen ([offene Fragen 56–62](docs/offene-fragen.md)).
+  - **Neue Umgebungsvariable:** `CO_TRAINER_CODE` (optional; ohne sie gibt es nur den Trainer). In Netlify setzt sie
+    nur die Projektleitung.
+- **Nachweise:** [Testbericht Paket 16](docs/testbericht-ardor-xi-16.md); Screenshots des Trainerbereichs (Übersicht,
+  Planung, Aufstellung, Einsätze, Live) in [docs/screenshots/ardor-xi-19](docs/screenshots/ardor-xi-19). Die Codex-Note
+  86/100 zum Stand vorher ist eine subjektive technische KI-Einschätzung.
+- **Bezug zur Evaluation:** Nein. Grundlage sind eine technische KI-Review und meine Erfahrung als Co-Trainer.
+  **Kein Trainertest durchgeführt**; vorbereitet: [Aufgabenblatt Trainertest](docs/aufgabenblatt-ardor-xi-16.md).
 
 #### 4.1.18 ARDOR XI · Paket 17 · Visuelle Überarbeitung
 
-**[PL]** In der veröffentlichten Vorschau von Paket 16 fehlten die Anime-Motive und das entworfene Logo. **[KI]** Die lokale Umsetzung trennt nun persönliche Referenzen von acht neuen fiktiven Porträts. Das Signet, die Karte der Saisonreise und die dynamischen Trikots funktionieren ohne persönliche Bilder. Die fünf Teamreiter umbrechen auf kleinen Geräten.
-
-[Vorher und nachher mit acht Ansichten](docs/designentscheide-17.md) · [Technische Prüfung und Grenzen](docs/testbericht-ardor-xi-17.md). Noch keine Usability-Ergebnisse für diesen Stand.
+- **Beschreibung & Nutzen:** **[PL]** In der veröffentlichten Vorschau von Paket 16 fehlten die Anime-Motive und das
+  entworfene Logo. **[KI]** Die lokale Umsetzung trennt nun persönliche Referenzen von acht neuen fiktiven Porträts.
+  Das Signet, die Karte der Saisonreise und die dynamischen Trikots funktionieren ohne persönliche Bilder.
+- **Abgrenzung zum Mindestumfang:** Reine Gestaltung; die Workflows A–C sind unverändert.
+- **Umsetzung:** Porträts als Bildbogen `static/ardor17/portraits.webp` (eingebunden in
+  [`CharakterFigur.svelte`](src/lib/components/CharakterFigur.svelte)), Signet und Berge als SVG in `static/ardor17/`.
+  Geändert wurden ausserdem [`AppHeader.svelte`](src/lib/components/AppHeader.svelte),
+  [`MangaSzene.svelte`](src/lib/components/MangaSzene.svelte), [`ProfilKarte.svelte`](src/lib/components/ProfilKarte.svelte),
+  [`Spielerkarte.svelte`](src/lib/components/Spielerkarte.svelte), [`Unterreiter.svelte`](src/lib/components/Unterreiter.svelte)
+  (die fünf Teamreiter umbrechen auf kleinen Geräten), Kabine, Profil und die
+  [Saisonreise](src/routes/training/saisonreise/+page.svelte).
+- **Nachweise:** [Vorher und nachher mit acht Ansichten](docs/designentscheide-17.md) ·
+  [Technische Prüfung und Grenzen](docs/testbericht-ardor-xi-17.md) · Tests
+  [`paket17.spec.js`](tests/e2e/paket17.spec.js).
+- **Bezug zur Evaluation:** Nein. Rückmeldung der Projektleitung zur Vorschau; noch keine Usability-Ergebnisse für
+  diesen Stand.
 
 #### 4.1.19 ARDOR XI · Paket 18 · Ganzkörper-Illustration (21.12.2026, lokal)
 
@@ -1012,6 +1068,9 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     Bildaufträge bestätigen]_
   - **Claude Code (Paket 18, 21.12.2026):** Integration der Ganzkörperfiguren, Tests, Nachweismatrix und Abgleich der
     Dokumentation ([KI-Logbuch](docs/ki-einsatz.md)).
+  - **Claude Code (Paket 19, 21.12.2026):** Endkontrolle aller Reiter, zwei kleine Gestaltungsänderungen (Profil,
+    Trainer-Übersicht), Kap. 4.1.8–4.1.18 nach dem Schema der Vorlage und Befundübersicht in 3.5
+    ([KI-Logbuch](docs/ki-einsatz.md)).
   - Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen, ob vor dem 20.12. weitere Tools im Einsatz
     waren]_
 - **Zweck & Umfang**:

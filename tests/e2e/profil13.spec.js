@@ -50,7 +50,8 @@ test('overview: card with OVR as simulation, rank, five areas and the Erwachen i
 		await expect(page.getByRole('link', { name: new RegExp(`^${bereich}`) })).toBeVisible();
 	}
 	await expect(page.getByRole('link', { name: 'Erwachen starten' })).toBeVisible();
-	// the profile form of the first start is still there
+	// the profile form of the first start is still there (Paket 19: folded behind «Trainingsprofil bearbeiten»)
+	await page.getByText('Trainingsprofil bearbeiten', { exact: true }).click();
 	await expect(page.getByRole('radio', { name: 'Flügel' })).toBeChecked();
 
 	await page.getByRole('link', { name: 'Ganzkörper' }).click();

@@ -9,6 +9,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import OptionZeile from '#lib/components/OptionZeile.svelte';
 	import { profilZuWerten } from '#lib/validation.js';
+	import { page } from '$app/state';
 
 	let { data, form } = $props();
 
@@ -29,6 +30,10 @@
 	// Paket 18: the illustration wears the blue outfield base kit; a goalkeeper's base kit is black,
 	// so goalkeepers keep the drawn figure in their real kit
 	let torwart = $derived(data.spieler.profil?.position === 'torwart');
+	let bearbeitenOffen = $derived(
+		Boolean(form?.allgemein || Object.keys(form?.fehler ?? {}).length) ||
+			page.url.searchParams.has('bearbeiten')
+	);
 	let bereiche = $derived(
 		a
 			? [
@@ -199,23 +204,36 @@
 			{/each}
 		</ul>
 
-		<h2 class="abschnitt" id="trainingsprofil">Trainingsprofil</h2>
+		<!-- Paket 19: with an existing profile the long questionnaire is folded away (native details, works
+		     without JavaScript and with the keyboard). It opens on errors and for the direct link
+		     /profil?bearbeiten=1#trainingsprofil. -->
+		<details class="profil-bearbeiten" id="trainingsprofil" open={bearbeitenOffen}>
+			<summary>
+				<span class="titel">Trainingsprofil bearbeiten</span>
+				<span class="leise">Position, Trainingsort, Fitness, Schwerpunkt</span>
+			</summary>
+			{@render fragebogen()}
+		</details>
+	{:else}
+		{@render fragebogen()}
 	{/if}
 
-	<p class="einleitung">
-		{#if erstesMal}
-			Schön, dass du da bist! Beantworte 4 kurze Fragen und speichere dein Profil. Danach siehst du
-			deine Woche. Dein Trainer wählt mit deinen Antworten einen Plan, der zu dir passt.
-		{:else}
-			Hat sich etwas geändert? Passe dein Profil an. Dein Trainer sieht die neuen Angaben.
+	{#snippet fragebogen()}
+		<p class="einleitung">
+			{#if erstesMal}
+				Schön, dass du da bist! Beantworte 4 kurze Fragen und speichere dein Profil. Danach siehst
+				du deine Woche. Dein Trainer wählt mit deinen Antworten einen Plan, der zu dir passt.
+			{:else}
+				Hat sich etwas geändert? Dein Trainer sieht die neuen Angaben.
+			{/if}
+		</p>
+
+		{#if form?.allgemein}
+			<Meldung typ="fehler" text={form.allgemein} />
 		{/if}
-	</p>
 
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
-	<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
+		<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
+	{/snippet}
 
 	<!-- Player card of Paket 06 (README 4.1.11): now called «Trainingsstil» (decision W3), data unchanged -->
 	{#if !erstesMal}
@@ -318,6 +336,45 @@
 	}
 	.buehne h2 {
 		margin: 0.5rem 0 0;
+	}
+	.profil-bearbeiten {
+		margin: 1.25rem 0 0.75rem;
+		border: 1px solid #243e61;
+		border-radius: 16px;
+		background: #101e35;
+	}
+	.profil-bearbeiten > summary {
+		display: grid;
+		gap: 0.15rem;
+		min-height: 48px;
+		padding: 0.8rem 2.6rem 0.8rem 1rem;
+		position: relative;
+		cursor: pointer;
+		list-style: none;
+	}
+	.profil-bearbeiten > summary::-webkit-details-marker {
+		display: none;
+	}
+	.profil-bearbeiten > summary::after {
+		content: '+';
+		position: absolute;
+		right: 1rem;
+		top: 50%;
+		translate: 0 -50%;
+		font-size: 1.4rem;
+		color: var(--akzent-text);
+	}
+	.profil-bearbeiten[open] > summary::after {
+		content: '–';
+	}
+	.profil-bearbeiten > summary .titel {
+		font-weight: 700;
+	}
+	.profil-bearbeiten > :not(summary) {
+		margin-inline: 1rem;
+	}
+	.profil-bearbeiten[open] {
+		padding-bottom: 1rem;
 	}
 	.bildhinweis {
 		margin: 0.25rem 0 0;

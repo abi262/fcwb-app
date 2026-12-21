@@ -26,7 +26,7 @@
 
 <AppHeader
 	titel="Trainer-Bereich"
-	untertitel={`Einheiten für ${data.spieler.name}`}
+	untertitel="Spieltag, Planung und Kader der 2. Mannschaft"
 	zurueckHref="/"
 	zurueckText="Zur Wochenübersicht"
 />
@@ -56,6 +56,10 @@
 			{:else}
 				<p class="ohne-abstand">Noch kein Aufgebot: Es gibt noch keine Antworten.</p>
 			{/if}
+			<!-- Paket 19: the main action sits on the next match, like the Paket 16 mockup -->
+			<a class="btn btn-primaer termin-aktion" href="/trainer/team">
+				{d.balken ? 'Rückmeldungen verwalten' : 'Aufgebot festlegen'}
+			</a>
 		{:else}
 			<h2 id="termin-titel">Kein Spiel mehr in dieser Rückrunde</h2>
 		{/if}
@@ -76,7 +80,6 @@
 			<a class="btn btn-sekundaer" href="/trainer/einsaetze">
 				Einsätze und Helfer ({d.einsaetze})
 			</a>
-			<a class="btn btn-sekundaer" href="/trainer/team">Spieltag: Aufgebot und Antworten</a>
 		</div>
 	</section>
 
@@ -291,6 +294,9 @@
 		display: block;
 		font-size: 1.3rem;
 	}
+	.termin-aktion {
+		margin-top: 0.9rem;
+	}
 	.aufgaben {
 		margin: 0 0 0.6rem;
 		padding-left: 1.1rem;
@@ -301,8 +307,9 @@
 	.aufgaben a {
 		color: var(--akzent-text);
 		font-weight: 700;
-		display: inline-block;
-		min-height: 24px;
+		/* inline keeps the list bullet on the first line when the task text wraps at 360 px */
+		display: inline;
+		line-height: 1.6;
 	}
 	.kacheln {
 		display: flex;
