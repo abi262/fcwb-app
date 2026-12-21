@@ -456,7 +456,7 @@
 	}
 	.auren {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
 		gap: 0.5rem;
 	}
 	.aura-wahl {
@@ -492,6 +492,10 @@
 		background: var(--a);
 		box-shadow: 0 0 10px var(--a);
 	}
+	.aura-wahl > span:last-child {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
 	.aura-wahl small {
 		display: block;
 		color: var(--text-leise);
@@ -503,10 +507,13 @@
 	}
 	.feld {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.35rem;
 		font-weight: 800;
 	}
 	select {
+		width: 100%;
+		min-width: 0;
 		min-height: 48px;
 		padding: 0 0.75rem;
 		border: 1px solid var(--rand);

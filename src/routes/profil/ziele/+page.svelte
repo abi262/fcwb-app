@@ -83,11 +83,14 @@
 <style>
 	.feld {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.35rem;
 		margin-bottom: var(--abstand-3);
 		font-weight: 700;
 	}
 	select {
+		width: 100%;
+		min-width: 0;
 		min-height: 48px;
 		padding: 0 0.75rem;
 		border: 1px solid var(--rand);

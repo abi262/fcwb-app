@@ -158,7 +158,8 @@
 	}
 	.werte li {
 		display: grid;
-		grid-template-columns: minmax(6.5rem, 1fr) 1fr 2rem 2.4rem 2.6rem;
+		/* no fixed rem columns: with 200 % text the row must still fit 360 px */
+		grid-template-columns: minmax(0, 1.3fr) minmax(1.5rem, 1fr) auto auto auto;
 		gap: 0.5rem;
 		align-items: center;
 		min-height: 36px;
