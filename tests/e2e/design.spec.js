@@ -35,6 +35,12 @@ const SEITEN = [
 	['/trainer', null],
 	['/trainer/woche', null],
 	['/trainer/woche/5', null],
+	// Paket 16: trainer area
+	['/trainer/einsaetze', null],
+	['/trainer/aufstellung', null],
+	['/trainer/aufstellung?wahl=lv', null],
+	['/trainer/live', null],
+	['/trainer/team', null],
 	['/gibt-es-nicht', null]
 ];
 

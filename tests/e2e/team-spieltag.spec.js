@@ -95,6 +95,8 @@ test('Spieler sehen die Aufstellung erst nach dem Veröffentlichen', async ({
 }) => {
 	await startseite();
 	await aufbieten(page, [SPIELER_IDS.fluegel, SPIELER_IDS.torwart]);
+	// WebKit: typing during hydration of the reloaded page can be reset (same pattern as ersatz.spec.js)
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('LF', { exact: true }).selectOption(SPIELER_IDS.fluegel);
 	await page.getByLabel('Taktischer Hinweis').fill('Hoch pressen');
 	await page.getByRole('button', { name: 'Entwurf speichern' }).click();
@@ -118,6 +120,7 @@ test('Spieler sehen die Aufstellung erst nach dem Veröffentlichen', async ({
 test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite }) => {
 	await startseite();
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Tore FCWB').fill('2');
 	await page.getByLabel('Gegentore').fill('1');
 	await page.getByLabel('Tor 1', { exact: true }).selectOption(SPIELER_IDS.fluegel);
@@ -134,6 +137,14 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	await expect(page.getByText(/Spielbericht bestätigt/)).toBeVisible();
 	await page.goto('/team?bereich=statistik');
 	await expect(page.getByText(/Basis: 1\s+bestätigtes Spiel\s+·\s+Tore\s+2:1/)).toBeVisible();
+	// Codex review P2: a player's own statistics appear in the team only after releasing them (opt-in)
+	await expect(page.getByRole('row', { name: /Testspieler 1/ })).toHaveCount(0);
+	await page.goto('/profil/sichtbarkeit');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('checkbox', { name: 'Spielstatistik' }).check();
+	await page.getByRole('button', { name: 'Sichtbarkeit speichern' }).click();
+	await page.waitForURL(/\/profil\/sichtbarkeit/);
+	await page.goto('/team?bereich=statistik');
 	await expect(page.getByRole('row', { name: /Testspieler 1/ })).toBeVisible();
 	// sample rankings are marked and never mix in real values
 	await expect(

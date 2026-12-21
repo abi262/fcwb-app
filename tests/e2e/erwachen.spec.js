@@ -66,6 +66,8 @@ test('full flow: story, twelve questions, tie choice, figure, pact with a click,
 	await page.getByRole('button', { name: /Aether/ }).click();
 
 	await expect(page.getByRole('heading', { name: 'Dein Auftritt' })).toBeVisible();
+	// WebKit: a choice made while the new page hydrates can be reset (same pattern as ersatz.spec.js)
+	await page.waitForLoadState('networkidle');
 	// the radio buttons are visually hidden; the picture is their label
 	const figur5 = page.getByRole('radio', { name: /Figur 5:/ });
 	await page.locator('label.figurwahl', { has: figur5 }).click();

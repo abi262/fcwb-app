@@ -315,6 +315,12 @@
 		align-items: center;
 		gap: 0.5rem;
 	}
+	/* long game names must never widen the page at 360 px */
+	.inline select {
+		flex: 1 1 10rem;
+		min-width: 0;
+		max-width: 100%;
+	}
 	.inline label {
 		font-weight: 700;
 	}
