@@ -30,7 +30,9 @@ export async function spielTermin(spielId) {
 		zeit: tag?.zeit ?? spiel.zeit,
 		aufgebot: tag?.aufgebot ?? null,
 		version: tag?.version ?? 1,
-		aenderungen: tag?.aenderungen ?? []
+		aenderungen: tag?.aenderungen ?? [],
+		// Paket 16 (B3): prepared reminders, trainer area only (the player routes pick their fields)
+		erinnert: tag?.erinnert ?? {}
 	};
 }
 
@@ -100,4 +102,10 @@ export function ankuendigungFuer(a, spielerId) {
 		eigeneReaktion: a.reaktionen?.[spielerId] ?? null,
 		eigeneStimme: a.stimmen?.[spielerId] ?? null
 	};
+}
+
+/** Paket 16 (B4): all games of the season with their call-ups (for the time overlap of assignments) */
+export async function spieleMitAufgebot() {
+	const termine = await Promise.all(SPIELE.map((s) => spielTermin(s.id)));
+	return termine.filter(Boolean);
 }

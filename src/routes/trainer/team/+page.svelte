@@ -3,13 +3,28 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
+	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data, form } = $props();
 
 	let t = $derived(data.termin);
 	let aufgeboten = $derived(data.spieler.filter((s) => t.aufgebot.includes(s.id)));
-	const minutenVon = (id) => data.bericht?.minuten?.[id] ?? '';
-	const ereignis = (art) => data.bericht?.ereignisse?.filter((e) => e.art === art) ?? [];
+	// Paket 16 (2a/4): after a conflict the entered values stay and the form carries the current version
+	let entwurf = $derived(form?.aufstellungEingabe ?? data.entwurf);
+	let entwurfRev = $derived(form?.aufstellungRev ?? data.entwurf?.rev ?? 0);
+	let bericht = $derived(form?.berichtEingabe ?? data.bericht);
+	let berichtRev = $derived(form?.berichtRev ?? data.bericht?.rev ?? 0);
+	const minutenVon = (id) => bericht?.minuten?.[id] ?? '';
+	const ereignis = (art) => bericht?.ereignisse?.filter((e) => e.art === art) ?? [];
+	let kopiert = $state(false);
+	async function kopieren() {
+		try {
+			await navigator.clipboard.writeText(data.erinnerung.text);
+			kopiert = true;
+		} catch {
+			kopiert = false;
+		}
+	}
 </script>
 
 <svelte:head>
@@ -24,6 +39,7 @@
 />
 
 <main class="inhalt">
+	<TrainerNavigation rolle={data.rolle} />
 	{#if data.meldung}
 		<Meldung text={data.meldung} schliessenHref={`/trainer/team?spiel=${t.terminId}`} />
 	{/if}
@@ -87,6 +103,41 @@
 		</p>
 	</section>
 
+	<!-- Paket 16 (B3): reminder only prepared, never sent by the app -->
+	<section class="karte formular" aria-labelledby="erinnerung-titel">
+		<h2 id="erinnerung-titel">Erinnerung vorbereiten</h2>
+		<p class="leise ohne-abstand">
+			Die App verschickt nichts. Kopiere den Text in den Team-Chat (oder SpielerPlus) und markiere,
+			wen du erinnert hast. Wer schon geantwortet hat, ist nicht dabei.
+		</p>
+		{#if data.erinnerung.offen.length === 0}
+			<p class="ohne-abstand">Alle Aufgebotenen haben geantwortet.</p>
+		{:else}
+			<label for="erinnerung-text">Text zum Kopieren</label>
+			<textarea id="erinnerung-text" readonly rows="4">{data.erinnerung.text}</textarea>
+			<button type="button" class="btn btn-sekundaer" onclick={kopieren}>Text kopieren</button>
+			<p class="leise ohne-abstand" role="status">{kopiert ? 'Text kopiert.' : ''}</p>
+			<form method="POST" action="?/erinnern" class="formular" {@attach sperreBeimSenden()}>
+				<input type="hidden" name="spiel" value={t.terminId} />
+				<fieldset>
+					<legend>Erinnert</legend>
+					{#each data.erinnerung.offen as o (o.id)}
+						<label class="haken">
+							<input type="checkbox" name="spieler" value={o.id} checked={!o.erinnertAm} />
+							{o.name}
+							{#if o.erinnertAm}
+								<span class="leise">
+									· erinnert am {new Date(o.erinnertAm).toLocaleDateString('de-CH')}
+								</span>
+							{/if}
+						</label>
+					{/each}
+				</fieldset>
+				<button class="btn btn-primaer">Als erinnert markieren</button>
+			</form>
+		{/if}
+	</section>
+
 	<section class="karte formular" aria-labelledby="zeit-titel">
 		<h2 id="zeit-titel">Kurzfristige Änderung</h2>
 		<form method="POST" action="?/zeit" class="formular" {@attach sperreBeimSenden()}>
@@ -104,15 +155,21 @@
 		{#if aufgeboten.length === 0}
 			<p class="leise ohne-abstand">Zuerst Spieler aufbieten.</p>
 		{:else}
+			<p class="ohne-abstand">
+				<a href="/trainer/aufstellung?spiel={t.terminId}">
+					Zur Taktiktafel mit Formationen und Ersatzvorschlägen
+				</a>
+			</p>
 			<form method="POST" action="?/aufstellung" class="formular" {@attach sperreBeimSenden()}>
 				<input type="hidden" name="spiel" value={t.terminId} />
+				<input type="hidden" name="rev" value={entwurfRev} />
 				{#each data.spots as s (s.id)}
 					<div class="spot-zeile">
 						<label for="spot-{s.id}">{s.kurz}</label>
 						<select id="spot-{s.id}" name="spot-{s.id}">
 							<option value="">offen</option>
 							{#each aufgeboten as a (a.id)}
-								<option value={a.id} selected={data.entwurf?.spots?.[s.id] === a.id}>
+								<option value={a.id} selected={entwurf?.spots?.[s.id] === a.id}>
 									{a.name}
 								</option>
 							{/each}
@@ -123,13 +180,13 @@
 							name="aufgabe-{s.id}"
 							maxlength="160"
 							placeholder="Aufgabe (optional)"
-							defaultValue={data.entwurf?.aufgaben?.[s.id] ?? ''}
+							defaultValue={entwurf?.aufgaben?.[s.id] ?? ''}
 						/>
 					</div>
 				{/each}
 				<label for="hinweis">Taktischer Hinweis</label>
 				<textarea id="hinweis" name="hinweis" maxlength="300" rows="3"
-					>{data.entwurf?.hinweis ?? ''}</textarea
+					>{entwurf?.hinweis ?? ''}</textarea
 				>
 				<p class="leise ohne-abstand">Wer keine Position hat, sitzt auf der Ersatzbank.</p>
 				<button class="btn btn-sekundaer" name="veroeffentlichen" value="nein">
@@ -169,8 +226,21 @@
 			Nur ein bestätigter Bericht zählt in der Statistik. Mehrfachnennung: denselben Spieler in
 			mehreren Feldern wählen.
 		</p>
+		{#if data.bericht?.korrigiert}
+			<p class="warnung ohne-abstand" role="status">
+				Nach der Bestätigung korrigiert: Der Bericht zählt erst wieder, wenn er neu bestätigt ist.
+			</p>
+		{/if}
+		{#if data.bericht && !data.bericht.bestaetigt}
+			<form method="POST" action="?/bestaetigen" {@attach sperreBeimSenden()}>
+				<input type="hidden" name="spiel" value={t.terminId} />
+				<input type="hidden" name="rev" value={data.bericht.rev ?? 0} />
+				<button class="btn btn-primaer">Bericht so bestätigen</button>
+			</form>
+		{/if}
 		<form method="POST" action="?/bericht" class="formular" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
+			<input type="hidden" name="rev" value={berichtRev} />
 			<div class="resultat">
 				<label>
 					Tore FCWB <input
@@ -179,7 +249,7 @@
 						min="0"
 						max="30"
 						required
-						defaultValue={data.bericht?.toreFuer ?? ''}
+						defaultValue={bericht?.toreFuer ?? ''}
 					/>
 				</label>
 				<label>
@@ -189,7 +259,7 @@
 						min="0"
 						max="30"
 						required
-						defaultValue={data.bericht?.toreGegen ?? ''}
+						defaultValue={bericht?.toreGegen ?? ''}
 					/>
 				</label>
 			</div>
@@ -225,7 +295,7 @@
 				{/each}
 			</fieldset>
 			<label class="haken">
-				<input type="checkbox" name="bestaetigt" value="ja" checked={data.bericht?.bestaetigt} />
+				<input type="checkbox" name="bestaetigt" value="ja" checked={bericht?.bestaetigt} />
 				Bericht ist geprüft und bestätigt
 			</label>
 			<button class="btn btn-primaer">Spielbericht speichern</button>

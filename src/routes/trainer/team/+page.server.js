@@ -11,15 +11,17 @@ import {
 	EREIGNIS_ARTEN,
 	TRAINER_GEWICHT,
 	TRAINERTEAM,
+	berichtNachKorrektur,
 	pruefeAnkuendigung,
 	pruefeAufstellung,
 	pruefeSpielbericht,
 	pruefeZeitaenderung
 } from '#lib/teamlogik.js';
 import { aktuellesSpielId, rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
+import { KONFLIKT, erinnerungsText, revAus } from '#lib/trainerbereich.js';
 
 // ARDOR XI (A5): trainer tools of the team area. Protected by hooks.server.js (/trainer/**: only with a
-// valid trainer session; every action without it gets 403). One role «Trainer» in the study version.
+// valid trainer session; every action without it gets 403). Paket 16: trainer and co-trainer, same rights.
 
 const MELDUNGEN = {
 	aufgebot: 'Aufgebot gespeichert.',
@@ -29,6 +31,9 @@ const MELDUNGEN = {
 	entwurf: 'Entwurf gespeichert. Die Spieler sehen ihn noch nicht.',
 	bericht: 'Spielbericht bestätigt. Er zählt in der Statistik.',
 	'bericht-entwurf': 'Spielbericht als Entwurf gespeichert. Er zählt noch nicht.',
+	'bericht-korrigiert':
+		'Korrektur gespeichert. Der Bericht zählt erst wieder, wenn er neu bestätigt ist.',
+	erinnert: 'Als erinnert markiert. Die App hat nichts verschickt.',
 	stimme: 'Trainerstimme gespeichert (zählt doppelt, eine Stimme für Trainer und Co-Trainer).'
 };
 
@@ -40,7 +45,7 @@ async function gewaehltesSpiel(url, cookies) {
 	return aktuellesSpielId(aktuelleSaisonWoche(spieler), datumInZuerich()) ?? SPIELE[0].id;
 }
 
-export async function load({ url, cookies }) {
+export async function load({ url, cookies, locals }) {
 	const spielId = await gewaehltesSpiel(url, cookies);
 	const [termin, alleSpieler, aufstellung, berichte] = await Promise.all([
 		spielTermin(spielId),
@@ -77,6 +82,19 @@ export async function load({ url, cookies }) {
 		bericht: berichte.find((b) => b.terminId === spielId) ?? null,
 		arten: EREIGNIS_ARTEN,
 		trainerGestimmt,
+		// Paket 16 (B3): open replies with the prepared reminder (copy text, nothing is sent)
+		erinnerung: {
+			offen: rueck.zusammenfassung.offenIds.map((id) => ({
+				id,
+				name: namen[id] ?? '?',
+				erinnertAm: termin.erinnert?.[id] ?? null
+			})),
+			text: erinnerungsText(
+				termin,
+				rueck.zusammenfassung.offenIds.map((id) => namen[id] ?? '?')
+			)
+		},
+		rolle: locals.trainer?.name ?? null,
 		meldung: MELDUNGEN[url.searchParams.get('meldung')] ?? null
 	};
 }
@@ -126,35 +144,95 @@ export const actions = {
 		zurueck(termin?.terminId ?? SPIELE[0].id, 'ankuendigung');
 	},
 
-	aufstellung: async ({ request }) => {
+	// Paket 16 (decision 2a/4): saved only if nobody changed the draft meanwhile; on a conflict the
+	// entered values come back with the current version, so a second click overwrites knowingly.
+	aufstellung: async ({ request, locals }) => {
 		const daten = await request.formData();
 		const termin = await spielAusFormular(daten);
 		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
 		const { gueltig, entwurf, fehler } = pruefeAufstellung(daten, termin.aufgebot ?? []);
 		if (!gueltig) return fail(400, { fehler });
-		if (!(await db.speichereAufstellungsEntwurf(termin.terminId, entwurf))) {
-			return fail(500, { fehler: 'Die Aufstellung konnte nicht gespeichert werden.' });
+		const rev = revAus(daten);
+		const von = locals.trainer?.rolle ?? null;
+		const ergebnis = await db.speichereAufstellungMitVersion(termin.terminId, entwurf, rev, von);
+		if (ergebnis === 'konflikt') {
+			const aktuell = await db.getAufstellung(termin.terminId);
+			return fail(409, {
+				fehler: KONFLIKT,
+				aufstellungEingabe: entwurf,
+				aufstellungRev: aktuell?.entwurf?.rev ?? 0
+			});
 		}
+		if (!ergebnis) return fail(500, { fehler: 'Die Aufstellung konnte nicht gespeichert werden.' });
 		if (daten.get('veroeffentlichen') === 'ja') {
-			if (!(await db.veroeffentlicheAufstellung(termin.terminId))) {
-				return fail(500, { fehler: 'Die Aufstellung konnte nicht veröffentlicht werden.' });
-			}
+			const ok = await db.veroeffentlicheAufstellungMitVersion(termin.terminId, rev + 1, von);
+			if (ok === 'konflikt') return fail(409, { fehler: KONFLIKT });
+			if (!ok) return fail(500, { fehler: 'Die Aufstellung konnte nicht veröffentlicht werden.' });
 			zurueck(termin.terminId, 'veroeffentlicht');
 		}
 		zurueck(termin.terminId, 'entwurf');
 	},
 
-	bericht: async ({ request }) => {
+	// Paket 16 (decision 2a/5): a confirmed report that is corrected loses its confirmation and must be
+	// confirmed again (bestaetigen); one report per game, so the statistics never count it twice.
+	bericht: async ({ request, locals }) => {
 		const daten = await request.formData();
 		const termin = await spielAusFormular(daten);
 		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
 		const ids = ((await db.getSpielerListe()) ?? []).map((s) => s._id);
 		const { gueltig, bericht, fehler } = pruefeSpielbericht(daten, ids);
 		if (!gueltig) return fail(400, { fehler });
-		if (!(await db.speichereSpielbericht(termin.terminId, bericht))) {
-			return fail(500, { fehler: 'Der Spielbericht konnte nicht gespeichert werden.' });
+		const alt = ((await db.getSpielberichte()) ?? []).find((b) => b.terminId === termin.terminId);
+		const neu = berichtNachKorrektur(alt, bericht);
+		const ergebnis = await db.speichereSpielberichtMitVersion(
+			termin.terminId,
+			neu,
+			revAus(daten),
+			locals.trainer?.rolle ?? null
+		);
+		if (ergebnis === 'konflikt') {
+			return fail(409, { fehler: KONFLIKT, berichtEingabe: bericht, berichtRev: alt?.rev ?? 0 });
 		}
-		zurueck(termin.terminId, bericht.bestaetigt ? 'bericht' : 'bericht-entwurf');
+		if (!ergebnis)
+			return fail(500, { fehler: 'Der Spielbericht konnte nicht gespeichert werden.' });
+		zurueck(
+			termin.terminId,
+			neu.korrigiert ? 'bericht-korrigiert' : neu.bestaetigt ? 'bericht' : 'bericht-entwurf'
+		);
+	},
+
+	bestaetigen: async ({ request, locals }) => {
+		const daten = await request.formData();
+		const termin = await spielAusFormular(daten);
+		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
+		const ergebnis = await db.bestaetigeSpielbericht(
+			termin.terminId,
+			revAus(daten),
+			locals.trainer?.rolle ?? null
+		);
+		if (ergebnis === 'konflikt') return fail(409, { fehler: KONFLIKT });
+		if (!ergebnis) return fail(500, { fehler: 'Der Bericht konnte nicht bestätigt werden.' });
+		zurueck(termin.terminId, 'bericht');
+	},
+
+	// Paket 16 (B3): reminder only PREPARED: the trainer copies the text into the team chat and marks
+	// who was reminded. The app sends nothing.
+	erinnern: async ({ request }) => {
+		const daten = await request.formData();
+		const termin = await spielAusFormular(daten);
+		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
+		const rueck = await rueckmeldungenFuer(termin, { trainer: true });
+		const offen = new Set(rueck.zusammenfassung.offenIds);
+		const ids = daten
+			.getAll('spieler')
+			.map(String)
+			.filter((id) => offen.has(id));
+		if (!ids.length)
+			return fail(400, { fehler: 'Bitte wähle mindestens einen Spieler mit offener Antwort.' });
+		if (!(await db.markiereErinnert(termin.terminId, ids))) {
+			return fail(500, { fehler: 'Die Markierung konnte nicht gespeichert werden.' });
+		}
+		zurueck(termin.terminId, 'erinnert');
 	},
 
 	trainerstimme: async ({ request, locals }) => {

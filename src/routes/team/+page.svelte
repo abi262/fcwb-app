@@ -179,6 +179,48 @@
 			<a class="btn btn-sekundaer" href="/team/spielplan">Ganzer Spielplan und Tabelle</a>
 		</section>
 
+		<!-- Paket 16 (B4): assignments of the team; only free places and the own sign-up are shown -->
+		<section class="karte" aria-labelledby="einsatz-titel">
+			<h2 id="einsatz-titel" class="klein">Einsätze und Helfer</h2>
+			{#if form?.einsatzFehler}
+				<Meldung typ="fehler" text={form.einsatzFehler} />
+			{/if}
+			{#if data.einsaetze.length === 0}
+				<p class="leise ohne-abstand">Im Moment sind keine Einsätze geplant.</p>
+			{/if}
+			{#each data.einsaetze as e (e._id)}
+				<article class="einsatz">
+					<p class="label-klein ohne-abstand">
+						{e.art} · {wochentagVon(e.datum)}, {datumKurz(e.datum)} · {e.von}–{e.bis}
+					</p>
+					<h3 class="ohne-abstand">{e.titel}</h3>
+					{#if e.ort}<p class="ohne-abstand">Treffpunkt: {e.ort}</p>{/if}
+					{#if e.hinweis}<p class="leise ohne-abstand">{e.hinweis}</p>{/if}
+					<p class="ohne-abstand">
+						{#if e.ich}
+							<strong>Du hast zugesagt.</strong>
+						{:else if e.frei > 0}
+							{e.frei} von {e.plaetze} Plätzen frei
+						{:else}
+							Alle {e.plaetze} Plätze sind vergeben.
+						{/if}
+					</p>
+					{#if e.ich || e.frei > 0}
+						<form method="POST" action="?/einsatz" {@attach sperreBeimSenden()}>
+							<input type="hidden" name="id" value={e._id} />
+							<button
+								class="btn {e.ich ? 'btn-sekundaer' : 'btn-primaer'}"
+								name="wahl"
+								value={e.ich ? 'absagen' : 'zusagen'}
+							>
+								{e.ich ? 'Zusage zurückziehen' : 'Ich helfe mit'}
+							</button>
+						</form>
+					{/if}
+				</article>
+			{/each}
+		</section>
+
 		{#if data.team.teamziel}
 			<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 		{/if}
@@ -557,6 +599,16 @@
 		padding: var(--abstand-3) var(--abstand-4);
 		background: var(--blau-hell);
 		border-radius: var(--radius-gross);
+	}
+	.einsatz {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: 0.6rem 0;
+		border-top: 1px solid var(--rand-leicht);
+	}
+	.einsatz h3 {
+		font-size: 1rem;
 	}
 	.ankuendigung {
 		display: flex;

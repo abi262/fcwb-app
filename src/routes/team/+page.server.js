@@ -26,8 +26,10 @@ import {
 	ankuendigungFuer,
 	rueckmeldungenFuer,
 	spielTermin,
+	spieleMitAufgebot,
 	trainingTermin
 } from '#lib/server/team.js';
+import { EINSATZ_ARTEN, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 import { sichtbarkeitFuer } from '#lib/ardor.js';
 import { BEISPIEL_HINWEIS, KATEGORIEN, rangliste } from '#lib/ranglisten-beispiel.js';
@@ -49,7 +51,9 @@ const MELDUNGEN = {
 	reaktion: 'Reaktion gespeichert.',
 	umfrage: 'Deine Antwort zur Umfrage ist gespeichert.',
 	stimme: 'Deine Stimme ist gespeichert. Das Ergebnis erscheint erst am Ende.',
-	anerkennung: 'Anerkennung gesendet.'
+	anerkennung: 'Anerkennung gesendet.',
+	einsatz: 'Danke für deine Zusage. Der Platz ist für dich reserviert.',
+	'einsatz-ab': 'Deine Zusage ist zurückgezogen. Der Platz ist wieder frei.'
 };
 
 const mitNamen = (liste, namen) =>
@@ -57,14 +61,17 @@ const mitNamen = (liste, namen) =>
 
 export async function load({ cookies, url, locals }) {
 	const spieler = await gewaehlterSpieler(cookies);
-	const [team, alleSpieler, ankuendigungen, berichte, anerkennungen] = await Promise.all([
-		db.getTeam(),
-		db.getSpielerListe(),
-		db.getAnkuendigungen(),
-		db.getSpielberichte(),
-		db.getAnerkennungen()
-	]);
-	if (!team || !alleSpieler || !ankuendigungen || !berichte || !anerkennungen) {
+	const [team, alleSpieler, ankuendigungen, berichte, anerkennungen, einsaetze] = await Promise.all(
+		[
+			db.getTeam(),
+			db.getSpielerListe(),
+			db.getAnkuendigungen(),
+			db.getSpielberichte(),
+			db.getAnerkennungen(),
+			db.getEinsaetze()
+		]
+	);
+	if (!team || !alleSpieler || !ankuendigungen || !berichte || !anerkennungen || !einsaetze) {
 		error(503, DATEN_FEHLER);
 	}
 	const gewaehlt = url.searchParams.get('bereich');
@@ -194,6 +201,22 @@ export async function load({ cookies, url, locals }) {
 			fuerMich: a.an === spieler._id
 		})),
 		anerkennungArten: ANERKENNUNGEN,
+		// Paket 16 (B4): upcoming assignments; players see free places and their own sign-up, no names
+		einsaetze: einsaetze
+			.filter((e) => e.datum >= datumInZuerich())
+			.map((e) => ({
+				_id: e._id,
+				titel: e.titel,
+				art: EINSATZ_ARTEN[e.art] ?? e.art,
+				datum: e.datum,
+				von: e.von,
+				bis: e.bis,
+				ort: e.ort,
+				hinweis: e.hinweis,
+				plaetze: e.plaetze,
+				frei: freiePlaetze(e),
+				ich: e.zusagen.some((z) => z.spielerId === spieler._id)
+			})),
 		mitspieler: alleSpieler
 			.filter((s) => s._id !== spieler._id)
 			.map((s) => ({ id: s._id, name: s.name })),
@@ -215,6 +238,49 @@ async function terminAusFormular(daten, spieler) {
 }
 
 export const actions = {
+	// Paket 16 (B4): sign up for an assignment or withdraw. The sign-up is atomic (no overbooking, no
+	// double booking); a time overlap with another sign-up or a game call-up is refused. A short lock per
+	// player makes two sign-ups of the same player at the same time run one after the other.
+	einsatz: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const einsatz = await db.getEinsatz(String(daten.get('id') ?? ''));
+		if (!einsatz || einsatz.datum < datumInZuerich()) {
+			return fail(404, { einsatzFehler: 'Diesen Einsatz gibt es nicht (mehr).' });
+		}
+		if (daten.get('wahl') === 'absagen') {
+			if (!(await db.sageEinsatzAb(einsatz._id, spieler._id))) {
+				return fail(500, { einsatzFehler: 'Die Absage konnte nicht gespeichert werden.' });
+			}
+			zurueck('uebersicht', 'einsatz-ab');
+		}
+		if (!(await db.sperreSpieler(spieler._id))) {
+			return fail(503, {
+				einsatzFehler: 'Gerade wird schon eine Zusage gespeichert. Bitte nochmals versuchen.'
+			});
+		}
+		let ergebnis;
+		try {
+			const [alle, spiele] = await Promise.all([db.getEinsaetze(), spieleMitAufgebot()]);
+			const konflikte = konflikteFuer(spieler._id, einsatz, alle ?? [], spiele);
+			if (konflikte.length) {
+				return fail(409, {
+					einsatzFehler: `Zur gleichen Zeit hast du schon: ${konflikte.map((k) => k.text).join(', ')}.`
+				});
+			}
+			ergebnis = await db.sageEinsatzZu(einsatz._id, spieler._id);
+		} finally {
+			await db.gibSpielerFrei(spieler._id);
+		}
+		if (ergebnis === 'voll')
+			return fail(409, { einsatzFehler: 'Alle Plätze sind schon vergeben.' });
+		if (ergebnis === 'doppelt') return fail(409, { einsatzFehler: 'Du hast schon zugesagt.' });
+		if (ergebnis !== 'gespeichert') {
+			return fail(500, { einsatzFehler: 'Die Zusage konnte nicht gespeichert werden.' });
+		}
+		zurueck('uebersicht', 'einsatz');
+	},
+
 	antworten: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
 		const daten = await request.formData();

@@ -6,10 +6,18 @@
 	import { zaehltAlsErledigt } from '#lib/status.js';
 	import { POSITION_LABEL } from '#lib/planung.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
+	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data, form } = $props();
 
 	let anzahlErledigt = $derived(data.einheiten.filter((e) => zaehltAlsErledigt(e.status)).length);
+	let d = $derived(data.dashboard);
+	const BALKEN = [
+		{ id: 'zugesagt', text: 'Zugesagt' },
+		{ id: 'unsicher', text: 'Unsicher' },
+		{ id: 'abgesagt', text: 'Abgesagt' },
+		{ id: 'offen', text: 'Offen' }
+	];
 </script>
 
 <svelte:head>
@@ -24,6 +32,91 @@
 />
 
 <main class="inhalt">
+	<TrainerNavigation rolle={data.rolle} />
+
+	<!-- Paket 16 (B2): dashboard from real data only -->
+	<section class="karte dashboard" aria-labelledby="termin-titel">
+		<p class="label-klein">Nächster Termin</p>
+		{#if d.termin}
+			<h2 id="termin-titel">{d.termin.text}</h2>
+			{#if d.balken}
+				<div class="balken" aria-hidden="true">
+					{#each BALKEN as b (b.id)}
+						{#if d.balken[b.id]}
+							<span class="teil {b.id}" style:flex-grow={d.balken[b.id]}></span>
+						{/if}
+					{/each}
+				</div>
+				<ul class="zahlen">
+					{#each BALKEN as b (b.id)}
+						<li class={b.id}><strong>{d.balken[b.id]}</strong> {b.text}</li>
+					{/each}
+				</ul>
+				<p class="leise ohne-abstand">{d.termin.aufgebot} Spieler im Aufgebot</p>
+			{:else}
+				<p class="ohne-abstand">Noch kein Aufgebot: Es gibt noch keine Antworten.</p>
+			{/if}
+		{:else}
+			<h2 id="termin-titel">Kein Spiel mehr in dieser Rückrunde</h2>
+		{/if}
+	</section>
+
+	<section class="karte" aria-labelledby="erledigen-titel">
+		<h2 id="erledigen-titel">Zu erledigen</h2>
+		{#if d.aufgaben.length}
+			<ul class="aufgaben">
+				{#each d.aufgaben as a (a.id)}
+					<li><a href={a.href}>{a.text}</a></li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="ohne-abstand">Im Moment ist nichts offen.</p>
+		{/if}
+		<div class="kacheln">
+			<a class="btn btn-sekundaer" href="/trainer/einsaetze">
+				Einsätze und Helfer ({d.einsaetze})
+			</a>
+			<a class="btn btn-sekundaer" href="/trainer/team">Spieltag: Aufgebot und Antworten</a>
+		</div>
+	</section>
+
+	<section class="karte" aria-labelledby="beteiligung-titel">
+		<h2 id="beteiligung-titel">Trainingsbeteiligung diese Woche</h2>
+		{#if d.beteiligung}
+			<p class="ohne-abstand">
+				<strong>{d.beteiligung.prozent} %</strong> · {d.beteiligung.erledigt} von {d.beteiligung
+					.total} geplanten Einheiten im Team erledigt
+			</p>
+		{:else}
+			<p class="ohne-abstand">Noch keine Daten: Diese Woche ist noch keine Einheit geplant.</p>
+		{/if}
+	</section>
+
+	<section class="karte" aria-labelledby="teamziel-titel">
+		<h2 id="teamziel-titel">Teamziel</h2>
+		{#if form?.teamzielFehler}
+			<Meldung typ="fehler" text={form.teamzielFehler} />
+		{/if}
+		<form method="POST" action="?/teamziel" class="formular" {@attach sperreBeimSenden()}>
+			<input type="hidden" name="rev" value={d.teamziel.rev} />
+			<label for="teamziel">Ziel für alle Spieler (sichtbar auf «Heute» und «Team»)</label>
+			<input
+				id="teamziel"
+				name="teamziel"
+				maxlength="120"
+				value={form?.teamziel ?? d.teamziel.text}
+				aria-invalid={form?.teamzielFehler ? 'true' : undefined}
+			/>
+			{#if d.teamziel.von}
+				<p class="leise ohne-abstand">
+					Zuletzt geändert von {d.teamziel.von === 'co' ? 'Co-Trainer' : 'Trainer'}
+				</p>
+			{/if}
+			<button class="btn btn-sekundaer">Teamziel speichern</button>
+		</form>
+	</section>
+
+	<h2 class="kader-titel" id="kader">Kader und Einheiten</h2>
 	<p class="leise hinweis-prototyp">
 		Mit Trainer-Code angemeldet. Hier wählt der Trainer Trainingspläne für die Spieler und erfasst,
 		bearbeitet und löscht einzelne Einheiten.
@@ -149,6 +242,92 @@
 	.hinweis-prototyp,
 	.ohne-abstand {
 		margin: 0;
+	}
+	.dashboard h2,
+	.karte h2 {
+		margin: 0 0 0.4rem;
+	}
+	.label-klein {
+		margin: 0;
+		font-size: var(--schrift-klein);
+		color: var(--text-leise);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-weight: 700;
+	}
+	.balken {
+		display: flex;
+		height: 12px;
+		border-radius: 999px;
+		overflow: hidden;
+		background: var(--rand-leicht);
+		margin: 0.4rem 0;
+	}
+	.teil {
+		flex-basis: 0;
+	}
+	.teil.zugesagt {
+		background: var(--gruen);
+	}
+	.teil.unsicher {
+		background: var(--gelb);
+	}
+	.teil.abgesagt {
+		background: var(--rot);
+	}
+	.teil.offen {
+		background: var(--text-leise);
+	}
+	.zahlen {
+		list-style: none;
+		margin: 0 0 0.3rem;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.3rem;
+		font-size: var(--schrift-klein);
+	}
+	.zahlen strong {
+		display: block;
+		font-size: 1.3rem;
+	}
+	.aufgaben {
+		margin: 0 0 0.6rem;
+		padding-left: 1.1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+	.aufgaben a {
+		color: var(--akzent-text);
+		font-weight: 700;
+		display: inline-block;
+		min-height: 24px;
+	}
+	.kacheln {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.formular {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.formular label {
+		font-weight: 700;
+	}
+	.formular input {
+		min-height: 48px;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius);
+		background: #0b1a33;
+		color: var(--text);
+		font: inherit;
+	}
+	.kader-titel {
+		margin: 0.75rem 0 0;
 	}
 	.liste {
 		list-style: none;
