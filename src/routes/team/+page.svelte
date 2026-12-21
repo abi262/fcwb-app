@@ -323,6 +323,7 @@
 						{data.team.trainer} hat die Aufstellung noch nicht veröffentlicht.
 					</p>
 				{:else}
+					<p class="ohne-abstand"><strong>Formation:</strong> {data.aufstellung.formation}</p>
 					<ol class="aufstellung">
 						{#each data.aufstellung.spots as s (s.id)}
 							<li class:eigene={s.eigene}>

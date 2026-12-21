@@ -151,7 +151,7 @@
 	</section>
 
 	<section class="karte formular" aria-labelledby="aufst-titel">
-		<h2 id="aufst-titel">Aufstellung 4-3-3</h2>
+		<h2 id="aufst-titel">Aufstellung {data.formation}</h2>
 		{#if aufgeboten.length === 0}
 			<p class="leise ohne-abstand">Zuerst Spieler aufbieten.</p>
 		{:else}
@@ -163,6 +163,7 @@
 			<form method="POST" action="?/aufstellung" class="formular" {@attach sperreBeimSenden()}>
 				<input type="hidden" name="spiel" value={t.terminId} />
 				<input type="hidden" name="rev" value={entwurfRev} />
+				<input type="hidden" name="formation" value={data.formation} />
 				{#each data.spots as s (s.id)}
 					<div class="spot-zeile">
 						<label for="spot-{s.id}">{s.kurz}</label>

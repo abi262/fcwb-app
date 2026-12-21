@@ -5,7 +5,7 @@ import { SPIELER_COOKIE } from '#lib/cookies.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
 import { SPIELE, datumKurz } from '#lib/spielplan.js';
-import { SPOTS } from '#lib/aufstellung.js';
+import { spotsVon } from '#lib/aufstellung.js';
 import {
 	ANTWORTEN,
 	EREIGNIS_ARTEN,
@@ -76,7 +76,8 @@ export async function load({ url, cookies, locals }) {
 		antworten: ANTWORTEN,
 		rueckmeldungen: rueck.liste.map((r) => ({ ...r, name: namen[r.spielerId] ?? '?' })),
 		zusammenfassung: rueck.zusammenfassung,
-		spots: SPOTS.map((s) => ({ id: s.id, kurz: s.kurz })),
+		formation: aufstellung?.entwurf?.formation ?? '4-3-3',
+		spots: spotsVon(aufstellung?.entwurf?.formation).map((s) => ({ id: s.id, kurz: s.kurz })),
 		entwurf: aufstellung?.entwurf ?? null,
 		veroeffentlichtAm: aufstellung?.veroeffentlicht?.am ?? null,
 		bericht: berichte.find((b) => b.terminId === spielId) ?? null,
@@ -152,6 +153,12 @@ export const actions = {
 		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
 		const { gueltig, entwurf, fehler } = pruefeAufstellung(daten, termin.aufgebot ?? []);
 		if (!gueltig) return fail(400, { fehler });
+		// players who said no are not shown on the bench (same rule as the tactics board)
+		const rueck = await rueckmeldungenFuer(termin, { trainer: true });
+		const abgesagt = new Set(
+			(rueck.liste ?? []).filter((r) => r.antwort === 'abwesend').map((r) => r.spielerId)
+		);
+		entwurf.bank = entwurf.bank.filter((id) => !abgesagt.has(id));
 		const rev = revAus(daten);
 		const von = locals.trainer?.rolle ?? null;
 		const ergebnis = await db.speichereAufstellungMitVersion(termin.terminId, entwurf, rev, von);

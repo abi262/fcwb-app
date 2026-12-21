@@ -5,7 +5,7 @@ import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { SYSTEM, freigegebeneTeamwoche, saisonInfo, spieleDerWoche } from '#lib/teamwoche.js';
 import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
-import { ROLLEN, SPOTS, spotsFuer } from '#lib/aufstellung.js';
+import { ROLLEN, spotsFuer, spotsVon } from '#lib/aufstellung.js';
 import { TEAM, naechstesSpiel } from '#lib/spielplan.js';
 import { OVR_VORSCHLAG, ovrSimulation, teamOvr } from '#lib/ovr.js';
 import {
@@ -146,7 +146,9 @@ export async function load({ cookies, url, locals }) {
 		// only the published line-up, with names; the draft stays in the trainer area
 		aufstellung: veroeffentlicht
 			? {
-					spots: SPOTS.map((s) => ({
+					// Paket 16: only the PUBLISHED line-up in its formation (never the draft)
+					formation: veroeffentlicht.formation ?? '4-3-3',
+					spots: spotsVon(veroeffentlicht.formation).map((s) => ({
 						id: s.id,
 						kurz: s.kurz,
 						x: s.x,

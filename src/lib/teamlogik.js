@@ -5,7 +5,7 @@
 //    to trainers only (never in team data), also never injury details as free text.
 //  - A changed appointment raises the version: earlier replies must be confirmed again.
 //  - In the study version SpielerPlus stays binding (Paket 09 part 7): the app replies are a preview.
-import { SPOTS } from '#lib/aufstellung.js';
+import { FORMATIONEN, STANDARD_FORMATION, spotsVon } from '#lib/aufstellung.js';
 
 export const ANTWORTEN = {
 	dabei: 'Dabei',
@@ -167,6 +167,10 @@ export function reaktionenZaehlen(reaktionen) {
 
 /** Validate a line-up draft: every spot at most one called-up player, nobody twice, bench rest */
 export function pruefeAufstellung(daten, aufgebot) {
+	// Paket 16 (B5): formation of the draft (4-3-3 by default, only the four known ones)
+	const gewuenscht = String(daten.get('formation') ?? '');
+	const formation = Object.hasOwn(FORMATIONEN, gewuenscht) ? gewuenscht : STANDARD_FORMATION;
+	const SPOTS = spotsVon(formation);
 	const erlaubt = new Set(aufgebot ?? []);
 	const spots = {};
 	const benutzt = new Set();
@@ -188,6 +192,7 @@ export function pruefeAufstellung(daten, aufgebot) {
 	return {
 		gueltig: true,
 		entwurf: {
+			formation,
 			spots,
 			bank: [...erlaubt].filter((id) => !benutzt.has(id)),
 			hinweis: text(daten.get('hinweis'), GRENZEN.hinweis),
