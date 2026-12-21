@@ -1,3 +1,4 @@
+import { dev } from '$app/environment';
 import db from '#lib/db.js';
 import { bibliothek, mitFreigaben, vorhandeneDateien } from '#lib/uebungsvideos.js';
 
@@ -7,5 +8,5 @@ import { bibliothek, mitFreigaben, vorhandeneDateien } from '#lib/uebungsvideos.
 export async function load({ fetch }) {
 	const team = await db.getTeam();
 	const liste = mitFreigaben(team?.videoFreigaben);
-	return { uebungen: bibliothek(await vorhandeneDateien(fetch, liste), liste) };
+	return { uebungen: bibliothek(await vorhandeneDateien(fetch, liste, { lokal: dev }), liste) };
 }

@@ -58,8 +58,12 @@ export function clipsFuer(uebungId, vorhanden, liste = UEBUNGEN) {
 	return bibliothek(vorhanden, liste).filter((c) => ids.includes(c.id) && c.video);
 }
 
-/** Look up which released clip files exist (HEAD request, works locally and on Netlify) */
-export async function vorhandeneDateien(fetch, liste) {
+/** Look up which released clip files exist (HEAD request, works locally and on Netlify).
+ *  lokal: false in every build. The clips live in the git-ignored folder static/videos/, which
+ *  scripts/build-schutz.js removes from each build output; the build's asset list still names them, so a
+ *  HEAD request would wrongly succeed. Without the local folder no clip exists (the text stays). */
+export async function vorhandeneDateien(fetch, liste, { lokal = true } = {}) {
+	if (!lokal) return [];
 	const ergebnisse = await Promise.all(
 		zuPruefen(liste).map((pfad) =>
 			fetch(pfad, { method: 'HEAD' })

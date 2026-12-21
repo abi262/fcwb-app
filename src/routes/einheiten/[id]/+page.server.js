@@ -1,3 +1,4 @@
+import { dev } from '$app/environment';
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
@@ -21,7 +22,7 @@ export async function load({ params, url, fetch }) {
 	const liste = mitFreigaben(team?.videoFreigaben);
 	const clips =
 		einheit.uebungId && CLIPS_ZUR_UEBUNG[einheit.uebungId]
-			? clipsFuer(einheit.uebungId, await vorhandeneDateien(fetch, liste), liste)
+			? clipsFuer(einheit.uebungId, await vorhandeneDateien(fetch, liste, { lokal: dev }), liste)
 			: [];
 	return {
 		einheit,
