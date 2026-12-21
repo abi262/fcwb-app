@@ -1,0 +1,16 @@
+﻿Alle 16'777'216 Antwortkombinationen (gleich gewichtet)
+
+Typ         | Gelegenheiten Entwurf | Entwurf | App (Gleichstand geteilt)
+aether      |                     4 |  12.85 % |   9.83 %
+agni        |                     4 |  11.86 % |   9.86 %
+atlas       |                     5 |   8.75 % |   9.97 %
+chronos     |                     3 |  11.94 % |  10.45 %
+indra       |                     4 |  10.14 % |   9.92 %
+nyx         |                     4 |   9.71 % |   9.88 %
+surya       |                     3 |   9.57 % |  10.46 %
+varuna      |                     4 |   8.83 % |   9.93 %
+vajra       |                     4 |   8.27 % |   9.89 %
+prometheus  |                     5 |   8.08 % |   9.81 %
+
+Spanne max–min: Entwurf   4.77 %, App   0.64 % (ideal 10 % je Typ)
+Spieler wählt selbst: Haupttyp  15.56 %, Nebentyp  22.05 %
