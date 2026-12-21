@@ -49,18 +49,25 @@ test('Trikot-Show starts with SSS, compares with SS and changes nothing', async 
 	await expect(page.getByText('100 von 480 Saisonpunkten')).toBeVisible();
 });
 
-// Paket 15: the equipped kit is now the SVG figure, locked kits are SVG silhouettes; the photos of the
-// three unlocked kits (100 points: E, D, C) must load, the five locked ones show their condition.
-test('unlocked kit images load, locked kits are silhouettes, the page fits a 360 px phone', async ({
+// Paket 15: the equipped kit is now the SVG figure, locked kits are SVG silhouettes; the five locked
+// ones show their condition. Since 21.12.2026 the kit photos are local only (rights not cleared): the
+// three unlocked kits (100 points: E, D, C) are drawn too, each visible with its name, and no picture of
+// the page fails to load.
+test('unlocked kits are drawn, locked kits are silhouettes, the page fits a 360 px phone', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 360, height: 780 });
 	await page.goto('/kabine');
 	await expect(page.getByRole('img', { name: /gesperrt \(Silhouette\)/ })).toHaveCount(5);
 	await expect(page.getByText(/Gesperrt · ab \d+ Punkten/)).toHaveCount(5);
-	const bilder = page.locator('main img');
-	await expect(bilder).toHaveCount(3);
-	for (const bild of await bilder.all()) {
+	const gezeichnet = page.locator('main .figur-kit');
+	await expect(gezeichnet).toHaveCount(3);
+	for (const name of ['Ursprung', 'Silberfunke', 'Sturmfront']) {
+		const figur = page.getByRole('img', { name: `Trikot ${name}`, exact: true });
+		await figur.scrollIntoViewIfNeeded();
+		await expect(figur).toBeVisible();
+	}
+	for (const bild of await page.locator('main img').all()) {
 		await bild.scrollIntoViewIfNeeded();
 		await expect.poll(() => bild.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
 	}
@@ -88,9 +95,14 @@ test('goalkeepers see the black kit for E and D', async ({ page, context, baseUR
 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
 	await page.goto('/kabine');
 	const silberfunke = page.getByRole('listitem').filter({ hasText: 'Silberfunke' });
-	await expect(silberfunke.getByRole('img')).toHaveAttribute('src', '/fcwb/kits/tw-d.webp');
+	// since 21.12.2026 the kit photos are local only: the public build draws the kit (black for goalkeepers)
+	const kit = (karte) => karte.locator('.figur-kit');
+	await expect(kit(silberfunke)).toHaveAttribute('data-kit', 'TW-D');
+	await expect(silberfunke.getByRole('img', { name: 'Trikot Silberfunke' })).toBeVisible();
 	const ursprung = page.getByRole('listitem').filter({ hasText: 'Ursprung' });
-	await expect(ursprung.getByRole('img')).toHaveAttribute('src', '/fcwb/kits/tw-e.webp');
+	await expect(kit(ursprung)).toHaveAttribute('data-kit', 'TW-E');
 	const sturmfront = page.getByRole('listitem').filter({ hasText: 'Sturmfront' });
-	await expect(sturmfront.getByRole('img')).toHaveAttribute('src', '/fcwb/kits/c.webp');
+	await expect(kit(sturmfront)).toHaveAttribute('data-kit', 'C');
+	// no photo of the local folder is requested in a public build
+	await expect(page.locator('img[src*="/kits/"]')).toHaveCount(0);
 });

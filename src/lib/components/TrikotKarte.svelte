@@ -3,9 +3,16 @@
 	// gesperrt: silhouette with a lock text and the condition (Paket 15).
 	// Paket 15: a locked kit is shown as a silhouette of the figure in that kit (the kit photos have an
 	// opaque background, so a CSS filter would only give a black square).
+	// Since 21.12.2026 the kit photos are LOCAL only (static/lokal/fcwb/kits/, rights not cleared): the public
+	// version always draws the kit as SVG figure (goalkeepers in black for E and D). Only `npm run dev` on
+	// this computer tries the local photo first and falls back to the drawing when it is missing.
+	import { dev } from '$app/environment';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
 	let { rang, bild = rang.kit, gesperrt = false, gross = false, hinweis = '' } = $props();
+
+	let figurKit = $derived(rang.torwartKit && bild === rang.torwartKit ? `TW-${rang.id}` : rang.id);
+	let bildFehlt = $state(false);
 </script>
 
 <figure class="trikot-karte" class:gesperrt class:gross style="--rangfarbe: {rang.farbe}">
@@ -20,8 +27,20 @@
 					beschreibung="Trikot {rang.name}, gesperrt (Silhouette)"
 				/>
 			</div>
+		{:else if dev && !bildFehlt}
+			<img
+				src={bild}
+				alt="Trikot {rang.name}"
+				width="512"
+				height="512"
+				loading="lazy"
+				onerror={() => (bildFehlt = true)}
+			/>
+			<span class="glanz" aria-hidden="true"></span>
 		{:else}
-			<img src={bild} alt="Trikot {rang.name}" width="512" height="512" loading="lazy" />
+			<div class="figur-kit" data-kit={figurKit}>
+				<CharakterFigur figur="f1" kit={figurKit} effekte={0} beschreibung="Trikot {rang.name}" />
+			</div>
 			<span class="glanz" aria-hidden="true"></span>
 		{/if}
 	</div>
@@ -57,6 +76,17 @@
 		height: 100%;
 		object-fit: contain;
 	}
+	/* drawn kit (public version): the figure on a glow in the rank colour */
+	.figur-kit {
+		height: 100%;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(
+			circle at 50% 40%,
+			color-mix(in srgb, var(--rangfarbe) 45%, transparent),
+			transparent 70%
+		);
+	}
 	/* Paket 15: silhouette with a glow in the rank colour; the condition is in the text */
 	.silhouette {
 		height: 100%;
@@ -68,6 +98,7 @@
 			transparent 65%
 		);
 	}
+	.figur-kit :global(svg),
 	.silhouette :global(svg) {
 		height: 92%;
 		width: auto;

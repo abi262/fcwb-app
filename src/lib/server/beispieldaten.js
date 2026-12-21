@@ -1,4 +1,4 @@
-// Sample data of the prototype and the function that writes it into a database. Used by:
+// Sample data of the prototype (pure data, no database access). Used by:
 //  - scripts/seed-data.js (npm run seed, E2E tests, Netlify deploy previews)
 //  - db.js: "Testdaten zurücksetzen" in the trainer area (Runde 2, README 3.4.1)
 // The JSON files are imported (not read with fs), so the server build on Netlify contains them.
@@ -163,43 +163,39 @@ export const TEAM_SAMMLUNGEN = [
 	'spielberichte',
 	'abstimmung_teilnahmen',
 	'abstimmung_zettel',
-	'anerkennungen'
+	'anerkennungen',
+	// Paket 16: assignments (helper slots …), their short sign-up locks and the live mode of games
+	'einsaetze',
+	'einsatz_sperren',
+	'live_spiele'
 ];
 
-// Delete all data in the given database (a MongoDB Db object) and insert the sample data again.
+// Codex review P7: this module only DESCRIBES the sample data (pure, no database access). Writing them is
+// done by src/lib/db.js («Testdaten zurücksetzen», the only database access of the app) and by the local
+// tools in scripts/seed-data.js (npm run seed, E2E reset; documented exception outside src/, only for the
+// local test database). Both delete exactly the collections in `leeren` and insert `dokumente`.
 // spielerName: the E2E tests use "Testspieler", so a test notices at once if the app
 // would show the live database ("Hallo Flügel Test") instead of the test database.
-// returns: number of inserted units
-export async function schreibeBeispieldaten(db, { spielerName = spieler.name } = {}) {
-	for (const name of [
-		'spieler',
-		'team',
-		'einheiten',
-		'uebungen',
-		'planvorlagen',
-		...TEAM_SAMMLUNGEN
-	]) {
-		await db.collection(name).deleteMany({});
-	}
-
-	// Copies, so that MongoDB does not add an _id to the shared sample objects.
-	// The main player comes first: older units without a player belong to the first player.
-	await db
-		.collection('spieler')
-		.insertMany([
-			{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
-			...weitereSpieler()
-		]);
-	await db.collection('team').insertOne(structuredClone(team));
-	await db.collection('einheiten').insertMany(
-		einheiten.map((e) => ({
-			...structuredClone(e),
-			spielerId: SPIELER_IDS.fluegel,
-			erstelltAm: new Date()
-		}))
-	);
-	await db.collection('uebungen').insertMany(structuredClone(uebungen));
-	await db.collection('planvorlagen').insertMany(structuredClone(planvorlagen));
-
-	return einheiten.length;
+// returns: { leeren: [collection names], dokumente: { name: [docs] }, anzahlEinheiten }
+export function beispielSammlungen({ spielerName = spieler.name } = {}) {
+	return {
+		leeren: ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen', ...TEAM_SAMMLUNGEN],
+		// Copies, so that MongoDB does not add an _id to the shared sample objects.
+		// The main player comes first: older units without a player belong to the first player.
+		dokumente: {
+			spieler: [
+				{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
+				...weitereSpieler()
+			],
+			team: [structuredClone(team)],
+			einheiten: einheiten.map((e) => ({
+				...structuredClone(e),
+				spielerId: SPIELER_IDS.fluegel,
+				erstelltAm: new Date()
+			})),
+			uebungen: structuredClone(uebungen),
+			planvorlagen: structuredClone(planvorlagen)
+		},
+		anzahlEinheiten: einheiten.length
+	};
 }

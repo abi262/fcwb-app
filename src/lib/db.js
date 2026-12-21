@@ -2,7 +2,7 @@ import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/
 import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
-import { planvorlagen, schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
+import { beispielSammlungen, planvorlagen } from '#lib/server/beispieldaten.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -782,7 +782,12 @@ async function deleteEinheit(id) {
 // returns: true if done, otherwise false
 async function setzeTestdatenZurueck() {
 	try {
-		await schreibeBeispieldaten(db);
+		// Codex review P7: the sample data module is pure; the writing happens here
+		const { leeren, dokumente } = beispielSammlungen();
+		for (const name of leeren) await db.collection(name).deleteMany({});
+		for (const [name, docs] of Object.entries(dokumente)) {
+			if (docs.length > 0) await db.collection(name).insertMany(docs);
+		}
 		return true;
 	} catch (error) {
 		console.log(error.message);

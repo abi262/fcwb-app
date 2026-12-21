@@ -1,18 +1,13 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 
 	let werte = $derived(form?.werte ?? data.werte);
 	let fehler = $derived(form?.fehler ?? {});
 	let anzahlFehler = $derived(Object.keys(fehler).length);
-
-	let formular;
-	$effect(() => {
-		if (anzahlFehler) formular?.querySelector('[aria-invalid="true"]')?.focus();
-	});
 </script>
 
 <svelte:head>
@@ -89,7 +84,7 @@
 		action="?/speichern"
 		novalidate
 		class="formular"
-		bind:this={formular}
+		{@attach fokusAufFehler(fehler)}
 		{@attach sperreBeimSenden()}
 	>
 		{#if anzahlFehler}

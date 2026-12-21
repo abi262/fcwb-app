@@ -3,14 +3,16 @@
 	// 4 energy burst, 5 new kit, 6 rank and title). Only with JavaScript (opened after mount), once per rank
 	// and browser tab, always skippable (button, Escape). With reduced motion (system or the app's setting)
 	// the final picture appears at once. No sound, no points: the rank was already reached before.
+	// Codex review P5: a native modal <dialog> (formular.js modalDialog): the focus stays inside, the page
+	// behind is inert, Escape closes it, and the focus returns to where it was.
 	import { onMount } from 'svelte';
+	import { modalDialog } from '#lib/formular.js';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import Siegel from '#lib/components/Siegel.svelte';
 
 	let { rang, rangTitel, figur, aura, ecken = 6, effekte = 2 } = $props();
 
 	let offen = $state(false);
-	let knopf = $state(null);
 	const SCHLUESSEL = 'ardor-freischaltung';
 
 	onMount(() => {
@@ -18,7 +20,6 @@
 		if (gesehen === rang.id) return;
 		sessionStorage.setItem(SCHLUESSEL, rang.id);
 		offen = true;
-		queueMicrotask(() => knopf?.focus());
 	});
 
 	function schliessen() {
@@ -27,14 +28,12 @@
 </script>
 
 {#if offen}
-	<div
+	<dialog
 		class="freischaltung"
-		role="dialog"
-		aria-modal="true"
 		aria-labelledby="freischaltung-titel"
-		tabindex="-1"
-		onkeydown={(e) => e.key === 'Escape' && schliessen()}
+		aria-describedby="freischaltung-text"
 		style:--c={rang.farbe}
+		{@attach modalDialog(offen, schliessen)}
 	>
 		<div class="buehne">
 			<div class="siegel schritt-2" aria-hidden="true">
@@ -62,26 +61,36 @@
 				<p class="tag">Neue Stufe freigeschaltet</p>
 				<h2 id="freischaltung-titel">{rang.id} · {rang.name}</h2>
 				<p class="titel">{rangTitel}</p>
-				<p class="lore">{rang.lore}</p>
+				<p class="lore" id="freischaltung-text">{rang.lore}</p>
 			</div>
 		</div>
-		<button class="schliessen" type="button" bind:this={knopf} onclick={schliessen}>
-			Überspringen
-		</button>
-	</div>
+		<!-- autofocus: the first focus inside the opened dialog (skip at once) -->
+		<button class="schliessen" type="button" autofocus onclick={schliessen}> Überspringen </button>
+	</dialog>
 {/if}
 
 <style>
 	.freischaltung {
 		position: fixed;
 		inset: 0;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border: 0;
 		z-index: 50;
-		display: grid;
 		place-items: center;
 		padding: 1rem;
 		background: rgba(2, 6, 15, 0.94);
 		color: #fff;
 		animation: einblenden 0.5s ease-out both;
+	}
+	.freischaltung[open] {
+		display: grid;
+	}
+	.freischaltung::backdrop {
+		background: rgba(2, 6, 15, 0.6);
 	}
 	.buehne {
 		position: relative;

@@ -2,10 +2,13 @@
 //  - scripts/seed.js (npm run seed, before usability tests)
 //  - tests/e2e/fixtures.js (reset of the test database before every E2E test)
 //  - the Netlify deploy previews (own database "fcwbDB_preview")
-// The data itself is in src/lib/server/beispieldaten.js (also used by "Testdaten zurücksetzen").
+// The data itself is in src/lib/server/beispieldaten.js (also used by "Testdaten zurücksetzen" in db.js).
+// Codex review P7: these are LOCAL tools outside the app (src/ talks to MongoDB only in db.js, which needs
+// the SvelteKit environment). Documented exception: they open their own connection, and on this computer
+// only to the local test database (scripts/testdb-pruefung.js, checked by seed.js and the E2E fixture).
 
 import { MongoClient } from 'mongodb';
-import { schreibeBeispieldaten } from '../src/lib/server/beispieldaten.js';
+import { beispielSammlungen } from '../src/lib/server/beispieldaten.js';
 
 export {
 	SPIELER_IDS,
@@ -44,13 +47,24 @@ export function uriProblem(uri) {
 	return null;
 }
 
+/** Empty the listed collections and insert the documents (same order as db.js setzeTestdatenZurueck).
+ *  db: a MongoDB Db object (or a fake in the unit test). returns: number of inserted units */
+export async function schreibeSammlungen(db, { leeren, dokumente, anzahlEinheiten }) {
+	for (const name of leeren) await db.collection(name).deleteMany({});
+	for (const [name, docs] of Object.entries(dokumente)) {
+		if (docs.length > 0) await db.collection(name).insertMany(docs);
+	}
+	return anzahlEinheiten;
+}
+
 // Delete all data in the given database and insert the sample data again (own connection).
+// The callers check the database first (seed.js, tests/e2e/fixtures.js: only the local fcwbDB_test).
 // returns: number of inserted units
-export async function seedDatabase(uri, dbName = 'fcwbDB', optionen = {}) {
+export async function seedDatabase(uri, dbName, optionen = {}) {
 	const client = new MongoClient(uri);
 	try {
 		await client.connect();
-		return await schreibeBeispieldaten(client.db(dbName), optionen);
+		return await schreibeSammlungen(client.db(dbName), beispielSammlungen(optionen));
 	} finally {
 		await client.close();
 	}

@@ -35,3 +35,41 @@ export function sperreBeimSenden(text = 'Wird gespeichert …') {
 		};
 	};
 }
+
+// Codex review P8: focus the first invalid field after a failed submit, as an attachment instead of
+// $effect (project rule: runes $props, $derived, $state; reactive DOM work via attachments like above).
+// The attachment runs again whenever `fehler` changes, because it is read when the template creates it:
+// pass the error object of the form result, so a second failed submit focuses the field again.
+// A radio group (role="radiogroup") or a fieldset cannot take the focus itself: its first input gets it.
+// Usage: <form ... {@attach fokusAufFehler(fehler)}>  (fehler: object of field errors, or a number)
+export function fokusAufFehler(fehler, selektor = '[aria-invalid="true"]') {
+	const anzahl = typeof fehler === 'number' ? fehler : Object.keys(fehler ?? {}).length;
+	return (form) => {
+		if (!anzahl) return;
+		const feld = form.querySelector(selektor);
+		const ziel =
+			feld?.getAttribute('role') === 'radiogroup' || feld?.tagName === 'FIELDSET'
+				? feld.querySelector('input, select, textarea')
+				: feld;
+		ziel?.focus();
+	};
+}
+
+// Codex review P5: a native modal <dialog>. showModal() keeps the focus inside, makes the rest of the
+// page inert (not clickable, hidden from screen readers) and closes with Escape. When the dialog
+// closes, the focus goes back to where it was before. `beimSchliessen` runs after every close.
+// Usage: <dialog aria-labelledby="…" {@attach modalDialog(offen, () => (offen = false))}>
+export function modalDialog(offen, beimSchliessen = () => {}) {
+	return (dialog) => {
+		if (!offen) return;
+		const vorher = document.activeElement;
+		const geschlossen = () => beimSchliessen();
+		dialog.addEventListener('close', geschlossen);
+		if (!dialog.open) dialog.showModal();
+		return () => {
+			dialog.removeEventListener('close', geschlossen);
+			if (dialog.open) dialog.close();
+			if (vorher instanceof HTMLElement && document.contains(vorher)) vorher.focus();
+		};
+	};
+}

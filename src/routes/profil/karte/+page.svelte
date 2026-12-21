@@ -2,7 +2,7 @@
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import FigurBild from '#lib/components/FigurBild.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { FIGUREN, SPIELERTYP, TYP_FRAGEN, ZEIT_OPTIONEN, figur } from '#lib/spielerkarte.js';
 
 	let { data, form } = $props();
@@ -12,12 +12,6 @@
 	let anzahlFehler = $derived(Object.keys(fehler).length);
 	let karte = $derived(data.karte);
 	let meineFigur = $derived(karte ? figur(karte.figur) : null);
-
-	let formular;
-	$effect(() => {
-		if (anzahlFehler)
-			formular?.querySelector('[aria-invalid="true"] input, select[aria-invalid]')?.focus();
-	});
 </script>
 
 <svelte:head>
@@ -93,7 +87,7 @@
 		action="/profil/karte"
 		novalidate
 		class="formular"
-		bind:this={formular}
+		{@attach fokusAufFehler(fehler, '[aria-invalid="true"] input, select[aria-invalid]')}
 		{@attach sperreBeimSenden()}
 	>
 		{#if anzahlFehler}

@@ -1,6 +1,6 @@
 <script>
 	import { FOKUS_LABEL, NIVEAU_LABEL, ORT_LABEL, POSITION_LABEL } from '#lib/planung.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Player profile (README 4.1.2). Validation on the server (pruefeProfil in #lib/validation.js),
 	// errors below the fields, entered values are kept.
@@ -9,11 +9,6 @@
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
 
 	// Same pattern as ErsatzFormular: focus the first invalid group after an error
-	let formular;
-	$effect(() => {
-		if (!hatFehler) return;
-		formular?.querySelector('[aria-invalid="true"] input')?.focus();
-	});
 </script>
 
 {#snippet auswahl(nr, name, legende, optionen, mehrfach = false, hilfe = '')}
@@ -54,7 +49,7 @@
 	action="/profil"
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler, '[aria-invalid="true"] input')}
 	{@attach sperreBeimSenden()}
 >
 	{#if hatFehler}

@@ -1,7 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { KATEGORIE_LABEL, NIVEAU_LABEL, ORT_KURZ } from '#lib/planung.js';
 	import { WOCHENTAG_LANG } from '#lib/status.js';
 
@@ -14,11 +14,6 @@
 	const EXTRA_TAGE = ['Di', 'Do', 'Sa'];
 
 	// Focus the first invalid group after an error (same pattern as the other forms)
-	let formular;
-	$effect(() => {
-		if (Object.keys(fehler).length === 0) return;
-		formular?.querySelector('[aria-invalid="true"] input')?.focus();
-	});
 </script>
 
 <svelte:head>
@@ -81,7 +76,7 @@
 		action="?/uebernehmen"
 		novalidate
 		class="formular"
-		bind:this={formular}
+		{@attach fokusAufFehler(fehler, '[aria-invalid="true"] input')}
 		{@attach sperreBeimSenden()}
 	>
 		{#if Object.keys(fehler).length > 0}

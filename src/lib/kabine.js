@@ -12,6 +12,9 @@ import regeln from '#lib/daten/saisonpunkte.json';
 import { aktuelleWoche } from '#lib/belohnung.js';
 
 export const MEDIEN = '/fcwb/';
+// Kit photos are LOCAL only since 21.12.2026 (KI-generated, rights not cleared): static/lokal/fcwb/kits/,
+// never in git or a build. The public version draws the kits (TrikotKarte, CharakterFigur).
+export const LOKALE_MEDIEN = '/lokal/fcwb/';
 
 export const PUNKTE = {
 	status: regeln.components.weekStatus,
@@ -96,8 +99,8 @@ export const RAENGE = manifest.ranks.map((r, i) => ({
 	farbe: STUFEN_15[r.id].farbe,
 	lore: STUFEN_15[r.id].lore,
 	loreEntwurf06: r.lore,
-	kit: MEDIEN + r.kit,
-	torwartKit: r.goalkeeperKit ? MEDIEN + r.goalkeeperKit : null,
+	kit: LOKALE_MEDIEN + r.kit,
+	torwartKit: r.goalkeeperKit ? LOKALE_MEDIEN + r.goalkeeperKit : null,
 	rahmen: MEDIEN + r.frame,
 	abzeichen: MEDIEN + r.badge
 }));

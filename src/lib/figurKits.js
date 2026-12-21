@@ -79,8 +79,22 @@ export const KITS = {
 
 export const KIT_IDS = Object.keys(KITS);
 
-/** Kit drawing data of a stage, E as fallback for unknown values */
-export const kitVon = (id) => KITS[id] ?? KITS.E;
+// Goalkeeper logic (Paket 06, kabine.js torwartKit): black goalkeeper kits for E and D. Since the kit
+// photos stay local (rights not cleared, 21.12.2026), the public version draws them as SVG too.
+export const TORWART_KITS = {
+	'TW-E': { ...KITS.E, grund: '#15171c', schatten: '#050608', stutzen: '#15171c', hose: '#15171c' },
+	'TW-D': {
+		...KITS.D,
+		grund: '#1b1e26',
+		schatten: '#08090d',
+		stutzen: '#1b1e26',
+		hose: '#1b1e26',
+		muster: 'silber'
+	}
+};
+
+/** Kit drawing data of a stage (or a goalkeeper kit), E as fallback for unknown values */
+export const kitVon = (id) => KITS[id] ?? TORWART_KITS[id] ?? KITS.E;
 
 /** True for kits with a light shirt (dark crest outline and dark number) */
 export const hellesKit = (id) => id === 'SS' || id === 'SSS';
