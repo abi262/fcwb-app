@@ -9,15 +9,15 @@ import { mkdirSync } from 'node:fs';
 import { MongoClient, ObjectId } from 'mongodb';
 import { SPIELER_IDS } from '../src/lib/server/beispieldaten.js';
 import { bereinigeUri } from './seed-data.js';
+import { verlangeTestDb } from './testdb-pruefung.js';
 
 const [basis = 'http://localhost:4174', ordner = 'docs/screenshots/ardor-xi-13-15/nachher'] =
 	process.argv.slice(2);
 if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(basis)) {
 	throw new Error('Screenshots only from a local test server.');
 }
-if (!/_test$/.test(process.env.DB_NAME ?? '') || !process.env.DB_URI) {
-	throw new Error('Only with the test database (DB_NAME ending in _test).');
-}
+// only the local fcwbDB_test (Codex review P4)
+verlangeTestDb(process.env);
 
 const client = new MongoClient(bereinigeUri(process.env.DB_URI));
 await client.connect();

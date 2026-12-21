@@ -1,7 +1,11 @@
 // Seed script: resets the database and inserts sample data
 // (4 sample players, 3 training units for the first one, team goal, exercise library, plan templates).
-// Run with: npm run seed   (reads DB_URI and the optional DB_NAME from the .env file)
+// Run with: npm run seed   (reads DB_URI and DB_NAME from .env.test)
 // Useful before every usability test, so all testers start with the same state.
+// Codex review P4 (decision of the project owner, 21.12.2026): on this computer the script ONLY writes into
+// the local test database fcwbDB_test (scripts/testdb-pruefung.js), never into Atlas or the live data.
+// The only other case is the build of a Netlify deploy preview with its own preview database
+// (netlify.toml); it does not run here.
 
 import {
 	bereinigeUri,
@@ -11,11 +15,13 @@ import {
 	uriProblem,
 	weitereSpieler
 } from './seed-data.js';
+import { istDeployPreview, testDbProblem } from './testdb-pruefung.js';
 
 const uri = bereinigeUri(process.env.DB_URI);
-const dbName = (process.env.DB_NAME ?? '').trim() || 'fcwbDB';
+const dbName = (process.env.DB_NAME ?? '').trim();
 
-const problem = uriProblem(uri);
+const problem =
+	uriProblem(uri) ?? (istDeployPreview(process.env) ? null : testDbProblem(uri, dbName));
 if (problem) {
 	console.error(problem);
 	process.exit(1);

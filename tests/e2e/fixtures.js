@@ -4,6 +4,7 @@
 import { test as base, expect } from '@playwright/test';
 import { SPIELER_IDS, bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
 import { TRAINER_COOKIE, trainerToken } from '../../src/lib/server/rolle.js';
+import { verlangeTestDb } from '../../scripts/testdb-pruefung.js';
 
 export const TEST_SPIELER = 'Testspieler';
 export { SPIELER_IDS, TRAINER_COOKIE };
@@ -29,9 +30,11 @@ export const test = base.extend({
 	resetDatenbank: [
 		// eslint-disable-next-line no-empty-pattern -- Playwright requires the object pattern here
 		async ({}, use) => {
-			const dbName = process.env.DB_NAME;
-			if (!dbName?.endsWith('_test')) throw new Error('Refusing to reset a non-test database.');
-			await seedDatabase(bereinigeUri(process.env.DB_URI), dbName, { spielerName: TEST_SPIELER });
+			// only the local fcwbDB_test (Codex review P4), checked again before every reset
+			verlangeTestDb(process.env);
+			await seedDatabase(bereinigeUri(process.env.DB_URI), process.env.DB_NAME, {
+				spielerName: TEST_SPIELER
+			});
 			await use();
 		},
 		{ auto: true }
