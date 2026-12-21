@@ -1,13 +1,29 @@
 <script>
 	// Collectible card of one jersey (Kabine, Trikot-Show). Square image, never cropped.
-	// gesperrt: shown dimmed with a lock text; the image stays visible (preview is allowed).
+	// gesperrt: silhouette with a lock text and the condition (Paket 15).
+	// Paket 15: a locked kit is shown as a silhouette of the figure in that kit (the kit photos have an
+	// opaque background, so a CSS filter would only give a black square).
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+
 	let { rang, bild = rang.kit, gesperrt = false, gross = false, hinweis = '' } = $props();
 </script>
 
 <figure class="trikot-karte" class:gesperrt class:gross style="--rangfarbe: {rang.farbe}">
 	<div class="bildrahmen">
-		<img src={bild} alt="Trikot {rang.name}" width="512" height="512" loading="lazy" />
-		<span class="glanz" aria-hidden="true"></span>
+		{#if gesperrt}
+			<div class="silhouette">
+				<CharakterFigur
+					figur="f1"
+					kit={rang.id}
+					silhouette
+					effekte={0}
+					beschreibung="Trikot {rang.name}, gesperrt (Silhouette)"
+				/>
+			</div>
+		{:else}
+			<img src={bild} alt="Trikot {rang.name}" width="512" height="512" loading="lazy" />
+			<span class="glanz" aria-hidden="true"></span>
+		{/if}
 	</div>
 	<figcaption>
 		<span class="rang">{rang.id}</span>
@@ -41,8 +57,21 @@
 		height: 100%;
 		object-fit: contain;
 	}
-	.gesperrt img {
-		filter: grayscale(0.7) brightness(0.6);
+	/* Paket 15: silhouette with a glow in the rank colour; the condition is in the text */
+	.silhouette {
+		height: 100%;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(
+			circle at 50% 45%,
+			color-mix(in srgb, var(--rangfarbe) 25%, transparent),
+			transparent 65%
+		);
+	}
+	.silhouette :global(svg) {
+		height: 92%;
+		width: auto;
+		filter: drop-shadow(0 0 4px var(--rangfarbe));
 	}
 	/* soft light reflex, switched off for reduced motion */
 	.glanz {

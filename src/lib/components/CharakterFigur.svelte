@@ -83,7 +83,7 @@
 	{#if sprite && spriteDa && !silhouette}
 		<div class="sprite" style={spriteStil}></div>
 	{:else}
-		<svg {viewBox} focusable="false" preserveAspectRatio="xMidYMax meet">
+		<svg {viewBox} focusable="false" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
 			<defs>
 				<radialGradient id="{uid}-aura" cx="50%" cy="45%" r="55%">
 					<stop offset="0" stop-color={aura?.haupt ?? '#72eaff'} stop-opacity="0.55" />

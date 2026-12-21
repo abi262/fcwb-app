@@ -11,7 +11,7 @@
 
 <AppHeader
 	titel="Trikot-Show"
-	untertitel="Acht Trikots von Heimblau bis Götterkrone"
+	untertitel="Acht Trikots von Ursprung bis Apotheosis"
 	zurueckHref="/kabine"
 	zurueckText="Zur Kabine"
 />
