@@ -465,6 +465,30 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 21.12.2026 – ARDOR XI: Profil, Erwachen, Kabine (Pakete 13–15, README 4.1.16)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine`, neuer Branch
+  `feat/ardor-xi-13-15` ab `feat/ardor-xi` (lokal, nicht gepusht).
+- **Mein Auftrag:** Die Offline-Entwürfe der Pakete 13–15 möglichst originalgetreu übernehmen, mit Tests und
+  ZHAW-Doku; personalisierte Bilder nur lokal; nur Beispieldaten und die lokale Testdatenbank; zuerst Plan; kein
+  Push, Merge oder Deployment.
+- **Was die KI gemacht hat:**
+  - Bestandsaufnahme, Plan mit neun Widersprüchen (W1–W9) und Phasen B0–B9; nach meiner Freigabe umgesetzt.
+  - Basislauf vor den Änderungen; Build-Schutz für lokale Bilder (ein erster Entwurf löschte fälschlich eine
+    Route namens `videos` im Netlify-Ausgabeordner, korrigiert und mit Test abgesichert).
+  - Datenmodule, SVG-Figur mit acht Trikots, Siegel, Netzdiagramm, Halteknopf; Seiten Erwachen, Profil (fünf
+    Bereiche), Kabine; Verbindungen zu Heute und Team; Schnittstelle für Paket 16 ohne Oberfläche.
+  - Verteilungsskript über alle 16'777'216 Antwortkombinationen des Tests.
+  - Neue Unit- und E2E-Tests; bestehende Kabinen-Tests an die neuen Trikotnamen angepasst (Begründung im
+    [Testbericht](testbericht-ardor-xi-13-15.md)).
+  - Entwürfe für Designentscheide, Entwicklungsprozess, Testbericht, Aufgabenblatt, offene Fragen.
+- **Was ich im Chat entschieden habe (21.12.2026):** OVR aus Paket 09 bleibt angezeigt; Testauswertung ausgleichen
+  und Gleichstand mit eigener Wahl; alter Spielertyp heisst «Trainingsstil» und bleibt erhalten; Plan freigegeben.
+- **Vorschläge der KI, noch nicht bestätigt:** Gewichte für Torwart, Verteidigung und Sturm; Zuordnung
+  Übungskategorie → Attribut; Phönix-Regel; Rangtitel-Texte; Spitzname-Regeln.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht 13–15](testbericht-ardor-xi-13-15.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

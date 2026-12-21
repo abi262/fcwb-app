@@ -224,6 +224,19 @@ die nächste Woche, **damit** ich meine Woche reflektieren kann.
 
 Status: Kandidat; Entscheid nach Kano (K6).
 
+## ARDOR XI · Pakete 13–15 (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+
+| Nr.  | User Story                                                                                                                                                                   | Umsetzung                          | Test                                           |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------- |
+| US17 | **Als** Spieler **möchte ich** meine Spielerkarte mit Figur, Titel, Rang und OVR sehen, **damit** ich meine Entwicklung als Spielfigur erlebe.                               | `/profil`                          | `profil13.spec.js`                             |
+| US18 | **Als** Spieler **möchte ich** sehen, wie sich meine sechs Attribute entwickeln, **damit** ich weiss, woran ich arbeite.                                                     | `/profil/entwicklung` (Simulation) | `profil13.spec.js`, `entwicklung.test.js`      |
+| US19 | **Als** Spieler **möchte ich** private Ziele festlegen und Vorschläge nur auf Wunsch übernehmen, **damit** ich selbst entscheide.                                            | `/profil/ziele`                    | `profil13.spec.js`                             |
+| US20 | **Als** Spieler **möchte ich** bestimmen, was mein Team von meiner Karte sieht, **damit** Privates privat bleibt.                                                            | `/profil/sichtbarkeit`, Kader      | `profil13.spec.js`, `ardor-verbindung.spec.js` |
+| US21 | **Als** Spieler **möchte ich** freiwillig in wenigen Minuten meinen Spielertyp entdecken und jederzeit unterbrechen, **damit** der Einstieg Spass macht und nichts erzwingt. | `/erwachen`                        | `erwachen.spec.js`, `charaktere.test.js`       |
+| US22 | **Als** Spieler **möchte ich** freigeschaltete Trikots wählen, ohne meinen Rang zu verlieren, **damit** ich mein Lieblingstrikot tragen kann.                                | `/kabine`                          | `kabine.spec.js`, `kabine15.spec.js`           |
+| US23 | **Als** Spieler **möchte ich** einen Aufstieg nur teilen, wenn ich es will, **damit** kein Vergleichsdruck entsteht.                                                         | Kabine «Im Team teilen»            | `kabine15.spec.js`                             |
+| US24 | **Als** Trainer **möchte ich** später den Captain ernennen können, **damit** Sondereditionen echte Momente zeigen.                                                           | Schnittstelle Paket 16             | `trainerAktionen.test.js`                      |
+
 ## Won't – bewusst nicht in diesem Prototyp
 
 | Nr. | Was                                    | Begründung                                                                               |

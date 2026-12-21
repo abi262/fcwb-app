@@ -59,6 +59,25 @@ deployt). Die Runde-2-Version bleibt unverändert (Tag `runde2-abgabe`, `main`).
 | KI-Logbuch: persönliche Felder       | 🔲     | nur durch mich                                                                     |
 | Push, PR, Merge, Deployment          | 🔲     | erst nach meiner Freigabe                                                          |
 
+## Stand nach ARDOR XI · Pakete 13–15 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-13-15` (ab `feat/ardor-xi`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                   | Status | Nachweis / was fehlt                                                              |
+| ------------------------------------------------------- | ------ | --------------------------------------------------------------------------------- |
+| Pakete 13–15 umgesetzt                                  | ✅     | README 4.1.16, [Designentscheide 13–15](designentscheide-13-15.md)                |
+| Entwicklungsprozess dokumentiert                        | ✅     | [Entwicklungsprozess](entwicklungsprozess.md); Reflexionsfelder 🔲 nur durch mich |
+| Tests                                                   | ✅     | [Testbericht 13–15](testbericht-ardor-xi-13-15.md)                                |
+| Vorher/Nachher-Screenshots                              | ✅     | `docs/screenshots/ardor-xi-13-15/` (Beispieldaten, nur gezeichnete Figuren)       |
+| Lokale Bilder nicht im Repo und nicht im Build          | ✅     | `.gitignore`, `scripts/build-schutz.js` mit Test                                  |
+| Usability-Test mit Menschen                             | 🔲     | [Aufgabenblatt 13–15](aufgabenblatt-ardor-xi-13-15.md)                            |
+| Trainer bestätigt Gewichte, Kategorien, Captain-Vergabe | 🔲     | [Offene Fragen 47–49](offene-fragen.md)                                           |
+| Bildrechte für spätere Veröffentlichung                 | 🔲     | [Offene Frage 53](offene-fragen.md)                                               |
+| Issues für 13–15                                        | 🔲     | Commits «issue pending» ([Offene Frage 54](offene-fragen.md))                     |
+| KI-Logbuch: persönliche Felder                          | 🔲     | nur durch mich                                                                    |
+| Push, PR, Merge, Deployment                             | 🔲     | erst nach meiner Freigabe                                                         |
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |

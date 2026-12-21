@@ -828,6 +828,38 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   <img src="docs/screenshots/ardor-xi/nachher/team-spieltag-360.png" alt="Team, Unterreiter Spieltag: Spielkarte mit Countdown, Aufgebot und Aufstellung" width="200">
 </p>
 
+#### 4.1.16 ARDOR XI: Profil, Erwachen und Kabine (Pakete 13–15, 21.12.2026, Branch `feat/ardor-xi-13-15`)
+
+- **Ausgangslage und Quelle:** Drei Offline-Entwürfe: Paket 13 «Profil/Spielerkarte», Paket 14 «Das Erwachen»,
+  Paket 15 «Kabine». Übernommen wurden Aufbau, Farbwelt und Abläufe; die Demo-Logik ist durch serverseitige Logik
+  ersetzt. Details: [Designentscheide 13–15](docs/designentscheide-13-15.md), Werdegang vom Trainingstagebuch bis
+  ARDOR XI: [Entwicklungsprozess](docs/entwicklungsprozess.md). Noch nicht gepusht, gemergt oder deployt.
+- **Entscheide (von mir, 21.12.2026):** OVR aus Paket 09 bleibt angezeigt, Paket 13 ist das «Entwicklungsprofil
+  (Simulation)»; Testauswertung ausgeglichen, bei Gleichstand wählt die Person selbst; der alte Spielertyp heisst
+  «Trainingsstil»; personalisierte Bilder bleiben lokal; nur Beispieldaten.
+- **Änderungen:**
+  - **Profil** ([profil](src/routes/profil/+page.svelte)): Spielerkarte (Karte, Ganzkörper, Teamansicht) mit Figur,
+    Charaktertitel, Rang, OVR (Simulation), Fähigkeit, Leitspruch; Bereiche Entwicklung (sechs Attribute,
+    Netzdiagramm, Vergleiche nur mit Daten), Meine Ziele (privat, Vorschlag nur nach Zustimmung), Privatsphäre &
+    Effekte (Spitzname, Leitspruch, Sichtbarkeit mit Vorschau), Karte als Bild (PNG im Browser, ohne Upload).
+  - **Erwachen** ([erwachen](src/routes/erwachen/+page.svelte)): Geschichte, 12 Fragen mit Energiebalken, 10 Typen
+    mit Haupt- und Nebentyp, Figur (zugeteilt, frei änderbar), Pakt (3 s halten, Tastatur oder Klick, überspringbar),
+    Enthüllung mit optionalem Klang, erste freiwillige Mission. «Später» und Fortsetzen jederzeit.
+  - **Kabine** ([kabine](src/routes/kabine/+page.svelte)): Raum mit Figur, Siegel und Kristallen; acht Trikotstufen
+    von Ursprung bis Apotheosis (Grenzen unverändert), gesperrte als Silhouette mit Bedingung; Auren aller 10 Typen;
+    Effekte Aus/Dezent/Episch; Sammlung mit Sondereditionen als Vorschau und geheimer Phönix-Form;
+    Freischaltung in sechs Schritten (überspringbar); Teilen eines Aufstiegs nur per eigenem Klick.
+  - **Verbindungen:** Figur, Trikot, Aura und Charaktertitel auf «Heute»; Ziel-Hinweis ohne Zusatzeinheit; Kader
+    zeigt nur Freigegebenes; Schnittstelle für Paket 16 ([trainerAktionen.js](src/lib/server/trainerAktionen.js)).
+  - **Bilder:** Öffentlich nur gezeichnete SVG-Figuren. `npm run build` entfernt lokale Bilder aus jedem Build
+    ([build-schutz.js](scripts/build-schutz.js)).
+- **Unverändert:** Punkteregeln (20/10/10, 40 pro Woche, 480 pro Saison), Ranggrenzen, XP-Regel, Navigation
+  Heute | Training | Team | Profil, Torwart-Trikots E und D, bestehende Daten.
+- **Tests:** [Testbericht 13–15](docs/testbericht-ardor-xi-13-15.md). **Kein Usability-Ergebnis** zu diesen Paketen;
+  vorbereitet: [Aufgabenblatt 13–15](docs/aufgabenblatt-ardor-xi-13-15.md).
+- **Restfragen:** Gewichte TW/IV/ST, Attributquellen, Captain-Vergabe, OVR beim Saisonwechsel
+  ([offene Fragen 47–54](docs/offene-fragen.md)).
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)

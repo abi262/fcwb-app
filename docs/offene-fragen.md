@@ -224,3 +224,42 @@ entschieden.
     - Kontext: Paket 09 sah SpielerPlus als verbindlich vor. In der App steht deshalb «Vorschau: Verbindlich bleibt
       SpielerPlus».
     - Vorschlag: Mit dem Trainer klären, ob die App später SpielerPlus ersetzen oder nur ergänzen soll.
+
+## J) ARDOR XI · Pakete 13–15 (21.12.2026)
+
+47. **Gewichte für Torwart, Verteidigung und Sturm.**
+    - Kontext: Paket 13 nennt Gewichte nur für Flügel und Mittelfeld; die übrigen sind ein KI-Vorschlag und in der App
+      als «Vorschlag» markiert (src/lib/entwicklung.js).
+    - Vorschlag: Mit dem Trainer bestätigen oder anpassen.
+48. **Zuordnung Übungskategorie → Attribut.**
+    - Kontext: Ausdauer → Ausdauer; Antritt → Tempo, Agilität; Kraft/Rumpf → Kraft, Stabilität; Prävention →
+      Stabilität, Reaktion (KI-Vorschlag).
+    - Vorschlag: Mit dem Trainer prüfen.
+49. **Wer vergibt Captain und weitere Sondereditionen?**
+    - Kontext: Nur Captain ist über die Schnittstelle für Paket 16 vergebbar; alle anderen bleiben Vorschau.
+    - Vorschlag: Im Trainerbereich (Paket 16) entscheiden.
+50. **Wie oft braucht es die eigene Wahl bei Gleichstand?**
+    - Kontext: Rechnerisch in 15.56 % (Haupttyp) bzw. 22.05 % (Nebentyp) aller Kombinationen; echte Antworten sind
+      nicht gleich verteilt.
+    - Vorschlag: Im Usability-Test beobachten (Aufgabenblatt P5).
+51. **Enter vor dem vollständigen Laden besiegelt den Pakt per Klick.**
+    - Kontext: Bevor JavaScript geladen ist, sendet der Knopf ohne Halten («klick»); das ist die gewollte Alternative
+      ohne JavaScript, wird aber als «klick» statt «tastatur» gespeichert.
+    - Vorschlag: So lassen; die Art des Siegels hat keine Folgen.
+52. **OVR beim Saisonwechsel.**
+    - Kontext: Übertrag von OVR und Attributen ist offen (saisonUebergang() nennt ihn als offen).
+    - Vorschlag: Vor der nächsten Saison mit dem Trainer entscheiden.
+53. **Bildrechte für eine spätere Veröffentlichung.**
+    - Kontext: Personalisierte Figuren, Logo, Karte und Wappen sind lokal; öffentlich nur gezeichnete SVG-Figuren.
+    - Vorschlag: Vor einer Veröffentlichung Freigaben einzeln schriftlich festhalten.
+54. **Issues für die Pakete 13–15.**
+    - Kontext: Commits tragen «issue pending», weil die GitHub-CLI nicht angemeldet ist.
+    - Vorschlag: Issues anlegen und im PR nennen.
+55. **Übungsclips in einem Build.**
+    - Kontext: Die Clips liegen im git-ignorierten Ordner static/videos/. Seit dem Build-Schutz (Pakete 13–15)
+      entfernt
+      pm run build diesen Ordner aus jedem Build; die App zeigt dort deshalb überall «Video folgt.».
+      Mit
+      pm run dev erscheinen die Clips lokal weiterhin. Auf Netlify war das schon vorher so (Ordner nicht im Repo).
+    - Vorschlag: Erst wenn Trainer und gefilmte Person die Veröffentlichung freigeben, die Clips in einen öffentlichen
+      Ordner verschieben und ideos aus scripts/build-schutz.js streichen.
