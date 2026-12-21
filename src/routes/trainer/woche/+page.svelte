@@ -1,6 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data } = $props();
 </script>
@@ -17,6 +18,7 @@
 />
 
 <main class="inhalt">
+	<TrainerNavigation rolle={data.rolle} />
 	{#if data.meldung}
 		<Meldung text={data.meldung} schliessenHref="/trainer/woche" />
 	{/if}

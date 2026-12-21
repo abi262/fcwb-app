@@ -30,10 +30,17 @@
 		{/if}
 	</p>
 
+	{#if data.von}
+		<p class="leise ohne-abstand">
+			Entwurf zuletzt gespeichert von {data.von === 'co' ? 'Co-Trainer' : 'Trainer'}
+		</p>
+	{/if}
+
 	<TeamwocheKarte woche={data.woche} trainer={data.trainer} system={data.system} vorschau />
 
 	<div class="aktionen">
 		<form method="POST" action="?/freigeben" {@attach sperreBeimSenden('Wird freigegeben …')}>
+			<input type="hidden" name="rev" value={data.rev} />
 			<button type="submit" class="btn btn-primaer">Woche {data.nr} freigeben</button>
 		</form>
 		<a class="btn btn-sekundaer" href={`/trainer/woche/${data.nr}`}>Weiter bearbeiten</a>

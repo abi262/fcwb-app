@@ -1,6 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
@@ -22,6 +23,7 @@
 />
 
 <main class="inhalt">
+	<TrainerNavigation rolle={data.rolle} />
 	{#if form?.allgemein}
 		<Meldung typ="fehler" text={form.allgemein} />
 	{/if}
@@ -49,6 +51,9 @@
 	<!-- Paket 08: proposals to choose from; copying creates a draft and shows the preview -->
 	<section class="karte vorschlaege" aria-labelledby="vorschlaege-titel">
 		<h2 id="vorschlaege-titel">Vorschläge</h2>
+		<p class="ohne-abstand">
+			<span class="chip">KI-Vorlage, fachlich nicht freigegeben</span>
+		</p>
 		<p class="leise ohne-abstand">
 			Vorläufige Entwürfe. Übernehmen ersetzt nur deinen Entwurf. Spieler sehen ihn erst nach deiner
 			Freigabe.
@@ -69,6 +74,7 @@
 				</ul>
 				{#if !v.gleich}
 					<form method="POST" action="?/vorschlag" {@attach sperreBeimSenden()}>
+						<input type="hidden" name="rev" value={data.rev} />
 						<input type="hidden" name="vorschlag" value={v.id} />
 						<button type="submit" class="btn btn-sekundaer">
 							«{v.label}» in den Entwurf übernehmen
@@ -87,6 +93,7 @@
 		{@attach fokusAufFehler(fehler)}
 		{@attach sperreBeimSenden()}
 	>
+		<input type="hidden" name="rev" value={data.rev} />
 		{#if anzahlFehler}
 			<p class="fehler-zusammenfassung" role="alert">
 				Bitte prüfe die markierten Felder ({anzahlFehler}).

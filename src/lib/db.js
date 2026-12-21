@@ -229,19 +229,26 @@ async function speichereTeamwocheEntwurf(nr, inhalt) {
 	}
 }
 
-// Release the saved draft of a week in one atomic step (copies the draft, adds the date)
-// returns: true if released, false if there is no draft or on error
-async function gibTeamwocheFrei(nr) {
+// Release the saved draft of a week in one atomic step (copies the draft, adds the date and who released it).
+// Paket 16: with rev only the draft version the trainer previewed is released (no release of a draft the
+// other trainer changed in the meantime).
+// returns: true if released, false if there is no draft (or another version) or on error
+async function gibTeamwocheFrei(nr, rev = null, von = null) {
 	if (!Number.isInteger(nr)) return false;
 	const entwurf = `wochen.${nr}.entwurf`;
+	const bedingung = Number.isInteger(rev) ? revFilter(`${entwurf}.rev`, rev) : {};
 	try {
-		const result = await db.collection('team').updateOne({ [entwurf]: { $exists: true } }, [
-			{
-				$set: {
-					[`wochen.${nr}.freigabe`]: { $mergeObjects: [`$${entwurf}`, { am: '$$NOW' }] }
+		const result = await db
+			.collection('team')
+			.updateOne({ [entwurf]: { $exists: true }, ...bedingung }, [
+				{
+					$set: {
+						[`wochen.${nr}.freigabe`]: {
+							$mergeObjects: [`$${entwurf}`, { am: '$$NOW', freigegebenVon: { $literal: von } }]
+						}
+					}
 				}
-			}
-		]);
+			]);
 		return result.matchedCount === 1;
 	} catch (error) {
 		console.log(error.message);
