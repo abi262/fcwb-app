@@ -115,6 +115,28 @@ const setzeMission = (id, woche, erledigt) =>
 		? updateSpieler(id, { [`missionen.${woche}`]: Boolean(erledigt) })
 		: Promise.resolve(false);
 
+// ARDOR XI Pakete 13–15: fields below `spieler.ardor` (character, Erwachen draft, appearance, pact, goals,
+// card settings, aura and effects, achievements; schema in src/lib/ardor.js). Only these sub-objects can
+// be written, each as a dot path ("erwachen.antworten"), so other player data is never overwritten.
+// None of them changes units, XP or season points.
+const ARDOR_BEREICHE = [
+	'charakter',
+	'erwachen',
+	'aussehen',
+	'pakt',
+	'ziele',
+	'profil',
+	'kabine',
+	'erfolge'
+];
+function setzeArdor(id, felder) {
+	const pfade = Object.keys(felder ?? {});
+	if (!pfade.length || !pfade.every((p) => ARDOR_BEREICHE.includes(p.split('.')[0]))) {
+		return Promise.resolve(false);
+	}
+	return updateSpieler(id, Object.fromEntries(pfade.map((p) => [`ardor.${p}`, felder[p]])));
+}
+
 // Weekly quiz or review of one season week (Paket 07, README 4.1.8): saved once, never overwritten.
 // The filter only matches while this week has no entry yet, so a double click or two requests at the
 // same time give at most one entry (and the points are computed from the entries, never sent).
@@ -778,6 +800,7 @@ export default {
 	setzeSpielerkarte,
 	setzeTrikot,
 	setzeMission,
+	setzeArdor,
 	speichereWochenabschluss,
 	getUebungen,
 	getPlanvorlagen,

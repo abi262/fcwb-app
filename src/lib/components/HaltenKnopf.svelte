@@ -18,8 +18,10 @@
 		if (start || fertig) return;
 		art = wie;
 		start = performance.now();
-		const schritt = (jetzt) => {
-			prozent = Math.min(100, ((jetzt - start) / dauer) * 100);
+		// always performance.now(): the timestamp of requestAnimationFrame uses another time base in
+		// WebKit, which sealed the pact at once (found by the E2E test on the iPhone profile)
+		const schritt = () => {
+			prozent = Math.min(100, ((performance.now() - start) / dauer) * 100);
 			if (prozent >= 100) return abschliessen();
 			rahmen = requestAnimationFrame(schritt);
 		};

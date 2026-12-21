@@ -4,8 +4,11 @@
 	import HauptNavigation from '#lib/components/HauptNavigation.svelte';
 
 	let { data, children } = $props();
-	// no navigation while choosing a player: the other pages need a selected player
-	let mitNavigation = $derived(!page.url.pathname.startsWith('/wer-bist-du'));
+	// no navigation while choosing a player: the other pages need a selected player.
+	// Paket 14: «Das Erwachen» is a full-screen scene; «Später» and the ARDOR XI mark lead back.
+	let mitNavigation = $derived(
+		!page.url.pathname.startsWith('/wer-bist-du') && !page.url.pathname.startsWith('/erwachen')
+	);
 </script>
 
 <!-- Loading state: thin bar at the top while the next page loads (only visible after 150 ms,
