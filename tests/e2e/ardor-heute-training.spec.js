@@ -27,6 +27,48 @@ test('Heute: Spielerkarte mit OVR als Vorschlag, Wochenstreifen und Mission ohne
 	await axe(page);
 });
 
+test('Deine Woche: jeder Tag zeigt seine Einträge und ändert nichts (Paket 23)', async ({
+	page,
+	startseite
+}) => {
+	await page.setViewportSize({ width: 320, height: 700 });
+	await startseite();
+	const woche = page.getByRole('region', { name: 'Deine Woche' });
+	const tag = (name) => woche.getByRole('button', { name });
+	await expect(woche.getByRole('button', { name: /tag|woch/ })).toHaveCount(7);
+	const vorher = await woche.locator('.tage').innerText();
+
+	// today = Wednesday in the tests: own unit; Thursday: team training; Saturday: free
+	await expect(tag(/^Mittwoch, heute/)).toHaveAttribute('aria-current', 'date');
+	await tag(/^Donnerstag/).click();
+	await expect(tag(/^Donnerstag/)).toHaveAttribute('aria-pressed', 'true');
+	await expect(tag(/^Mittwoch, heute/)).toHaveAttribute('aria-pressed', 'false');
+	await expect(tag(/^Mittwoch, heute/)).toHaveAttribute('aria-current', 'date');
+	await expect(woche.getByRole('heading', { name: /^Morgen · Donnerstag, \d/ })).toBeVisible();
+	await expect(woche.getByText('19:30 Uhr · 90 Min.')).toBeVisible();
+
+	await tag(/^Mittwoch, heute/).click();
+	await expect(woche.getByRole('heading', { name: /^Heute · Mittwoch/ })).toBeVisible();
+	await expect(woche.getByText(/^Pflicht · 15 Min\. · Zuhause/)).toBeVisible();
+	await expect(woche.getByRole('link', { name: /^Einheit ansehen/ })).toBeVisible();
+
+	// keyboard, then back to today
+	await tag(/^Samstag/).focus();
+	await page.keyboard.press('Enter');
+	await expect(woche.getByText('Am Tag danach ist Spiel', { exact: false })).toBeVisible();
+	await axe(page);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+	await woche.getByRole('button', { name: 'Zurück zu heute' }).click();
+	await expect(woche.getByRole('button', { pressed: true })).toHaveCount(0);
+
+	await page.reload();
+	expect(await woche.locator('.tage').innerText()).toBe(vorher);
+	// without JavaScript the same day comes from the server
+	await page.goto('/?tag=So');
+	await expect(woche.getByRole('heading', { name: /^Sonntag/ })).toBeVisible();
+	await expect(woche.getByRole('link', { name: /^Zum Spieltag/ })).toBeVisible();
+});
+
 test('Training: Generator schlägt vor dem Spiel nur Erholung vor', async ({ page, startseite }) => {
 	await startseite();
 	await page
@@ -82,6 +124,22 @@ test('manipulierte Minuten beim freien Training werden abgewiesen', async ({
 test('Saisonreise: 12 Etappen, Woche 5 wartet auf die Freigabe', async ({ page, startseite }) => {
 	await startseite();
 	await page.goto('/training/saisonreise');
+	// Paket 23: twelve stages on the map; the current one is chosen, a preview explains its condition
+	const karte = page.getByRole('region', { name: 'Aufstieg zur Arena' });
+	await expect(karte.getByRole('link', { name: /^Etappe \d+:/ })).toHaveCount(12);
+	await expect(page.getByRole('heading', { name: /^5\. / })).toBeVisible();
+	await expect(page.getByText(/noch nicht freigegeben/)).toBeVisible();
+	await karte.getByRole('link', { name: /^Etappe 12:/ }).click();
+	await expect(page.getByRole('heading', { name: '12. Himmelsarena' })).toBeVisible();
+	await expect(page.getByText(/^Öffnet sich in der Woche ab/)).toBeVisible();
+	await expect(karte.getByRole('link', { name: /^Etappe 12:/ })).toHaveAttribute(
+		'aria-current',
+		'true'
+	);
+	await axe(page);
+	await page.getByRole('link', { name: 'Zur aktuellen Etappe' }).click();
+	await expect(page.getByRole('heading', { name: /^5\. / })).toBeVisible();
+	await page.getByText('Alle 12 Etappen als Liste').click();
 	await expect(page.getByText(/^Etappe \d+ ·/)).toHaveCount(12);
 	await expect(page.getByText(/Etappe 5 ·/)).toBeVisible();
 	await expect(page.getByRole('progressbar', { name: 'Saisonfortschritt' })).toBeVisible();

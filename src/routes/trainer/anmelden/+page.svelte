@@ -13,6 +13,15 @@
 <AppHeader titel="Trainer-Anmeldung" zurueckHref="/profil" zurueckText="Zum Profil" />
 
 <main class="inhalt">
+	<!-- fictional coach, decorative -->
+	<img
+		class="coach"
+		src="/ardor23/trainer.webp"
+		alt=""
+		width="860"
+		height="1075"
+		decoding="async"
+	/>
 	{#if data.angemeldet}
 		<section class="karte" aria-labelledby="angemeldet-titel">
 			<h2 id="angemeldet-titel">Du bist als {data.angemeldet.name} angemeldet</h2>
@@ -58,6 +67,15 @@
 </main>
 
 <style>
+	.coach {
+		display: block;
+		width: 100%;
+		height: 200px;
+		object-fit: cover;
+		object-position: 50% 12%;
+		border-radius: var(--radius-gross);
+		mask-image: linear-gradient(#000 70%, transparent);
+	}
 	.ohne-abstand {
 		margin: 0;
 	}

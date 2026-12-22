@@ -18,7 +18,7 @@
 <AppHeader
 	titel="Einheit bearbeiten"
 	untertitel={data.einheit.titel}
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=planung"
 	zurueckText="Zum Trainer-Bereich"
 />
 

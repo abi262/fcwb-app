@@ -56,6 +56,7 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await page.getByLabel('Trainer-Code').fill(process.env.TRAINER_CODE);
 	await page.getByRole('button', { name: 'Anmelden' }).click();
 	await expect(page).toHaveURL(/\/trainer$/);
+	await page.getByRole('link', { name: 'Mannschaft', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Stürmer Test/ })).toContainText('Sturm');
 });
 

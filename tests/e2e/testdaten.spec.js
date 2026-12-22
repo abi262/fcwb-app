@@ -17,14 +17,14 @@ test('Abbrechen beim Zurücksetzen ändert nichts', async ({ page, startseite })
 	await startseite();
 	await erledigeEinheit(page);
 
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=organisation');
 	await page.getByRole('link', { name: 'Testdaten zurücksetzen …' }).click();
 	await expect(
 		page.getByRole('heading', { name: 'Testdaten wirklich zurücksetzen?' })
 	).toBeVisible();
 	await page.getByRole('link', { name: 'Abbrechen' }).click();
 
-	await expect(page).toHaveURL(/\/trainer$/);
+	await expect(page).toHaveURL(/\/trainer\?bereich=organisation$/);
 	await expect(page.getByRole('heading', { name: 'Testdaten wirklich zurücksetzen?' })).toHaveCount(
 		0
 	);
@@ -36,13 +36,14 @@ test('Testdaten zurücksetzen stellt die Beispieldaten wieder her', async ({ pag
 	await startseite();
 	await erledigeEinheit(page);
 
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=organisation');
 	await page.getByRole('link', { name: 'Testdaten zurücksetzen …' }).click();
 	await page.getByRole('button', { name: 'Ja, zurücksetzen' }).click();
 
 	await expect(page).toHaveURL(/\/trainer\?meldung=zurueckgesetzt/);
 	await expect(page.getByRole('status')).toContainText('Testdaten zurückgesetzt');
 	// The players are back in their starting state (e.g. "Stürmer Test" without profile)
+	await page.goto('/trainer?bereich=mannschaft');
 	await expect(page.getByRole('link', { name: /Stürmer Test/ })).toContainText('Profil fehlt noch');
 
 	// The selected player stays selected (fixed ids) and the unit is open again

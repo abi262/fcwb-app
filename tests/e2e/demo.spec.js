@@ -293,11 +293,12 @@ test('Quiz-Gutschrift erscheint einmal, nicht beim Neuladen', async ({ page }) =
 test('Trainer: genau eine Navigation, Weg zur Spieleransicht und Abmelden', async ({ page }) => {
 	for (const [pfad, name] of [
 		['/trainer', 'Übersicht'],
-		['/trainer/videos', 'Übersicht'],
+		['/trainer?bereich=organisation', 'Organisation'],
+		['/trainer/videos', 'Planung'],
 		['/trainer/woche', 'Planung'],
-		['/trainer/team', 'Aufstellung'],
-		['/trainer/aufstellung', 'Aufstellung'],
-		['/trainer/live', 'Live']
+		['/trainer/team', 'Mannschaft'],
+		['/trainer/aufstellung', 'Spieltag'],
+		['/trainer/live', 'Spieltag']
 	]) {
 		await page.goto(pfad);
 		await expect(page.getByRole('navigation', { name: 'Hauptnavigation' })).toHaveCount(0);

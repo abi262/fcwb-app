@@ -8,15 +8,18 @@ import { DATEN_FEHLER, einheitenDerWoche, planDieserWoche } from '#lib/server/sp
 import { datumInZuerich, positionText } from '#lib/planung.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { teamwochenUebersicht } from '#lib/teamwoche.js';
-import { naechstesSpiel, datumKurz } from '#lib/spielplan.js';
+import { SPIELE, naechstesSpiel, datumKurz } from '#lib/spielplan.js';
+import { TEAMTRAINING_ZEIT, naechstesTeamtraining } from '#lib/tageslage.js';
 import { rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
 import {
 	KONFLIKT,
 	antwortBalken,
 	aufgabenListe,
+	bereichAus,
 	beteiligung,
 	freiePlaetze,
 	revAus,
+	steuerzentrale,
 	tageBis
 } from '#lib/trainerbereich.js';
 
@@ -28,17 +31,33 @@ async function dashboard(uebersicht, wochenNr) {
 	const heute = datumInZuerich();
 	const spiel = naechstesSpiel(heute);
 	const termin = spiel ? await spielTermin(spiel.id) : null;
-	const [rueck, aufstellung, einsaetze, team] = await Promise.all([
+	const [rueck, aufstellung, einsaetze, team, berichte] = await Promise.all([
 		termin ? rueckmeldungenFuer(termin, { trainer: true }) : null,
 		termin ? db.getAufstellung(termin.terminId) : null,
 		db.getEinsaetze(),
-		db.getTeam()
+		db.getTeam(),
+		db.getSpielberichte()
 	]);
-	if (!einsaetze || !team) error(503, DATEN_FEHLER);
+	if (!einsaetze || !team || !berichte) error(503, DATEN_FEHLER);
 	const z = rueck?.zusammenfassung ?? null;
 	const kommende = einsaetze.filter((e) => e.datum >= heute);
 	const woche = teamwochenUebersicht(team).find((w) => w.nr === wochenNr) ?? null;
+	const training = naechstesTeamtraining(heute);
 	return {
+		zentrale: steuerzentrale({
+			termin,
+			zusammenfassung: z,
+			aufstellung,
+			einsaetze: kommende,
+			berichte,
+			vergangeneSpiele: SPIELE.filter((s) => s.datum < heute),
+			kader: uebersicht.length,
+			woche: woche ? { nr: woche.nr, status: woche.statusLabel } : null,
+			training: training && {
+				wann: `${training.tag}, ${datumKurz(training.datum)}`,
+				zeit: `${tageBis(training.datum, heute)} · ${TEAMTRAINING_ZEIT} Uhr`
+			}
+		}),
 		termin: termin
 			? {
 					terminId: termin.terminId,
@@ -115,6 +134,11 @@ export async function load({ url, cookies }) {
 	if (zurueckgesetzt) cookies.delete(ZURUECKGESETZT_COOKIE, { path: '/trainer' });
 
 	return {
+		bereich: bereichAus(
+			url.searchParams.get('bereich'),
+			url.searchParams.get('meldung'),
+			url.searchParams.get('zuruecksetzen') === '1'
+		),
 		// only what the page shows: no profile, notes or review answers reach the browser (Paket 08)
 		spieler: { _id: liste[0]._id, name: liste[0].name },
 		einheiten: einheitenErster,

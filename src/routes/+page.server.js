@@ -10,13 +10,25 @@ import {
 	gewaehlterSpieler,
 	planDieserWoche
 } from '#lib/server/spieler.js';
-import { aktuelleSaisonWoche, kabine, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
-import { datumInZuerich, positionText } from '#lib/planung.js';
+import {
+	aktuelleSaisonWoche,
+	einheitGutschrift,
+	kabine,
+	PUNKTE_PRO_WOCHE,
+	saisonWochen
+} from '#lib/kabine.js';
+import { datumInZuerich, montagVon, positionText } from '#lib/planung.js';
 import { datumKurz } from '#lib/spielplan.js';
 import { eigenerStand } from '#lib/trainerbereich.js';
 import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
-import { TEAMTRAINING_TAGE, spieleTage, tageslage, wochenStreifen } from '#lib/tageslage.js';
+import {
+	TEAMTRAINING_TAGE,
+	spieleTage,
+	tagesDetails,
+	tageslage,
+	wochenStreifen
+} from '#lib/tageslage.js';
 import { OVR_VORSCHLAG, ovrSimulation } from '#lib/ovr.js';
 import { missionFuer } from '#lib/mission.js';
 import { SPIELERTYP } from '#lib/spielerkarte.js';
@@ -61,10 +73,15 @@ export async function load({ url, cookies }) {
 	const meldung = meldungAusUrl(url, einheiten);
 	// Reward for the unit just completed/replaced, shown in the level card at the top.
 	// Computed from the data (with vs. without this unit), so it stays true after a reload.
-	const belohnung =
+	const gewinn =
 		meldung && (meldung.art === 'erledigt' || meldung.art === 'ersetzt')
 			? belohnungFuer(spieler, einheiten, meldung.einheitId)
 			: null;
+	// Paket 23: the season points of this unit are said as well (20 only for the first one of the week)
+	const belohnung = gewinn && {
+		...gewinn,
+		saisonpunkte: einheitGutschrift(spieler, einheiten, meldung.einheitId)
+	};
 
 	// Weekly quiz and review of the current season week with the season points (Paket 07)
 	const nr = aktuelleSaisonWoche(spieler);
@@ -100,6 +117,13 @@ export async function load({ url, cookies }) {
 			.map((e) => ({ _id: e._id, titel: e.titel, wann: `${datumKurz(e.datum)}, ${e.von} Uhr` })),
 		lage,
 		streifen: wochenStreifen(tagesInfo),
+		// Paket 23: preview of one day, chosen with ?tag=Mi (works without JavaScript), never saved
+		tagesDetails: tagesDetails({
+			...tagesInfo,
+			montag: montagVon(datumInZuerich()),
+			schwerpunkt: (nr && freigegebeneTeamwoche(team, nr)?.titel) || null
+		}),
+		tagWahl: WOCHENTAGE.includes(url.searchParams.get('tag')) ? url.searchParams.get('tag') : null,
 		tagLang: WOCHENTAG_LANG[heute] ?? '',
 		karte: {
 			// character title from «Das Erwachen»; before it the training style (W3) or the position
@@ -109,7 +133,7 @@ export async function load({ url, cookies }) {
 				positionText(spieler.profil) ??
 				'',
 			figur: figurFuer(spieler),
-			kit: k.ausgeruestet.id,
+			kit: k.ausgeruestet.figurKit,
 			aura: { haupt: aura.farbe, neben: aura.akzent },
 			effekte: effekteFuer(spieler),
 			ovr: OVR_VORSCHLAG ? ovrSimulation(spieler, einheiten) : null,

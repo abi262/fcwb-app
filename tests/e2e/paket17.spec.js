@@ -7,12 +7,9 @@ test('P17: portrait atlas and the five team destinations work at 360 px', async 
 	await page.setViewportSize({ width: 360, height: 740 });
 	await startseite();
 	await page.goto('/profil');
-	const portrait = page.locator('.profilkarte .portrait').first();
-	await expect(portrait).toBeVisible();
-	const image = await portrait.evaluate(async (element) => {
-		const asset = getComputedStyle(element, '::after').backgroundImage;
-		const img = new Image();
-		img.src = asset.slice(5, -2);
+	const figur = page.locator('.profilkarte .figur').first();
+	await expect(figur).toBeVisible();
+	const image = await figur.locator('.kopf img').evaluate(async (img) => {
 		await img.decode();
 		return [img.naturalWidth, img.naturalHeight];
 	});
@@ -22,14 +19,15 @@ test('P17: portrait atlas and the five team destinations work at 360 px', async 
 	await expect(links).toHaveCount(5);
 	for (const a of await links.all()) await expect(a).toBeInViewport({ ratio: 1 });
 });
-test('P17: missing portrait leaves the inline drawing and profile links usable', async ({
+test('P17: missing portrait leaves an outline, the kit and profile links usable', async ({
 	page,
 	startseite
 }) => {
-	await page.route('**/ardor17/portraits.webp', (route) => route.abort());
+	await page.route('**/ardor23/koepfe.webp', (route) => route.abort());
 	await startseite();
 	await page.goto('/profil');
-	await expect(page.locator('.profilkarte .portrait svg').first()).toBeVisible();
+	await expect(page.locator('.profilkarte .kopf svg').first()).toBeVisible();
+	await expect(page.locator('.profilkarte .stoff').first()).toBeVisible();
 	await page.getByRole('link', { name: 'Ganzkörper', exact: true }).click();
 	await expect(page.getByRole('region', { name: 'Ganzkörper' })).toBeVisible();
 });

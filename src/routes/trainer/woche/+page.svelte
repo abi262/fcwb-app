@@ -12,7 +12,7 @@
 <AppHeader
 	titel="Teamwochen"
 	untertitel={data.system}
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=planung"
 	zurueckText="Zum Trainer-Bereich"
 />
 

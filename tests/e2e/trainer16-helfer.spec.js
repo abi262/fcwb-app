@@ -208,8 +208,9 @@ test('Dashboard zeigt nur echte Daten und das Teamziel mit Versionsschutz', asyn
 	]);
 	const andere = await zweite.newPage();
 	try {
-		await andere.goto('/trainer');
+		await andere.goto('/trainer?bereich=organisation');
 		await andere.waitForLoadState('networkidle');
+		await page.goto('/trainer?bereich=organisation');
 		await page.waitForLoadState('networkidle');
 		await andere.getByLabel(/Ziel für alle Spieler/).fill('Zu null spielen');
 		await andere.getByRole('button', { name: 'Teamziel speichern' }).click();

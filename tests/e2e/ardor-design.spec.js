@@ -137,7 +137,7 @@ test('reduced motion and «Effekte aus» stop the crystals and auras', async ({ 
 	await expect(page.locator('.kristalle')).toHaveCount(0);
 });
 
-test('without the local pictures every page shows drawn figures and no broken image', async ({
+test('without the local pictures every page shows a figure or drawing and no broken image', async ({
 	page
 }) => {
 	test.setTimeout(120_000);
@@ -158,10 +158,10 @@ test('without the local pictures every page shows drawn figures and no broken im
 				.map((i) => i.src)
 		);
 		if (kaputt.length) probleme.push(`: ${kaputt.join(', ')}`);
-		// a figure is either drawn (SVG) or the public full-body illustration of Paket 18 (not local)
+		// a figure is a public picture (Paket 18 and 23, not local) or a drawing (SVG)
 		const figuren =
 			(await page.locator('svg').count()) +
-			(await page.locator('.motiv[data-quelle="illustration"] img').count());
+			(await page.locator('.figur img, .motiv[data-quelle="illustration"] img').count());
 		if (figuren === 0) probleme.push(`: keine Figur`);
 	}
 	expect(probleme).toEqual([]);

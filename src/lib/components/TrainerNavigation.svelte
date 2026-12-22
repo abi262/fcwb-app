@@ -1,5 +1,5 @@
 <script>
-	// Paket 16/21: the only navigation in the trainer area (Übersicht | Planung | Aufstellung | Live). Placed
+	// Paket 16/21/23: the only navigation in the trainer area, one item per area (trainerbereich.js). Placed
 	// by the layout like the player navigation: fixed at the bottom on the phone, sticky on the desktop.
 	// The line above the content shows the role, the way back to the player view and the sign-out.
 	import { page } from '$app/state';
@@ -9,46 +9,60 @@
 	let { rolle } = $props();
 
 	const PUNKTE = [
-		{ href: '/trainer', text: 'Übersicht', icon: ICON_PFADE.heute, pfade: [] },
+		{ id: 'uebersicht', href: '/trainer', text: 'Übersicht', icon: ICON_PFADE.heute, pfade: [] },
 		{
-			href: '/trainer/woche',
+			id: 'planung',
+			href: '/trainer?bereich=planung',
 			text: 'Planung',
 			icon: ICON_PFADE.kalender,
-			pfade: ['/trainer/woche']
+			pfade: ['/trainer/woche', '/trainer/neu', '/trainer/videos']
 		},
 		{
-			href: '/trainer/aufstellung',
-			text: 'Aufstellung',
+			id: 'mannschaft',
+			href: '/trainer?bereich=mannschaft',
+			text: 'Mannschaft',
 			icon: ICON_PFADE.team,
-			pfade: ['/trainer/aufstellung', '/trainer/team'],
-			mitSpiel: true
+			pfade: ['/trainer/team', '/trainer/spieler']
 		},
 		{
-			href: '/trainer/live',
-			text: 'Live',
-			icon: ICON_PFADE.uhr,
-			pfade: ['/trainer/live'],
-			mitSpiel: true
+			id: 'spieltag',
+			href: '/trainer?bereich=spieltag',
+			text: 'Spieltag',
+			icon: ICON_PFADE.spiel ?? ICON_PFADE.uhr,
+			pfade: ['/trainer/aufstellung', '/trainer/live']
+		},
+		{
+			id: 'organisation',
+			href: '/trainer?bereich=organisation',
+			text: 'Organisation',
+			icon: ICON_PFADE.haken,
+			pfade: ['/trainer/einsaetze']
 		}
+	];
+	// switch between the two tools of a match day, the chosen game stays
+	const SPIELTAG = [
+		{ href: '/trainer/aufstellung', text: 'Aufstellung' },
+		{ href: '/trainer/live', text: 'Live' }
 	];
 
 	// always exactly one active item: every other trainer page belongs to the overview
+	let pfad = $derived(page.url.pathname);
 	let aktiv = $derived(
-		PUNKTE.find((p) =>
-			p.pfade.some((x) => page.url.pathname === x || page.url.pathname.startsWith(`${x}/`))
-		) ?? PUNKTE[0]
+		(pfad === '/trainer'
+			? PUNKTE.find((p) => p.id === page.data.bereich)
+			: PUNKTE.find((p) => p.pfade.some((x) => pfad === x || pfad.startsWith(`${x}/`)))) ??
+			(pfad.endsWith('/bearbeiten') ? PUNKTE[1] : PUNKTE[0])
 	);
 	// the chosen game stays when changing between line-up and live
 	let spiel = $derived(page.url.searchParams.get('spiel'));
-	const ziel = (p) =>
-		p.mitSpiel && spiel ? `${p.href}?spiel=${encodeURIComponent(spiel)}` : p.href;
+	const ziel = (p) => (spiel ? `${p.href}?spiel=${encodeURIComponent(spiel)}` : p.href);
 </script>
 
 <nav class="trainer-nav" aria-label="Trainer-Bereich">
 	<ul>
 		{#each PUNKTE as p (p.href)}
 			<li>
-				<a href={ziel(p)} aria-current={p === aktiv ? 'page' : undefined}>
+				<a href={p.href} aria-current={p === aktiv ? 'page' : undefined}>
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={p.icon} /></svg>
 					<span>{p.text}</span>
 				</a>
@@ -56,6 +70,13 @@
 		{/each}
 	</ul>
 </nav>
+{#if SPIELTAG.some((s) => s.href === pfad)}
+	<nav class="spieltag" aria-label="Spieltag">
+		{#each SPIELTAG as s (s.href)}
+			<a href={ziel(s)} aria-current={s.href === pfad ? 'page' : undefined}>{s.text}</a>
+		{/each}
+	</nav>
+{/if}
 <div class="rolle">
 	<p>Angemeldet als {rolle}</p>
 	<div>
@@ -67,6 +88,21 @@
 </div>
 
 <style>
+	.spieltag {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.5rem;
+		max-width: 520px;
+		margin: 0.6rem auto 0;
+		padding: 0 var(--abstand-4);
+	}
+	.spieltag a {
+		border: 1px solid var(--rand);
+		border-radius: 12px;
+	}
+	.spieltag a[aria-current='page'] {
+		border-bottom-color: var(--eis);
+	}
 	.trainer-nav {
 		position: sticky;
 		top: 0;
@@ -76,7 +112,7 @@
 	}
 	ul {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(5, minmax(0, 1fr));
 		max-width: 520px;
 		margin: 0 auto;
 		padding: 0 var(--abstand-2);
@@ -164,11 +200,12 @@
 			padding: 0.3rem var(--abstand-1);
 			gap: 0.2rem;
 		}
-		nav a {
+		.trainer-nav a {
 			flex-direction: column;
 			gap: 0.15rem;
 			min-height: calc(var(--nav-hoehe) - 0.6rem);
-			font-size: 0.72rem;
+			font-size: clamp(0.6rem, 2.9vw, 0.72rem);
+			overflow-wrap: anywhere;
 			text-align: center;
 			hyphens: auto;
 			border-bottom: 0;

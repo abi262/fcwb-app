@@ -1,6 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import AuswahlFragen from '#lib/components/AuswahlFragen.svelte';
+	import Gutschrift from '#lib/components/Gutschrift.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 
 	let { data, form } = $props();
@@ -20,6 +21,10 @@
 <main class="inhalt">
 	{#if data.meldung}
 		<Meldung typ="info" text={data.meldung} schliessenHref="/woche/rueckblick" />
+	{/if}
+
+	{#if data.gutschrift}
+		<Gutschrift titel="Wochenrückblick gespeichert!" g={data.gutschrift} was="Der Rückblick" />
 	{/if}
 
 	{#if data.gespeichert}

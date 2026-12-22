@@ -37,6 +37,7 @@ test('Fehleingaben bleiben erhalten', async ({ page }) => {
 test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 	await startseite();
 	await page.getByRole('link', { name: 'Trainer-Bereich' }).click();
+	await page.getByRole('link', { name: 'Planung', exact: true }).click();
 	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
 	await page.waitForLoadState('networkidle');
 
@@ -74,7 +75,7 @@ test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 });
 
 test('Einheit löschen nur nach Bestätigung', async ({ page }) => {
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await page.getByRole('link', { name: /Bearbeiten.*Antritt und Sprint/ }).click();
 	await page.getByRole('link', { name: 'Einheit löschen …' }).click();
 	await expect(page.getByRole('heading', { name: /wirklich löschen\?/ })).toBeVisible();

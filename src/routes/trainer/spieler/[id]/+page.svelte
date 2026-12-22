@@ -31,7 +31,7 @@
 <AppHeader
 	titel={data.spieler.name}
 	untertitel="Trainingsplan"
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=mannschaft"
 	zurueckText="Zum Trainer-Bereich"
 />
 

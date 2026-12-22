@@ -7,7 +7,7 @@ import {
 	DATEN_FEHLER
 } from '#lib/server/spieler.js';
 import { QUIZ_COOKIE } from '#lib/cookies.js';
-import { aktuelleSaisonWoche, PUNKTE, quizGutschrift } from '#lib/kabine.js';
+import { aktuelleSaisonWoche, PUNKTE, wochenGutschrift } from '#lib/kabine.js';
 import {
 	QUIZ_QUELLE,
 	pruefeQuiz,
@@ -31,7 +31,12 @@ export async function load({ url, cookies }) {
 		cookies.delete(QUIZ_COOKIE, { path: '/woche/quiz' });
 		if (gespeichert) {
 			const { woche } = await planDieserWoche(spieler);
-			gutschrift = quizGutschrift(spieler, (await einheitenDerWoche(spieler, woche)) ?? [], nr);
+			gutschrift = wochenGutschrift(
+				spieler,
+				(await einheitenDerWoche(spieler, woche)) ?? [],
+				'quiz',
+				nr
+			);
 		}
 	}
 	return {

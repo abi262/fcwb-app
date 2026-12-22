@@ -15,8 +15,8 @@
 <AppHeader
 	titel="Ämtli und Einsätze"
 	untertitel="Trainingsämtli, Helfer, Anlässe, Fahrten"
-	zurueckHref="/trainer"
-	zurueckText="Zur Übersicht"
+	zurueckHref="/trainer?bereich=organisation"
+	zurueckText="Zur Organisation"
 />
 
 <main class="inhalt">

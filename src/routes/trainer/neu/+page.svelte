@@ -15,7 +15,11 @@
 	<title>Neue Einheit erfassen · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Neue Einheit erfassen" zurueckHref="/trainer" zurueckText="Zum Trainer-Bereich" />
+<AppHeader
+	titel="Neue Einheit erfassen"
+	zurueckHref="/trainer?bereich=planung"
+	zurueckText="Zum Trainer-Bereich"
+/>
 
 <main class="inhalt">
 	{#if form?.allgemein}

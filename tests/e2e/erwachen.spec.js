@@ -260,7 +260,7 @@ test('steps after the test need a character; works without local pictures', asyn
 	await page.goto('/erwachen?schritt=enthuellung');
 	await expect(page).toHaveURL(/schritt=start/);
 	await expect(page.getByRole('heading', { name: 'Dein Erwachen' })).toBeVisible();
-	await expect(page.locator('.manga svg').first()).toBeVisible();
+	await expect(page.locator('.manga img').first()).toBeVisible();
 	await page.goto('/erwachen?schritt=geschichte');
-	await expect(page.locator('.manga svg').first()).toBeVisible();
+	await expect(page.locator('.manga img').first()).toBeVisible();
 });

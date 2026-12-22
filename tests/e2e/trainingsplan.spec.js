@@ -12,7 +12,7 @@ async function keineAxeFehler(page) {
 
 // saison: keep the suggestion (12-week season plan, Paket 08); otherwise choose the old 10-week plan
 async function planZuweisen(page, { saison = false } = {}) {
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=mannschaft');
 	await page.getByRole('link', { name: /Verteidiger Test/ }).click();
 	await expect(page.getByText('Kein Trainingsplan')).toHaveCount(0);
 	await page.waitForLoadState('networkidle');

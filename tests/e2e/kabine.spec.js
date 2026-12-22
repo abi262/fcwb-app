@@ -50,9 +50,8 @@ test('Trikot-Show starts with SSS, compares with SS and changes nothing', async 
 });
 
 // Paket 15: the equipped kit is now the SVG figure, locked kits are SVG silhouettes; the five locked
-// ones show their condition. Since 21.12.2026 the kit photos are local only (rights not cleared): the
-// three unlocked kits (100 points: E, D, C) are drawn too, each visible with its name, and no picture of
-// the page fails to load.
+// ones show their condition. Paket 23: the kits are crest-free pictures (static/ardor23/), released for the
+// public version; the three unlocked kits (100 points: E, D, C) are visible with name and emblem.
 test('unlocked kits are drawn, locked kits are silhouettes, the page fits a 360 px phone', async ({
 	page
 }) => {
@@ -66,6 +65,11 @@ test('unlocked kits are drawn, locked kits are silhouettes, the page fits a 360 
 		const figur = page.getByRole('img', { name: `Trikot ${name}`, exact: true });
 		await figur.scrollIntoViewIfNeeded();
 		await expect(figur).toBeVisible();
+	}
+	// exactly one crest per unlocked kit, in the public build always the ARDOR XI emblem
+	await expect(gezeichnet.locator('.wappen')).toHaveCount(3);
+	for (const w of await gezeichnet.locator('.wappen').all()) {
+		await expect(w).toHaveAttribute('src', '/ardor23/emblem.webp');
 	}
 	for (const bild of await page.locator('main img').all()) {
 		await bild.scrollIntoViewIfNeeded();
@@ -95,7 +99,6 @@ test('goalkeepers see the black kit for E and D', async ({ page, context, baseUR
 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
 	await page.goto('/kabine');
 	const silberfunke = page.getByRole('listitem').filter({ hasText: 'Silberfunke' });
-	// since 21.12.2026 the kit photos are local only: the public build draws the kit (black for goalkeepers)
 	const kit = (karte) => karte.locator('.figur-kit');
 	await expect(kit(silberfunke)).toHaveAttribute('data-kit', 'TW-D');
 	await expect(silberfunke.getByRole('img', { name: 'Trikot Silberfunke' })).toBeVisible();
@@ -103,6 +106,10 @@ test('goalkeepers see the black kit for E and D', async ({ page, context, baseUR
 	await expect(kit(ursprung)).toHaveAttribute('data-kit', 'TW-E');
 	const sturmfront = page.getByRole('listitem').filter({ hasText: 'Sturmfront' });
 	await expect(kit(sturmfront)).toHaveAttribute('data-kit', 'C');
-	// no photo of the local folder is requested in a public build
-	await expect(page.locator('img[src*="/kits/"]')).toHaveCount(0);
+	await expect(kit(silberfunke).locator('.stoff')).toHaveAttribute(
+		'src',
+		'/ardor23/kits/tw-d.webp'
+	);
+	// nothing of the local folder is requested in a public build
+	await expect(page.locator('img[src*="/lokal/"]')).toHaveCount(0);
 });

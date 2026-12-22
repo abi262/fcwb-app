@@ -88,6 +88,126 @@ export function aufgabenListe({ termin, zusammenfassung, erinnert = {}, aufstell
 	return liste;
 }
 
+/** Paket 23: the five areas of the trainer part. Each one is a short page with its own address. */
+export const BEREICHE = [
+	{ id: 'uebersicht', text: 'Übersicht' },
+	{ id: 'planung', text: 'Training und Planung' },
+	{ id: 'mannschaft', text: 'Mannschaft und Aufgebot' },
+	{ id: 'spieltag', text: 'Spieltag und Taktik' },
+	{ id: 'organisation', text: 'Organisation' }
+];
+
+/** Area shown at /trainer: the one of the URL, otherwise the one the message belongs to */
+export function bereichAus(wunsch, meldung = null, reset = false) {
+	if (BEREICHE.some((b) => b.id === wunsch)) return wunsch;
+	if (reset || meldung === 'teamziel' || meldung === 'zurueckgesetzt') return 'organisation';
+	if (['erstellt', 'gespeichert', 'geloescht'].includes(meldung)) return 'planung';
+	return 'uebersicht';
+}
+
+/**
+ * Paket 23: control centre of the overview. Every tile is a number or state from the stored data with one
+ * link; missing data is said in words, never shown as 0. `wichtig` marks what needs the trainer.
+ */
+export function steuerzentrale({
+	termin = null,
+	zusammenfassung = null,
+	aufstellung = null,
+	einsaetze = [],
+	berichte = [],
+	vergangeneSpiele = [],
+	kader = 0,
+	woche = null,
+	training = null
+}) {
+	const spiel = termin ? `?spiel=${termin.terminId}` : '';
+	const kacheln = [];
+	kacheln.push(
+		training
+			? {
+					id: 'training',
+					titel: 'Nächstes Teamtraining',
+					wert: training.wann,
+					text: training.zeit,
+					href: '/trainer/woche'
+				}
+			: {
+					id: 'training',
+					titel: 'Nächstes Teamtraining',
+					wert: 'Keines geplant',
+					href: '/trainer/woche'
+				}
+	);
+	if (woche)
+		kacheln.push({
+			id: 'planung',
+			titel: `Planung Woche ${woche.nr}`,
+			wert: woche.status,
+			href: `/trainer/woche/${woche.nr}`,
+			wichtig: !/freigegeben/i.test(woche.status) || /nicht/i.test(woche.status)
+		});
+	if (termin) {
+		const aufgebot = termin.aufgebot?.length ?? 0;
+		kacheln.push({
+			id: 'aufgebot',
+			titel: 'Aufgebot',
+			wert: aufgebot ? `${aufgebot} Spieler` : 'Noch offen',
+			text: `${kader} im Kader`,
+			href: `/trainer/team${spiel}#aufgebot-titel`,
+			wichtig: !aufgebot
+		});
+		const b = aufgebot ? antwortBalken(zusammenfassung) : null;
+		if (b) {
+			kacheln.push({
+				id: 'verfuegbar',
+				titel: 'Verfügbar',
+				wert: `${b.zugesagt} zugesagt`,
+				text: `${b.unsicher} unsicher, ${b.abgesagt} abgesagt`,
+				href: `/trainer/team${spiel}#rueck-titel`
+			});
+			kacheln.push({
+				id: 'bestaetigungen',
+				titel: 'Offene Antworten',
+				wert: b.offen ? String(b.offen) : 'Alle da',
+				href: `/trainer/team${spiel}#${b.offen ? 'erinnerung-titel' : 'rueck-titel'}`,
+				wichtig: b.offen > 0
+			});
+		}
+		const besetzt = Object.keys(aufstellung?.entwurf?.spots ?? {}).length;
+		const plaetze = aufstellung?.entwurf?.plaetze ?? 11;
+		kacheln.push({
+			id: 'aufstellung',
+			titel: 'Aufstellung',
+			wert: aufstellung?.veroeffentlicht ? 'Veröffentlicht' : `${besetzt} von ${plaetze}`,
+			text: aufstellung?.veroeffentlicht ? '' : 'noch nicht veröffentlicht',
+			href: `/trainer/aufstellung${spiel}`
+		});
+	}
+	const frei = einsaetze.reduce((s, e) => s + freiePlaetze(e), 0);
+	kacheln.push({
+		id: 'helfer',
+		titel: 'Ämtli und Helfer',
+		wert: einsaetze.length ? (frei ? `${frei} frei` : 'Alles besetzt') : 'Keine erfasst',
+		href: '/trainer/einsaetze',
+		wichtig: frei > 0
+	});
+	const bestaetigt = new Set(berichte.filter((x) => x.bestaetigt).map((x) => x.terminId));
+	const offeneBerichte = [
+		...new Set([
+			...berichte.filter((x) => !x.bestaetigt).map((x) => x.terminId),
+			...vergangeneSpiele.map((s) => s.id).filter((id) => !bestaetigt.has(id))
+		])
+	];
+	kacheln.push({
+		id: 'berichte',
+		titel: 'Spielberichte',
+		wert: offeneBerichte.length ? `${offeneBerichte.length} zu prüfen` : 'Nichts offen',
+		href: `/trainer/team${offeneBerichte.length ? `?spiel=${offeneBerichte[0]}` : spiel}#bericht-titel`,
+		wichtig: offeneBerichte.length > 0
+	});
+	return kacheln;
+}
+
 /** Prepared reminder text (to copy into the team chat; the app sends nothing) */
 export function erinnerungsText(termin, namen) {
 	if (!termin || !namen?.length) return '';

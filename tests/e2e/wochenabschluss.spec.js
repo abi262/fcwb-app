@@ -108,6 +108,10 @@ test('review: both choices give 10 points, also without a weekly status', async 
 	await page.getByRole('radio', { name: 'Ruhe einplanen' }).check();
 	await page.getByRole('button', { name: 'Rückblick speichern' }).click();
 	await expect(page.getByRole('status')).toContainText('Rückblick gespeichert.');
+	// Paket 23: the earned points are said once, not again after a reload
+	await expect(page.getByText('+10 Saisonpunkte')).toBeVisible();
+	await page.reload();
+	await expect(page.getByText('+10 Saisonpunkte')).toHaveCount(0);
 	await expect(page.getByText('Ruhe einplanen')).toBeVisible();
 
 	await page.goto('/');

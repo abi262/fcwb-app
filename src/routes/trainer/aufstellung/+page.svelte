@@ -23,7 +23,7 @@
 <AppHeader
 	titel="Aufstellung"
 	untertitel="Taktiktafel · {t.gegner}, {datumKurz(t.datum)}, {t.zeit} Uhr"
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=spieltag"
 	zurueckText="Zur Übersicht"
 />
 

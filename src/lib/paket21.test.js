@@ -7,7 +7,7 @@ import {
 	einfuehrungSchritt,
 	naechsterSchritt
 } from './einfuehrung.js';
-import { quizGutschrift } from './kabine.js';
+import { wochenGutschrift } from './kabine.js';
 import { positionText } from './planung.js';
 import { tageBis } from './trainerbereich.js';
 import { pruefeProfil } from './validation.js';
@@ -94,7 +94,11 @@ describe('Rolle in der Abwehr', () => {
 describe('Quiz-Rückmeldung', () => {
 	it('zeigt genau die Punkte dieses Quiz aus der einen Quelle', () => {
 		const spieler = { verlauf: [], saison: { quiz: { 1: { antworten: {} } } } };
-		expect(quizGutschrift(spieler, [], 1)).toMatchObject({ plus: 10, vorher: 0, nachher: 10 });
+		expect(wochenGutschrift(spieler, [], 'quiz', 1)).toMatchObject({
+			plus: 10,
+			vorher: 0,
+			nachher: 10
+		});
 		expect(spieler.saison.quiz[1]).toBeDefined();
 	});
 });

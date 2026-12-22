@@ -1,7 +1,13 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { gewaehlterSpieler, DATEN_FEHLER } from '#lib/server/spieler.js';
-import { aktuelleSaisonWoche, PUNKTE } from '#lib/kabine.js';
+import {
+	gewaehlterSpieler,
+	einheitenDerWoche,
+	planDieserWoche,
+	DATEN_FEHLER
+} from '#lib/server/spieler.js';
+import { RUECKBLICK_COOKIE } from '#lib/cookies.js';
+import { aktuelleSaisonWoche, PUNKTE, wochenGutschrift } from '#lib/kabine.js';
 import {
 	pruefeRueckblick,
 	rueckblickFragen,
@@ -17,8 +23,19 @@ export async function load({ url, cookies }) {
 	const nr = aktuelleSaisonWoche(spieler);
 	const gespeichert = nr ? (spieler.saison?.rueckblick?.[nr] ?? null) : null;
 	const art = url.searchParams.get('meldung');
+	// Paket 23: like the quiz, shown once after the first saving (short-lived cookie of the action)
+	let gutschrift = null;
+	if (cookies.get(RUECKBLICK_COOKIE)) {
+		cookies.delete(RUECKBLICK_COOKIE, { path: '/woche/rueckblick' });
+		if (gespeichert) {
+			const { woche } = await planDieserWoche(spieler);
+			const einheiten = (await einheitenDerWoche(spieler, woche)) ?? [];
+			gutschrift = wochenGutschrift(spieler, einheiten, 'rueckblick', nr);
+		}
+	}
 	return {
 		nr,
+		gutschrift,
 		punkte: PUNKTE.rueckblick,
 		fragen: nr && !gespeichert ? rueckblickFragen() : null,
 		gespeichert: gespeichert ? rueckblickText(gespeichert.antworten) : null,
@@ -56,6 +73,14 @@ export const actions = {
 				fehler: {
 					allgemein: 'Der Rückblick konnte nicht gespeichert werden. Bitte versuche es nochmals.'
 				}
+			});
+		}
+		if (ergebnis === 'gespeichert') {
+			cookies.set(RUECKBLICK_COOKIE, '1', {
+				path: '/woche/rueckblick',
+				maxAge: 60,
+				httpOnly: true,
+				sameSite: 'lax'
 			});
 		}
 		redirect(303, `/woche/rueckblick?meldung=${ergebnis}`);

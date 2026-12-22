@@ -18,7 +18,7 @@ async function setze(id, felder) {
 	}
 }
 
-test('Heute shows the drawn figure and the character title, without local pictures', async ({
+test('Heute shows the figure in the worn kit and the character title, without local pictures', async ({
 	page
 }) => {
 	await page.route('**/lokal/**', (r) => r.abort());
@@ -28,7 +28,12 @@ test('Heute shows the drawn figure and the character title, without local pictur
 	await page.goto('/');
 	const karte = page.locator('header.spielerkarte');
 	await expect(karte).toContainText('Taktgeber');
-	await expect(karte.locator('.figur svg').first()).toBeVisible();
+	const figur = karte.locator('.figur[data-kit]');
+	await expect(figur).toBeVisible();
+	await expect(figur).toHaveAttribute('data-kit', 'C');
+	for (const teil of ['.kopf img', '.stoff', '.wappen']) {
+		await expect.poll(() => figur.locator(teil).evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+	}
 	await expect(page.getByRole('heading', { name: 'Dein Erwachen' })).toHaveCount(0);
 });
 

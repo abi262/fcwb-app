@@ -15,7 +15,7 @@
 <AppHeader
 	titel="Übungsvideos"
 	untertitel="Einzeln prüfen und freigeben"
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=planung"
 	zurueckText="Zum Trainer-Bereich"
 />
 

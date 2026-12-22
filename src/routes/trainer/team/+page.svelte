@@ -55,7 +55,7 @@
 <AppHeader
 	titel="Team verwalten"
 	untertitel="Aufgebot, Aufstellung und Spielbericht"
-	zurueckHref="/trainer"
+	zurueckHref="/trainer?bereich=mannschaft"
 	zurueckText="Zum Trainer-Bereich"
 />
 

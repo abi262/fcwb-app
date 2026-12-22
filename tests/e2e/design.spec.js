@@ -34,14 +34,18 @@ const SEITEN = [
 	['/woche/rueckblick', 'Heute'],
 	['/trainer/anmelden', 'Profil'],
 	['/trainer', 'Übersicht'],
+	['/trainer?bereich=planung', 'Planung'],
+	['/trainer?bereich=mannschaft', 'Mannschaft'],
+	['/trainer?bereich=spieltag', 'Spieltag'],
+	['/trainer?bereich=organisation', 'Organisation'],
 	['/trainer/woche', 'Planung'],
 	['/trainer/woche/5', 'Planung'],
 	// Paket 16: trainer area
-	['/trainer/einsaetze', 'Übersicht'],
-	['/trainer/aufstellung', 'Aufstellung'],
-	['/trainer/aufstellung?wahl=lv', 'Aufstellung'],
-	['/trainer/live', 'Live'],
-	['/trainer/team', 'Aufstellung'],
+	['/trainer/einsaetze', 'Organisation'],
+	['/trainer/aufstellung', 'Spieltag'],
+	['/trainer/aufstellung?wahl=lv', 'Spieltag'],
+	['/trainer/live', 'Spieltag'],
+	['/trainer/team', 'Mannschaft'],
 	['/gibt-es-nicht', null]
 ];
 

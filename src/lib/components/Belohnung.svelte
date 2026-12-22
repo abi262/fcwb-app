@@ -2,7 +2,7 @@
 	// Reward for the unit just completed (README 4.1.1): XP, level-up and new badges.
 	// Shown in the top card of the weekly overview, so it is visible right after the action
 	// without scrolling (design "Trikot", 4.1.3; before it was at the top of the level card).
-	// belohnung: { xp, aufstieg: { nr, name } | null, abzeichen: [names] }
+	// belohnung: { xp, saisonpunkte, aufstieg: { nr, name } | null, abzeichen: [names] }
 	// ARDOR XI (A3): the celebration can be skipped (it then shrinks to one line); with reduced motion
 	// (system or switch in «Einstellungen») there is no animation anyway
 	let { belohnung } = $props();
@@ -13,6 +13,9 @@
 	<span class="pokal" aria-hidden="true">🏆</span>
 	<div class="inhalt-belohnung">
 		<p class="bonus">+{belohnung.xp} XP für dein Training</p>
+		{#if belohnung.saisonpunkte}
+			<p class="saison">+{belohnung.saisonpunkte} Saisonpunkte: Deine Woche zählt.</p>
+		{/if}
 		{#if !kurz}
 			<button type="button" class="ueberspringen" onclick={() => (kurz = true)}>
 				Überspringen
@@ -30,6 +33,9 @@
 </section>
 
 <style>
+	.saison {
+		font-weight: 700;
+	}
 	.belohnung {
 		display: flex;
 		align-items: center;
