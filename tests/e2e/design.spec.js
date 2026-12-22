@@ -27,6 +27,7 @@ const SEITEN = [
 	['/kabine?bereich=sammlung', 'Profil'],
 	['/fortschritt', 'Profil'],
 	['/mehr', 'Profil'],
+	['/hilfe', 'Profil'],
 	['/kabine', 'Profil'],
 	['/kabine/trikots', 'Profil'],
 	['/woche/quiz', 'Heute'],

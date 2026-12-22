@@ -52,7 +52,10 @@ test('full flow: story, twelve questions, tie choice, figure, pact with a click,
 	await page.goto('/erwachen');
 	await expect(page.getByRole('heading', { name: 'Dein Erwachen' })).toBeVisible();
 	await expect(page.getByText('keine Saisonpunkte und keine XP')).toBeVisible();
-	await page.getByRole('link', { name: 'Geschichte starten →' }).click();
+	// Paket 22: nine questions are preselected; this flow uses the long version
+	await expect(page.getByRole('radio', { name: /9 Fragen/ })).toBeChecked();
+	await page.getByRole('radio', { name: /12 Fragen/ }).check();
+	await page.getByRole('button', { name: 'Geschichte starten →' }).click();
 	await page.getByRole('button', { name: 'Ruhe' }).click();
 	await expect(page.getByRole('heading', { name: 'Du hebst den Blick.' })).toBeVisible();
 	await page.getByRole('link', { name: 'Spielertyp entdecken' }).click();
@@ -108,6 +111,68 @@ test('full flow: story, twelve questions, tie choice, figure, pact with a click,
 	await expect(page.getByText('100 von 480 Saisonpunkten')).toBeVisible();
 });
 
+test('short version: nine questions with progress, «Später», resume and result', async ({
+	page
+}) => {
+	await page.goto('/erwachen');
+	await page.getByRole('button', { name: 'Direkt zu den Fragen' }).click();
+	for (let nr = 1; nr <= 5; nr++) {
+		await expect(page.getByText(`Frage ${nr} von 9`)).toBeVisible();
+		await expect(page.getByRole('progressbar', { name: 'Energie' })).toHaveAttribute(
+			'aria-valuenow',
+			String(nr - 1)
+		);
+		await page.locator('button[name="wert"][value="0"]').click();
+	}
+	await expect(page.getByText('Frage 6 von 9')).toBeVisible();
+	await page.getByRole('button', { name: 'Später' }).click();
+	await expect(page.getByRole('heading', { name: 'Deine Woche wartet' })).toBeVisible();
+
+	// the start page offers to go on; switching keeps only answers to the same four questions
+	await page.goto('/erwachen?schritt=start');
+	await expect(page.getByRole('link', { name: 'Weiter bei Frage 6 von 9' })).toBeVisible();
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('radio', { name: /12 Fragen/ }).check();
+	await page.getByRole('button', { name: 'Direkt zu den Fragen' }).click();
+	await expect(page.getByText('Frage 5 von 12')).toBeVisible();
+	expect((await formular(page, 'umfang', { umfang: '3' })).status()).toBe(400);
+
+	await setzeArdor({ erwachen: { umfang: 'kurz', antworten: Array(8).fill(0) } });
+	await page.goto('/erwachen');
+	await expect(page.getByText('Frage 9 von 9')).toBeVisible();
+	await page.locator('button[name="wert"][value="0"]').click();
+	// a tie is possible: the player chooses, the app never decides
+	await page.waitForURL(/schritt=(figur|wahl)/);
+	for (let i = 0; i < 2 && page.url().includes('schritt=wahl'); i++) {
+		await page.locator('button[name="typ"]').first().click();
+		await page.waitForLoadState('networkidle');
+	}
+	await expect(page.getByRole('heading', { name: 'Dein Auftritt' })).toBeVisible();
+	await expect(page.getByText('9 / 9 · Energie vollständig')).toBeVisible();
+	const s = await spielerDokument();
+	expect(s.ardor.charakter.haupttyp).toBeTruthy();
+	expect(s.ardor.erwachen.antworten).toEqual([]);
+	// the finished first test cannot be started again without «wiederholen»
+	expect((await formular(page, 'umfang', { umfang: 'voll' })).status()).toBe(409);
+});
+
+test('a quick choice of twelve questions survives slow loading', async ({ page }) => {
+	// the scripts arrive late: the choice is made before the page is hydrated
+	let freigeben;
+	const warten = new Promise((r) => (freigeben = r));
+	await page.route(/\/_app\/.*\.js/, async (route) => {
+		await warten;
+		await route.continue();
+	});
+	await page.goto('/erwachen', { waitUntil: 'commit' });
+	const zwoelf = page.getByRole('radio', { name: /12 Fragen/ });
+	await zwoelf.check();
+	freigeben();
+	await page.waitForLoadState('networkidle');
+	await expect(zwoelf).toBeChecked();
+	await page.getByRole('button', { name: 'Direkt zu den Fragen' }).click();
+	await expect(page.getByText('Frage 1 von 12')).toBeVisible();
+});
 test('«Später» keeps the answers, the app stays usable, the flow resumes', async ({ page }) => {
 	await page.goto('/erwachen?schritt=frage&frage=1');
 	for (const wert of ['1', '2', '3'])

@@ -11,7 +11,7 @@ test('next task on the first screen with time, place, material, reason and point
 	await startseite();
 	const karte = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' }).first();
 	// Paket 08.5: week and position in the head, minutes and place below the title
-	await expect(karte).toContainText('Woche 5 · Flügel');
+	await expect(karte).toContainText('Saisonwoche 5 · Flügel');
 	await expect(karte).toContainText('15 Min. · Zuhause');
 	await expect(karte).toContainText('Termin: Mittwoch (heute)');
 	await expect(karte).toContainText('Warum:');

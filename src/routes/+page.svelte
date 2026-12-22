@@ -212,6 +212,7 @@
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
 	<footer class="fuss">
+		<a href="/hilfe">Wo finde ich was?</a>
 		<a href="/profil">Mein Profil</a>
 		{#if data.spieler.demo}
 			<a href="/demo">Meine Demo</a>

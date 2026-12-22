@@ -28,7 +28,7 @@ export const DEMO_TEAM_HINWEIS =
 
 /** Start states of a demo. `quelle`: key of SPIELER_IDS; "neu" starts without a profile. */
 export const DEMO_VORLAGEN = {
-	neu: { titel: 'Neu starten', text: 'Mit Einführung: Position, Training und Figur' },
+	neu: { titel: 'Eigene Demo', text: 'Mit Einführung: Position, Training und Figur' },
 	fluegel: {
 		titel: 'Flügel mit laufender Woche',
 		text: 'Drei Einheiten, eine davon heute offen',

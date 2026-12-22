@@ -325,6 +325,14 @@ export const SKALA = ['Trifft zu', 'Eher ja', 'Eher nein', 'Trifft nicht zu'];
 
 export const ANZAHL_FRAGEN = FRAGEN.length;
 
+/** Paket 22: the short version. Of all subsets of the twelve questions with 4–8, 10 or 11 questions none
+ *  gives every type the same number of chances; with nine questions exactly this one does (3 chances per
+ *  type, without Q5, Q6 and Q9). Questions, points and tie rules stay the same. */
+export const FRAGEN_KURZ = [1, 2, 3, 4, 7, 8, 10, 11, 12].map((nr) => FRAGEN[nr - 1]);
+
+/** Question list of a version: 'kurz' = 9 questions, everything else = all 12 */
+export const fragenFuer = (umfang) => (umfang === 'kurz' ? FRAGEN_KURZ : FRAGEN);
+
 /** How many chances (questions) each type has: 4 for every type, never twice in one question */
 export function gelegenheiten(fragen = FRAGEN) {
 	const n = Object.fromEntries(TYP_IDS.map((id) => [id, 0]));
@@ -332,20 +340,20 @@ export function gelegenheiten(fragen = FRAGEN) {
 	return n;
 }
 
-/** Is this a complete, valid set of answers (12 numbers 0–3)? */
-export function antwortenGueltig(antworten) {
+/** Is this a complete, valid set of answers (one number 0–3 per question)? */
+export function antwortenGueltig(antworten, fragen = FRAGEN) {
 	return (
 		Array.isArray(antworten) &&
-		antworten.length === ANZAHL_FRAGEN &&
+		antworten.length === fragen.length &&
 		antworten.every((a) => Number.isInteger(a) && a >= 0 && a <= 3)
 	);
 }
 
 /** Points per type, split into scenario and scale points.
  *  returns: { [id]: { gesamt, szenario, skala } } */
-export function punkte(antworten) {
+export function punkte(antworten, fragen = FRAGEN) {
 	const p = Object.fromEntries(TYP_IDS.map((id) => [id, { gesamt: 0, szenario: 0, skala: 0 }]));
-	FRAGEN.forEach((f, i) => {
+	fragen.forEach((f, i) => {
 		const a = antworten[i];
 		if (!Number.isInteger(a) || a < 0 || a > 3) return;
 		if (f.art === 'szenario') {
@@ -386,9 +394,9 @@ export function rangfolge(p, ohne = []) {
  *  returns: { haupttyp, nebentyp, wahlHaupt, wahlNeben, punkte }
  *  haupttyp/nebentyp are null when the player has to choose; wahlHaupt/wahlNeben then list the tied
  *  types to choose from (never decided by the order of the list). */
-export function auswerten(antworten) {
-	if (!antwortenGueltig(antworten)) return null;
-	const p = punkte(antworten);
+export function auswerten(antworten, fragen = FRAGEN) {
+	if (!antwortenGueltig(antworten, fragen)) return null;
+	const p = punkte(antworten, fragen);
 	const [erste, zweite] = rangfolge(p);
 	if (erste.length > 1) {
 		// tie for the main type: the player chooses the main type, the other one becomes the second type
@@ -415,9 +423,9 @@ export function nebentypNach(p, haupttyp) {
 /** Repetition of the test later in the season: the original main type (Ursprung) always stays,
  *  the strongest OTHER tendency of the new answers becomes the second type.
  *  returns: { haupttyp: ursprung, nebentyp, wahlNeben } or null */
-export function wiederholen(ursprung, antworten) {
-	if (!typVon(ursprung) || !antwortenGueltig(antworten)) return null;
-	return { haupttyp: ursprung, ...nebentypNach(punkte(antworten), ursprung) };
+export function wiederholen(ursprung, antworten, fragen = FRAGEN) {
+	if (!typVon(ursprung) || !antwortenGueltig(antworten, fragen)) return null;
+	return { haupttyp: ursprung, ...nebentypNach(punkte(antworten, fragen), ursprung) };
 }
 
 /** Is `wahl` a valid choice from the offered tied types? (server-side check of a manipulated form) */

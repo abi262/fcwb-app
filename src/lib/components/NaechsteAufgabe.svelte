@@ -39,7 +39,7 @@
 		<Kristall groesse={30} />
 		<div class="kopf-text">
 			<p class="label-klein">
-				{woche ? `Woche ${woche}` : 'Diese Woche'}{#if position}&nbsp;· {position}{/if}
+				{woche ? `Saisonwoche ${woche}` : 'Diese Woche'}{#if position}&nbsp;· {position}{/if}
 				{#if einheit.freiwillig}· freiwillig{/if}
 			</p>
 			<h2 id="aufgabe-titel">{einheit.titel}</h2>

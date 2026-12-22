@@ -29,7 +29,8 @@
 			href: '/profil',
 			text: 'Profil',
 			icon: ICON_PFADE.profil,
-			aktiv: (p) => beginntMit(p, ['/profil', '/fortschritt', '/kabine', '/mehr', '/trainer'])
+			aktiv: (p) =>
+				beginntMit(p, ['/profil', '/fortschritt', '/kabine', '/mehr', '/hilfe', '/trainer'])
 		}
 	];
 
@@ -78,6 +79,12 @@
 		text-decoration: none;
 		border-bottom: 3px solid transparent;
 		border-radius: 10px 10px 0 0;
+		transition:
+			background-color var(--dauer-kurz) ease,
+			color var(--dauer-kurz) ease;
+	}
+	a:active {
+		background: var(--blau-hell);
 	}
 	svg {
 		width: 19px;

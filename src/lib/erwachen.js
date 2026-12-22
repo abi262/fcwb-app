@@ -6,9 +6,31 @@
 //   (to resume) and removed once the types are saved;
 // - repeatable: the original main type (Ursprung) stays, only the second type can change;
 // - the pact is a symbolic gesture: no biometrics, no obligation, also possible with a click or keyboard.
-import { FRAGEN, auswerten, nebentypNach, punkte, typVon, wiederholen } from '#lib/charaktere.js';
+import {
+	FRAGEN,
+	auswerten,
+	fragenFuer,
+	nebentypNach,
+	punkte,
+	typVon,
+	wiederholen
+} from '#lib/charaktere.js';
 
 export const ANZAHL = FRAGEN.length;
+
+/** Number of questions of the running test (Paket 22: 9 or 12; drafts from before have 12) */
+export const anzahlFuer = (e) => fragenFuer(e.umfang).length;
+
+/** Questions that both versions ask at the same place (the first four) */
+const GEMEINSAM = fragenFuer('kurz').findIndex((f, i) => f !== FRAGEN[i]);
+
+/** Paket 22: switch between 9 and 12 questions. Answers stay as far as both versions are the same, so
+ *  no answer is ever counted for a different question. */
+export function umfangWechseln(e, umfang) {
+	const neu = umfang === 'kurz' ? 'kurz' : 'voll';
+	const gleich = neu === (e.umfang ?? 'voll');
+	return { umfang: neu, antworten: gleich ? e.antworten : e.antworten.slice(0, GEMEINSAM) };
+}
 
 /** Story of the draft (text unchanged): three answers in the tunnel */
 export const ABSICHTEN = ['Mut', 'Ruhe', 'Zusammenhalt'];
@@ -40,6 +62,7 @@ export function entwurf(spieler) {
 		aim: [0, 1, 2].includes(e.aim) ? e.aim : null,
 		antworten: Array.isArray(e.antworten) ? e.antworten.filter((a) => Number.isInteger(a)) : [],
 		modus: e.modus === 'wiederholung' ? 'wiederholung' : 'erst',
+		umfang: e.umfang === 'kurz' ? 'kurz' : undefined, // undefined = all twelve questions
 		gewaehlterHaupt: typVon(e.gewaehlterHaupt) ? e.gewaehlterHaupt : null,
 		missionAm: e.missionAm ?? null
 	};
@@ -47,7 +70,7 @@ export function entwurf(spieler) {
 
 /** Is the question number allowed now? Questions are answered in order; going back is allowed. */
 export function frageErlaubt(e, nr) {
-	return Number.isInteger(nr) && nr >= 1 && nr <= ANZAHL && nr <= e.antworten.length + 1;
+	return Number.isInteger(nr) && nr >= 1 && nr <= anzahlFuer(e) && nr <= e.antworten.length + 1;
 }
 
 /** Server-side check of one answer (form fields «frage» and «wert»).
@@ -68,19 +91,20 @@ export function antwortSetzen(e, frage, wert) {
 /** Result of a complete test, including open choices after a tie.
  *  returns: { wahl: { art: 'haupt' | 'neben', typen } } or { haupttyp, nebentyp } or null */
 export function ergebnis(e, ursprung = null) {
-	if (e.antworten.length !== ANZAHL) return null;
+	const fragen = fragenFuer(e.umfang);
+	if (e.antworten.length !== fragen.length) return null;
 	if (e.modus === 'wiederholung' && typVon(ursprung)) {
-		const r = wiederholen(ursprung, e.antworten);
+		const r = wiederholen(ursprung, e.antworten, fragen);
 		if (!r) return null;
 		return r.wahlNeben
 			? { wahl: { art: 'neben', typen: r.wahlNeben, haupttyp: r.haupttyp } }
 			: { haupttyp: r.haupttyp, nebentyp: r.nebentyp };
 	}
-	const r = auswerten(e.antworten);
+	const r = auswerten(e.antworten, fragen);
 	if (!r) return null;
 	if (r.wahlHaupt && !e.gewaehlterHaupt) return { wahl: { art: 'haupt', typen: r.wahlHaupt } };
 	const haupttyp = e.gewaehlterHaupt ?? r.haupttyp;
-	const neben = r.wahlHaupt ? nebentypNach(punkte(e.antworten), haupttyp) : r;
+	const neben = r.wahlHaupt ? nebentypNach(punkte(e.antworten, fragen), haupttyp) : r;
 	return neben.wahlNeben
 		? { wahl: { art: 'neben', typen: neben.wahlNeben, haupttyp } }
 		: { haupttyp, nebentyp: neben.nebentyp };
@@ -107,7 +131,7 @@ export function fortsetzen(spieler) {
 	const e = entwurf(spieler);
 	const getestet = Boolean(typVon(spieler?.ardor?.charakter?.haupttyp));
 	if (e.modus === 'wiederholung' || !getestet) {
-		if (e.antworten.length === ANZAHL) return 'wahl';
+		if (e.antworten.length === anzahlFuer(e)) return 'wahl';
 		if (e.modus === 'wiederholung' || e.antworten.length > 0 || e.aim !== null) return 'frage';
 		return getestet ? 'mission' : 'start';
 	}
@@ -121,12 +145,12 @@ export function einladung(spieler) {
 	if (typVon(spieler?.ardor?.charakter?.haupttyp)) return null;
 	if (e.antworten.length > 0) {
 		return {
-			text: `Du warst bei Frage ${Math.min(e.antworten.length + 1, ANZAHL)} von ${ANZAHL}.`,
+			text: `Du warst bei Frage ${Math.min(e.antworten.length + 1, anzahlFuer(e))} von ${anzahlFuer(e)}.`,
 			knopf: 'Erwachen fortsetzen'
 		};
 	}
 	return {
-		text: 'Freiwillig · ca. 3–5 Minuten · keine Punkte, keine Nachteile.',
+		text: 'Freiwillig · 9 oder 12 Fragen · keine Punkte, keine Nachteile.',
 		knopf: 'Erwachen starten'
 	};
 }

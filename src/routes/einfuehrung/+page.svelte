@@ -105,7 +105,7 @@
 		</form>
 		{@render ueberspringen()}
 	{:else if data.schritt === 'erwachen'}
-		<p class="tag">Freiwillig · ca. 3–5 Minuten</p>
+		<p class="tag">Freiwillig · 9 oder 12 Fragen</p>
 		<h1>Dein Erwachen</h1>
 		{#if data.erwachen === 'fertig'}
 			<p>Dein Spielertyp steht fest. Als Nächstes siehst du deine Figur.</p>
@@ -115,8 +115,8 @@
 			</form>
 		{:else}
 			<p>
-				Zwölf Entscheidungen zeigen deinen Spielstil, deine Aura und deinen Titel. Das ist ein
-				Spiel, keine Diagnose. Ohne Test fehlen dir keine Punkte.
+				Neun Entscheidungen zeigen deinen Spielstil, deine Aura und deinen Titel. Das ist ein Spiel,
+				keine Diagnose. Ohne Test fehlen dir keine Punkte.
 			</p>
 			<a class="btn btn-primaer" href="/erwachen">
 				{data.erwachen === 'offen' ? 'Erwachen starten' : 'Erwachen fortsetzen'}

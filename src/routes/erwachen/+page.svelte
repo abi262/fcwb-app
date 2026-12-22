@@ -24,6 +24,8 @@
 	let figurWahl = $state('');
 	let gewaehlteFigur = $derived(figurWahl || data.figur);
 	let klang = $state(false);
+	// bind:group keeps a choice made before the page is hydrated (a plain checked would reset it)
+	let umfangWahl = $derived(data.umfang === 'kurz' || data.beantwortet === 0 ? 'kurz' : 'voll');
 
 	// short chime of the draft (WebAudio, no file, no music): only after the player asked for it
 	function klangSpielen() {
@@ -92,11 +94,51 @@
 		<div class="ueber">
 			<p class="tag">Rückrunde 2027 · FCWB 2A</p>
 			<h1 class="gross">Dein Erwachen</h1>
-			<p>Zwölf Entscheidungen. Zwei Kräfte. Finde heraus, was dich auf dem Platz antreibt.</p>
-			<a class="knopf go" href="?schritt=geschichte">Geschichte starten →</a>
-			<a class="textknopf" href="?schritt=frage&frage=1">Direkt zu den 12 Fragen</a>
+			<p>Wenige Entscheidungen. Zwei Kräfte. Finde heraus, was dich auf dem Platz antreibt.</p>
+			{#if data.getestet && data.modus !== 'wiederholung'}
+				<p>Dein Spielertyp steht fest: <strong>{data.haupt?.name}</strong>.</p>
+				<a class="knopf go" href="?schritt=mission">Weiter</a>
+			{:else}
+				{#if data.beantwortet > 0}
+					<a class="knopf go" href="?schritt=frage">
+						Weiter bei Frage {Math.min(data.beantwortet + 1, data.anzahl)} von {data.anzahl}
+					</a>
+				{/if}
+				<!-- Paket 22 (T4, T7: too many questions): the short version is preselected -->
+				<form method="POST" action="?/umfang" {@attach sperreBeimSenden('Einen Moment …')}>
+					<fieldset class="umfang">
+						<legend>Wie viele Fragen?</legend>
+						<label class="umfangwahl">
+							<input type="radio" name="umfang" value="kurz" bind:group={umfangWahl} />
+							<span><strong>9 Fragen</strong><br /><span class="klein">Kurz</span></span>
+						</label>
+						<label class="umfangwahl">
+							<input type="radio" name="umfang" value="voll" bind:group={umfangWahl} />
+							<span><strong>12 Fragen</strong><br /><span class="klein">Ausführlich</span></span>
+						</label>
+					</fieldset>
+					{#if data.beantwortet > 4}
+						<p class="klein">
+							Beim Wechsel der Fragenzahl bleiben deine ersten vier Antworten erhalten.
+						</p>
+					{/if}
+					<button
+						class="knopf"
+						class:go={data.beantwortet === 0}
+						type="submit"
+						name="weiter"
+						value="geschichte"
+					>
+						Geschichte starten →
+					</button>
+					<button class="textknopf" type="submit" name="weiter" value="fragen">
+						Direkt zu den Fragen
+					</button>
+				</form>
+			{/if}
 			<p class="klein">
-				Ca. 3–5 Min. · Freiwillig · Spielerische Selbsteinschätzung, keine Diagnose
+				Freiwillig · jederzeit unterbrechen und fortsetzen · Spielerische Selbsteinschätzung, keine
+				Diagnose
 			</p>
 			<p class="klein">Test, Figur und Pakt geben keine Saisonpunkte und keine XP.</p>
 		</div>
@@ -117,6 +159,7 @@
 		<h1>{data.szene ?? 'Der Pfiff ertönt.'}</h1>
 		<p>Der Pfiff ertönt. Jetzt zählt dein eigener Weg.</p>
 		<a class="knopf go" href="?schritt=frage&frage=1">Spielertyp entdecken</a>
+		<p class="klein">{data.anzahl} Fragen, danach siehst du deinen Typ.</p>
 		<p>
 			Antworte aus dem Bauch heraus. Es gibt kein Richtig oder Falsch. Du kannst jederzeit
 			aussteigen.
@@ -166,6 +209,7 @@
 				</button>
 			{/each}
 		</form>
+		<p class="klein">Jede Antwort ist gespeichert. Mit «Später» machst du ein andermal weiter.</p>
 		{#if f.nr > 1}
 			<a class="textknopf" href="?schritt=frage&frage={f.nr - 1}">← Zurück</a>
 		{:else if data.modus === 'wiederholung'}
@@ -176,7 +220,7 @@
 			<a class="textknopf" href="?schritt=start">← Zurück</a>
 		{/if}
 	{:else if data.schritt === 'wahl' && data.wahl}
-		<p class="tag">12 / 12 · Gleichstand</p>
+		<p class="tag">{data.anzahl} / {data.anzahl} · Gleichstand</p>
 		<h1>{data.wahl.art === 'haupt' ? 'Zwei Kräfte gleich stark' : 'Dein zweiter Weg'}</h1>
 		<p>
 			{#if data.wahl.art === 'haupt'}
@@ -204,7 +248,7 @@
 			{/each}
 		</form>
 	{:else if data.schritt === 'figur'}
-		<p class="tag">12 / 12 · Energie vollständig</p>
+		<p class="tag">{data.anzahl} / {data.anzahl} · Energie vollständig</p>
 		<h1>Dein Auftritt</h1>
 		<p>
 			Deine Figur wurde automatisch zugeteilt. Du kannst sie jederzeit wechseln. Sie hängt nicht von
@@ -420,7 +464,10 @@
 				Dein Ursprung bleibt erhalten. Der Nebentyp kann sich mit deinen neuen Antworten ändern.
 			</p>
 			<form method="POST" action="?/wiederholen">
-				<button class="knopf" type="submit">Test wiederholen</button>
+				<button class="knopf" type="submit" name="umfang" value="kurz">Kurz mit 9 Fragen</button>
+				<button class="knopf" type="submit" name="umfang" value="voll">
+					Test wiederholen (12 Fragen)
+				</button>
 			</form>
 		</details>
 	{:else if data.schritt === 'spaeter'}
@@ -569,6 +616,7 @@
 	.energie div {
 		height: 100%;
 		border-radius: 4px;
+		transition: width var(--dauer-mittel) ease-out;
 		background: linear-gradient(90deg, #3c60ff, #58ffff);
 		box-shadow: 0 0 12px #44eaff;
 	}
@@ -639,6 +687,43 @@
 		padding: 0.6rem 0;
 		color: #99dfff;
 		cursor: pointer;
+	}
+	.umfang {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+		min-width: 0;
+		margin: 0.4rem 0;
+		padding: 0;
+		border: 0;
+	}
+	.umfang legend {
+		padding: 0 0 0.4rem;
+		font-weight: 700;
+	}
+	.umfangwahl {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-width: 0;
+		min-height: 60px;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid #305781;
+		border-radius: 13px;
+		background: #11294a;
+		line-height: 1.3;
+		cursor: pointer;
+	}
+	.umfangwahl:has(:checked) {
+		border-color: var(--c);
+		box-shadow: inset 0 0 0 1px var(--c);
+	}
+	.umfangwahl input {
+		flex: none;
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		accent-color: #6eeaff;
 	}
 	.feld {
 		display: grid;

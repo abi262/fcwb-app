@@ -1,5 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
@@ -39,6 +41,13 @@
 						? 'vorhanden'
 						: 'fehlt'}
 				</p>
+				{#if c.id === HUEFTHEBEN.clip}
+					<!-- so the trainer sees and checks exactly what the players see -->
+					<details>
+						<summary>Bildfolge der Spieler ansehen</summary>
+						<Hueftheben />
+					</details>
+				{/if}
 				{#if c.video && !c.freigegeben}
 					<a class="leise" href={`/videos/uebungen/${c.id}.mp4`} target="_blank" rel="noopener">
 						Clip ansehen (neues Fenster)
@@ -80,5 +89,13 @@
 	}
 	h2 {
 		margin: 0;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
 	}
 </style>

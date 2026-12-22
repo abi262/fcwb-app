@@ -12,7 +12,7 @@
 
 <AppHeader
 	titel="Wochenrückblick"
-	untertitel={data.nr ? `Woche ${data.nr} von 12` : 'Saison abgeschlossen'}
+	untertitel={data.nr ? `Saisonwoche ${data.nr} von 12` : 'Saison abgeschlossen'}
 	zurueckHref="/"
 	zurueckText="Zur Woche"
 />

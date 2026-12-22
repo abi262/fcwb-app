@@ -7,6 +7,7 @@
 
 	// ARDOR XI (A1): this page is reached from Profil; Team and Training are in the main navigation
 	const BEREICHE = [
+		{ href: '/hilfe', titel: 'Wo finde ich was?', text: 'Alle Bereiche auf einen Blick' },
 		{ href: '/kabine', titel: 'Kabine', text: 'Saisonpunkte, Trikots und dein Wochenabschluss' },
 		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie' },
 		{

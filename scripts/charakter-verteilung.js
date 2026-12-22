@@ -2,7 +2,30 @@
 // draft logic (Erwachen.html) and the app logic (src/lib/charaktere.js). Shows the bias of the draft and
 // how often the player has to choose because of a tie. Every combination counts once; this is a property
 // of the scoring, not a prediction of real answers. Run: node scripts/charakter-verteilung.js
-import { FRAGEN, TYP_IDS, auswerten } from '../src/lib/charaktere.js';
+import { FRAGEN, FRAGEN_KURZ, TYP_IDS, auswerten } from '../src/lib/charaktere.js';
+
+// Paket 22: «node scripts/charakter-verteilung.js kurz» counts all 4^9 = 262 144 combinations of the
+// short version (a few seconds) and stops there.
+if (process.argv[2] === 'kurz') {
+	const n = FRAGEN_KURZ.length;
+	const typ = Object.fromEntries(TYP_IDS.map((id) => [id, 0]));
+	let haupt = 0;
+	let neben = 0;
+	for (let k = 0; k < 4 ** n; k++) {
+		const r = auswerten(
+			Array.from({ length: n }, (_, i) => (k >> (2 * i)) & 3),
+			FRAGEN_KURZ
+		);
+		for (const id of r.wahlHaupt ?? [r.haupttyp]) typ[id] += 1 / (r.wahlHaupt?.length ?? 1);
+		if (r.wahlHaupt) haupt++;
+		else if (r.wahlNeben) neben++;
+	}
+	const prozent = (x) => `${((x / 4 ** n) * 100).toFixed(2)} %`;
+	console.log(`Kurzversion: alle ${4 ** n} Antwortkombinationen (gleich gewichtet)`);
+	for (const id of TYP_IDS) console.log(id.padEnd(11), prozent(typ[id]).padStart(8));
+	console.log(`Spieler wählt selbst: Haupttyp ${prozent(haupt)}, Nebentyp ${prozent(neben)}`);
+	process.exit(0);
+}
 
 const N = TYP_IDS.length;
 const idx = Object.fromEntries(TYP_IDS.map((id, i) => [id, i]));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	FRAGEN,
+	FRAGEN_KURZ,
 	TYPEN,
 	TYP_IDS,
 	antwortenGueltig,
@@ -86,6 +87,35 @@ describe('Charaktertypen (Paket 14)', () => {
 		const g = gelegenheiten(entwurf);
 		expect(g).toMatchObject({ atlas: 5, prometheus: 5, chronos: 3, surya: 3 });
 		expect(FRAGEN.filter((f) => f.umgehaengt).length).toBe(3);
+	});
+});
+
+describe('Kurzversion mit neun Fragen (Paket 22)', () => {
+	it('nimmt neun bestehende Fragen und gibt jedem Typ genau 3 Gelegenheiten', () => {
+		expect(FRAGEN_KURZ).toHaveLength(9);
+		for (const f of FRAGEN_KURZ) expect(FRAGEN).toContain(f);
+		expect(Object.values(gelegenheiten(FRAGEN_KURZ))).toEqual(Array(10).fill(3));
+	});
+
+	it('hält den Anteil je Typ über alle Antwortkombinationen zwischen 8 und 12 Prozent', () => {
+		const anteil = Object.fromEntries(TYP_IDS.map((id) => [id, 0]));
+		const total = 4 ** 9;
+		for (let k = 0; k < total; k++) {
+			const a = Array.from({ length: 9 }, (_, i) => (k >> (2 * i)) & 3);
+			const r = auswerten(a, FRAGEN_KURZ);
+			for (const id of r.wahlHaupt ?? [r.haupttyp]) anteil[id] += 1 / (r.wahlHaupt?.length ?? 1);
+		}
+		for (const id of TYP_IDS) {
+			expect(anteil[id] / total, id).toBeGreaterThan(0.08);
+			expect(anteil[id] / total, id).toBeLessThan(0.12);
+		}
+	}, 30_000);
+
+	it('verlangt genau neun Antworten; ohne Angabe gelten weiter zwölf', () => {
+		expect(auswerten(Array(9).fill(0), FRAGEN_KURZ)).not.toBeNull();
+		expect(auswerten(Array(9).fill(0))).toBeNull();
+		expect(auswerten(Array(12).fill(0), FRAGEN_KURZ)).toBeNull();
+		expect(wiederholen('nyx', Array(9).fill(0), FRAGEN_KURZ).haupttyp).toBe('nyx');
 	});
 });
 

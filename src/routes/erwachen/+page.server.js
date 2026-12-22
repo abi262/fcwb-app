@@ -6,19 +6,20 @@ import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
 import { heute } from '#lib/server/heute.js';
-import { FRAGEN, SKALA, TYPEN, tagesimpuls, typVon } from '#lib/charaktere.js';
+import { SKALA, TYPEN, fragenFuer, tagesimpuls, typVon } from '#lib/charaktere.js';
 import {
 	ABSICHTEN,
-	ANZAHL,
 	PAKT_SATZ,
 	SIEGEL_STUFEN,
 	SZENE,
 	antwortSetzen,
+	anzahlFuer,
 	charakterSpeichern,
 	entwurf,
 	ergebnis,
 	frageErlaubt,
-	fortsetzen
+	fortsetzen,
+	umfangWechseln
 } from '#lib/erwachen.js';
 import { FIGUREN, figurBeschreibung, figurFuer, figurVon, figurZuteilen } from '#lib/aussehen.js';
 import { ZIEL_OPTIONEN, standardZiele, zielVon } from '#lib/entwicklung.js';
@@ -64,6 +65,7 @@ const typInfo = (t) =>
 export async function load({ cookies, url }) {
 	const spieler = await gewaehlterSpieler(cookies);
 	const e = entwurf(spieler);
+	const anzahl = anzahlFuer(e);
 	const charakter = spieler.ardor?.charakter ?? null;
 	const getestet = Boolean(typVon(charakter?.haupttyp));
 	const angefragt = url.searchParams.get('schritt');
@@ -74,9 +76,11 @@ export async function load({ cookies, url }) {
 
 	let frage = null;
 	if (schritt === 'frage') {
-		const nr = Number(url.searchParams.get('frage') ?? Math.min(e.antworten.length + 1, ANZAHL));
-		if (!frageErlaubt(e, nr)) redirect(303, ziel('frage', `&frage=${e.antworten.length + 1}`));
-		const f = FRAGEN[nr - 1];
+		const nr = Number(url.searchParams.get('frage') ?? Math.min(e.antworten.length + 1, anzahl));
+		if (!frageErlaubt(e, nr)) {
+			redirect(303, ziel('frage', `&frage=${Math.min(e.antworten.length + 1, anzahl)}`));
+		}
+		const f = fragenFuer(e.umfang)[nr - 1];
 		frage = {
 			nr,
 			titel: f.titel,
@@ -125,7 +129,8 @@ export async function load({ cookies, url }) {
 		modus: e.modus,
 		aim: e.aim,
 		beantwortet: e.antworten.length,
-		anzahl: ANZAHL,
+		umfang: e.umfang ?? 'voll',
+		anzahl,
 		absichten: ABSICHTEN,
 		szene: e.aim === null ? null : SZENE[e.aim],
 		paktSatz: PAKT_SATZ[e.aim ?? 3],
@@ -178,6 +183,28 @@ async function abschliessen(spieler, e, haupttyp, nebentyp) {
 }
 
 export const actions = {
+	// Paket 22: 9 or 12 questions, then the story or the first open question
+	umfang: async ({ request, cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		const daten = await request.formData();
+		const umfang = String(daten.get('umfang') ?? '');
+		if (!['kurz', 'voll'].includes(umfang)) {
+			return fail(400, { fehler: 'Bitte wähle 9 oder 12 Fragen.' });
+		}
+		const e = entwurf(spieler);
+		if (e.modus !== 'wiederholung' && typVon(spieler.ardor?.charakter?.haupttyp)) {
+			return fail(409, { fehler: 'Dein Erwachen ist abgeschlossen. Starte eine Wiederholung.' });
+		}
+		const neu = umfangWechseln(e, umfang);
+		const fehler = await speichern(spieler, {
+			'erwachen.umfang': neu.umfang,
+			'erwachen.antworten': neu.antworten,
+			'erwachen.gewaehlterHaupt': null
+		});
+		if (fehler) return fehler;
+		redirect(303, ziel(daten.get('weiter') === 'geschichte' ? 'geschichte' : 'frage'));
+	},
+
 	// the answer in the tunnel (Mut, Ruhe, Zusammenhalt): only changes the story and the pact sentence
 	geschichte: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
@@ -209,7 +236,8 @@ export const actions = {
 		});
 		if (fehler) return fehler;
 		const nr = Number(daten.get('frage'));
-		if (r.antworten.length < ANZAHL || nr < ANZAHL) {
+		const anzahl = anzahlFuer(e);
+		if (r.antworten.length < anzahl || nr < anzahl) {
 			redirect(303, ziel('frage', `&frage=${Math.min(nr + 1, r.antworten.length + 1)}`));
 		}
 		const ende = ergebnis(
@@ -308,11 +336,12 @@ export const actions = {
 	},
 
 	// repeat the test later in the season: the Ursprung stays, only the second type can change
-	wiederholen: async ({ cookies }) => {
+	wiederholen: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
 		if (!typVon(spieler.ardor?.charakter?.haupttyp)) redirect(303, ziel('start'));
 		const fehler = await speichern(spieler, {
 			'erwachen.modus': 'wiederholung',
+			'erwachen.umfang': (await request.formData()).get('umfang') === 'kurz' ? 'kurz' : 'voll',
 			'erwachen.antworten': [],
 			'erwachen.gewaehlterHaupt': null
 		});

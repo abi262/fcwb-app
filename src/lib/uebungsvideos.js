@@ -52,6 +52,9 @@ export const CLIPS_ZUR_UEBUNG = {
 	'torwart-rumpf-oberkoerper': ['wandliegestuetz']
 };
 
+/** Paket 22: exercises and clips explained by the drawn picture sequence of the glute bridge */
+export const HUEFTHEBEN = { uebung: 'einbeinkraft-zuhause', clip: 'hueftbruecke' };
+
 /** Released clips with an existing file for one plan exercise (same rules as the library) */
 export function clipsFuer(uebungId, vorhanden, liste = UEBUNGEN) {
 	const ids = CLIPS_ZUR_UEBUNG[uebungId] ?? [];

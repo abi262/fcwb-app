@@ -14,6 +14,8 @@ async function mitDb(arbeit) {
 	}
 }
 
+const NEU = 'Eigene Demo starten';
+
 async function neuePerson(browser, baseURL) {
 	const context = await browser.newContext({ baseURL });
 	return { context, page: await context.newPage() };
@@ -22,6 +24,8 @@ async function neuePerson(browser, baseURL) {
 async function starte(page, vorlage) {
 	await page.goto('/wer-bist-du');
 	await page.waitForLoadState('networkidle');
+	// Paket 22: the ready profiles open behind the second button of the start page
+	if (vorlage !== NEU) await page.getByText('Beispielprofil wählen').click();
 	await page.getByRole('button', { name: vorlage }).first().click();
 }
 
@@ -162,7 +166,7 @@ test('Abgelaufene Demo: klare Meldung und ein neuer Start', async ({ page, conte
 	await page.goto('/');
 	await expect(page).toHaveURL(/meldung=demo-beendet/);
 	await expect(page.getByText('Deine Demo ist abgelaufen oder wurde beendet.')).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Neu starten' })).toBeVisible();
+	await expect(page.getByRole('button', { name: NEU })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Demo fortsetzen' })).toHaveCount(0);
 });
 
@@ -206,9 +210,12 @@ test('Team in der Demo nur zum Ansehen, auch auf dem Server', async ({ page, bas
 	expect(anzahl).toBe(0);
 });
 
-test('Einführung: von «Neu starten» über alle Schritte zu «Heute»', async ({ page, context }) => {
+test('Einführung: von «Eigene Demo starten» über alle Schritte zu «Heute»', async ({
+	page,
+	context
+}) => {
 	await context.clearCookies();
-	await starte(page, 'Neu starten');
+	await starte(page, NEU);
 	await expect(page).toHaveURL(/\/einfuehrung/);
 	await expect(page.getByText('Schritt 1 von 6')).toBeVisible();
 	await page.getByRole('button', { name: 'Los geht’s' }).click();
@@ -260,7 +267,7 @@ test('Einführung lässt sich ganz überspringen und schützt gemeinsame Profile
 	await expect(page).toHaveURL(/\/wer-bist-du/);
 
 	await context.clearCookies();
-	await starte(page, 'Neu starten');
+	await starte(page, NEU);
 	await page.getByRole('button', { name: 'Später weitermachen' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('link', { name: /Einführung fortsetzen/ })).toBeVisible();
@@ -321,7 +328,7 @@ test('Neue Seiten: keine axe-Fehler und kein seitliches Scrollen bei 320 px', as
 	};
 	await page.goto('/wer-bist-du');
 	await pruefe('Einstieg');
-	await starte(page, 'Neu starten');
+	await starte(page, NEU);
 	await expect(page).toHaveURL(/\/einfuehrung/);
 	await page.getByRole('button', { name: 'Los geht’s' }).click();
 	await expect(page.getByText('Schritt 2 von 6')).toBeVisible();

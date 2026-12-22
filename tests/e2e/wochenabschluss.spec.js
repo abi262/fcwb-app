@@ -17,7 +17,7 @@ test('quiz: missing answer is refused, then submitted with explanations and 10 p
 	startseite
 }) => {
 	await startseite();
-	await expect(abschluss(page)).toContainText('Woche 5');
+	await expect(abschluss(page)).toContainText('Saisonwoche 5');
 	await expect(abschluss(page)).toContainText('20 von 40');
 
 	// links come after the units
@@ -95,7 +95,7 @@ test('review: both choices give 10 points, also without a weekly status', async 
 	// goalkeeper sample player: no history, nothing done yet in season week 1
 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
 	await page.goto('/');
-	await expect(abschluss(page)).toContainText('Woche 1');
+	await expect(abschluss(page)).toContainText('Saisonwoche 1');
 	await expect(abschluss(page)).toContainText('Noch kein Wochenstatus');
 	await expect(abschluss(page)).toContainText('0 von 40');
 

@@ -8,7 +8,7 @@
 </script>
 
 <section class="karte abschluss" aria-labelledby="abschluss-titel">
-	<h2 id="abschluss-titel">Wochenabschluss · Woche {woche.nr}</h2>
+	<h2 id="abschluss-titel">Wochenabschluss · Saisonwoche {woche.nr}</h2>
 	<p class="leise">
 		Saisonpunkte diese Woche: <strong>{woche.punkte} von {woche.max}</strong>
 	</p>

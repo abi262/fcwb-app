@@ -144,6 +144,8 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	await page.getByRole('checkbox', { name: 'Spielstatistik' }).check();
 	await page.getByRole('button', { name: 'Sichtbarkeit speichern' }).click();
 	await page.waitForURL(/\/profil\/sichtbarkeit/);
+	// the URL already matched before saving: wait for the confirmation, too
+	await expect(page.getByText('Sichtbarkeit gespeichert.')).toBeVisible();
 	await page.goto('/team?bereich=statistik');
 	await expect(page.getByRole('row', { name: /Testspieler 1/ })).toBeVisible();
 	// sample rankings are marked and never mix in real values

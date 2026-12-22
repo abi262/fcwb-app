@@ -3,6 +3,8 @@
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import FeedbackFormular from '#lib/components/FeedbackFormular.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import { STATUS, WOCHENTAG_LANG, ersatzText, zaehltAlsErledigt } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
@@ -72,6 +74,13 @@
 			</a>
 		{/if}
 	</section>
+
+	{#if einheit.uebungId === HUEFTHEBEN.uebung}
+		<section class="karte" aria-labelledby="bilder-titel">
+			<h2 id="bilder-titel">Hüftheben in 3 Bildern</h2>
+			<Hueftheben />
+		</section>
+	{/if}
 
 	{#if data.clips.length > 0}
 		<!-- Paket 08: released clips open directly from the unit; text stays the default -->

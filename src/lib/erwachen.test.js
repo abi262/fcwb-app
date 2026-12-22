@@ -6,7 +6,9 @@ import {
 	einladung,
 	entwurf,
 	ergebnis,
-	fortsetzen
+	fortsetzen,
+	frageErlaubt,
+	umfangWechseln
 } from './erwachen.js';
 import { auswerten, TYP_IDS } from './charaktere.js';
 
@@ -117,6 +119,38 @@ describe('Erwachen: Ergebnis, Gleichstand und Wiederholung', () => {
 		expect(zweit.nebentyp).toBe('surya');
 		expect(zweit.wiederholungen).toHaveLength(1);
 		expect(erst.wiederholungen).toHaveLength(0); // no mutation
+	});
+});
+
+describe('Erwachen: 9 oder 12 Fragen (Paket 22)', () => {
+	const kurz = (antworten) => entwurf(mit({ umfang: 'kurz', antworten }));
+
+	it('endet in der Kurzversion nach neun Fragen und setzt richtig fort', () => {
+		expect(frageErlaubt(kurz(Array(8).fill(0)), 9)).toBe(true);
+		expect(frageErlaubt(kurz(Array(9).fill(0)), 10)).toBe(false);
+		expect(ergebnis(kurz(Array(8).fill(0)))).toBeNull();
+		expect(ergebnis(kurz(Array(9).fill(0)))).not.toBeNull();
+		expect(fortsetzen(mit({ umfang: 'kurz', antworten: Array(9).fill(0) }))).toBe('wahl');
+		expect(einladung(mit({ umfang: 'kurz', antworten: [0, 0] })).text).toBe(
+			'Du warst bei Frage 3 von 9.'
+		);
+	});
+
+	it('behält beim Wechsel nur Antworten auf dieselben Fragen', () => {
+		const sechs = [1, 2, 3, 0, 1, 2];
+		expect(umfangWechseln(kurz(sechs), 'kurz')).toEqual({ umfang: 'kurz', antworten: sechs });
+		expect(umfangWechseln(kurz(sechs), 'voll')).toEqual({
+			umfang: 'voll',
+			antworten: [1, 2, 3, 0]
+		});
+		expect(umfangWechseln(entwurf(mit({ antworten: sechs })), 'kurz').antworten).toHaveLength(4);
+	});
+
+	it('lässt laufende Entwürfe ohne Angabe bei zwölf Fragen', () => {
+		expect(einladung(mit({ antworten: Array(9).fill(0) })).text).toBe(
+			'Du warst bei Frage 10 von 12.'
+		);
+		expect(ergebnis(entwurf(mit({ antworten: Array(9).fill(0) })))).toBeNull();
 	});
 });
 

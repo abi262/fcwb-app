@@ -150,6 +150,12 @@ h2 {
 	letter-spacing: -0.01em;
 }
 
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
 h1 {
 	font-size: 2.2rem;
 }
@@ -204,6 +210,43 @@ a {
 .karte-akzent {
 	background: var(--karte-akzent);
 	border-color: #2262ad;
+}
+
+/* Paket 22: one feedback for all cards that are links, on every tab (edge on hover, press on tap) */
+a.karte {
+	transition:
+		border-color var(--dauer-kurz) ease,
+		transform var(--dauer-kurz) ease;
+}
+@media (hover: hover) {
+	a.karte:hover {
+		border-color: var(--kante);
+	}
+}
+
+/* Paket 22: short, uniform motion. Cards settle by a few pixels when a page opens and bars fill once.
+   Only transform is animated: text keeps its full contrast and can be read and tapped at once. */
+@media (prefers-reduced-motion: no-preference) {
+	.app:not(.ohne-bewegung) a.karte:active {
+		transform: scale(0.985);
+	}
+	.app:not(.ohne-bewegung) .inhalt > .karte {
+		animation: ankommen 0.28s ease-out;
+	}
+	.app:not(.ohne-bewegung) .balken i {
+		transform-origin: left;
+		animation: fuellen 0.6s ease-out;
+	}
+}
+@keyframes ankommen {
+	from {
+		transform: translateY(8px);
+	}
+}
+@keyframes fuellen {
+	from {
+		transform: scaleX(0);
+	}
 }
 
 .label-klein {

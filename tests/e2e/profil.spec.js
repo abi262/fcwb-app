@@ -14,7 +14,7 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await context.clearCookies();
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
-	await expect(page.getByRole('heading', { level: 1, name: 'Wer bist du?' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /Dein Aufstieg/ })).toBeVisible();
 	await gemeinsameSpieler(page);
 	// Finding R1-2: both pages say what comes next
 	await expect(

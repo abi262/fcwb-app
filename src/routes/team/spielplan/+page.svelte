@@ -23,7 +23,7 @@
 		<h2 id="woche-titel">Wo stehen wir?</h2>
 		<p class="ohne-abstand">
 			{#if data.aktuelleWoche}
-				Heute ist <strong>Trainingswoche {data.aktuelleWoche}</strong> der Rückrunde.
+				Heute ist <strong>Saisonwoche {data.aktuelleWoche}</strong> der Rückrunde.
 			{:else}
 				Die Rückrunde hat noch nicht begonnen. Erstes Teamtraining am
 				{wochentagVon(data.trainingsstart)}, {datumKurz(data.trainingsstart)}.

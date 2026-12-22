@@ -49,6 +49,9 @@
 			Die Reise zeigt, wo die Saison steht, nicht deine Leistung. Eine Etappe öffnet sich, wenn die
 			Woche da ist und {data.trainer} den Schwerpunkt freigegeben hat. Spätere Wochen sind eine Vorschau.
 		</p>
+		<p class="leise ohne-abstand">
+			Dein persönlicher Trainingsplan zählt eigene Wochen. Darum können die Zahlen verschieden sein.
+		</p>
 	</section>
 
 	<div

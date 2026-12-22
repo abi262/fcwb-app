@@ -19,6 +19,12 @@
 			: []),
 		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie', icon: 'verlauf' },
 		{ href: '/mehr', titel: 'Einstellungen', text: 'Bewegung und weitere Seiten', icon: 'info' },
+		{
+			href: '/hilfe',
+			titel: 'Wo finde ich was?',
+			text: 'Alle Bereiche auf einen Blick',
+			icon: 'karte'
+		},
 		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
 	]);
 	const ANSICHTEN = [
@@ -196,11 +202,11 @@
 
 		{#if a.erwachen !== 'fertig'}
 			<section class="kasten einladung">
-				<p class="tag">Freiwillig · ca. 3–5 Minuten</p>
+				<p class="tag">Freiwillig · 9 oder 12 Fragen</p>
 				<h2>Dein Erwachen</h2>
 				<p>
-					Zwölf Entscheidungen zeigen deinen Spielertyp, deine Aura und deinen Titel. Ohne Test
-					fehlt dir nichts: Punkte und Training bleiben gleich.
+					Neun Entscheidungen zeigen deinen Spielertyp, deine Aura und deinen Titel. Ohne Test fehlt
+					dir nichts: Punkte und Training bleiben gleich.
 				</p>
 				<a class="btn btn-primaer" href="/erwachen">
 					{a.erwachen === 'offen' ? 'Erwachen starten' : 'Erwachen fortsetzen'}

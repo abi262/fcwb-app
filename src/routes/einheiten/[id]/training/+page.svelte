@@ -1,6 +1,8 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import { onDestroy } from 'svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
@@ -135,6 +137,12 @@
 			Schritt {schritt + 1} von {anzahlSchritte} · Richtwert {zeitText(richtSek)}
 		</h2>
 		<p class="schritt-text" aria-live="polite">{einheit.schritte[schritt]}</p>
+		{#if einheit.uebungId === HUEFTHEBEN.uebung && einheit.schritte[schritt].includes('Hüftheben auf dem Rücken')}
+			<details class="bilder">
+				<summary>Bewegung in 3 Bildern</summary>
+				<Hueftheben />
+			</details>
+		{/if}
 		<div class="schritt-knoepfe">
 			<button
 				type="button"
@@ -205,6 +213,14 @@
 </main>
 
 <style>
+	.bilder summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
+	}
 	.kurz-link {
 		display: inline-flex;
 		align-items: center;

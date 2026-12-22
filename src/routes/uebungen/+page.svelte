@@ -1,5 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 
 	let { data } = $props();
 </script>
@@ -22,6 +24,7 @@
 				<h2>{u.titel}</h2>
 				<!-- Text is always there, also when a video is shown -->
 				<p class="ohne-abstand">{u.kurztext}</p>
+				{#if u.id === HUEFTHEBEN.clip}<Hueftheben />{/if}
 				{#if u.video}
 					<!-- Clips have no speech or sound (muted); the text above describes the movement -->
 					<video
