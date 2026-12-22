@@ -53,7 +53,7 @@ hat die Wünsche in ausführliche Bildanweisungen übersetzt. Richtung und Auswa
 **Inspiration:** Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI mit Kristall, Flamme,
 geometrischen Formen und Eisblau. Die festgehaltenen Eingaben verlangen einen Stil, keine bestimmte Figur aus der Serie.
 
-**Persönliche Begründung [PL]** (Entwurf, 🔲 _wartet auf meine Bestätigung_):
+**Persönliche Begründung [PL]** (von der Projektleitung am 22.12.2026 bestätigt):
 
 > «Ich habe mich für Variante D entschieden, weil der direkte Blick, das selbstbewusste Grinsen und die dynamische
 > Körperhaltung für mich den Ehrgeiz und die Motivation eines Fussballspielers besonders gut verkörpern. Während

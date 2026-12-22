@@ -19,7 +19,7 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅     | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
 | Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅     | [KI-Logbuch](ki-einsatz.md)                                                                         |
 | Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅     | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
-| Persönliche Begründung für Variante D bestätigen                            | 🔲     | ich ([Entwurf](designentscheide-22.md#startbild-vier-varianten-und-auswahl))                        |
+| Persönliche Begründung für Variante D bestätigt                             | ✅     | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
 | Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲     | Trainer                                                                                             |
 | Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲     | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
 | Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |

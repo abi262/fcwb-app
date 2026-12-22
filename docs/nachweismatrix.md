@@ -51,7 +51,7 @@
 | Wirkung der Änderungen        | Technisch geprüft ([Prüfbericht 22](testbericht-ardor-xi-22.md))                                                                                               | Noch keine Nachprüfung mit Menschen                                                 | PL: drei Fragen mit 2–3 Personen                      |
 | Ausgewogene Kurzfassung       | [charaktere.test.js](../src/lib/charaktere.test.js), `scripts/charakter-verteilung.js kurz`                                                                    | Rechnung mit gleich häufigen Antworten                                              | –                                                     |
 | Übung in Bildern              | [paket22.spec.js](../tests/e2e/paket22.spec.js)                                                                                                                | Haltung fachlich nicht geprüft                                                      | Trainer prüft die drei Zeichnungen                    |
-| Herkunft des Startbilds       | Eingaben im [KI-Logbuch](ki-einsatz.md), vier Varianten und Auswahl in den [Designentscheiden 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl) | Fiktive Figuren durch PL bestätigt, nicht technisch geprüft; Wirkung nicht getestet | PL: persönliche Begründung bestätigen                 |
+| Herkunft des Startbilds       | Eingaben im [KI-Logbuch](ki-einsatz.md), vier Varianten und Auswahl in den [Designentscheiden 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl) | Fiktive Figuren durch PL bestätigt, nicht technisch geprüft; Wirkung nicht getestet | PL: Wirkung in der Nachprüfung offen erfragen         |
 
 ## Fragen an mich (nur ich kann sie beantworten)
 
