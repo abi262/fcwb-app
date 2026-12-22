@@ -88,7 +88,7 @@ zeigt die Seite vor der Abgabe; nach der Abgabe erschien damals nur «Quiz gespe
 **Ursache eingegrenzt:** Kein Fehler im Code. Das Netlify-Bundle wurde ohne Codes gebaut und danach lokal mit
 zufälligen Wegwerfcodes gestartet. Es liest beide Variablen erst zur Laufzeit. Die Meldung erscheint nur, wenn der Code
 fehlt oder kürzer als 8 Zeichen ist. Die Kontrolle in Netlify zeigte: Beide Variablen waren **nicht angelegt**. Sie sind
-seit 22.12.2026, 12:28 Uhr, als geheime Werte nur für Deploy Previews gesetzt. Wirksam werden sie mit dem nächsten Build.
+seit 22.12.2026, 12:28 Uhr, als geheime Werte nur für Deploy Previews gesetzt. Wirksam sind sie seit dem Build von `adf7ffd` (13:10 Uhr).
 
 | Prüfung (lokal, Netlify-Bundle, `fcwbDB_test`)                      | Ergebnis                                              |
 | ------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -107,7 +107,17 @@ Spielbericht nach Bestätigung und die Trainerstimme (pro Spiel genau einmal, Ge
 kein neuer Volllauf.
 
 **Grenze:** Abmelden löscht das Cookie auf dem Gerät. Eine vorher kopierte Sitzung bliebe bis zu 12 Stunden gültig; ein
-neuer Code beendet sie sofort. In der Vorschau selbst ist die Anmeldung noch **nicht** geprüft.
+neuer Code beendet sie sofort. Diese Grenze gilt auch in der Vorschau.
+
+**Prüfung in der Vorschau #52** (22.12.2026, `adf7ffd`, automatisiert mit Chromium in Handygrösse, Codes nicht ausgegeben):
+
+- Trainer und Co-Trainer: falscher Code abgelehnt, anmelden, abmelden, erneut anmelden ✅. Beide Rollen richtig erkannt.
+- Übersicht, Team, Teamwochen, Aufstellung, Einsätze und Helfer, Live-Modus: für beide Rollen 200. Nur geöffnet, dort
+  nichts gespeichert. Spielbericht und Trainerstimme sind nur lokal geprüft.
+- Nach dem Abmelden und als Spieler ohne Code ist der Trainerbereich gesperrt ✅.
+- Zwei Personen mit eigener Demo: Training, Fortschritt und Zurücksetzen der einen ändern die andere nicht ✅.
+- Schönheitsfehler ohne Folgen: Nach der Anmeldung steht `/trainer?/anmelden` in der Adresszeile.
+- **Nicht geprüft:** echtes iPhone mit Safari.
 
 ## 5. Verträglichkeit mit den Testunterlagen (Paket 20)
 

@@ -9,29 +9,29 @@
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
 
-| Punkt                                                                                            | Status | Wo / wer                                                                                            |
-| ------------------------------------------------------------------------------------------------ | ------ | --------------------------------------------------------------------------------------------------- |
-| Paket 18 lokal umgesetzt und geprüft                                                             | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
-| Lokaler Commit Paket 18                                                                          | ✅     | `ff06e33`                                                                                           |
-| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                                              | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
-| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                                             | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
-| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft                            | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
-| Trainer-Code in Netlify setzen und neu bauen (nur Deploy Previews; am 22.12. noch nicht wirksam) | 🔲     | ich, nach [Anleitung](anleitung-trainerzugang.md)                                                   |
-| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)                         | ✅     | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
-| Anmeldung beider Rollen in der Vorschau geprüft                                                  | 🔲     | ich, nach Code und neuem Build                                                                      |
-| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt                      | ✅     | lokal im Paket-21-Ordner, nicht im Repository                                                       |
-| Fragebogen in Microsoft Forms anlegen und Link prüfen                                            | 🔲     | ich                                                                                                 |
-| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)                              | 🔲     | ich                                                                                                 |
-| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen                             | 🔲     | ich (README 6.1)                                                                                    |
-| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                                            | ✅     | `9972699`, mit eigener Freigabe                                                                     |
-| Merge und Deployment der Live-App                                                                | 🔲     | ich, nur nach eigener Freigabe                                                                      |
-| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)                                  | 🔲     | ich                                                                                                 |
-| Folgetest mit Spielern durchführen und auswerten                                                 | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
-| Persönliche Felder im KI-Logbuch, Reflexion 6.3                                                  | 🔲     | ich                                                                                                 |
-| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen                          | 🔲     | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
-| Issues aus [Entwürfen](issues/paket-18.md) anlegen                                               | 🔲     | ich                                                                                                 |
-| Video (5–10 Min., selbst gesprochen, alle Workflows)                                             | 🔲     | ich                                                                                                 |
-| Finales ZIP aus dem abgegebenen Commit (`git archive`)                                           | 🔲     | nach dem letzten Test                                                                               |
+| Punkt                                                                       | Status | Wo / wer                                                                                            |
+| --------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
+| Paket 18 lokal umgesetzt und geprüft                                        | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
+| Lokaler Commit Paket 18                                                     | ✅     | `ff06e33`                                                                                           |
+| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
+| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
+| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅     | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
+| Anmeldung beider Rollen in der Vorschau geprüft                             | ✅     | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |
+| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt | ✅     | lokal im Paket-21-Ordner, nicht im Repository                                                       |
+| Fragebogen in Microsoft Forms anlegen und Link prüfen                       | 🔲     | ich                                                                                                 |
+| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)         | 🔲     | ich                                                                                                 |
+| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen        | 🔲     | ich (README 6.1)                                                                                    |
+| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                       | ✅     | `9972699`, mit eigener Freigabe                                                                     |
+| Merge und Deployment der Live-App                                           | 🔲     | ich, nur nach eigener Freigabe                                                                      |
+| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)             | 🔲     | ich                                                                                                 |
+| Folgetest mit Spielern durchführen und auswerten                            | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
+| Persönliche Felder im KI-Logbuch, Reflexion 6.3                             | 🔲     | ich                                                                                                 |
+| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen     | 🔲     | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
+| Issues aus [Entwürfen](issues/paket-18.md) anlegen                          | 🔲     | ich                                                                                                 |
+| Video (5–10 Min., selbst gesprochen, alle Workflows)                        | 🔲     | ich                                                                                                 |
+| Finales ZIP aus dem abgegebenen Commit (`git archive`)                      | 🔲     | nach dem letzten Test                                                                               |
 
 ## Offene Punkte (Stand 08.12.2026, historisch)
 
