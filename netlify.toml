@@ -1,4 +1,5 @@
-# Netlify build settings (the MongoDB connection string DB_URI is set in the Netlify UI, never here)
+# Netlify build settings (secrets are set in the Netlify UI, never here: DB_URI, and for deploy previews only
+# TRAINER_CODE and CO_TRAINER_CODE, see docs/anleitung-trainerzugang.md)
 [build]
   command = "npm run build"
   publish = "build"

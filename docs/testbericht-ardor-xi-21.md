@@ -87,7 +87,8 @@ zeigt die Seite vor der Abgabe; nach der Abgabe erschien damals nur «Quiz gespe
 
 **Ursache eingegrenzt:** Kein Fehler im Code. Das Netlify-Bundle wurde ohne Codes gebaut und danach lokal mit
 zufälligen Wegwerfcodes gestartet. Es liest beide Variablen erst zur Laufzeit. Die Meldung erscheint nur, wenn der Code
-fehlt oder kürzer als 8 Zeichen ist. Offen ist also die Einstellung in Netlify oder ein neuer Build danach.
+fehlt oder kürzer als 8 Zeichen ist. Die Kontrolle in Netlify zeigte: Beide Variablen waren **nicht angelegt**. Sie sind
+seit 22.12.2026, 12:28 Uhr, als geheime Werte nur für Deploy Previews gesetzt. Wirksam werden sie mit dem nächsten Build.
 
 | Prüfung (lokal, Netlify-Bundle, `fcwbDB_test`)                      | Ergebnis                                              |
 | ------------------------------------------------------------------- | ----------------------------------------------------- |
