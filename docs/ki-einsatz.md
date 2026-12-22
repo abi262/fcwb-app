@@ -700,6 +700,13 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Konsequenz:** Nachtest mit Spielern und Trainer; der Trainer prüft die Übungstexte.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+## Sicherheitsprüfung Paket 23 (22.12.2026, lokal)
+
+- **[KI] Aufgabe:** Auf Wunsch der Projektleitung verschiedene Testarten und eine defensive Sicherheitsprüfung der eigenen App auf localhost mit Beispieldaten.
+- **[TEST] Befund:** Vier Schwachstellen gefunden (kodierte Adresse umging den Trainer-Schutz; fehlende Schutz-Header; keine Login-Bremse; Open-Redirect über Steuerzeichen) und am selben Tag lokal behoben. Danach 57 Prüfungen ohne Befund. Beleg: [Prüfbericht 23](testbericht-ardor-xi-23.md), Abschnitt 3.
+- **Datenempfänger und Freigabe:** keine; nur localhost, nichts gepusht. Der kodierte Zugang betrifft dem Code nach auch die Online-Version; ein Fix dort wartet auf die Push-Freigabe.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

@@ -49,8 +49,34 @@ WebKit, weil die Tabulatortaste dort Links standardmässig überspringt; in Chro
 | Export              | PNG der Spielerkarte mit Emblem                                                                                    | E2E                      |
 | Leistung            | Neue Bilder: Trikots 21 bis 127 KB, Coach 159 KB, Köpfe 226 KB, Saisonkarte 322 KB. Kein neuer Lighthouse-Lauf     | gemessen                 |
 | Usability           | Nicht geprüft                                                                                                      | Nachtest mit Menschen 🔲 |
+| Sicherheit          | 57 defensive Prüfungen lokal (siehe Abschnitt 3)                                                                   | Skript, nur localhost    |
 
-## 3. Bildvergleich mit den Vorlagen
+## 3. Sicherheitsprüfung (defensiv, lokal)
+
+Nur gegen die eigene App auf `localhost` mit Beispieldaten und einer Wegwerf-Datenbank. Kein Trainer-Zugang in eigenen
+Skripten; echte Codes und fremde Dienste waren nie betroffen.
+
+**Beim ersten Lauf gefunden und am selben Tag behoben:**
+
+| Befund                                                                                                          | Schwere       | Behebung                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `/%74rainer` (kodiert für `/trainer`) umging die Anmeldeprüfung und lieferte Trainerseiten und -daten ohne Code | hoch          | Prüfung nutzt jetzt den dekodierten Pfad **und** die erkannte Route ([`hooks.server.js`](../src/hooks.server.js))                   |
+| Keine Schutz-Header (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, HSTS)                       | mittel        | In der gebauten Version auf jeder Antwort gesetzt; CSP im Dev-Modus aus, weil der Vite-Server sie bräche                            |
+| Keine Bremse bei falschen Trainer-Codes                                                                         | gering–mittel | Bremse nach zehn Fehlversuchen je Adresse in fünf Minuten ([`drossel.js`](../src/lib/server/drossel.js)); best effort, da serverlos |
+| `sicheresZiel` liess Steuerzeichen durch (möglicher Open-Redirect)                                              | gering        | Pfade mit Steuerzeichen werden abgewiesen ([`rolle.js`](../src/lib/server/rolle.js))                                                |
+
+Nach der Behebung: **57 Prüfungen, 0 Befunde.** Regressionstests dazu in [`rolle.spec.js`](../tests/e2e/rolle.spec.js)
+und [`drossel.test.js`](../src/lib/server/drossel.test.js).
+
+**Sauber bestanden (Auswahl):** NoSQL-Einschleusung wirkungslos, XSS (gespeichert und in der Adresse) maskiert,
+Pfad-Tricks und `.env` blockiert, Cookies HttpOnly und SameSite, gefälschte Sitzungen und fremde Herkunft (CSRF)
+abgelehnt, überlange Anfragen abgewiesen, Fehlerseiten verraten keine Interna.
+
+**Offen:** `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV/OIDC); hier nicht ausnutzbar (fester
+Adress-String), Fix nur per grossem Versionssprung. Die CSP erlaubt noch Inline-Skripte (SvelteKit-Start). Beides in
+[`offene-fragen.md`](offene-fragen.md), Fragen 71–72.
+
+## 4. Bildvergleich mit den Vorlagen
 
 Die Bilder zeigen die **öffentliche Fassung** mit Beispielspielern bei 390 px. Verglichen von Auge durch die KI.
 
@@ -74,7 +100,7 @@ Die Bilder zeigen die **öffentliche Fassung** mit Beispielspielern bei 390 px. 
 
 ![Alle acht Trikots in der öffentlichen Fassung](screenshots/ardor-xi-23/08b-trikots-alle.png)
 
-## 4. Grenzen
+## 5. Grenzen
 
 - Keine Prüfung mit Menschen, kein echtes iPhone oder Android-Gerät, kein neuer Lighthouse-Lauf.
 - Übungstexte und Zeichnungen hat noch kein Trainer geprüft.

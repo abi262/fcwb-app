@@ -89,8 +89,13 @@ export function trainerAus(rolle) {
 	return rolle ? { rolle, name: ROLLEN[rolle] } : null;
 }
 
-/** Only relative paths inside the app are allowed as the target after the login (no open redirect) */
+/** Only relative paths inside the app are allowed as the target after the login (no open redirect).
+ *  A control character such as a tab is refused too: a browser can read "/\t/host" as a foreign host. */
 export function sicheresZiel(ziel) {
 	const text = String(ziel ?? '');
-	return text.startsWith('/') && !text.startsWith('//') && !text.includes('\\') ? text : '/trainer';
+	// eslint-disable-next-line no-control-regex -- control characters are exactly what must be rejected here
+	if (!text.startsWith('/') || text.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(text)) {
+		return '/trainer';
+	}
+	return text;
 }

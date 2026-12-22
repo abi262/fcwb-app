@@ -60,6 +60,9 @@ describe('Trainer-Code (ARDOR XI, A2)', () => {
 		expect(sicheresZiel('//example.org')).toBe('/trainer');
 		expect(sicheresZiel('/\\example.org')).toBe('/trainer');
 		expect(sicheresZiel(null)).toBe('/trainer');
+		// a control character is refused: a browser can read "/\t/host" as a foreign host (security review)
+		expect(sicheresZiel('/\t/example.org')).toBe('/trainer');
+		expect(sicheresZiel('/\nexample.org')).toBe('/trainer');
 	});
 });
 

@@ -324,3 +324,12 @@ entschieden.
 70. **Nutzungsrechte der KI-Bilder (Paket 23).**
     - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
     - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
+71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).**
+    - Kontext: `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV- und OIDC-Umleitung). Hier
+      nicht ausnutzbar, weil die Verbindung ein fester Adress-String ohne SRV und OIDC ist. Der Fix ist ein grosser
+      Versionssprung auf 8.0 (neue Abhängigkeit, mögliche Anpassungen).
+    - Vorschlag: Vor der Abgabe prüfen, ob der Sprung auf 8.0 ohne Aufwand geht; sonst das Restrisiko dokumentieren.
+72. **Content-Security-Policy ohne «unsafe-inline» (Paket 23, Sicherheit).**
+    - Kontext: Die gesetzte CSP erlaubt noch Inline-Skripte, weil SvelteKit sein Start-Skript inline einfügt. Mit
+      «nonce» liesse sich das schliessen.
+    - Vorschlag: Nach der Abgabe prüfen, ob sich die CSP auf nonce umstellen lässt, ohne die App zu brechen.

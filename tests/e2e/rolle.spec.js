@@ -55,6 +55,42 @@ test('ein gefälschtes Trainer-Cookie öffnet nichts', async ({
 	await expect(page).toHaveURL(/\/trainer\/anmelden/);
 });
 
+test('eine kodierte Adresse umgeht den Trainer-Schutz nicht (security review)', async ({
+	page,
+	baseURL,
+	ohneTrainer
+}) => {
+	await ohneTrainer();
+	// "%74rainer" is "/trainer": without the fix the page was served without a code
+	await page.goto('/%74rainer');
+	await expect(page).toHaveURL(/\/trainer\/anmelden/);
+	// the data request must not leak trainer data: SvelteKit answers 200 with a redirect-to-login instruction
+	const daten = await page.request.get('/%74rainer/team/__data.json', { maxRedirects: 0 });
+	const text = await daten.text();
+	expect(text).toContain('/trainer/anmelden');
+	expect(text).not.toContain('aufgebot');
+	const aktion = await page.request.post('/%74rainer?/teamziel', {
+		headers: { origin: baseURL },
+		form: { text: 'x' },
+		maxRedirects: 0
+	});
+	expect(aktion.status()).toBe(403);
+});
+
+test('jede Antwort trägt die Schutz-Header (security review)', async ({ page }) => {
+	const antwort = await page.request.get('/wer-bist-du');
+	const h = antwort.headers();
+	expect(h['x-content-type-options']).toBe('nosniff');
+	expect(h['x-frame-options']).toBe('DENY');
+	expect(h['content-security-policy']).toContain("default-src 'self'");
+	expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+	expect(h['referrer-policy']).toBeTruthy();
+});
+
+// The brute-force brake itself is covered by unit tests (src/lib/server/drossel.test.js) and the local
+// security script; an E2E test would trip the shared in-memory brake for the one test address (127.0.0.1)
+// and could then block later form logins in the same run.
+
 test('Abmelden beendet die Trainer-Sitzung', async ({ page }) => {
 	await page.goto('/trainer/anmelden');
 	await expect(page.getByRole('heading', { name: 'Du bist als Trainer angemeldet' })).toBeVisible();
