@@ -236,7 +236,8 @@ test('Erinnerung wird nur vorbereitet und markiert, nichts wird verschickt', asy
 			version: 1
 		})
 	);
-	await page.goto(`/trainer/team?spiel=${SPIEL.id}`);
+	// Paket 23: the link of the overview opens this section
+	await page.goto(`/trainer/team?spiel=${SPIEL.id}#erinnerung-titel`);
 	const bereich = page.getByRole('region', { name: 'Erinnerung vorbereiten' });
 	await expect(bereich).toContainText('Die App verschickt nichts.');
 	await expect(bereich.getByLabel('Text zum Kopieren')).toHaveValue(

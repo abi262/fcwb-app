@@ -107,6 +107,7 @@ export function erinnerungsText(termin, namen) {
 // Helper slots and other assignments (B4)
 
 export const EINSATZ_ARTEN = {
+	aemtli: 'Trainingsämtli',
 	helfer: 'Helfereinsatz',
 	anlass: 'Vereinsanlass',
 	testspiel: 'Testspiel',
@@ -114,6 +115,15 @@ export const EINSATZ_ARTEN = {
 	fahrt: 'Fahrgemeinschaft',
 	auftrag: 'Einzelauftrag'
 };
+
+/** Paket 23: suggestions for the title of a duty (free text stays possible) */
+export const AEMTLI_VORSCHLAEGE = [
+	'Bälle vorbereiten',
+	'Material transportieren',
+	'Hütchen aufstellen',
+	'Leibchen einsammeln',
+	'Garderobe kontrollieren'
+];
 
 const ZEIT = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
@@ -173,9 +183,25 @@ export function tageBis(datum, heuteIso) {
 	return n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
 }
 
-/** Confirmed sign-ups only count (a withdrawn one is removed) */
+// Paket 23: requests of the trainer. An open request RESERVES a place but is no confirmation; a declined
+// one frees the place at once. No reason is asked or stored.
+export const ANFRAGE = { OFFEN: 'offen', ABGELEHNT: 'abgelehnt' };
+export const offeneAnfragen = (einsatz) =>
+	(einsatz?.anfragen ?? []).filter((a) => a.status === ANFRAGE.OFFEN);
+
+/** Places nobody holds: neither confirmed nor reserved by an open request */
 export function freiePlaetze(einsatz) {
-	return Math.max(0, (einsatz?.plaetze ?? 0) - (einsatz?.zusagen?.length ?? 0));
+	return Math.max(
+		0,
+		(einsatz?.plaetze ?? 0) - (einsatz?.zusagen?.length ?? 0) - offeneAnfragen(einsatz).length
+	);
+}
+
+/** State of an assignment for one player: 'zugesagt' | 'angefragt' | 'abgelehnt' | null */
+export function eigenerStand(einsatz, spielerId) {
+	if (einsatz?.zusagen?.some((z) => z.spielerId === spielerId)) return 'zugesagt';
+	const a = einsatz?.anfragen?.find((x) => x.spielerId === spielerId);
+	return a ? (a.status === ANFRAGE.OFFEN ? 'angefragt' : 'abgelehnt') : null;
 }
 
 /** Do two time ranges { datum, von, bis } overlap? Touching ends (11:00–11:00) do not. */
@@ -203,13 +229,21 @@ export function spielZeitraum(spiel) {
 }
 
 /** Conflicts of a player with an assignment: other assignments he signed up for and games he is called up
- *  for, at an overlapping time. spiele: [{ terminId, gegner, datum, zeit, aufgebot }].
+ *  for, at an overlapping time. mitAnfragen: open requests block too (when the trainer asks a player; a
+ *  player may still decide between two requests himself). spiele: [{ terminId, gegner, datum, zeit, aufgebot }].
  *  returns: [{ art: 'einsatz' | 'spiel', id, text }] */
-export function konflikteFuer(spielerId, einsatz, einsaetze = [], spiele = []) {
+export function konflikteFuer(
+	spielerId,
+	einsatz,
+	einsaetze = [],
+	spiele = [],
+	{ mitAnfragen = false } = {}
+) {
 	const liste = [];
 	for (const e of einsaetze) {
 		if (String(e._id) === String(einsatz._id)) continue;
-		if (!e.zusagen?.some((z) => z.spielerId === spielerId)) continue;
+		const stand = eigenerStand(e, spielerId);
+		if (stand !== 'zugesagt' && !(mitAnfragen && stand === 'angefragt')) continue;
 		if (ueberschneidung(einsatz, e))
 			liste.push({ art: 'einsatz', id: String(e._id), text: `${e.titel} (${e.von}–${e.bis})` });
 	}

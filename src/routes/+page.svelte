@@ -64,6 +64,11 @@
 	{:else}
 		<TagesKarte lage={data.lage} trainer={data.team.trainer} />
 	{/if}
+	{#each data.anfragen as a (a._id)}
+		<a class="karte-hinweis" href="/team#einsatz-titel">
+			{data.team.trainer} fragt dich an: <strong>{a.titel}</strong> · {a.wann}
+		</a>
+	{/each}
 	{#if data.einfuehrung}
 		<a class="karte-hinweis" href="/einfuehrung">
 			Einführung fortsetzen (Schritt {data.einfuehrung.nr} von {data.einfuehrung.anzahl})

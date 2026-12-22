@@ -8,9 +8,9 @@ import { SPIELE, datumKurz } from '#lib/spielplan.js';
 import { spotsVon } from '#lib/aufstellung.js';
 import {
 	ANTWORTEN,
-	EREIGNIS_ARTEN,
 	TRAINER_GEWICHT,
 	TRAINERTEAM,
+	berichtEingabe,
 	berichtNachKorrektur,
 	pruefeAnkuendigung,
 	pruefeAufstellung,
@@ -82,7 +82,9 @@ export async function load({ url, cookies, locals }) {
 		entwurf: aufstellung?.entwurf ?? null,
 		veroeffentlichtAm: aufstellung?.veroeffentlicht?.am ?? null,
 		bericht: berichte.find((b) => b.terminId === spielId) ?? null,
-		arten: EREIGNIS_ARTEN,
+		// starting eleven of the published line-up as a suggestion for the report
+		vorschlagElf: Object.values(aufstellung?.veroeffentlicht?.spots ?? {}),
+		vorbei: termin.datum <= datumInZuerich(),
 		trainerGestimmt,
 		// Paket 16 (B3): open replies with the prepared reminder (copy text, nothing is sent)
 		erinnerung: {
@@ -101,8 +103,21 @@ export async function load({ url, cookies, locals }) {
 	};
 }
 
+// the section that stays open after saving (Paket 23: the page is split into sections)
+const TEIL = {
+	aufgebot: 'aufgebot',
+	zeit: 'zeit',
+	ankuendigung: 'ankuendigung',
+	veroeffentlicht: 'aufstellung',
+	entwurf: 'aufstellung',
+	erinnert: 'erinnern',
+	stimme: 'trainerstimme'
+};
 const zurueck = (spielId, meldung) =>
-	redirect(303, `/trainer/team?spiel=${spielId}&meldung=${meldung}`);
+	redirect(
+		303,
+		`/trainer/team?spiel=${spielId}&meldung=${meldung}&teil=${TEIL[meldung] ?? 'bericht'}`
+	);
 
 async function spielAusFormular(daten) {
 	const spielId = String(daten.get('spiel') ?? '');
@@ -187,9 +202,18 @@ export const actions = {
 		const daten = await request.formData();
 		const termin = await spielAusFormular(daten);
 		if (!termin) return fail(404, { fehler: 'Unbekanntes Spiel.' });
-		const ids = ((await db.getSpielerListe()) ?? []).map((s) => s._id);
-		const { gueltig, bericht, fehler } = pruefeSpielbericht(daten, ids);
-		if (!gueltig) return fail(400, { fehler });
+		const liste = (await db.getSpielerListe()) ?? [];
+		const namen = Object.fromEntries(liste.map((s) => [s._id, s.name]));
+		const { gueltig, bericht, fehler } = pruefeSpielbericht(daten, Object.keys(namen), {
+			name: (id) => namen[id] ?? 'Ein Spieler'
+		});
+		if (!gueltig) {
+			return fail(400, {
+				fehler,
+				berichtEingabe: berichtEingabe(daten),
+				berichtRev: revAus(daten)
+			});
+		}
 		const alt = ((await db.getSpielberichte()) ?? []).find((b) => b.terminId === termin.terminId);
 		const neu = berichtNachKorrektur(alt, bericht);
 		const ergebnis = await db.speichereSpielberichtMitVersion(

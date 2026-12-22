@@ -1,6 +1,9 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import { page } from '$app/state';
+	import Klappe from '#lib/components/Klappe.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import SpielberichtFormular from '#lib/components/SpielberichtFormular.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
 
@@ -13,8 +16,27 @@
 	let entwurfRev = $derived(form?.aufstellungRev ?? data.entwurf?.rev ?? 0);
 	let bericht = $derived(form?.berichtEingabe ?? data.bericht);
 	let berichtRev = $derived(form?.berichtRev ?? data.bericht?.rev ?? 0);
-	const minutenVon = (id) => bericht?.minuten?.[id] ?? '';
-	const ereignis = (art) => bericht?.ereignisse?.filter((e) => e.art === art) ?? [];
+	let berichtStatus = $derived(
+		!data.bericht ? 'noch keiner' : data.bericht.bestaetigt ? 'geprüft' : 'Entwurf'
+	);
+	// only the called-up players (plus anybody already in the report); without a call-up everybody
+	let berichtSpieler = $derived.by(() => {
+		if (!t.aufgebot.length) return data.spieler;
+		const drin = JSON.stringify(bericht ?? {});
+		return data.spieler.filter((s) => t.aufgebot.includes(s.id) || drin.includes(s.id));
+	});
+	let offeneAntworten = $derived(data.zusammenfassung.offen + data.zusammenfassung.erneut);
+
+	// Paket 23: which section is open. After an action the one just used, otherwise the next step:
+	// no call-up → call-up, game over → report, else the replies.
+	let gewaehlt = $derived(
+		page.url.search.match(/^\?\/(\w+)/)?.[1] ?? page.url.searchParams.get('teil')
+	);
+	let naechster = $derived(
+		!t.aufgebot.length ? 'aufgebot' : data.vorbei && !data.bericht?.bestaetigt ? 'bericht' : 'rueck'
+	);
+	const offen = (teil) =>
+		(gewaehlt === 'bestaetigen' ? 'bericht' : (gewaehlt ?? naechster)) === teil;
 	let kopiert = $state(false);
 	async function kopieren() {
 		try {
@@ -55,8 +77,14 @@
 		<button class="btn btn-sekundaer">Spiel wählen</button>
 	</form>
 
-	<section class="karte formular" aria-labelledby="aufgebot-titel">
-		<h2 id="aufgebot-titel">Aufgebot · {t.gegner}, {datumKurz(t.datum)}, {t.zeit} Uhr</h2>
+	<Klappe
+		id="aufgebot-titel"
+		titel="Aufgebot"
+		status={`${t.aufgebot.length} aufgeboten`}
+		wichtig={!t.aufgebot.length}
+		offen={offen('aufgebot')}
+	>
+		<p class="ohne-abstand"><strong>{t.gegner}, {datumKurz(t.datum)}, {t.zeit} Uhr</strong></p>
 		<p class="leise ohne-abstand">
 			Nur aufgebotene Spieler können für das Spiel antworten. Das Teamtraining gilt automatisch für
 			alle.
@@ -84,10 +112,15 @@
 				Weiter zur Aufstellung
 			</a>
 		{/if}
-	</section>
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="rueck-titel">
-		<h2 id="rueck-titel">Rückmeldungen (nur für Trainer)</h2>
+	<Klappe
+		id="rueck-titel"
+		titel="Rückmeldungen"
+		status={offeneAntworten ? `${offeneAntworten} offen` : ''}
+		wichtig={offeneAntworten > 0}
+		offen={offen('rueck')}
+	>
 		{#if data.balken}
 			<p class="ohne-abstand">
 				Zugesagt <strong>{data.balken.zugesagt}</strong> · Unsicher
@@ -111,11 +144,16 @@
 		<p class="ohne-abstand">
 			Offen oder neu zu bestätigen: {data.zusammenfassung.offen + data.zusammenfassung.erneut}
 		</p>
-	</section>
+	</Klappe>
 
 	<!-- Paket 16 (B3): reminder only prepared, never sent by the app -->
-	<section class="karte formular" aria-labelledby="erinnerung-titel">
-		<h2 id="erinnerung-titel">Erinnerung vorbereiten</h2>
+	<Klappe
+		id="erinnerung-titel"
+		titel="Erinnerung vorbereiten"
+		status=""
+		wichtig={false}
+		offen={offen('erinnern')}
+	>
 		<p class="leise ohne-abstand">
 			Die App verschickt nichts. Kopiere den Text in den Team-Chat (oder SpielerPlus) und markiere,
 			wen du erinnert hast. Wer schon geantwortet hat, ist nicht dabei.
@@ -146,10 +184,15 @@
 				<button class="btn btn-primaer">Als erinnert markieren</button>
 			</form>
 		{/if}
-	</section>
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="zeit-titel">
-		<h2 id="zeit-titel">Kurzfristige Änderung</h2>
+	<Klappe
+		id="zeit-titel"
+		titel="Kurzfristige Änderung"
+		status=""
+		wichtig={false}
+		offen={offen('zeit')}
+	>
 		<form method="POST" action="?/zeit" class="formular" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
 			<label for="neue-zeit">Neue Anpfiffzeit</label>
@@ -158,10 +201,15 @@
 			<input id="zeit-grund" name="grund" maxlength="120" required />
 			<button class="btn btn-sekundaer">Zeit ändern</button>
 		</form>
-	</section>
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="aufst-titel">
-		<h2 id="aufst-titel">Aufstellung {data.formation}</h2>
+	<Klappe
+		id="aufst-titel"
+		titel="Aufstellung {data.formation}"
+		status={data.veroeffentlichtAm ? 'veröffentlicht' : 'Entwurf'}
+		wichtig={false}
+		offen={offen('aufstellung')}
+	>
 		{#if aufgeboten.length === 0}
 			<p class="leise ohne-abstand">Zuerst Spieler aufbieten.</p>
 		{:else}
@@ -213,10 +261,15 @@
 				{/if}
 			</form>
 		{/if}
-	</section>
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="ank-titel">
-		<h2 id="ank-titel">Ankündigung an das Team</h2>
+	<Klappe
+		id="ank-titel"
+		titel="Ankündigung an das Team"
+		status=""
+		wichtig={false}
+		offen={offen('ankuendigung')}
+	>
 		<form method="POST" action="?/ankuendigung" class="formular" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
 			<label for="ank-text">Text</label>
@@ -229,13 +282,17 @@
 			{/each}
 			<button class="btn btn-sekundaer">Veröffentlichen</button>
 		</form>
-	</section>
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="bericht-titel">
-		<h2 id="bericht-titel">Spielbericht</h2>
+	<Klappe
+		id="bericht-titel"
+		titel="Spielbericht"
+		status={berichtStatus}
+		wichtig={Boolean(data.bericht && !data.bericht.bestaetigt)}
+		offen={offen('bericht')}
+	>
 		<p class="leise ohne-abstand">
-			Nur ein bestätigter Bericht zählt in der Statistik. Mehrfachnennung: denselben Spieler in
-			mehreren Feldern wählen.
+			Nur ein bestätigter Bericht zählt in der Statistik. Die Einsatzminuten rechnet die App aus.
 		</p>
 		{#if data.bericht?.korrigiert}
 			<p class="warnung ohne-abstand" role="status">
@@ -249,72 +306,24 @@
 				<button class="btn btn-primaer">Bericht so bestätigen</button>
 			</form>
 		{/if}
-		<form method="POST" action="?/bericht" class="formular" {@attach sperreBeimSenden()}>
-			<input type="hidden" name="spiel" value={t.terminId} />
-			<input type="hidden" name="rev" value={berichtRev} />
-			<div class="resultat">
-				<label>
-					Tore FCWB <input
-						name="toreFuer"
-						type="number"
-						min="0"
-						max="30"
-						required
-						defaultValue={bericht?.toreFuer ?? ''}
-					/>
-				</label>
-				<label>
-					Gegentore <input
-						name="toreGegen"
-						type="number"
-						min="0"
-						max="30"
-						required
-						defaultValue={bericht?.toreGegen ?? ''}
-					/>
-				</label>
-			</div>
-			{#each Object.entries(data.arten) as [art, text] (art)}
-				<fieldset>
-					<legend>{text}</legend>
-					{#each [0, 1, 2] as i (i)}
-						<label class="sr-only" for="{art}-{i}">{text} {i + 1}</label>
-						<select id="{art}-{i}" name={art}>
-							<option value="">–</option>
-							{#each data.spieler as s (s.id)}
-								<option value={s.id} selected={ereignis(art)[i]?.spielerId === s.id}>
-									{s.name}
-								</option>
-							{/each}
-						</select>
-					{/each}
-				</fieldset>
-			{/each}
-			<fieldset>
-				<legend>Spielminuten</legend>
-				{#each data.spieler as s (s.id)}
-					<label class="minuten">
-						{s.name}
-						<input
-							name="minuten-{s.id}"
-							type="number"
-							min="0"
-							max="130"
-							defaultValue={minutenVon(s.id)}
-						/>
-					</label>
-				{/each}
-			</fieldset>
-			<label class="haken">
-				<input type="checkbox" name="bestaetigt" value="ja" checked={bericht?.bestaetigt} />
-				Bericht ist geprüft und bestätigt
-			</label>
-			<button class="btn btn-primaer">Spielbericht speichern</button>
-		</form>
-	</section>
+		{#key `${t.terminId}-${berichtRev}`}
+			<SpielberichtFormular
+				spielId={t.terminId}
+				rev={berichtRev}
+				{bericht}
+				spieler={berichtSpieler}
+				vorschlagElf={data.vorschlagElf}
+			/>
+		{/key}
+	</Klappe>
 
-	<section class="karte formular" aria-labelledby="stimme-titel">
-		<h2 id="stimme-titel">Trainerstimme Spieler des Spiels</h2>
+	<Klappe
+		id="stimme-titel"
+		titel="Trainerstimme Spieler des Spiels"
+		status={data.trainerGestimmt ? 'abgegeben' : ''}
+		wichtig={false}
+		offen={offen('trainerstimme')}
+	>
 		<form method="POST" action="?/trainerstimme" class="formular" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
 			{#if data.trainerGestimmt}
@@ -334,7 +343,7 @@
 				<button class="btn btn-sekundaer">Stimme abgeben</button>
 			{/if}
 		</form>
-	</section>
+	</Klappe>
 </main>
 
 <style>
@@ -345,10 +354,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-	}
-	h2 {
-		margin: 0;
-		font-size: 1.2rem;
 	}
 	fieldset {
 		display: flex;
@@ -386,17 +391,6 @@
 	}
 	.spot-zeile input {
 		grid-column: 2;
-	}
-	.resultat {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.5rem;
-	}
-	.resultat label,
-	.minuten {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
 	}
 	select,
 	input:not([type='checkbox']),

@@ -31,7 +31,7 @@ import {
 	trainingTermin
 } from '#lib/server/team.js';
 import { DEMO_TEAM_HINWEIS } from '#lib/server/demo.js';
-import { EINSATZ_ARTEN, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
+import { EINSATZ_ARTEN, eigenerStand, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 import { sichtbarkeitFuer } from '#lib/ardor.js';
 import { BEISPIEL_HINWEIS, KATEGORIEN, rangliste } from '#lib/ranglisten-beispiel.js';
@@ -55,7 +55,8 @@ const MELDUNGEN = {
 	stimme: 'Deine Stimme ist gespeichert. Das Ergebnis erscheint erst am Ende.',
 	anerkennung: 'Anerkennung gesendet.',
 	einsatz: 'Danke für deine Zusage. Der Platz ist für dich reserviert.',
-	'einsatz-ab': 'Deine Zusage ist zurückgezogen. Der Platz ist wieder frei.'
+	'einsatz-ab': 'Deine Zusage ist zurückgezogen. Der Platz ist wieder frei.',
+	'einsatz-nein': 'Du hast abgesagt. Einen Grund musst du nicht nennen.'
 };
 
 const mitNamen = (liste, namen) =>
@@ -222,8 +223,11 @@ export async function load({ cookies, url, locals }) {
 				hinweis: e.hinweis,
 				plaetze: e.plaetze,
 				frei: freiePlaetze(e),
-				ich: e.zusagen.some((z) => z.spielerId === spieler._id)
-			})),
+				ich: eigenerStand(e, spieler._id) === 'zugesagt',
+				angefragt: eigenerStand(e, spieler._id) === 'angefragt'
+			}))
+			// a request to me comes first
+			.toSorted((a, b) => Number(b.angefragt) - Number(a.angefragt)),
 		mitspieler: alleSpieler
 			.filter((s) => s._id !== spieler._id)
 			.map((s) => ({ id: s._id, name: s.name })),
@@ -255,6 +259,12 @@ export const actions = {
 		const einsatz = await db.getEinsatz(String(daten.get('id') ?? ''));
 		if (!einsatz || einsatz.datum < datumInZuerich()) {
 			return fail(404, { einsatzFehler: 'Diesen Einsatz gibt es nicht (mehr).' });
+		}
+		if (daten.get('wahl') === 'ablehnen') {
+			if (!(await db.lehneAnfrageAb(einsatz._id, spieler._id))) {
+				return fail(409, { einsatzFehler: 'Diese Anfrage ist nicht mehr offen.' });
+			}
+			zurueck('uebersicht', 'einsatz-nein');
 		}
 		if (daten.get('wahl') === 'absagen') {
 			if (!(await db.sageEinsatzAb(einsatz._id, spieler._id))) {

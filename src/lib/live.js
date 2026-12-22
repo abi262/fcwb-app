@@ -4,8 +4,10 @@
 // A report from the live mode is a DRAFT: only «Bericht bestätigen» lets it count in the statistics
 // (teamlogik.statistik), and a correction after the confirmation needs a new confirmation.
 
+import { REGULAERE_SPIELZEIT, chronologisch, spieleDurch } from '#lib/spielminuten.js';
+
 export const HALBZEIT_MINUTEN = 45;
-export const SPIEL_MINUTEN = 90;
+export const SPIEL_MINUTEN = REGULAERE_SPIELZEIT;
 
 export const LIVE_ARTEN = {
 	tor: 'Tor FCWB',
@@ -103,23 +105,39 @@ export function pruefeLiveEreignis(daten, aufgebot, minuteJetzt) {
 	return { ereignis };
 }
 
-const nachMinute = (a, b) => a.minute - b.minute || String(a.id).localeCompare(String(b.id));
+/** Minute of the final whistle: entered by the trainer, else 90 or the last event (stoppage time) */
+export const spielEnde = (live) =>
+	live?.spielende ?? Math.max(SPIEL_MINUTEN, ...(live?.ereignisse ?? []).map((e) => e.minute ?? 0));
+
+/** Paket 23: would the substitutions and cards still make sense with these events? Checked on the server
+ *  before a new or corrected event is saved. returns: error text or null */
+export function pruefeAblauf(live, ereignisse, startelf = null, name) {
+	return spieleDurch({
+		startelf: live?.startelf ?? startelf,
+		ereignisse,
+		ende: Math.max(spielEnde({ ...live, ereignisse }), 1),
+		name
+	}).fehler;
+}
 
 /** Match report (draft) from the live events.
- *  startelf: player ids of the published line-up (null if there is none).
+ *  startelf: player ids of the published line-up (null if there is none); the starting eleven the trainer
+ *  confirmed in the live mode (live.startelf) counts first.
  *  returns: { toreFuer, toreGegen, ereignisse, minuten, zuverlaessig, gegentoreMinuten, zuNull, verlauf,
  *  zeitachse } — `minuten` only when the starting eleven and all substitutions are known. */
 export function berichtAusLive(live, startelf = null) {
-	const ereignisse = [...(live?.ereignisse ?? [])].sort(nachMinute);
+	const ereignisse = chronologisch(live?.ereignisse);
 	let fuer = 0;
 	let gegen = 0;
 	let warHinten = false;
 	let warVorne = false;
 	const bericht = [];
 	const gegentoreMinuten = [];
+	const tore = [];
 	for (const e of ereignisse) {
 		if (e.art === 'tor') {
 			fuer++;
+			tore.push({ spielerId: e.spielerId ?? null, assistId: e.assistId ?? null, minute: e.minute });
 			if (e.spielerId) bericht.push({ art: 'tor', spielerId: e.spielerId, minute: e.minute });
 			if (e.assistId) bericht.push({ art: 'assist', spielerId: e.assistId, minute: e.minute });
 			if (e.standard && e.spielerId)
@@ -134,32 +152,31 @@ export function berichtAusLive(live, startelf = null) {
 	const verlauf =
 		warHinten && fuer >= gegen ? 'aufgeholt' : warVorne && fuer <= gegen ? 'verspielt' : null;
 
-	// playing minutes only if they can be known: starting eleven complete and every substitution entered
-	const wechsel = ereignisse.filter((e) => e.art === 'wechsel');
-	const zuverlaessig =
-		Array.isArray(startelf) &&
-		startelf.length === 11 &&
-		wechsel.every((w) => w.raus && w.rein) &&
-		live?.status === 'beendet';
-	let minuten = {};
-	if (zuverlaessig) {
-		const ende = Math.max(SPIEL_MINUTEN, ...ereignisse.map((e) => e.minute));
-		const von = new Map(startelf.map((id) => [id, 0]));
-		const bis = new Map();
-		for (const w of wechsel) {
-			if (von.has(w.raus) && !bis.has(w.raus)) bis.set(w.raus, w.minute);
-			if (!von.has(w.rein)) von.set(w.rein, w.minute);
-		}
-		minuten = Object.fromEntries(
-			[...von].map(([id, start]) => [id, Math.max(0, (bis.get(id) ?? ende) - start)])
-		);
-	}
+	// playing minutes only if they can be known: starting eleven complete, every change makes sense and the
+	// game is over (one calculation for live mode and report: spielminuten.js)
+	const elf = live?.startelf ?? startelf;
+	const wechsel = ereignisse
+		.filter((e) => e.art === 'wechsel')
+		.map(({ minute, raus, rein }) => ({ minute, raus, rein }));
+	const karten = ereignisse
+		.filter((e) => e.art === 'karte')
+		.map(({ minute, spielerId, farbe }) => ({ minute, spielerId, farbe }));
+	const ende = spielEnde(live);
+	const lauf = spieleDurch({ startelf: elf, ereignisse, ende });
+	const zuverlaessig = lauf.zuverlaessig && live?.status === 'beendet';
+	const minuten = zuverlaessig ? lauf.minuten : {};
 	return {
 		toreFuer: fuer,
 		toreGegen: gegen,
 		ereignisse: bericht,
 		minuten,
 		zuverlaessig,
+		minutenFehler: lauf.fehler,
+		startelf: elf ?? [],
+		tore,
+		wechsel,
+		karten,
+		spielende: ende,
 		gegentoreMinuten,
 		zuNull: gegen === 0,
 		verlauf,

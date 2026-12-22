@@ -675,7 +675,22 @@ const markiereErinnert = (terminId, spielerIds) =>
 	}, false);
 
 // Assignments (helper slots, club events, test games, material, car pools, single tasks):
-// { titel, art, datum, von, bis, ort, plaetze, hinweis, zusagen: [{ spielerId, am }], rev, von… }
+// { titel, art, datum, von, bis, ort, plaetze, hinweis, zusagen: [{ spielerId, am }],
+//   anfragen: [{ spielerId, am, status: 'offen' | 'abgelehnt' }] (Paket 23, missing in older ones), rev, von… }
+// Places held at the moment: confirmed sign-ups plus open requests (used inside the atomic updates)
+const BELEGT = {
+	$add: [
+		{ $size: '$zusagen' },
+		{
+			$size: {
+				$filter: {
+					input: { $ifNull: ['$anfragen', []] },
+					cond: { $eq: ['$$this.status', 'offen'] }
+				}
+			}
+		}
+	]
+};
 const getEinsaetze = () =>
 	versuch(
 		async () =>
@@ -695,7 +710,14 @@ const erstelleEinsatz = (werte, rolle) =>
 	versuch(async () => {
 		const result = await db
 			.collection('einsaetze')
-			.insertOne({ ...werte, zusagen: [], rev: 1, erstelltVon: rolle, am: new Date() });
+			.insertOne({
+				...werte,
+				zusagen: [],
+				anfragen: [],
+				rev: 1,
+				erstelltVon: rolle,
+				am: new Date()
+			});
 		return result.insertedId.toString();
 	}, null);
 
@@ -708,7 +730,7 @@ const aendereEinsatz = (id, rev, werte, rolle) =>
 		const result = await db
 			.collection('einsaetze')
 			.updateOne(
-				{ _id: objectId, rev, $expr: { $lte: [{ $size: '$zusagen' }, werte.plaetze] } },
+				{ _id: objectId, rev, $expr: { $lte: [BELEGT, werte.plaetze] } },
 				{ $set: { ...werte, geaendertVon: rolle, geaendertAm: new Date() }, $inc: { rev: 1 } }
 			);
 		if (result.matchedCount === 1) return 'gespeichert';
@@ -754,13 +776,24 @@ const sageEinsatzZu = (id, spielerId) =>
 	versuch(async () => {
 		const objectId = toObjectId(id);
 		if (!objectId) return 'unbekannt';
+		// an own open request already holds the place: it becomes the confirmation
+		const angefragt = await db.collection('einsaetze').updateOne(
+			{
+				_id: objectId,
+				'zusagen.spielerId': { $ne: spielerId },
+				anfragen: { $elemMatch: { spielerId, status: 'offen' } }
+			},
+			{ $pull: { anfragen: { spielerId } }, $push: { zusagen: { spielerId, am: new Date() } } }
+		);
+		if (angefragt.modifiedCount === 1) return 'gespeichert';
 		const result = await db.collection('einsaetze').updateOne(
 			{
 				_id: objectId,
 				'zusagen.spielerId': { $ne: spielerId },
-				$expr: { $lt: [{ $size: '$zusagen' }, '$plaetze'] }
+				$expr: { $lt: [BELEGT, '$plaetze'] }
 			},
-			{ $push: { zusagen: { spielerId, am: new Date() } } }
+			// a player who declined before may change his mind while a place is free
+			{ $pull: { anfragen: { spielerId } }, $push: { zusagen: { spielerId, am: new Date() } } }
 		);
 		if (result.modifiedCount === 1) return 'gespeichert';
 		const jetzt = await db.collection('einsaetze').findOne({ _id: objectId });
@@ -776,6 +809,54 @@ const sageEinsatzAb = (id, spielerId) =>
 			.collection('einsaetze')
 			.updateOne({ _id: objectId }, { $pull: { zusagen: { spielerId } } });
 		return result.matchedCount === 1;
+	}, false);
+
+// Paket 23: the trainer asks a player. Atomic: only while a place is free and the player is neither
+// confirmed nor asked. returns: "gespeichert", "voll", "doppelt", "unbekannt" or null on error
+const frageEinsatzAn = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return 'unbekannt';
+		const result = await db.collection('einsaetze').updateOne(
+			{
+				_id: objectId,
+				'zusagen.spielerId': { $ne: spielerId },
+				'anfragen.spielerId': { $ne: spielerId },
+				$expr: { $lt: [BELEGT, '$plaetze'] }
+			},
+			{ $push: { anfragen: { spielerId, am: new Date(), status: 'offen' } } }
+		);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const jetzt = await db.collection('einsaetze').findOne({ _id: objectId });
+		if (!jetzt) return 'unbekannt';
+		return [...jetzt.zusagen, ...(jetzt.anfragen ?? [])].some((z) => z.spielerId === spielerId)
+			? 'doppelt'
+			: 'voll';
+	}, null);
+
+// The player declines an open request (no reason stored). returns: true if there was one
+const lehneAnfrageAb = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return false;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne(
+				{ _id: objectId, anfragen: { $elemMatch: { spielerId, status: 'offen' } } },
+				{ $set: { 'anfragen.$.status': 'abgelehnt', 'anfragen.$.beantwortetAm': new Date() } }
+			);
+		return result.modifiedCount === 1;
+	}, false);
+
+// The trainer takes a request back or clears a declined one (the player can then be asked again)
+const nimmAnfrageZurueck = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return false;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne({ _id: objectId }, { $pull: { anfragen: { spielerId } } });
+		return result.modifiedCount === 1;
 	}, false);
 
 // Live mode of a game (B6): { terminId, rev, status, abschnitte: [{ nr, start, ende }],
@@ -1114,7 +1195,9 @@ async function deleteEinheit(id) {
 async function setzeTestdatenZurueck() {
 	try {
 		// Codex review P7: the sample data module is pure; the writing happens here
-		const { leeren, dokumente } = beispielSammlungen();
+		// Paket 23: a database that was seeded with the sample squad gets it back
+		const kader = (await db.collection('spieler').countDocuments({ nurKader: true })) > 0;
+		const { leeren, dokumente } = beispielSammlungen({ kader });
 		// Paket 21: running demos of other people are not part of the shared sample data and stay
 		const demos = await db
 			.collection('spieler')
@@ -1252,6 +1335,9 @@ export default {
 	gibSpielerFrei,
 	sageEinsatzZu,
 	sageEinsatzAb,
+	frageEinsatzAn,
+	lehneAnfrageAb,
+	nimmAnfrageZurueck,
 	getLive,
 	liveAktion,
 	starteLive,

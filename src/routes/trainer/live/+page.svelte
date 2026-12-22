@@ -110,11 +110,51 @@
 						<input type="hidden" name="spiel" value={t.terminId} />
 						<input type="hidden" name="formularId" value={data.formularId} />
 						<input type="hidden" name="rev" value={live.rev} />
+						<label for="spielende">Spielende (leer: 90. Minute)</label>
+						<input
+							id="spielende"
+							class="kurzfeld"
+							name="spielende"
+							inputmode="numeric"
+							autocomplete="off"
+						/>
 						<button class="btn btn-sekundaer">Abpfiff</button>
 					</form>
 				{/if}
 			</div>
 		</section>
+
+		<details class="karte" open={!live.startelfBestaetigt && data.aufgebot.length >= 11}>
+			<summary>
+				<strong>Startelf</strong>
+				<span class="leise">
+					{live.startelfBestaetigt ? 'bestätigt' : `${live.startelf.length} von 11 gewählt`}
+				</span>
+			</summary>
+			<p class="leise">
+				Wer stand wirklich auf dem Feld? Daraus rechnet die App die Einsatzminuten.
+			</p>
+			<form method="POST" action="?/startelf" class="formular" {@attach sperreBeimSenden()}>
+				<input type="hidden" name="spiel" value={t.terminId} />
+				<input type="hidden" name="formularId" value={data.formularId} />
+				<input type="hidden" name="rev" value={live.rev} />
+				<fieldset class="elf">
+					<legend class="sr-only">Tatsächliche Startelf</legend>
+					{#each data.aufgebot as s (s.id)}
+						<label class="art">
+							<input
+								type="checkbox"
+								name="startelf"
+								value={s.id}
+								checked={live.startelf.includes(s.id)}
+							/>
+							{s.name}
+						</label>
+					{/each}
+				</fieldset>
+				<button class="btn btn-sekundaer">Startelf bestätigen</button>
+			</form>
+		</details>
 
 		<section class="karte" aria-labelledby="erfassen-titel">
 			<h2 id="erfassen-titel">Ereignis erfassen</h2>
@@ -262,7 +302,8 @@
 						{#if data.vorschau.zuverlaessig}
 							{data.vorschau.minuten.map((m) => `${m.name} ${m.minuten}'`).join(', ')}
 						{:else}
-							Nicht zuverlässig (Startelf oder Wechsel fehlen): werden nicht gezählt.
+							Nicht zuverlässig: {data.vorschau.minutenFehler ??
+								'Die bestätigte Startelf mit elf Spielern fehlt.'} Minuten werden nicht gezählt.
 						{/if}
 					</dd>
 				</dl>
@@ -325,7 +366,7 @@
 		font-weight: 700;
 	}
 	select,
-	input:not([type='radio']) {
+	input:not([type='radio'], [type='checkbox']) {
 		min-height: 44px;
 		padding: 0.4rem 0.6rem;
 		border: 1px solid var(--rand);
@@ -403,6 +444,19 @@
 	.zeitachse li {
 		border-left: 3px solid var(--akzent-text);
 		padding-left: 0.6rem;
+	}
+	.elf {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	summary {
+		min-height: 44px;
+		padding: 0.5rem 0;
+		cursor: pointer;
 	}
 	.kurzfeld {
 		width: 4.5rem;

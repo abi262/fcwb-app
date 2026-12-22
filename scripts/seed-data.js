@@ -12,6 +12,7 @@ import { beispielSammlungen } from '../src/lib/server/beispieldaten.js';
 
 export {
 	SPIELER_IDS,
+	beispielKader,
 	einheiten,
 	planvorlagen,
 	spieler,

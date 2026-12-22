@@ -4,8 +4,19 @@ import { test, expect, SPIELER_IDS } from './fixtures.js';
 
 const SPIEL = '711975'; // friendly of week 5, Sunday 21.02.2027 vs FC Amriswil 3b
 
+/** Paket 23: the trainer page has sections; open one like a trainer does (click on its line) */
+async function abschnitt(page, name) {
+	const klappe = page
+		.locator('details.klappe')
+		.filter({ has: page.getByRole('heading', { name, level: 2, includeHidden: true }) });
+	if ((await klappe.getAttribute('open')) === null) await klappe.locator('> summary').click();
+	await expect(klappe).toHaveAttribute('open', '');
+}
+
 async function aufbieten(page, ids) {
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.waitForLoadState('networkidle');
+	await abschnitt(page, 'Aufgebot');
 	const aufgebot = page.getByRole('group', { name: 'Spieler aufbieten' });
 	for (const box of await aufgebot.getByRole('checkbox').all()) await box.uncheck();
 	for (const id of ids) await aufgebot.locator(`input[value="${id}"]`).check();
@@ -79,6 +90,8 @@ test('Zeitänderung verlangt eine neue Bestätigung', async ({ page, startseite 
 	await expect(page.getByText('Danke, deine Rückmeldung ist gespeichert.')).toBeVisible();
 
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.waitForLoadState('networkidle');
+	await abschnitt(page, 'Kurzfristige Änderung');
 	await page.getByLabel('Neue Anpfiffzeit').fill('15:00');
 	await page.getByLabel('Grund', { exact: true }).fill('Platz früher frei');
 	await page.getByRole('button', { name: 'Zeit ändern' }).click();
@@ -97,6 +110,7 @@ test('Spieler sehen die Aufstellung erst nach dem Veröffentlichen', async ({
 	await aufbieten(page, [SPIELER_IDS.fluegel, SPIELER_IDS.torwart]);
 	// WebKit: typing during hydration of the reloaded page can be reset (same pattern as ersatz.spec.js)
 	await page.waitForLoadState('networkidle');
+	await abschnitt(page, /^Aufstellung/);
 	await page.getByLabel('LF', { exact: true }).selectOption(SPIELER_IDS.fluegel);
 	await page.getByLabel('Taktischer Hinweis').fill('Hoch pressen');
 	await page.getByRole('button', { name: 'Entwurf speichern' }).click();
@@ -107,6 +121,8 @@ test('Spieler sehen die Aufstellung erst nach dem Veröffentlichen', async ({
 	await expect(page.getByText('Hoch pressen')).toHaveCount(0);
 
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.waitForLoadState('networkidle');
+	await abschnitt(page, /^Aufstellung/);
 	await page.getByRole('button', { name: 'Speichern und veröffentlichen' }).click();
 	await expect(page.getByText(/Aufstellung veröffentlicht/)).toBeVisible();
 	await page.goto('/team?bereich=spieltag');
@@ -121,6 +137,7 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	await startseite();
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
 	await page.waitForLoadState('networkidle');
+	await abschnitt(page, 'Spielbericht');
 	await page.getByLabel('Tore FCWB').fill('2');
 	await page.getByLabel('Gegentore').fill('1');
 	await page.getByLabel('Tor 1', { exact: true }).selectOption(SPIELER_IDS.fluegel);
@@ -132,6 +149,8 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	).toBeVisible();
 
 	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.waitForLoadState('networkidle');
+	await abschnitt(page, 'Spielbericht');
 	await page.getByLabel('Bericht ist geprüft und bestätigt').check();
 	await page.getByRole('button', { name: 'Spielbericht speichern' }).click();
 	await expect(page.getByText(/Spielbericht bestätigt/)).toBeVisible();

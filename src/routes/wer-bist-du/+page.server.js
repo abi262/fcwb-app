@@ -20,7 +20,8 @@ export async function load({ cookies, url }) {
 			text: v.text
 		})),
 		beendet: url.searchParams.get('meldung') === 'demo-beendet' && !demo,
-		spieler: liste.map((s) => ({ _id: s._id, name: s.name })),
+		// the sample squad only fills the line-up of the trainer, it is no profile to choose
+		spieler: liste.filter((s) => !s.nurKader).map((s) => ({ _id: s._id, name: s.name })),
 		aktuellId: cookies.get(SPIELER_COOKIE) ?? null
 	};
 }

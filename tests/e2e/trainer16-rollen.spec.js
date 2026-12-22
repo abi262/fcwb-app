@@ -111,7 +111,7 @@ test('eine alte Trainerstimme (vor Paket 16) verhindert eine zweite', async ({
 			.collection('abstimmung_zettel')
 			.insertOne({ terminId: SPIEL, fuer: SPIELER_IDS.fluegel, gewicht: 2 });
 	});
-	await page.goto(`/trainer/team?spiel=${SPIEL}`);
+	await page.goto(`/trainer/team?spiel=${SPIEL}&teil=trainerstimme`);
 	await expect(page.getByText('Die Trainerstimme für dieses Spiel ist abgegeben.')).toBeVisible();
 
 	const co = await sitzung(playwright, baseURL, coToken());

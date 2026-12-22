@@ -1,5 +1,5 @@
 // Seed script: resets the database and inserts sample data
-// (4 sample players, 3 training units for the first one, team goal, exercise library, plan templates).
+// (4 sample players plus 12 for the sample squad of the trainer, 3 training units for the first one, team goal, exercise library, plan templates).
 // Run with: npm run seed   (reads DB_URI and DB_NAME from .env.test)
 // Useful before every usability test, so all testers start with the same state.
 // Codex review P4 (decision of the project owner, 21.12.2026): on this computer the script ONLY writes into
@@ -8,6 +8,7 @@
 // (netlify.toml); it does not run here.
 
 import {
+	beispielKader,
 	bereinigeUri,
 	planvorlagen,
 	seedDatabase,
@@ -28,8 +29,8 @@ if (problem) {
 }
 
 try {
-	const anzahl = await seedDatabase(uri, dbName);
-	const anzahlSpieler = 1 + weitereSpieler().length;
+	const anzahl = await seedDatabase(uri, dbName, { kader: true });
+	const anzahlSpieler = 1 + weitereSpieler().length + beispielKader().length;
 	console.log(
 		`Beispieldaten in "${dbName}" gespeichert: ${anzahlSpieler} Spieler, 1 Teamziel, ${anzahl} Einheiten, ` +
 			`${uebungen.length} Übungen, ${planvorlagen.length} Planvorlagen.`

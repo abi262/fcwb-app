@@ -11,7 +11,9 @@ import {
 	planDieserWoche
 } from '#lib/server/spieler.js';
 import { aktuelleSaisonWoche, kabine, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
-import { positionText } from '#lib/planung.js';
+import { datumInZuerich, positionText } from '#lib/planung.js';
+import { datumKurz } from '#lib/spielplan.js';
+import { eigenerStand } from '#lib/trainerbereich.js';
 import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import { TEAMTRAINING_TAGE, spieleTage, tageslage, wochenStreifen } from '#lib/tageslage.js';
@@ -31,7 +33,11 @@ export async function load({ url, cookies }) {
 	const spieler = await gewaehlterSpieler(cookies);
 	// With a training plan, the units of this week are created from the plan first (README 4.1.2)
 	const { woche, plan, fehler } = await planDieserWoche(spieler);
-	const [team, einheiten] = await Promise.all([db.getTeam(), einheitenDerWoche(spieler, woche)]);
+	const [team, einheiten, einsaetze] = await Promise.all([
+		db.getTeam(),
+		einheitenDerWoche(spieler, woche),
+		db.getEinsaetze()
+	]);
 
 	if (fehler || !team || !einheiten) {
 		error(
@@ -88,6 +94,10 @@ export async function load({ url, cookies }) {
 		naechste && ziele ? (passtZuZiel(naechste, ziele, await uebungenNachId())?.name ?? null) : null;
 
 	return {
+		// Paket 23: open requests of the trainer, so a duty is not overlooked
+		anfragen: (einsaetze ?? [])
+			.filter((e) => e.datum >= datumInZuerich() && eigenerStand(e, spieler._id) === 'angefragt')
+			.map((e) => ({ _id: e._id, titel: e.titel, wann: `${datumKurz(e.datum)}, ${e.von} Uhr` })),
 		lage,
 		streifen: wochenStreifen(tagesInfo),
 		tagLang: WOCHENTAG_LANG[heute] ?? '',

@@ -96,6 +96,42 @@ export function weitereSpieler(heuteIso = datumInZuerich()) {
 	];
 }
 
+// Paket 23: the rest of an invented squad, so the line-up, substitutions and playing minutes can be shown
+// with eleven players. Only with { kader: true } (npm run seed, deploy preview, local view), never in the
+// small state of the E2E tests. nurKader: not offered as a sample profile on «Wer bist du?».
+export function beispielKader() {
+	const liste = [
+		['Innenverteidiger 1', 'verteidigung', 'innen'],
+		['Innenverteidiger 2', 'verteidigung', 'innen'],
+		['Aussenverteidiger 1', 'verteidigung', 'aussen'],
+		['Mittelfeld 1', 'mittelfeld'],
+		['Mittelfeld 2', 'mittelfeld'],
+		['Mittelfeld 3', 'mittelfeld'],
+		['Flügel 2', 'fluegel'],
+		['Sturm 2', 'sturm'],
+		['Aussenverteidiger 2', 'verteidigung', 'aussen'],
+		['Mittelfeld 4', 'mittelfeld'],
+		['Flügel 3', 'fluegel'],
+		['Torwart 2', 'torwart']
+	];
+	return liste.map(([name, position, unterrolle], i) => ({
+		_id: new ObjectId(`64b0000000000000000001${String(i + 1).padStart(2, '0')}`),
+		name: `${name} (Beispiel)`,
+		profil: {
+			position,
+			...(unterrolle ? { unterrolle } : {}),
+			orte: ['zuhause'],
+			niveau: 'mittel',
+			fokus: 'gemischt'
+		},
+		plan: null,
+		fokus: { titel: 'Bereit für die Rückrunde', tipp: '' },
+		verlauf: [],
+		pauseDieseWoche: false,
+		nurKader: true
+	}));
+}
+
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
 	trainer: 'Aaron'
@@ -177,7 +213,7 @@ export const TEAM_SAMMLUNGEN = [
 // spielerName: the E2E tests use "Testspieler", so a test notices at once if the app
 // would show the live database ("Hallo Flügel Test") instead of the test database.
 // returns: { leeren: [collection names], dokumente: { name: [docs] }, anzahlEinheiten }
-export function beispielSammlungen({ spielerName = spieler.name } = {}) {
+export function beispielSammlungen({ spielerName = spieler.name, kader = false } = {}) {
 	return {
 		leeren: ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen', ...TEAM_SAMMLUNGEN],
 		// Copies, so that MongoDB does not add an _id to the shared sample objects.
@@ -185,7 +221,8 @@ export function beispielSammlungen({ spielerName = spieler.name } = {}) {
 		dokumente: {
 			spieler: [
 				{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
-				...weitereSpieler()
+				...weitereSpieler(),
+				...(kader ? beispielKader() : [])
 			],
 			team: [structuredClone(team)],
 			einheiten: einheiten.map((e) => ({

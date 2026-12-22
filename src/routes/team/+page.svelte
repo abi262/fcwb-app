@@ -196,7 +196,7 @@
 				<p class="leise ohne-abstand">Im Moment sind keine Einsätze geplant.</p>
 			{/if}
 			{#each data.einsaetze as e (e._id)}
-				<article class="einsatz">
+				<article class="einsatz" class:angefragt={e.angefragt}>
 					<p class="label-klein ohne-abstand">
 						{e.art} · {wochentagVon(e.datum)}, {datumKurz(e.datum)} · {e.von}–{e.bis}
 					</p>
@@ -206,13 +206,21 @@
 					<p class="ohne-abstand">
 						{#if e.ich}
 							<strong>Du hast zugesagt.</strong>
+						{:else if e.angefragt}
+							<strong>{data.team.trainer} fragt dich an.</strong> Der Platz ist für dich reserviert.
 						{:else if e.frei > 0}
 							{e.frei} von {e.plaetze} Plätzen frei
 						{:else}
 							Alle {e.plaetze} Plätze sind vergeben.
 						{/if}
 					</p>
-					{#if !data.nurAnsehen && (e.ich || e.frei > 0)}
+					{#if !data.nurAnsehen && e.angefragt}
+						<form method="POST" action="?/einsatz" class="zusage" {@attach sperreBeimSenden()}>
+							<input type="hidden" name="id" value={e._id} />
+							<button class="btn btn-primaer" name="wahl" value="zusagen">Ich übernehme das</button>
+							<button class="btn btn-sekundaer" name="wahl" value="ablehnen"> Kann nicht </button>
+						</form>
+					{:else if !data.nurAnsehen && (e.ich || e.frei > 0)}
 						<form method="POST" action="?/einsatz" {@attach sperreBeimSenden()}>
 							<input type="hidden" name="id" value={e._id} />
 							<button
@@ -612,6 +620,17 @@
 		padding: var(--abstand-3) var(--abstand-4);
 		background: var(--blau-hell);
 		border-radius: var(--radius-gross);
+	}
+	.angefragt {
+		padding: 0.75rem;
+		border: 1px solid var(--eis) !important;
+		border-radius: var(--radius);
+		background: #0c2748;
+	}
+	.zusage {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 	.einsatz {
 		display: flex;

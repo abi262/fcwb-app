@@ -14,6 +14,7 @@ import {
 	LIVE_ARTEN,
 	STANDARDS,
 	berichtAusLive,
+	pruefeAblauf,
 	pruefeLiveEreignis,
 	spielMinute,
 	trainingsHinweis
@@ -35,7 +36,8 @@ const MELDUNGEN = {
 	bericht: 'Spielbericht als Entwurf gespeichert. Er zählt erst nach der Bestätigung.',
 	'bericht-korrigiert':
 		'Der bestätigte Bericht wurde geändert: Er zählt erst wieder, wenn er neu bestätigt ist.',
-	bestaetigt: 'Spielbericht bestätigt. Er zählt jetzt in der Statistik.'
+	bestaetigt: 'Spielbericht bestätigt. Er zählt jetzt in der Statistik.',
+	startelf: 'Tatsächliche Startelf gespeichert. Die Einsatzminuten rechnen damit.'
 };
 
 async function spielVon(url, cookies) {
@@ -85,6 +87,8 @@ export async function load({ url, cookies, locals }) {
 		live: live
 			? {
 					status: live.status,
+					startelf: live.startelf ?? startelf ?? [],
+					startelfBestaetigt: Boolean(live.startelf),
 					rev: live.rev,
 					uhr: spielMinute(live),
 					// for the clock in the browser: start of the running half (server time)
@@ -122,6 +126,8 @@ export async function load({ url, cookies, locals }) {
 					zuNull: vorschau.zuNull,
 					verlauf: vorschau.verlauf,
 					zuverlaessig: vorschau.zuverlaessig,
+					minutenFehler: vorschau.minutenFehler,
+					spielende: vorschau.spielende,
 					minuten: vorschau.zuverlaessig
 						? Object.entries(vorschau.minuten).map(([id, m]) => ({ name: name(id), minuten: m }))
 						: [],
@@ -176,7 +182,40 @@ async function ausfuehren(request, baue, meldung) {
 	zurueck(f.spielId, meldung);
 }
 
+/** Check of substitutions and cards with the known starting eleven and names in the messages */
+async function ablaufPruefer(spielId) {
+	const [aufstellung, liste] = await Promise.all([
+		db.getAufstellung(spielId),
+		db.getSpielerListe()
+	]);
+	const namen = Object.fromEntries((liste ?? []).map((s) => [s._id, s.name]));
+	const elf = startelfVon(aufstellung);
+	return (live, ereignisse) =>
+		pruefeAblauf(live, ereignisse, elf, (id) => namen[id] ?? 'Ein Spieler');
+}
+
 export const actions = {
+	// Paket 23: snapshot of the players who really started (the published line-up is only the suggestion)
+	startelf: async ({ request }) => {
+		const f = await formular(request);
+		if (f.fehler) return f.fehler;
+		const termin = await spielTermin(f.spielId);
+		return ausfuehren(
+			{ formData: async () => f.daten },
+			(live, { daten }) => {
+				const elf = [...new Set(daten.getAll('startelf').map(String))];
+				if (elf.length !== 11)
+					return { fehler: `Bitte genau elf Spieler wählen (jetzt ${elf.length}).` };
+				if (elf.some((id) => !(termin?.aufgebot ?? []).includes(id)))
+					return { fehler: 'Nur aufgebotene Spieler.' };
+				const ablauf = pruefeAblauf({ ...live, startelf: elf }, live.ereignisse);
+				if (ablauf) return { fehler: `Passt nicht zu den Wechseln: ${ablauf}` };
+				return { bedingung: { rev: revAus(daten) }, aenderung: { $set: { startelf: elf } } };
+			},
+			'startelf'
+		);
+	},
+
 	starten: async ({ request, locals }) => {
 		const f = await formular(request);
 		if (f.fehler) return f.fehler;
@@ -221,12 +260,19 @@ export const actions = {
 			request,
 			(live, { daten }) => {
 				if (live.status === 'beendet') return { fehler: 'Das Spiel ist schon beendet.' };
+				// actual end of the game; empty: 90 minutes or the last event
+				const text = String(daten.get('spielende') ?? '').trim();
+				const ende = text ? Number(text) : null;
+				const letztes = Math.max(1, ...live.ereignisse.map((e) => e.minute ?? 0));
+				if (text && (!Number.isInteger(ende) || ende < letztes || ende > 130))
+					return { fehler: `Spielende bitte von ${letztes} bis 130.` };
 				const i = live.abschnitte.length - 1;
 				return {
 					bedingung: { rev: revAus(daten) },
 					aenderung: {
 						$set: {
 							status: 'beendet',
+							...(ende ? { spielende: ende } : {}),
 							...(live.abschnitte[i].ende ? {} : { [`abschnitte.${i}.ende`]: new Date() })
 						}
 					}
@@ -240,6 +286,7 @@ export const actions = {
 		const f = await formular(request);
 		if (f.fehler) return f.fehler;
 		const termin = await spielTermin(f.spielId);
+		const pruefe = await ablaufPruefer(f.spielId);
 		return ausfuehren(
 			{ formData: async () => f.daten },
 			(live) => {
@@ -249,6 +296,10 @@ export const actions = {
 					spielMinute(live)?.minute
 				);
 				if (fehler) return { fehler };
+				if (['wechsel', 'karte'].includes(ereignis.art)) {
+					const ablauf = pruefe(live, [...live.ereignisse, ereignis]);
+					if (ablauf) return { fehler: ablauf };
+				}
 				return {
 					bedingung: {},
 					aenderung: { $push: { ereignisse: { ...ereignis, id: randomUUID(), am: new Date() } } }
@@ -261,13 +312,18 @@ export const actions = {
 	korrigieren: ({ request }) =>
 		ausfuehren(
 			request,
-			(live, { daten }) => {
+			async (live, { daten, spielId }) => {
 				const id = String(daten.get('id') ?? '');
 				const n = Number(daten.get('minute'));
 				if (!live.ereignisse.some((e) => e.id === id))
 					return { fehler: 'Ereignis nicht gefunden.' };
 				if (!Number.isInteger(n) || n < 1 || n > 130)
 					return { fehler: 'Minute bitte von 1 bis 130.' };
+				// a correction must not make a sound match impossible (e.g. on before off)
+				const pruefe = await ablaufPruefer(spielId);
+				const neu = live.ereignisse.map((e) => (e.id === id ? { ...e, minute: n } : e));
+				const ablauf = pruefe(live, neu);
+				if (ablauf && !pruefe(live, live.ereignisse)) return { fehler: ablauf };
 				return {
 					bedingung: { 'ereignisse.id': id },
 					aenderung: { $set: { 'ereignisse.$.minute': n, 'ereignisse.$.korrigiert': true } }
@@ -308,6 +364,12 @@ export const actions = {
 			ereignisse: roh.ereignisse,
 			minuten: roh.minuten,
 			minutenZuverlaessig: roh.zuverlaessig,
+			minutenQuelle: roh.zuverlaessig ? 'berechnet' : 'unbekannt',
+			startelf: roh.startelf,
+			tore: roh.tore,
+			wechsel: roh.wechsel,
+			karten: roh.karten,
+			spielende: roh.spielende,
 			gegentoreMinuten: roh.gegentoreMinuten,
 			formation: aufstellung?.veroeffentlicht?.formation ?? null,
 			quelle: 'live',

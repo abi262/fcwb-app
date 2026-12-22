@@ -13,8 +13,8 @@
 </svelte:head>
 
 <AppHeader
-	titel="Einsätze und Helfer"
-	untertitel="Helfereinsätze, Anlässe, Material, Fahrgemeinschaften"
+	titel="Ämtli und Einsätze"
+	untertitel="Trainingsämtli, Helfer, Anlässe, Fahrten"
 	zurueckHref="/trainer"
 	zurueckText="Zur Übersicht"
 />
@@ -28,8 +28,9 @@
 	{/if}
 
 	<p class="leise ohne-abstand">
-		Die Spieler sagen unter «Team» zu. Es zählen nur Zusagen; ein Platz wird nie doppelt vergeben,
-		und wer zur gleichen Zeit schon einen Einsatz oder ein Spiel hat, kann nicht zusagen.
+		Frag Spieler direkt an oder warte auf freiwillige Zusagen unter «Team». Eine Anfrage reserviert
+		den Platz, zählt aber erst als besetzt, wenn die Person zusagt. Die App verschickt keine
+		Nachricht.
 	</p>
 
 	{#if data.einsaetze.length === 0}
@@ -44,9 +45,10 @@
 					<h2>{e.titel}</h2>
 					{#if e.ort}<p class="ohne-abstand">Treffpunkt: {e.ort}</p>{/if}
 					{#if e.hinweis}<p class="leise ohne-abstand">{e.hinweis}</p>{/if}
-					<p class="plaetze" class:voll={e.frei === 0}>
+					<p class="plaetze" class:voll={e.zusagen.length >= e.plaetze}>
 						<strong>{e.zusagen.length} von {e.plaetze}</strong> Plätzen besetzt
-						{#if e.frei > 0}· {e.frei} frei{:else}· voll{/if}
+						{#if e.anfragen.some((a) => a.offen)}· {e.anfragen.filter((a) => a.offen).length} angefragt{/if}
+						{#if e.frei > 0}· {e.frei} frei{:else if e.zusagen.length >= e.plaetze}· voll{/if}
 					</p>
 					{#if e.zusagen.length}
 						<ul class="zusagen">
@@ -59,6 +61,42 @@
 								</li>
 							{/each}
 						</ul>
+					{/if}
+					{#if e.anfragen.length}
+						<ul class="anfragen" aria-label="Anfragen">
+							{#each e.anfragen as a (a.id)}
+								<li>
+									<span>{a.name}</span>
+									<span class="marke" class:offen={a.offen}>
+										{a.offen ? 'Angefragt' : 'Abgesagt'}
+									</span>
+									<form method="POST" action="?/anfrageEntfernen" {@attach sperreBeimSenden()}>
+										<input type="hidden" name="id" value={e._id} />
+										<input type="hidden" name="spieler" value={a.id} />
+										<button class="textknopf" aria-label="Anfrage an {a.name} entfernen">
+											Entfernen
+										</button>
+									</form>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if e.waehlbar.length}
+						<form method="POST" action="?/anfragen" class="anfrage" {@attach sperreBeimSenden()}>
+							<input type="hidden" name="id" value={e._id} />
+							<label for="anfrage-{e._id}">
+								{e.anfragen.some((a) => !a.offen) ? 'Ersatz anfragen' : 'Spieler anfragen'}
+							</label>
+							<select id="anfrage-{e._id}" name="spieler" required>
+								<option value="">Bitte wählen</option>
+								{#each e.waehlbar as s (s.id)}
+									<option value={s.id} disabled={Boolean(s.konflikt)}>
+										{s.name}{s.konflikt ? ` – besetzt: ${s.konflikt}` : ''}
+									</option>
+								{/each}
+							</select>
+							<button class="btn btn-sekundaer">Anfragen</button>
+						</form>
 					{/if}
 					<p class="leise ohne-abstand">Erfasst von {e.erstelltVon}</p>
 
@@ -104,6 +142,8 @@
 			fehler={form?.neu ? form.fehler : {}}
 			action="?/erfassen"
 			knopf="Einsatz erfassen"
+			spieler={data.spieler}
+			vorschlaege={data.vorschlaege}
 			praefix="neu"
 		/>
 	</section>
@@ -147,6 +187,61 @@
 	.zusagen {
 		margin: 0;
 		padding-left: 1.1rem;
+	}
+	.anfragen {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.anfragen li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.2rem 0.6rem;
+	}
+	.marke {
+		padding: 0.05rem 0.55rem;
+		border-radius: var(--radius-rund);
+		background: var(--grau-status-hell);
+		color: var(--grau-status);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+	.marke.offen {
+		background: #4a3608;
+		color: #ffe39b;
+	}
+	.textknopf {
+		min-height: 44px;
+		padding: 0 0.3rem;
+		border: 0;
+		background: none;
+		color: var(--akzent-text);
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.anfrage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.3rem 0.5rem;
+	}
+	.anfrage label {
+		grid-column: 1 / -1;
+		font-weight: 700;
+	}
+	.anfrage select {
+		min-width: 0;
+		min-height: 48px;
+		padding: 0.4rem 0.6rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius);
+		background: #0b1a33;
+		color: var(--text);
+		font: inherit;
 	}
 	.konflikt {
 		display: block;

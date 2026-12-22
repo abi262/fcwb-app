@@ -7,7 +7,7 @@ import { bereinigeUri } from '../../scripts/seed-data.js';
 import { SPIELE } from '../../src/lib/spielplan.js';
 
 const SPIEL = SPIELE[0].id;
-const HTML = { accept: 'text/html', origin: 'http://localhost:4173' };
+const HTML = { accept: 'text/html', origin: `http://localhost:${process.env.PW_PORT ?? 4173}` };
 
 async function mitDb(fn) {
 	const client = new MongoClient(bereinigeUri(process.env.DB_URI));

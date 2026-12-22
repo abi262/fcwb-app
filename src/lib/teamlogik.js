@@ -6,6 +6,7 @@
 //  - A changed appointment raises the version: earlier replies must be confirmed again.
 //  - In the study version SpielerPlus stays binding (Paket 09 part 7): the app replies are a preview.
 import { FORMATIONEN, STANDARD_FORMATION, spotsVon } from '#lib/aufstellung.js';
+import { MAX_MINUTE, REGULAERE_SPIELZEIT, spieleDurch } from '#lib/spielminuten.js';
 
 export const ANTWORTEN = {
 	dabei: 'Dabei',
@@ -209,38 +210,164 @@ export const EREIGNIS_ARTEN = {
 	defensiv: 'Defensivaktion'
 };
 
-export function pruefeSpielbericht(daten, spielerIds) {
-	const zahl = (name) => {
-		const n = Number(daten.get(name));
-		return Number.isInteger(n) && n >= 0 && n <= 30 ? n : null;
+const KARTEN_FARBEN = ['gelb', 'gelbrot', 'rot'];
+
+/** Paket 23: rows of the form. The fields of one row have the same index in getAll(), so any number of
+ *  goals, substitutions and cards can be entered. A completely empty row is ignored. */
+function zeilen(daten, felder) {
+	const spalten = felder.map((f) => daten.getAll(f).map((v) => String(v).trim()));
+	const anzahl = Math.min(200, Math.max(0, ...spalten.map((s) => s.length)));
+	return Array.from({ length: anzahl }, (_, i) => spalten.map((s) => s[i] ?? '')).filter((z) =>
+		z.some(Boolean)
+	);
+}
+
+/** The entered values of a report form as they are, to show them again after an error (nothing is lost) */
+export function berichtEingabe(daten) {
+	const feld = (name) => String(daten.get(name) ?? '');
+	const alle = (felder, namen) =>
+		zeilen(daten, felder).map((z) =>
+			Object.fromEntries(namen.map((n, i) => [n, z[i] || undefined]))
+		);
+	return {
+		toreFuer: feld('toreFuer'),
+		toreGegen: feld('toreGegen'),
+		spielende: feld('spielende'),
+		tore: alle(['tor', 'tor-assist', 'tor-minute'], ['spielerId', 'assistId', 'minute']),
+		startelf: daten.getAll('startelf').map(String),
+		wechsel: alle(['wechsel-minute', 'wechsel-raus', 'wechsel-rein'], ['minute', 'raus', 'rein']),
+		karten: alle(
+			['karte-minute', 'karte-spieler', 'karte-farbe'],
+			['minute', 'spielerId', 'farbe']
+		),
+		ereignisse: ['standard', 'defensiv'].flatMap((art) =>
+			daten
+				.getAll(art)
+				.filter(Boolean)
+				.map((id) => ({ art, spielerId: String(id) }))
+		),
+		minuten: Object.fromEntries(
+			[...daten.entries()]
+				.filter(([n, v]) => n.startsWith('minuten-') && v !== '')
+				.map(([n, v]) => [n.slice(8), String(v)])
+		),
+		bestaetigt: daten.get('bestaetigt') === 'ja'
+	};
+}
+
+/** Validate the match report. Playing minutes are calculated from the starting eleven, the substitutions,
+ *  sendings-off and the final whistle; minutes by hand only count without a starting eleven (as before
+ *  Paket 23). name: id → name for the messages. returns: { gueltig, bericht } or { gueltig, fehler } */
+export function pruefeSpielbericht(daten, spielerIds, { name = () => 'Ein Spieler' } = {}) {
+	const falsch = (fehler) => ({ gueltig: false, fehler });
+	const zahl = (feld) => {
+		const wert = String(daten.get(feld) ?? '').trim();
+		const n = Number(wert);
+		return wert && Number.isInteger(n) && n >= 0 && n <= 30 ? n : null;
 	};
 	const toreFuer = zahl('toreFuer');
 	const toreGegen = zahl('toreGegen');
-	if (toreFuer === null || toreGegen === null) {
-		return { gueltig: false, fehler: 'Bitte gib das Resultat mit ganzen Zahlen (0 – 30) ein.' };
-	}
+	if (toreFuer === null || toreGegen === null)
+		return falsch('Bitte gib das Resultat mit ganzen Zahlen (0 – 30) ein.');
+
 	const erlaubt = new Set(spielerIds);
-	const ereignisse = [];
-	for (const art of Object.keys(EREIGNIS_ARTEN)) {
-		for (const id of daten.getAll(art)) {
-			if (!id) continue;
-			if (!erlaubt.has(String(id)))
-				return { gueltig: false, fehler: 'Unbekannter Spieler im Bericht.' };
-			ereignisse.push({ art, spielerId: String(id) });
-		}
-	}
-	const minuten = {};
-	for (const id of spielerIds) {
-		const wert = daten.get(`minuten-${id}`);
-		if (wert === null || wert === '') continue;
+	const fremd = (...ids) => ids.some((id) => id && !erlaubt.has(id));
+	const UNBEKANNT = 'Unbekannter Spieler im Bericht.';
+	const endeText = String(daten.get('spielende') ?? '').trim();
+	const spielende = endeText ? Number(endeText) : REGULAERE_SPIELZEIT;
+	if (!Number.isInteger(spielende) || spielende < 1 || spielende > MAX_MINUTE)
+		return falsch(`Spielende bitte als ganze Zahl von 1 bis ${MAX_MINUTE}.`);
+	const minute = (wert) => {
 		const n = Number(wert);
-		if (!Number.isInteger(n) || n < 0 || n > 130) {
-			return { gueltig: false, fehler: 'Spielminuten bitte als ganze Zahl von 0 bis 130.' };
-		}
-		minuten[id] = n;
+		return wert !== '' && Number.isInteger(n) && n >= 1 && n <= spielende ? n : null;
+	};
+
+	// goals with an optional assist and minute
+	const tore = [];
+	const ereignisse = [];
+	for (const [spielerId, assistId, min] of zeilen(daten, ['tor', 'tor-assist', 'tor-minute'])) {
+		if (fremd(spielerId, assistId)) return falsch(UNBEKANNT);
+		if (spielerId && spielerId === assistId)
+			return falsch('Torschütze und Vorbereiter sind dieselbe Person.');
+		if (min && minute(min) === null)
+			return falsch(`Tor: Minute bitte von 1 bis ${spielende} (Spielende).`);
+		const m = min ? { minute: minute(min) } : {};
+		tore.push({
+			spielerId: spielerId || null,
+			assistId: assistId || null,
+			minute: m.minute ?? null
+		});
+		if (spielerId) ereignisse.push({ art: 'tor', spielerId, ...m });
+		if (assistId) ereignisse.push({ art: 'assist', spielerId: assistId, ...m });
 	}
-	if (ereignisse.filter((e) => e.art === 'tor').length > toreFuer) {
-		return { gueltig: false, fehler: 'Es sind mehr Torschützen als Tore eingetragen.' };
+	if (tore.length > toreFuer) return falsch('Es sind mehr Torschützen als Tore eingetragen.');
+	for (const art of ['assist', 'standard', 'defensiv']) {
+		for (const id of daten.getAll(art).map(String).filter(Boolean)) {
+			if (fremd(id)) return falsch(UNBEKANNT);
+			ereignisse.push({ art, spielerId: id });
+		}
+	}
+	if (ereignisse.filter((e) => e.art === 'assist').length > toreFuer)
+		return falsch('Es sind mehr Vorlagen als Tore eingetragen.');
+
+	// starting eleven, substitutions and cards
+	const startelf = [...new Set(daten.getAll('startelf').map(String).filter(Boolean))];
+	if (fremd(...startelf)) return falsch(UNBEKANNT);
+	if (startelf.length > 11)
+		return falsch(`In der Startelf stehen ${startelf.length} Spieler, erlaubt sind elf.`);
+	const wechsel = [];
+	for (const [min, raus, rein] of zeilen(daten, [
+		'wechsel-minute',
+		'wechsel-raus',
+		'wechsel-rein'
+	])) {
+		if (fremd(raus, rein)) return falsch(UNBEKANNT);
+		if (!raus || !rein) return falsch('Wechsel: Bitte wähle, wer raus- und wer reingeht.');
+		if (minute(min) === null)
+			return falsch(`Wechsel: Minute bitte von 1 bis ${spielende} (Spielende).`);
+		wechsel.push({ minute: minute(min), raus, rein });
+	}
+	const karten = [];
+	for (const [min, spielerId, farbe] of zeilen(daten, [
+		'karte-minute',
+		'karte-spieler',
+		'karte-farbe'
+	])) {
+		// the colour always has a value, so a row without player and minute is empty
+		if (!spielerId && !min) continue;
+		if (fremd(spielerId)) return falsch(UNBEKANNT);
+		if (!spielerId || !KARTEN_FARBEN.includes(farbe))
+			return falsch('Karte: Bitte wähle Spieler und Karte.');
+		if (minute(min) === null)
+			return falsch(`Karte: Minute bitte von 1 bis ${spielende} (Spielende).`);
+		karten.push({ minute: minute(min), spielerId, farbe });
+	}
+
+	let minuten = {};
+	let minutenQuelle = 'unbekannt';
+	const lauf = spieleDurch({
+		startelf: startelf.length === 11 ? startelf : null,
+		ereignisse: [
+			...wechsel.map((w) => ({ art: 'wechsel', ...w })),
+			...karten.map((k) => ({ art: 'karte', ...k }))
+		],
+		ende: spielende,
+		name
+	});
+	if (lauf.fehler) return falsch(lauf.fehler);
+	if (lauf.zuverlaessig) {
+		minuten = lauf.minuten;
+		minutenQuelle = 'berechnet';
+	} else {
+		for (const id of spielerIds) {
+			const wert = daten.get(`minuten-${id}`);
+			if (wert === null || wert === '') continue;
+			const n = Number(wert);
+			if (!Number.isInteger(n) || n < 0 || n > MAX_MINUTE)
+				return falsch(`Spielminuten bitte als ganze Zahl von 0 bis ${MAX_MINUTE}.`);
+			minuten[id] = n;
+			minutenQuelle = 'hand';
+		}
 	}
 	return {
 		gueltig: true,
@@ -248,7 +375,14 @@ export function pruefeSpielbericht(daten, spielerIds) {
 			toreFuer,
 			toreGegen,
 			ereignisse,
+			tore,
+			startelf,
+			wechsel,
+			karten,
+			spielende,
 			minuten,
+			minutenQuelle,
+			minutenZuverlaessig: minutenQuelle === 'berechnet',
 			bestaetigt: daten.get('bestaetigt') === 'ja'
 		}
 	};
@@ -325,7 +459,12 @@ const inhalt = (b) =>
 		ereignisse: [...(b?.ereignisse ?? [])]
 			.map((e) => `${e.art}:${e.spielerId}:${e.minute ?? ''}`)
 			.sort(),
-		minuten: Object.entries(b?.minuten ?? {}).sort(([a], [c]) => a.localeCompare(c))
+		minuten: Object.entries(b?.minuten ?? {}).sort(([a], [c]) => a.localeCompare(c)),
+		// Paket 23 (missing in older reports)
+		startelf: [...(b?.startelf ?? [])].sort(),
+		wechsel: (b?.wechsel ?? []).map((w) => `${w.minute}:${w.raus}:${w.rein}`),
+		karten: (b?.karten ?? []).map((k) => `${k.minute}:${k.spielerId}:${k.farbe}`),
+		spielende: b?.spielende ?? 90
 	});
 
 /** The report to save after a change. A confirmed report whose content changes loses the confirmation

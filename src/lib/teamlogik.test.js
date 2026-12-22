@@ -159,6 +159,48 @@ describe('Spielbericht und Statistik', () => {
 		expect(ok.bericht).toMatchObject({ toreFuer: 2, bestaetigt: true, minuten: { a: 90 } });
 	});
 
+	it('rechnet die Minuten aus Startelf, Wechseln und Spielende (Paket 23)', () => {
+		const ids = [...'abcdefghijklmn'];
+		const basis = { toreFuer: '1', toreGegen: '0', startelf: ids.slice(0, 11) };
+		const r = pruefeSpielbericht(
+			form({
+				...basis,
+				tor: ['a', ''],
+				'tor-assist': ['b', ''],
+				'tor-minute': ['12', ''],
+				'wechsel-minute': ['60', '75', ''],
+				'wechsel-raus': ['a', 'l', ''],
+				'wechsel-rein': ['l', 'a', ''],
+				'minuten-a': '3'
+			}),
+			ids
+		);
+		expect(r.bericht.minuten).toMatchObject({ a: 75, l: 15, b: 90 });
+		expect(r.bericht.minutenQuelle).toBe('berechnet');
+		expect(r.bericht.tore).toEqual([{ spielerId: 'a', assistId: 'b', minute: 12 }]);
+		expect(r.bericht.ereignisse).toEqual([
+			{ art: 'tor', spielerId: 'a', minute: 12 },
+			{ art: 'assist', spielerId: 'b', minute: 12 }
+		]);
+		// a minute after the end, a player from the bench going off, 12 starters: refused
+		const falsch = (w) => pruefeSpielbericht(form({ ...basis, ...w }), ids).gueltig;
+		expect(
+			falsch({ spielende: '80', 'wechsel-minute': '85', 'wechsel-raus': 'a', 'wechsel-rein': 'l' })
+		).toBe(false);
+		expect(falsch({ 'wechsel-minute': '20', 'wechsel-raus': 'l', 'wechsel-rein': 'm' })).toBe(
+			false
+		);
+		expect(falsch({ startelf: ids.slice(0, 12) })).toBe(false);
+		expect(falsch({ tor: ['a'], 'tor-assist': ['a'] })).toBe(false);
+	});
+
+	it('ein geänderter Wechsel verlangt eine neue Bestätigung, ein alter Bericht bleibt gültig', () => {
+		const alt = { toreFuer: 1, toreGegen: 0, ereignisse: [], minuten: { a: 90 }, bestaetigt: true };
+		expect(berichtNachKorrektur(alt, { ...alt, startelf: [], wechsel: [] }).bestaetigt).toBe(true);
+		const neu = { ...alt, wechsel: [{ minute: 60, raus: 'a', rein: 'b' }] };
+		expect(berichtNachKorrektur(alt, neu)).toMatchObject({ bestaetigt: false, korrigiert: true });
+	});
+
 	it('zählt nur bestätigte Spielberichte, mit Basis', () => {
 		const s = statistik([
 			{
