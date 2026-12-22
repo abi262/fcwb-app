@@ -4,7 +4,7 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (22.12.2026, Paket 21)
+## Aktueller Stand (22.12.2026, Paket 22)
 
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
@@ -16,6 +16,10 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
 | README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
 | Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅     | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
+| Startbild: Werkzeug, Datum und fiktive Figur bestätigen                     | 🔲     | ich, vor einem Push                                                                                 |
+| Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲     | Trainer                                                                                             |
+| Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲     | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
 | Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
 | Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅     | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
 | Anmeldung beider Rollen in der Vorschau geprüft                             | ✅     | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |

@@ -308,3 +308,9 @@ entschieden.
 65. **Anmeldefrist für Helfereinsätze (Paket 21).**
     - Kontext: Die App zeigt nur die Tage bis zum Einsatz, keine eigene Frist.
     - Vorschlag: Im Trainertest fragen, ob eine Frist nötig ist.
+66. **Weitere Übungen in Bildern (Paket 22).**
+    - Kontext: Hüftheben ist das Muster. Der Trainer hat die Haltung noch nicht geprüft.
+    - Vorschlag: Nach seiner Prüfung zwei bis drei weitere Übungen wählen, die TR2 nennt.
+67. **Neun Fragen als Voreinstellung (Paket 22).**
+    - Kontext: Neun Fragen sind vorausgewählt und etwas weniger gleichmässig als zwölf.
+    - Vorschlag: Nach der Nachprüfung entscheiden, ob es dabei bleibt.

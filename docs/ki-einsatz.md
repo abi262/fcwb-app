@@ -615,6 +615,26 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   [Designentscheiden 21](designentscheide-21.md).
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### Paket 22 · Rückmeldungen und Einstieg mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `9b93de2`. Nicht gepusht, nicht deployt. Die laufende
+  Testversion `adf7ffd` blieb unverändert.
+- **Anlass:** Fünf schriftliche Rückmeldungen (T3, T4, T5, T7, TR2).
+- **Quelle:** `Prototyping/FCWB-Paket-22-Feedback/` mit Rückmeldungen, Projektregeln und Startseiten-Entwürfen.
+- **[PL] Eigener Entscheid:** Startbild Variante D; Reihenfolge der Bewegung; 9 Fragen als Vorschlag, 12 bleiben
+  wählbar; Orientierung nur auf Wunsch; alles nur lokal.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Auftrag: planen, 17 Projekte prüfen,
+  umsetzen, prüfen, dokumentieren.
+- **[KI] Übernommener Anteil:** Bildebenen für das Licht, Auswahl des einzigen ausgewogenen Satzes mit neun Fragen,
+  drei Zeichnungen zum Hüftheben, Seite «Wo finde ich was?», Bezeichnung «Saisonwoche».
+- **[KI] Verworfen:** 5 bis 6 Fragen (keine ausgewogene Auswahl möglich), neue Bibliotheken, Glaseffekte, Umbau von
+  «Heute» und vom Trainerbereich.
+- **Fehler der KI und Korrektur:** Der erste Testlauf nutzte einen Build ohne Namen der Testdatenbank. Er las eine leere
+  lokale Datenbank und wurde abgebrochen; Live-Daten waren nicht betroffen. Danach neu gebaut und ganz wiederholt. Zudem ging bei der neuen Auswahl «12 Fragen» ein schneller Tipp vor dem Laden verloren; ein Browser-Test fand den Fehler, er ist behoben und abgesichert.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 22](testbericht-ardor-xi-22.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Kurze Nachprüfung mit 2–3 Personen; der Trainer prüft die Haltung in den Zeichnungen.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

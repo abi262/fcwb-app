@@ -4,7 +4,7 @@
 >
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt den Stand der Usability-Runde 2 (siehe «Getestete Version»).
 > - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
-> - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind auf dem PR-Branch; Paket 21 ([Feinschliff vor der Evaluation](docs/designentscheide-21.md), [Prüfbericht](docs/testbericht-ardor-xi-21.md)) ist noch nicht gepusht.
+> - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind auf dem PR-Branch; Paket 21 ([Feinschliff vor der Evaluation](docs/designentscheide-21.md), [Prüfbericht](docs/testbericht-ardor-xi-21.md)) ebenfalls (`adf7ffd`, Stand der Nutzertests). Paket 22 ([Rückmeldungen und Startseite](docs/designentscheide-22.md), [Prüfbericht](docs/testbericht-ardor-xi-22.md)) liegt nur lokal.
 >
 > Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
@@ -318,6 +318,7 @@ Die Usability-Evaluation hat zwei Runden:
 - **Dazwischen:** Die drei Befunde aus Runde 1 sind korrigiert (Kap. 4.1.4).
 - **Runde 2 (17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** geplant mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. **Stand 21.12.2026:** Protokolliert ist eine Person (T1, mit Einschränkungen). T2 testete selbstständig zu Hause, ohne Live-Beobachtung und ohne ausgefülltes Protokoll; dokumentiert ist nur ein Befund: T2 übersah den Einstieg für eine andere Aktivität (Ersatz). Daraus entstand ein sichtbarer Knopf «Andere Aktivität» (Kap. 4.1.13); ob er wirkt, ist **noch nicht erneut geprüft**. Resultate über weitere Personen liegen nicht vor (🔲).
 - **Folgetest ARDOR XI:** vorbereitet, nicht durchgeführt (Aufgabenblätter [ARDOR XI](docs/aufgabenblatt-ardor-xi.md), [13–15](docs/aufgabenblatt-ardor-xi-13-15.md), [Trainer 16](docs/aufgabenblatt-ardor-xi-16.md)). Für diesen Stand gibt es nur automatisierte Prüfungen ([Nachweismatrix](docs/nachweismatrix.md)).
+- **Schriftliche Rückmeldungen zu ARDOR XI (Dezember 2026):** Fünf kurze Texte, drei von aktiven Spielern (T4, T5, T7), einer von einer Person ausserhalb der Zielgruppe (T3) und einer aus Trainersicht (TR2). Gelobt wurden die Gestaltung und die Übersicht auf «Heute». Gewünscht wurden weniger Fragen im Typentest (T4, T7), mehr Anime-Stil auf der ersten Seite (T7), klarere Wege (T3, T7) und Übungen in Bildern (TR2). Es sind Selbstauskünfte ohne beobachtete Aufgaben, darum ohne SUS und Erfolgsquote. Daraus entstand Paket 22 (Kap. 4.1.21, Tabelle «Vom Befund zur offenen Nachprüfung» in den [Designentscheiden 22](docs/designentscheide-22.md)). 🔲 _[Datum, Gerät, Version und Einverständnis je Person ergänzen; Ergebnisse vom 23./24.12. nachtragen]_
 - **Zusätzliche Methode – Experten-Review E1 (17.12.2026):** Expert Walkthrough aller Aufgaben S1–S12 durch eine Person mit Informatik-Hintergrund (dieselbe Person wie T1). 34 Befunde: 5 hoch, 16 mittel, 7 niedrig, 6 gut gelöst. Zählt nicht als Usability-Test und nicht in SUS oder Erfolgsquote. Zusammenfassung: [docs/usability-test.md, Abschnitt 11](docs/usability-test.md#11-experten-review-e1-17122026).
 
 Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md) · Unterlagen pro Person für Runde 2 als PDF: [Spieler](docs/usability/aufgabenblatt-runde2.pdf), [Trainer](docs/usability/aufgabenblatt-runde2-trainer.pdf).
@@ -1024,6 +1025,29 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   technische Erkenntnis, keine Ergebnisse mit externen Testpersonen. Die Wirkung wird in den Nutzertests vom 23. und
   24.12.2026 geprüft.
 
+#### 4.1.21 ARDOR XI · Paket 22 · Startseite, kürzerer Typentest und Übung in Bildern (22.12.2026, lokal)
+
+- **Beschreibung & Nutzen:** Die erste Seite zeigt gross die gewählte Anime-Figur und genau zwei Wege: «Eigene Demo
+  starten» oder «Beispielprofil wählen». Beim Zurückkommen steht «Demo fortsetzen» zuerst. Der Spielertypen-Test lässt
+  sich mit 9 oder 12 Fragen machen, zeigt den Fortschritt und lässt sich unterbrechen. «Hüftheben» ist in drei Bildern
+  mit Text erklärt. «Wo finde ich was?» zeigt auf Wunsch alle Bereiche, und die zwei Wochenzahlen sind klar benannt.
+- **Abgrenzung zum Mindestumfang:** Workflows A–C, Punkte, XP, Ränge und der Aufbau von «Heute» sind unverändert.
+  Bestehende Spielertypen und laufende Tests bleiben gültig. Keine neue Abhängigkeit.
+- **Umsetzung:** [`Startbild.svelte`](src/lib/components/Startbild.svelte) mit drei Bildebenen und CSS-Bewegung (endet
+  nach höchstens 5 Sekunden, abschaltbar); Fragensatz `FRAGEN_KURZ` in [`charaktere.js`](src/lib/charaktere.js) und
+  Wechsel in [`erwachen.js`](src/lib/erwachen.js); SVG-Zeichnungen in
+  [`Hueftheben.svelte`](src/lib/components/Hueftheben.svelte); Seite [`/hilfe`](src/routes/hilfe/+page.svelte).
+- **Nachweise:** [Designentscheide 22](docs/designentscheide-22.md) · [Prüfbericht mit Vorher-Nachher-Bildern](docs/testbericht-ardor-xi-22.md) ·
+  Tests [`paket22.spec.js`](tests/e2e/paket22.spec.js), [`erwachen.spec.js`](tests/e2e/erwachen.spec.js),
+  [`charaktere.test.js`](src/lib/charaktere.test.js).
+
+  ![Startseite vorher, nachher und mit bestehender Demo](docs/screenshots/ardor-xi-22/01-startseite-vorher-nachher.png)
+
+  ![Typentest vorher mit zwölf Fragen, nachher mit Auswahl 9 oder 12 und Fortschritt](docs/screenshots/ardor-xi-22/04-erwachen-vorher-nachher.png)
+
+- **Bezug zur Evaluation:** Ja. Auslöser sind fünf schriftliche Rückmeldungen (Kap. 3.5). Ob die Änderungen helfen, ist
+  noch nicht mit Personen geprüft. 🔲 _[Nachprüfung mit 2–3 Personen]_
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
@@ -1099,6 +1123,10 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - **Claude Code (Paket 19, 21.12.2026):** Endkontrolle aller Reiter, zwei kleine Gestaltungsänderungen (Profil,
     Trainer-Übersicht), Kap. 4.1.8–4.1.18 nach dem Schema der Vorlage und Befundübersicht in 3.5
     ([KI-Logbuch](docs/ki-einsatz.md)).
+  - **Claude Code (Paket 22, 22.12.2026, Modell Claude Opus 5.6):** Startseite, Kurzfassung des Typentests,
+    Übungszeichnungen, Orientierungsseite, Tests und Dokumentation. Das Startbild (Variante D) ist ein **KI-Bild** aus
+    dem Projektchat; ich habe es ausgewählt. 🔲 _[Bildwerkzeug und Datum ergänzen; bestätigen, dass die Figur keine reale
+    Person zeigt]_
   - Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen, ob vor dem 20.12. weitere Tools im Einsatz
     waren]_
 - **Zweck & Umfang**:

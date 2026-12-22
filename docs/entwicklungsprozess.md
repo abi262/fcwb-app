@@ -135,6 +135,15 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
   Ergebnisse im [Prüfbericht](testbericht-ardor-xi-21.md).
 - **[UX]** Noch kein Ergebnis mit Menschen. Die Nutzertests folgen am 23. und 24.12.2026.
 
+## 3d. Paket 22: Rückmeldungen und Einstieg (22.12.2026, lokal, nicht gepusht)
+
+- **[UX] Auslöser:** Fünf schriftliche Rückmeldungen. Mehrfach genannt: zu viele Fragen (T4, T7) und unklare Wege
+  (T3, T7). «Heute» wurde als übersichtlich gelobt (T4).
+- **[PL] Entscheid:** Startseite nach Variante D, Kurzfassung mit neun Fragen, ein Übungsmuster in Bildern. «Heute»
+  bleibt, wie es ist.
+- **Umsetzung und Nachweis:** [Designentscheide 22](designentscheide-22.md), [Prüfbericht](testbericht-ardor-xi-22.md).
+- **[UX]** Die Wirkung ist noch nicht mit Menschen geprüft.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.

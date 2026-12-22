@@ -43,6 +43,16 @@
 | Vom Befund zur Änderung       | [Designentscheide 21](designentscheide-21.md)                                           | Nur Eigenbeobachtungen, keine Ergebnisse mit Testpersonen | PL: Tests am 23./24.12. auswerten           |
 | Zugang zum Trainerbereich     | [Anleitung](anleitung-trainerzugang.md), [rolle.spec.js](../tests/e2e/rolle.spec.js)    | Code in Netlify noch nicht durch die KI prüfbar           | PL: Code setzen, 2-Minuten-Kontrolle machen |
 
+## Ergänzung Paket 22
+
+| Thema                         | Nachweis                                                                                    | Grenze                                            | Restschritt                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| Rückmeldung führt zu Änderung | [Designentscheide 22](designentscheide-22.md), Tabelle je Rückmeldung                       | Fünf Selbstauskünfte, keine beobachteten Aufgaben | PL: Datum, Gerät, Version und Einverständnis ergänzen |
+| Wirkung der Änderungen        | Technisch geprüft ([Prüfbericht 22](testbericht-ardor-xi-22.md))                            | Noch keine Nachprüfung mit Menschen               | PL: drei Fragen mit 2–3 Personen                      |
+| Ausgewogene Kurzfassung       | [charaktere.test.js](../src/lib/charaktere.test.js), `scripts/charakter-verteilung.js kurz` | Rechnung mit gleich häufigen Antworten            | –                                                     |
+| Übung in Bildern              | [paket22.spec.js](../tests/e2e/paket22.spec.js)                                             | Haltung fachlich nicht geprüft                    | Trainer prüft die drei Zeichnungen                    |
+| Herkunft des Startbilds       | KI-Bild, in README 6.1 deklariert                                                           | Werkzeug, Datum und fiktive Figur nicht belegt    | PL: vor einem Push bestätigen                         |
+
 ## Fragen an mich (nur ich kann sie beantworten)
 
 1. Stimmt die Beschreibung der Inspiration «Life Reset» in [Station 2](entwicklungsprozess.md#1-die-stationen)? Was
