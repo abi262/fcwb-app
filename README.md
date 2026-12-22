@@ -1045,8 +1045,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
   ![Typentest vorher mit zwölf Fragen, nachher mit Auswahl 9 oder 12 und Fortschritt](docs/screenshots/ardor-xi-22/04-erwachen-vorher-nachher.png)
 
-- **Bezug zur Evaluation:** Ja. Auslöser sind fünf schriftliche Rückmeldungen (Kap. 3.5). Ob die Änderungen helfen, ist
-  noch nicht mit Personen geprüft. 🔲 _[Nachprüfung mit 2–3 Personen]_
+  ![Startbild: Varianten A bis D, D ist gewählt](docs/screenshots/ardor-xi-22/08-varianten-a-bis-d.png)
+
+- **Bezug zur Evaluation:** Ja. Auslöser sind fünf schriftliche Rückmeldungen (Kap. 3.5). T7 wünschte mehr Anime-Stil
+  auf der ersten Seite; daraus entstanden die Varianten A–D und die Wahl von D. Die motivierende Wirkung ist beabsichtigt,
+  aber noch nicht mit Personen geprüft. 🔲 _[Nachprüfung mit 2–3 Personen]_
 
 ### 4.2 Weitere Erweiterungen
 
@@ -1125,9 +1128,11 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     ([KI-Logbuch](docs/ki-einsatz.md)).
   - **Claude Code (Paket 22, 22.12.2026, Modell Claude Opus 5.6):** Startseite, Kurzfassung des Typentests,
     Übungszeichnungen, Orientierungsseite, Tests und Dokumentation.
-  - **ChatGPT, Bildgenerierung (22.12.2026):** vier Entwürfe A–D für das Startbild. Ich habe Variante D gewählt. Die
-    Figur ist fiktiv und KI-generiert, eine Darstellung einer realen Person ist nicht beabsichtigt
-    ([Vergleich und Auswahl](docs/designentscheide-22.md#startbild-vier-varianten-und-auswahl)).
+  - **ChatGPT mit integrierter OpenAI-Bildgenerierung (22.12.2026, Modellversion nicht ausgewiesen):** vier Entwürfe
+    A–D für das Startbild, schrittweise im Dialog. Richtung und Auswahl (Variante D) kamen von mir. Inspiration waren
+    Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI. Alle vier Figuren sind fiktiv,
+    eine Darstellung realer Personen ist nicht beabsichtigt
+    ([Eingaben](docs/ki-einsatz.md), [Vergleich und Auswahl](docs/designentscheide-22.md#startbild-vier-varianten-und-auswahl)).
   - Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen, ob vor dem 20.12. weitere Tools im Einsatz
     waren]_
 - **Zweck & Umfang**:

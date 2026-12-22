@@ -139,6 +139,9 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 
 - **[UX] Auslöser:** Fünf schriftliche Rückmeldungen. Mehrfach genannt: zu viele Fragen (T4, T7) und unklare Wege
   (T3, T7). «Heute» wurde als übersichtlich gelobt (T4).
+- **[PL] Gestaltung in vier Schritten:** erster Ansatz (A), andere Figur (B), deutlicher Anime-Stil (C), mehr Ausdruck
+  und Aura (D). Ich gab die Richtung vor, ChatGPT erzeugte die Bilder
+  ([Ablauf](designentscheide-22.md#startbild-vier-varianten-und-auswahl)).
 - **[PL] Entscheid:** Startseite nach Variante D, Kurzfassung mit neun Fragen, ein Übungsmuster in Bildern. «Heute»
   bleibt, wie es ist.
 - **Umsetzung und Nachweis:** [Designentscheide 22](designentscheide-22.md), [Prüfbericht](testbericht-ardor-xi-22.md).

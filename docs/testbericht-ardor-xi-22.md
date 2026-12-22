@@ -85,5 +85,5 @@ Zuteilung mit neun Fragen über alle 262 144 Kombinationen: 9.0 bis 11.4 % je Ty
 - Keine Prüfung mit Menschen. Ob der Einstieg klarer ist und neun Fragen reichen, ist offen.
 - Die Haltung in den Zeichnungen zum Hüftheben hat noch kein Trainer geprüft.
 - Kein echtes iPhone oder Android-Gerät und kein Lighthouse-Lauf in diesem Paket.
-- Startbild: mit ChatGPT erstellt, fiktive Figur laut Bestätigung der Projektleitung vom 22.12.2026. Eine technische
-  Prüfung auf Ähnlichkeit mit realen Personen gab es nicht.
+- Startbild: mit ChatGPT erstellt. Alle vier Varianten zeigen laut Projektleitung fiktive Figuren. Die motivierende
+  Wirkung ist beabsichtigt, nicht nachgewiesen. Eine technische Prüfung auf Ähnlichkeit mit realen Personen gab es nicht.

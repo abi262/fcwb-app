@@ -32,30 +32,49 @@ Trainerbereich (die Aufgaben T1–T6 sind noch nicht ausgewertet) und die laufen
 
 ### Startbild: vier Varianten und Auswahl
 
-Alle vier Entwürfe entstanden am 22.12.2026 mit der Bildgenerierung von ChatGPT (OpenAI). Logo, Slogan, Knöpfe, Stadion
-und Alpen sind überall gleich. Unterschiedlich sind Figur und Zeichenstil.
+![Startseitenvarianten A bis D nebeneinander, D ist gewählt](screenshots/ardor-xi-22/08-varianten-a-bis-d.png)
 
-| Variante | Beschreibung                                                                                      | Entscheid [PL]                        |
-| -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| A        | Halb-realistische Figur mit dunklen Locken und Bart, Blick zur Seite, ruhige Pose, dezentes Licht | Entwurfsarchiv                        |
-| B        | Gleiche Gestaltung wie A, zweite Figur mit blonden Haaren                                         | Entwurfsarchiv                        |
-| C        | Ausgeprägter Anime-Stil: harte Schatten, leuchtende Augen, Lichtschweif am Auge, Blick zur Seite  | Nicht gewählt                         |
-| **D**    | Anime-Stil mit dunklen Haaren, direktem Blick, Antritt nach vorne, Grinsen und eisblauer Aura     | **Verbindlich gewählt am 22.12.2026** |
+Alle vier Entwürfe entstanden am 22.12.2026 schrittweise im Dialog mit ChatGPT (integrierte OpenAI-Bildgenerierung).
+Logo, Slogan, Knöpfe, Stadion und Alpen sind überall gleich. Unterschiedlich sind Figur und Zeichenstil.
 
-**Begründung, soweit festgehalten:**
+**Vom Feedback zum Entscheid**
 
-- **[Feedback]** T7 wünschte auf der ersten Seite mehr Anime-Stil.
-- **[PL]** Der Gestaltungsentscheid hebt bei D den direkten Blick, den dynamischen Antritt, das herausfordernde Grinsen
-  und die eisblaue Aura hervor. Genau dieser Charakter ist verbindlich, ohne Neugenerierung und ohne Motivwechsel.
-- **[KI]** Einschätzung von Claude Code: C und D erfüllen den Wunsch von T7 besser als A und B. Nur D schaut die Person
-  vor dem Display direkt an.
-- 🔲 _[Meine persönliche Begründung in eigenen Worten: Warum D und nicht C?]_
+| Schritt           | Eingabe der Projektleitung (Wortlaut)                                                                                                                                             | Ergebnis                                                                             | Entscheid [PL]           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------ |
+| Anlass [Feedback] | –                                                                                                                                                                                 | T7 wünscht auf der ersten Seite mehr Anime-Stil                                      | Startseite neu gestalten |
+| Variante A        | «Kannst du mir schon mal zeigen wie du die neue Startseite im Anime Stil gestalten würdest»                                                                                       | Erster gestalterischer Ansatz: halb-realistische Figur, Blick zur Seite, ruhige Pose | Weiter ausprobieren      |
+| Variante B        | «Mache es mit einem helleren Charakter noch»                                                                                                                                      | Alternative Charaktergestaltung, sonst wie A                                         | Mehr Anime-Stil verlangt |
+| Variante C        | «Mehr Anime Stil Blue Lock»                                                                                                                                                       | Stärker ausgeprägter Anime-Stil: harte Schatten, leuchtende Augen, Lichtschweif      | Mehr Ausdruck verlangt   |
+| **Variante D**    | «Dunkle Haare wäre gut im Anime Stil bischen verrückt aber so voller Elan also so motivierender Blick in dem man wirklich schon eine Aura spührt das den Spieler schon motiviert» | Finale Auswahl: direkter Blick, Grinsen, Antritt nach vorne, eisblaue Aura           | «Perfekt genau ihn»      |
 
-Die Auswahl ist ein Entscheid der Projektleitung und kein Ergebnis eines Nutzertests.
+Die Eingaben sind eine Auswahl aus dem Chat. Ihre Zuordnung zu A bis D ergibt sich aus Reihenfolge und Inhalt. Die KI
+hat die Wünsche in ausführliche Bildanweisungen übersetzt. Richtung und Auswahl bestimmte die Projektleitung.
 
-**Fiktive Figur [PL]:** Die Projektleitung bestätigt: Variante D ist ein fiktiver, KI-generierter Anime-Charakter. Eine
-Darstellung einer realen Person ist nicht beabsichtigt. Personalisierte Figuren sind davon getrennt; sie bleiben lokal
-und sind weder im Repository noch im Build. Die Bilder A bis C liegen nur im lokalen Entwurfsordner.
+**Inspiration:** Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI mit Kristall, Flamme,
+geometrischen Formen und Eisblau. Die festgehaltenen Eingaben verlangen einen Stil, keine bestimmte Figur aus der Serie.
+
+**Persönliche Begründung [PL]** (Entwurf, 🔲 _wartet auf meine Bestätigung_):
+
+> «Ich habe mich für Variante D entschieden, weil der direkte Blick, das selbstbewusste Grinsen und die dynamische
+> Körperhaltung für mich den Ehrgeiz und die Motivation eines Fussballspielers besonders gut verkörpern. Während
+> Variante C bereits einen überzeugenden Anime-Stil hatte, vermittelt Variante D für mich stärker das Gefühl, selbst
+> aktiv werden und über die eigenen Grenzen hinauswachsen zu wollen. Genau diese emotionale Wirkung möchte ich mit
+> ARDOR XI erreichen.»
+
+**Beabsichtigt oder nachgewiesen?**
+
+| Aussage                                                   | Status                                                           |
+| --------------------------------------------------------- | ---------------------------------------------------------------- |
+| Die Seite zeigt mehr Anime-Stil als vorher                | Sichtbar im Vergleich; ob es T7 so meinte, ist nicht nachgefragt |
+| Das Bild soll Ehrgeiz wecken und zum Mitmachen motivieren | **Beabsichtigte** Wirkung der Projektleitung                     |
+| Das Bild motiviert Spieler tatsächlich                    | **Nicht nachgewiesen.** Kein Nutzertest mit Variante D           |
+
+Zum Prüfen eignen sich die offenen Fragen «Wie wirkt die erste Seite auf dich?» und «Worauf hättest du jetzt Lust?».
+Sie nennen die gewünschte Wirkung nicht.
+
+**Fiktive Figuren [PL]:** Die Projektleitung bestätigt: Alle vier Figuren A bis D sind fiktiv und KI-generiert. Eine
+Darstellung realer Personen ist nicht beabsichtigt. In der App ist nur D. Personalisierte Figuren sind davon getrennt;
+sie bleiben lokal und sind weder im Repository noch im Build.
 
 ### Abweichungen von der Vorlage und Grund
 

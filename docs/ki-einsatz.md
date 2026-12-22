@@ -618,19 +618,30 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 ### Startbild für ARDOR XI mit ChatGPT · 22.12.2026
 
 - **Datum:** 22.12.2026 (Zeitstempel der vier Bilddateien).
-- **KI-Werkzeug:** ChatGPT von OpenAI, Bildgenerierung. Die Herkunftsangaben (C2PA) in allen vier Dateien nennen ChatGPT
-  und eine KI-Erzeugung. Ausgelesen, Signatur nicht geprüft. Modellversion: 🔲 _[falls bekannt]_
-- **Auftrag:** Startbild für den Einstieg von ARDOR XI. Prompt: 🔲 _[Wortlaut aus dem Chat ergänzen]_
-- **Ergebnis:** Vier Entwürfe. A und B halb-realistisch mit zwei verschiedenen Figuren, C und D im ausgeprägten
-  Anime-Stil. Vergleich: [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl).
-- **[PL] Eigener Entscheid:** Variante D, verbindlich und ohne Neugenerierung. Anlass war der Wunsch von T7 nach mehr
-  Anime-Stil. 🔲 _[persönliche Begründung in eigenen Worten]_
-- **[PL] Bestätigung:** Die Figur ist fiktiv und KI-generiert. Eine Darstellung einer realen Person ist nicht
+- **KI-Werkzeug:** ChatGPT mit integrierter OpenAI-Bildgenerierung. Modellversion: in dieser Sitzung nicht eindeutig
+  ausgewiesen. Die Herkunftsangaben (C2PA) in allen vier Dateien nennen ChatGPT und eine KI-Erzeugung. Ausgelesen,
+  Signatur nicht geprüft.
+- **Verwendung:** Konzeption, visuelle Exploration, schrittweise Bildgenerierung und Gestaltung der Startseite.
+- **Anlass:** T7 wünschte auf der ersten Seite mehr Anime-Stil.
+- **Meine Eingaben (Auswahl, Wortlaut):**
+  1. «Kannst du mir schon mal zeigen wie du die neue Startseite im Anime Stil gestalten würdest»
+  2. «Mache es mit einem helleren Charakter noch»
+  3. «Mehr Anime Stil Blue Lock»
+  4. «Dunkle Haare wäre gut im Anime Stil bischen verrückt aber so voller Elan also so motivierender Blick in dem man
+     wirklich schon eine Aura spührt das den Spieler schon motiviert»
+  5. «Perfekt genau ihn»
+- **[KI] Anteil:** ChatGPT übersetzte die Wünsche in ausführliche Bildanweisungen und erzeugte die Varianten A bis D.
+- **[PL] Eigener Anteil:** gestalterische Richtung, jede Weiterentwicklung und die Auswahl von Variante D, verbindlich
+  und ohne Neugenerierung. Bilder, Ablauf und Begründung:
+  [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl).
+- **Inspiration:** Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI.
+- **[PL] Bestätigung:** Alle vier Figuren sind fiktiv und KI-generiert. Eine Darstellung realer Personen ist nicht
   beabsichtigt.
-- **Übernommener Anteil:** Nur der Bildausschnitt mit der Figur und zwei daraus gewonnene Lichtebenen
+- **Übernommener Anteil:** Nur der Bildausschnitt mit der Figur D und zwei daraus gewonnene Lichtebenen
   (`static/ardor22/`). Zuschnitt und Lichtebenen erstellte Claude Code. Logo, Texte und Knöpfe sind in der App neu als
   SVG, Text und echte Bedienelemente gebaut.
-- **Verworfen:** A, B und C. Sie sind nicht im Repository.
+- **Verworfen:** A, B und C. Sie stehen nur als Vergleichsbild in der Dokumentation, nicht in der App.
+- **Grenze:** Die motivierende Wirkung ist beabsichtigt, aber nicht mit Nutzern geprüft.
 - **Schutz:** Personalisierte Figuren bleiben getrennt und nur lokal.
 
 ### Paket 22 · Rückmeldungen und Einstieg mit Claude Code · 22.12.2026
