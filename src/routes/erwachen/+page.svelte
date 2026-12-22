@@ -410,7 +410,7 @@
 			<p class="tag">Mentor · Tagesimpuls</p>
 			<p>{data.tagesimpuls}</p>
 		{/if}
-		<a class="knopf go" href="/">Zur Wochenübersicht</a>
+		<a class="knopf go" href={data.weiterZu.href}>{data.weiterZu.text}</a>
 		<a class="knopf" href="?schritt=kraefte">Spielertyp ansehen</a>
 		<a class="knopf" href="?schritt=evolution&stufe=0">Evolution · E bis SSS</a>
 		<a class="knopf" href="?schritt=figur">Figur wechseln</a>
@@ -427,7 +427,7 @@
 		<p class="tag">FCWB · Rückrunde</p>
 		<h1>Deine Woche wartet</h1>
 		<p>Du kannst ohne Test und ohne Pakt trainieren. Es gehen keine Punkte verloren.</p>
-		<a class="knopf go" href="/">Zur Wochenübersicht</a>
+		<a class="knopf go" href={data.weiterZu.href}>{data.weiterZu.text}</a>
 		<a class="knopf" href="/erwachen">Einstieg fortsetzen</a>
 		<p class="klein">
 			Deine bisherigen Antworten bleiben gespeichert, bis du den Test abschliesst.

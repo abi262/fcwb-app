@@ -1,10 +1,23 @@
 <script>
-	import { FOKUS_LABEL, NIVEAU_LABEL, ORT_LABEL, POSITION_LABEL } from '#lib/planung.js';
+	import {
+		FOKUS_LABEL,
+		NIVEAU_LABEL,
+		ORT_LABEL,
+		POSITION_LABEL,
+		UNTERROLLE_LABEL
+	} from '#lib/planung.js';
 	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Player profile (README 4.1.2). Validation on the server (pruefeProfil in #lib/validation.js),
 	// errors below the fields, entered values are kept.
-	let { werte, fehler = {}, abbrechenHref = null } = $props();
+	// action/knopf: the introduction (Paket 21) uses the same form with its own action
+	let {
+		werte,
+		fehler = {},
+		abbrechenHref = null,
+		action = '/profil',
+		knopf = 'Profil speichern'
+	} = $props();
 
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
 
@@ -46,7 +59,7 @@
 <!-- Default action of /profil, without a query in the URL (finding G1) -->
 <form
 	method="POST"
-	action="/profil"
+	{action}
 	novalidate
 	class="formular"
 	{@attach fokusAufFehler(fehler, '[aria-invalid="true"] input')}
@@ -59,6 +72,23 @@
 	{/if}
 
 	{@render auswahl(1, 'position', 'Auf welcher Position spielst du?', POSITION_LABEL)}
+	<!-- Paket 21: optional detail, only shown with «Verteidigung» (CSS, works without JavaScript);
+	     the server ignores it for every other position -->
+	<fieldset class="feld unterrolle">
+		<legend>In der Abwehr spiele ich (freiwillig)</legend>
+		<div class="optionen">
+			{#each Object.entries(UNTERROLLE_LABEL) as [wert, label] (wert)}
+				<label class="option">
+					<input type="radio" name="unterrolle" value={wert} checked={werte.unterrolle === wert} />
+					{label}
+				</label>
+			{/each}
+			<label class="option">
+				<input type="radio" name="unterrolle" value="" checked={!werte.unterrolle} />
+				Keine Angabe
+			</label>
+		</div>
+	</fieldset>
 	{@render auswahl(
 		2,
 		'orte',
@@ -73,7 +103,7 @@
 	<p class="leise"><span class="pflicht">*</span> Pflichtfeld</p>
 
 	<div class="aktionen">
-		<button type="submit" class="btn btn-primaer">Profil speichern</button>
+		<button type="submit" class="btn btn-primaer">{knopf}</button>
 		{#if abbrechenHref}
 			<a class="btn btn-sekundaer" href={abbrechenHref}>Abbrechen</a>
 		{/if}
@@ -101,6 +131,12 @@
 		padding: 0;
 		margin-bottom: 0.3rem;
 		font-weight: 600;
+	}
+	.unterrolle {
+		display: none;
+	}
+	.formular:has(input[name='position'][value='verteidigung']:checked) .unterrolle {
+		display: flex;
 	}
 	.frage-nr {
 		display: block;

@@ -166,6 +166,13 @@ export function pruefeEinsatz(daten) {
 	};
 }
 
+/** Days until a date as text (Paket 21); both dates are ISO dates in Swiss time. null = over */
+export function tageBis(datum, heuteIso) {
+	const n = Math.round((Date.parse(datum) - Date.parse(heuteIso)) / 86_400_000);
+	if (!(n >= 0)) return null;
+	return n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
+}
+
 /** Confirmed sign-ups only count (a withdrawn one is removed) */
 export function freiePlaetze(einsatz) {
 	return Math.max(0, (einsatz?.plaetze ?? 0) - (einsatz?.zusagen?.length ?? 0));

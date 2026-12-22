@@ -4,7 +4,7 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (21.12.2026, Paket 19)
+## Aktueller Stand (22.12.2026, Paket 21)
 
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
@@ -15,6 +15,8 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Lokaler Commit Paket 18                                                 | ✅     | `ff06e33`                                                                                           |
 | Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                     | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
 | README 4.1.x und 4.2.x exakt nach Schema der Vorlage                    | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft   | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Trainer-Code in Netlify setzen (nur Deploy Previews)                    | 🔲     | ich, nach [Anleitung](anleitung-trainerzugang.md)                                                   |
 | Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)     | 🔲     | ich                                                                                                 |
 | Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen    | 🔲     | ich (README 6.1)                                                                                    |
 | Push nach `feat/ardor-xi`, Merge, Deployment                            | 🔲     | ich, nur nach eigener Freigabe                                                                      |

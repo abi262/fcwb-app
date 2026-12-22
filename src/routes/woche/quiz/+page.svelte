@@ -22,6 +22,20 @@
 		<Meldung typ="info" text={data.meldung} schliessenHref="/woche/quiz" />
 	{/if}
 
+	{#if data.gutschrift}
+		{@const g = data.gutschrift}
+		<section class="karte gutschrift" aria-labelledby="gutschrift-titel">
+			<h2 id="gutschrift-titel">Wochenquiz abgeschlossen!</h2>
+			<p class="plus">+{g.plus} Saisonpunkte</p>
+			<p>Dein Stand: {g.vorher} → <strong>{g.nachher} von {g.max}</strong> Saisonpunkten</p>
+			<progress aria-label="Saisonpunkte" value={g.nachher} max={g.max}></progress>
+			{#if g.naechster}
+				<p>Noch {g.naechster.fehlen} Punkte bis zum Trikot «{g.naechster.name}».</p>
+			{/if}
+			<p class="leise">XP sammelst du mit Trainingsminuten. Das Quiz gibt Saisonpunkte.</p>
+		</section>
+	{/if}
+
 	{#if data.auswertung}
 		<section class="karte" aria-labelledby="ergebnis-titel">
 			<p class="label-klein">Woche {data.auswertung.nr} · {data.auswertung.titel}</p>
@@ -84,6 +98,38 @@
 	.karte h2,
 	.karte p {
 		margin: 0;
+	}
+	.gutschrift {
+		border: 2px solid var(--eis);
+		background: radial-gradient(ellipse at top right, #1b4a86, var(--weiss) 70%);
+		animation: aufleuchten 0.9s ease-out;
+	}
+	.plus {
+		font-size: 1.7rem;
+		font-weight: 900;
+		color: var(--eis);
+	}
+	progress {
+		width: 100%;
+		height: 10px;
+		accent-color: var(--eis);
+	}
+	@keyframes aufleuchten {
+		from {
+			box-shadow: 0 0 0 0 var(--eis);
+			transform: scale(0.98);
+		}
+		60% {
+			box-shadow: 0 0 28px 2px var(--eis);
+		}
+	}
+	:global(.ohne-bewegung) .gutschrift {
+		animation: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.gutschrift {
+			animation: none;
+		}
 	}
 	.ergebnisse {
 		margin: 0;

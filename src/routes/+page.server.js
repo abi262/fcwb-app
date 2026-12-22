@@ -4,9 +4,14 @@ import { STATUS, naechsteOffeneEinheit } from '#lib/status.js';
 import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
-import { einheitenDerWoche, gewaehlterSpieler, planDieserWoche } from '#lib/server/spieler.js';
+import {
+	einheitFuerSitzung,
+	einheitenDerWoche,
+	gewaehlterSpieler,
+	planDieserWoche
+} from '#lib/server/spieler.js';
 import { aktuelleSaisonWoche, kabine, PUNKTE_PRO_WOCHE, saisonWochen } from '#lib/kabine.js';
-import { POSITION_LABEL } from '#lib/planung.js';
+import { positionText } from '#lib/planung.js';
 import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import { TEAMTRAINING_TAGE, spieleTage, tageslage, wochenStreifen } from '#lib/tageslage.js';
@@ -17,6 +22,7 @@ import { aufgebotFuer } from '#lib/server/team.js';
 import { auraFuer, charakterInfo, effekteFuer } from '#lib/ardor.js';
 import { figurFuer } from '#lib/aussehen.js';
 import { einladung } from '#lib/erwachen.js';
+import { einfuehrungOffen } from '#lib/einfuehrung.js';
 import { passtZuZiel } from '#lib/entwicklung.js';
 import { uebungenNachId } from '#lib/server/ardorKarte.js';
 
@@ -90,7 +96,7 @@ export async function load({ url, cookies }) {
 			titel:
 				c.haupt?.titel ??
 				SPIELERTYP[spieler.karte?.typ]?.name ??
-				POSITION_LABEL[spieler.profil?.position] ??
+				positionText(spieler.profil) ??
 				'',
 			figur: figurFuer(spieler),
 			kit: k.ausgeruestet.id,
@@ -118,10 +124,15 @@ export async function load({ url, cookies }) {
 		heute,
 		naechsteId: naechste?._id ?? null,
 		naechste: naechste ?? null,
-		position: POSITION_LABEL[spieler.profil?.position] ?? '',
+		position: positionText(spieler.profil) ?? '',
 		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(k),
 		zielHinweis,
-		erwachen: spieler.ardor?.erwachen?.einladungAus ? null : einladung(spieler),
+		einfuehrung: einfuehrungOffen(spieler),
+		// the introduction contains the invitation already
+		erwachen:
+			spieler.ardor?.erwachen?.einladungAus || einfuehrungOffen(spieler)
+				? null
+				: einladung(spieler),
 		plan,
 		level,
 		serie,
@@ -182,13 +193,14 @@ export const actions = {
 	},
 
 	// "Rückgängig" in the message after "erledigt" / "ausgelassen": set the unit back to "offen"
-	rueckgaengig: async ({ request }) => {
+	rueckgaengig: async ({ request, cookies }) => {
 		const data = await request.formData();
-		const id = data.get('id');
+		const id = String(data.get('id') ?? '');
 
-		const ok = await db.updateStatus(id, STATUS.OFFEN);
+		const erlaubt = await einheitFuerSitzung(cookies, id);
+		const ok = erlaubt && (await db.updateStatus(id, STATUS.OFFEN));
 		if (!ok) {
-			if (!(await db.getEinheit(id))) {
+			if (!erlaubt || !(await db.getEinheit(id))) {
 				return fail(404, {
 					fehler: 'Diese Einheit gibt es nicht mehr. Rückgängig machen ist nicht möglich.'
 				});

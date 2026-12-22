@@ -1,5 +1,12 @@
 import { BEWERTUNG_LABEL, ERSATZ_ART_LABEL, WOCHENTAGE } from '#lib/status.js';
-import { FOKUS_LABEL, NIVEAU_LABEL, ORT_LABEL, POSITION_LABEL, istMontag } from '#lib/planung.js';
+import {
+	FOKUS_LABEL,
+	NIVEAU_LABEL,
+	ORT_LABEL,
+	POSITION_LABEL,
+	UNTERROLLE_LABEL,
+	istMontag
+} from '#lib/planung.js';
 
 // Read a text field from the form and remove spaces at the beginning/end
 function text(formData, name) {
@@ -179,7 +186,8 @@ export function pruefeFeedback(formData) {
 }
 
 // Player profile (README 4.1.2): position, places/equipment (several), level, focus
-export const LEERES_PROFIL = { position: '', orte: [], niveau: '', fokus: '' };
+// unterrolle (Paket 21): optional, only for defenders
+export const LEERES_PROFIL = { position: '', unterrolle: '', orte: [], niveau: '', fokus: '' };
 
 export function profilZuWerten(profil) {
 	return profil ? { ...LEERES_PROFIL, ...profil, orte: [...(profil.orte ?? [])] } : LEERES_PROFIL;
@@ -189,6 +197,7 @@ export function profilZuWerten(profil) {
 export function pruefeProfil(formData) {
 	const werte = {
 		position: text(formData, 'position'),
+		unterrolle: text(formData, 'unterrolle'),
 		orte: formData.getAll('orte').map((o) => o.toString()),
 		niveau: text(formData, 'niveau'),
 		fokus: text(formData, 'fokus')
@@ -210,6 +219,11 @@ export function pruefeProfil(formData) {
 	}
 
 	const profil = { position: werte.position, orte, niveau: werte.niveau, fokus: werte.fokus };
+	// Saving replaces the whole profile, so another position also removes an earlier defender role
+	if (werte.position === 'verteidigung' && werte.unterrolle) {
+		if (Object.hasOwn(UNTERROLLE_LABEL, werte.unterrolle)) profil.unterrolle = werte.unterrolle;
+		else fehler.position = 'Diese Rolle in der Abwehr gibt es nicht. Bitte wähle nochmals.';
+	}
 	return { werte, fehler, profil, gueltig: Object.keys(fehler).length === 0 };
 }
 

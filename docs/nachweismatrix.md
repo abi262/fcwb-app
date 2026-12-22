@@ -1,4 +1,4 @@
-# Nachweismatrix nach Bewertungsraster (Stand 21.12.2026, Paket 19)
+# Nachweismatrix nach Bewertungsraster (Stand 22.12.2026, Paket 21)
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
 > Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
@@ -34,6 +34,14 @@
 | Produkt-/Funktionserweiterungen (15) | README 4.1.1–4.1.19, je mit Beschreibung, Abgrenzung, Umsetzung, Nachweis, Bezug zur Evaluation                                              | Schema in Paket 19 für alle Abschnitte 4.1.1–4.1.19 und 4.2.1–4.2.3 per Skript geprüft (fünf Felder, Reihenfolge); die meisten Erweiterungen haben keinen Bezug zur Evaluation (ehrlich mit «Nein» angegeben) | –                                                | PL / KI  | ✅     |
 | Zusätzliche Methoden/Artefakte (10)  | User Stories mit MoSCoW, Kano, Expertenreview E1 ([README 4.2.3](../README.md#423-zusätzliche-methoden-user-stories-moscow-und-kano-modell)) | Kano nur mit T1 ausgewertet                                                                                                                                                                                   | Falls Folgetest mit Kano: Auswertung ergänzen    | PL       | ⚠️     |
 | Projektorganisation (5)              | Issues, Branches, PRs mit CI ([README 5](../README.md#5-projektorganisation-optional)), sprechende Commits                                   | Mehrere Commits «issue pending»; Issue-Entwürfe nur lokal ([docs/issues](issues/))                                                                                                                            | Issues selbst anlegen (keine erfundenen Nummern) | PL       | ⚠️     |
+
+## Ergänzung Paket 21
+
+| Thema                         | Nachweis                                                                                | Grenze                                                    | Restschritt                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------- |
+| Getrennte Testdaten je Person | [demo.spec.js](../tests/e2e/demo.spec.js), [Prüfbericht 21](testbericht-ardor-xi-21.md) | Ein Vorschau-Build löscht alle Demos                      | PL: an den Testtagen nicht bauen            |
+| Vom Befund zur Änderung       | [Designentscheide 21](designentscheide-21.md)                                           | Nur Eigenbeobachtungen, keine Ergebnisse mit Testpersonen | PL: Tests am 23./24.12. auswerten           |
+| Zugang zum Trainerbereich     | [Anleitung](anleitung-trainerzugang.md), [rolle.spec.js](../tests/e2e/rolle.spec.js)    | Code in Netlify noch nicht durch die KI prüfbar           | PL: Code setzen, 2-Minuten-Kontrolle machen |
 
 ## Fragen an mich (nur ich kann sie beantworten)
 

@@ -23,6 +23,7 @@ import {
 import { FIGUREN, figurBeschreibung, figurFuer, figurVon, figurZuteilen } from '#lib/aussehen.js';
 import { ZIEL_OPTIONEN, standardZiele, zielVon } from '#lib/entwicklung.js';
 import { RAENGE, kabine } from '#lib/kabine.js';
+import { einfuehrungOffen } from '#lib/einfuehrung.js';
 
 const SCHRITTE = [
 	'start',
@@ -112,6 +113,13 @@ export async function load({ cookies, url }) {
 
 	return {
 		schritt,
+		// Paket 21: during the introduction the end of the Erwachen leads back to it
+		weiterZu: einfuehrungOffen(spieler)
+			? {
+					href: `/einfuehrung?schritt=${getestet ? 'figur' : 'erwachen'}`,
+					text: 'Weiter in der Einführung'
+				}
+			: { href: '/', text: 'Zur Wochenübersicht' },
 		name: spieler.ardor?.profil?.spitzname || spieler.name,
 		status: e.status,
 		modus: e.modus,

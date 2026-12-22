@@ -44,6 +44,8 @@ test('Training: Generator schlägt vor dem Spiel nur Erholung vor', async ({ pag
 	await page.getByRole('button', { name: 'Vorschlag zeigen' }).click();
 	await expect(page.getByRole('status').getByText(/^Vorschlag ·/)).toBeVisible();
 	await page.getByRole('button', { name: 'Als freiwillige Einheit eintragen' }).click();
+	// wait for the new unit, so axe never runs during the page change
+	await expect(page).toHaveURL(/\/einheiten\/[0-9a-f]{24}$/);
 	await expect(page).not.toHaveURL(/fehler/);
 	await axe(page);
 });

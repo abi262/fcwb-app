@@ -3,7 +3,6 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data, form } = $props();
 
@@ -39,7 +38,6 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
 	{#if data.meldung}
 		<Meldung text={data.meldung} schliessenHref={`/trainer/team?spiel=${t.terminId}`} />
 	{/if}
@@ -81,10 +79,22 @@
 			</fieldset>
 			<button class="btn btn-primaer">Aufgebot speichern</button>
 		</form>
+		{#if t.aufgebot.length}
+			<a class="btn btn-sekundaer" href="/trainer/aufstellung?spiel={t.terminId}">
+				Weiter zur Aufstellung
+			</a>
+		{/if}
 	</section>
 
 	<section class="karte formular" aria-labelledby="rueck-titel">
 		<h2 id="rueck-titel">Rückmeldungen (nur für Trainer)</h2>
+		{#if data.balken}
+			<p class="ohne-abstand">
+				Zugesagt <strong>{data.balken.zugesagt}</strong> · Unsicher
+				<strong>{data.balken.unsicher}</strong> · Abgesagt <strong>{data.balken.abgesagt}</strong> ·
+				Offen <strong>{data.balken.offen}</strong>
+			</p>
+		{/if}
 		{#if data.rueckmeldungen.length === 0}
 			<p class="leise ohne-abstand">Noch keine Rückmeldungen.</p>
 		{/if}

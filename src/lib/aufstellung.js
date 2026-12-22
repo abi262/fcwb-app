@@ -128,7 +128,11 @@ export function setzeSpieler(spots, spotId, spielerId) {
  *  (marked «positionsfremd»), then players already on the pitch with the matching position («bereits
  *  eingesetzt», only if needed). Players who said no are never suggested; «unsicher» and «offen» are marked.
  *  spieler: [{ id, name, position }], antworten: { id: 'dabei' | 'verspaetet' | 'unsicher' | 'abwesend' }
+ *  Paket 21: `unterrolle` (inner/outer defender) only orders players of the same level, nobody is excluded.
  *  returns: [{ id, name, stufe: 'passt' | 'positionsfremd' | 'eingesetzt', hinweis }] */
+const rolleVon = (spotId) =>
+	/^iv/.test(spotId) ? 'innen' : /^[lr]v$/.test(spotId) ? 'aussen' : null;
+
 export function ersatzVorschlaege({ spotId, formation, spots, spieler, aufgebot, antworten = {} }) {
 	const ziel = spotsVon(formation).find((s) => s.id === spotId);
 	if (!ziel) return [];
@@ -142,6 +146,10 @@ export function ersatzVorschlaege({ spotId, formation, spots, spieler, aufgebot,
 				: antworten[id]
 					? null
 					: 'noch keine Antwort';
+	const rolle = rolleVon(spotId);
+	const rollen = Object.fromEntries((spieler ?? []).map((s) => [s.id, s.unterrolle]));
+	const rollenRang = (id) =>
+		!rolle ? 0 : rollen[id] === rolle ? 0 : rollen[id] === 'flexibel' ? 1 : rollen[id] ? 3 : 2;
 	const liste = [];
 	for (const s of spieler ?? []) {
 		if (!imAufgebot.has(s.id) || antworten[s.id] === 'abwesend') continue;
@@ -162,6 +170,7 @@ export function ersatzVorschlaege({ spotId, formation, spots, spieler, aufgebot,
 		(a, b) =>
 			rang[a.stufe] - rang[b.stufe] ||
 			Number(Boolean(a.hinweis)) - Number(Boolean(b.hinweis)) ||
+			rollenRang(a.id) - rollenRang(b.id) ||
 			a.name.localeCompare(b.name, 'de-CH')
 	);
 }

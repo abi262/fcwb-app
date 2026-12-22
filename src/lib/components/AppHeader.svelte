@@ -14,14 +14,16 @@
 		zurueckText = '',
 		aktionHref = '',
 		aktionText = '',
-		ueberlappend = false
+		ueberlappend = false,
+		// Paket 21: own figure of the player on the team banner
+		figur = 'f6'
 	} = $props();
 </script>
 
 <header class="app-header" class:ueberlappend>
 	<div class="header-inhalt" class:team={titel === 'Team'}>
 		{#if titel === 'Team'}<div class="banner" aria-hidden="true">
-				<CharakterFigur figur="f6" ansicht="portrait" effekte={0} />
+				<CharakterFigur {figur} ansicht="portrait" effekte={0} />
 			</div>{/if}
 		<p class="marke">
 			{#if dev}<Vereinsabzeichen />{:else}<img

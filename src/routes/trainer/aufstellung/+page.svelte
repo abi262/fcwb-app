@@ -1,7 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
 
@@ -29,8 +28,6 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
-
 	{#if data.meldung}
 		<Meldung typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
 	{/if}
@@ -46,7 +43,7 @@
 					<option value={s.id}>{s.text}</option>
 				{/each}
 			</select>
-			<button class="btn btn-sekundaer">Wählen</button>
+			<button class="btn btn-sekundaer">Spiel öffnen</button>
 		</form>
 		<form method="POST" action="?/formation" class="inline" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="spiel" value={t.terminId} />
@@ -57,13 +54,21 @@
 					<option value={f}>{f}</option>
 				{/each}
 			</select>
-			<button class="btn btn-sekundaer">Übernehmen</button>
+			<button class="btn btn-sekundaer">Formation übernehmen</button>
 		</form>
 	</div>
 
 	{#if data.aufgebot === 0}
 		<p class="karte ohne-abstand">
-			Noch kein Aufgebot. <a href="/trainer/team?spiel={t.terminId}">Zuerst Spieler aufbieten.</a>
+			Noch kein Aufgebot.
+			<a href="/trainer/team?spiel={t.terminId}#aufgebot-titel">Zuerst Spieler aufbieten.</a>
+		</p>
+	{:else if data.balken}
+		<p class="karte ohne-abstand">
+			Zugesagt <strong>{data.balken.zugesagt}</strong> · Unsicher
+			<strong>{data.balken.unsicher}</strong> · Abgesagt <strong>{data.balken.abgesagt}</strong> ·
+			Offen <strong>{data.balken.offen}</strong>
+			<br /><a href="/trainer/team?spiel={t.terminId}#rueck-titel">Aufgebot und Rückmeldungen</a>
 		</p>
 	{/if}
 
@@ -123,7 +128,9 @@
 								<button class="btn btn-sekundaer vorschlag" name="spieler" value={v.id}>
 									<span>{v.name}</span>
 									<span class="stufe {v.stufe}">
-										{STUFE[v.stufe]}{v.hinweis ? ` · ${v.hinweis}` : ''}
+										{STUFE[v.stufe]}{v.position ? ` · ${v.position}` : ''}{v.hinweis
+											? ` · ${v.hinweis}`
+											: ''}
 									</span>
 								</button>
 							</form>

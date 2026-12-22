@@ -299,3 +299,12 @@ entschieden.
 62. **Issues für Paket 16.**
     - Kontext: Commits tragen «issue pending». Branch `feat/ardor-xi-16-quality` ist lokal, nicht gepusht.
     - Vorschlag: Issues anlegen und im PR nennen.
+63. **Abwehrrollen (Paket 21).**
+    - Kontext: «Innen», «Aussen» und «Flexibel» ordnen nur die Ersatzvorschläge. Trainingsregeln je Rolle fehlen.
+    - Vorschlag: Mit dem Trainer klären, ob sich das Training unterscheiden soll.
+64. **Wissens-XP für das Quiz (Paket 21).**
+    - Kontext: Das Quiz gibt 10 Saisonpunkte, aber keine XP. XP bleiben an Trainingsminuten gebunden.
+    - Vorschlag: Erst nach den Nutzertests entscheiden.
+65. **Anmeldefrist für Helfereinsätze (Paket 21).**
+    - Kontext: Die App zeigt nur die Tage bis zum Einsatz, keine eigene Frist.
+    - Vorschlag: Im Trainertest fragen, ob eine Frist nötig ist.

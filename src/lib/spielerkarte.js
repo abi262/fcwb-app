@@ -121,7 +121,7 @@ export function pruefeSpielerkarte(formData) {
 	});
 	if (werte.typ !== '' && !Object.hasOwn(SPIELERTYP, werte.typ))
 		fehler.typ = 'Bitte wähle einen Typ.';
-	if (!figur(werte.figur)) fehler.figur = 'Bitte wähle eine Figur.';
+	if (!figur(werte.figur)) fehler.figur = 'Bitte wähle ein Motiv.';
 
 	const gueltig = Object.keys(fehler).length === 0;
 	const karte = gueltig

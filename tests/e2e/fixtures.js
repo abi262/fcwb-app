@@ -55,3 +55,8 @@ export { expect };
 export function wochenstand(page) {
 	return page.getByRole('region', { name: 'Wochenstand' });
 }
+
+/** Paket 21: the shared sample players are folded below the own demo on «Wer bist du?» */
+export async function gemeinsameSpieler(page) {
+	await page.locator('summary', { hasText: 'Gemeinsame Beispielspieler' }).click();
+}

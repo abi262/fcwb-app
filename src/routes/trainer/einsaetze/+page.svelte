@@ -1,7 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 	import EinsatzFormular from '#lib/components/EinsatzFormular.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
@@ -21,8 +20,6 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
-
 	{#if data.meldung}
 		<Meldung typ="erfolg" text={data.meldung} schliessenHref="/trainer/einsaetze" />
 	{/if}
@@ -42,7 +39,7 @@
 			{#each data.einsaetze as e (e._id)}
 				<li class="karte einsatz" class:vorbei={e.vorbei}>
 					<p class="label-klein">
-						{data.arten[e.art]} · {datumKurz(e.datum)} · {e.von}–{e.bis}
+						{data.arten[e.art]} · {datumKurz(e.datum)}{e.inTagen ? ` (${e.inTagen})` : ''} · {e.von}–{e.bis}
 					</p>
 					<h2>{e.titel}</h2>
 					{#if e.ort}<p class="ohne-abstand">Treffpunkt: {e.ort}</p>{/if}

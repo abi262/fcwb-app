@@ -3,7 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
 import { SPIELER_COOKIE } from '#lib/cookies.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
+import { datumInZuerich, positionText } from '#lib/planung.js';
 import { SPIELE, datumKurz } from '#lib/spielplan.js';
 import {
 	FORMATIONEN,
@@ -17,7 +17,7 @@ import {
 } from '#lib/aufstellung.js';
 import { ANTWORTEN } from '#lib/teamlogik.js';
 import { aktuellesSpielId, rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
-import { KONFLIKT, revAus } from '#lib/trainerbereich.js';
+import { KONFLIKT, antwortBalken, revAus } from '#lib/trainerbereich.js';
 
 // Paket 16 (B5): tactics board. Formation, positions by tapping (links and buttons, so it works with the
 // keyboard and without JavaScript), bench, availability from the replies to the game and substitute
@@ -55,10 +55,13 @@ export async function load({ url, cookies, locals }) {
 	const spieler = alleSpieler.map((s) => ({
 		id: s._id,
 		name: s.name,
-		position: s.profil?.position ?? null
+		position: s.profil?.position ?? null,
+		unterrolle: s.profil?.unterrolle ?? null,
+		text: positionText(s.profil)
 	}));
 	const positionen = Object.fromEntries(spieler.map((s) => [s.id, s.position]));
 	const namen = Object.fromEntries(spieler.map((s) => [s.id, s.name]));
+	const texte = Object.fromEntries(spieler.map((s) => [s.id, s.text]));
 	const gewaehlt = url.searchParams.get('wahl');
 	const wahl = spotsVon(formation).some((s) => s.id === gewaehlt) ? gewaehlt : null;
 	const fremd = new Set(positionsfremd(spots, formation, positionen));
@@ -96,14 +99,17 @@ export async function load({ url, cookies, locals }) {
 			.map((id) => ({
 				id,
 				name: namen[id] ?? '?',
-				position: POSITION_LABEL[positionen[id]] ?? 'Position offen',
+				position: texte[id] ?? 'Position offen',
 				antwort: ANTWORTEN[antworten[id]] ?? 'Noch keine Antwort',
 				abgesagt: antworten[id] === 'abwesend'
 			})),
 		aufgebot: aufgebot.length,
+		balken: aufgebot.length ? antwortBalken(rueck.zusammenfassung) : null,
 		wahl,
 		vorschlaege: wahl
-			? ersatzVorschlaege({ spotId: wahl, formation, spots, spieler, aufgebot, antworten })
+			? ersatzVorschlaege({ spotId: wahl, formation, spots, spieler, aufgebot, antworten }).map(
+					(v) => ({ ...v, position: texte[v.id] ?? null })
+				)
 			: [],
 		feldspieler: wahl
 			? spotsVon(formation)

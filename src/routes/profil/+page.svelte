@@ -13,11 +13,14 @@
 
 	let { data, form } = $props();
 
-	const WEITERE = [
+	let weitere = $derived([
+		...(data.spieler.demo
+			? [{ href: '/demo', titel: 'Meine Demo', text: 'Fortsetzen oder zurücksetzen', icon: 'info' }]
+			: []),
 		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie', icon: 'verlauf' },
 		{ href: '/mehr', titel: 'Einstellungen', text: 'Bewegung und weitere Seiten', icon: 'info' },
 		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
-	];
+	]);
 	const ANSICHTEN = [
 		{ id: 'karte', name: 'Karte' },
 		{ id: 'ganz', name: 'Ganzkörper' },
@@ -165,6 +168,32 @@
 			<ProfilKarte karte={a.karte} level={a.level} effekte={a.effekte} />
 		{/if}
 
+		{#if a.ansicht !== 'team'}
+			<section class="kasten" aria-labelledby="stufen-titel">
+				<h2 id="stufen-titel">Deine Trikots</h2>
+				<ul class="stufen">
+					{#each a.stufen as s (s.id)}
+						<li>
+							<a
+								href="/kabine"
+								class:an={s.zustand === 'angelegt'}
+								class:zu={s.zustand.startsWith('gesperrt')}
+								style:--rang={s.farbe}
+								title="{s.name}: {s.zustand}"
+							>
+								<strong>{s.id}</strong>
+								<span class="sr-only">{s.name}, {s.zustand}</span>
+								<span aria-hidden="true">
+									{s.zustand === 'angelegt' ? '✓' : s.zustand === 'frei' ? 'frei' : '🔒'}
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+				<p>Neue Trikots gibt es mit Saisonpunkten. Anlegen kannst du sie in der Kabine.</p>
+			</section>
+		{/if}
+
 		{#if a.erwachen !== 'fertig'}
 			<section class="kasten einladung">
 				<p class="tag">Freiwillig · ca. 3–5 Minuten</p>
@@ -199,7 +228,7 @@
 
 		<h2 class="abschnitt">Weitere Bereiche</h2>
 		<ul class="bereiche">
-			{#each WEITERE as b (b.href)}
+			{#each weitere as b (b.href)}
 				<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
 			{/each}
 		</ul>
@@ -248,6 +277,34 @@
 </main>
 
 <style>
+	.stufen {
+		list-style: none;
+		margin: 0.5rem 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.4rem;
+	}
+	.stufen a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.3rem;
+		min-height: 44px;
+		border: 1px solid var(--rang);
+		border-radius: 10px;
+		color: var(--text);
+		font-size: var(--schrift-klein);
+		text-decoration: none;
+	}
+	.stufen .an {
+		background: #122e57;
+		border-width: 2px;
+	}
+	.stufen .zu {
+		border-style: dashed;
+		color: var(--text-leise);
+	}
 	.kulisse {
 		position: absolute;
 		inset: 0 0 0 auto;

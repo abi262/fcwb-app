@@ -4,9 +4,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import TrainerEinheit from '#lib/components/TrainerEinheit.svelte';
 	import { zaehltAlsErledigt } from '#lib/status.js';
-	import { POSITION_LABEL } from '#lib/planung.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data, form } = $props();
 
@@ -32,11 +30,9 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
-
 	<!-- Paket 16 (B2): dashboard from real data only -->
 	<section class="karte dashboard" aria-labelledby="termin-titel">
-		<p class="label-klein">Nächster Termin</p>
+		<p class="label-klein">Nächstes Spiel{d.termin?.bis ? ` · ${d.termin.bis}` : ''}</p>
 		{#if d.termin}
 			<h2 id="termin-titel">{d.termin.text}</h2>
 			{#if d.balken}
@@ -57,8 +53,11 @@
 				<p class="ohne-abstand">Noch kein Aufgebot: Es gibt noch keine Antworten.</p>
 			{/if}
 			<!-- Paket 19: the main action sits on the next match, like the Paket 16 mockup -->
-			<a class="btn btn-primaer termin-aktion" href="/trainer/team">
-				{d.balken ? 'Rückmeldungen verwalten' : 'Aufgebot festlegen'}
+			<a
+				class="btn btn-primaer termin-aktion"
+				href="/trainer/team?spiel={d.termin.terminId}#{d.balken ? 'rueck-titel' : 'aufgebot-titel'}"
+			>
+				{d.balken ? 'Rückmeldungen verwalten' : `Aufgebot für ${d.termin.gegner} festlegen`}
 			</a>
 		{:else}
 			<h2 id="termin-titel">Kein Spiel mehr in dieser Rückrunde</h2>
@@ -74,7 +73,18 @@
 				{/each}
 			</ul>
 		{:else}
-			<p class="ohne-abstand">Im Moment ist nichts offen.</p>
+			<p class="ohne-abstand">Im Moment ist nichts Weiteres offen.</p>
+		{/if}
+		{#if d.offeneEinsaetze.length}
+			<h3>Freie Helferplätze</h3>
+			<ul class="helfer">
+				{#each d.offeneEinsaetze as e (e._id)}
+					<li>
+						<strong>{e.titel}</strong> · {e.wann} · {e.frei}
+						{e.frei === 1 ? 'Platz' : 'Plätze'} frei
+					</li>
+				{/each}
+			</ul>
 		{/if}
 		<div class="kacheln">
 			<a class="btn btn-sekundaer" href="/trainer/einsaetze">
@@ -82,6 +92,17 @@
 			</a>
 		</div>
 	</section>
+
+	{#if d.woche}
+		<section class="karte" aria-labelledby="woche-titel">
+			<p class="label-klein">Diese Woche · Woche {d.woche.nr} von 12</p>
+			<h2 id="woche-titel">{d.woche.schwerpunkt}</h2>
+			<p class="ohne-abstand">Status: <strong>{d.woche.status}</strong></p>
+			<a class="btn btn-sekundaer termin-aktion" href="/trainer/woche/{d.woche.nr}">
+				Aktuelle Woche öffnen
+			</a>
+		</section>
+	{/if}
 
 	<section class="karte" aria-labelledby="beteiligung-titel">
 		<h2 id="beteiligung-titel">Trainingsbeteiligung diese Woche</h2>
@@ -123,7 +144,6 @@
 	<p class="leise hinweis-prototyp">
 		Mit Trainer-Code angemeldet. Hier wählt der Trainer Trainingspläne für die Spieler und erfasst,
 		bearbeitet und löscht einzelne Einheiten.
-		<a href="/trainer/anmelden">Abmelden</a>
 	</p>
 
 	{#if data.meldung}
@@ -168,7 +188,7 @@
 					<a class="karte spieler-zeile" href={`/trainer/spieler/${s._id}`}>
 						<span class="titel">{s.name}</span>
 						<span class="leise">
-							{s.position ? POSITION_LABEL[s.position] : 'Profil fehlt noch'}
+							{s.position ?? 'Profil fehlt noch'}
 						</span>
 						<span class="plan" class:ohne-plan={!s.plan}>
 							{#if s.plan}
@@ -296,6 +316,7 @@
 	}
 	.termin-aktion {
 		margin-top: 0.9rem;
+		text-align: center;
 	}
 	.aufgaben {
 		margin: 0 0 0.6rem;
@@ -310,6 +331,14 @@
 		/* inline keeps the list bullet on the first line when the task text wraps at 360 px */
 		display: inline;
 		line-height: 1.6;
+	}
+	h3 {
+		margin: 0.6rem 0 0.3rem;
+		font-size: 1rem;
+	}
+	.helfer {
+		margin: 0 0 0.6rem;
+		padding-left: 1.1rem;
 	}
 	.kacheln {
 		display: flex;

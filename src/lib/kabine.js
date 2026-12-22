@@ -183,6 +183,23 @@ export function saisonPunkte(spieler, einheiten = []) {
 	return Math.min(summe, PUNKTE_MAX);
 }
 
+/** Paket 21: what the quiz of week nr added, from the same source as everywhere (no second counter).
+ *  returns: { plus, vorher, nachher, max, naechster: { name, fehlen } | null } */
+export function quizGutschrift(spieler, einheiten, nr) {
+	const quiz = { ...spieler?.saison?.quiz };
+	delete quiz[nr];
+	const vorher = saisonPunkte({ ...spieler, saison: { ...spieler?.saison, quiz } }, einheiten);
+	const nachher = saisonPunkte(spieler, einheiten);
+	const n = naechsterRang(nachher);
+	return {
+		plus: nachher - vorher,
+		vorher,
+		nachher,
+		max: PUNKTE_MAX,
+		naechster: n ? { name: n.rang.name, fehlen: n.fehlen } : null
+	};
+}
+
 /** Highest rank reached with these points */
 export function rangAus(punkte) {
 	const p = Math.max(0, Number(punkte) || 0);

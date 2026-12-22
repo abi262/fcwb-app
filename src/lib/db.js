@@ -4,6 +4,7 @@ import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
 import { beispielSammlungen, planvorlagen } from '#lib/server/beispieldaten.js';
 import { waehlerSchluessel } from '#lib/teamlogik.js';
+import { DEMO_MAX, demoDokumente, demoErlaubt } from '#lib/server/demo.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -50,10 +51,13 @@ function sortByWeekday(a, b) {
 }
 */
 
-// returns: all players (oldest first) or null on database error
+// Paket 21: players of an own demo never appear in the roster, call-up or statistics of the shared team
+const OHNE_DEMO = { demo: { $exists: false } };
+
+// returns: all players of the team (oldest first, without demos) or null on database error
 async function getSpielerListe() {
 	try {
-		const liste = await db.collection('spieler').find({}).sort({ _id: 1 }).toArray();
+		const liste = await db.collection('spieler').find(OHNE_DEMO).sort({ _id: 1 }).toArray();
 		return liste.map(toPlain);
 	} catch (error) {
 		console.log(error.message);
@@ -79,7 +83,7 @@ async function getErsterSpielerId() {
 	try {
 		const erster = await db
 			.collection('spieler')
-			.findOne({}, { sort: { _id: 1 }, projection: { _id: 1 } });
+			.findOne(OHNE_DEMO, { sort: { _id: 1 }, projection: { _id: 1 } });
 		return erster?._id.toString() ?? null;
 	} catch (error) {
 		console.log(error.message);
@@ -128,7 +132,8 @@ const ARDOR_BEREICHE = [
 	'ziele',
 	'profil',
 	'kabine',
-	'erfolge'
+	'erfolge',
+	'einfuehrung' // Paket 21: step of the introduction { schritt, fertig }
 ];
 function setzeArdor(id, felder) {
 	const pfade = Object.keys(felder ?? {});
@@ -1110,7 +1115,16 @@ async function setzeTestdatenZurueck() {
 	try {
 		// Codex review P7: the sample data module is pure; the writing happens here
 		const { leeren, dokumente } = beispielSammlungen();
-		for (const name of leeren) await db.collection(name).deleteMany({});
+		// Paket 21: running demos of other people are not part of the shared sample data and stay
+		const demos = await db
+			.collection('spieler')
+			.find({ demo: { $exists: true } }, { projection: { _id: 1 } })
+			.toArray();
+		const loeschen = {
+			spieler: OHNE_DEMO,
+			einheiten: { spielerId: { $nin: demos.map((d) => d._id.toString()) } }
+		};
+		for (const name of leeren) await db.collection(name).deleteMany(loeschen[name] ?? {});
 		for (const [name, docs] of Object.entries(dokumente)) {
 			if (docs.length > 0) await db.collection(name).insertMany(docs);
 		}
@@ -1120,6 +1134,69 @@ async function setzeTestdatenZurueck() {
 		return false;
 	}
 }
+
+//////////////////////////////////////////
+// Own demo per test person (Paket 21, src/lib/server/demo.js). Only in test and preview databases.
+//////////////////////////////////////////
+
+const demoAktiv = demoErlaubt(DB_NAME);
+
+async function loescheDemos(filter) {
+	const demos = await db
+		.collection('spieler')
+		.find({ demo: { $exists: true }, ...filter }, { projection: { _id: 1 } })
+		.toArray();
+	if (!demos.length) return;
+	await db
+		.collection('einheiten')
+		.deleteMany({ spielerId: { $in: demos.map((d) => d._id.toString()) } });
+	await db.collection('spieler').deleteMany({ _id: { $in: demos.map((d) => d._id) } });
+}
+
+// Start a demo: removes expired demos and the earlier demo of this device (no growing pile of data).
+// returns: id of the new player, "voll" (too many demos) or null on error
+const starteDemo = (vorlage, { schluesselHash, alterHash = null, tag, heuteIso }) =>
+	versuch(async () => {
+		if (!demoAktiv) return null;
+		const id = new ObjectId().toString();
+		const neu = demoDokumente(vorlage, { id, schluesselHash, tag, heuteIso });
+		if (!neu) return null;
+		await loescheDemos({ 'demo.ablauf': { $lte: new Date() } });
+		const anzahl = await db.collection('spieler').countDocuments({ demo: { $exists: true } });
+		if (anzahl >= DEMO_MAX) return 'voll';
+		if (neu.einheiten.length) await db.collection('einheiten').insertMany(neu.einheiten);
+		await db.collection('spieler').insertOne(neu.spieler);
+		// only after the new demo exists, so a failure never costs the running one
+		if (alterHash) await loescheDemos({ 'demo.schluessel': alterHash });
+		return id;
+	}, null);
+
+// returns: player of the running demo with this key hash, or null
+const getDemo = (schluesselHash) =>
+	versuch(async () => {
+		if (!demoAktiv || !schluesselHash) return null;
+		return toPlain(
+			await db
+				.collection('spieler')
+				.findOne({ 'demo.schluessel': schluesselHash, 'demo.ablauf': { $gt: new Date() } })
+		);
+	}, null);
+
+// Put exactly one demo back to its start state (same id and key). returns: true if done
+const setzeDemoZurueck = (schluesselHash, { tag, heuteIso }) =>
+	versuch(async () => {
+		const alt = await getDemo(schluesselHash);
+		if (!alt) return false;
+		const neu = demoDokumente(alt.demo.vorlage, { id: alt._id, schluesselHash, tag, heuteIso });
+		const { _id, ...felder } = neu.spieler;
+		const result = await db
+			.collection('spieler')
+			.replaceOne({ _id, 'demo.schluessel': schluesselHash }, felder);
+		if (result.matchedCount !== 1) return false;
+		await db.collection('einheiten').deleteMany({ spielerId: alt._id });
+		if (neu.einheiten.length) await db.collection('einheiten').insertMany(neu.einheiten);
+		return true;
+	}, false);
 
 // export all functions so that they can be used in other files
 export default {
@@ -1191,5 +1268,9 @@ export default {
 	setzeFeedback,
 	setzePause,
 	deleteEinheit,
-	setzeTestdatenZurueck
+	setzeTestdatenZurueck,
+	demoAktiv,
+	starteDemo,
+	getDemo,
+	setzeDemoZurueck
 };

@@ -2,7 +2,6 @@
 	import { onDestroy, onMount } from 'svelte';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { spielMinute } from '#lib/live.js';
 	import { datumKurz } from '#lib/spielplan.js';
@@ -42,8 +41,6 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
-
 	{#if data.meldung}
 		<Meldung typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
 	{/if}
@@ -58,12 +55,15 @@
 				<option value={s.id}>{s.text}</option>
 			{/each}
 		</select>
-		<button class="btn btn-sekundaer">Wählen</button>
+		<button class="btn btn-sekundaer">Spiel öffnen</button>
 	</form>
 
 	{#if !live}
 		<section class="karte" aria-labelledby="start-titel">
 			<h2 id="start-titel">Noch nicht angepfiffen</h2>
+			<p class="ohne-abstand">
+				<strong>FCWB – {t.gegner}</strong><br />{datumKurz(t.datum)}, {t.zeit} Uhr
+			</p>
 			<p class="ohne-abstand">
 				Die Uhr läuft ab dem Anpfiff auf dem Server. Neuladen oder ein zweites Gerät zeigen dieselbe
 				Minute.

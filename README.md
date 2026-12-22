@@ -1,10 +1,10 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Versionen (Stand 21.12.2026):**
+> **Versionen (Stand 22.12.2026):**
 >
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt den Stand der Usability-Runde 2 (siehe «Getestete Version»).
 > - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
-> - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind noch nicht gepusht.
+> - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind auf dem PR-Branch; Paket 21 ([Feinschliff vor der Evaluation](docs/designentscheide-21.md), [Prüfbericht](docs/testbericht-ardor-xi-21.md)) ist noch nicht gepusht.
 >
 > Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
@@ -995,6 +995,34 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 - **Bezug zur Evaluation:** Nein. Wunsch der Projektleitung nach eigenem Durchklicken; noch mit niemandem getestet.
   Im Folgetest soll geprüft werden, ob Spieler Illustration und tatsächliche Ausrüstung unterscheiden.
+
+#### 4.1.20 ARDOR XI · Paket 21 · Eigene Demo, Einführung und Feinschliff (22.12.2026, lokal)
+
+- **Beschreibung & Nutzen:** Jede Testperson startet eine **eigene, getrennte Demo** ohne Konto und verändert keine
+  fremden Einträge. Wer neu startet, wird in sechs überspringbaren Schritten durch Position, Training, Ziel, Erwachen,
+  Figur und Spielerkarte geführt. Verteidiger können «Innen», «Aussen» oder «Flexibel» angeben. Nach dem Quiz zeigt die
+  App die Gutschrift und den neuen Punktestand. Trikots erscheinen auf der eigenen Figur. Der Trainerbereich hat genau
+  eine Navigation und zeigt das nächste Spiel, die aktuelle Woche und freie Helferplätze.
+- **Abgrenzung zum Mindestumfang:** Workflows A–C, Punkteregeln, XP und Rangstufen sind unverändert. Eigene Demos gibt es
+  nur in Test- und Vorschau-Datenbanken, nie in der Live-App. Teamfunktionen bleiben gemeinsam und sind in der Demo nur
+  zum Ansehen. Die Abwehrrolle ändert keine Trainingsregeln.
+- **Umsetzung:** Demo-Logik in [`demo.js`](src/lib/server/demo.js) mit Zufallsschlüssel im httpOnly-Cookie, Prüfsumme in
+  der Datenbank, Ablauf nach 7 Tagen und Seite [`/demo`](src/routes/demo/+page.server.js); Einführung in
+  [`einfuehrung.js`](src/lib/einfuehrung.js) und [`/einfuehrung`](src/routes/einfuehrung/+page.server.js); Rolle in
+  [`planung.js`](src/lib/planung.js) und [`aufstellung.js`](src/lib/aufstellung.js); Gutschrift in
+  [`kabine.js`](src/lib/kabine.js); [`TrainerNavigation.svelte`](src/lib/components/TrainerNavigation.svelte). Keine neue
+  Abhängigkeit.
+- **Nachweise:** [Designentscheide 21](docs/designentscheide-21.md) · [Prüfbericht mit Vorher-Nachher-Bildern](docs/testbericht-ardor-xi-21.md) ·
+  [Anleitung Trainerzugang](docs/anleitung-trainerzugang.md) · Tests [`demo.spec.js`](tests/e2e/demo.spec.js),
+  [`demo.test.js`](src/lib/server/demo.test.js), [`paket21.test.js`](src/lib/paket21.test.js).
+
+  ![Einstieg mit eigener Demo: «Neu starten» oder ein Beispielprofil wählen](docs/screenshots/ardor-xi-21/nachher-einstieg-handy.png)
+
+  ![Quiz: Gutschrift mit altem und neuem Stand der Saisonpunkte](docs/screenshots/ardor-xi-21/nachher-quiz-fertig-handy.png)
+
+- **Bezug zur Evaluation:** Nein. Grundlage sind Eigenbeobachtungen der Projektleitung beim Durchklicken und eine
+  technische Erkenntnis, keine Ergebnisse mit externen Testpersonen. Die Wirkung wird in den Nutzertests vom 23. und
+  24.12.2026 geprüft.
 
 ### 4.2 Weitere Erweiterungen
 

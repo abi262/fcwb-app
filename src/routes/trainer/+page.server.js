@@ -5,7 +5,9 @@ import { GELOESCHT_COOKIE, ZURUECKGESETZT_COOKIE } from '#lib/cookies.js';
 import { zaehltAlsErledigt } from '#lib/status.js';
 import { letzteWochen } from '#lib/tagebuch.js';
 import { DATEN_FEHLER, einheitenDerWoche, planDieserWoche } from '#lib/server/spieler.js';
-import { datumInZuerich } from '#lib/planung.js';
+import { datumInZuerich, positionText } from '#lib/planung.js';
+import { aktuelleSaisonWoche } from '#lib/kabine.js';
+import { teamwochenUebersicht } from '#lib/teamwoche.js';
 import { naechstesSpiel, datumKurz } from '#lib/spielplan.js';
 import { rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
 import {
@@ -13,15 +15,18 @@ import {
 	antwortBalken,
 	aufgabenListe,
 	beteiligung,
-	revAus
+	freiePlaetze,
+	revAus,
+	tageBis
 } from '#lib/trainerbereich.js';
 
 const TEAMZIEL_MAX = 120;
 
 // Paket 16 (B2): dashboard on top of the trainer overview, only from real data (no data: «Noch keine
 // Daten», never invented numbers). The roster and the units stay below, under the same address.
-async function dashboard(uebersicht) {
-	const spiel = naechstesSpiel(datumInZuerich());
+async function dashboard(uebersicht, wochenNr) {
+	const heute = datumInZuerich();
+	const spiel = naechstesSpiel(heute);
 	const termin = spiel ? await spielTermin(spiel.id) : null;
 	const [rueck, aufstellung, einsaetze, team] = await Promise.all([
 		termin ? rueckmeldungenFuer(termin, { trainer: true }) : null,
@@ -31,11 +36,14 @@ async function dashboard(uebersicht) {
 	]);
 	if (!einsaetze || !team) error(503, DATEN_FEHLER);
 	const z = rueck?.zusammenfassung ?? null;
-	const kommende = einsaetze.filter((e) => e.datum >= datumInZuerich());
+	const kommende = einsaetze.filter((e) => e.datum >= heute);
+	const woche = teamwochenUebersicht(team).find((w) => w.nr === wochenNr) ?? null;
 	return {
 		termin: termin
 			? {
 					terminId: termin.terminId,
+					gegner: termin.gegner,
+					bis: tageBis(termin.datum, heute),
 					text: `${datumKurz(termin.datum)} · ${termin.zeit} · ${termin.gegner}`,
 					aufgebot: termin.aufgebot?.length ?? 0
 				}
@@ -47,7 +55,21 @@ async function dashboard(uebersicht) {
 			erinnert: termin?.erinnert ?? {},
 			aufstellung,
 			einsaetze: kommende
-		}),
+			// the call-up is already the main button of the next game
+		}).filter((a) => a.id !== 'aufgebot'),
+		woche: woche
+			? { nr: woche.nr, schwerpunkt: woche.schwerpunkt, status: woche.statusLabel }
+			: null,
+		offeneEinsaetze: kommende
+			.filter((e) => freiePlaetze(e) > 0)
+			.sort((a, b) => a.datum.localeCompare(b.datum))
+			.slice(0, 3)
+			.map((e) => ({
+				_id: e._id,
+				titel: e.titel,
+				frei: freiePlaetze(e),
+				wann: `${datumKurz(e.datum)}, ${tageBis(e.datum, heute)}`
+			})),
 		beteiligung: beteiligung(uebersicht),
 		teamziel: {
 			text: team.teamziel ?? '',
@@ -60,7 +82,7 @@ async function dashboard(uebersicht) {
 
 // Trainer overview: all players with their training plan (README 4.1.2) and the units
 // planned by hand for the first player (as before the plans existed)
-export async function load({ url, cookies, locals }) {
+export async function load({ url, cookies }) {
 	const liste = await db.getSpielerListe();
 	if (!liste || liste.length === 0) error(503, DATEN_FEHLER);
 
@@ -74,7 +96,7 @@ export async function load({ url, cookies, locals }) {
 		uebersicht.push({
 			_id: spieler._id,
 			name: spieler.name,
-			position: spieler.profil?.position ?? null,
+			position: positionText(spieler.profil),
 			plan,
 			erledigt: einheiten.filter((e) => zaehltAlsErledigt(e.status)).length,
 			total: einheiten.length,
@@ -97,8 +119,7 @@ export async function load({ url, cookies, locals }) {
 		spieler: { _id: liste[0]._id, name: liste[0].name },
 		einheiten: einheitenErster,
 		uebersicht,
-		dashboard: await dashboard(uebersicht),
-		rolle: locals.trainer?.name ?? null,
+		dashboard: await dashboard(uebersicht, aktuelleSaisonWoche(liste[0])),
 		meldung:
 			zurueckgesetzt && url.searchParams.get('meldung') === 'zurueckgesetzt'
 				? { text: RESET_MELDUNG, typ: 'erfolg' }

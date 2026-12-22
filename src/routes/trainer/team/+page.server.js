@@ -3,7 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
 import { SPIELER_COOKIE } from '#lib/cookies.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
+import { datumInZuerich, positionText } from '#lib/planung.js';
 import { SPIELE, datumKurz } from '#lib/spielplan.js';
 import { spotsVon } from '#lib/aufstellung.js';
 import {
@@ -18,7 +18,7 @@ import {
 	pruefeZeitaenderung
 } from '#lib/teamlogik.js';
 import { aktuellesSpielId, rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
-import { KONFLIKT, erinnerungsText, revAus } from '#lib/trainerbereich.js';
+import { KONFLIKT, antwortBalken, erinnerungsText, revAus } from '#lib/trainerbereich.js';
 
 // ARDOR XI (A5): trainer tools of the team area. Protected by hooks.server.js (/trainer/**: only with a
 // valid trainer session; every action without it gets 403). Paket 16: trainer and co-trainer, same rights.
@@ -71,11 +71,12 @@ export async function load({ url, cookies, locals }) {
 		spieler: alleSpieler.map((s) => ({
 			id: s._id,
 			name: s.name,
-			position: POSITION_LABEL[s.profil?.position] ?? 'Position offen'
+			position: positionText(s.profil) ?? 'Position offen'
 		})),
 		antworten: ANTWORTEN,
 		rueckmeldungen: rueck.liste.map((r) => ({ ...r, name: namen[r.spielerId] ?? '?' })),
 		zusammenfassung: rueck.zusammenfassung,
+		balken: termin.aufgebot?.length ? antwortBalken(rueck.zusammenfassung) : null,
 		formation: aufstellung?.entwurf?.formation ?? '4-3-3',
 		spots: spotsVon(aufstellung?.entwurf?.formation).map((s) => ({ id: s.id, kurz: s.kurz })),
 		entwurf: aufstellung?.entwurf ?? null,

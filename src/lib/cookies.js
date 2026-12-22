@@ -8,3 +8,9 @@ export const GELOESCHT_COOKIE = 'fcwb_geloescht';
 
 // Set by the action "Testdaten zurücksetzen" for 60 seconds, read and removed by the trainer overview
 export const ZURUECKGESETZT_COOKIE = 'fcwb_zurueckgesetzt';
+
+// Paket 21: random key of the own demo (httpOnly); the database only knows its hash
+export const DEMO_COOKIE = 'fcwb_demo';
+
+// Paket 21: set for 60 seconds when the weekly quiz was really saved, read and removed by the quiz page
+export const QUIZ_COOKIE = 'fcwb_quiz_gutschrift';

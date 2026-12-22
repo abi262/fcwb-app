@@ -12,7 +12,7 @@ import { freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import { etappen } from '#lib/saisonreise.js';
 import { TEAMTRAINING_TAGE, TEAMTRAINING_ZEIT, spieleTage } from '#lib/tageslage.js';
 import { DAUERN, trainingVorschlag } from '#lib/generator.js';
-import { KATEGORIE_LABEL, ORT_KURZ, ORT_LABEL, POSITION_LABEL } from '#lib/planung.js';
+import { KATEGORIE_LABEL, ORT_KURZ, ORT_LABEL, positionText } from '#lib/planung.js';
 import { STATUS_LABEL, WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 
 // ARDOR XI (A4, design draft Paket 11): week calendar with own units, team trainings and games,
@@ -99,7 +99,7 @@ export async function load({ cookies, url }) {
 		naechsteEtappe: nr && nr < 12 ? reise[nr] : reise[0],
 		kalender,
 		heute,
-		position: POSITION_LABEL[spieler.profil?.position] ?? '',
+		position: positionText(spieler.profil) ?? '',
 		auswahl,
 		vorschlag: vorschlag
 			? {

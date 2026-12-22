@@ -1,4 +1,5 @@
 import db from '#lib/db.js';
+import { figurFuer } from '#lib/aussehen.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER, gewaehlterSpieler } from '#lib/server/spieler.js';
 import { heute as heuteInZuerich } from '#lib/server/heute.js';
@@ -29,6 +30,7 @@ import {
 	spieleMitAufgebot,
 	trainingTermin
 } from '#lib/server/team.js';
+import { DEMO_TEAM_HINWEIS } from '#lib/server/demo.js';
 import { EINSATZ_ARTEN, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 import { sichtbarkeitFuer } from '#lib/ardor.js';
@@ -107,6 +109,9 @@ export async function load({ cookies, url, locals }) {
 		bereich,
 		bereiche: BEREICHE,
 		trainer,
+		// Paket 21: in an own demo the shared team is only shown (the actions refuse as well)
+		figur: figurFuer(spieler),
+		nurAnsehen: spieler.demo ? DEMO_TEAM_HINWEIS : null,
 		team: { name: TEAM.name, trainer: team.trainer, teamziel: team.teamziel },
 		system: SYSTEM,
 		nr,
@@ -245,6 +250,7 @@ export const actions = {
 	// player makes two sign-ups of the same player at the same time run one after the other.
 	einsatz: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { einsatzFehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const einsatz = await db.getEinsatz(String(daten.get('id') ?? ''));
 		if (!einsatz || einsatz.datum < datumInZuerich()) {
@@ -285,6 +291,7 @@ export const actions = {
 
 	antworten: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const termin = await terminAusFormular(daten, spieler);
 		if (!termin) return fail(404, { fehler: 'Diesen Termin gibt es nicht (mehr).' });
@@ -305,6 +312,7 @@ export const actions = {
 
 	gelesen: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const termin = await terminAusFormular(await request.formData(), spieler);
 		if (!termin || !darfAntworten(termin, spieler._id)) {
 			return fail(403, { fehler: 'Für dieses Spiel bist du nicht aufgeboten.' });
@@ -317,6 +325,7 @@ export const actions = {
 
 	reagieren: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const reaktion = String(daten.get('reaktion') ?? '');
 		if (!REAKTIONEN.includes(reaktion)) return fail(400, { fehler: 'Unbekannte Reaktion.' });
@@ -332,6 +341,7 @@ export const actions = {
 
 	umfrage: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const id = String(daten.get('id') ?? '');
 		const ankuendigung = ((await db.getAnkuendigungen()) ?? []).find((a) => a._id === id);
@@ -348,6 +358,7 @@ export const actions = {
 
 	stimme: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const termin = await terminAusFormular(daten, spieler);
 		if (!termin || termin.art !== 'spiel') return fail(404, { fehler: 'Keine Abstimmung offen.' });
@@ -366,6 +377,7 @@ export const actions = {
 
 	anerkennung: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
 		const an = String(daten.get('an') ?? '');
 		const art = String(daten.get('art') ?? '');

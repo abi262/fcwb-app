@@ -2,12 +2,21 @@
 	import '../app.css';
 	import { navigating, page } from '$app/state';
 	import HauptNavigation from '#lib/components/HauptNavigation.svelte';
+	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data, children } = $props();
 	// no navigation while choosing a player: the other pages need a selected player.
 	// Paket 14: «Das Erwachen» is a full-screen scene; «Später» and the ARDOR XI mark lead back.
 	let mitNavigation = $derived(
-		!page.url.pathname.startsWith('/wer-bist-du') && !page.url.pathname.startsWith('/erwachen')
+		!['/wer-bist-du', '/erwachen', '/einfuehrung', '/demo'].some((p) =>
+			page.url.pathname.startsWith(p)
+		)
+	);
+	// Paket 21: one navigation at a time; the trainer area has its own with a way back to the player view
+	let trainerNav = $derived(
+		Boolean(data.trainerName) &&
+			/^\/trainer(\/|$)/.test(page.url.pathname) &&
+			page.url.pathname !== '/trainer/anmelden'
 	);
 </script>
 
@@ -19,7 +28,9 @@
 {/if}
 
 <div class="app" class:ohne-bewegung={data.ohneBewegung} class:mit-navigation={mitNavigation}>
-	{#if mitNavigation}
+	{#if trainerNav}
+		<TrainerNavigation rolle={data.trainerName} />
+	{:else if mitNavigation}
 		<HauptNavigation />
 	{/if}
 	{@render children()}

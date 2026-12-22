@@ -30,7 +30,7 @@
 	<title>Team · {titel} · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Team" untertitel="{data.team.name} · {data.system}" />
+<AppHeader titel="Team" figur={data.figur} untertitel="{data.team.name} · {data.system}" />
 
 <main class="inhalt">
 	<Unterreiter reiter={data.bereiche} aktiv={data.bereich} label="Bereiche im Team" basis="/team" />
@@ -40,6 +40,10 @@
 	{/if}
 	{#if form?.fehler}
 		<Meldung typ="fehler" text={form.fehler} />
+	{/if}
+
+	{#if data.nurAnsehen}
+		<p class="karte ohne-abstand">{data.nurAnsehen}</p>
 	{/if}
 
 	{#if data.bereich === 'uebersicht'}
@@ -102,13 +106,15 @@
 						Deine Antwort: <strong>{data.antworten[data.training.eigene.antwort]}</strong>
 					</p>
 				{/if}
-				<RueckmeldeFormular
-					terminId={data.training.terminId}
-					antworten={data.antworten}
-					gruende={data.gruende}
-					eigene={data.training.eigene}
-					idPrefix="training"
-				/>
+				{#if !data.nurAnsehen}
+					<RueckmeldeFormular
+						terminId={data.training.terminId}
+						antworten={data.antworten}
+						gruende={data.gruende}
+						eigene={data.training.eigene}
+						idPrefix="training"
+					/>
+				{/if}
 				<p class="leise ohne-abstand klein-text">Vorschau: Verbindlich bleibt SpielerPlus.</p>
 			</section>
 		{/if}
@@ -129,6 +135,7 @@
 						{#each data.reaktionen as r (r)}
 							<button
 								class="reaktion"
+								disabled={Boolean(data.nurAnsehen)}
 								name="reaktion"
 								value={r}
 								aria-pressed={a.eigeneReaktion === r}
@@ -138,7 +145,7 @@
 							</button>
 						{/each}
 					</form>
-					{#if a.umfrage}
+					{#if a.umfrage && !data.nurAnsehen}
 						<form method="POST" action="?/umfrage" class="umfrage" {@attach sperreBeimSenden()}>
 							<input type="hidden" name="id" value={a._id} />
 							<fieldset>
@@ -205,7 +212,7 @@
 							Alle {e.plaetze} Plätze sind vergeben.
 						{/if}
 					</p>
-					{#if e.ich || e.frei > 0}
+					{#if !data.nurAnsehen && (e.ich || e.frei > 0)}
 						<form method="POST" action="?/einsatz" {@attach sperreBeimSenden()}>
 							<input type="hidden" name="id" value={e._id} />
 							<button
@@ -489,7 +496,7 @@
 				{/if}
 				{#if data.abstimmung.abgestimmt}
 					<p class="ohne-abstand"><strong>Du hast abgestimmt.</strong></p>
-				{:else}
+				{:else if !data.nurAnsehen}
 					<form method="POST" action="?/stimme" class="zeile-form" {@attach sperreBeimSenden()}>
 						<input type="hidden" name="terminId" value={t.terminId} />
 						<label for="mvp-wahl">Deine Stimme</label>
@@ -507,22 +514,27 @@
 
 		<section class="karte" aria-labelledby="anerk-titel">
 			<h2 id="anerk-titel" class="klein">Anerkennung</h2>
-			<form method="POST" action="?/anerkennung" class="zeile-form" {@attach sperreBeimSenden()}>
-				<label for="anerk-an">An</label>
-				<select id="anerk-an" name="an" required>
-					<option value="">Mitspieler wählen</option>
-					{#each data.mitspieler as m (m.id)}
-						<option value={m.id}>{m.name}</option>
-					{/each}
-				</select>
-				<label for="anerk-art">Wofür</label>
-				<select id="anerk-art" name="art" required>
-					{#each Object.entries(data.anerkennungArten) as [id, text] (id)}
-						<option value={id}>{text}</option>
-					{/each}
-				</select>
-				<button class="btn btn-sekundaer">Anerkennung senden</button>
-			</form>
+			{#if !data.nurAnsehen}<form
+					method="POST"
+					action="?/anerkennung"
+					class="zeile-form"
+					{@attach sperreBeimSenden()}
+				>
+					<label for="anerk-an">An</label>
+					<select id="anerk-an" name="an" required>
+						<option value="">Mitspieler wählen</option>
+						{#each data.mitspieler as m (m.id)}
+							<option value={m.id}>{m.name}</option>
+						{/each}
+					</select>
+					<label for="anerk-art">Wofür</label>
+					<select id="anerk-art" name="art" required>
+						{#each Object.entries(data.anerkennungArten) as [id, text] (id)}
+							<option value={id}>{text}</option>
+						{/each}
+					</select>
+					<button class="btn btn-sekundaer">Anerkennung senden</button>
+				</form>{/if}
 			{#if data.anerkennungen.length}
 				<ul class="liste">
 					{#each data.anerkennungen as a (a._id)}

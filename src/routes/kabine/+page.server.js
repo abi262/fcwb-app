@@ -1,4 +1,5 @@
 import db from '#lib/db.js';
+import { DEMO_TEAM_HINWEIS } from '#lib/server/demo.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { kabine, rangVon, RANG_IDS, sammlung, STUFEN_15, trikotZulaessig } from '#lib/kabine.js';
 import {
@@ -48,7 +49,10 @@ export async function load({ url, cookies }) {
 		effektNamen: EFFEKTE,
 		sammlung: sammlung(spieler, einheiten),
 		// highest rank can be shared with the team once, only by the player's own click
-		teilbar: daten.rang.id !== 'E' && !geteilt.includes(daten.rang.id) ? daten.rang : null,
+		teilbar:
+			!spieler.demo && daten.rang.id !== 'E' && !geteilt.includes(daten.rang.id)
+				? daten.rang
+				: null,
 		meldung:
 			angelegt && angelegt === daten.ausgeruestet.id
 				? `Trikot «${daten.ausgeruestet.name}» angelegt.`
@@ -110,6 +114,7 @@ export const actions = {
 	teilen: async ({ request, cookies }) => {
 		const id = String((await request.formData()).get('rang') ?? '');
 		const { spieler, punkte } = await ladeKabine(cookies);
+		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const geteilt = bereitsGeteilt(spieler);
 		if (!rangVon(id) || id === 'E' || !trikotZulaessig(id, punkte) || geteilt.includes(id)) {
 			return fail(400, { fehler: 'Dieser Aufstieg kann nicht geteilt werden.' });

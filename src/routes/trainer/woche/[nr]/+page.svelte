@@ -1,7 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
@@ -23,7 +22,6 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
 	{#if form?.allgemein}
 		<Meldung typ="fehler" text={form.allgemein} />
 	{/if}

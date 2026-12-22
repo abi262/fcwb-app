@@ -3,7 +3,7 @@
 // the client can never award anything. Only editions in VERGEBBAR_DURCH_TRAINER may be awarded
 // (study version: Captain), so no sporting success is invented by the app.
 import db from '#lib/db.js';
-import { POSITION_LABEL } from '#lib/planung.js';
+import { positionText } from '#lib/planung.js';
 import { SONDEREDITIONEN, VERGEBBAR_DURCH_TRAINER } from '#lib/kabine.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 
@@ -39,7 +39,7 @@ export async function spielerProfilFuerTrainer(locals, spielerId) {
 	const [karte] = await teamKarten([spieler]);
 	return {
 		karte,
-		position: POSITION_LABEL[spieler.profil?.position] ?? null,
+		position: positionText(spieler.profil),
 		editionen: SONDEREDITIONEN.filter((e) => erfolge[e.id]).map((e) => e.name)
 	};
 }

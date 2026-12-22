@@ -1,6 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import FigurBild from '#lib/components/FigurBild.svelte';
 	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { FIGUREN, SPIELERTYP, TYP_FRAGEN, ZEIT_OPTIONEN, figur } from '#lib/spielerkarte.js';
@@ -35,7 +36,9 @@
 
 	{#if karte && meineFigur}
 		<section class="karte ergebnis" aria-labelledby="ergebnis-titel">
-			<FigurBild figur={meineFigur} gross />
+			<div class="portrait" aria-hidden="true">
+				<CharakterFigur figur={data.figurId} ansicht="portrait" effekte={0} />
+			</div>
 			<div>
 				<p class="label-klein">{meineFigur.name} · {meineFigur.tag}</p>
 				<h2 id="ergebnis-titel">{data.name} · {SPIELERTYP[karte.typ].name}</h2>
@@ -49,7 +52,7 @@
 	{:else}
 		<p class="ohne-abstand">
 			Dein Profil steht schon. Hier ergänzt du freiwillig, wie viel Zeit du hast, welcher Typ du
-			bist und mit welcher Figur du in der Kabine auftauchst. Am Plan ändert das nichts.
+			bist und welches Motiv zu dir passt. Deine Figur bleibt gleich. Am Plan ändert das nichts.
 		</p>
 		<!-- Decision W3 (Pakete 13–15): this type is the «Trainingsstil»; the character type comes from
 		     «Das Erwachen». The saved answers stay as they are. -->
@@ -137,11 +140,11 @@
 		</section>
 
 		<section class="abschnitt" aria-labelledby="figur-titel">
-			<h2 id="figur-titel">Figur</h2>
+			<h2 id="figur-titel">Motiv</h2>
 			<fieldset class="feld" class:ungueltig={fehler.figur}>
-				<legend>Mit welcher Figur trittst du auf? <span class="pflicht">*</span></legend>
+				<legend>Welches Motiv passt zu dir? <span class="pflicht">*</span></legend>
 				<p class="leise ohne-abstand" id="figur-hilfe">
-					Frei wählbar. Deine Position im Profil bleibt gleich.
+					Frei wählbar. Deine Position und deine Figur bleiben gleich.
 				</p>
 				<div
 					class="figuren"
@@ -193,6 +196,14 @@
 		display: flex;
 		gap: 1rem;
 		align-items: flex-start;
+	}
+	.portrait {
+		flex: none;
+		width: 96px;
+		height: 128px;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #0c203d;
 	}
 	.ergebnis h2 {
 		margin: 0.1rem 0 0.3rem;

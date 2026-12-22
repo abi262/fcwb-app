@@ -9,7 +9,15 @@
 	import { dev } from '$app/environment';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
-	let { rang, bild = rang.kit, gesperrt = false, gross = false, hinweis = '' } = $props();
+	// figur (Paket 21): the player sees every kit on the own figure
+	let {
+		rang,
+		bild = rang.kit,
+		gesperrt = false,
+		gross = false,
+		hinweis = '',
+		figur = 'f1'
+	} = $props();
 
 	let figurKit = $derived(rang.torwartKit && bild === rang.torwartKit ? `TW-${rang.id}` : rang.id);
 	let bildFehlt = $state(false);
@@ -20,7 +28,7 @@
 		{#if gesperrt}
 			<div class="silhouette">
 				<CharakterFigur
-					figur="f1"
+					{figur}
 					kit={rang.id}
 					silhouette
 					effekte={0}
@@ -39,7 +47,7 @@
 			<span class="glanz" aria-hidden="true"></span>
 		{:else}
 			<div class="figur-kit" data-kit={figurKit}>
-				<CharakterFigur figur="f1" kit={figurKit} effekte={0} beschreibung="Trikot {rang.name}" />
+				<CharakterFigur {figur} kit={figurKit} effekte={0} beschreibung="Trikot {rang.name}" />
 			</div>
 			<span class="glanz" aria-hidden="true"></span>
 		{/if}

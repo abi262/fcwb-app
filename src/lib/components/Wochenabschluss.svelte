@@ -2,6 +2,8 @@
 	// Weekly quiz and review below the units (Paket 07, README 4.1.8). The links come after the
 	// units and do not change their priority. Status always as text and colour; points sober,
 	// without praise. A skipped unit is neutral: no status points, no deduction (decision 20.12.2026).
+	import { PUNKTE } from '#lib/kabine.js';
+
 	let { woche } = $props();
 </script>
 
@@ -34,6 +36,9 @@
 			</span>
 		</li>
 	</ul>
+	<p class="leise">
+		Quiz und Rückblick geben je {PUNKTE.quiz} Saisonpunkte. XP sammelst du mit Trainingsminuten.
+	</p>
 </section>
 
 <style>

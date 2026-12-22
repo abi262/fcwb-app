@@ -32,15 +32,15 @@ const SEITEN = [
 	['/woche/quiz', 'Heute'],
 	['/woche/rueckblick', 'Heute'],
 	['/trainer/anmelden', 'Profil'],
-	['/trainer', null],
-	['/trainer/woche', null],
-	['/trainer/woche/5', null],
+	['/trainer', 'Übersicht'],
+	['/trainer/woche', 'Planung'],
+	['/trainer/woche/5', 'Planung'],
 	// Paket 16: trainer area
-	['/trainer/einsaetze', null],
-	['/trainer/aufstellung', null],
-	['/trainer/aufstellung?wahl=lv', null],
-	['/trainer/live', null],
-	['/trainer/team', null],
+	['/trainer/einsaetze', 'Übersicht'],
+	['/trainer/aufstellung', 'Aufstellung'],
+	['/trainer/aufstellung?wahl=lv', 'Aufstellung'],
+	['/trainer/live', 'Live'],
+	['/trainer/team', 'Aufstellung'],
 	['/gibt-es-nicht', null]
 ];
 
@@ -53,8 +53,16 @@ test('all pages at 360 px: dark design without contrast errors, no horizontal sc
 	const probleme = [];
 	for (const [pfad, aktiv] of SEITEN) {
 		await page.goto(pfad);
-		const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
+		// Paket 21: the trainer area has its own navigation instead of the player navigation (never both)
+		const trainer = /^\/trainer(?!\/anmelden)/.test(pfad);
+		const nav = page.getByRole('navigation', {
+			name: trainer ? 'Trainer-Bereich' : 'Hauptnavigation'
+		});
 		await expect(nav, pfad).toBeVisible();
+		await expect(
+			page.getByRole('navigation', { name: trainer ? 'Hauptnavigation' : 'Trainer-Bereich' }),
+			pfad
+		).toHaveCount(0);
 		if (aktiv) {
 			await expect(nav.locator('[aria-current="page"]'), pfad).toHaveText(aktiv);
 		}

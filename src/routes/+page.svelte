@@ -64,6 +64,11 @@
 	{:else}
 		<TagesKarte lage={data.lage} trainer={data.team.trainer} />
 	{/if}
+	{#if data.einfuehrung}
+		<a class="karte-hinweis" href="/einfuehrung">
+			Einführung fortsetzen (Schritt {data.einfuehrung.nr} von {data.einfuehrung.anzahl})
+		</a>
+	{/if}
 	{#if data.meldung?.art === 'verschoben'}
 		<Meldung typ="erfolg" text={data.meldung.text} schliessenHref="/" />
 	{/if}
@@ -208,6 +213,9 @@
 
 	<footer class="fuss">
 		<a href="/profil">Mein Profil</a>
+		{#if data.spieler.demo}
+			<a href="/demo">Meine Demo</a>
+		{/if}
 		<a href="/wer-bist-du">Nicht {data.spieler.name}? Spieler wechseln</a>
 	</footer>
 </main>

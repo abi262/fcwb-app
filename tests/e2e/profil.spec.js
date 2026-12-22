@@ -1,6 +1,6 @@
 // Extension 4.1.2: player selection without a password and the profile on the first start
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, wochenstand } from './fixtures.js';
+import { test, expect, wochenstand, gemeinsameSpieler } from './fixtures.js';
 
 async function keineAxeFehler(page) {
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -15,6 +15,7 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Wer bist du?' })).toBeVisible();
+	await gemeinsameSpieler(page);
 	// Finding R1-2: both pages say what comes next
 	await expect(
 		page.getByText('Beim ersten Mal stellst du danach in 4 kurzen Fragen')
@@ -61,6 +62,7 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 test('Spieler wechseln zeigt die Einheiten des anderen Spielers', async ({ page, startseite }) => {
 	await startseite();
 	await page.getByRole('link', { name: 'Nicht Testspieler? Spieler wechseln' }).click();
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Torwart Test' }).click();
 
@@ -79,6 +81,7 @@ test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
 	const ohneQuery = (url) => new URL(url).search === '';
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 
 	const auswahl = page.waitForRequest((r) => r.method() === 'POST');
@@ -101,9 +104,11 @@ test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
 test('Auswahl und Profil ohne Barrierefreiheits-Fehler', async ({ page, context }) => {
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await keineAxeFehler(page);
 	await page.goto('/profil'); // no player selected: back to the selection
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Stürmer Test' }).click();
 	await expect(page).toHaveURL(/\/profil$/);
@@ -117,6 +122,7 @@ test('Einrichten ohne seitliches Scrollen, auch auf kleinen Handys', async ({ pa
 		await context.clearCookies();
 		await page.setViewportSize({ width: breite, height: 664 });
 		await page.goto('/wer-bist-du');
+		await gemeinsameSpieler(page);
 		const seitenbreite = () => page.evaluate(() => document.documentElement.scrollWidth);
 		expect(await seitenbreite()).toBe(breite);
 		await page.waitForLoadState('networkidle');

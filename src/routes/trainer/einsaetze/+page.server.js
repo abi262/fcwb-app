@@ -9,7 +9,8 @@ import {
 	freiePlaetze,
 	konflikteFuer,
 	pruefeEinsatz,
-	revAus
+	revAus,
+	tageBis
 } from '#lib/trainerbereich.js';
 
 // Paket 16 (B4): helper slots, club events, test games, material, car pools and single tasks.
@@ -47,6 +48,7 @@ export async function load({ url, locals }) {
 			hinweis: e.hinweis,
 			rev: e.rev,
 			vorbei: e.datum < heute,
+			inTagen: tageBis(e.datum, heute),
 			frei: freiePlaetze(e),
 			zusagen: e.zusagen.map((z) => ({
 				name: namen[z.spielerId] ?? 'Unbekannt',

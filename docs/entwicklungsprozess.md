@@ -126,6 +126,15 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
   persönlichen Zugängen (Login pro Spieler) liesse sich ein Porträt eindeutig einer Person zuordnen und freiwillig in
   der App anzeigen, weiterhin ohne Upload, Export und Teamansicht.
 
+## 3c. Paket 21: Feinschliff vor der Nutzerevaluation (22.12.2026, lokal, nicht gepusht)
+
+- **[PL] Auslöser:** Sechs Eigenbeobachtungen beim Durchklicken und die Erkenntnis, dass sich Testpersonen mit
+  gemeinsamen Beispielspielern gegenseitig beeinflussen.
+- **[PL] Entscheid:** Eigene Demo zuerst, danach Trainerbereich, Positionen, Quiz, Figuren und Einführung.
+- **Umsetzung und Nachweis:** Tabelle «Vom Befund zum Nachweis» in den [Designentscheiden 21](designentscheide-21.md),
+  Ergebnisse im [Prüfbericht](testbericht-ardor-xi-21.md).
+- **[UX]** Noch kein Ergebnis mit Menschen. Die Nutzertests folgen am 23. und 24.12.2026.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.

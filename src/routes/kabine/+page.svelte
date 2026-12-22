@@ -152,6 +152,7 @@
 					<li>
 						<TrikotKarte
 							rang={r}
+							figur={data.figur}
 							bild={r.bild}
 							gesperrt={!r.frei}
 							hinweis={r.id === an.id ? 'Angelegt' : `${r.seltenheit} · Freigeschaltet`}

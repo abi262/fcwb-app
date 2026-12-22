@@ -1,7 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
 
 	let { data } = $props();
 </script>
@@ -18,10 +17,19 @@
 />
 
 <main class="inhalt">
-	<TrainerNavigation rolle={data.rolle} />
 	{#if data.meldung}
 		<Meldung text={data.meldung} schliessenHref="/trainer/woche" />
 	{/if}
+	{#if data.aktuell}
+		<section class="karte karte-akzent aktuell" aria-labelledby="aktuell-titel">
+			<p class="label-klein">Diese Woche · Woche {data.aktuell.nr} von {data.wochen.length}</p>
+			<h2 id="aktuell-titel">{data.aktuell.schwerpunkt}</h2>
+			<p class="ohne-abstand">Status: <strong>{data.aktuell.statusLabel}</strong></p>
+			<a class="btn btn-primaer" href="/trainer/woche/{data.aktuell.nr}">Aktuelle Woche öffnen</a>
+		</section>
+	{/if}
+	<h2 class="ohne-abstand">Alle Wochen</h2>
+	<p class="ohne-abstand">{data.freigegeben} von {data.wochen.length} Wochen freigegeben</p>
 	<p class="leise ohne-abstand">
 		Vorschlag aus dem Saisonplan für zwölf Wochen. Du passt den Schwerpunkt an, prüfst die
 		Spieleransicht und gibst die Woche frei. Erst dann sehen die Spieler sie.
@@ -50,6 +58,14 @@
 
 <style>
 	.ohne-abstand {
+		margin: 0;
+	}
+	.aktuell {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.aktuell h2 {
 		margin: 0;
 	}
 	.liste {

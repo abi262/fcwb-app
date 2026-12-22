@@ -596,6 +596,25 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Konsequenz:** Beide Gestaltungsänderungen gehören in den nächsten Test mit Spielern und Trainer.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### Paket 21 · Feinschliff vor der Nutzerevaluation mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `09e3f9d`. Nicht gepusht, nicht deployt.
+- **Anlass:** Nutzertests am 23. und 24.12.2026; stabile Testversion hat Vorrang.
+- **Quelle:** `Prototyping/FCWB-Paket-21-Testfreigabe/` (vier Dateien) und zwei schriftliche Aufträge der
+  Projektleitung mit sechs Eigenbeobachtungen und der Ergänzung «eigene Demo».
+- **[PL] Eigener Entscheid:** Plan mit zehn Schritten freigegeben; eigene Demo mit höchster Priorität; Punkteregeln
+  bleiben; personalisierte Bilder bleiben lokal; kein Push ohne Freigabe.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Auftrag: planen, umsetzen, prüfen,
+  dokumentieren.
+- **[KI] Übernommener Anteil:** Demo mit Zufallsschlüssel, Einführung aus vorhandenen Bausteinen, Abwehrrolle als
+  freiwillige Zusatzangabe, Gutschrift nach dem Quiz, eine Trainernavigation, eigene Figur in Kabine und Team-Kopf.
+- **[KI] Verworfen:** Wissens-XP für das Quiz (nur Vorschlag), eigene Trainingsregeln je Abwehrrolle, eigenes
+  Anmeldefrist-Feld für Helfer.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 21](testbericht-ardor-xi-21.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Die Testpersonen starten mit einer eigenen Demo; offene Fragen stehen in den
+  [Designentscheiden 21](designentscheide-21.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

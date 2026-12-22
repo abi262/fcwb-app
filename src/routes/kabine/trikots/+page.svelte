@@ -43,21 +43,26 @@
 			<div class="vergleich">
 				<div>
 					<p class="label-klein">Vorher</p>
-					<TrikotKarte rang={data.vorig} hinweis="ab {data.vorig.ab} Punkten" />
+					<TrikotKarte figur={data.figur} rang={data.vorig} hinweis="ab {data.vorig.ab} Punkten" />
 				</div>
 				<div>
 					<p class="label-klein">Diese Stufe</p>
-					<TrikotKarte rang={data.rang} hinweis="ab {data.rang.ab} Punkten" />
+					<TrikotKarte figur={data.figur} rang={data.rang} hinweis="ab {data.rang.ab} Punkten" />
 				</div>
 			</div>
 		{:else}
-			<TrikotKarte rang={data.rang} gross hinweis="Startstufe" />
+			<TrikotKarte figur={data.figur} rang={data.rang} gross hinweis="Startstufe" />
 		{/if}
 
 		{#if data.rang.torwartKit}
 			<div class="torwart">
 				<p class="label-klein">Torwart-Variante</p>
-				<TrikotKarte rang={data.rang} bild={data.rang.torwartKit} hinweis="Gleiche Stufe" />
+				<TrikotKarte
+					figur={data.figur}
+					rang={data.rang}
+					bild={data.rang.torwartKit}
+					hinweis="Gleiche Stufe"
+				/>
 			</div>
 		{/if}
 	</section>

@@ -1,85 +1,178 @@
 <script>
-	// Paket 16: navigation of the trainer area like the prototype (Übersicht | Planung | Aufstellung | Live).
-	// Trainer and co-trainer see the same; the role is shown next to it. The player navigation
-	// (Heute | Training | Team | Profil) stays as it is.
+	// Paket 16/21: the only navigation in the trainer area (Übersicht | Planung | Aufstellung | Live). Placed
+	// by the layout like the player navigation: fixed at the bottom on the phone, sticky on the desktop.
+	// The line above the content shows the role, the way back to the player view and the sign-out.
 	import { page } from '$app/state';
+	import { ICON_PFADE } from '#lib/components/icons.js';
+	import { sperreBeimSenden } from '#lib/formular.js';
 
-	let { rolle = null } = $props();
+	let { rolle } = $props();
 
 	const PUNKTE = [
-		{ href: '/trainer', text: 'Übersicht', pfade: ['/trainer', '/trainer/einsaetze'] },
-		{ href: '/trainer/woche', text: 'Planung', pfade: ['/trainer/woche'] },
+		{ href: '/trainer', text: 'Übersicht', icon: ICON_PFADE.heute, pfade: [] },
+		{
+			href: '/trainer/woche',
+			text: 'Planung',
+			icon: ICON_PFADE.kalender,
+			pfade: ['/trainer/woche']
+		},
 		{
 			href: '/trainer/aufstellung',
 			text: 'Aufstellung',
-			pfade: ['/trainer/aufstellung', '/trainer/team']
+			icon: ICON_PFADE.team,
+			pfade: ['/trainer/aufstellung', '/trainer/team'],
+			mitSpiel: true
 		},
-		{ href: '/trainer/live', text: 'Live', pfade: ['/trainer/live'] }
+		{
+			href: '/trainer/live',
+			text: 'Live',
+			icon: ICON_PFADE.uhr,
+			pfade: ['/trainer/live'],
+			mitSpiel: true
+		}
 	];
 
-	const aktiv = (p, pfad) =>
-		p.pfade.some((x) => pfad === x || (x !== '/trainer' && pfad.startsWith(`${x}/`)));
+	// always exactly one active item: every other trainer page belongs to the overview
+	let aktiv = $derived(
+		PUNKTE.find((p) =>
+			p.pfade.some((x) => page.url.pathname === x || page.url.pathname.startsWith(`${x}/`))
+		) ?? PUNKTE[0]
+	);
+	// the chosen game stays when changing between line-up and live
+	let spiel = $derived(page.url.searchParams.get('spiel'));
+	const ziel = (p) =>
+		p.mitSpiel && spiel ? `${p.href}?spiel=${encodeURIComponent(spiel)}` : p.href;
 </script>
 
 <nav class="trainer-nav" aria-label="Trainer-Bereich">
 	<ul>
 		{#each PUNKTE as p (p.href)}
 			<li>
-				<a href={p.href} aria-current={aktiv(p, page.url.pathname) ? 'page' : undefined}>
-					{p.text}
+				<a href={ziel(p)} aria-current={p === aktiv ? 'page' : undefined}>
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={p.icon} /></svg>
+					<span>{p.text}</span>
 				</a>
 			</li>
 		{/each}
 	</ul>
-	{#if rolle}
-		<p class="rolle">Angemeldet als {rolle}</p>
-	{/if}
 </nav>
+<div class="rolle">
+	<p>Angemeldet als {rolle}</p>
+	<div>
+		<a href="/">Zur Spieleransicht</a>
+		<form method="POST" action="/trainer/anmelden?/abmelden" {@attach sperreBeimSenden()}>
+			<button type="submit">Abmelden</button>
+		</form>
+	</div>
+</div>
 
 <style>
 	.trainer-nav {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		background: rgb(8 20 42 / 0.97);
+		border-bottom: 1px solid var(--rand-leicht);
 	}
 	ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: 520px;
+		margin: 0 auto;
+		padding: 0 var(--abstand-2);
 		list-style: none;
-		margin: 0;
-		padding: 0.25rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem;
-		border-radius: var(--radius);
-		background: var(--weiss);
-		border: 1px solid var(--rand);
 	}
-	li {
-		flex: 1 1 auto;
-		min-width: 0;
-	}
-	a {
+	nav a {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
-		padding: 0.3rem 0.2rem;
-		border-radius: var(--radius-klein);
-		color: var(--text);
+		gap: 0.4rem;
+		min-height: 48px;
+		color: var(--text-leise);
 		font-weight: 700;
-		font-size: var(--schrift-klein);
-		text-align: center;
 		text-decoration: none;
+		border-bottom: 3px solid transparent;
+		border-radius: 10px 10px 0 0;
 	}
-	a:hover {
-		text-decoration: underline;
+	nav a:hover {
+		color: var(--text);
 	}
-	a[aria-current='page'] {
-		background: var(--akzent-text);
-		color: #04101f;
+	nav a[aria-current='page'] {
+		color: var(--eis);
+		background: #122e57;
+		border-bottom-color: var(--eis);
+	}
+	nav a:focus-visible {
+		outline-offset: -3px;
+	}
+	svg {
+		width: 19px;
+		height: 19px;
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.9;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.rolle,
+	.rolle div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 0.6rem;
 	}
 	.rolle {
-		margin: 0;
+		max-width: 520px;
+		margin: 0 auto;
+		padding: 0 var(--abstand-4);
 		font-size: var(--schrift-klein);
 		color: var(--text-leise);
+	}
+	.rolle p,
+	.rolle form {
+		margin: 0;
+	}
+	.rolle a,
+	.rolle button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--akzent-text);
+		font: inherit;
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	@media (max-width: 767px) {
+		.trainer-nav {
+			position: fixed;
+			top: auto;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			border-bottom: 0;
+			border-top: 1px solid var(--rand-leicht);
+			padding-bottom: env(safe-area-inset-bottom);
+			box-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
+		}
+		ul {
+			padding: 0.3rem var(--abstand-1);
+			gap: 0.2rem;
+		}
+		nav a {
+			flex-direction: column;
+			gap: 0.15rem;
+			min-height: calc(var(--nav-hoehe) - 0.6rem);
+			font-size: 0.72rem;
+			text-align: center;
+			hyphens: auto;
+			border-bottom: 0;
+			border-radius: 10px;
+		}
 	}
 </style>
