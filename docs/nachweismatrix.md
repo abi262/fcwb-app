@@ -45,13 +45,13 @@
 
 ## Ergänzung Paket 22
 
-| Thema                         | Nachweis                                                                                    | Grenze                                            | Restschritt                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------- |
-| Rückmeldung führt zu Änderung | [Designentscheide 22](designentscheide-22.md), Tabelle je Rückmeldung                       | Fünf Selbstauskünfte, keine beobachteten Aufgaben | PL: Datum, Gerät, Version und Einverständnis ergänzen |
-| Wirkung der Änderungen        | Technisch geprüft ([Prüfbericht 22](testbericht-ardor-xi-22.md))                            | Noch keine Nachprüfung mit Menschen               | PL: drei Fragen mit 2–3 Personen                      |
-| Ausgewogene Kurzfassung       | [charaktere.test.js](../src/lib/charaktere.test.js), `scripts/charakter-verteilung.js kurz` | Rechnung mit gleich häufigen Antworten            | –                                                     |
-| Übung in Bildern              | [paket22.spec.js](../tests/e2e/paket22.spec.js)                                             | Haltung fachlich nicht geprüft                    | Trainer prüft die drei Zeichnungen                    |
-| Herkunft des Startbilds       | KI-Bild, in README 6.1 deklariert                                                           | Werkzeug, Datum und fiktive Figur nicht belegt    | PL: vor einem Push bestätigen                         |
+| Thema                         | Nachweis                                                                                                                                             | Grenze                                                    | Restschritt                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| Rückmeldung führt zu Änderung | [Designentscheide 22](designentscheide-22.md), Tabelle je Rückmeldung                                                                                | Fünf Selbstauskünfte, keine beobachteten Aufgaben         | PL: Datum, Gerät, Version und Einverständnis ergänzen |
+| Wirkung der Änderungen        | Technisch geprüft ([Prüfbericht 22](testbericht-ardor-xi-22.md))                                                                                     | Noch keine Nachprüfung mit Menschen                       | PL: drei Fragen mit 2–3 Personen                      |
+| Ausgewogene Kurzfassung       | [charaktere.test.js](../src/lib/charaktere.test.js), `scripts/charakter-verteilung.js kurz`                                                          | Rechnung mit gleich häufigen Antworten                    | –                                                     |
+| Übung in Bildern              | [paket22.spec.js](../tests/e2e/paket22.spec.js)                                                                                                      | Haltung fachlich nicht geprüft                            | Trainer prüft die drei Zeichnungen                    |
+| Herkunft des Startbilds       | ChatGPT, vier Varianten und Auswahl: [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl), [KI-Logbuch](ki-einsatz.md) | Fiktive Figur durch PL bestätigt, nicht technisch geprüft | PL: Prompt und persönliche Begründung ergänzen        |
 
 ## Fragen an mich (nur ich kann sie beantworten)
 

@@ -1124,9 +1124,10 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     Trainer-Übersicht), Kap. 4.1.8–4.1.18 nach dem Schema der Vorlage und Befundübersicht in 3.5
     ([KI-Logbuch](docs/ki-einsatz.md)).
   - **Claude Code (Paket 22, 22.12.2026, Modell Claude Opus 5.6):** Startseite, Kurzfassung des Typentests,
-    Übungszeichnungen, Orientierungsseite, Tests und Dokumentation. Das Startbild (Variante D) ist ein **KI-Bild** aus
-    dem Projektchat; ich habe es ausgewählt. 🔲 _[Bildwerkzeug und Datum ergänzen; bestätigen, dass die Figur keine reale
-    Person zeigt]_
+    Übungszeichnungen, Orientierungsseite, Tests und Dokumentation.
+  - **ChatGPT, Bildgenerierung (22.12.2026):** vier Entwürfe A–D für das Startbild. Ich habe Variante D gewählt. Die
+    Figur ist fiktiv und KI-generiert, eine Darstellung einer realen Person ist nicht beabsichtigt
+    ([Vergleich und Auswahl](docs/designentscheide-22.md#startbild-vier-varianten-und-auswahl)).
   - Im Figma-Mockup wurden keine KI-Funktionen verwendet. 🔲 _[bestätigen, ob vor dem 20.12. weitere Tools im Einsatz
     waren]_
 - **Zweck & Umfang**:

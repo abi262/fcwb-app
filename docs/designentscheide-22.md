@@ -21,8 +21,8 @@ Trainerbereich (die Aufgaben T1–T6 sind noch nicht ausgewertet) und die laufen
 
 ## Startseite: Entscheide im Detail
 
-- **Bild [PL]:** Variante D aus dem Projektchat, ein KI-Entwurf. Die App nutzt nur den Bildausschnitt ohne eingebrannte
-  Texte und Knöpfe. Er wurde zugeschnitten und verkleinert, nicht neu gezeichnet.
+- **Bild [PL]:** Variante D, mit der Bildgenerierung von ChatGPT erstellt. Die App nutzt nur den Bildausschnitt ohne
+  eingebrannte Texte und Knöpfe. Er wurde zugeschnitten und verkleinert, nicht neu gezeichnet.
 - **Licht [KI]:** Zwei weitere Ebenen enthalten nur die cyanfarbenen Stellen desselben Bildes. So kann das Licht
   aufleuchten, ohne Gesicht, Haare oder Pose zu verändern.
 - **Ablauf [PL]:** Logo und Augenlicht, Lichtimpuls, Aura, Slogan, dazu sechs Lichtpunkte. Alles läuft einmal und endet
@@ -30,7 +30,34 @@ Trainerbereich (die Aufgaben T1–T6 sind noch nicht ausgewertet) und die laufen
 - **Knöpfe [PL]:** «Eigene Demo starten» und «Beispielprofil wählen». Gibt es schon eine Demo, steht «Demo fortsetzen»
   zuerst. Eine neue Demo warnt weiterhin, dass die alte gelöscht wird.
 
-**Abweichungen von der Vorlage und Grund:**
+### Startbild: vier Varianten und Auswahl
+
+Alle vier Entwürfe entstanden am 22.12.2026 mit der Bildgenerierung von ChatGPT (OpenAI). Logo, Slogan, Knöpfe, Stadion
+und Alpen sind überall gleich. Unterschiedlich sind Figur und Zeichenstil.
+
+| Variante | Beschreibung                                                                                      | Entscheid [PL]                        |
+| -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| A        | Halb-realistische Figur mit dunklen Locken und Bart, Blick zur Seite, ruhige Pose, dezentes Licht | Entwurfsarchiv                        |
+| B        | Gleiche Gestaltung wie A, zweite Figur mit blonden Haaren                                         | Entwurfsarchiv                        |
+| C        | Ausgeprägter Anime-Stil: harte Schatten, leuchtende Augen, Lichtschweif am Auge, Blick zur Seite  | Nicht gewählt                         |
+| **D**    | Anime-Stil mit dunklen Haaren, direktem Blick, Antritt nach vorne, Grinsen und eisblauer Aura     | **Verbindlich gewählt am 22.12.2026** |
+
+**Begründung, soweit festgehalten:**
+
+- **[Feedback]** T7 wünschte auf der ersten Seite mehr Anime-Stil.
+- **[PL]** Der Gestaltungsentscheid hebt bei D den direkten Blick, den dynamischen Antritt, das herausfordernde Grinsen
+  und die eisblaue Aura hervor. Genau dieser Charakter ist verbindlich, ohne Neugenerierung und ohne Motivwechsel.
+- **[KI]** Einschätzung von Claude Code: C und D erfüllen den Wunsch von T7 besser als A und B. Nur D schaut die Person
+  vor dem Display direkt an.
+- 🔲 _[Meine persönliche Begründung in eigenen Worten: Warum D und nicht C?]_
+
+Die Auswahl ist ein Entscheid der Projektleitung und kein Ergebnis eines Nutzertests.
+
+**Fiktive Figur [PL]:** Die Projektleitung bestätigt: Variante D ist ein fiktiver, KI-generierter Anime-Charakter. Eine
+Darstellung einer realen Person ist nicht beabsichtigt. Personalisierte Figuren sind davon getrennt; sie bleiben lokal
+und sind weder im Repository noch im Build. Die Bilder A bis C liegen nur im lokalen Entwurfsordner.
+
+### Abweichungen von der Vorlage und Grund
 
 | Abweichung                                                | Grund                                                                     |
 | --------------------------------------------------------- | ------------------------------------------------------------------------- |

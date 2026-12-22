@@ -615,6 +615,24 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   [Designentscheiden 21](designentscheide-21.md).
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### Startbild für ARDOR XI mit ChatGPT · 22.12.2026
+
+- **Datum:** 22.12.2026 (Zeitstempel der vier Bilddateien).
+- **KI-Werkzeug:** ChatGPT von OpenAI, Bildgenerierung. Die Herkunftsangaben (C2PA) in allen vier Dateien nennen ChatGPT
+  und eine KI-Erzeugung. Ausgelesen, Signatur nicht geprüft. Modellversion: 🔲 _[falls bekannt]_
+- **Auftrag:** Startbild für den Einstieg von ARDOR XI. Prompt: 🔲 _[Wortlaut aus dem Chat ergänzen]_
+- **Ergebnis:** Vier Entwürfe. A und B halb-realistisch mit zwei verschiedenen Figuren, C und D im ausgeprägten
+  Anime-Stil. Vergleich: [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl).
+- **[PL] Eigener Entscheid:** Variante D, verbindlich und ohne Neugenerierung. Anlass war der Wunsch von T7 nach mehr
+  Anime-Stil. 🔲 _[persönliche Begründung in eigenen Worten]_
+- **[PL] Bestätigung:** Die Figur ist fiktiv und KI-generiert. Eine Darstellung einer realen Person ist nicht
+  beabsichtigt.
+- **Übernommener Anteil:** Nur der Bildausschnitt mit der Figur und zwei daraus gewonnene Lichtebenen
+  (`static/ardor22/`). Zuschnitt und Lichtebenen erstellte Claude Code. Logo, Texte und Knöpfe sind in der App neu als
+  SVG, Text und echte Bedienelemente gebaut.
+- **Verworfen:** A, B und C. Sie sind nicht im Repository.
+- **Schutz:** Personalisierte Figuren bleiben getrennt und nur lokal.
+
 ### Paket 22 · Rückmeldungen und Einstieg mit Claude Code · 22.12.2026
 
 - **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `9b93de2`. Nicht gepusht, nicht deployt. Die laufende
