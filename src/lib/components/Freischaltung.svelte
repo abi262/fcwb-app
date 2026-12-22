@@ -50,8 +50,7 @@
 			<div class="figur schritt-5">
 				<CharakterFigur
 					{figur}
-					kit={rang.id}
-					pose="sieg"
+					kit={rang.figurKit ?? rang.id}
 					aura={{ haupt: aura.farbe, neben: aura.akzent }}
 					{effekte}
 					beschreibung="Deine Figur im neuen Trikot {rang.name}"
@@ -105,8 +104,8 @@
 	}
 	.figur {
 		position: relative;
-		width: 58%;
-		max-width: 220px;
+		width: 82%;
+		max-width: 320px;
 	}
 	.text {
 		position: relative;

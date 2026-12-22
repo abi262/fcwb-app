@@ -117,6 +117,8 @@ export function spielerKarte(spieler, quellen) {
 		rang: k ? `${k.rang.id} · ${k.rang.name}` : null,
 		rangId: k?.rang.id ?? 'E',
 		trikot: k?.ausgeruestet?.id ?? 'E',
+		// goalkeepers: own colours for E and D. Only for the figure; a hidden position stays hidden (team)
+		figurKit: k?.ausgeruestet?.figurKit ?? k?.ausgeruestet?.id ?? 'E',
 		trikotName: k?.ausgeruestet?.name ?? null,
 		level: quellen.level ? `Level ${quellen.level.nr} · ${quellen.level.name}` : null,
 		ovr: quellen.ovr ? `${quellen.ovr.wert} OVR · Simulation` : null,

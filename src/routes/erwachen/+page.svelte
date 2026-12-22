@@ -4,7 +4,7 @@
 	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
+	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import HaltenKnopf from '#lib/components/HaltenKnopf.svelte';
 	import MangaSzene from '#lib/components/MangaSzene.svelte';
@@ -75,7 +75,7 @@
 
 <main class="erwachen" style:--c={farbe}>
 	<header class="kopf">
-		<a class="marke" href="/">ARDOR <i>XI</i></a>
+		<a class="marke" href="/"><ArdorMarke /></a>
 		{#if ohneSpaeter}
 			<span class="tag">FCWB · 2A</span>
 		{:else}
@@ -90,7 +90,7 @@
 	{/if}
 
 	{#if data.schritt === 'start'}
-		<MangaSzene art="cover" figur={data.figur} />
+		<MangaSzene art="cover" />
 		<div class="ueber">
 			<p class="tag">Rückrunde 2027 · FCWB 2A</p>
 			<h1 class="gross">Dein Erwachen</h1>
@@ -143,7 +143,7 @@
 			<p class="klein">Test, Figur und Pakt geben keine Saisonpunkte und keine XP.</p>
 		</div>
 	{:else if data.schritt === 'geschichte'}
-		<MangaSzene art="bild" panel={0} figur={data.figur} />
+		<MangaSzene art="bild" panel={0} />
 		<h1>Flutlicht im Regen</h1>
 		<p>
 			Die Hinrunde ist vorbei. Im Tunnel hörst du die Stollen deiner Mannschaft. Der Captain dreht
@@ -155,7 +155,7 @@
 			{/each}
 		</form>
 	{:else if data.schritt === 'szene'}
-		<MangaSzene art="strip" panel={2} figur={data.figur} />
+		<MangaSzene art="strip" panel={2} />
 		<h1>{data.szene ?? 'Der Pfiff ertönt.'}</h1>
 		<p>Der Pfiff ertönt. Jetzt zählt dein eigener Weg.</p>
 		<a class="knopf go" href="?schritt=frage&frage=1">Spielertyp entdecken</a>
@@ -183,7 +183,7 @@
 		{#if data.modus === 'wiederholung'}
 			<p class="tag">Wiederholung · Dein Ursprung {data.haupt?.name} bleibt</p>
 		{/if}
-		<MangaSzene art="strip" panel={[2, 1, 0][(f.nr - 1) % 3]} figur={data.figur} />
+		<MangaSzene art="strip" panel={[2, 1, 0][(f.nr - 1) % 3]} />
 		<h1 id="frage-titel">{f.titel}</h1>
 		<p id="frage-text">{f.text}</p>
 		<form
@@ -332,11 +332,10 @@
 			</p>
 			<div class="buehne">
 				<div class="enthuellt">
-					<AnimeGanz
+					<CharakterFigur
 						figur={data.figur}
-						nurVektor={data.torwart}
-						beschreibung="Illustration deiner Figur, Spielertyp {data.haupt?.name}"
-						pose="sieg"
+						kit={data.kit}
+						beschreibung="Deine Figur, Spielertyp {data.haupt?.name}"
 						aura={{ haupt: data.haupt?.farbe, neben: data.neben?.farbe }}
 						effekte={2}
 					/>
@@ -509,7 +508,6 @@
 		color: #ffffff;
 		text-decoration: none;
 	}
-	.marke i,
 	.tag {
 		color: var(--c);
 	}

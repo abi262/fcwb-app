@@ -1,5 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
 
 	let { data } = $props();
@@ -43,28 +44,39 @@
 			<div class="vergleich">
 				<div>
 					<p class="label-klein">Vorher</p>
-					<TrikotKarte figur={data.figur} rang={data.vorig} hinweis="ab {data.vorig.ab} Punkten" />
+					<TrikotKarte rang={data.vorig} hinweis="ab {data.vorig.ab} Punkten" />
 				</div>
 				<div>
 					<p class="label-klein">Diese Stufe</p>
-					<TrikotKarte figur={data.figur} rang={data.rang} hinweis="ab {data.rang.ab} Punkten" />
+					<TrikotKarte rang={data.rang} hinweis="ab {data.rang.ab} Punkten" />
 				</div>
 			</div>
 		{:else}
-			<TrikotKarte figur={data.figur} rang={data.rang} gross hinweis="Startstufe" />
+			<TrikotKarte rang={data.rang} gross hinweis="Startstufe" />
 		{/if}
 
 		{#if data.rang.torwartKit}
 			<div class="torwart">
 				<p class="label-klein">Torwart-Variante</p>
-				<TrikotKarte
-					figur={data.figur}
-					rang={data.rang}
-					bild={data.rang.torwartKit}
-					hinweis="Gleiche Stufe"
-				/>
+				<TrikotKarte rang={data.rang} kit="TW-{data.rang.id}" hinweis="Gleiche Stufe" />
 			</div>
 		{/if}
+	</section>
+
+	<!-- looking only: nothing is unlocked or put on -->
+	<section class="karte anprobe" aria-labelledby="anprobe-titel">
+		<h2 id="anprobe-titel">So sähe es an dir aus</h2>
+		<div class="spiegel" style:--rangfarbe={data.rang.farbe}>
+			<CharakterFigur
+				figur={data.figur}
+				kit={data.rang.id}
+				aura={{ haupt: data.rang.farbe }}
+				beschreibung="Vorschau: deine Figur im Trikot {data.rang.name}"
+			/>
+		</div>
+		<p class="leise">
+			Nur eine Vorschau. Anlegen kannst du ein Trikot, wenn es freigeschaltet ist.
+		</p>
 	</section>
 
 	<a class="btn btn-sekundaer" href="/kabine">Zurück zur Kabine</a>
@@ -111,6 +123,19 @@
 	.vergleich .label-klein,
 	.torwart .label-klein {
 		margin: 0 0 0.3rem;
+	}
+	.anprobe {
+		display: grid;
+		gap: 0.6rem;
+		text-align: center;
+	}
+	.anprobe h2,
+	.anprobe p {
+		margin: 0;
+	}
+	.spiegel {
+		width: min(100%, 300px);
+		margin: 0 auto;
 	}
 	.torwart {
 		margin-top: 0.75rem;

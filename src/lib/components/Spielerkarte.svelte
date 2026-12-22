@@ -5,6 +5,7 @@
 	// Kept low on purpose: the next task below must stay on the first screen (P085-01).
 
 	import { rahmenFarbe } from '#lib/ovr.js';
+	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
 	let {
@@ -35,7 +36,7 @@
 	<div class="aura" aria-hidden="true"></div>
 	<div class="oben">
 		<p class="marke">
-			<img src="/ardor17/flamme.svg" alt="" width="22" height="22" /> ARDOR XI
+			<ArdorMarke />
 			<span class="club">· FCWB 2a</span>{#if tag}&nbsp;·
 				{tag}{/if}
 		</p>
@@ -65,7 +66,7 @@
 		</div>
 		<div class="figur" aria-hidden="true">
 			{#if figur}
-				<CharakterFigur {figur} {kit} {aura} {effekte} ansicht="portrait" />
+				<CharakterFigur {figur} {kit} {aura} {effekte} ansicht="bueste" />
 			{:else}
 				<svg viewBox="0 0 60 60" class="kristallfigur" focusable="false">
 					<path d="M30 4l14 20-14 32-14-32z" />
@@ -153,10 +154,10 @@
 	dd {
 		margin: 0;
 	}
-	.marke img {
-		vertical-align: middle;
-	}
 	.marke {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
 		font-size: 0.72rem;
 		font-weight: 800;
 		letter-spacing: 0.12em;

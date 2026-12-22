@@ -16,7 +16,7 @@ export async function load({ cookies }) {
 			// preselected: what the team may see anyway
 			an: f.id === 'name' || sichtbarkeit[f.id] === true
 		})),
-		figur: { figur: karte.figur, trikot: karte.trikot, aura: karte.aura },
+		figur: { figur: karte.figur, trikot: karte.figurKit, aura: karte.aura },
 		effekte: effekteFuer(spieler)
 	};
 }

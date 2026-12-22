@@ -2,6 +2,7 @@
 	// Paket 13: the anime RPG player card (draft Profil.html: hero with name, title, OVR and rank, the
 	// figure on the right, level bar and motto below). `karte` is built on the server; in the team view it
 	// only contains the released fields, so this component shows whatever it gets and nothing more.
+	import ArdorMarke from './ArdorMarke.svelte';
 	import CharakterFigur from './CharakterFigur.svelte';
 
 	let { karte, level = null, effekte = 1, mitBasis = true } = $props();
@@ -17,13 +18,13 @@
 		<div class="figur" aria-hidden="true">
 			<CharakterFigur
 				figur={karte.figur}
-				kit={karte.trikot ?? 'E'}
-				ansicht="portrait"
+				kit={karte.figurKit ?? karte.trikot ?? 'E'}
 				aura={{ haupt: karte.aura?.farbe, neben: karte.aura?.akzent }}
 				{effekte}
 			/>
 		</div>
 		<div class="text">
+			<ArdorMarke />
 			<p class="tag">{karte.position ?? 'FCWB 2A'}</p>
 			<h2>{karte.name}</h2>
 			{#if karte.titel}<strong class="titel">{karte.titel}</strong>{/if}
@@ -66,7 +67,7 @@
 		position: relative;
 		overflow: hidden;
 		display: flex;
-		min-height: 200px;
+		min-height: 262px;
 		padding: 1rem;
 		border: 1px solid #4d779e;
 		border-bottom: none;
@@ -87,16 +88,17 @@
 		position: absolute;
 		right: 0;
 		top: 0;
-		width: 50%;
-		height: 100%;
-		mask-image: linear-gradient(90deg, transparent, #000 40%);
+		bottom: 0;
+		width: 56%;
+		mask-image: linear-gradient(90deg, transparent, #000 26%);
 	}
 	.text {
 		position: relative;
-		max-width: 62%;
+		max-width: 56%;
+		text-shadow: 0 2px 6px #021327;
 	}
 	.tag {
-		margin: 0;
+		margin: 0.7rem 0 0;
 		font:
 			bold 0.7rem Arial,
 			sans-serif;

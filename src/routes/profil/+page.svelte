@@ -2,6 +2,7 @@
 	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
+	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
 	import ProfilKarte from '#lib/components/ProfilKarte.svelte';
@@ -97,7 +98,7 @@
 <main class="inhalt" class:ardor={a} style:--c={a?.karte.aura?.farbe}>
 	{#if a}
 		<header class="kopf">
-			<p class="marke">ARDOR <i>XI</i> · Profil</p>
+			<ArdorMarke verein="Profil" />
 			<a class="zurueck" href="/">Zur Wochenübersicht</a>
 		</header>
 		<h1 class="sr-only">Mein Profil</h1>
@@ -120,36 +121,27 @@
 
 		{#if a.ansicht === 'ganz'}
 			<section class="buehne" aria-label="Ganzkörper">
-				<div class="kulisse" aria-hidden="true">
-					<CharakterFigur figur={a.karte.figur} ansicht="portrait" effekte={0} />
-				</div>
 				<div class="figur-gross">
-					<AnimeGanz
-						figur={a.karte.figur}
-						nurVektor={torwart}
-						beschreibung={torwart
-							? `Deine Figur im Trikot ${a.karte.trikotName ?? a.karte.trikot}`
-							: 'Illustration deiner Figur im blauen Basistrikot'}
-						kit={torwart ? a.karte.trikot : 'E'}
-					/>
-				</div>
-				{#if !torwart}
-					<p class="leise bildhinweis">Illustration · Basistrikot für alle Stufen</p>
-				{/if}
-				<h2>
-					{a.karte.titel ?? a.karte.name}{#if a.karte.faehigkeit}&nbsp;· {a.karte.faehigkeit}{/if}
-				</h2>
-			</section>
-			<section class="kasten ausstattung" aria-labelledby="ausstattung-titel">
-				<div class="figur-klein">
 					<CharakterFigur
 						figur={a.karte.figur}
-						kit={a.karte.trikot}
+						kit={a.karte.figurKit}
 						aura={{ haupt: a.karte.aura?.farbe, neben: a.karte.aura?.akzent }}
 						effekte={a.effekte}
 						beschreibung="Deine Figur im Trikot {a.karte.trikotName ?? a.karte.trikot}"
 					/>
 				</div>
+				<h2>
+					{a.karte.titel ?? a.karte.name}{#if a.karte.faehigkeit}&nbsp;· {a.karte.faehigkeit}{/if}
+				</h2>
+			</section>
+			<section class="kasten ausstattung" aria-labelledby="ausstattung-titel">
+				{#if !torwart}
+					<!-- the full-body sheet only exists in the blue base kit: labelled, not for goalkeepers -->
+					<div class="figur-klein">
+						<AnimeGanz figur={a.karte.figur} kit={a.karte.figurKit} />
+						<p class="leise bildhinweis">Illustration im Basistrikot, nicht dein Trikot</p>
+					</div>
+				{/if}
 				<div>
 					<h2 id="ausstattung-titel">Angelegte Ausstattung</h2>
 					<p>Trikot {a.karte.trikotName ?? a.karte.trikot}</p>
@@ -311,21 +303,9 @@
 		border-style: dashed;
 		color: var(--text-leise);
 	}
-	.kulisse {
-		position: absolute;
-		inset: 0 0 0 auto;
-		width: 65%;
-		pointer-events: none;
-		mask-image: linear-gradient(120deg, transparent 16%, #000 72%);
-		opacity: 0.36;
-		filter: saturate(0.75);
-	}
 	.buehne {
 		position: relative;
 		isolation: isolate;
-	}
-	.buehne .kulisse {
-		bottom: 26%;
 	}
 	.figur-gross,
 	.buehne h2,
@@ -346,13 +326,6 @@
 		gap: 0.5rem;
 		flex-wrap: wrap;
 	}
-	.marke {
-		margin: 0;
-		font:
-			italic 900 1.2rem Arial,
-			sans-serif;
-	}
-	.marke i,
 	.tag {
 		color: var(--c, var(--eis));
 	}
@@ -393,9 +366,9 @@
 		text-align: center;
 	}
 	.figur-gross {
-		height: min(57vh, 480px);
-		max-width: 300px;
+		width: min(88%, 380px);
 		margin: 0 auto;
+		padding-top: 1rem;
 	}
 	.buehne h2 {
 		margin: 0.5rem 0 0;
@@ -439,8 +412,14 @@
 	.profil-bearbeiten[open] {
 		padding-bottom: 1rem;
 	}
-	.bildhinweis {
-		margin: 0.25rem 0 0;
+	.figur-klein :global(.motiv) {
+		width: 72px;
+		height: auto;
+	}
+	.ausstattung .bildhinweis {
+		margin: 0.35rem 0 0;
+		font-size: 0.75rem;
+		line-height: 1.3;
 	}
 	.ausstattung {
 		display: flex;
@@ -452,8 +431,8 @@
 	}
 	.figur-klein {
 		flex: none;
-		width: 72px;
-		height: 128px;
+		width: 96px;
+		text-align: center;
 	}
 	.textlink {
 		display: inline-block;

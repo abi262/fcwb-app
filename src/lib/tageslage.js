@@ -18,11 +18,22 @@ import {
 	naechsteOffeneEinheit,
 	zaehltAlsErledigt
 } from '#lib/status.js';
-import { spieleInWoche } from '#lib/spielplan.js';
+import { plusTage } from '#lib/planung.js';
+import { TRAININGSSTART, spieleInWoche } from '#lib/spielplan.js';
 
 /** Team trainings of the 2a (Paket 09: Tuesday and Thursday, 90 minutes, 19.30) */
 export const TEAMTRAINING_TAGE = ['Di', 'Do'];
 export const TEAMTRAINING_ZEIT = '19:30';
+
+/** Paket 23: date of the next team training from today on (never before the first one of the season) */
+export function naechstesTeamtraining(heuteIso, start = TRAININGSSTART) {
+	let datum = heuteIso < start ? start : heuteIso;
+	for (let i = 0; i < 7; i++, datum = plusTage(datum, 1)) {
+		const tag = WOCHENTAGE[(new Date(`${datum}T12:00:00Z`).getUTCDay() + 6) % 7];
+		if (TEAMTRAINING_TAGE.includes(tag)) return { datum, tag, zeit: TEAMTRAINING_ZEIT };
+	}
+	return null;
+}
 
 const KURZ = Object.fromEntries(Object.entries(WOCHENTAG_LANG).map(([k, v]) => [v, k]));
 
@@ -131,6 +142,80 @@ export function wochenStreifen({
 			heute: tag === heute,
 			erledigt,
 			ausgelassen
+		};
+	});
+}
+
+/**
+ * Paket 23: what really stands in the plan of each of the seven days (preview below the week strip).
+ * Reading only: nothing is moved, ticked or rewarded. Every entry of a day is listed, compulsory first.
+ * A day without entries is «frei», a pause week is «pause»: both are named separately.
+ * @param {object} p like wochenStreifen, plus
+ * @param {string} p.montag date of the Monday "YYYY-MM-DD"
+ * @param {string|null} [p.schwerpunkt] title of the RELEASED team week, never a draft
+ */
+export function tagesDetails({
+	heute,
+	montag,
+	einheiten = [],
+	spieleTage = [],
+	teamTage,
+	pause = false,
+	schwerpunkt = null
+}) {
+	const team = teamTage ?? TEAMTRAINING_TAGE;
+	const heuteNr = WOCHENTAGE.indexOf(heute);
+	return WOCHENTAGE.map((tag, i) => {
+		const spiele = spieleTage.filter((s) => s.tag === tag);
+		const eigene = einheiten
+			.filter((e) => e.wochentag === tag)
+			.sort((a, b) => Number(Boolean(a.freiwillig)) - Number(Boolean(b.freiwillig)));
+		const eintraege = [
+			...spiele.map((s) => ({
+				art: 'spiel',
+				titel: `${s.wettbewerb} ${s.ort === 'Heim' ? 'gegen' : 'bei'} ${s.gegner}`,
+				zeit: s.zeit,
+				ort: s.ort === 'Heim' ? 'Heimspiel' : 'Auswärtsspiel',
+				aufgeboten: s.aufgebot?.aufgeboten ?? null,
+				href: '/team?bereich=spieltag'
+			})),
+			...(team.includes(tag)
+				? [
+						{
+							art: 'team',
+							titel: 'Teamtraining',
+							zeit: TEAMTRAINING_ZEIT,
+							dauer: 90,
+							schwerpunkt,
+							href: '/team'
+						}
+					]
+				: []),
+			...eigene.map((e) => ({
+				art: 'einheit',
+				id: e._id,
+				titel: e.titel,
+				dauer: e.dauer,
+				ort: e.ort,
+				schwerpunkt: e.ziel ?? null,
+				schritte: e.schritte?.length ?? 0,
+				freiwillig: Boolean(e.freiwillig),
+				status: e.status,
+				href: `/einheiten/${e._id}`
+			}))
+		];
+		const morgen = folgetag(tag);
+		return {
+			tag,
+			name: WOCHENTAG_LANG[tag],
+			datum: plusTage(montag, i),
+			heute: i === heuteNr,
+			bezug: i === heuteNr ? 'Heute' : i === heuteNr + 1 ? 'Morgen' : null,
+			pause,
+			frei: !pause && eintraege.length === 0,
+			// same rule as «Heute»: the day before a game belongs to recovery
+			erholung: spiele.length === 0 && spieleTage.some((s) => s.tag === morgen),
+			eintraege
 		};
 	});
 }

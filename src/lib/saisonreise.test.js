@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { ETAPPEN, etappen, reiseProzent, spieleDerEtappe, wochenDaten } from './saisonreise.js';
+import {
+	ETAPPEN,
+	etappen,
+	reiseProzent,
+	spieleDerEtappe,
+	wochenDaten,
+	ETAPPEN_ORTE,
+	etappenHinweis,
+	gewaehlteEtappe
+} from './saisonreise.js';
 
 const freigabe = (nrs) => (nr) => (nrs.includes(nr) ? { titel: `Fokus ${nr}` } : null);
 
@@ -37,5 +46,31 @@ describe('Saisonreise (12 Etappen ab 18.01.2027)', () => {
 		expect(reiseProzent(null)).toBe(0);
 		expect(reiseProzent(6)).toBe(50);
 		expect(reiseProzent(20)).toBe(100);
+	});
+});
+
+describe('Karte der Saisonreise (Paket 23)', () => {
+	it('hat 12 Orte mit genug Abstand für den Finger (Karte 328 px breit)', () => {
+		expect(ETAPPEN_ORTE).toHaveLength(12);
+		const px = ETAPPEN_ORTE.map(([x, y]) => [x * 3.28, (y * 3.28 * 16) / 9]);
+		for (let i = 0; i < 12; i++) {
+			for (let j = i + 1; j < 12; j++) {
+				const [dx, dy] = [Math.abs(px[i][0] - px[j][0]), Math.abs(px[i][1] - px[j][1])];
+				expect(Math.max(dx, dy)).toBeGreaterThanOrEqual(44);
+			}
+		}
+	});
+	it('wählt nur gültige Etappen, sonst die aktuelle', () => {
+		expect(gewaehlteEtappe('7', 3)).toBe(7);
+		for (const falsch of [null, '', '0', '13', 'x', '2.5'])
+			expect(gewaehlteEtappe(falsch, 3)).toBe(3);
+		expect(gewaehlteEtappe(null, null)).toBe(1);
+	});
+	it('erklärt jeden Zustand, ohne etwas freizuschalten', () => {
+		const e = { zeitraum: '1. Feb. – 7. Feb.' };
+		expect(etappenHinweis({ ...e, zustand: 'vorschau' }, 'Aaron')).toMatch(/ab 1\. Feb\..*Aaron/);
+		expect(etappenHinweis({ ...e, zustand: 'wartet' }, 'Aaron')).toMatch(/noch nicht freigegeben/);
+		expect(etappenHinweis({ ...e, zustand: 'aktuell' })).toBeTruthy();
+		expect(etappenHinweis({ ...e, zustand: 'archiv' })).toBeTruthy();
 	});
 });

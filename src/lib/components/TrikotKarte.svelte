@@ -1,61 +1,35 @@
 <script>
-	// Collectible card of one jersey (Kabine, Trikot-Show). Square image, never cropped.
-	// gesperrt: silhouette with a lock text and the condition (Paket 15).
-	// Paket 15: a locked kit is shown as a silhouette of the figure in that kit (the kit photos have an
-	// opaque background, so a CSS filter would only give a black square).
-	// Since 21.12.2026 the kit photos are LOCAL only (static/lokal/fcwb/kits/, rights not cleared): the public
-	// version always draws the kit as SVG figure (goalkeepers in black for E and D). Only `npm run dev` on
-	// this computer tries the local photo first and falls back to the drawing when it is missing.
-	import { dev } from '$app/environment';
-	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	// Collectible card of one jersey (Kabine, Trikot-Show). Paket 23: the real kit picture with one crest
+	// (KitBild.svelte), large and never cropped. gesperrt: dark outline in the rank colour with the clear
+	// condition below; looking at a kit never unlocks it.
+	import KitBild from '#lib/components/KitBild.svelte';
 
-	// figur (Paket 21): the player sees every kit on the own figure
-	let {
-		rang,
-		bild = rang.kit,
-		gesperrt = false,
-		gross = false,
-		hinweis = '',
-		figur = 'f1'
-	} = $props();
-
-	let figurKit = $derived(rang.torwartKit && bild === rang.torwartKit ? `TW-${rang.id}` : rang.id);
-	let bildFehlt = $state(false);
+	// kit: other picture for the same rank (goalkeeper «TW-E», «TW-D»)
+	let { rang, kit = rang.id, gesperrt = false, gross = false, hinweis = '' } = $props();
 </script>
 
 <figure class="trikot-karte" class:gesperrt class:gross style="--rangfarbe: {rang.farbe}">
 	<div class="bildrahmen">
-		{#if gesperrt}
-			<div class="silhouette">
-				<CharakterFigur
-					{figur}
-					kit={rang.id}
-					silhouette
-					effekte={0}
-					beschreibung="Trikot {rang.name}, gesperrt (Silhouette)"
-				/>
-			</div>
-		{:else if dev && !bildFehlt}
-			<img
-				src={bild}
-				alt="Trikot {rang.name}"
-				width="512"
-				height="512"
-				loading="lazy"
-				onerror={() => (bildFehlt = true)}
-			/>
-			<span class="glanz" aria-hidden="true"></span>
-		{:else}
-			<div class="figur-kit" data-kit={figurKit}>
-				<CharakterFigur {figur} kit={figurKit} effekte={0} beschreibung="Trikot {rang.name}" />
-			</div>
-			<span class="glanz" aria-hidden="true"></span>
-		{/if}
+		<div
+			class={gesperrt ? 'silhouette' : 'figur-kit'}
+			data-kit={kit}
+			role="img"
+			aria-label="Trikot {rang.name}{gesperrt ? ', gesperrt (Silhouette)' : ''}"
+		>
+			<KitBild {kit} {gesperrt} traege />
+			{#if gesperrt}
+				<svg class="schloss" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<rect x="5" y="11" width="14" height="9" rx="2" />
+					<path d="M8 11V8a4 4 0 0 1 8 0v3" />
+				</svg>
+			{/if}
+		</div>
+		{#if !gesperrt}<span class="glanz" aria-hidden="true"></span>{/if}
 	</div>
 	<figcaption>
 		<span class="rang">{rang.id}</span>
 		<span class="name">{rang.name}</span>
-		<span class="status">{gesperrt ? `🔒 Gesperrt · ab ${rang.ab} Punkten` : hinweis}</span>
+		<span class="status">{gesperrt ? `Gesperrt · ab ${rang.ab} Punkten` : hinweis}</span>
 	</figcaption>
 </figure>
 
@@ -77,12 +51,6 @@
 		border-radius: var(--radius-klein);
 		aspect-ratio: 1 / 1;
 		background: #0a1d38;
-	}
-	img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
 	}
 	/* drawn kit (public version): the figure on a glow in the rank colour */
 	.figur-kit {
@@ -106,11 +74,20 @@
 			transparent 65%
 		);
 	}
-	.figur-kit :global(svg),
-	.silhouette :global(svg) {
-		height: 92%;
-		width: auto;
-		filter: drop-shadow(0 0 4px var(--rangfarbe));
+	.figur-kit,
+	.silhouette {
+		position: relative;
+		padding: 3%;
+	}
+	.schloss {
+		position: absolute;
+		left: 50%;
+		top: 52%;
+		width: 22%;
+		transform: translate(-50%, -50%);
+		fill: rgb(6 14 32 / 0.8);
+		stroke: var(--rangfarbe);
+		stroke-width: 1.6;
 	}
 	/* soft light reflex, switched off for reduced motion */
 	.glanz {
@@ -125,9 +102,6 @@
 		transform: translateX(-100%);
 		animation: glanz 4.5s ease-in-out infinite;
 		pointer-events: none;
-	}
-	.gesperrt .glanz {
-		display: none;
 	}
 	@keyframes glanz {
 		0%,

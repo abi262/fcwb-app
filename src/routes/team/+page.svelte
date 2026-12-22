@@ -377,7 +377,7 @@
 								kit={k.trikot}
 								aura={k.aura}
 								effekte={0}
-								ansicht="portrait"
+								ansicht="bueste"
 							/>
 						</span>
 						<span class="kader-text">

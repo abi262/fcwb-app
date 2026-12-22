@@ -1,0 +1,61 @@
+<script>
+	// Paket 23: one kit as a picture with exactly one crest on the left chest. Public version: the ARDOR XI
+	// emblem; only `npm run dev` on this computer tries the original club crest first (kitBild.js).
+	// offen: open collar, when a figure wears the kit. gesperrt: dark outline that makes curious.
+	import { dev } from '$app/environment';
+	import { EMBLEM, WAPPEN_LOKAL, kitBildVon, kragenOffen } from '#lib/kitBild.js';
+
+	let { kit = 'E', offen = false, gesperrt = false, traege = false } = $props();
+
+	let k = $derived(kitBildVon(kit));
+	let wappenFehlt = $state(false);
+	let original = $derived(dev && !wappenFehlt);
+</script>
+
+<span class="kit" class:gesperrt aria-hidden="true">
+	<img
+		class="stoff"
+		src={k.src}
+		alt=""
+		width="640"
+		height="640"
+		decoding="async"
+		loading={traege ? 'lazy' : undefined}
+		style:clip-path={offen ? kragenOffen(kit) : undefined}
+	/>
+	{#if !gesperrt}
+		<img
+			class="wappen"
+			src={original ? WAPPEN_LOKAL : EMBLEM}
+			alt=""
+			loading={traege ? 'lazy' : undefined}
+			style:left="{k.wappen.x}%"
+			style:top="{k.wappen.y}%"
+			style:width="{k.wappen.w}%"
+			onerror={() => (wappenFehlt = true)}
+		/>
+	{/if}
+</span>
+
+<style>
+	.kit {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+	}
+	.stoff {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.wappen {
+		position: absolute;
+		height: auto;
+		transform: translate(-50%, -50%);
+		filter: drop-shadow(0 0 2px rgb(2 10 30 / 0.9)) drop-shadow(0 0 1px rgb(2 10 30 / 0.9));
+	}
+	.gesperrt .stoff {
+		filter: brightness(0.16) saturate(0.5) drop-shadow(0 0 5px var(--rangfarbe, #72eaff));
+	}
+</style>

@@ -105,10 +105,13 @@ export async function load({ cookies, url }) {
 
 	// the real rank of the season points (same source as Kabine), only shown on the mission page
 	let rang = null;
-	if (schritt === 'mission') {
+	let kit = 'E';
+	if (schritt === 'mission' || schritt === 'enthuellung') {
 		const { woche } = await planDieserWoche(spieler);
 		const k = kabine(spieler, (await einheitenDerWoche(spieler, woche)) ?? []);
 		rang = `${k.rang.id} · ${k.rang.name}`;
+		// the figure appears in the kit the player really wears (goalkeepers in their own colours)
+		kit = k.ausgeruestet.figurKit;
 	}
 
 	const position = spieler.profil?.position ?? null;
@@ -141,8 +144,7 @@ export async function load({ cookies, url }) {
 		neben: typInfo(typVon(charakter?.nebentyp)),
 		wiederholungen: charakter?.wiederholungen?.length ?? 0,
 		figur: figurFuer(spieler),
-		// Paket 18: the full-body illustration wears the blue outfield kit, so goalkeepers keep the drawing
-		torwart: position === 'torwart',
+		kit,
 		figuren: FIGUREN.map((f) => ({ id: f.id, nr: f.nr, beschreibung: figurBeschreibung(f.id) })),
 		zielOptionen: ZIEL_OPTIONEN.map(({ id, name }) => ({ id, name })),
 		hauptziel: ziele.haupt,

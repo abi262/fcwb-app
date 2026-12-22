@@ -8,13 +8,13 @@
 //   «Ausgelassen» gives 0 status points and never deducts: if another entry of the same week already
 //   brought the 20 points, they stay. Quiz and review count independently.
 import manifest from '../../static/fcwb/manifest.json';
+import { STATUS } from '#lib/status.js';
 import regeln from '#lib/daten/saisonpunkte.json';
 import { aktuelleWoche } from '#lib/belohnung.js';
 
 export const MEDIEN = '/fcwb/';
-// Kit photos are LOCAL only since 21.12.2026 (KI-generated, rights not cleared): static/lokal/fcwb/kits/,
-// never in git or a build. The public version draws the kits (TrikotKarte, CharakterFigur).
-export const LOKALE_MEDIEN = '/lokal/fcwb/';
+// Paket 23: crest-free pictures of the kits, public since the release of 22.12.2026 (kitBild.js)
+export const KIT_MEDIEN = '/ardor23/';
 
 export const PUNKTE = {
 	status: regeln.components.weekStatus,
@@ -83,8 +83,8 @@ export const STUFEN_15 = {
 		name: 'Apotheosis',
 		seltenheit: 'Göttlich',
 		titel: 'Sonnenkaiser',
-		farbe: '#ffdf83',
-		lore: 'Die Arena trägt dein Zeichen. Kosmisches Gold, Energieflügel.'
+		farbe: '#efe3ff',
+		lore: 'Die Arena trägt dein Zeichen. Diamantweiss, violette Energieflügel.'
 	}
 };
 
@@ -99,8 +99,8 @@ export const RAENGE = manifest.ranks.map((r, i) => ({
 	farbe: STUFEN_15[r.id].farbe,
 	lore: STUFEN_15[r.id].lore,
 	loreEntwurf06: r.lore,
-	kit: LOKALE_MEDIEN + r.kit,
-	torwartKit: r.goalkeeperKit ? LOKALE_MEDIEN + r.goalkeeperKit : null,
+	kit: KIT_MEDIEN + r.kit,
+	torwartKit: r.goalkeeperKit ? KIT_MEDIEN + r.goalkeeperKit : null,
 	rahmen: MEDIEN + r.frame,
 	abzeichen: MEDIEN + r.badge
 }));
@@ -183,12 +183,15 @@ export function saisonPunkte(spieler, einheiten = []) {
 	return Math.min(summe, PUNKTE_MAX);
 }
 
-/** Paket 21: what the quiz of week nr added, from the same source as everywhere (no second counter).
+/** Paket 21/23: what the quiz or review of week nr added, from the same source as everywhere (no second counter).
  *  returns: { plus, vorher, nachher, max, naechster: { name, fehlen } | null } */
-export function quizGutschrift(spieler, einheiten, nr) {
-	const quiz = { ...spieler?.saison?.quiz };
-	delete quiz[nr];
-	const vorher = saisonPunkte({ ...spieler, saison: { ...spieler?.saison, quiz } }, einheiten);
+export function wochenGutschrift(spieler, einheiten, art, nr) {
+	const ohne = { ...spieler?.saison?.[art] };
+	delete ohne[nr];
+	const vorher = saisonPunkte(
+		{ ...spieler, saison: { ...spieler?.saison, [art]: ohne } },
+		einheiten
+	);
 	const nachher = saisonPunkte(spieler, einheiten);
 	const n = naechsterRang(nachher);
 	return {
@@ -198,6 +201,13 @@ export function quizGutschrift(spieler, einheiten, nr) {
 		max: PUNKTE_MAX,
 		naechster: n ? { name: n.rang.name, fehlen: n.fehlen } : null
 	};
+}
+
+/** Paket 23: season points this unit added (20 for the first counted unit of the week, otherwise 0).
+ *  Only a display of the existing rule: points with the unit minus points without it. */
+export function einheitGutschrift(spieler, einheiten, id) {
+	const ohne = einheiten.map((e) => (e._id === id ? { ...e, status: STATUS.OFFEN } : e));
+	return saisonPunkte(spieler, einheiten) - saisonPunkte(spieler, ohne);
 }
 
 /** Highest rank reached with these points */
@@ -228,6 +238,11 @@ export function ausgeruestet(gewaehlt, punkte) {
 /** Image for a rank: goalkeepers get the black variant where one exists (E and D) */
 export function kitFuer(rang, position) {
 	return position === 'torwart' && rang.torwartKit ? rang.torwartKit : rang.kit;
+}
+
+/** Kit id for the figure: goalkeepers wear «TW-E» and «TW-D» instead of E and D */
+export function figurKit(rang, position) {
+	return position === 'torwart' && rang?.torwartKit ? `TW-${rang.id}` : (rang?.id ?? 'E');
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -332,13 +347,14 @@ export function kabine(spieler, einheiten) {
 		punkteMax: PUNKTE_MAX,
 		rang: hoechster,
 		naechster: naechsterRang(punkte),
-		ausgeruestet: { ...an, bild: kitFuer(an, position) },
+		ausgeruestet: { ...an, bild: kitFuer(an, position), figurKit: figurKit(an, position) },
 		// a higher rank was unlocked since the player chose the jersey: offer it
 		neuFrei:
 			gewaehlt && RANG_IDS.indexOf(hoechster.id) > RANG_IDS.indexOf(stand) ? hoechster : null,
 		raenge: RAENGE.map((r) => ({
 			...r,
 			bild: kitFuer(r, position),
+			figurKit: figurKit(r, position),
 			frei: punkte >= r.ab,
 			fehlen: Math.max(0, r.ab - punkte)
 		}))

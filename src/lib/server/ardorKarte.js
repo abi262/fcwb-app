@@ -65,7 +65,8 @@ export async function teamKarten(spielerListe, heute = datumInZuerich()) {
 			return {
 				_id: spieler._id,
 				...teamAnsicht(karte, sichtbarkeitFuer(spieler)),
-				trikot: karte.trikot,
+				// the goalkeeper kit would tell a hidden position
+				trikot: sichtbarkeitFuer(spieler).position ? karte.figurKit : karte.trikot,
 				aura: { haupt: karte.aura.farbe, neben: karte.aura.akzent }
 			};
 		})

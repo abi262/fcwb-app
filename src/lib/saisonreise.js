@@ -24,6 +24,40 @@ export const ETAPPEN_NAMEN = [
 	'Himmelsarena'
 ];
 
+// Paket 23: place of the stages on the painted map (static/ardor23/saisonreise.webp), percent of its
+// width and height, from the village pitch at the bottom along the path up to the arena
+export const ETAPPEN_ORTE = [
+	[51, 90],
+	[30, 84.5],
+	[50, 74],
+	[74, 66],
+	[43, 61],
+	[27, 54],
+	[20, 45],
+	[55, 45],
+	[76, 37],
+	[58, 30.5],
+	[37, 25.5],
+	[50, 15]
+];
+
+/** Stage shown below the map: the one from the URL (1 … 12), else the current one, else the first */
+export function gewaehlteEtappe(wunsch, aktuelleNr) {
+	const nr = Number(wunsch);
+	if (Number.isInteger(nr) && nr >= 1 && nr <= ETAPPEN) return nr;
+	return aktuelleNr ?? 1;
+}
+
+/** Why a stage is open or closed, in one clear sentence. Looking at a stage never opens it. */
+export function etappenHinweis(etappe, trainer = 'der Trainer') {
+	if (etappe.zustand === 'archiv')
+		return 'Diese Woche ist vorbei. Der Schwerpunkt bleibt sichtbar.';
+	if (etappe.zustand === 'aktuell') return 'Hier steht die Saison gerade.';
+	if (etappe.zustand === 'wartet')
+		return `Die Woche ist da. ${trainer} hat den Schwerpunkt noch nicht freigegeben.`;
+	return `Öffnet sich in der Woche ab ${etappe.zeitraum.split(' – ')[0]}, sobald ${trainer} den Schwerpunkt freigibt.`;
+}
+
 export const ZUSTAND_LABEL = {
 	archiv: 'Abgeschlossen',
 	aktuell: 'Aktuelle Etappe',

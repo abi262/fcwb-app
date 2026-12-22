@@ -1,33 +1,29 @@
 <script>
 	// Paket 18: full-body anime illustration of one of the 8 freely chosen looks (f1–f4 top row, f5–f8
-	// bottom row of /ardor17/kader.webp). Illustration only: every figure wears the blue base kit, so the
-	// real equipment (rank kit, goalkeeper colours, aura) stays visible elsewhere via CharakterFigur.
-	// If the picture is missing or fails to load, the dynamic vector figure is shown instead; the
-	// remaining props (kit, aura, pose, effekte) are passed on to that fallback. `nurVektor` forces the
-	// drawing (goalkeepers: their base kit is black, the illustration would show wrong colours).
+	// bottom row of /ardor17/kader.webp). Every figure of the sheet wears the blue base kit, so since
+	// Paket 23 it is only an addition with a clear label; the kit that is really worn is always shown by
+	// CharakterFigur. If the picture fails to load, the figure in the kit is shown instead.
 	import { figurVon } from '#lib/aussehen.js';
 	import CharakterFigur from './CharakterFigur.svelte';
 
 	let {
 		figur,
 		beschreibung = 'Illustration deiner Figur im blauen Basistrikot',
-		nurVektor = false,
 		...ersatz
 	} = $props();
 
-	let nr = $derived(figurVon(figur)?.nr ?? 0);
+	let nr = $derived(figurVon(figur)?.nr ?? 1);
 	let fehlt = $state(false);
-	let bild = $derived(!nurVektor && !fehlt && nr >= 1 && nr <= 8);
 </script>
 
 <div
 	class="motiv"
 	role="img"
 	aria-label={beschreibung}
-	data-figur={nr >= 1 && nr <= 8 ? `f${nr}` : 'ersatz'}
-	data-quelle={bild ? 'illustration' : 'vektor'}
+	data-figur="f{nr}"
+	data-quelle={fehlt ? 'figur' : 'illustration'}
 >
-	{#if bild}
+	{#if !fehlt}
 		<img
 			src="/ardor17/kader.webp"
 			alt=""
@@ -73,7 +69,7 @@
 			),
 			linear-gradient(rgb(6 14 32 / 0.45), transparent 10%, transparent 92%, rgb(6 14 32 / 0.55));
 	}
-	.motiv img {
+	.motiv > img {
 		position: absolute;
 		width: 400%;
 		height: 200%;

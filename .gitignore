@@ -33,8 +33,9 @@ vite.config.ts.timestamp-*
 # and of ARDOR XI (cleaned before committing)
 !docs/tests-ardor-xi/**/*.log
 
-# ARDOR XI: personal character images, the ARDOR logo and the season map stay on this computer only
-# (decision of the project owner, 21.12.2026: no publication without a confirmed release).
+# ARDOR XI: personal character images, original photos and the club crest stay on this computer only.
+# The fictional pictures (kits without crest, coach, logo, season map) are re-encoded copies in static/ardor23/
+# (decision of the project owner, 22.12.2026, Paket 23).
 # The app falls back to SVG/CSS when a file is missing.
 /static/lokal/
 

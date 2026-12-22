@@ -27,6 +27,7 @@ Demo-Regeln (siehe Abschnitt 3).
 - **Bilder:** Spielerfigur, Logo und Saisonreise-Karte liegen nur lokal in `static/lokal/`. Dieser Ordner ist per
   `.gitignore` ausgeschlossen. Im Repository und in jeder Vorschau erscheinen ein SVG-Kristall bzw. ein Farbverlauf.
   **[Entscheid Projektinhaber: «Alle Bilder nur lokal»]**
+  Seit Paket 23 (22.12.2026) sind Logo und Karte freigegeben, siehe [Designentscheide 23](designentscheide-23.md).
 - **Navigation:** 4 Reiter Heute, Training, Team, Profil. Die früheren Seiten bleiben erreichbar:
   - Verlauf, Kabine und Einstellungen über Profil
   - Übungen über Training

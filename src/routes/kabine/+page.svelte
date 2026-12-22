@@ -4,6 +4,7 @@
 	// (kabine.js). Sub-areas Trikots, Aura, Sammlung as links (work without JavaScript).
 	import Meldung from '#lib/components/Meldung.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
+	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import Siegel from '#lib/components/Siegel.svelte';
 	import Unterreiter from '#lib/components/Unterreiter.svelte';
@@ -39,7 +40,7 @@
 
 <header class="kopf">
 	<a class="zurueck" href="/profil">← Zum Profil</a>
-	<p class="marke">ARDOR <span>XI</span></p>
+	<ArdorMarke />
 </header>
 
 <main class="inhalt">
@@ -66,13 +67,10 @@
 				{#each [0, 1, 2, 3, 4, 5] as i (i)}<span style:--i={i}></span>{/each}
 			</div>
 		{/if}
-		<div class="kulisse" aria-hidden="true">
-			<CharakterFigur figur={data.figur} ansicht="portrait" effekte={0} />
-		</div>
 		<div class="figur">
 			<CharakterFigur
 				figur={data.figur}
-				kit={an.id}
+				kit={an.figurKit}
 				aura={{ haupt: data.aura.farbe, neben: data.aura.akzent }}
 				effekte={data.effekte}
 				beschreibung="Deine Figur im Trikot {an.name} mit Aura {data.aura.name}"
@@ -152,8 +150,7 @@
 					<li>
 						<TrikotKarte
 							rang={r}
-							figur={data.figur}
-							bild={r.bild}
+							kit={r.figurKit}
 							gesperrt={!r.frei}
 							hinweis={r.id === an.id ? 'Angelegt' : `${r.seltenheit} · Freigeschaltet`}
 						/>
@@ -276,16 +273,6 @@
 </main>
 
 <style>
-	.kulisse {
-		position: absolute;
-		inset: 0 0 0 auto;
-		width: 65%;
-		pointer-events: none;
-		mask-image: linear-gradient(120deg, transparent 16%, #000 72%);
-		opacity: 0.36;
-		filter: saturate(0.75);
-	}
-
 	.kopf {
 		display: flex;
 		align-items: center;
@@ -298,15 +285,6 @@
 		min-height: 44px;
 		color: var(--akzent-text);
 		font-weight: 700;
-	}
-	.marke {
-		margin: 0;
-		font-style: italic;
-		font-weight: 900;
-		letter-spacing: 0.5px;
-	}
-	.marke span {
-		color: #70ebff;
 	}
 	h1 {
 		margin: 0 0 var(--abstand-3);
@@ -332,7 +310,7 @@
 		overflow: hidden;
 		display: grid;
 		justify-items: center;
-		aspect-ratio: 1 / 1.12;
+		aspect-ratio: 1 / 1.16;
 		max-height: 620px;
 		margin-bottom: var(--abstand-4);
 		border: 1px solid #294764;
@@ -363,13 +341,13 @@
 	}
 	.figur {
 		position: relative;
-		width: 52%;
-		margin-top: 4%;
+		width: min(74%, 380px);
+		margin-top: 2%;
 	}
 	.schild {
 		position: absolute;
 		inset: auto 0 0;
-		padding: 2.5rem 1rem 1rem;
+		padding: 3rem 1rem 1rem;
 		text-align: center;
 		background: linear-gradient(180deg, transparent, rgba(3, 8, 18, 0.92) 45%);
 	}

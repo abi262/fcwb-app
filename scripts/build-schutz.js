@@ -1,6 +1,7 @@
 // Build protection for local pictures (decisions of the project owner, 21.12.2026): personalised character
-// pictures, original photos, the ARDOR logo, the season map, the club crest (public release not settled),
-// the KI-generated kit photos (rights not cleared) and the exercise clips stay on this computer only.
+// pictures, original photos, the club crest (public release not settled), the picture originals and the exercise
+// clips stay on this computer only. Paket 23 (22.12.2026): the fictional kits without crest, the coach, the ARDOR
+// logo and the season map are public as re-encoded copies in static/ardor23/.
 // They live in the git-ignored folders static/lokal/ and static/videos/, so Netlify never gets them.
 // Codex review P6: they are now kept out of a build BEFORE anything is copied, and checked afterwards:
 //   1. vorher: vite.config.js calls oeffentlicheKopie() for `vite build`. SvelteKit then takes its static

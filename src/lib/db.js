@@ -708,16 +708,14 @@ const getEinsatz = (id) =>
 
 const erstelleEinsatz = (werte, rolle) =>
 	versuch(async () => {
-		const result = await db
-			.collection('einsaetze')
-			.insertOne({
-				...werte,
-				zusagen: [],
-				anfragen: [],
-				rev: 1,
-				erstelltVon: rolle,
-				am: new Date()
-			});
+		const result = await db.collection('einsaetze').insertOne({
+			...werte,
+			zusagen: [],
+			anfragen: [],
+			rev: 1,
+			erstelltVon: rolle,
+			am: new Date()
+		});
 		return result.insertedId.toString();
 	}, null);
 

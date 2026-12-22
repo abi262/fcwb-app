@@ -1,9 +1,11 @@
 <script>
-	// Blue header on every page (design variant "Trikot": jersey stripes and the club crest).
+	// Blue header on every page (design variant "Trikot": jersey stripes). Paket 23: ARDOR XI logo everywhere,
+	// the club crest only on the team pages and only on this computer (dev).
 	// Optional back link ("← Zur Wochenübersicht"). ueberlappend: extra space at the bottom,
 	// so the first card of the weekly overview can overlap the header.
 	// aktionHref/aktionText: optional link next to the title, visible without scrolling
 	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
+	import ArdorMarke from './ArdorMarke.svelte';
 	import CharakterFigur from './CharakterFigur.svelte';
 	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
 	import { dev } from '$app/environment';
@@ -26,13 +28,8 @@
 				<CharakterFigur {figur} ansicht="portrait" effekte={0} />
 			</div>{/if}
 		<p class="marke">
-			{#if dev}<Vereinsabzeichen />{:else}<img
-					src="/ardor17/flamme.svg"
-					width="38"
-					height="38"
-					alt="ARDOR XI"
-				/>{/if}
-			<span>FCWB · 2. Mannschaft · Rückrunde</span>
+			<ArdorMarke verein="FCWB · 2. Mannschaft · Rückrunde" />
+			{#if dev && titel === 'Team'}<Vereinsabzeichen groesse={36} />{/if}
 		</p>
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
@@ -96,10 +93,6 @@
 		align-items: center;
 		gap: var(--abstand-2);
 		margin: 0 0 var(--abstand-2);
-		font-size: 0.75rem;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
 	.zurueck {
 		display: inline-flex;

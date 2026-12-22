@@ -3,37 +3,31 @@
 	// fields the server sent; the file is only saved on this device (download), never uploaded or shared.
 	import { onMount, tick, untrack } from 'svelte';
 	import AppHeader from '#lib/components/AppHeader.svelte';
-	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	import { figurVon } from '#lib/aussehen.js';
+	import { EMBLEM, KOEPFE, kitBildVon, zeichneFigur } from '#lib/kitBild.js';
 
 	let { data } = $props();
 
 	// start values only: afterwards the checkboxes own the choice
 	let auswahl = $state(untrack(() => Object.fromEntries(data.felder.map((f) => [f.id, f.an]))));
 	let leinwand = $state(null);
-	let figurBox = $state(null);
 	let href = $state('');
 	let bereit = $state(false);
 
-	async function figurBild() {
-		const svg = figurBox?.querySelector('svg');
-		if (!svg) return null;
-		// a standalone SVG picture needs a fixed size and the SVG namespace
-		const kopie = svg.cloneNode(true);
-		kopie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-		kopie.setAttribute('width', '420');
-		kopie.setAttribute('height', '756');
-		const text = new XMLSerializer().serializeToString(kopie);
-		const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
-		const bild = new Image();
-		bild.src = url;
-		try {
-			await bild.decode();
-			return bild;
-		} catch {
-			return null;
-		} finally {
-			URL.revokeObjectURL(url);
-		}
+	// public pictures only (kitBild.js): neither the local crest nor any personal picture
+	const lade = (src) =>
+		new Promise((fertig) => {
+			const bild = new Image();
+			bild.onload = () => fertig(bild);
+			bild.onerror = () => fertig(null);
+			bild.src = src;
+		});
+	let bilder = null;
+	async function ladeBilder() {
+		const [koepfe, trikot, emblem] = await Promise.all(
+			[KOEPFE, kitBildVon(data.figur.trikot).src, EMBLEM].map(lade)
+		);
+		return { koepfe, trikot, emblem };
 	}
 
 	async function zeichnen() {
@@ -46,18 +40,42 @@
 		verlauf.addColorStop(1, '#030812');
 		ctx.fillStyle = verlauf;
 		ctx.fillRect(0, 0, 1080, 900);
-		const bild = await figurBild();
-		if (bild) ctx.drawImage(bild, 620, 60, 420, 756);
-		ctx.fillStyle = farbe;
-		ctx.font = 'italic bold 44px Arial';
-		ctx.fillText('ARDOR XI', 45, 80);
+		bilder ??= await ladeBilder();
+		if (data.effekte) {
+			const glut = ctx.createRadialGradient(780, 420, 40, 780, 420, 460);
+			glut.addColorStop(0, `${farbe}77`);
+			glut.addColorStop(1, `${farbe}00`);
+			ctx.fillStyle = glut;
+			ctx.fillRect(0, 0, 1080, 900);
+		}
+		zeichneFigur(ctx, bilder, figurVon(data.figur.figur)?.nr ?? 1, data.figur.trikot, 500, 70, 600);
+		// calm ground for the text and a soft lower edge
+		const grund = ctx.createLinearGradient(420, 0, 640, 0);
+		grund.addColorStop(0, '#081a3cee');
+		grund.addColorStop(1, '#081a3c00');
+		ctx.fillStyle = grund;
+		ctx.fillRect(0, 0, 640, 900);
+		const fuss = ctx.createLinearGradient(0, 760, 0, 900);
+		fuss.addColorStop(0, '#04102400');
+		fuss.addColorStop(1, '#041024');
+		ctx.fillStyle = fuss;
+		ctx.fillRect(0, 760, 1080, 140);
+		ctx.strokeStyle = farbe;
+		ctx.lineWidth = 6;
+		ctx.strokeRect(12, 12, 1056, 876);
+		if (bilder.emblem) ctx.drawImage(bilder.emblem, 42, 34, 84, 88);
 		ctx.fillStyle = '#ffffff';
-		let y = 180;
+		ctx.font = 'italic 900 48px Arial';
+		ctx.fillText('ARDOR', 142, 98);
+		ctx.fillStyle = '#3fa9ff';
+		ctx.fillText('XI', 334, 98);
+		ctx.fillStyle = '#ffffff';
+		let y = 225;
 		for (const f of data.felder.filter((f) => auswahl[f.id])) {
 			const gross = f.id === 'name';
 			ctx.font = `${gross ? 'italic 900 70px' : 'bold 38px'} Arial`;
 			if (f.id === 'titel') ctx.fillStyle = '#ffe096';
-			ctx.fillText(f.wert, 45, y, 560);
+			ctx.fillText(f.wert, 45, y, 520);
 			ctx.fillStyle = '#ffffff';
 			y += gross ? 86 : 62;
 		}
@@ -101,14 +119,6 @@
 
 	<p class="sr-only">Vorschau des Bildes: die angehakten Felder und deine Figur.</p>
 	<canvas bind:this={leinwand} width="1080" height="900" aria-hidden="true"></canvas>
-	<div class="versteckt" bind:this={figurBox} aria-hidden="true">
-		<CharakterFigur
-			figur={data.figur.figur}
-			kit={data.figur.trikot}
-			aura={{ haupt: data.figur.aura?.farbe, neben: data.figur.aura?.akzent }}
-			effekte={data.effekte ? 1 : 0}
-		/>
-	</div>
 
 	{#if bereit}
 		<a class="btn btn-primaer" {href} download="ARDOR-XI-Karte.png">PNG speichern</a>
@@ -148,11 +158,5 @@
 		width: 100%;
 		border-radius: 10px;
 		border: 1px solid var(--rand);
-	}
-	.versteckt {
-		position: absolute;
-		left: -9999px;
-		width: 200px;
-		height: 360px;
 	}
 </style>

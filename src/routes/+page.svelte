@@ -134,7 +134,7 @@
 	<!-- ARDOR XI (A3): compact week; the count only for compulsory units (never «0 von 0») -->
 	<div class="karte">
 		<!-- no stand text here: the Wochenstand above already says «x von n» (no duplicate) -->
-		<Wochenstreifen tage={data.streifen} />
+		<Wochenstreifen tage={data.streifen} details={data.tagesDetails} start={data.tagWahl} />
 	</div>
 
 	{#if data.mission}

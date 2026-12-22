@@ -27,10 +27,10 @@ describe('ranks from the manifest', () => {
 		expect(RANG_IDS).toEqual(['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS']);
 		for (const r of RAENGE) expect(r.ab).toBe(GRENZEN[r.id]);
 	});
-	it('uses sponsor-free kit files below /lokal/fcwb/ (local only since 21.12.2026) and black goalkeeper kits only for E and D', () => {
-		for (const r of RAENGE) expect(r.kit).toMatch(/^\/lokal\/fcwb\/kits\/[a-z]+\.webp$/);
+	it('uses sponsor-free kit files below /ardor23/ (public and crest-free since 22.12.2026) and black goalkeeper kits only for E and D', () => {
+		for (const r of RAENGE) expect(r.kit).toMatch(/^\/ardor23\/kits\/[a-z]+\.webp$/);
 		expect(RAENGE.filter((r) => r.torwartKit).map((r) => r.id)).toEqual(['E', 'D']);
-		expect(RAENGE[0].torwartKit).toBe('/lokal/fcwb/kits/tw-e.webp');
+		expect(RAENGE[0].torwartKit).toBe('/ardor23/kits/tw-e.webp');
 	});
 	it('unlocks each rank exactly at its threshold, not 10 points below', () => {
 		for (const r of RAENGE) {
@@ -172,8 +172,8 @@ describe('equipped jersey', () => {
 		expect(ausgeruestet('unbekannt', 0).id).toBe('E');
 	});
 	it('shows goalkeepers the black kit for E and D, the shared motif above', () => {
-		expect(kitFuer(RAENGE[0], 'torwart')).toBe('/lokal/fcwb/kits/tw-e.webp');
-		expect(kitFuer(RAENGE[1], 'torwart')).toBe('/lokal/fcwb/kits/tw-d.webp');
+		expect(kitFuer(RAENGE[0], 'torwart')).toBe('/ardor23/kits/tw-e.webp');
+		expect(kitFuer(RAENGE[1], 'torwart')).toBe('/ardor23/kits/tw-d.webp');
 		expect(kitFuer(RAENGE[2], 'torwart')).toBe(RAENGE[2].kit);
 		expect(kitFuer(RAENGE[0], 'verteidigung')).toBe(RAENGE[0].kit);
 	});
@@ -211,6 +211,6 @@ describe('kabine()', () => {
 	});
 	it('uses the goalkeeper kit for the equipped jersey', () => {
 		const k = kabine({ verlauf: [], profil: { position: 'torwart' } }, []);
-		expect(k.ausgeruestet.bild).toBe('/lokal/fcwb/kits/tw-e.webp');
+		expect(k.ausgeruestet.bild).toBe('/ardor23/kits/tw-e.webp');
 	});
 });

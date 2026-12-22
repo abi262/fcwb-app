@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { folgetag, pflichtStand, spieleTage, tageslage, wochenStreifen } from './tageslage.js';
+import {
+	folgetag,
+	pflichtStand,
+	spieleTage,
+	tagesDetails,
+	tageslage,
+	wochenStreifen
+} from './tageslage.js';
 import { missionFuer } from './mission.js';
 
 describe('Zusatzmission (Vorschlag, 0 Punkte)', () => {
@@ -108,5 +115,44 @@ describe('Pflichtstand und Wochenstreifen', () => {
 			'frei'
 		]);
 		expect(tage[2]).toMatchObject({ heute: true, erledigt: true });
+	});
+});
+
+describe('Vorschau eines Tages (Paket 23)', () => {
+	const tage = (p = {}) =>
+		tagesDetails({ heute: 'Di', montag: '2026-12-21', einheiten: [e('Mi')], ...p });
+
+	it('zeigt Datum, Heute und Morgen und nur echte Einträge', () => {
+		const [mo, di, mi, , fr] = tage();
+		expect(di).toMatchObject({ datum: '2026-12-22', bezug: 'Heute', heute: true });
+		expect(mi).toMatchObject({ datum: '2026-12-23', bezug: 'Morgen', heute: false });
+		expect(mo.bezug).toBeNull();
+		expect(di.eintraege.map((x) => x.art)).toEqual(['team']);
+		expect(mi.eintraege.map((x) => x.art)).toEqual(['einheit']);
+		expect(fr).toMatchObject({ frei: true, eintraege: [] });
+	});
+
+	it('listet alle Einträge eines Tages, Pflicht vor freiwillig', () => {
+		const [, di] = tage({ einheiten: [e('Di', 'offen', { freiwillig: true }), e('Di')] });
+		expect(di.eintraege.map((x) => [x.art, x.freiwillig])).toEqual([
+			['team', undefined],
+			['einheit', false],
+			['einheit', true]
+		]);
+	});
+
+	it('Pause ist nicht frei; vor dem Spiel hat Erholung Vorrang', () => {
+		expect(tage({ pause: true, teamTage: [] })[4]).toMatchObject({ pause: true, frei: false });
+		const mitSpiel = tage({
+			spieleTage: [{ tag: 'Sa', wettbewerb: 'Cup', gegner: 'FC X', ort: 'Heim', zeit: '16:00' }]
+		});
+		expect(mitSpiel[4].erholung).toBe(true);
+		expect(mitSpiel[5].erholung).toBe(false);
+		expect(mitSpiel[5].eintraege[0]).toMatchObject({ titel: 'Cup gegen FC X', aufgeboten: null });
+	});
+
+	it('nennt den Schwerpunkt nur, wenn er übergeben (freigegeben) ist', () => {
+		expect(tage()[1].eintraege[0].schwerpunkt).toBeNull();
+		expect(tage({ schwerpunkt: 'Pressing' })[1].eintraege[0].schwerpunkt).toBe('Pressing');
 	});
 });

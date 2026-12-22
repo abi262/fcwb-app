@@ -46,7 +46,12 @@ export async function load({ cookies, url }) {
 							: `gesperrt, ab ${r.ab} Punkten`
 			})),
 			// what teammates see: name and figure always, the kit and aura as a look, released fields only
-			team: { ...teamAnsicht(karte, sichtbarkeit), trikot: karte.trikot, aura: karte.aura },
+			team: {
+				...teamAnsicht(karte, sichtbarkeit),
+				trikot: karte.trikot,
+				figurKit: sichtbarkeit.position ? karte.figurKit : karte.trikot,
+				aura: karte.aura
+			},
 			level,
 			effekte: effekteFuer(spieler),
 			punkte: kabine.punkte,

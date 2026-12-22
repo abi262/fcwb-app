@@ -1,8 +1,9 @@
 <script>
 	// Paket 21: introduction in the own demo. Existing building blocks: profile form, goals, Erwachen,
 	// figures and player card. Works without JavaScript (every step is a form or a link).
-	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
+	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	import MangaSzene from '#lib/components/MangaSzene.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
 	import ProfilKarte from '#lib/components/ProfilKarte.svelte';
@@ -28,9 +29,7 @@
 
 <main class="einfuehrung">
 	<header class="kopf">
-		<p class="marke">
-			<img src="/ardor17/flamme.svg" width="30" height="30" alt="" />ARDOR <i>XI</i>
-		</p>
+		<ArdorMarke />
 		<form method="POST" action="?/spaeter" {@attach sperreBeimSenden()}>
 			<input type="hidden" name="von" value={data.schritt} />
 			<button class="textknopf" type="submit">Später weitermachen</button>
@@ -49,7 +48,7 @@
 
 	{#if data.schritt === 'willkommen'}
 		<div class="szene" aria-hidden="true">
-			<CharakterFigur figur={data.figur} ansicht="portrait" effekte={1} />
+			<MangaSzene art="bild" />
 		</div>
 		<h1>Bereit für die Rückrunde</h1>
 		<p>
@@ -155,11 +154,10 @@
 		<h1>Das bist du</h1>
 		<ProfilKarte karte={data.karte} level={data.level} effekte={data.effekte} />
 		<div class="ganz">
-			<AnimeGanz
+			<CharakterFigur
 				figur={data.figur}
-				nurVektor={data.profil?.position === 'torwart'}
-				kit="E"
-				beschreibung="Deine Figur im Basistrikot"
+				kit={data.karte.figurKit}
+				beschreibung="Deine Figur im Trikot {data.karte.trikotName ?? 'Ursprung'}"
 			/>
 		</div>
 		{#if data.naechstesTrikot}
@@ -205,15 +203,6 @@
 		gap: 0 0.5rem;
 		min-height: 56px;
 	}
-	.marke {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		font:
-			italic 900 1.25rem/1 Arial,
-			sans-serif;
-	}
-	.marke i,
 	.tag {
 		color: var(--eis);
 	}
