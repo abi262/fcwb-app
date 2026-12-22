@@ -664,6 +664,42 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Konsequenz:** Kurze Nachprüfung mit 2–3 Personen; der Trainer prüft die Haltung in den Zeichnungen.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### Trikots, Coach und Spielwelt mit ChatGPT · 22.12.2026
+
+- **Werkzeug:** Bildgenerierung von ChatGPT, Modellversion nicht bekannt.
+- **Meine Wünsche [PL]:** epische Anime-Ästhetik ohne überladene Luxusmuster, Wappen auf allen Trikots, SS in Weiss und
+  Silber, A in Königsblau und Gold, SSS als Weiterentwicklung von S und SS mit Phönixkopf, Flügel nur im Hintergrund,
+  weniger Schwarz, Diamantweiss statt Gold, violette Energie, eisblaue Details, einheitliches Logo.
+- **[KI] Anteil:** Entwürfe der acht Stufen, des Coachs und mehrerer Fassungen von SS und SSS.
+- **[PL] Eigener Anteil:** Richtung, Rückmeldung nach jeder Fassung und Auswahl. Verlauf:
+  [Designentscheide 23](designentscheide-23.md#2-trikots-vom-entwurf-zur-auswahl).
+- **Verworfen:** dunkles SS, fünf Zwischenstände von SSS.
+- **Grenze:** KI-Bilder können Details verändern, etwa das Wappen. Darum liegt das Original lokal darüber, öffentlich das
+  eigene Emblem.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Paket 23 · Trainerbereich, Spielwelt und Übungen mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality`. Nicht gepusht, nicht deployt.
+- **Anlass:** Rückmeldungen TR2, T5 und T8 sowie meine Durchsicht von Paket 22.
+- **[PL] Eigener Entscheid:** Plan mit acht Schritten freigegeben; öffentliche Bilder nur ohne Vereinswappen; SSS in
+  Diamantweiss; keine neuen Punkteregeln; alles nur lokal.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Bestandsaufnahme, Plan, Umsetzung,
+  Prüfung, Dokumentation.
+- **[KI] Übernommener Anteil:** Minutenrechnung, Ämtliplan, fünf Trainerbereiche, Tagesansicht, Karte, zusammengesetzte
+  Figuren, Zeichnungen und Texte zu 25 Übungen (Entwurf), Tests.
+- **[KI] Verworfen:** neue Abhängigkeit für Bilder, eingebettete Videos, XP für das Quiz.
+- **Fehler der KI und Korrektur:**
+  - Zwei frühere Testläufe nutzten eine lokale Testdatenbank, die gleichzeitig von einer anderen KI-Sitzung verwendet
+    wurde, und setzten sie zurück. Es waren nur Beispieldaten betroffen. Seither hat jede Testgruppe eine eigene
+    Datenbank mit eigenem Port.
+  - Ein eigenes Hilfsskript sollte den Trainer-Code aus der Testdatei lesen, um Trainerseiten zu fotografieren. Die
+    Sicherheitsprüfung lehnte das ab. Es läuft seither ohne Trainerzugang; die Trainerseiten prüfen die vorhandenen Tests.
+  - Das neue Logo sprengte bei 200 % Schrift die Breite. Ein Test fand es, es ist behoben.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 23](testbericht-ardor-xi-23.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Nachtest mit Spielern und Trainer; der Trainer prüft die Übungstexte.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

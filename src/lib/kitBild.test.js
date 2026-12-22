@@ -27,7 +27,8 @@ describe('kit pictures', () => {
 	it('opens the collar and falls back to E for unknown ids', () => {
 		expect(kitBildVon('X')).toBe(KIT_BILDER.E);
 		expect(kragenOffen('SSS')).toMatch(/^polygon\(evenodd, .*50% 17\.8%/);
-		expect(nacken('E')).toBe('polygon(40.8% 3%, 40.8% 7%, 50% 16.6%, 59.2% 7%, 59.2% 3%)');
+		// the inside starts and ends exactly at the collar and never rises above it
+		expect(nacken('E')).toMatch(/^polygon\(40\.8% 7%, .*59\.2% 7%, 50% 16\.6%\)$/);
 	});
 });
 

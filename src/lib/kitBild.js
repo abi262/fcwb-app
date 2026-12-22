@@ -26,11 +26,11 @@ const KRAGEN_HOCH = [
 ];
 // SSS: the arc of light above the collar stays behind the head
 const KRAGEN_SSS = [
-	[37, 0],
+	[39.5, 0],
 	[41, 9],
 	[50, 17.8],
 	[59, 9],
-	[63, 0]
+	[60.5, 0]
 ];
 
 /** x/y: centre of the crest on the left chest (seen from the front on the right), w: its width */
@@ -63,15 +63,20 @@ export function kragenOffen(id) {
 /** Inside of the collar behind the neck */
 export function nacken(id) {
 	const [links, spitze, rechts] = kitBildVon(id).kragen.slice(1, 4);
-	const oben = Math.max(0, links[1] - 4);
-	const p = [[links[0], oben], links, spitze, rechts, [rechts[0], oben]];
-	return `polygon(${p.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+	// flat arc from shoulder to shoulder: no straight edge beside the neck on the light kits
+	const mitte = (links[0] + rechts[0]) / 2;
+	const halb = (rechts[0] - links[0]) / 2;
+	const bogen = [-1, -0.7, -0.35, 0, 0.35, 0.7, 1].map((s) => [
+		+(mitte + s * halb).toFixed(2),
+		+(links[1] + 1.6 * (1 - s * s)).toFixed(2)
+	]);
+	return `polygon(${[...bogen, spitze].map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
 }
 
 /** Position of the figure on its stage (percent of the stage, which is 9 wide and 11 high) */
 export const BUEHNE = {
 	verhaeltnis: 9 / 11,
-	kopf: { links: 19, oben: 1.6, breite: 58 },
+	kopf: { links: 19, oben: 3.4, breite: 58 },
 	kitOben: 32.6
 };
 

@@ -53,6 +53,17 @@
 | Übung in Bildern              | [paket22.spec.js](../tests/e2e/paket22.spec.js)                                                                                                                | Haltung fachlich nicht geprüft                                                      | Trainer prüft die drei Zeichnungen                    |
 | Herkunft des Startbilds       | Eingaben im [KI-Logbuch](ki-einsatz.md), vier Varianten und Auswahl in den [Designentscheiden 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl) | Fiktive Figuren durch PL bestätigt, nicht technisch geprüft; Wirkung nicht getestet | PL: Wirkung in der Nachprüfung offen erfragen         |
 
+## Ergänzung Paket 23
+
+| Thema                          | Nachweis                                                                                                                           | Grenze                                         | Restschritt                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------- |
+| Rückmeldung führt zu Änderung  | [Designentscheide 23](designentscheide-23.md#1-rückmeldungen-und-entscheide)                                                       | T8 ist Interesse, T3 ausserhalb der Zielgruppe | PL: Datum, Gerät, Version, Einverständnis |
+| Spielminuten stimmen           | [spielminuten.test.js](../src/lib/spielminuten.test.js), [paket23-spiel-aemtli.spec.js](../tests/e2e/paket23-spiel-aemtli.spec.js) | Kein echtes Spiel erfasst                      | Trainer erfasst ein Spiel nach            |
+| Kurze Wege für den Trainer     | [paket23-bereiche.spec.js](../tests/e2e/paket23-bereiche.spec.js)                                                                  | Technisch geprüft, nicht beobachtet            | Trainertest                               |
+| Übungen verständlich           | [uebungen.spec.js](../tests/e2e/uebungen.spec.js)                                                                                  | Texte und Zeichnungen sind Entwurf             | Trainer prüft fachlich                    |
+| Iterationen der Trikots        | [Designentscheide 23](designentscheide-23.md#2-trikots-vom-entwurf-zur-auswahl)                                                    | Entwürfe mit Wappen nur lokal                  | PL: eigene Begründung ergänzen            |
+| Öffentliche Bilder ohne Wappen | [Bildliste](designentscheide-23.md#3-bilder-und-marke), `npm run pruefe:repo`                                                      | Nutzungsrechte klärt die PL                    | PL: Bestätigung festhalten                |
+
 ## Fragen an mich (nur ich kann sie beantworten)
 
 1. Stimmt die Beschreibung der Inspiration «Life Reset» in [Station 2](entwicklungsprozess.md#1-die-stationen)? Was

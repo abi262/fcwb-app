@@ -318,7 +318,7 @@ Die Usability-Evaluation hat zwei Runden:
 - **Dazwischen:** Die drei Befunde aus Runde 1 sind korrigiert (Kap. 4.1.4).
 - **Runde 2 (17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** geplant mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. **Stand 21.12.2026:** Protokolliert ist eine Person (T1, mit Einschränkungen). T2 testete selbstständig zu Hause, ohne Live-Beobachtung und ohne ausgefülltes Protokoll; dokumentiert ist nur ein Befund: T2 übersah den Einstieg für eine andere Aktivität (Ersatz). Daraus entstand ein sichtbarer Knopf «Andere Aktivität» (Kap. 4.1.13); ob er wirkt, ist **noch nicht erneut geprüft**. Resultate über weitere Personen liegen nicht vor (🔲).
 - **Folgetest ARDOR XI:** vorbereitet, nicht durchgeführt (Aufgabenblätter [ARDOR XI](docs/aufgabenblatt-ardor-xi.md), [13–15](docs/aufgabenblatt-ardor-xi-13-15.md), [Trainer 16](docs/aufgabenblatt-ardor-xi-16.md)). Für diesen Stand gibt es nur automatisierte Prüfungen ([Nachweismatrix](docs/nachweismatrix.md)).
-- **Schriftliche Rückmeldungen zu ARDOR XI (Dezember 2026):** Fünf kurze Texte, drei von aktiven Spielern (T4, T5, T7), einer von einer Person ausserhalb der Zielgruppe (T3) und einer aus Trainersicht (TR2). Gelobt wurden die Gestaltung und die Übersicht auf «Heute». Gewünscht wurden weniger Fragen im Typentest (T4, T7), mehr Anime-Stil auf der ersten Seite (T7), klarere Wege (T3, T7) und Übungen in Bildern (TR2). Es sind Selbstauskünfte ohne beobachtete Aufgaben, darum ohne SUS und Erfolgsquote. Daraus entstand Paket 22 (Kap. 4.1.21, Tabelle «Vom Befund zur offenen Nachprüfung» in den [Designentscheiden 22](docs/designentscheide-22.md)). 🔲 _[Datum, Gerät, Version und Einverständnis je Person ergänzen; Ergebnisse vom 23./24.12. nachtragen]_
+- **Schriftliche Rückmeldungen zu ARDOR XI (Dezember 2026):** Fünf kurze Texte, drei von aktiven Spielern (T4, T5, T7), einer von einer Person ausserhalb der Zielgruppe (T3) und einer aus Trainersicht (TR2). Gelobt wurden die Gestaltung und die Übersicht auf «Heute». Gewünscht wurden weniger Fragen im Typentest (T4, T7), mehr Anime-Stil auf der ersten Seite (T7), klarere Wege (T3, T7) und Übungen in Bildern (TR2). Es sind Selbstauskünfte ohne beobachtete Aufgaben, darum ohne SUS und Erfolgsquote. Dazu kam das Interesse eines weiteren Spielers (T8) an der Trainerplanung; das ist kein Test. Daraus entstanden Paket 22 und 23 (Kap. 4.1.21 und 4.1.22, Tabelle «Vom Befund zur offenen Nachprüfung» in den [Designentscheiden 22](docs/designentscheide-22.md)). 🔲 _[Datum, Gerät, Version und Einverständnis je Person ergänzen; Ergebnisse vom 23./24.12. nachtragen]_
 - **Zusätzliche Methode – Experten-Review E1 (17.12.2026):** Expert Walkthrough aller Aufgaben S1–S12 durch eine Person mit Informatik-Hintergrund (dieselbe Person wie T1). 34 Befunde: 5 hoch, 16 mittel, 7 niedrig, 6 gut gelöst. Zählt nicht als Usability-Test und nicht in SUS oder Erfolgsquote. Zusammenfassung: [docs/usability-test.md, Abschnitt 11](docs/usability-test.md#11-experten-review-e1-17122026).
 
 Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md) · Unterlagen pro Person für Runde 2 als PDF: [Spieler](docs/usability/aufgabenblatt-runde2.pdf), [Trainer](docs/usability/aufgabenblatt-runde2-trainer.pdf).
@@ -602,7 +602,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
   - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [tests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
-- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. Die Git-Historie enthält die früheren Dateien weiterhin.
+- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. **Seit Paket 23 (22.12.2026, Kap. 4.1.22):** Die Trikots sind ohne Vereinswappen und mit ARDOR-XI-Emblem auch öffentlich, das Wappen bleibt lokal. Die Git-Historie enthält die früheren Dateien weiterhin.
 - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
@@ -1050,6 +1050,38 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Ja. Auslöser sind fünf schriftliche Rückmeldungen (Kap. 3.5). T7 wünschte mehr Anime-Stil
   auf der ersten Seite; daraus entstanden die Varianten A–D und die Wahl von D. Die motivierende Wirkung ist beabsichtigt,
   aber noch nicht mit Personen geprüft. 🔲 _[Nachprüfung mit 2–3 Personen]_
+
+#### 4.1.22 ARDOR XI · Paket 23 · Trainerbereich, Spielwelt und Übungen (22.12.2026, lokal)
+
+- **Beschreibung & Nutzen:** Der Trainer sieht auf einer Seite, was ansteht: nächstes Training und Spiel, Aufgebot,
+  offene Antworten, freie Helferplätze, Aufstellung und unbestätigte Berichte. Alles Weitere liegt in fünf kurzen
+  Bereichen. Spielminuten rechnet die App aus Startelf, Wechseln, Platzverweisen und Spielende. Für Ämtli kann er Spieler
+  direkt anfragen. Spieler tippen in «Deine Woche» einen Tag an, reisen über eine Karte mit zwölf Etappen und sehen zu
+  jeder Übung Aufbau, typische Fehler, eine leichtere und eine schwerere Variante. Illustrationen mit dem gewählten
+  Trikot ersetzen die geometrischen Figuren.
+- **Abgrenzung zum Mindestumfang:** Workflows A–C, Punkteregeln, XP, Ränge und Trainerfreigaben sind unverändert. Neu ist
+  nur die Anzeige verdienter Saisonpunkte. Keine neue Abhängigkeit.
+- **Umsetzung:** gemeinsame Minutenrechnung [`spielminuten.js`](src/lib/spielminuten.js) für Live-Modus und Bericht, mit
+  Prüfung auf dem Server; Anfragen in [`/trainer/einsaetze`](src/routes/trainer/einsaetze/+page.svelte); Steuerzentrale
+  `steuerzentrale()` in [`trainerbereich.js`](src/lib/trainerbereich.js); Tagesansicht in
+  [`Wochenstreifen.svelte`](src/lib/components/Wochenstreifen.svelte); Karte in
+  [`/training/saisonreise`](src/routes/training/saisonreise/+page.svelte); Übungsdetails in
+  [`uebungsdetails.js`](src/lib/uebungsdetails.js); Trikots und PNG in [`kitBild.js`](src/lib/kitBild.js).
+- **Nachweise:** [Designentscheide 23 mit Feedbacktabelle und Trikot-Iterationen](docs/designentscheide-23.md) ·
+  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md) · Tests
+  [`paket23-spiel-aemtli.spec.js`](tests/e2e/paket23-spiel-aemtli.spec.js),
+  [`paket23-bereiche.spec.js`](tests/e2e/paket23-bereiche.spec.js),
+  [`spielminuten.test.js`](src/lib/spielminuten.test.js).
+
+  ![Trainerbereich: Übersicht mit Coach, nächstem Spiel und Aufgaben](docs/screenshots/ardor-xi-23/11-trainer.png)
+
+  ![Saisonreise: Karte mit zwölf Etappen](docs/screenshots/ardor-xi-23/04-saisonreise.png)
+
+  ![Acht Trikots von E bis SSS](docs/screenshots/ardor-xi-23/08b-trikots-alle.png)
+
+- **Bezug zur Evaluation:** Teilweise. Auslöser sind TR2 (Übungen visuell erklären), T8 (Interesse an der
+  Trainerplanung) und die eigene Durchsicht der Projektleitung. Die Wirkung ist noch nicht mit Personen geprüft.
+  🔲 _[Nachtest mit Spielern und Trainer]_
 
 ### 4.2 Weitere Erweiterungen
 

@@ -13,7 +13,7 @@
 	titel="Teamwochen"
 	untertitel={data.system}
 	zurueckHref="/trainer?bereich=planung"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">

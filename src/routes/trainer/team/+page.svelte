@@ -56,7 +56,7 @@
 	titel="Team verwalten"
 	untertitel="Aufgebot, Aufstellung und Spielbericht"
 	zurueckHref="/trainer?bereich=mannschaft"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Mannschaft"
 />
 
 <main class="inhalt">

@@ -32,7 +32,7 @@
 	titel={data.spieler.name}
 	untertitel="Trainingsplan"
 	zurueckHref="/trainer?bereich=mannschaft"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Mannschaft"
 />
 
 <main class="inhalt">

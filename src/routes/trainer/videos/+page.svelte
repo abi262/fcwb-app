@@ -16,7 +16,7 @@
 	titel="Übungsvideos"
 	untertitel="Einzeln prüfen und freigeben"
 	zurueckHref="/trainer?bereich=planung"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">

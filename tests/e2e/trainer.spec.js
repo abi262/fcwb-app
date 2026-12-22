@@ -70,7 +70,7 @@ test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 	await expect(page.getByText('Samstag · 15 Min. · Zuhause')).toBeVisible();
 
 	// The new unit also appears in the player's weekly overview
-	await page.getByRole('link', { name: 'Zur Wochenübersicht' }).click();
+	await page.getByRole('link', { name: 'Zur Spieleransicht' }).click();
 	await expect(page.getByRole('link', { name: /Koordinationsleiter/ })).toBeVisible();
 });
 

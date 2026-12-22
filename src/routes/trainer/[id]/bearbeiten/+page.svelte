@@ -19,7 +19,7 @@
 	titel="Einheit bearbeiten"
 	untertitel={data.einheit.titel}
 	zurueckHref="/trainer?bereich=planung"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">

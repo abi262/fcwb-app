@@ -18,7 +18,7 @@
 <AppHeader
 	titel="Neue Einheit erfassen"
 	zurueckHref="/trainer?bereich=planung"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">

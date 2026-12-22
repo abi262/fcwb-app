@@ -4,7 +4,7 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (22.12.2026, Paket 22)
+## Aktueller Stand (22.12.2026, Paket 23)
 
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
@@ -20,6 +20,9 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅     | [KI-Logbuch](ki-einsatz.md)                                                                         |
 | Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅     | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
 | Persönliche Begründung für Variante D bestätigt                             | ✅     | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
+| Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲     | ich ([Designentscheide 23](designentscheide-23.md))                                                 |
+| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | 🔲     | ich ([Offene Frage 70](offene-fragen.md))                                                           |
+| Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲     | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
 | Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲     | Trainer                                                                                             |
 | Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲     | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
 | Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |

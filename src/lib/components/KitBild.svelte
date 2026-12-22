@@ -26,6 +26,7 @@
 	{#if !gesperrt}
 		<img
 			class="wappen"
+			class:schild={original}
 			src={original ? WAPPEN_LOKAL : EMBLEM}
 			alt=""
 			loading={traege ? 'lazy' : undefined}
@@ -54,6 +55,26 @@
 		height: auto;
 		transform: translate(-50%, -50%);
 		filter: drop-shadow(0 0 2px rgb(2 10 30 / 0.9)) drop-shadow(0 0 1px rgb(2 10 30 / 0.9));
+	}
+	/* the original picture has a white box around the shield: only the shield is shown */
+	.schild {
+		clip-path: polygon(
+			50% 0.5%,
+			72% 5%,
+			92.5% 10%,
+			92.5% 58%,
+			90% 71%,
+			83% 84%,
+			72% 93.5%,
+			50% 99.5%,
+			28% 93.5%,
+			17% 84%,
+			10% 71%,
+			7.5% 58%,
+			7.5% 10%,
+			28% 5%
+		);
+		filter: none;
 	}
 	.gesperrt .stoff {
 		filter: brightness(0.16) saturate(0.5) drop-shadow(0 0 5px var(--rangfarbe, #72eaff));

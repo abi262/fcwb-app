@@ -314,3 +314,13 @@ entschieden.
 67. **Neun Fragen als Voreinstellung (Paket 22).**
     - Kontext: Neun Fragen sind vorausgewählt und etwas weniger gleichmässig als zwölf.
     - Vorschlag: Nach der Nachprüfung entscheiden, ob es dabei bleibt.
+68. **Übungstexte und Zeichnungen (Paket 23).**
+    - Kontext: Aufbau, Fehler und Varianten zu 25 Übungen sind ein KI-Entwurf. Zwei Videoquellen sind geöffnet, aber
+      nicht fachlich geprüft.
+    - Vorschlag: Der Trainer prüft zuerst die acht Übungen mit Zeichnung.
+69. **Trainingseinheit mit Phasen planen (Paket 23).**
+    - Kontext: Eine Einheit mit Einleitung, Hauptteil und Ausklang lässt sich nicht als Ganzes planen.
+    - Vorschlag: Im Trainertest fragen, ob das fehlt, bevor etwas gebaut wird.
+70. **Nutzungsrechte der KI-Bilder (Paket 23).**
+    - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
+    - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
