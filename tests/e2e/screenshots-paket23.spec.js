@@ -64,7 +64,14 @@ const SEITEN = [
 	['15-trainer-organisation', '/trainer?bereich=organisation'],
 	['16-aufstellung', `/trainer/aufstellung?spiel=${SPIEL.id}`],
 	['17-spielbericht', `/trainer/team?spiel=${SPIEL.id}&teil=bericht`],
-	['18-aemtliplan', '/trainer/einsaetze']
+	['18-aemtliplan', '/trainer/einsaetze'],
+	['21-erwachen', '/erwachen'],
+	['22-training', '/training'],
+	[
+		'23-auswechslungen',
+		`/trainer/team?spiel=${SPIEL.id}&teil=bericht`,
+		'fieldset:has(legend:text-is("Auswechslungen"))'
+	]
 ];
 
 test('Screenshots Paket 23', async ({ page, context }) => {
@@ -119,4 +126,9 @@ test('Screenshots Paket 23', async ({ page, context }) => {
 	await page.goto('/wer-bist-du');
 	await page.waitForLoadState('networkidle');
 	await page.screenshot({ path: `${ordner}/01-start.png`, scale: 'css' });
+	// introduction: only in an own demo
+	await page.getByRole('button', { name: 'Eigene Demo starten' }).click();
+	await page.waitForURL(/einfuehrung/);
+	await page.waitForLoadState('networkidle');
+	await page.screenshot({ path: `${ordner}/20-einfuehrung.png`, scale: 'css' });
 });
