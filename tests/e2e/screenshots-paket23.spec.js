@@ -1,6 +1,8 @@
 // Screenshots of Paket 23 for the documentation (README 4.1.22, test report).
 // Not part of the normal test run. Run: $env:SCREENSHOTS=1; npx playwright test screenshots-paket23 --project=iphone
 // Production build (public pictures only), local test database fcwbDB_test, sample players only.
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { MongoClient } from 'mongodb';
 import { test, SPIELER_IDS } from './fixtures.js';
 import { beispielKader, bereinigeUri } from '../../scripts/seed-data.js';
@@ -74,7 +76,7 @@ const SEITEN = [
 	]
 ];
 
-test('Screenshots Paket 23', async ({ page, context }) => {
+test('Screenshots Paket 23', async ({ page, context }, info) => {
 	test.setTimeout(240_000);
 	await bereiteVor();
 	await page.setViewportSize({ width: 390, height: 845 });
@@ -105,17 +107,20 @@ test('Screenshots Paket 23', async ({ page, context }) => {
 	for (const stufe of ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS']) {
 		await page.goto(`/kabine/trikots?stufe=${stufe}`);
 		await page.waitForLoadState('networkidle');
-		const bild = await page.locator('.figur.ganz').first().screenshot({ scale: 'css' });
-		kits.push(
-			`<figure><img src="data:image/png;base64,${bild.toString('base64')}"><figcaption>${stufe}</figcaption></figure>`
-		);
+		await page
+			.locator('.figur.ganz')
+			.first()
+			.screenshot({ path: info.outputPath(`${stufe}.png`), scale: 'css' });
+		kits.push(`<figure><img src="${stufe}.png"><figcaption>${stufe}</figcaption></figure>`);
 	}
 	const blatt = await context.newPage();
 	await blatt.setViewportSize({ width: 1000, height: 660 });
-	await blatt.setContent(
+	const html = info.outputPath('trikots.html');
+	writeFileSync(
+		html,
 		`<style>body{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;background:#07132b;color:#fff;font:700 18px Arial;text-align:center}figure{margin:0}img{width:100%;height:285px;object-fit:contain}</style>${kits.join('')}`
 	);
-	await blatt.waitForTimeout(300);
+	await blatt.goto(pathToFileURL(html).href);
 	await blatt.screenshot({ path: `${ordner}/08b-trikots-alle.png`, scale: 'css' });
 	await blatt.close();
 	await context.clearCookies();
