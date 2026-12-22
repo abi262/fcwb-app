@@ -81,6 +81,33 @@ Weitere Bilder: [Einführung](screenshots/ardor-xi-21/nachher-einfuehrung-handy.
 [Trikot-Show](screenshots/ardor-xi-21/nachher-trikots-handy.png) · [Trainer am Desktop](screenshots/ardor-xi-21/nachher-trainer-desktop.png). Das Vorher-Bild des Quiz
 zeigt die Seite vor der Abgabe; nach der Abgabe erschien damals nur «Quiz gespeichert.» mit den Erklärungen.
 
+## 4a. Trainerzugang: Nachprüfung (22.12.2026)
+
+**Befund:** Die Vorschau #52 mit Commit `9972699` meldet «Der Trainer-Code ist auf diesem Server nicht eingerichtet».
+
+**Ursache eingegrenzt:** Kein Fehler im Code. Das Netlify-Bundle wurde ohne Codes gebaut und danach lokal mit
+zufälligen Wegwerfcodes gestartet. Es liest beide Variablen erst zur Laufzeit. Die Meldung erscheint nur, wenn der Code
+fehlt oder kürzer als 8 Zeichen ist. Offen ist also die Einstellung in Netlify oder ein neuer Build danach.
+
+| Prüfung (lokal, Netlify-Bundle, `fcwbDB_test`)                      | Ergebnis                                              |
+| ------------------------------------------------------------------- | ----------------------------------------------------- |
+| Kein Code oder zu kurzer Code                                       | Anmeldung gesperrt (503), Hinweis sichtbar            |
+| Zwei verschiedene Codes                                             | Trainer und Co-Trainer getrennt erkannt               |
+| Gleicher Code für beide                                             | nur Trainer, Co-Trainer-Code wird ignoriert           |
+| Anmelden, abmelden, erneut anmelden, beide Rollen                   | ✅                                                    |
+| Aufgebot, Planung, Aufstellung, Helfereinsätze, Live, beide Rollen  | alle Seiten 200                                       |
+| Ohne Anmeldung: Seiten und Aktionen dieser Bereiche                 | Seiten zur Anmeldung (303), Aktionen abgewiesen (403) |
+| Gefälschte Signatur, vertauschte Rolle, Anmeldung von fremder Seite | abgewiesen                                            |
+| Cookie bei HTTPS                                                    | HttpOnly, Secure, SameSite=Lax, 12 Stunden            |
+
+Dazu gezielt wiederholt (iPhone 13): `rolle`, `trainer16-*`, `team-spieltag`, `teamwoche` und der Trainertest aus
+`demo.spec.js`, **36 bestanden**. Darin enthalten sind Aufgebot, Wochenplanung, Aufstellung, Helfereinsätze, Live-Modus,
+Spielbericht nach Bestätigung und die Trainerstimme (pro Spiel genau einmal, Gewicht 2). Kein App-Code geändert, deshalb
+kein neuer Volllauf.
+
+**Grenze:** Abmelden löscht das Cookie auf dem Gerät. Eine vorher kopierte Sitzung bliebe bis zu 12 Stunden gültig; ein
+neuer Code beendet sie sofort. In der Vorschau selbst ist die Anmeldung noch **nicht** geprüft.
+
 ## 5. Verträglichkeit mit den Testunterlagen (Paket 20)
 
 - Testaufgaben und Reihenfolge bleiben gleich. Neu ist nur der Start: «Flügel mit laufender Woche» als eigene Demo.

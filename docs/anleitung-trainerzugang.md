@@ -29,6 +29,18 @@ Repository, in Screenshots oder in die Testunterlagen.
 Je nach Netlify-Konto heissen einzelne Knöpfe etwas anders. Die Werte in `netlify.toml` helfen hier nicht: Sie gelten
 nur beim Build und nicht für die laufende App.
 
+### Wenn «nicht eingerichtet» stehen bleibt
+
+Die App liest die Codes richtig (geprüft im [Prüfbericht 21](testbericht-ardor-xi-21.md)). Dann liegt es an einem dieser
+Punkte:
+
+1. Falsches Projekt: Es muss `fcwb-rueckrunde` sein, nicht die Team-Einstellungen.
+2. Name nicht genau `TRAINER_CODE` (Grossbuchstaben, Unterstrich, kein Leerzeichen).
+3. Wert nur bei «Production» oder «Branch deploys». Nötig ist **Deploy Previews**.
+4. Code kürzer als 8 Zeichen.
+5. Danach nicht neu gebaut. Änderungen wirken erst mit einem neuen Deploy.
+6. Nur bei Pro oder Enterprise: Scope **Functions** fehlt. In anderen Konten gelten automatisch alle Scopes.
+
 ## Kontrolle nach dem Build (2 Minuten)
 
 - [ ] Vorschau-Adresse des Pull Requests öffnen, **nicht** die Live-Adresse.
