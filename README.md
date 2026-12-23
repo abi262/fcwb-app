@@ -1165,7 +1165,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Kano: Fragebogen mit fünf Antworten (freuen, voraussetzen, egal, in Kauf nehmen, stören), Auswertungsmatrix nach Berger et al. (1993), Ergebnistabelle pro Funktion in Abschnitt 7.3 der Testvorlage.
 - **Nachweise:**
   - [docs/user-stories.md](docs/user-stories.md): 14 von 16 Stories sind umgesetzt; 11 davon sind durch E2E-Tests abgedeckt. Lücken ohne automatischen Test: US2 (Inhalt der Detailseite), US13 (Teamziel), US14 (nächste Einheit ohne Scrollen sichtbar).
-  - Kano-Ergebnis: 🔲 _[nach SW14, Tabelle 7.3 in docs/usability-test.md]_
+  - Kano-Ergebnis ([Tabelle 7.3](docs/usability-test.md#73-kano-ergebnis), Stand 24.12.2026): Nur T1 (Runde 2) ist
+    vollständig, **n = 1**, also nur ein Hinweis. Begeisterung (A): Level-System, Feedback, Taktik-Tipps,
+    Wochenrückblick, Rangliste, Bonus-Training selbst auswählen. Basis (M): Pläne nach Position, andere Aktivität.
+    Indifferent (I): Reiter unten. T2 beantwortete nur die funktionalen Fragen, ohne Gegenfragen gibt es keine Kategorie.
+    Über weitere Spieler: 🔲
 - **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. 🔲 _[gewählte Erweiterung und Begründung nach SW14]_
 
 ## 5. Projektorganisation [Optional]

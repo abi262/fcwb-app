@@ -282,17 +282,23 @@ Tabelle in 6.1): 🔲
 
 ### 7.3 Kano-Ergebnis
 
-| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie | Folgerung |
-| -------------------- | --- | --- | --- | --- | --- | --- | --------- | --------- |
-| K1 Level-System      |     |     |     |     |     |     |           |           |
-| K2 Pläne n. Position |     |     |     |     |     |     |           |           |
-| K3 Feedback          |     |     |     |     |     |     |           |           |
-| K4 Ersatz-Aktivität  |     |     |     |     |     |     |           |           |
-| K5 Taktik-Tipps      |     |     |     |     |     |     |           |           |
-| K6 Wochenrückblick   |     |     |     |     |     |     |           |           |
-| K7 Rangliste         |     |     |     |     |     |     |           |           |
-| K8 Bonus-Training    |     |     |     |     |     |     |           |           |
-| K9 Reiter unten      |     |     |     |     |     |     |           |           |
+Stand 24.12.2026: Vollständig auswertbar ist nur **T1** (Runde 2, Spieler), also **n = 1**. Von T2 liegen nur die
+funktionalen Antworten vor, die Gegenfragen fehlen; ohne beide Antworten gibt es keine Kategorie (Nachweis
+`usability/auswertung-T2.md` auf dem Branch `docs/t2-auswertung`). Die Zahlen zählen Personen je Kategorie, Einzelwerte
+in [Abschnitt 10.4](#104-durchführung-runde-2). Mit einer Person ist das nur ein Hinweis, keine Mehrheit. Die Folgerung
+bleibt offen, bis weitere Spieler den Fragebogen vollständig ausgefüllt haben.
+
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 1) | Folgerung |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | --------- |
+| K1 Level-System      | 1   | 0   | 0   | 0   | 0   | 0   | A (Begeisterung)  | 🔲        |
+| K2 Pläne n. Position | 0   | 0   | 1   | 0   | 0   | 0   | M (Basis)         | 🔲        |
+| K3 Feedback          | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K4 Ersatz-Aktivität  | 0   | 0   | 1   | 0   | 0   | 0   | M                 | 🔲        |
+| K5 Taktik-Tipps      | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K6 Wochenrückblick   | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K7 Rangliste         | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | 🔲        |
 
 Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
 
