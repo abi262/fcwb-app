@@ -33,6 +33,14 @@ Die Ursache «Last» ist aus der bestandenen Wiederholung geschlossen, nicht ein
 **Übersprungen (17):** 16 Läufe mit Bildschirmfotos für die Dokumentation, sie laufen nur auf Wunsch. Ein Tastaturtest in
 WebKit, weil die Tabulatortaste dort Links standardmässig überspringt; in Chromium besteht er.
 
+**Nachtest auf dem Endstand `c41e89c` (23.12.2026, vor dem Push):** Ein Gesamtlauf mit einem Worker gegen eine eigene
+MongoDB (`127.0.0.1`, `fcwbDB_test`). Lint ohne Fehler, Check 599 Dateien ohne Fehler, Vitest 45 Dateien und 464 Tests
+bestanden. E2E 412 Tests: **394 bestanden, 1 fehlgeschlagen, 17 übersprungen** (20.7 Min.). Fehlgeschlagen ist
+`team-datenschutz.spec.js:89` nur auf dem iPhone mit «Frame load interrupted» (abgebrochener Seitenwechsel); auf Desktop
+bestand derselbe Test. Die Datei lief danach fünfmal auf dem iPhone: 25 von 25 bestanden. Ein durchgehend grüner
+Gesamtlauf auf diesem Stand fehlt damit. Nach dem Push: Vorschau #52 setzt die Schutz-Header, die Seiten Start, Heute,
+Training, Team und Profil laden ohne Fehler in der Konsole.
+
 ## 2. Prüfbereiche
 
 | Bereich             | Was geprüft wurde                                                                                                  | Art                      |

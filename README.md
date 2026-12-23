@@ -602,8 +602,14 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
   - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [tests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
-- **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. **Seit Paket 23 (22.12.2026, Kap. 4.1.22):** Die Trikots sind ohne Vereinswappen und mit ARDOR-XI-Emblem auch öffentlich, das Wappen bleibt lokal. Die Git-Historie enthält die früheren Dateien weiterhin.
-- **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
+  - **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. **Seit Paket 23 (22.12.2026, Kap. 4.1.22):** Die Trikots sind ohne Vereinswappen und mit ARDOR-XI-Emblem auch öffentlich, das Wappen bleibt lokal. Die Git-Historie enthält die früheren Dateien weiterhin.
+  - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
+  - Screenshots: Kabine (iPhone).
+
+  <p>
+    <img src="docs/screenshots/anpfiff/06-kabine.png" alt="Kabine mit Saisonpunkten und Trikots" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
 #### 4.1.6 OFV-Spielplan 2027 (Vorschau, Paket 06)
@@ -612,7 +618,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Eigene Seite [/team/spielplan](src/routes/team/spielplan/+page.svelte), von den getesteten Seiten aus nicht verlinkt. Ohne Datenbank. Der Spielplan ändert keine Einheiten: Anpassungen am Training rund um ein Spiel gibt der Trainer frei, das steht auch auf der Seite.
 - **Umsetzung:** [src/lib/spielplan.js](src/lib/spielplan.js) enthält die zehn Termine aus dem OFV-Teamspielplan (Stand Paket 06, OFV-Spielnummern als feste IDs) und reine Funktionen. Die Trainingswoche wird aus dem echten Datum in Zürcher Zeit berechnet, gezählt ab dem Saisonstart Montag, 18.01.2027 (Entscheid des Trainers vom 20.12.2026; erstes Training am Dienstag, 19.01., dann Dienstag und Donnerstag je 90 Minuten): Das Trainingsspiel am Sonntag, 21.02., liegt in Woche 5, das erste Meisterschaftsspiel am 03.04. in Woche 11, das Spiel vom 10.04. in Woche 12. Die Teamwochen beim Trainer zeigen diese Spiele an; Woche 11 und 12 sind als Spielwochen markiert. Die OFV-Daten selbst sind unverändert. Die beiden Sonntagsspiele (21.02. und 02.05.) sind markiert. Die Tabelle zeigt nur unsere Zeile als «OFV-Stand nach 9 Spielen» (Rang 5, 12 Punkte, 3-3-3, 15:18) mit Links auf Spielplan und Rangliste im OFV-Matchcenter.
 - **Nachweise:** Unit-Tests [src/lib/spielplan.test.js](src/lib/spielplan.test.js) (Wochentage, Woche 5, 11 und 12, anderer Start, nächstes Spiel, Sonntagsspiele, Spiele pro Teamwoche) und E2E-Test [tests/e2e/spielplan.spec.js](tests/e2e/spielplan.spec.js) bei 360 px. Lokaler Lauf vom 20.12.2026: bestanden.
-- **Offen:** Die Einheiten der Spielwochen 11 und 12 prüft der Trainer noch. Thema und Einheiten von Woche 1 sind nicht entschieden. Spielverschiebungen muss ich im Matchcenter prüfen und von Hand nachtragen.
+  - **Offen:** Die Einheiten der Spielwochen 11 und 12 prüft der Trainer noch. Thema und Einheiten von Woche 1 sind nicht entschieden. Spielverschiebungen muss ich im Matchcenter prüfen und von Hand nachtragen.
 - **Bezug zur Evaluation:** Nein, noch nicht getestet.
 
 #### 4.1.7 Übungsbibliothek mit optionalen Videos (Vorschau, Paket 06)
@@ -621,8 +627,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Eigene Seite [/uebungen](src/routes/uebungen/+page.svelte), von den getesteten Seiten aus nicht verlinkt; getrennt von der bestehenden Übungsbibliothek der Trainingspläne (data/uebungen.json).
 - **Umsetzung:** Die Liste mit festen IDs stammt unverändert aus Paket 06 ([data/uebungsvideos.json](data/uebungsvideos.json)). Text ist der Standard und bleibt immer sichtbar. Ein Video erscheint nur, wenn der Clip fachlich freigegeben ist ("freigabe": "freigegeben") **und** die Datei unter static/videos/uebungen/ liegt; die Seite prüft das auf dem Server. Dann zeigt sie das Video stumm, ohne Autoplay, mit der normalen Steuerung des Browsers ([src/lib/uebungsvideos.js](src/lib/uebungsvideos.js)).
 - **Nachweise:** Unit-Tests [src/lib/uebungsvideos.test.js](src/lib/uebungsvideos.test.js) (Entwurf nie sichtbar, fehlende Datei, Poster nur wenn vorhanden) und E2E-Test [tests/e2e/uebungen.spec.js](tests/e2e/uebungen.spec.js). Stand 19.12.2026: Die drei Clips mit Vorschaubild liegen nur lokal und sind nicht im Repository (Entscheid E3). Seit der Anpfiff-Vorschau gibt der Trainer jeden Clip einzeln frei (4.1.12).
-- **Freigabe (20.12.2026):** Laut Trainergespräch beurteilt Aaron alle drei Clips als gut. Sie sind deshalb in [data/uebungsvideos.json](data/uebungsvideos.json) als fachlich freigegeben für die Vorschau eingetragen, je mit Vorschaubild (.webp). Fehlt die Datei, bleibt die Textanleitung mit «Video folgt.» sichtbar. Der Trainer kann jede Freigabe auf /trainer/videos zurückziehen.
-- **Offen:** Ob die Videodateien ins Repository kommen (heute lokal, Entscheid E3) und damit auch in einer Netlify-Vorschau erscheinen.
+  - **Freigabe (20.12.2026):** Laut Trainergespräch beurteilt Aaron alle drei Clips als gut. Sie sind deshalb in [data/uebungsvideos.json](data/uebungsvideos.json) als fachlich freigegeben für die Vorschau eingetragen, je mit Vorschaubild (.webp). Fehlt die Datei, bleibt die Textanleitung mit «Video folgt.» sichtbar. Der Trainer kann jede Freigabe auf /trainer/videos zurückziehen.
+  - **Offen:** Ob die Videodateien ins Repository kommen (heute lokal, Entscheid E3) und damit auch in einer Netlify-Vorschau erscheinen.
 - **Bezug zur Evaluation:** Nein, noch nicht getestet.
 
 > **Anpfiff-Vorschau (4.1.8–4.1.12):** Die folgenden Kapitel bauen die App nach den Entwurfspaketen 06 und 07 zur «Anpfiff»-App aus. Sie liegen auf dem eigenen Branch `feat/anpfiff-vorschau`. Die getestete Version von Runde 2 (Tag `runde2-abgabe`) bleibt unverändert. Alle Screenshots zeigen die Vorschau mit Beispieldaten aus der Testdatenbank («Testspieler»), keine echten Personen. Welche Prüfung woher stammt, steht getrennt:
@@ -655,6 +661,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Die Speicherung ist idempotent: Ein doppelter Klick oder ein zweites Absenden ändert die erste Antwort nicht und gibt keine Doppelpunkte.
   - Vorschlag, nicht umgesetzt: Ein freiwilliger Selbsttest alle zwei Wochen, ohne Saisonpunkte für Testresultate. Er bleibt ein Vorschlag, bis Aaron eine Übung ausgewählt hat.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) und [src/lib/wochenaufgaben.test.js](src/lib/wochenaufgaben.test.js). E2E-Tests [tests/e2e/wochenabschluss.spec.js](tests/e2e/wochenabschluss.spec.js) prüfen Quiz, Rückblick, «Ausgelassen» (0 Punkte), «erledigt und andere Einheit ausgelassen» und doppeltes Absenden. Die Fälle «nur ausgelassen», «ausgelassen mit Quiz und Rückblick» und «Pause» rechnen die Unit-Tests nach.
+  - Screenshots: Wochenquiz (iPhone).
+
+  <p>
+    <img src="docs/screenshots/anpfiff/05-wochenquiz.png" alt="Wochenquiz mit Erklärung nach einer falschen Antwort" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Teilweise. In der Kano-Befragung von T1 (n = 1, Kap. 3.5) stehen Wochenrückblick und Level-System unter «Begeisterung»; die Regeln selbst folgen dem Trainerentscheid vom 20.12.2026. Mit Spielern noch nicht geprüft.
 
 #### 4.1.9 Teamwoche: Trainer plant, prüft und gibt frei
@@ -687,6 +699,13 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - «Andere Aktivität eintragen» ist bei 360 px neben dem Timer als gut sichtbarer Knopf angeordnet. Diese Änderung kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht.
   - Erledigt mit Paket 08: In der Wochenübersicht stand beim ersetzten Tag nur «Ersetzt», nicht die Art der Aktivität (siehe B1). Jetzt steht dort «Ersetzt · Privates Turnier · 35 Min.» (4.1.13). Der Timer führt zusätzlich Schritt für Schritt durch die Einheit.
 - **Nachweise:** Unit-Tests [src/lib/timer.test.js](src/lib/timer.test.js), E2E-Tests [tests/e2e/training.spec.js](tests/e2e/training.spec.js) und [tests/e2e/ersatz.spec.js](tests/e2e/ersatz.spec.js), eigene Browserprüfung B1. Screenshots in 4.1.9 (Timer in der Pause, Formular «Andere Aktivität»).
+  - Screenshots: Timer mit Pause und Schritten (iPhone).
+
+  <p>
+    <img src="docs/screenshots/anpfiff/03-timer-pause.png" alt="Trainings-Timer in der Pause" width="220">
+    <img src="docs/screenshots/anpfiff/19-timer-schritte.png" alt="Timer mit Schritt 2 von 3" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Teilweise. Der Timer selbst nein. Die Anordnung von «Andere Aktivität» kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht (Kap. 3.5); ob die Änderung wirkt, ist nicht erneut geprüft.
 
 #### 4.1.11 Spielerkarte (Spieler-Scan Teil 2, freiwillig)
@@ -844,7 +863,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   Gestaltungsentwürfe als Offline-Demos: Paket 10 «Heute», Paket 11 «Saisonreise»,
   Paket 12 «Team». Übernommen wurden Aufbau, Farbwelt (Nachtblau, elektrisches Blau, Kristalle) und Abläufe, nicht die
   Demo-Regeln. Details, Abweichungen und die Kennzeichnung «Entscheid / KI-Vorschlag / Trainer offen» stehen in den
-  [Designentscheiden](docs/designentscheide-ardor-xi.md). Noch nicht gepusht, gemergt oder deployt.
+  [Designentscheiden](docs/designentscheide-ardor-xi.md). Gepusht auf `feat/ardor-xi` (PR #52, Stand 23.12.2026), noch nicht gemergt oder deployt.
 - **Abgrenzung zum Mindestumfang:** Geht über A–C hinaus: Rollen mit Trainer-Code, Saisonreise, Generator,
   Teamfunktionen (Aufgebot, Rückmeldungen, Statistik, Ranglisten). Die Workflows A–C laufen weiterhin über «Heute» und
   die Einheit.
@@ -890,7 +909,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   Offline-Entwürfe: Paket 13 «Profil/Spielerkarte», Paket 14 «Das Erwachen»,
   Paket 15 «Kabine». Übernommen wurden Aufbau, Farbwelt und Abläufe; die Demo-Logik ist durch serverseitige Logik
   ersetzt. Details: [Designentscheide 13–15](docs/designentscheide-13-15.md), Werdegang vom Trainingstagebuch bis
-  ARDOR XI: [Entwicklungsprozess](docs/entwicklungsprozess.md). Noch nicht gepusht, gemergt oder deployt.
+  ARDOR XI: [Entwicklungsprozess](docs/entwicklungsprozess.md). Gepusht auf `feat/ardor-xi` (PR #52, Stand 23.12.2026), noch nicht gemergt oder deployt.
 - **Abgrenzung zum Mindestumfang:** Vollständig optional; die Workflows A–C funktionieren ohne Erwachen, Karte und
   Kabine.
 - **Umsetzung:** Entscheide (von mir, 21.12.2026): OVR aus Paket 09 bleibt angezeigt, Paket 13 ist das «Entwicklungsprofil
@@ -915,6 +934,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     Heute | Training | Team | Profil, Torwart-Trikots E und D, bestehende Daten.
 - **Nachweise:** [Testbericht 13–15](docs/testbericht-ardor-xi-13-15.md) mit Screenshots; aktuelle Ansichten von
   Profil und Kabine in [docs/screenshots/ardor-xi-19](docs/screenshots/ardor-xi-19).
+  - Screenshots: Enthüllung am Ende des Erwachens (360 px): Figur, Spielertyp «Donnerstimme», Nebentyp und Leitsatz, danach «Erste Mission» oder «Kräfte entdecken»; der Effekt lässt sich überspringen.
+
+  <p>
+    <img src="docs/screenshots/ardor-xi-13-15/nachher/erwachen-enthuellung-360.jpg" alt="Erwachen: Enthüllung des Spielertyps mit Figur und zwei Knöpfen" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Nein. **Kein Usability-Ergebnis** zu diesen Paketen; vorbereitet:
   [Aufgabenblatt 13–15](docs/aufgabenblatt-ardor-xi-13-15.md). Restfragen: Gewichte TW/IV/ST, Attributquellen, Captain-Vergabe, OVR beim Saisonwechsel
   ([offene Fragen 47–54](docs/offene-fragen.md)).
@@ -927,7 +952,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   nach dem Offline-Prototyp `Trainer.html`, ausgehend von meiner Erfahrung als Co-Trainer: Nachfragen nach Zusagen,
   unbesetzte Helfereinsätze, untergehende Zusagen, kurzfristige Ausfälle, wechselnde Positionen. Details:
   [Designentscheide 16](docs/designentscheide-16.md), [Entwicklungsprozess 3a](docs/entwicklungsprozess.md).
-  Lokal committet, **nicht gepusht, gemergt oder deployt**.
+  Gepusht auf `feat/ardor-xi` (PR #52, Stand 23.12.2026), noch nicht gemergt oder deployt.
 - **Abgrenzung zum Mindestumfang:** Workflow C (Einheiten verwalten) bleibt; neu sind Rollen für zwei Trainer,
   Dashboard, Helfereinsätze, Taktiktafel und Live-Modus.
 - **Umsetzung:** Codex-Befunde, umgesetzt:
@@ -954,6 +979,13 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Nachweise:** [Testbericht Paket 16](docs/testbericht-ardor-xi-16.md); Screenshots des Trainerbereichs (Übersicht,
   Planung, Aufstellung, Einsätze, Live) in [docs/screenshots/ardor-xi-19](docs/screenshots/ardor-xi-19). Die Codex-Note
   86/100 zum Stand vorher ist eine subjektive technische KI-Einschätzung.
+  - Screenshots: Trainerbereich (360 px, nach Paket 19): links die Taktiktafel mit Spiel und Formation 4-3-3, die ohne Aufgebot auf «Zuerst Spieler aufbieten» verweist; rechts Einsätze und Helfer mit dem Formular für einen neuen Einsatz.
+
+  <p>
+    <img src="docs/screenshots/ardor-xi-19/10-trainer-aufstellung.png" alt="Trainer: Aufstellung mit Spielauswahl und Formation, noch ohne Aufgebot" width="220">
+    <img src="docs/screenshots/ardor-xi-19/11-trainer-einsaetze.png" alt="Trainer: Einsätze und Helfer, noch keine Einsätze erfasst" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Nein. Grundlage sind eine technische KI-Review und meine Erfahrung als Co-Trainer.
   **Kein Trainertest durchgeführt**; vorbereitet: [Aufgabenblatt Trainertest](docs/aufgabenblatt-ardor-xi-16.md).
 
@@ -973,10 +1005,17 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Nachweise:** [Vorher und nachher mit acht Ansichten](docs/designentscheide-17.md) ·
   [Technische Prüfung und Grenzen](docs/testbericht-ardor-xi-17.md) · Tests
   [`paket17.spec.js`](tests/e2e/paket17.spec.js).
+  - Screenshots: Nach der Überarbeitung (360 px): «Heute» mit Spielerkarte (OVR als Vorschlag, Rang, Level) und der Einheit des Tages; «Profil» mit Karte und dem freiwilligen Einstieg ins Erwachen.
+
+  <p>
+    <img src="docs/screenshots/ardor-xi-17/Heute.jpg" alt="Heute: Spielerkarte und Einheit «Stabilität für Richtungswechsel»" width="220">
+    <img src="docs/screenshots/ardor-xi-17/Profil.jpg" alt="Profil: Spielerkarte mit OVR-Simulation und Karte «Dein Erwachen»" width="220">
+  </p>
+
 - **Bezug zur Evaluation:** Nein. Rückmeldung der Projektleitung zur Vorschau; noch keine Usability-Ergebnisse für
   diesen Stand.
 
-#### 4.1.19 ARDOR XI · Paket 18 · Ganzkörper-Illustration (21.12.2026, lokal)
+#### 4.1.19 ARDOR XI · Paket 18 · Ganzkörper-Illustration (21.12.2026)
 
 - **Beschreibung & Nutzen:** Die acht frei wählbaren Looks erscheinen in Profil › Ganzkörper und in der Enthüllung des
   Erwachens als Anime-Ganzkörperillustration. Ziel ist eine Charakterfigur, die stärker motiviert als die schlichte
@@ -997,7 +1036,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Nein. Wunsch der Projektleitung nach eigenem Durchklicken; noch mit niemandem getestet.
   Im Folgetest soll geprüft werden, ob Spieler Illustration und tatsächliche Ausrüstung unterscheiden.
 
-#### 4.1.20 ARDOR XI · Paket 21 · Eigene Demo, Einführung und Feinschliff (22.12.2026, lokal)
+#### 4.1.20 ARDOR XI · Paket 21 · Eigene Demo, Einführung und Feinschliff (22.12.2026)
 
 - **Beschreibung & Nutzen:** Jede Testperson startet eine **eigene, getrennte Demo** ohne Konto und verändert keine
   fremden Einträge. Wer neu startet, wird in sechs überspringbaren Schritten durch Position, Training, Ziel, Erwachen,
@@ -1025,7 +1064,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   technische Erkenntnis, keine Ergebnisse mit externen Testpersonen. Die Wirkung wird in den Nutzertests vom 23. und
   24.12.2026 geprüft.
 
-#### 4.1.21 ARDOR XI · Paket 22 · Startseite, kürzerer Typentest und Übung in Bildern (22.12.2026, lokal)
+#### 4.1.21 ARDOR XI · Paket 22 · Startseite, kürzerer Typentest und Übung in Bildern (22.12.2026)
 
 - **Beschreibung & Nutzen:** Die erste Seite zeigt gross die gewählte Anime-Figur und genau zwei Wege: «Eigene Demo
   starten» oder «Beispielprofil wählen». Beim Zurückkommen steht «Demo fortsetzen» zuerst. Der Spielertypen-Test lässt
@@ -1051,7 +1090,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   auf der ersten Seite; daraus entstanden die Varianten A–D und die Wahl von D. Die motivierende Wirkung ist beabsichtigt,
   aber noch nicht mit Personen geprüft. 🔲 _[Nachprüfung mit 2–3 Personen]_
 
-#### 4.1.22 ARDOR XI · Paket 23 · Trainerbereich, Spielwelt und Übungen (22.12.2026, lokal)
+#### 4.1.22 ARDOR XI · Paket 23 · Trainerbereich, Spielwelt und Übungen (22.12.2026)
 
 - **Beschreibung & Nutzen:** Der Trainer sieht auf einer Seite, was ansteht: nächstes Training und Spiel, Aufgebot,
   offene Antworten, freie Helferplätze, Aufstellung und unbestätigte Berichte. Alles Weitere liegt in fünf kurzen
@@ -1087,11 +1126,13 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 78 automatische Tests (ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 464 automatische Tests (Stand 23.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,
-  207 Tests bestanden ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+  207 Tests bestanden ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). Stand ARDOR XI auf `c41e89c`
+  (23.12.2026, lokal durch Claude Code): 45 Testdateien, 464 Tests bestanden
+  ([Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -1099,12 +1140,15 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** 33 Playwright-Tests (davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 23.12.2026: 412 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
 - **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal gegen eine eigene MongoDB auf
   `127.0.0.1`): 173 bestanden, 11 übersprungen (Screenshot-Skripte, Tastaturtest in WebKit), 0 fehlgeschlagen; ein
-  vorheriger Lauf hatte einen Timeout ohne App-Fehler ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+  vorheriger Lauf hatte einen Timeout ohne App-Fehler ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)).
+  Stand ARDOR XI auf `c41e89c` (23.12.2026, lokal gegen eine eigene MongoDB): 412 Läufe, 394 bestanden,
+  17 übersprungen, 1 fehlgeschlagen (Seitenwechsel in WebKit abgebrochen; die Datei danach 25 von 25 bestanden;
+  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 
   **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
 
