@@ -621,16 +621,16 @@ Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene 
 
 ### 12.1 Stichprobe und Ablauf
 
-| Person | Code im Formular | Testart        | Gerät  | Datum | Fragebogen ausgefüllt in |
-| ------ | ---------------- | -------------- | ------ | ----- | ------------------------ |
-| F1     | P1               | allein         | iPhone | 🔲    | 5:56 Min.                |
-| F2     | P2               | allein         | iPhone | 🔲    | 4:56 Min.                |
-| F3     | P3               | mit Moderation | iPhone | 🔲    | 2:56 Min.                |
-| F4     | P4               | mit Moderation | iPhone | 🔲    | 1:33 Min.                |
-| F5     | P5               | mit Moderation | iPhone | 🔲    | 2:10 Min.                |
+| Person | Code im Formular | Testart        | Gerät  | Datum      | Fragebogen ausgefüllt in |
+| ------ | ---------------- | -------------- | ------ | ---------- | ------------------------ |
+| F1     | P1               | allein         | iPhone | 23./24.12. | 5:56 Min.                |
+| F2     | P2               | allein         | iPhone | 23./24.12. | 4:56 Min.                |
+| F3     | P3               | mit Moderation | iPhone | 23./24.12. | 2:56 Min.                |
+| F4     | P4               | mit Moderation | iPhone | 23./24.12. | 1:33 Min.                |
+| F5     | P5               | mit Moderation | iPhone | 23./24.12. | 2:10 Min.                |
 
-- **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand vermutlich `c41e89c`. 🔲 _[bestätigen, ob alle
-  Tests nach dem Push vom 23.12.2026 stattfanden]_
+- **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand `c41e89c`. Alle fünf Tests
+  fanden am 23. oder 24.12.2026 statt, nach dem Push vom 23.12.2026.
 - **Aufgaben:** K1 nächste Einheit finden und öffnen, K2 ein Turnier statt der Einheit eintragen, K3 diesen Eintrag
   rückgängig machen, K4 herausfinden, was fürs nächste Trikot fehlt ([Aufgabenblatt](aufgabenblatt-ardor-xi.md)).
 - **Mit Moderation (F3–F5):** Ich habe beobachtet und O/H/A/N notiert. Zeiten und Zitate habe ich nicht notiert. Die
@@ -639,8 +639,9 @@ Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene 
 - **Allein (F1, F2):** Die Personen lasen die Aufgaben im Fragebogen und schätzten selbst ein, ob es geklappt hat. Das
   ist eine **Selbstauskunft**, keine Beobachtung.
 - **Einverständnis:** Frage 1 im Fragebogen (alle fünf «Ja») und per WhatsApp. Einen unterschriebenen Bogen gibt es nicht.
-- **Rohdaten:** Forms-Export und Auswertung liegen ausserhalb des Repositorys (`11-Forms-Antworten-Export.xlsx`,
-  `12-Auswertung-P1-P5.xlsx`). 🔲 _[anonymisierte Kopie als Nachweis ins Repository legen?]_
+- **Rohdaten:** Nur die Antworten, ohne Zeitstempel und Kontofelder, Codes als F1–F5:
+  [rohdaten/folgetest-ardor-xi-antworten.csv](usability/rohdaten/folgetest-ardor-xi-antworten.csv). Die
+  Excel-Auswertung bleibt ausserhalb des Repositorys.
 
 ### 12.2 Aufgaben
 
@@ -680,24 +681,25 @@ stammt vor allem von diesen beiden Bogen.
 Auswertung nach Berger et al. (1993), Personen je Kategorie, n = 5 (alle mit beiden Antworten). Kategorie = häufigste
 Nennung; bei Gleichstand «unentschieden».
 
-| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 5) | Folgerung |
-| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | --------- |
-| K1 Level-System      | 0   | 3   | 0   | 2   | 0   | 0   | O (Leistung)      | 🔲        |
-| K2 Pläne n. Position | 1   | 2   | 1   | 1   | 0   | 0   | O                 | 🔲        |
-| K3 Feedback          | 0   | 2   | 0   | 3   | 0   | 0   | I (indifferent)   | 🔲        |
-| K4 Andere Aktivität  | 0   | 3   | 2   | 0   | 0   | 0   | O                 | 🔲        |
-| K5 Taktik-Tipps      | 1   | 2   | 0   | 2   | 0   | 0   | unentschieden O/I | 🔲        |
-| K6 Wochenrückblick   | 2   | 2   | 0   | 1   | 0   | 0   | unentschieden A/O | 🔲        |
-| K7 Rangliste         | 3   | 1   | 0   | 1   | 0   | 0   | A (Begeisterung)  | 🔲        |
-| K8 Bonus-Training    | 2   | 1   | 0   | 2   | 0   | 0   | unentschieden A/I | 🔲        |
-| K9 Reiter unten      | 1   | 3   | 1   | 0   | 0   | 0   | O                 | 🔲        |
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 5) | Folgerung            |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | -------------------- |
+| K1 Level-System      | 0   | 3   | 0   | 2   | 0   | 0   | O (Leistung)      | –                    |
+| K2 Pläne n. Position | 1   | 2   | 1   | 1   | 0   | 0   | O                 | –                    |
+| K3 Feedback          | 0   | 2   | 0   | 3   | 0   | 0   | I (indifferent)   | –                    |
+| K4 Andere Aktivität  | 0   | 3   | 2   | 0   | 0   | 0   | O                 | –                    |
+| K5 Taktik-Tipps      | 1   | 2   | 0   | 2   | 0   | 0   | unentschieden O/I | –                    |
+| K6 Wochenrückblick   | 2   | 2   | 0   | 1   | 0   | 0   | unentschieden A/O | –                    |
+| K7 Rangliste         | 3   | 1   | 0   | 1   | 0   | 0   | A (Begeisterung)  | gewählte Erweiterung |
+| K8 Bonus-Training    | 2   | 1   | 0   | 2   | 0   | 0   | unentschieden A/I | –                    |
+| K9 Reiter unten      | 1   | 3   | 1   | 0   | 0   | 0   | O                 | –                    |
 
 - F4 gab bei allen neun Funktionen dasselbe Antwortpaar («würde mich freuen» / «würde mich stören» = O). Ohne F4 wären
   K1, K2 und K4 unentschieden; das O-Ergebnis ist also wenig stabil.
 - Das Ergebnis von T1 aus Runde 2 (Abschnitt 7.3, n = 1) ist hier nicht eingerechnet, weil es eine ältere Version und
   einen anderen Ablauf betraf.
 
-Gewählte Erweiterung (mit Begründung aus dieser Tabelle): 🔲
+Gewählte Erweiterung (Entscheid 24.12.2026): **Rangliste.** Sie ist das einzige klare Begeisterungsmerkmal (3 von 5
+Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
 
 ### 12.5 Offene Antworten und Befunde
 
@@ -706,11 +708,11 @@ Gewählte Erweiterung (mit Begründung aus dieser Tabelle): 🔲
 - Als Erstes ändern: F1 wünscht eine bessere Übersicht über die Funktionen oder eine kurze Erklärung, F5 wusste am
   Anfang nicht, wo beginnen und wofür die App ist. F2 «weiss nicht», F3 und F4 ohne Antwort.
 
-| Nr.  | Befund                                                    | Betroffene                    | Belegt durch                          | Schwere | Massnahme | Issue |
-| ---- | --------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------- | --------- | ----- |
-| F-B1 | Zweck und Einstieg der App beim ersten Öffnen unklar      | F1, F5                        | offene Antworten                      | 🔲      | 🔲        | #     |
-| F-B2 | K4 (nächstes Trikot) am häufigsten mit Mühe oder Hinweis  | F1, F3, F4; F2 nicht versucht | Beobachtung F3, Selbstauskunft F1, F4 | 🔲      | 🔲        | #     |
-| F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | 🔲      | 🔲        | #     |
-| F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | 🔲      | 🔲        | #     |
+| Nr.  | Befund                                                    | Betroffene                    | Belegt durch                          | Schwere | Massnahme                                                                | Issue |
+| ---- | --------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------- | ------------------------------------------------------------------------ | ----- |
+| F-B1 | Zweck und Einstieg der App beim ersten Öffnen unklar      | F1, F5                        | offene Antworten                      | gering  | kurze Einführung beim ersten Start: wofür die App ist und wo man beginnt | #     |
+| F-B2 | K4 (nächstes Trikot) am häufigsten mit Mühe oder Hinweis  | F1, F3, F4; F2 nicht versucht | Beobachtung F3, Selbstauskunft F1, F4 | mittel  | keine geplant                                                            | #     |
+| F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | gering  | keine geplant                                                            | #     |
+| F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
 
-Schwere, Massnahmen und Folgerungen lege ich selbst fest (🔲).
+Schwere und Massnahmen: mein Entscheid vom 24.12.2026.
