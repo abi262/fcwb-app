@@ -58,3 +58,4 @@ Trainer.html
 
 # Local editor settings (contain machine-specific paths)
 .vscode/
+.claude/
