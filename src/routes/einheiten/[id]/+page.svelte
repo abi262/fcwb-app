@@ -163,8 +163,8 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 						<path d="M5 12.5l4.5 4.5L19 7.5" />
 					</svg>
-					<span class="sr-only">{'Als '}</span><span>Erledigt</span><span class="sr-only">
-						{' markieren'}
+					<span class="sr-only">Als&nbsp;</span><span>Erledigt</span><span class="sr-only">
+						&nbsp;markieren
 					</span>
 				</button>
 			</form>
@@ -175,7 +175,7 @@
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" />
 				</svg>
-				<span>Andere Aktivität</span><span class="sr-only">{' eintragen'}</span>
+				<span>Andere Aktivität</span><span class="sr-only">&nbsp;eintragen</span>
 			</a>
 			<form method="POST" action="?/auslassen" {@attach sperreBeimSenden()}>
 				<button type="submit" class="btn btn-sekundaer">
