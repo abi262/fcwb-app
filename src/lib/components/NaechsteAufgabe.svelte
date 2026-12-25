@@ -48,8 +48,9 @@
 	</div>
 
 	<div class="aktionen">
-		<a class="btn btn-primaer" href={`/einheiten/${einheit._id}`}>Einheit ansehen →</a>
-		<a class="btn btn-sekundaer" href={`/einheiten/${einheit._id}/ersatz`}>Andere Aktivität</a>
+		<a class="btn btn-primaer" href={`/einheiten/${einheit._id}`}>Einheit ansehen&nbsp;→</a>
+		<!-- P2 (#54): equal choice, same size and colour -->
+		<a class="btn btn-primaer" href={`/einheiten/${einheit._id}/ersatz`}>Andere Aktivität</a>
 	</div>
 
 	<!-- the appointment stays one visible line; the choice opens on demand (and right away if the
@@ -166,7 +167,7 @@
 		margin-top: 0.15rem;
 		color: var(--text-leise);
 	}
-	/* side by side (about 3 : 2) on a phone; with large text settings each action gets its own row
+	/* side by side in equal width on a phone; with large text settings each action gets its own row
 	   instead of running out of the card (B1a) */
 	.aktionen {
 		display: flex;
@@ -174,13 +175,8 @@
 		flex-wrap: wrap;
 		gap: 0.5rem;
 	}
-	.aktionen .btn:first-child {
-		flex: 3 1 9.5em;
-	}
-	.aktionen .btn:last-child {
-		flex: 2 1 6.5em;
-	}
 	.aktionen .btn {
+		flex: 1 1 8em;
 		text-align: center;
 		padding: 0.6rem 0.5rem;
 	}

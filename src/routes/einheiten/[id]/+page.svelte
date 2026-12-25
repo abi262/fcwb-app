@@ -158,18 +158,31 @@
 	>
 		{#if einheit.status === STATUS.OFFEN}
 			<form method="POST" action="?/erledigt" {@attach sperreBeimSenden()}>
-				<button type="submit" class="btn btn-primaer">Als erledigt markieren</button>
-			</form>
-			<form method="POST" action="?/auslassen" {@attach sperreBeimSenden()}>
-				<button type="submit" class="btn btn-sekundaer">
-					{data.istHeute ? 'Heute auslassen' : 'Auslassen'}
+				<!-- P2 (#54): short visible label, the full action stays in the name for screen readers -->
+				<button type="submit" class="btn btn-primaer">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M5 12.5l4.5 4.5L19 7.5" />
+					</svg>
+					<span class="sr-only">{'Als '}</span><span>Erledigt</span><span class="sr-only">
+						{' markieren'}
+					</span>
 				</button>
 			</form>
 			<!-- Own activity instead of the planned unit (README 4.1.1): navigation only, no status change -->
-			<!-- Full text and button look: T2 did not find the short text link (Runde 2) -->
-			<a class="btn btn-sekundaer anders-link" href={`/einheiten/${einheit._id}/ersatz`}>
-				Andere Aktivität eintragen
+			<!-- Same size and colour as «Erledigt» and right next to it: T2 (Runde 2) and the expert review
+			     E1 #11 did not see it as an equal choice -->
+			<a class="btn btn-primaer" href={`/einheiten/${einheit._id}/ersatz`}>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" />
+				</svg>
+				<span>Andere Aktivität</span><span class="sr-only">{' eintragen'}</span>
 			</a>
+			<form method="POST" action="?/auslassen" {@attach sperreBeimSenden()}>
+				<button type="submit" class="btn btn-sekundaer">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12" /></svg>
+					<span>{data.istHeute ? 'Heute auslassen' : 'Auslassen'}</span>
+				</button>
+			</form>
 		{:else}
 			<p class="status-info status-info-{einheit.status}">
 				{#if einheit.status === STATUS.ERLEDIGT}
@@ -271,15 +284,6 @@
 	.ersatz h2 {
 		margin: 0;
 	}
-	.anders-link {
-		grid-column: 1 / -1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 48px;
-		font-weight: 600;
-		text-decoration: none;
-	}
 	.status-info-ausgelassen {
 		background: var(--grau-status-hell);
 		color: var(--grau-status);
@@ -301,15 +305,31 @@
 	}
 	.nebeneinander {
 		display: grid;
-		grid-template-columns: 3fr 2fr;
-		gap: 0.6rem;
+		/* three equal columns; with very large text the buttons wrap below each other */
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+		gap: 0.5rem;
 	}
 	.nebeneinander form {
 		display: flex;
 	}
 	.nebeneinander .btn {
 		height: 100%;
-		padding: 0.6rem 0.5rem;
-		line-height: 1.25;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-height: 72px;
+		padding: 0.5rem 0.35rem;
+		font-size: 0.9rem;
+		line-height: 1.2;
+		text-align: center;
+	}
+	.nebeneinander svg {
+		width: 20px;
+		height: 20px;
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 </style>

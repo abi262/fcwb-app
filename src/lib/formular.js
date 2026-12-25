@@ -5,17 +5,17 @@
 export function sperreBeimSenden(text = 'Wird gespeichert …') {
 	return (form) => {
 		let button = null;
-		let originalText = '';
+		let original = []; // text and icon of the button
 
 		function sperren(event) {
 			button = event.submitter ?? form.querySelector('button[type="submit"]');
 			if (!button) return;
-			originalText = button.textContent;
+			original = [...button.childNodes];
 			// Wait one tick: the browser has to collect the form data before the button is disabled
 			setTimeout(() => {
 				button.disabled = true;
 				button.setAttribute('aria-busy', 'true');
-				button.textContent = text;
+				button.replaceChildren(text);
 			});
 		}
 
@@ -24,7 +24,7 @@ export function sperreBeimSenden(text = 'Wird gespeichert …') {
 			if (!event.persisted || !button) return;
 			button.disabled = false;
 			button.removeAttribute('aria-busy');
-			button.textContent = originalText;
+			button.replaceChildren(...original);
 		}
 
 		form.addEventListener('submit', sperren);
