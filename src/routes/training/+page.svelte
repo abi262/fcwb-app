@@ -195,8 +195,10 @@
 					max="90"
 					required
 					aria-invalid={form?.freiFehler ? 'true' : undefined}
+					aria-describedby={form?.freiFehler ? 'frei-fehler' : undefined}
 				/>
 			</label>
+			{#if form?.freiFehler}<p class="fehler" id="frei-fehler">{form.freiFehler}</p>{/if}
 			<button class="btn btn-sekundaer">Heute eintragen</button>
 		</form>
 	</section>
@@ -349,8 +351,14 @@
 		font-weight: 700;
 		min-width: 0;
 	}
-	.generator .btn {
+	.generator .btn,
+	.fehler {
 		grid-column: 1 / -1;
+	}
+	.fehler {
+		margin: 0;
+		color: var(--rot);
+		font-size: var(--schrift-klein);
 	}
 	select,
 	input {

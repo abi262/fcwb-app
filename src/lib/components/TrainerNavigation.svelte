@@ -4,6 +4,7 @@
 	// The line above the content shows the role, the way back to the player view and the sign-out.
 	import { page } from '$app/state';
 	import { ICON_PFADE } from '#lib/components/icons.js';
+	import { navHoeheMelden } from '#lib/navHoehe.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { rolle } = $props();
@@ -58,7 +59,7 @@
 	const ziel = (p) => (spiel ? `${p.href}?spiel=${encodeURIComponent(spiel)}` : p.href);
 </script>
 
-<nav class="trainer-nav" aria-label="Trainer-Bereich">
+<nav class="trainer-nav" aria-label="Trainer-Bereich" {@attach navHoeheMelden}>
 	<ul>
 		{#each PUNKTE as p (p.href)}
 			<li>
