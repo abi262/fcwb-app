@@ -125,3 +125,15 @@ test('Befund 1: Fehler zum Teamziel steht beim Feld', async ({ page }) => {
 	await expect(teamziel.getByText('Teamziel mit 1 bis')).toBeVisible();
 	await expect(teamziel.getByRole('textbox')).toHaveAccessibleDescription(/Teamziel mit 1 bis/);
 });
+
+test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, startseite }) => {
+	await oeffne(page, startseite);
+	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
+	await page.waitForURL(/meldung=erledigt/);
+	await page.waitForLoadState('networkidle');
+	await page.evaluate(() => window.scrollTo(0, 900));
+	await page.getByRole('link', { name: 'Meldung schliessen' }).click();
+	await expect(page.getByRole('link', { name: 'Meldung schliessen' })).toHaveCount(0);
+	// the content moves up by the height of the message at most
+	expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+});

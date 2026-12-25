@@ -44,7 +44,15 @@
 			</form>
 		{/if}
 		{#if schliessenHref}
-			<a class="schliessen" href={schliessenHref} aria-label="Meldung schliessen">✕</a>
+			<!-- the message is also visible further down the page: closing must not jump to the top -->
+			<a
+				class="schliessen"
+				href={schliessenHref}
+				data-sveltekit-reset="false"
+				aria-label="Meldung schliessen"
+			>
+				✕
+			</a>
 		{/if}
 	</div>
 </div>
