@@ -132,10 +132,15 @@ test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, s
 	await page.waitForURL(/meldung=erledigt/);
 	await page.waitForLoadState('networkidle');
 	await page.evaluate(() => window.scrollTo(0, 900));
-	await page.getByRole('link', { name: 'Meldung schliessen' }).click();
-	await expect(page.getByRole('link', { name: 'Meldung schliessen' })).toHaveCount(0);
-	// the content moves up by the height of the message at most
-	expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+	// click the visible spot like a person: locator.click() would scroll the page itself first
+	const schliessen = page.getByRole('link', { name: 'Meldung schliessen' });
+	const kreuz = await schliessen.boundingBox();
+	const hoehe = (await page.getByRole('status').first().boundingBox()).height;
+	await page.mouse.click(kreuz.x + kreuz.width / 2, kreuz.y + kreuz.height / 2);
+	await expect(schliessen).toHaveCount(0);
+	// the page may move by the height of the closed message, not more
+	const y = await page.evaluate(() => window.scrollY);
+	expect(Math.abs(900 - y)).toBeLessThanOrEqual(hoehe + 1);
 });
 
 for (const [adresse, navigation] of [
