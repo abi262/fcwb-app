@@ -163,7 +163,9 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 						<path d="M5 12.5l4.5 4.5L19 7.5" />
 					</svg>
-					<span class="sr-only">Als&nbsp;</span><span>Erledigt</span><span class="sr-only">
+					<span class="sr-only">Als&nbsp;</span><span class="gross">erledigt</span><span
+						class="sr-only"
+					>
 						&nbsp;markieren
 					</span>
 				</button>
@@ -321,6 +323,13 @@
 		font-size: 0.9rem;
 		line-height: 1.2;
 		text-align: center;
+	}
+	/* «Als erledigt markieren» in the text, only «Erledigt» visible */
+	.gross {
+		display: inline-block;
+	}
+	.gross::first-letter {
+		text-transform: uppercase;
 	}
 	.nebeneinander svg {
 		width: 20px;
