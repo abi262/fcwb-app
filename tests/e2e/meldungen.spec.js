@@ -102,3 +102,26 @@ test.describe('ohne JavaScript', () => {
 		await expect(page.getByRole('status')).toContainText('ist wieder offen');
 	});
 });
+
+// Findings 1 to 4 of the code review (25.12.2026)
+test('Befund 1: Fehler steht auch beim Feld und ist mit ihm verbunden', async ({ page }) => {
+	await page.goto('/training');
+	await page.waitForLoadState('networkidle');
+	const frei = page.getByRole('region', { name: 'Frei trainiert?' });
+	const minuten = frei.getByLabel('Minuten', { exact: true });
+	await minuten.evaluate((feld) => (feld.form.noValidate = true));
+	await minuten.fill('200');
+	await frei.getByRole('button', { name: 'Heute eintragen' }).click();
+	await expect(frei.getByText('ganze Zahl von 5 bis 90')).toBeVisible();
+	await expect(minuten).toHaveAccessibleDescription(/ganze Zahl von 5 bis 90/);
+});
+
+test('Befund 1: Fehler zum Teamziel steht beim Feld', async ({ page }) => {
+	await page.goto('/trainer?bereich=organisation');
+	await page.waitForLoadState('networkidle');
+	const teamziel = page.getByRole('region', { name: 'Teamziel' });
+	await teamziel.getByRole('textbox').fill('   ');
+	await teamziel.getByRole('button', { name: 'Teamziel speichern' }).click();
+	await expect(teamziel.getByText('Teamziel mit 1 bis')).toBeVisible();
+	await expect(teamziel.getByRole('textbox')).toHaveAccessibleDescription(/Teamziel mit 1 bis/);
+});
