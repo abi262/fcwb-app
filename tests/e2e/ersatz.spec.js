@@ -8,6 +8,8 @@ const FREITAG = 'Antritt und Sprint';
 async function oeffneErsatz(page, startseite) {
 	await startseite();
 	await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
+	// the start page has a link with the same name: wait until the unit is open
+	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
 	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Andere Aktivität' })).toBeVisible();
 	await page.waitForLoadState('networkidle');
