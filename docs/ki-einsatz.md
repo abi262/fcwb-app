@@ -744,6 +744,22 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   360 px ohne Befund. Nicht geprüft: echtes Handy, Screenreader.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+## Redesign «Laser-Cyan», Phase 4: Review und Fixes (25.12.2026, lokal)
+
+- **[PL] Eigener Entscheid:** Vier Befunde zur Behebung freigegeben, keine weiteren Änderungen, kein Push, kein PR.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6, Skill `code-review`. Dieselbe KI hat
+  geschrieben und geprüft; das ersetzt keine unabhängige Kontrolle.
+- **[KI] Übernommener Anteil:** Fixes 1 bis 4 auf `feat/redesign-p1-meldungen` (#53), per Merge in die drei Folge-Branches.
+- **Fehler der KI und Korrektur:** Für Befund 2 schlug die KI `data-sveltekit-noscroll` vor. Das gibt es seit SvelteKit 3 nicht
+  mehr, der Test blieb rot. Neu: [`data-sveltekit-reset`](https://svelte.dev/docs/kit/link-options#data-sveltekit-reset).
+- **[TEST] Prüfung mit Beleg:** Tests «Befund 1» bis «Befund 4» in [`meldungen.spec.js`](../tests/e2e/meldungen.spec.js), vorher
+  rot, nachher grün. Gesamtstand: Lint, Check und 464 Unit-Tests grün. Volle E2E gegen `fcwbDB_test` (WebKit und Chromium): 419
+  bestanden, 17 übersprungen, 2 Zeitüberschreitungen nur in WebKit (`demo`, `profil`), beide einzeln wiederholt je 5 von 5 grün.
+- **[TEST] Zwei Trainer-Tests in WebKit:** Eine Eingabe vor dem Aktivieren der Seite (Hydration) geht verloren, der Serverwert kommt
+  zurück. Auf dem alten Stand `eba3f36` so nachgestellt: 12 von 12 rot mit denselben Meldungen wie im vollen Lauf. Die
+  unveränderten Tests fielen dort nicht von selbst aus (je 0 von 17). Nicht behoben.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).
