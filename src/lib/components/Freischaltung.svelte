@@ -133,7 +133,7 @@
 	}
 	.lore {
 		margin: 0.3rem 0 0;
-		color: #c8d6ea;
+		color: var(--text-leise);
 	}
 	.kristalle {
 		position: absolute;
@@ -178,9 +178,9 @@
 		right: 1rem;
 		min-height: 44px;
 		padding: 0 1rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #11294a;
+		background: var(--flaeche);
 		color: #fff;
 		font: inherit;
 		font-weight: 700;

@@ -54,7 +54,7 @@
 	.team {
 		position: relative;
 		isolation: isolate;
-		background: #051831;
+		background: var(--hintergrund);
 		overflow: hidden;
 	}
 	.team .marke,
@@ -62,7 +62,7 @@
 	.team .unterzeile {
 		position: relative;
 		width: 64%;
-		text-shadow: 0 2px 4px #020a1d;
+		text-shadow: 0 2px 4px var(--hintergrund);
 	}
 	.banner {
 		position: absolute;
@@ -73,11 +73,11 @@
 	}
 	.app-header {
 		color: var(--auf-farbe);
-		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
-		   white text below 4.5:1); the lightest spot is the FCWB blue itself (4.66:1) */
+		/* jersey stripes: dark stripes (light ones would lower the contrast of the
+		   white text below 4.5:1); the lightest spot is --blau-dunkel (white 8:1) */
 		background:
 			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.1) 0 14px, transparent 14px 34px),
-			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 78%);
+			linear-gradient(160deg, var(--blau-dunkel) 0%, var(--blau-tief) 78%);
 		border-bottom: 1px solid var(--rand-leicht);
 	}
 	.header-inhalt {
@@ -123,7 +123,7 @@
 		padding: 0 var(--abstand-3);
 		border: 1px solid rgb(255 255 255 / 0.7);
 		border-radius: var(--radius-rund);
-		background: rgb(7 15 32 / 0.25);
+		background: color-mix(in srgb, var(--hintergrund) 25%, transparent);
 		color: var(--auf-farbe);
 		font-size: 0.9rem;
 		font-weight: 700;
@@ -132,7 +132,7 @@
 	.aktion:hover {
 		text-decoration: underline;
 	}
-	/* On the blue header the dark blue focus ring would be invisible: use white */
+	/* On the header the focus ring is white */
 	.aktion:focus-visible,
 	.zurueck:focus-visible {
 		outline-color: var(--auf-farbe);

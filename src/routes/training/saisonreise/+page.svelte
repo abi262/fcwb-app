@@ -150,7 +150,7 @@
 		overflow: hidden;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius-gross);
-		background: #0a1a44;
+		background: var(--flaeche-tief);
 	}
 	.welt img {
 		display: block;
@@ -171,7 +171,7 @@
 		vector-effect: non-scaling-stroke;
 	}
 	.gegangen {
-		stroke: #8ff6ff;
+		stroke: var(--eis);
 		stroke-width: 3;
 		stroke-dasharray: none;
 	}
@@ -191,9 +191,9 @@
 		height: 29px;
 		border: 2px solid #9fb6d8;
 		border-radius: 5px;
-		background: #0b1a38;
+		background: var(--flaeche-tief);
 		box-shadow: 0 2px 8px rgb(2 8 24 / 0.8);
-		color: #d6e4f8;
+		color: var(--text-leise);
 		transform: rotate(45deg);
 	}
 	.nummer {
@@ -203,8 +203,8 @@
 		transform: rotate(-45deg);
 	}
 	.ort.archiv .raute {
-		border-color: #6beaff;
-		background: #12587e;
+		border-color: var(--eis);
+		background: var(--blau-hell);
 		color: #fff;
 	}
 	.ort.aktuell .raute,
@@ -259,8 +259,8 @@
 		transform: rotate(45deg);
 	}
 	.probe.archiv {
-		border-color: #6beaff;
-		background: #12587e;
+		border-color: var(--eis);
+		background: var(--blau-hell);
 	}
 	.probe.aktuell {
 		border-color: #ffd97a;
@@ -309,10 +309,10 @@
 	}
 	.etappe.aktuell {
 		border-color: var(--kante);
-		box-shadow: 0 0 22px rgb(72 217 255 / 0.15);
+		box-shadow: 0 0 22px color-mix(in srgb, var(--kante) 15%, transparent);
 	}
 	.etappe.vorschau {
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 	}
 	.symbol {
 		display: grid;

@@ -193,7 +193,7 @@
 		min-height: 100dvh;
 		margin: 0 auto;
 		padding: 0 var(--abstand-4) var(--abstand-5);
-		background: radial-gradient(ellipse at top, #123365, #070f20 68%);
+		background: radial-gradient(ellipse at top, var(--blau-hell), var(--hintergrund) 68%);
 	}
 	.kopf {
 		display: flex;
@@ -224,10 +224,10 @@
 		border-radius: 99px;
 		overflow: hidden;
 		appearance: none;
-		background: #273d59;
+		background: var(--blau-hell);
 	}
 	progress::-webkit-progress-bar {
-		background: #273d59;
+		background: var(--blau-hell);
 	}
 	progress::-webkit-progress-value {
 		background: var(--eis);
@@ -251,7 +251,7 @@
 		height: min(24vh, 260px);
 		border-radius: 18px;
 		overflow: hidden;
-		background: radial-gradient(ellipse at 60% 30%, #1d5fae, #051026 75%);
+		background: radial-gradient(ellipse at 60% 30%, var(--blau-hell), var(--hintergrund) 75%);
 	}
 	/* a flat crop of the square portrait: start near the top, so the eyes of every figure stay visible */
 	.szene :global(.portrait)::after {
@@ -265,9 +265,9 @@
 	.begriffe div,
 	.ziel {
 		padding: 0.7rem 0.9rem;
-		border: 1px solid #304c70;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #101e35;
+		background: var(--flaeche-tief);
 	}
 	.begriffe dt {
 		font-weight: 800;
@@ -329,9 +329,9 @@
 		position: relative;
 		aspect-ratio: 3 / 4;
 		overflow: hidden;
-		border: 2px solid #304c70;
+		border: 2px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #0c203d;
+		background: var(--flaeche-tief);
 		cursor: pointer;
 	}
 	.figurwahl:has(input:checked) {
@@ -346,7 +346,7 @@
 		width: 1.5rem;
 		border-radius: 50%;
 		background: var(--eis);
-		color: #04101f;
+		color: var(--auf-akzent);
 		font-weight: 900;
 		text-align: center;
 	}

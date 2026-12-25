@@ -82,7 +82,7 @@
 		padding: 0 0.7rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		font-weight: 700;
 		cursor: pointer;
 	}

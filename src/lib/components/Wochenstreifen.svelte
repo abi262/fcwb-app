@@ -170,7 +170,7 @@
 		padding: 0.3rem 0.1rem;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius-klein);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text-leise);
 		font-size: 0.68rem;
 	}
@@ -231,7 +231,7 @@
 		padding: 0.8rem;
 		border: 1px solid var(--kante);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 	}
 	.details p,
 	.details h3 {

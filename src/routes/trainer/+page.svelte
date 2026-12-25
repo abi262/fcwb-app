@@ -344,7 +344,7 @@
 		min-height: 230px;
 		margin: calc(-1 * var(--abstand-3)) calc(-1 * var(--abstand-4)) 0;
 		overflow: hidden;
-		background: #04122c;
+		background: var(--hintergrund);
 	}
 	.coach img {
 		position: absolute;
@@ -359,8 +359,8 @@
 		position: relative;
 		padding: 0 var(--abstand-4) 0.4rem;
 		text-shadow:
-			0 2px 8px #020a1b,
-			0 0 20px #020a1b;
+			0 2px 8px var(--hintergrund),
+			0 0 20px var(--hintergrund);
 	}
 	.gross {
 		margin: 0;
@@ -372,7 +372,7 @@
 		text-transform: uppercase;
 	}
 	.cyan {
-		color: #27efff;
+		color: var(--eis);
 	}
 	.zentrale {
 		display: grid;
@@ -534,7 +534,7 @@
 		padding: 0.6rem 0.8rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text);
 		font: inherit;
 	}

@@ -487,7 +487,7 @@
 		min-height: 100dvh;
 		margin: 0 auto;
 		padding: 0 var(--abstand-4) var(--abstand-5);
-		background: radial-gradient(ellipse at top, #123365, #070f20 68%);
+		background: radial-gradient(ellipse at top, var(--blau-hell), var(--hintergrund) 68%);
 		color: #ffffff;
 	}
 	.kopf,
@@ -529,7 +529,7 @@
 	}
 	p {
 		margin: 0.55rem 0 0.85rem;
-		color: #c0d3eb;
+		color: var(--text-leise);
 	}
 	.tag {
 		margin: 0;
@@ -540,7 +540,7 @@
 	}
 	.klein {
 		font-size: 0.82rem;
-		color: #b4c8e2;
+		color: var(--text-leise);
 	}
 	.ueber {
 		position: relative;
@@ -554,9 +554,9 @@
 		min-height: 48px;
 		margin: 0.35rem 0;
 		padding: 0.75rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 13px;
-		background: #11294a;
+		background: var(--flaeche);
 		color: #ffffff;
 		font: inherit;
 		font-weight: 650;
@@ -565,7 +565,7 @@
 		cursor: pointer;
 	}
 	.knopf:hover {
-		border-color: #6eeaff;
+		border-color: var(--eis);
 	}
 	.knopf:focus-visible,
 	.textknopf:focus-visible,
@@ -574,8 +574,9 @@
 		outline-offset: 2px;
 	}
 	.go {
-		background: linear-gradient(105deg, #124dcb, #196eef);
-		border-color: #549aff;
+		background: var(--knopf-verlauf);
+		border-color: var(--blau);
+		color: var(--auf-akzent);
 	}
 	.textknopf {
 		display: inline-flex;
@@ -584,7 +585,7 @@
 		padding: 0 0.25rem;
 		border: 0;
 		background: none;
-		color: #b8dfff;
+		color: var(--text-leise);
 		font: inherit;
 		font-size: 0.92rem;
 		text-decoration: underline;
@@ -595,11 +596,11 @@
 		text-align: left;
 	}
 	.antwort b {
-		color: #65efff;
+		color: var(--eis);
 	}
 	.antwort .haken {
 		margin-left: auto;
-		color: #65efff;
+		color: var(--eis);
 	}
 	.gewaehlt {
 		border-color: var(--c);
@@ -609,22 +610,22 @@
 		height: 5px;
 		margin: 0.6rem 0;
 		border-radius: 4px;
-		background: #173151;
+		background: var(--flaeche);
 	}
 	.energie div {
 		height: 100%;
 		border-radius: 4px;
 		transition: width var(--dauer-mittel) ease-out;
-		background: linear-gradient(90deg, #3c60ff, #58ffff);
-		box-shadow: 0 0 12px #44eaff;
+		background: linear-gradient(90deg, var(--blau), var(--eis));
+		box-shadow: 0 0 12px var(--eis);
 	}
 	.box {
 		margin: 0.75rem 0;
 		padding: 0.9rem;
-		border: 1px solid #294764;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 16px;
-		background: #0e203b;
-		color: #dbe8f8;
+		background: var(--flaeche-tief);
+		color: var(--text-leise);
 	}
 	.mitte {
 		text-align: center;
@@ -652,7 +653,7 @@
 		overflow: hidden;
 		border: 2px solid var(--c);
 		border-radius: 18px;
-		background: #081428;
+		background: var(--hintergrund);
 	}
 	.figuren {
 		display: grid;
@@ -667,9 +668,9 @@
 		display: block;
 		aspect-ratio: 1;
 		overflow: hidden;
-		border: 2px solid #294764;
+		border: 2px solid var(--rand-leicht);
 		border-radius: 14px;
-		background: radial-gradient(circle, #123a74, #070f20);
+		background: radial-gradient(circle, var(--blau-hell), var(--hintergrund));
 		cursor: pointer;
 	}
 	.figurwahl.gewaehlt {
@@ -678,12 +679,12 @@
 	}
 	details {
 		margin: 0.9rem 0;
-		color: #c0d3eb;
+		color: var(--text-leise);
 	}
 	summary {
 		min-height: 44px;
 		padding: 0.6rem 0;
-		color: #99dfff;
+		color: var(--eis);
 		cursor: pointer;
 	}
 	.umfang {
@@ -706,9 +707,9 @@
 		min-width: 0;
 		min-height: 60px;
 		padding: 0.5rem 0.7rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 13px;
-		background: #11294a;
+		background: var(--flaeche);
 		line-height: 1.3;
 		cursor: pointer;
 	}
@@ -721,7 +722,7 @@
 		width: 20px;
 		height: 20px;
 		margin: 0;
-		accent-color: #6eeaff;
+		accent-color: var(--eis);
 	}
 	.feld {
 		display: grid;
@@ -732,9 +733,9 @@
 	select {
 		min-height: 48px;
 		padding: 0 0.75rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 13px;
-		background: #11294a;
+		background: var(--flaeche);
 		color: #ffffff;
 		font: inherit;
 	}

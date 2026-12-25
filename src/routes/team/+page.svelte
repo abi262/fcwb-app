@@ -615,7 +615,7 @@
 		stroke: #fff;
 	}
 	.spot.markiert text {
-		fill: #04121f;
+		fill: var(--auf-akzent);
 	}
 	.teamziel {
 		margin: 0;
@@ -627,7 +627,7 @@
 		padding: 0.75rem;
 		border: 1px solid var(--eis) !important;
 		border-radius: var(--radius);
-		background: #0c2748;
+		background: var(--flaeche-tief);
 	}
 	.zusage {
 		display: flex;
@@ -662,7 +662,7 @@
 		min-height: 44px;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius-rund);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text);
 		font: inherit;
 		cursor: pointer;
@@ -806,7 +806,7 @@
 		height: 48px;
 		overflow: hidden;
 		border-radius: 50%;
-		background: #0e203b;
+		background: var(--flaeche-tief);
 	}
 	.kader-text {
 		display: flex;

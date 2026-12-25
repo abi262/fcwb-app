@@ -203,7 +203,7 @@
 		height: 128px;
 		overflow: hidden;
 		border-radius: 12px;
-		background: #0c203d;
+		background: var(--flaeche-tief);
 	}
 	.ergebnis h2 {
 		margin: 0.1rem 0 0.3rem;

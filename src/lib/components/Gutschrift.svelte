@@ -27,7 +27,7 @@
 	}
 	.gutschrift {
 		border: 2px solid var(--eis);
-		background: radial-gradient(ellipse at top right, #1b4a86, var(--weiss) 70%);
+		background: radial-gradient(ellipse at top right, var(--blau-hell), var(--weiss) 70%);
 		animation: aufleuchten 0.9s ease-out;
 	}
 	.plus {

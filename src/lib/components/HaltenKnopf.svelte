@@ -84,7 +84,7 @@
 		padding: 5px;
 		border: 0;
 		border-radius: 50%;
-		background: conic-gradient(var(--farbe) var(--pct, 0%), #213756 0);
+		background: conic-gradient(var(--farbe) var(--pct, 0%), var(--blau-hell) 0);
 		color: var(--farbe);
 		cursor: pointer;
 		touch-action: none;
@@ -93,7 +93,7 @@
 		-webkit-touch-callout: none;
 	}
 	.halten :global(svg) {
-		background: #061023;
+		background: var(--hintergrund);
 		border-radius: 50%;
 	}
 	.halten:focus-visible {

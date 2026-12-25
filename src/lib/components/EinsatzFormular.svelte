@@ -226,7 +226,7 @@
 		padding: 0.55rem 0.7rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text);
 		font: inherit;
 	}

@@ -371,7 +371,7 @@
 		padding: 0.4rem 0.6rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text);
 		font: inherit;
 		box-sizing: border-box;

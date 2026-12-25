@@ -173,7 +173,11 @@
 
 <style>
 	main {
-		background: linear-gradient(#030d24, #020a1c 60rem, var(--hintergrund) 75rem);
+		background: linear-gradient(
+			var(--hintergrund),
+			var(--hintergrund) 60rem,
+			var(--hintergrund) 75rem
+		);
 	}
 	/* first view: logo, picture (takes the free height), slogan and controls */
 	.buehne {
@@ -208,7 +212,7 @@
 		align-items: center;
 		gap: 0.7rem;
 		margin: 0;
-		color: #05f0ff;
+		color: var(--eis);
 		font-size: 0.85rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
@@ -235,7 +239,7 @@
 		transform: scaleY(1.16);
 	}
 	.cyan {
-		color: #05f0ff;
+		color: var(--eis);
 	}
 	.unterzeile {
 		margin: 0;
@@ -260,9 +264,9 @@
 	.haupt {
 		justify-content: space-between;
 		padding-inline: 1.3rem;
-		background: #05f0ff;
-		border-color: #05f0ff;
-		color: #03122b;
+		background: var(--eis);
+		border-color: var(--eis);
+		color: var(--auf-akzent);
 		font-weight: 800;
 		text-align: left;
 	}

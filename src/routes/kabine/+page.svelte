@@ -313,7 +313,7 @@
 		aspect-ratio: 1 / 1.16;
 		max-height: 620px;
 		margin-bottom: var(--abstand-4);
-		border: 1px solid #294764;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 18px;
 		background:
 			radial-gradient(
@@ -321,7 +321,7 @@
 				color-mix(in srgb, var(--aura) 30%, transparent),
 				transparent 55%
 			),
-			linear-gradient(180deg, #102748 0%, #060d1d 70%, #030812 100%);
+			linear-gradient(180deg, var(--flaeche) 0%, var(--hintergrund) 70%, var(--hintergrund) 100%);
 		color: #fff;
 	}
 	.licht {
@@ -367,7 +367,7 @@
 	}
 	.lore {
 		margin: 0.2rem 0 0;
-		color: #c8d6ea;
+		color: var(--text-leise);
 	}
 	.kristalle span {
 		position: absolute;
@@ -458,9 +458,9 @@
 		gap: 0.5rem;
 		min-height: 48px;
 		padding: 0.4rem 0.6rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #11294a;
+		background: var(--flaeche);
 	}
 	.aura-wahl:has(input:checked) {
 		border-color: var(--a);
@@ -526,9 +526,9 @@
 		gap: 0.4rem;
 		min-height: 44px;
 		padding: 0 0.8rem;
-		border: 1px solid #305781;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #11294a;
+		background: var(--flaeche);
 	}
 	.editionen {
 		list-style: none;
@@ -541,9 +541,9 @@
 		display: grid;
 		gap: 0.15rem;
 		padding: 0.75rem 0.9rem;
-		border: 1px dashed #305781;
+		border: 1px dashed var(--rand-leicht);
 		border-radius: 14px;
-		background: #0e203b;
+		background: var(--flaeche-tief);
 	}
 	.editionen li.erreicht {
 		border-style: solid;

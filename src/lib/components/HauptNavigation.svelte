@@ -57,7 +57,7 @@
 		position: sticky;
 		top: 0;
 		z-index: 5;
-		background: rgb(8 20 42 / 0.97);
+		background: color-mix(in srgb, var(--hintergrund) 97%, transparent);
 		border-bottom: 1px solid var(--rand-leicht);
 	}
 	ul {
@@ -101,7 +101,7 @@
 	}
 	a[aria-current='page'] {
 		color: var(--eis);
-		background: #122e57;
+		background: var(--flaeche);
 		border-bottom-color: var(--eis);
 	}
 	a:focus-visible {

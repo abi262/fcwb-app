@@ -350,7 +350,7 @@
 		padding: 0.5rem;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 	}
 	/* two lines on the phone: players first, minute and remove button next to each other */
 	.tor {
@@ -415,7 +415,7 @@
 		padding: 0.75rem;
 		border: 1px solid var(--kante);
 		border-radius: var(--radius);
-		background: #0a1c3a;
+		background: var(--flaeche-tief);
 	}
 	.minuten ul {
 		display: grid;

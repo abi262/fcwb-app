@@ -126,7 +126,7 @@
 			box-shadow var(--dauer-kurz) ease,
 			transform var(--dauer-kurz) ease;
 	}
-	/* colour bar on the left: blue = offen, green = erledigt/ersetzt, grey = ausgelassen, ice = next */
+	/* colour bar on the left: blue = offen, green = erledigt, violet = ersetzt, grey = ausgelassen, ice = next */
 	.einheit-karte::before {
 		content: '';
 		position: absolute;
@@ -134,8 +134,10 @@
 		width: 6px;
 		background: var(--blau);
 	}
-	.status-erledigt::before,
 	.status-ersetzt::before {
+		background: var(--ersetzt);
+	}
+	.status-erledigt::before {
 		background: var(--gruen-flaeche);
 	}
 	.status-ausgelassen::before {
@@ -156,11 +158,11 @@
 	.einheit-karte.hervorgehoben {
 		border: 1px solid var(--kante);
 		background:
-			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 40%),
+			linear-gradient(135deg, color-mix(in srgb, var(--kante) 10%, transparent), transparent 40%),
 			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 		box-shadow:
 			var(--schatten-hoch),
-			0 0 18px rgb(72 217 255 / 0.16);
+			0 0 18px color-mix(in srgb, var(--kante) 16%, transparent);
 	}
 	.einheit-karte.hervorgehoben::before {
 		background: var(--kante);
@@ -195,10 +197,13 @@
 		color: var(--akzent-text);
 	}
 	.icon-naechste {
-		background: rgb(7 15 32 / 0.55);
-		box-shadow: inset 0 0 0 1px rgb(72 217 255 / 0.35);
+		background: color-mix(in srgb, var(--hintergrund) 55%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kante) 35%, transparent);
 	}
-	.icon-ersetzt,
+	.icon-ersetzt {
+		background: var(--ersetzt-hell);
+		color: var(--ersetzt);
+	}
 	.icon-erledigt {
 		background: var(--gruen-hell);
 		color: var(--gruen);

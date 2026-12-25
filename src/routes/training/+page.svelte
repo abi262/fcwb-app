@@ -297,7 +297,7 @@
 		padding: 0.5rem 0.6rem;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 	}
 	.tag.heute {
 		border-color: var(--eis);
@@ -372,7 +372,7 @@
 		padding: 0.75rem;
 		border: 1px solid var(--kante);
 		border-radius: var(--radius);
-		background: rgb(7 15 32 / 0.55);
+		background: color-mix(in srgb, var(--hintergrund) 55%, transparent);
 	}
 	.vorschlag .label-klein,
 	.vorschlag h3 {

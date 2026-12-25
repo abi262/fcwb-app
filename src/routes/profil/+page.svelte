@@ -294,7 +294,7 @@
 		text-decoration: none;
 	}
 	.stufen .an {
-		background: #122e57;
+		background: var(--flaeche);
 		border-width: 2px;
 	}
 	.stufen .zu {
@@ -315,7 +315,7 @@
 		margin: 0;
 	}
 	.ardor {
-		background: linear-gradient(#102748, #060d1d 420px);
+		background: linear-gradient(var(--flaeche), var(--hintergrund) 420px);
 	}
 	.kopf {
 		display: flex;
@@ -344,23 +344,23 @@
 		place-items: center;
 		min-height: 44px;
 		padding: 0.3rem;
-		border: 1px solid #304c70;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #162d4b;
+		background: var(--flaeche);
 		color: var(--text);
 		font-size: 0.85rem;
 		font-weight: 650;
 		text-decoration: none;
 	}
 	.reiter a.aktiv {
-		border-color: #67d4ff;
-		background: #17488a;
+		border-color: var(--eis);
+		background: var(--blau-hell);
 	}
 	.buehne {
 		overflow: hidden;
 		padding-bottom: 0.75rem;
 		border-radius: 16px;
-		background: radial-gradient(ellipse, #123566, #020a1b);
+		background: radial-gradient(ellipse, var(--blau-hell), var(--hintergrund));
 		text-align: center;
 	}
 	.figur-gross {
@@ -373,9 +373,9 @@
 	}
 	.profil-bearbeiten {
 		margin: 1.25rem 0 0.75rem;
-		border: 1px solid #243e61;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 16px;
-		background: #101e35;
+		background: var(--flaeche-tief);
 	}
 	.profil-bearbeiten > summary {
 		display: grid;
@@ -444,9 +444,9 @@
 	}
 	.kasten {
 		padding: 0.9rem;
-		border: 1px solid #243e61;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 16px;
-		background: #101e35;
+		background: var(--flaeche-tief);
 	}
 	.kasten h2 {
 		margin: 0.2rem 0 0.4rem;

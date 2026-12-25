@@ -55,7 +55,7 @@
 		padding: 0 0.62rem;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius-rund);
-		background: #0d1d38;
+		background: var(--flaeche-tief);
 		color: var(--text-leise);
 		font-weight: 700;
 		font-size: 0.9rem;

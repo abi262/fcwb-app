@@ -61,7 +61,7 @@
 
 <style>
 	.profilkarte {
-		color: #f6faff;
+		color: var(--text-leise);
 	}
 	.held {
 		position: relative;
@@ -78,7 +78,7 @@
 				color-mix(in srgb, var(--c) 22%, transparent),
 				transparent 60%
 			),
-			linear-gradient(90deg, #041029 2%, #0a1f45 55%, #123566);
+			linear-gradient(90deg, var(--hintergrund) 2%, var(--flaeche-tief) 55%, var(--blau-hell));
 	}
 	.profilkarte:not(:has(.basis)) .held {
 		border-bottom: 1px solid #4d779e;
@@ -95,7 +95,7 @@
 	.text {
 		position: relative;
 		max-width: 56%;
-		text-shadow: 0 2px 6px #021327;
+		text-shadow: 0 2px 6px var(--hintergrund);
 	}
 	.tag {
 		margin: 0.7rem 0 0;
@@ -136,7 +136,7 @@
 	.werte small {
 		display: block;
 		font-size: 0.7rem;
-		color: #bdcee5;
+		color: var(--text-leise);
 	}
 	.werte .rang {
 		padding-left: 0.65rem;
@@ -149,13 +149,13 @@
 	.klein {
 		margin: 0.45rem 0 0;
 		font-size: 0.82rem;
-		color: #bdcee5;
+		color: var(--text-leise);
 	}
 	.basis {
 		padding: 0.85rem 1rem;
-		border: 1px solid #243e61;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 0 0 18px 18px;
-		background: #0c203d;
+		background: var(--flaeche-tief);
 	}
 	.zeile {
 		display: flex;
@@ -164,18 +164,18 @@
 		flex-wrap: wrap;
 	}
 	.zeile small {
-		color: #bdcee5;
+		color: var(--text-leise);
 	}
 	.spur {
 		height: 6px;
 		margin-top: 0.4rem;
 		border-radius: 5px;
-		background: #273d59;
+		background: var(--blau-hell);
 	}
 	.spur div {
 		height: 100%;
 		border-radius: 5px;
-		background: linear-gradient(90deg, #2972ff, var(--c));
+		background: linear-gradient(90deg, var(--blau), var(--c));
 	}
 	.spruch {
 		margin: 0.6rem 0 0;

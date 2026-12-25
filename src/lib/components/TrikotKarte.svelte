@@ -41,7 +41,7 @@
 		gap: 0.4rem;
 		padding: 0.6rem;
 		border-radius: var(--radius);
-		background: linear-gradient(160deg, var(--blau-tief), #0c2547);
+		background: linear-gradient(160deg, var(--blau-tief), var(--flaeche-tief));
 		border: 2px solid var(--rangfarbe);
 		color: var(--auf-farbe);
 	}
@@ -50,7 +50,7 @@
 		overflow: hidden;
 		border-radius: var(--radius-klein);
 		aspect-ratio: 1 / 1;
-		background: #0a1d38;
+		background: var(--flaeche-tief);
 	}
 	/* drawn kit (public version): the figure on a glow in the rank colour */
 	.figur-kit {
@@ -85,7 +85,7 @@
 		top: 52%;
 		width: 22%;
 		transform: translate(-50%, -50%);
-		fill: rgb(6 14 32 / 0.8);
+		fill: color-mix(in srgb, var(--hintergrund) 80%, transparent);
 		stroke: var(--rangfarbe);
 		stroke-width: 1.6;
 	}

@@ -104,8 +104,12 @@
 		flex-direction: column;
 		gap: 0.35rem;
 		background:
-			radial-gradient(circle at 85% 30%, rgb(72 217 255 / 0.18), transparent 55%),
-			linear-gradient(160deg, #0d2a5c, #070f20 85%);
+			radial-gradient(
+				circle at 85% 30%,
+				color-mix(in srgb, var(--kante) 18%, transparent),
+				transparent 55%
+			),
+			linear-gradient(160deg, var(--flaeche), var(--hintergrund) 85%);
 		border-bottom: 2px solid var(--rahmen);
 	}
 	@media (min-width: 521px) {
@@ -171,7 +175,7 @@
 		padding: 0 var(--abstand-3);
 		border: 1px solid rgb(255 255 255 / 0.55);
 		border-radius: var(--radius-rund);
-		background: rgb(7 15 32 / 0.35);
+		background: color-mix(in srgb, var(--hintergrund) 35%, transparent);
 		color: var(--auf-farbe);
 		font-size: 0.88rem;
 		font-weight: 700;
@@ -206,7 +210,7 @@
 		padding: 0.15rem 0.55rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius-klein);
-		background: rgb(7 15 32 / 0.6);
+		background: color-mix(in srgb, var(--hintergrund) 60%, transparent);
 	}
 	.wert dt {
 		font-size: 0.7rem;
@@ -248,13 +252,13 @@
 		position: relative;
 		z-index: 1;
 		flex: 0 1 68%;
-		text-shadow: 0 2px 6px #021327;
+		text-shadow: 0 2px 6px var(--hintergrund);
 	}
 	.kristallfigur {
 		width: 100%;
 		height: 100%;
 		padding: 14px;
-		fill: rgb(107 235 255 / 0.18);
+		fill: color-mix(in srgb, var(--kante) 18%, transparent);
 		stroke: var(--eis);
 		stroke-width: 1.6;
 		stroke-linejoin: round;

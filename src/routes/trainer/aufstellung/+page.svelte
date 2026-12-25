@@ -252,7 +252,7 @@
 		padding: 0.4rem 0.6rem;
 		border: 1px solid var(--rand);
 		border-radius: var(--radius);
-		background: #0b1a33;
+		background: var(--flaeche-tief);
 		color: var(--text);
 		font: inherit;
 	}
@@ -312,7 +312,7 @@
 		max-width: 5.2rem;
 		padding: 0.15rem 0.3rem;
 		border-radius: 12px;
-		background: #0e1f36;
+		background: var(--flaeche-tief);
 		border: 2px solid var(--akzent-text);
 		color: var(--text);
 		text-decoration: none;
@@ -343,10 +343,10 @@
 	}
 	.spot.gewaehlt {
 		background: var(--akzent-text);
-		color: #04101f;
+		color: var(--auf-akzent);
 	}
 	.spot.gewaehlt .kurz {
-		color: #04101f;
+		color: var(--auf-akzent);
 	}
 	.legende {
 		font-size: var(--schrift-klein);

@@ -139,17 +139,17 @@
 		place-items: center;
 		min-height: 44px;
 		padding: 0.3rem;
-		border: 1px solid #304c70;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 12px;
-		background: #162d4b;
+		background: var(--flaeche);
 		color: var(--text);
 		font-size: 0.88rem;
 		text-align: center;
 		text-decoration: none;
 	}
 	.vergleich a.aktiv {
-		border-color: #67d4ff;
-		background: #17488a;
+		border-color: var(--eis);
+		background: var(--blau-hell);
 	}
 	.werte {
 		margin: 0;
@@ -171,13 +171,13 @@
 	.spur {
 		height: 6px;
 		border-radius: 5px;
-		background: #273d59;
+		background: var(--blau-hell);
 	}
 	.spur span {
 		display: block;
 		height: 100%;
 		border-radius: 5px;
-		background: linear-gradient(90deg, #2972ff, var(--c));
+		background: linear-gradient(90deg, var(--blau), var(--c));
 	}
 	.werte b {
 		text-align: right;
@@ -190,9 +190,9 @@
 	}
 	.kasten {
 		padding: 0.9rem;
-		border: 1px solid #243e61;
+		border: 1px solid var(--rand-leicht);
 		border-radius: 16px;
-		background: #101e35;
+		background: var(--flaeche-tief);
 	}
 	.kasten h2 {
 		margin-top: 0;

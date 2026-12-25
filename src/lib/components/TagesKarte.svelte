@@ -70,7 +70,7 @@
 		gap: 0.55rem;
 		border-color: var(--kante);
 		background:
-			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 38%),
+			linear-gradient(135deg, color-mix(in srgb, var(--kante) 10%, transparent), transparent 38%),
 			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 	}
 	p,

@@ -31,11 +31,11 @@
 		background: var(--gruen-hell);
 		color: var(--gruen);
 	}
-	/* "Ersetzt" counts like "erledigt": same green, dashed border, text tells the difference */
+	/* "Ersetzt" counts like "erledigt": own colour, icon and text tell the difference */
 	.badge-ersetzt {
-		background: var(--gruen-hell);
-		color: var(--gruen);
-		outline: 1px dashed var(--gruen);
+		background: var(--ersetzt-hell);
+		color: var(--ersetzt);
+		outline: 1px dashed var(--ersetzt);
 		outline-offset: -1px;
 	}
 	.badge-ausgelassen {

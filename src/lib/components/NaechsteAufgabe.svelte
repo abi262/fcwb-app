@@ -133,13 +133,13 @@
 		flex-direction: column;
 		gap: 0.6rem;
 		background:
-			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 38%),
+			linear-gradient(135deg, color-mix(in srgb, var(--kante) 10%, transparent), transparent 38%),
 			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 		border: 1px solid var(--kante);
 		box-shadow:
 			var(--schatten-hoch),
-			0 0 0 1px rgb(72 217 255 / 0.12),
-			0 0 24px rgb(72 217 255 / 0.12);
+			0 0 0 1px color-mix(in srgb, var(--kante) 12%, transparent),
+			0 0 24px color-mix(in srgb, var(--kante) 12%, transparent);
 	}
 	.aufgabe p,
 	h2 {
@@ -271,7 +271,7 @@
 		padding: 0.75rem;
 		border: 1px solid var(--rand-leicht);
 		border-radius: var(--radius);
-		background: rgb(7 15 32 / 0.55);
+		background: color-mix(in srgb, var(--hintergrund) 55%, transparent);
 		color: var(--text);
 		text-decoration: none;
 	}
