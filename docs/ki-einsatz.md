@@ -751,7 +751,10 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   geschrieben und geprüft; das ersetzt keine unabhängige Kontrolle.
 - **[KI] Übernommener Anteil:** Fixes 1 bis 4 auf `feat/redesign-p1-meldungen` (#53), per Merge in die drei Folge-Branches.
 - **Fehler der KI und Korrektur:** Für Befund 2 schlug die KI `data-sveltekit-noscroll` vor. Das gibt es seit SvelteKit 3 nicht
-  mehr, der Test blieb rot. Neu: [`data-sveltekit-reset`](https://svelte.dev/docs/kit/link-options#data-sveltekit-reset).
+  mehr, der Test blieb rot. Neu: [`data-sveltekit-reset`](https://svelte.dev/docs/kit/link-options#data-sveltekit-reset),
+  beschrieben auch in der [Doku zur installierten Version 3.4.1](https://github.com/sveltejs/kit/blob/%40sveltejs/kit%403.4.1/documentation/docs/30-advanced/30-link-options.md#data-sveltekit-reset).
+  Dass es `noscroll` ersetzt, steht im [Changelog](https://github.com/sveltejs/kit/blob/%40sveltejs/kit%403.4.1/packages/kit/CHANGELOG.md)
+  unter 3.0.0 als «breaking».
 - **[TEST] Prüfung mit Beleg:** Tests «Befund 1» bis «Befund 4» in [`meldungen.spec.js`](../tests/e2e/meldungen.spec.js), vorher
   rot, nachher grün. Gesamtstand: Lint, Check und 464 Unit-Tests grün. Volle E2E gegen `fcwbDB_test` (WebKit und Chromium): 419
   bestanden, 17 übersprungen, 2 Zeitüberschreitungen nur in WebKit (`demo`, `profil`), beide einzeln wiederholt je 5 von 5 grün.
