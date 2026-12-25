@@ -127,6 +127,8 @@ test('Befund 1: Fehler zum Teamziel steht beim Feld', async ({ page }) => {
 });
 
 test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, startseite }) => {
+	// the reward card slides in by 6 px, which moves the scroll position too
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await oeffne(page, startseite);
 	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
 	await page.waitForURL(/meldung=erledigt/);
@@ -136,11 +138,13 @@ test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, s
 	const schliessen = page.getByRole('link', { name: 'Meldung schliessen' });
 	const kreuz = await schliessen.boundingBox();
 	const hoehe = (await page.getByRole('status').first().boundingBox()).height;
+	const vorher = await page.evaluate(() => window.scrollY);
+	expect(vorher).toBeGreaterThan(800);
 	await page.mouse.click(kreuz.x + kreuz.width / 2, kreuz.y + kreuz.height / 2);
 	await expect(schliessen).toHaveCount(0);
 	// the page may move by the height of the closed message, not more
-	const y = await page.evaluate(() => window.scrollY);
-	expect(Math.abs(900 - y)).toBeLessThanOrEqual(hoehe + 1);
+	const nachher = await page.evaluate(() => window.scrollY);
+	expect(Math.abs(vorher - nachher)).toBeLessThanOrEqual(hoehe + 1);
 });
 
 for (const [adresse, navigation] of [
