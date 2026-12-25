@@ -102,3 +102,82 @@ test.describe('ohne JavaScript', () => {
 		await expect(page.getByRole('status')).toContainText('ist wieder offen');
 	});
 });
+
+// Findings 1 to 4 of the code review (25.12.2026)
+test('Befund 1: Fehler steht auch beim Feld und ist mit ihm verbunden', async ({ page }) => {
+	await page.goto('/training');
+	await page.waitForLoadState('networkidle');
+	const frei = page.getByRole('region', { name: 'Frei trainiert?' });
+	const minuten = frei.getByLabel('Minuten', { exact: true });
+	await minuten.evaluate((feld) => (feld.form.noValidate = true));
+	await minuten.fill('200');
+	await frei.getByRole('button', { name: 'Heute eintragen' }).click();
+	await expect(frei.getByText('ganze Zahl von 5 bis 90')).toBeVisible();
+	await expect(minuten).toHaveAccessibleDescription(/ganze Zahl von 5 bis 90/);
+});
+
+test('Befund 1: Fehler zum Teamziel steht beim Feld', async ({ page }) => {
+	await page.goto('/trainer?bereich=organisation');
+	await page.waitForLoadState('networkidle');
+	const teamziel = page.getByRole('region', { name: 'Teamziel' });
+	await teamziel.getByRole('textbox').fill('   ');
+	await teamziel.getByRole('button', { name: 'Teamziel speichern' }).click();
+	await expect(teamziel.getByText('Teamziel mit 1 bis')).toBeVisible();
+	await expect(teamziel.getByRole('textbox')).toHaveAccessibleDescription(/Teamziel mit 1 bis/);
+});
+
+test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, startseite }) => {
+	await oeffne(page, startseite);
+	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
+	await page.waitForURL(/meldung=erledigt/);
+	await page.waitForLoadState('networkidle');
+	await page.evaluate(() => window.scrollTo(0, 900));
+	// click the visible spot like a person: locator.click() would scroll the page itself first
+	const schliessen = page.getByRole('link', { name: 'Meldung schliessen' });
+	const kreuz = await schliessen.boundingBox();
+	const hoehe = (await page.getByRole('status').first().boundingBox()).height;
+	await page.mouse.click(kreuz.x + kreuz.width / 2, kreuz.y + kreuz.height / 2);
+	await expect(schliessen).toHaveCount(0);
+	// the page may move by the height of the closed message, not more
+	const y = await page.evaluate(() => window.scrollY);
+	expect(Math.abs(900 - y)).toBeLessThanOrEqual(hoehe + 1);
+});
+
+for (const [adresse, navigation] of [
+	['/trainer?meldung=teamziel', 'Trainer-Bereich'],
+	['/mehr?meldung=bewegung', 'Hauptnavigation']
+]) {
+	test(`Befund 3: Meldung liegt bei 200 % Schrift unter der Navigation (${navigation})`, async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 600 });
+		await page.goto(adresse);
+		await page.waitForLoadState('networkidle');
+		await page.addStyleTag({ content: 'html { font-size: 200% } body { min-height: 300vh }' });
+		await page.evaluate(() => window.scrollTo(0, 500));
+		const nav = page.getByRole('navigation', { name: navigation });
+		const meldung = page.getByRole('status').filter({ hasText: 'gespeichert' });
+		await expect
+			.poll(async () => {
+				const [n, m] = await Promise.all([nav.boundingBox(), meldung.boundingBox()]);
+				return Math.abs(m.y - (n.y + n.height));
+			})
+			.toBeLessThanOrEqual(1);
+	});
+}
+
+test('Befund 4: Fehlermeldung lässt sich schliessen, die Eingabe bleibt', async ({ page }) => {
+	await page.goto('/training');
+	await page.waitForLoadState('networkidle');
+	const minuten = page.getByLabel('Minuten', { exact: true });
+	await minuten.evaluate((feld) => (feld.form.noValidate = true));
+	await minuten.fill('200');
+	await page.getByRole('button', { name: 'Heute eintragen' }).click();
+	const fehler = page.getByRole('alert');
+	await expect(fehler).toBeVisible();
+	await page.waitForLoadState('networkidle');
+	await minuten.fill('20');
+	await fehler.getByRole('button', { name: 'Meldung schliessen' }).click();
+	await expect(fehler).toHaveCount(0);
+	await expect(minuten).toHaveValue('20');
+});

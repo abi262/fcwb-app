@@ -106,7 +106,10 @@
 
 @media (min-width: 768px) {
 	.mit-navigation {
-		--nav-oben: 49px;
+		--nav-oben: var(
+			--nav-gemessen,
+			49px
+		); /* real height from navHoehe.js, larger with large text */
 	}
 }
 
