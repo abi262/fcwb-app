@@ -135,3 +135,38 @@ test('Ersatz-Formular ohne Barrierefreiheits-Fehler', async ({ page, startseite 
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
 	expect(ergebnis.violations, ergebnis.violations.map((v) => v.id).join()).toEqual([]);
 });
+
+// P2 (#54): the own activity is an equal choice, not an addition below the other two
+for (const breite of [360, 320]) {
+	test(`${breite} px: drei gleich grosse Aktionen, «Andere Aktivität» wie «Erledigt»`, async ({
+		page,
+		startseite
+	}) => {
+		await page.setViewportSize({ width: breite, height: 740 });
+		await startseite();
+		const start = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' });
+		const farbe = (ziel) => ziel.evaluate((el) => getComputedStyle(el).backgroundImage);
+		expect(await farbe(start.getByRole('link', { name: 'Andere Aktivität', exact: true }))).toBe(
+			await farbe(start.getByRole('link', { name: /^Einheit ansehen/ }))
+		);
+
+		await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
+		await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
+		const leiste = page.getByRole('region', { name: 'Status ändern' });
+		const erledigt = leiste.getByRole('button', { name: 'Als erledigt markieren' });
+		const andere = leiste.getByRole('link', { name: 'Andere Aktivität eintragen' });
+		const auslassen = leiste.getByRole('button', { name: 'Auslassen' });
+		const [a, b, c] = await Promise.all([erledigt, andere, auslassen].map((z) => z.boundingBox()));
+		for (const box of [b, c]) {
+			expect(Math.abs(box.width - a.width)).toBeLessThanOrEqual(1);
+			expect(Math.abs(box.height - a.height)).toBeLessThanOrEqual(1);
+			expect(Math.abs(box.y - a.y)).toBeLessThanOrEqual(1);
+		}
+		expect(await farbe(andere)).toBe(await farbe(erledigt));
+		// also free if the Netlify badge (64 px, bottom right) is shown
+		expect(c.y + c.height).toBeLessThanOrEqual(740 - 64);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+			breite
+		);
+	});
+}
