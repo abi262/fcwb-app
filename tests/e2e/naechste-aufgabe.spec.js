@@ -108,7 +108,11 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
 	await expect(page).toHaveURL(/\/\?meldung=ersetzt/);
 	await page.reload();
-	await expect(page.getByText('Ersetzt · Privates Turnier · 35 Min.')).toHaveCount(1);
+	const eigene = page.getByRole('link', { name: /Privates Turnier, 35 Min\./ });
+	await expect(eigene).toHaveCount(1);
+	// P4 (#56): the own activity is the title, the planned unit only the addition
+	await expect(eigene).toContainText('statt «Stabilität für Richtungswechsel»');
+	await expect(eigene).toContainText('Ersetzt');
 
 	// undo on the unit restores the original
 	await page
@@ -119,7 +123,7 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	// also exactly once on the detail page
 	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
-	await expect(page.getByText('Ersetzt · Privates Turnier')).toHaveCount(0);
+	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(0);
 	await expect(page.getByText('15 Min. · Zuhause', { exact: true })).toBeVisible();
 });
 
