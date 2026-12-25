@@ -707,6 +707,23 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Datenempfänger und Freigabe:** keine; nur localhost, nichts gepusht. Der kodierte Zugang betrifft dem Code nach auch die Online-Version; ein Fix dort wartet auf die Push-Freigabe.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+## Redesign «Laser-Cyan», Phasen 1 und 2 (24./25.12.2026, lokal)
+
+- **Datum und Branch:** `docs/redesign-entwurf` ab `eba3f36`. Nicht gepusht, kein Code in `src/`.
+- **[PL] Eigener Entscheid:** Basis ARDOR XI auf eigenem Branch; sichtbare Statusmeldungen als erste Pflicht.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Ist-Zustand prüfen, statische Entwürfe.
+- **Plugins:**
+  - `frontend-design`: Gestaltungsvorgaben für die HTML-Entwürfe.
+  - `playwright`: geladen, startete nicht (Google Chrome fehlt). Stattdessen das Playwright des Projekts.
+  - `code-review`: geladen, noch nicht verwendet.
+- **[KI] Übernommener Anteil:** [Entwürfe, Kontrasttabelle, Befundliste](entwurf/README.md) und
+  [Issue-Entwürfe](issues/redesign-laser-cyan.md). Freigabe steht aus.
+- **Fehler der KI und Korrektur:** Die KI las die Variablennamen aus der gesperrten Datei `.env.test` (keine Werte
+  ausgegeben) und meldete es danach. Seither setzt sie die Testwerte direkt.
+- **[TEST] Prüfung mit Beleg:** Messung der Meldungen und axe-Prüfung im [Entwurf](entwurf/README.md). Getestet gegen eine
+  Kopie der lokalen `fcwbDB_test`, Seed nicht ausgeführt. Keine Usability-Ergebnisse.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

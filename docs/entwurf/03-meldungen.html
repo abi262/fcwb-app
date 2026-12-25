@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de-CH">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Entwurf: Meldungen</title>
+		<link rel="stylesheet" href="entwurf.css" />
+	</head>
+	<body class="">
+		<div class="app">
+			<div class="meldung ton-erledigt" role="status">
+				<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+				<p>«Stabilität für Richtungswechsel» ist erledigt. +15 XP.</p>
+				<button class="zu" aria-label="Meldung schliessen">
+					<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M6 6l12 12M18 6L6 18" />
+					</svg>
+				</button>
+				<div class="zeile">
+					<button class="knopf schmal">Rückgängig</button
+					><a class="knopf schmal" href="#">Wie war es?</a>
+				</div>
+			</div>
+			<header class="kopf">
+				<div>
+					<h1>Ein Muster für alle Meldungen</h1>
+					<p class="leise">Immer oben, nie unter der Liste, bleibt beim Scrollen stehen.</p>
+				</div>
+			</header>
+			<main>
+				<section style="margin-top: 28px">
+					<h3>Ausgelassen</h3>
+					<p class="klein leise">Neutral, ohne Lob und ohne Vorwurf.</p>
+					<div style="border: 1px solid var(--border); padding: 0 16px; margin-top: 8px">
+						<div style="position: static" class="meldung ton-ausgelassen" role="status">
+							<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+							<p>Heute ausgelassen. Das ist in Ordnung.</p>
+							<button class="zu" aria-label="Meldung schliessen">
+								<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M6 6l12 12M18 6L6 18" />
+								</svg>
+							</button>
+							<div class="zeile"><button class="knopf schmal">Rückgängig</button></div>
+						</div>
+					</div>
+				</section>
+				<section style="margin-top: 28px">
+					<h3>Wieder offen</h3>
+					<p class="klein leise">Der XP-Abzug steht in der Meldung (E1, Nr. 10).</p>
+					<div style="border: 1px solid var(--border); padding: 0 16px; margin-top: 8px">
+						<div style="position: static" class="meldung ton-offen" role="status">
+							<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16" />
+							</svg>
+							<p>«Stabilität für Richtungswechsel» ist wieder offen. 15 XP sind abgezogen.</p>
+							<button class="zu" aria-label="Meldung schliessen">
+								<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M6 6l12 12M18 6L6 18" />
+								</svg>
+							</button>
+						</div>
+					</div>
+				</section>
+				<section style="margin-top: 28px">
+					<h3>Termin verschoben</h3>
+					<p class="klein leise">Heute 272 px unter dem sichtbaren Bereich.</p>
+					<div style="border: 1px solid var(--border); padding: 0 16px; margin-top: 8px">
+						<div style="position: static" class="meldung ton-offen" role="status">
+							<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4" />
+							</svg>
+							<p>Termin gespeichert: Freitag.</p>
+							<button class="zu" aria-label="Meldung schliessen">
+								<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M6 6l12 12M18 6L6 18" />
+								</svg>
+							</button>
+						</div>
+					</div>
+				</section>
+				<section style="margin-top: 28px">
+					<h3>Feedback gespeichert</h3>
+					<p class="klein leise">Heute 255 px unter dem sichtbaren Bereich.</p>
+					<div style="border: 1px solid var(--border); padding: 0 16px; margin-top: 8px">
+						<div style="position: static" class="meldung ton-erledigt" role="status">
+							<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M5 13l4 4L19 7" />
+							</svg>
+							<p>Danke! Dein Feedback ist beim Trainer.</p>
+							<button class="zu" aria-label="Meldung schliessen">
+								<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M6 6l12 12M18 6L6 18" />
+								</svg>
+							</button>
+						</div>
+					</div>
+				</section>
+				<section style="margin-top: 28px">
+					<h3>Fehler</h3>
+					<p class="klein leise">Sagt, was passiert ist und was hilft.</p>
+					<div style="border: 1px solid var(--border); padding: 0 16px; margin-top: 8px">
+						<div style="position: static" class="meldung ton-fehler" role="alert">
+							<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M12 4l9 16H3zM12 10v4M12 17v.5" />
+							</svg>
+							<p>
+								Nicht gespeichert: Die Datenbank antwortet nicht. Versuche es in einer Minute
+								nochmals.
+							</p>
+							<button class="zu" aria-label="Meldung schliessen">
+								<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M6 6l12 12M18 6L6 18" />
+								</svg>
+							</button>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+
+		<nav class="reiter" aria-label="Hauptnavigation">
+			<a href="01-woche.html" aria-current="page"
+				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4" /></svg
+				>Woche</a
+			>
+			<a href="04-entdecken.html"
+				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M15 9l-2 4-4 2 2-4z" /></svg
+				>Entdecken</a
+			>
+			<a href="05-team.html"
+				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+					<path
+						d="M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 20c0-4 2-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"
+					/></svg
+				>Team</a
+			>
+			<a href="06-ich.html"
+				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M4 21c0-5 3-7 8-7s8 2 8 7" /></svg
+				>Ich</a
+			>
+		</nav>
+		<div class="badge-platz" aria-hidden="true"><span>Netlify-Badge (Platzhalter)</span></div>
+	</body>
+</html>
