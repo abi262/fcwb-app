@@ -160,3 +160,19 @@ for (const [adresse, navigation] of [
 			.toBeLessThanOrEqual(1);
 	});
 }
+
+test('Befund 4: Fehlermeldung lässt sich schliessen, die Eingabe bleibt', async ({ page }) => {
+	await page.goto('/training');
+	await page.waitForLoadState('networkidle');
+	const minuten = page.getByLabel('Minuten', { exact: true });
+	await minuten.evaluate((feld) => (feld.form.noValidate = true));
+	await minuten.fill('200');
+	await page.getByRole('button', { name: 'Heute eintragen' }).click();
+	const fehler = page.getByRole('alert');
+	await expect(fehler).toBeVisible();
+	await page.waitForLoadState('networkidle');
+	await minuten.fill('20');
+	await fehler.getByRole('button', { name: 'Meldung schliessen' }).click();
+	await expect(fehler).toHaveCount(0);
+	await expect(minuten).toHaveValue('20');
+});
