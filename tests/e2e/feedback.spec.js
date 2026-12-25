@@ -50,6 +50,9 @@ test('Wieder offen: Feedback verschwindet, kein Formular bei offenen Einheiten',
 
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
 	await page.getByRole('link', { name: new RegExp(MONTAG) }).click();
+	// wait for the unit page: the check below is also true on the start page, and the next goto
+	// interrupted the open navigation in WebKit
+	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
 	await expect(page.getByRole('button', { name: 'Feedback senden' })).toHaveCount(0);
 	await page.goto('/trainer?bereich=planung');
 	await expect(page.getByText('Feedback:')).toHaveCount(0);
