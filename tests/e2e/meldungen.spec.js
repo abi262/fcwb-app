@@ -1,0 +1,104 @@
+// P1 (#53): after every action the message is completely visible on a small phone (360 × 740) without
+// scrolling and stays at the top while scrolling. Before, seven of them were up to 1682 px below.
+import { test, expect } from './fixtures.js';
+
+const OFFEN = 'Antritt und Sprint';
+
+test.beforeEach(async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+});
+
+async function pruefeOben(page, text) {
+	const meldung = page.getByRole('status').filter({ hasText: text });
+	await expect(meldung).toBeInViewport({ ratio: 1 });
+	const nav = await page.getByRole('navigation', { name: 'Hauptnavigation' }).boundingBox();
+	for (const y of [0, 600]) {
+		await page.evaluate((ziel) => window.scrollTo(0, ziel), y);
+		await expect(meldung, `${text} bei ${y}`).toBeInViewport({ ratio: 1 });
+		const box = await meldung.boundingBox();
+		expect(box.y, `${text} bei ${y}`).toBeLessThanOrEqual(1);
+		expect(box.y + box.height).toBeLessThan(nav.y);
+	}
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+	return meldung;
+}
+
+async function oeffne(page, startseite, titel = OFFEN) {
+	await startseite();
+	await page.getByRole('link', { name: new RegExp(titel) }).click();
+	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
+	await page.waitForLoadState('networkidle');
+}
+
+test('erledigt, rückgängig, ausgelassen: Meldung immer oben', async ({ page, startseite }) => {
+	await oeffne(page, startseite);
+	await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
+	const erledigt = await pruefeOben(page, 'ist als erledigt markiert');
+	await expect(erledigt.getByRole('link', { name: /Wie war die Übung/ })).toBeVisible();
+	await erledigt.getByRole('button', { name: 'Rückgängig' }).click();
+	await pruefeOben(page, 'Rückgängig gemacht');
+
+	await oeffne(page, startseite);
+	await page.getByRole('button', { name: 'Auslassen' }).click();
+	await pruefeOben(page, 'ist ausgelassen');
+});
+
+test('andere Aktivität: Meldung oben, keine Frage nach der geplanten Übung', async ({
+	page,
+	startseite
+}) => {
+	await oeffne(page, startseite);
+	await page.goto(page.url() + '/ersatz');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
+	await page.getByLabel(/Dauer/).fill('35');
+	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
+	const meldung = await pruefeOben(page, '+35 XP');
+	await expect(meldung.getByRole('button', { name: 'Rückgängig' })).toBeVisible();
+	await expect(meldung.getByRole('link', { name: /Wie war die Übung/ })).toHaveCount(0);
+});
+
+test('Termin, Zusatzmission, Feedback und wieder offen: Meldung oben', async ({
+	page,
+	startseite
+}) => {
+	await startseite();
+	await page.waitForLoadState('networkidle');
+	await page.getByText('Termin ändern').click();
+	await page.getByLabel('Wann passt es dir?').selectOption('Do');
+	await page.getByRole('button', { name: 'Termin speichern' }).click();
+	await pruefeOben(page, 'Termin gespeichert');
+
+	await page.getByRole('button', { name: 'Abhaken' }).click();
+	await page.waitForURL(/mission/);
+	await pruefeOben(page, /./);
+
+	await oeffne(page, startseite, 'Lockerer Ausdauerlauf');
+	await page.getByRole('radio', { name: 'Passend' }).check();
+	await page.getByRole('button', { name: 'Feedback senden' }).click();
+	await pruefeOben(page, 'Danke! Dein Feedback');
+
+	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
+	await pruefeOben(page, 'ist wieder offen');
+});
+
+test('Fehler weiter unten im Formular steht ebenfalls oben', async ({ page }) => {
+	await page.goto('/training');
+	await page.waitForLoadState('networkidle');
+	const minuten = page.getByLabel('Minuten', { exact: true });
+	await minuten.evaluate((feld) => (feld.form.noValidate = true));
+	await minuten.fill('200');
+	await page.getByRole('button', { name: 'Heute eintragen' }).click();
+	await expect(page.getByRole('alert')).toBeInViewport({ ratio: 1 });
+});
+
+test.describe('ohne JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+	test('Rückgängig funktioniert', async ({ page }) => {
+		await page.goto('/');
+		await page.getByRole('link', { name: new RegExp(OFFEN) }).click();
+		await page.getByRole('button', { name: 'Als erledigt markieren' }).click();
+		await page.getByRole('button', { name: 'Rückgängig' }).click();
+		await expect(page.getByRole('status')).toContainText('ist wieder offen');
+	});
+});
