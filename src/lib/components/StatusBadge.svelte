@@ -1,12 +1,16 @@
 <script>
 	import { STATUS_LABEL } from '#lib/status.js';
 
+	// P4 (#56): icon AND text for every status
+	const ZEICHEN = { offen: '○', erledigt: '✓', ersetzt: '⇄', ausgelassen: '–' };
+
 	// Status is always shown with text AND colour (not colour only)
 	let { status, pfeil = false } = $props();
 </script>
 
 <span class="badge badge-{status}">
-	{STATUS_LABEL[status] ?? status}{#if pfeil}<span aria-hidden="true"> ›</span>{/if}
+	<span aria-hidden="true">{ZEICHEN[status] ?? ''}</span>
+	<span>{STATUS_LABEL[status] ?? status}</span>{#if pfeil}<span aria-hidden="true"> ›</span>{/if}
 </span>
 
 <style>

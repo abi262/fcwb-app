@@ -14,14 +14,18 @@
 	let { einheit, istNaechste = false, heute = '', frisch = false } = $props();
 
 	let tag = $derived(WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag);
+	// P4 (#56): after an own activity the card shows what was really done; the plan is only the addition
+	let eigene = $derived(einheit.status === STATUS.ERSETZT && Boolean(einheit.ersatz));
 	let icon = $derived(
-		einheit.status === STATUS.ERLEDIGT || einheit.status === STATUS.ERSETZT
+		einheit.status === STATUS.ERLEDIGT
 			? 'erledigt'
-			: einheit.status === STATUS.AUSGELASSEN
-				? 'ausgelassen'
-				: istNaechste
-					? 'naechste'
-					: 'offen'
+			: einheit.status === STATUS.ERSETZT
+				? 'ersetzt'
+				: einheit.status === STATUS.AUSGELASSEN
+					? 'ausgelassen'
+					: istNaechste
+						? 'naechste'
+						: 'offen'
 	);
 </script>
 
@@ -34,6 +38,17 @@
 		{#if icon === 'erledigt'}
 			<svg viewBox="0 0 24 24" width="18" height="18">
 				<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" />
+			</svg>
+		{:else if icon === 'ersetzt'}
+			<svg viewBox="0 0 24 24" width="18" height="18">
+				<path
+					d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
 			</svg>
 		{:else if icon === 'ausgelassen'}
 			<svg viewBox="0 0 24 24" width="18" height="18">
@@ -55,19 +70,18 @@
 	</span>
 	<span class="text">
 		<span class="kopf">
-			<span class="titel">{einheit.titel}</span>
+			<span class="titel">{eigene ? ersatzText(einheit.ersatz) : einheit.titel}</span>
 			<StatusBadge status={einheit.status} />
 		</span>
 		<span class="details">
-			{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
-				<!-- Paket 08 / T2 in Runde 2: the own activity is visible in the overview -->
-				<strong class="ersatz">Ersetzt · {ersatzText(einheit.ersatz, ' · ')}</strong>
+			{#if eigene}
+				{tag} · statt «{einheit.titel}»
 			{:else if istNaechste}
 				<strong class="label">{hervorhebungLabel(einheit.wochentag, heute)}</strong>
 			{:else}
 				{tag}
 			{/if}
-			{#if !(einheit.status === STATUS.ERSETZT && einheit.ersatz)}
+			{#if !eigene}
 				· {einheit.dauer} Min. · {einheit.ort}{#if einheit.freiwillig}
 					· <span class="freiwillig">freiwillig</span>{/if}
 			{/if}
@@ -184,6 +198,7 @@
 		background: rgb(7 15 32 / 0.55);
 		box-shadow: inset 0 0 0 1px rgb(72 217 255 / 0.35);
 	}
+	.icon-ersetzt,
 	.icon-erledigt {
 		background: var(--gruen-hell);
 		color: var(--gruen);
@@ -231,9 +246,6 @@
 	}
 	.label {
 		color: var(--text);
-	}
-	.ersatz {
-		color: var(--gruen);
 	}
 	.freiwillig {
 		color: var(--akzent-text);
