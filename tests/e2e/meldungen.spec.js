@@ -137,3 +137,26 @@ test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, s
 	// the content moves up by the height of the message at most
 	expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
 });
+
+for (const [adresse, navigation] of [
+	['/trainer?meldung=teamziel', 'Trainer-Bereich'],
+	['/mehr?meldung=bewegung', 'Hauptnavigation']
+]) {
+	test(`Befund 3: Meldung liegt bei 200 % Schrift unter der Navigation (${navigation})`, async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 600 });
+		await page.goto(adresse);
+		await page.waitForLoadState('networkidle');
+		await page.addStyleTag({ content: 'html { font-size: 200% } body { min-height: 300vh }' });
+		await page.evaluate(() => window.scrollTo(0, 500));
+		const nav = page.getByRole('navigation', { name: navigation });
+		const meldung = page.getByRole('status').filter({ hasText: 'gespeichert' });
+		await expect
+			.poll(async () => {
+				const [n, m] = await Promise.all([nav.boundingBox(), meldung.boundingBox()]);
+				return Math.abs(m.y - (n.y + n.height));
+			})
+			.toBeLessThanOrEqual(1);
+	});
+}
