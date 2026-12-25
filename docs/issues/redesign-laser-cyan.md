@@ -1,4 +1,4 @@
-# Issue-Entwürfe Redesign «Laser-Cyan» (nicht auf GitHub angelegt)
+# Issues Redesign «Laser-Cyan» (P1–P4 angelegt als #53–#56, Kür nur Entwurf)
 
 Grundlage: [Entwurf](../entwurf/README.md). Nummern vergibt GitHub. Umsetzung erst nach meiner Freigabe.
 Für alle gilt: Lint, Check, Vitest und E2E gegen die lokale `fcwbDB_test` grün, 320 und 360 px ohne seitliches Scrollen,
@@ -51,4 +51,4 @@ Vorher/Nachher-Screenshots, keine neue Abhängigkeit.
 
 ## Reihenfolge
 
-P1, P2, P4, P3, danach K1 bis K4. Start erst nach meiner Freigabe der vier Pflicht-Pakete.
+P1, P2, P4, P3 (umgesetzt am 25.12.2026, lokal), danach K1 bis K4 nach eigener Freigabe.

@@ -727,6 +727,23 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Kopie der lokalen `fcwbDB_test`, Seed nicht ausgeführt. Keine Usability-Ergebnisse.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+## Redesign «Laser-Cyan», Phase 3 (25.12.2026, lokal)
+
+- **[PL] Eigener Entscheid:** Vier Pflicht-Pakete freigegeben (#53–#56). Die Kür ist nicht freigegeben.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Umsetzung, Tests, Vorher/Nachher-Bilder.
+- **Plugins:** keines direkt gebraucht; Grundlage ist der Entwurf aus `frontend-design`. Issues mit `gh` angelegt.
+- **[KI] Übernommener Anteil:** Branches `feat/redesign-p1-meldungen`, `-p2-aktionen`, `-p4-aktivitaet`, `-p3-farben`.
+  Nicht gepusht. Review steht aus.
+- **Fehler der KI und Korrektur:** P2 einmal trotz Lint-Fehlern committet, danach behoben. Schreibfehler «Als Erledigt
+  markieren» durch einen bestehenden Test gefunden und behoben. `AGENTS.md` kurz geändert, obwohl nur Vorschläge erlaubt sind,
+  vor dem Commit zurückgenommen.
+- **[TEST] Prüfung mit Beleg:** Lint, Check und 464 Unit-Tests bestanden. Voller E2E-Lauf auf dem Gesamtstand `272c923`
+  gegen lokale `fcwbDB_test`: 405 bestanden, 17 übersprungen, 4 Fehler (nur WebKit). Die vier Dateien danach je dreimal
+  wiederholt: 52 bestanden, 2 Fehler. Dieselben zwei Tests je achtmal: neuer Stand 0 Fehler, alter Stand `eba3f36` 4 Fehler.
+  Ursache sind Wettläufe in den Tests; der Feedback-Test wartet jetzt auf den Seitenwechsel. Kontrast: axe auf 49 Seiten bei
+  360 px ohne Befund. Nicht geprüft: echtes Handy, Screenreader.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

@@ -1122,6 +1122,32 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   Trainerplanung) und die eigene Durchsicht der Projektleitung. Die Wirkung ist noch nicht mit Personen geprüft.
   🔲 _[Nachtest mit Spielern und Trainer]_
 
+#### 4.1.23 Redesign «Laser-Cyan»: sichtbare Meldungen und gleichwertige Aktionen (25.12.2026)
+
+- **Beschreibung & Nutzen:** Nach jeder Aktion steht die Meldung ganz oben und bleibt beim Scrollen sichtbar. «Andere
+  Aktivität» ist gleich gross und gleich gefärbt wie «Erledigt». In der Übersicht steht die echte Aktivität als Titel, zum
+  Beispiel «Privates Turnier, 35 Min.». Jeder Status hat Icon und Text.
+- **Abgrenzung zum Mindestumfang:** Workflows A–C, Punkte, XP, Ränge und Freigaben sind unverändert. Keine neue Abhängigkeit.
+- **Umsetzung:** vier Pakete auf eigenen, aufeinander aufbauenden Branches, lokal und nicht gemergt.
+  - Meldungen ([#53](https://github.com/abi262/fcwb-app/issues/53)): Eigenschaft `oben` in [`Meldung.svelte`](src/lib/components/Meldung.svelte), vor dem Seitenkopf.
+    «Rückgängig» funktioniert auch ohne JavaScript.
+  - Aktionen ([#54](https://github.com/abi262/fcwb-app/issues/54)): drei gleich breite Knöpfe auf der [Einheit](src/routes/einheiten/[id]/+page.svelte).
+  - Farben ([#55](https://github.com/abi262/fcwb-app/issues/55)): Farbrollen in [`app.css`](src/app.css), dunkle Schrift auf Cyan. Illustrationen behalten ihre Farben.
+  - Titel ([#56](https://github.com/abi262/fcwb-app/issues/56)): [`EinheitKarte.svelte`](src/lib/components/EinheitKarte.svelte) und
+    [`StatusBadge.svelte`](src/lib/components/StatusBadge.svelte).
+- **Nachweise:** Messung vorher, bei 360 × 740 bis 1682 px ausserhalb des Bildschirms, dazu die Kontrasttabelle im
+  [Entwurf](docs/entwurf/README.md). Tests [`meldungen.spec.js`](tests/e2e/meldungen.spec.js),
+  [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`design.spec.js`](tests/e2e/design.spec.js). Links vorher, rechts nachher:
+
+  ![Direkt nach «Andere Aktivität»: vorher ohne sichtbare Meldung, nachher Meldung oben](docs/screenshots/redesign/01-meldung-vorher-nachher.png)
+
+  ![Einheit: vorher «Andere Aktivität» als dritte Zeile, nachher drei gleich grosse Aktionen](docs/screenshots/redesign/02-aktionen-vorher-nachher.png)
+
+  ![Einheiten der Woche: vorher Titel der geplanten Einheit, nachher die echte Aktivität](docs/screenshots/redesign/03-titel-vorher-nachher.png)
+
+- **Bezug zur Evaluation:** Ja. Auslöser sind das Experten-Review E1 (#4, #8, #11, #20) sowie T2 und S8. Die Wirkung ist
+  noch nicht mit Personen geprüft. 🔲 _[Nachtest]_
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
