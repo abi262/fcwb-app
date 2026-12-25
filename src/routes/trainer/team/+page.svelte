@@ -52,6 +52,13 @@
 	<title>Team verwalten · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref={`/trainer/team?spiel=${t.terminId}`} />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Team verwalten"
 	untertitel="Aufgebot, Aufstellung und Spielbericht"
@@ -60,13 +67,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref={`/trainer/team?spiel=${t.terminId}`} />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
-
 	<form method="GET" class="karte formular">
 		<label for="spiel-wahl">Spiel</label>
 		<select id="spiel-wahl" name="spiel" value={t.terminId}>

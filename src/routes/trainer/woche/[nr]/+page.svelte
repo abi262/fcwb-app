@@ -14,6 +14,10 @@
 	<title>Teamwoche {data.nr} bearbeiten · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Woche {data.nr} planen"
 	untertitel={data.system}
@@ -22,10 +26,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	<section class="karte kopf">
 		<p class="label-klein">
 			Woche {data.nr} · {data.vorlage.titel} · Belastung {data.vorlage.belastung}

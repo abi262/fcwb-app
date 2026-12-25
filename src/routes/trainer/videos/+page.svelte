@@ -12,6 +12,13 @@
 	<title>Übungsvideos freigeben · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref="/trainer/videos" />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Übungsvideos"
 	untertitel="Einzeln prüfen und freigeben"
@@ -20,12 +27,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref="/trainer/videos" />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
 	<p class="leise ohne-abstand">
 		Schau dir jeden Clip an, bevor du ihn freigibst. Die Spieler sehen ein Video nur, wenn es
 		freigegeben ist und die Datei vorhanden ist. Die Textanleitung sehen sie immer.

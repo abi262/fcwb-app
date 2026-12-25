@@ -18,6 +18,12 @@
 	<title>Meine Demo · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{:else if data.zurueckgesetzt}
+	<Meldung oben text="Deine Demo ist wieder wie am Anfang." schliessenHref="/demo" />
+{/if}
+
 <AppHeader
 	titel="Meine Demo"
 	untertitel={data.titel}
@@ -26,12 +32,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.zurueckgesetzt}
-		<Meldung text="Deine Demo ist wieder wie am Anfang." schliessenHref="/demo" />
-	{/if}
-
 	{#if data.bestaetigen}
 		<!-- confirmation step: cannot be undone (same pattern as in the trainer area) -->
 		<section class="karte gefahr" aria-labelledby="reset-titel">

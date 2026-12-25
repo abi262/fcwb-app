@@ -12,6 +12,13 @@
 	<title>Einsätze · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben typ="erfolg" text={data.meldung} schliessenHref="/trainer/einsaetze" />
+{/if}
+{#if form?.konflikt}
+	<Meldung oben typ="fehler" text={form.konflikt} />
+{/if}
+
 <AppHeader
 	titel="Ämtli und Einsätze"
 	untertitel="Trainingsämtli, Helfer, Anlässe, Fahrten"
@@ -20,13 +27,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung typ="erfolg" text={data.meldung} schliessenHref="/trainer/einsaetze" />
-	{/if}
-	{#if form?.konflikt}
-		<Meldung typ="fehler" text={form.konflikt} />
-	{/if}
-
 	<p class="leise ohne-abstand">
 		Frag Spieler direkt an oder warte auf freiwillige Zusagen unter «Team». Eine Anfrage reserviert
 		den Platz, zählt aber erst als besetzt, wenn die Person zusagt. Die App verschickt keine

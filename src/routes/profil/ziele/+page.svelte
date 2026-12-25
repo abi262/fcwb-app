@@ -24,6 +24,13 @@
 	<title>Meine Ziele · Profil · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if MELDUNG[data.meldung]}
+	<Meldung oben typ="erfolg" text={MELDUNG[data.meldung]} schliessenHref="/profil/ziele" />
+{/if}
+{#if fehler.allgemein}
+	<Meldung oben typ="fehler" text={fehler.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Meine Ziele"
 	untertitel="Persönlich · nicht in der Teamansicht"
@@ -32,13 +39,6 @@
 />
 
 <main class="inhalt">
-	{#if MELDUNG[data.meldung]}
-		<Meldung typ="erfolg" text={MELDUNG[data.meldung]} schliessenHref="/profil/ziele" />
-	{/if}
-	{#if fehler.allgemein}
-		<Meldung typ="fehler" text={fehler.allgemein} />
-	{/if}
-
 	<p>
 		Ein Hauptziel und zwei Nebenziele. Sie erscheinen nicht im Bild und geben keine Punkte. Deine
 		nächsten Aufgaben zeigen einen Hinweis, wenn sie zu einem Ziel passen. Es kommt keine

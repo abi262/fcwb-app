@@ -20,6 +20,10 @@
 	<title>Woche {data.nr} anpassen · {data.spieler.name} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel={`Woche ${data.nr} anpassen`}
 	untertitel={`${data.spieler.name} · ${data.vorlageName}`}
@@ -28,10 +32,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	<section class="karte" aria-labelledby="geplant-titel">
 		<h2 id="geplant-titel">Geplant · {data.slots[0]?.phase}</h2>
 		<ul class="geplant">

@@ -15,6 +15,10 @@
 	<title>Einheit bearbeiten · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Einheit bearbeiten"
 	untertitel={data.einheit.titel}
@@ -23,10 +27,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	{#if data.loeschenBestaetigen}
 		<!-- Confirmation step: deleting cannot be undone -->
 		<section class="karte loeschen-bestaetigen" aria-labelledby="loeschen-titel">

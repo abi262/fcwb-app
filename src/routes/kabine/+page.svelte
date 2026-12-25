@@ -38,6 +38,12 @@
 	/>
 {/if}
 
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{:else if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref="/kabine" />
+{/if}
+
 <header class="kopf">
 	<a class="zurueck" href="/profil">← Zum Profil</a>
 	<ArdorMarke />
@@ -45,12 +51,6 @@
 
 <main class="inhalt">
 	<h1>Kabine</h1>
-
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.meldung}
-		<Meldung text={data.meldung} schliessenHref="/kabine" />
-	{/if}
 
 	<section
 		class="raum effekt-{data.effekte}"

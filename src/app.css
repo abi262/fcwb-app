@@ -81,6 +81,8 @@
 	/* height of the main navigation: on the phone it is fixed at the bottom (see below) */
 	--nav-hoehe: 3.5rem;
 	--nav-unten: 0px;
+	/* height of the navigation at the top (desktop only): page messages stick below it */
+	--nav-oben: 0px;
 	/* room for the iPhone home indicator below the last fixed bar */
 	--sicher-unten: env(safe-area-inset-bottom, 0px);
 }
@@ -100,6 +102,17 @@
 		--platz-unten: 0px;
 		--sicher-unten: 0px;
 	}
+}
+
+@media (min-width: 768px) {
+	.mit-navigation {
+		--nav-oben: 49px;
+	}
+}
+
+/* a page message sticks to the top (P1, #53): focused elements and anchors stop below it */
+html:has(.meldung.oben) {
+	scroll-padding-top: 10rem;
 }
 
 * {

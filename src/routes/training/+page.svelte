@@ -15,16 +15,24 @@
 	<title>Training · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref="/training" />
+{/if}
+
+{#if form?.freiFehler}
+	<Meldung oben typ="fehler" text={form.freiFehler} />
+{/if}
+
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Training"
 	untertitel={data.nr ? `Saisonwoche ${data.nr} von 12` : 'Die Rückrunde beginnt am 18.01.2027'}
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref="/training" />
-	{/if}
-
 	<!-- season journey: point in the season, not performance -->
 	<a class="karte karte-akzent reise" href="/training/saisonreise">
 		<span class="symbol"><Icon name="karte" groesse={26} /></span>
@@ -161,9 +169,6 @@
 				{/if}
 			</div>
 		{/if}
-		{#if form?.fehler}
-			<Meldung typ="fehler" text={form.fehler} />
-		{/if}
 	</section>
 
 	<section class="karte" aria-labelledby="frei-titel">
@@ -194,9 +199,6 @@
 			</label>
 			<button class="btn btn-sekundaer">Heute eintragen</button>
 		</form>
-		{#if form?.freiFehler}
-			<Meldung typ="fehler" text={form.freiFehler} />
-		{/if}
 	</section>
 
 	<section class="karte" aria-labelledby="challenge-titel">

@@ -30,17 +30,22 @@
 	<title>Team · {titel} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.einsatzFehler}
+	<Meldung oben typ="fehler" text={form.einsatzFehler} />
+{/if}
+
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref={`/team?bereich=${data.bereich}`} />
+{/if}
+
 <AppHeader titel="Team" figur={data.figur} untertitel="{data.team.name} · {data.system}" />
 
 <main class="inhalt">
 	<Unterreiter reiter={data.bereiche} aktiv={data.bereich} label="Bereiche im Team" basis="/team" />
-
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref={`/team?bereich=${data.bereich}`} />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
 
 	{#if data.nurAnsehen}
 		<p class="karte ohne-abstand">{data.nurAnsehen}</p>
@@ -189,9 +194,6 @@
 		<!-- Paket 16 (B4): assignments of the team; only free places and the own sign-up are shown -->
 		<section class="karte" aria-labelledby="einsatz-titel">
 			<h2 id="einsatz-titel" class="klein">Einsätze und Helfer</h2>
-			{#if form?.einsatzFehler}
-				<Meldung typ="fehler" text={form.einsatzFehler} />
-			{/if}
 			{#if data.einsaetze.length === 0}
 				<p class="leise ohne-abstand">Im Moment sind keine Einsätze geplant.</p>
 			{/if}

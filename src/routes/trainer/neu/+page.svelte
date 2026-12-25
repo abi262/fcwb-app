@@ -15,6 +15,10 @@
 	<title>Neue Einheit erfassen · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Neue Einheit erfassen"
 	zurueckHref="/trainer?bereich=planung"
@@ -22,9 +26,5 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	<EinheitFormular {werte} {fehler} action="?/erfassen" submitText="Einheit speichern" />
 </main>

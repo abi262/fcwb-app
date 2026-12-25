@@ -24,13 +24,13 @@
 	<title>Mehr · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.gespeichert}
+	<Meldung oben text="Einstellung gespeichert." schliessenHref="/mehr" />
+{/if}
+
 <AppHeader titel="Mehr" />
 
 <main class="inhalt">
-	{#if data.gespeichert}
-		<Meldung text="Einstellung gespeichert." schliessenHref="/mehr" />
-	{/if}
-
 	<ul class="liste">
 		{#each BEREICHE as b (b.href)}
 			<li>

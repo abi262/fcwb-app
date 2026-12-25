@@ -14,16 +14,16 @@
 	<title>Mein Fortschritt · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{:else if data.meldung}
+	<Meldung oben text={data.meldung} typ="info" schliessenHref="/fortschritt" />
+{/if}
+
 <AppHeader titel="Mein Fortschritt" zurueckHref="/" zurueckText="Zur Wochenübersicht" />
 
 <main class="inhalt">
 	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} mitLink={false} />
-
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.meldung}
-		<Meldung text={data.meldung} typ="info" schliessenHref="/fortschritt" />
-	{/if}
 
 	<!-- Paket 08: diary with minutes per season week and the entries of this week -->
 	<section class="karte" aria-labelledby="tagebuch-titel">

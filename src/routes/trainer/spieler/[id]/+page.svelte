@@ -28,6 +28,13 @@
 	<title>Trainingsplan {data.spieler.name} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref={`/trainer/spieler/${data.spieler._id}`} />
+{/if}
+{#if fehler.allgemein}
+	<Meldung oben typ="fehler" text={fehler.allgemein} />
+{/if}
+
 <AppHeader
 	titel={data.spieler.name}
 	untertitel="Trainingsplan"
@@ -36,13 +43,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref={`/trainer/spieler/${data.spieler._id}`} />
-	{/if}
-	{#if fehler.allgemein}
-		<Meldung typ="fehler" text={fehler.allgemein} />
-	{/if}
-
 	<section class="karte" aria-labelledby="profil-titel">
 		<h2 id="profil-titel">Profil</h2>
 		{#if profil}

@@ -11,6 +11,10 @@
 	<title>Vorschau Woche {data.nr} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Vorschau vor Freigabe"
 	untertitel="Woche {data.nr} · so sehen es die Spieler"
@@ -19,10 +23,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
-
 	<p class="leise ohne-abstand">
 		Der Entwurf ist gespeichert, aber für die Spieler noch nicht sichtbar.
 		{#if data.status === 'geaendert'}

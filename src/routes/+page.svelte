@@ -29,6 +29,27 @@
 	<title>Heute · FCWB Rückrunde</title>
 </svelte:head>
 
+<!-- P1 (#53): every message is the first element of the page and stays visible while scrolling.
+     Below the list it was up to 1682 px outside the screen of a phone (360 × 740). -->
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{:else if data.meldung}
+	<!-- the question about the exercise only if the planned exercise was really done -->
+	<Meldung
+		oben
+		typ={data.meldung.typ}
+		text={data.meldung.text}
+		rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
+		schliessenHref="/"
+		linkHref={data.meldung.art === 'erledigt'
+			? `/einheiten/${data.meldung.einheitId}#feedback`
+			: null}
+		linkText="Wie war die Übung? Feedback geben"
+	/>
+{:else if data.missionMeldung}
+	<Meldung oben typ="erfolg" text={data.missionMeldung} schliessenHref="/" />
+{/if}
+
 <!-- ARDOR XI (A3, design draft Paket 10): player card instead of the blue header -->
 <Spielerkarte
 	name={data.spieler.name}
@@ -47,7 +68,7 @@
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt">
-	<!-- Paket 08: the next task on the first screen; the confirmation message right below it -->
+	<!-- Paket 08: the next task on the first screen -->
 	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
 	{#if data.lage.art === 'training' && data.naechste}
 		<NaechsteAufgabe
@@ -73,9 +94,6 @@
 		<a class="karte-hinweis" href="/einfuehrung">
 			Einführung fortsetzen (Schritt {data.einfuehrung.nr} von {data.einfuehrung.anzahl})
 		</a>
-	{/if}
-	{#if data.meldung?.art === 'verschoben'}
-		<Meldung typ="erfolg" text={data.meldung.text} schliessenHref="/" />
 	{/if}
 
 	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
@@ -155,26 +173,6 @@
 			</p>
 		</section>
 	{/if}
-	{#if data.missionMeldung}
-		<Meldung typ="erfolg" text={data.missionMeldung} schliessenHref="/" />
-	{/if}
-
-	<!-- Message directly below the list (learning from the mockup tests, Übung 10, round 1) -->
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{:else if data.meldung && data.meldung.art !== 'verschoben'}
-		<Meldung
-			typ={data.meldung.typ}
-			text={data.meldung.text}
-			rueckgaengigId={data.meldung.rueckgaengig ? data.meldung.einheitId : null}
-			schliessenHref="/"
-			linkHref={data.meldung.art === 'erledigt' || data.meldung.art === 'ersetzt'
-				? `/einheiten/${data.meldung.einheitId}#feedback`
-				: null}
-			linkText="Wie war die Übung? Feedback geben"
-		/>
-	{/if}
-
 	{#if data.teamwoche}
 		<TeamwocheKarte
 			woche={data.teamwoche}

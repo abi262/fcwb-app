@@ -24,13 +24,13 @@
 	<title>Privatsphäre & Effekte · Profil · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if MELDUNG[data.meldung]}
+	<Meldung oben typ="erfolg" text={MELDUNG[data.meldung]} schliessenHref="/profil/sichtbarkeit" />
+{/if}
+
 <AppHeader titel="Privatsphäre & Effekte" zurueckHref="/profil" zurueckText="Zum Profil" />
 
 <main class="inhalt">
-	{#if MELDUNG[data.meldung]}
-		<Meldung typ="erfolg" text={MELDUNG[data.meldung]} schliessenHref="/profil/sichtbarkeit" />
-	{/if}
-
 	<section class="karte" aria-labelledby="spitzname-titel">
 		<h2 id="spitzname-titel">Spitzname</h2>
 		<form method="POST" action="?/spitzname" novalidate {@attach sperreBeimSenden()}>

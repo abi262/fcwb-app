@@ -19,6 +19,13 @@
 	<title>Meine Spielerkarte · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.gespeichert}
+	<Meldung oben text="Spielerkarte gespeichert." schliessenHref="/profil/karte" />
+{/if}
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Meine Spielerkarte"
 	untertitel="Freiwillig · etwa 2 Minuten"
@@ -27,13 +34,6 @@
 />
 
 <main class="inhalt">
-	{#if data.gespeichert}
-		<Meldung text="Spielerkarte gespeichert." schliessenHref="/profil/karte" />
-	{/if}
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	{#if karte && meineFigur}
 		<section class="karte ergebnis" aria-labelledby="ergebnis-titel">
 			<div class="portrait" aria-hidden="true">

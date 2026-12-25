@@ -26,6 +26,18 @@
 	<title>{einheit.titel} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.feedbackGespeichert}
+	<Meldung
+		oben
+		text={`Danke! Dein Feedback zu «${einheit.titel}» ist beim Trainer.`}
+		schliessenHref={`/einheiten/${einheit._id}`}
+	/>
+{/if}
+
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader titel={einheit.titel} zurueckHref="/" zurueckText="Zur Wochenübersicht" />
 
 <main class="inhalt">
@@ -133,17 +145,7 @@
 
 	<!-- Optional feedback for the trainer, only after the unit counts as done (README 4.1.1) -->
 	{#if zaehltAlsErledigt(einheit.status)}
-		{#if data.feedbackGespeichert}
-			<Meldung
-				text={`Danke! Dein Feedback zu «${einheit.titel}» ist beim Trainer.`}
-				schliessenHref={`/einheiten/${einheit._id}`}
-			/>
-		{/if}
 		<FeedbackFormular werte={feedbackWerte} fehler={form?.feedbackFehler ?? {}} />
-	{/if}
-
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
 	{/if}
 
 	<!-- Actions directly below the content (learning from the mockup tests, Übung 10).

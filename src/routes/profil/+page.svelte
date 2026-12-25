@@ -86,6 +86,12 @@
 	<title>Mein Profil · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{:else if a?.meldung}
+	<Meldung oben typ="erfolg" text={a.meldung} schliessenHref="/profil" />
+{/if}
+
 {#if erstesMal}
 	<AppHeader
 		titel="Mein Profil"
@@ -102,10 +108,6 @@
 			<a class="zurueck" href="/">Zur Wochenübersicht</a>
 		</header>
 		<h1 class="sr-only">Mein Profil</h1>
-
-		{#if a.meldung}
-			<Meldung typ="erfolg" text={a.meldung} schliessenHref="/profil" />
-		{/if}
 
 		<nav class="reiter" aria-label="Ansicht der Spielerkarte">
 			{#each ANSICHTEN as v (v.id)}
@@ -254,10 +256,6 @@
 				Hat sich etwas geändert? Dein Trainer sieht die neuen Angaben.
 			{/if}
 		</p>
-
-		{#if form?.allgemein}
-			<Meldung typ="fehler" text={form.allgemein} />
-		{/if}
 
 		<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
 	{/snippet}

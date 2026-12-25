@@ -9,6 +9,10 @@
 	<title>Teamwochen · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref="/trainer/woche" />
+{/if}
+
 <AppHeader
 	titel="Teamwochen"
 	untertitel={data.system}
@@ -17,9 +21,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref="/trainer/woche" />
-	{/if}
 	{#if data.aktuell}
 		<section class="karte karte-akzent aktuell" aria-labelledby="aktuell-titel">
 			<p class="label-klein">Diese Woche · Woche {data.aktuell.nr} von {data.wochen.length}</p>

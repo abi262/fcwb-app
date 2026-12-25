@@ -15,6 +15,10 @@
 	<title>Andere Aktivität eintragen · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader titel="Andere Aktivität" zurueckHref={zurueck} zurueckText="Zur Einheit" />
 
 <main class="inhalt">
@@ -22,10 +26,6 @@
 		Statt «<strong>{data.einheit.titel}</strong>» etwas anderes trainiert? Trag es hier ein. Es
 		zählt für deinen Wochenstand, und dein Trainer sieht, was du gemacht hast.
 	</p>
-
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
 
 	<ErsatzFormular {werte} {fehler} abbrechenHref={zurueck} />
 </main>

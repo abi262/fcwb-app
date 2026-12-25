@@ -81,6 +81,10 @@
 	<title>Training · {einheit.titel} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel={einheit.titel}
 	untertitel="Training mit Timer"
@@ -171,10 +175,6 @@
 	</section>
 
 	<Gesundheitshinweis quelle={einheit.quelle ?? null} />
-
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
 
 	<!-- Works without JavaScript too: the form is always there, the timer only proposes the minutes -->
 	<form

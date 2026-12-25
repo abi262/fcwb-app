@@ -30,6 +30,17 @@
 	</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung.text} schliessenHref="/trainer" />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
+{#if form?.teamzielFehler}
+	<Meldung oben typ="fehler" text={form.teamzielFehler} />
+{/if}
+
 <AppHeader
 	titel={bereich === 'uebersicht' ? 'Trainer-Bereich' : titel}
 	untertitel={bereich === 'uebersicht' ? 'Alles Wichtige für die 2. Mannschaft' : ''}
@@ -78,13 +89,6 @@
 {/snippet}
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung.text} schliessenHref="/trainer" />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
-
 	{#if bereich === 'uebersicht'}
 		<!-- fictional coach, decorative (static/ardor23, no real person) -->
 		<div class="coach">
@@ -274,9 +278,6 @@
 		{/if}
 		<section class="karte" aria-labelledby="teamziel-titel">
 			<h2 id="teamziel-titel">Teamziel</h2>
-			{#if form?.teamzielFehler}
-				<Meldung typ="fehler" text={form.teamzielFehler} />
-			{/if}
 			<form
 				method="POST"
 				action="?/teamziel&bereich=organisation"

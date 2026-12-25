@@ -20,6 +20,13 @@
 	<title>Aufstellung · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Aufstellung"
 	untertitel="Taktiktafel · {t.gegner}, {datumKurz(t.datum)}, {t.zeit} Uhr"
@@ -28,13 +35,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
-
 	<div class="karte wahl-zeile">
 		<form method="GET" class="inline">
 			<label for="spiel-wahl">Spiel</label>

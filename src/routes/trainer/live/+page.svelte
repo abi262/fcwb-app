@@ -33,6 +33,13 @@
 	<title>Live · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Live-Modus"
 	untertitel="{t.gegner} · {datumKurz(t.datum)}, {t.zeit} Uhr"
@@ -41,13 +48,6 @@
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung typ="erfolg" text={data.meldung} schliessenHref={basis(t.terminId)} />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
-
 	<form method="GET" class="karte inline">
 		<label for="spiel-wahl">Spiel</label>
 		<select id="spiel-wahl" name="spiel" value={t.terminId}>
