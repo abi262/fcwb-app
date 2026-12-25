@@ -710,7 +710,10 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 ## Redesign «Laser-Cyan», Phasen 1 und 2 (24./25.12.2026, lokal)
 
 - **Datum und Branch:** `docs/redesign-entwurf` ab `eba3f36`. Nicht gepusht, kein Code in `src/`.
-- **[PL] Eigener Entscheid:** Basis ARDOR XI auf eigenem Branch; sichtbare Statusmeldungen als erste Pflicht.
+- **[PL] Eigener Entscheid:** Basis ARDOR XI auf eigenem Branch; sichtbare Statusmeldungen als erste Pflicht. Am 25.12.2026 zudem
+  Rangliste, Reiter, Bonus, Spielertyp, Rangnamen und Teamziel entschieden ([Entscheide](entwurf/README.md#entscheide)).
+- **[KI] Verworfen durch meine Entscheide:** Reiter «Entdecken» und «Ich», 50-%-Regel, neue Spielertypen, Teamziel als Zahl,
+  «Ersatzspieler» und «Captain» als Rangnamen.
 - **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Ist-Zustand prüfen, statische Entwürfe.
 - **Plugins:**
   - `frontend-design`: Gestaltungsvorgaben für die HTML-Entwürfe.

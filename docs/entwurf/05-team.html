@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex" />
-		<title>Entwurf: Team</title>
+		<title>Entwurf: Team, Rangliste aus</title>
 		<link rel="stylesheet" href="entwurf.css" />
 	</head>
 	<body class="">
@@ -17,42 +17,11 @@
 			</header>
 			<main>
 				<section class="feld" aria-labelledby="z">
-					<p class="klein leise">Teamziel dieser Woche</p>
-					<h2 id="z">Gemeinsam 30 Einheiten</h2>
-					<div class="stand" style="margin-top: 12px">
-						<div>
-							<strong>21 von 30 geschafft</strong><span class="klein leise">noch 4 Tage</span>
-						</div>
-						<div class="balken"><i style="width: 70%"></i></div>
-					</div>
-					<p class="klein leise" style="margin: 10px 0 0">
-						Jede geschaffte Einheit zählt gleich viel. Wer pausiert, senkt das Ziel. Beispielwerte.
-					</p>
+					<p class="klein leise">Teamziel von Aaron</p>
+					<h2 id="z">Gemeinsam fit in die Rückrunde starten</h2>
 				</section>
 				<h2>Rangliste der Woche</h2>
-				<div class="offen-entscheid">
-					<strong>Offen (Kano K7):</strong> Darstellung und Messgrösse sind noch nicht entschieden.
-					Namen und Werte sind erfunden.
-				</div>
-				<p class="klein leise">Beginnt jeden Montag neu. Gezählt werden XP aus Plan und Bonus.</p>
-				<ol class="liste">
-					<li class="rang">
-						<span class="zahl">1</span><span>Beispiel A</span><span class="xp">60 XP</span>
-					</li>
-					<li class="rang">
-						<span class="zahl">2</span><span>Beispiel B</span><span class="xp">55 XP</span>
-					</li>
-					<li class="rang">
-						<span class="zahl">3</span><span>Beispiel C</span><span class="xp">45 XP</span>
-					</li>
-					<li class="rang ich">
-						<span class="zahl">6</span><span>Du</span><span class="xp">25 XP</span>
-					</li>
-				</ol>
-				<p class="klein leise" style="margin-top: 8px">
-					Du siehst die ersten drei und deinen Platz. Einen letzten Platz zeigt die App nicht. Wer
-					Pause hat, fehlt in der Liste ohne Hinweis.
-				</p>
+				<p>Gezählt werden geschaffte Einheiten aus dem Wochenplan. Jeden Montag beginnt sie neu.</p>
 				<div class="zeile">
 					<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
 						<path
@@ -61,17 +30,33 @@
 					><span id="opt"
 						><strong>In der Rangliste mitmachen</strong
 						><span class="leise klein"
-							>Aus: Niemand sieht deinen Platz. XP und Teamziel bleiben gleich.</span
+							>Aus. Niemand sieht dich in der Liste. Dir fehlt dadurch nichts.</span
 						></span
 					><span
-						class="schalter"
+						class="schalter aus"
 						role="switch"
-						aria-checked="true"
+						aria-checked="false"
 						aria-labelledby="opt"
 						tabindex="0"
 						><i></i
 					></span>
 				</div>
+				<ol class="liste">
+					<li class="rang">
+						<span class="zahl">1</span><span>Beispiel A</span><span class="xp">3 Einheiten</span>
+					</li>
+					<li class="rang">
+						<span class="zahl">1</span><span>Beispiel B</span><span class="xp">3 Einheiten</span>
+					</li>
+					<li class="rang">
+						<span class="zahl">3</span><span>Beispiel C</span><span class="xp">2 Einheiten</span>
+					</li>
+				</ol>
+				<p class="klein leise" style="margin-top: 8px">
+					Du siehst die ersten drei. Bei gleich vielen Einheiten gilt der gleiche Platz. Weitere
+					Plätze zeigt die App nicht. Wer Pause hat, fehlt ohne Hinweis. Namen und Werte hier sind
+					erfunden.
+				</p>
 				<h2>Nächstes Spiel</h2>
 				<p>
 					<strong>Sonntag, 21. Februar, 16.30 Uhr</strong><br />Trainingsspiel gegen FC Amriswil 3b
@@ -82,7 +67,7 @@
 							><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
 								<path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16M12 9l3 2-1 4h-4l-1-4z" /></svg
 							><span
-								><strong>Spieltag, Kader und Statistik</strong
+								><strong>Spieltag, Kader, Statistik und Trophäen</strong
 								><span class="leise klein">wie bisher in ARDOR XI</span></span
 							><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg
 						></a>
@@ -92,15 +77,15 @@
 		</div>
 
 		<nav class="reiter" aria-label="Hauptnavigation">
-			<a href="01-woche.html"
+			<a href="01-heute.html"
 				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4" /></svg
-				>Woche</a
+					<path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z" /></svg
+				>Heute</a
 			>
-			<a href="04-entdecken.html"
+			<a href="04-training.html"
 				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M15 9l-2 4-4 2 2-4z" /></svg
-				>Entdecken</a
+					<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" /></svg
+				>Training</a
 			>
 			<a href="05-team.html" aria-current="page"
 				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
@@ -109,10 +94,10 @@
 					/></svg
 				>Team</a
 			>
-			<a href="06-ich.html"
+			<a href="06-profil.html"
 				><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M4 21c0-5 3-7 8-7s8 2 8 7" /></svg
-				>Ich</a
+				>Profil</a
 			>
 		</nav>
 		<div class="badge-platz" aria-hidden="true"><span>Netlify-Badge (Platzhalter)</span></div>

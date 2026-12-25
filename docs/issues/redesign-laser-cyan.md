@@ -22,33 +22,33 @@ Vorher/Nachher-Screenshots, keine neue Abhängigkeit.
 - Farbrollen in `src/app.css` gemäss Kontrasttabelle, keine festen Farben in Komponenten.
 - `tests/e2e/design.spec.js` (axe) grün auf jeder Seite.
 
-### P4 · Woche zeigt die echte Aktivität als Titel (E1 #20)
+### P4 · Heute zeigt die echte Aktivität als Titel (E1 #20)
 
 - «Privates Turnier, 35 Min.» als Titel, «statt …» darunter, Status mit Icon und Text.
 
 ## Kür
 
-### K1 · Rangliste der Woche (Kano K7, Entscheid zur Messgrösse offen)
+### K1 · Rangliste der Woche (Kano K7)
 
-- Teamziel steht darüber, Neustart am Montag, kein letzter Platz, Teilnahme abschaltbar, Pause ohne Nachteil.
+- Zählt geschaffte Einheiten, nicht XP. Teilnahme standardmässig aus. Gleiche Anzahl, gleicher Platz.
+- Teamziel (Satz des Trainers) steht darüber, Neustart am Montag, Pause ohne Nachteil.
 - Der Server sendet nur Daten von Spielern, die mitmachen.
+- Vorher klären: Zählen freiwillige Einheiten mit?
 
-### K2 · Reiter Woche, Entdecken, Team, Ich (Kano K9, offen)
+### K2 · Layout und Stil der Reiter Heute, Training, Team, Profil
 
-- Alte Adressen funktionieren weiter. Kein Funktionsverlust.
+- Namen, Adressen und Funktionen bleiben. Bonusregel unverändert.
 
-### K3 · Entdecken mit Bonus-Training (Kano K8, Regel offen)
+### K3 · Spielerkarte mit Radar und neuen Levelnamen
 
-- 50 % XP und höchstens zwei pro Woche, serverseitig geprüft, ohne rückwirkende Änderung.
+- Junior, Talent, Stammspieler, Leistungsträger, Teamstütze, Vereinslegende. XP-Schwellen unverändert.
+- Nur die bestehenden Spielertypen. Werte stehen auch als Text da.
+- Vorher klären: «Vereinslegende» heisst auch eine Trikot-Sonderedition.
 
-### K4 · Spielerkarte mit Radar und Fussball-Rängen (Typensystem offen)
+### K4 · Saisonreise als Weg
 
-- XP-Schwellen unverändert. Werte stehen auch als Text da.
-
-### K5 · Rückrunden-Weg
-
-- Zwölf Etappen aus der bestehenden Saisonreise, Ziel Rückrundenstart, Pause-Woche ohne Lücke.
+- Zwölf bestehende Etappen, Ziel Rückrundenstart, Pause-Woche ohne Lücke.
 
 ## Reihenfolge
 
-P1, P2, P4, P3, danach K1. K2 bis K5 erst nach den offenen Entscheiden.
+P1, P2, P4, P3, danach K1 bis K4. Start erst nach meiner Freigabe der vier Pflicht-Pakete.

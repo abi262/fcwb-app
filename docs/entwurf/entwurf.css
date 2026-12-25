@@ -616,3 +616,7 @@ svg.i {
 		}
 	}
 }
+.schalter.aus i {
+	margin-left: 0;
+	background: var(--leise);
+}
