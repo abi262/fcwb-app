@@ -8,6 +8,7 @@
 	// the exercise library to Training, the schedule to Team.
 	import { page } from '$app/state';
 	import { ICON_PFADE } from '#lib/components/icons.js';
+	import { navHoeheMelden } from '#lib/navHoehe.js';
 
 	const beginntMit = (p, liste) => liste.some((s) => p === s || p.startsWith(`${s}/`));
 
@@ -37,7 +38,7 @@
 	let pfad = $derived(page.url.pathname);
 </script>
 
-<nav class="hauptnavigation" aria-label="Hauptnavigation">
+<nav class="hauptnavigation" aria-label="Hauptnavigation" {@attach navHoeheMelden}>
 	<ul>
 		{#each PUNKTE as punkt (punkt.href)}
 			<li>

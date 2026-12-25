@@ -292,7 +292,11 @@
 					maxlength="120"
 					value={form?.teamziel ?? d.teamziel.text}
 					aria-invalid={form?.teamzielFehler ? 'true' : undefined}
+					aria-describedby={form?.teamzielFehler ? 'teamziel-fehler' : undefined}
 				/>
+				{#if form?.teamzielFehler}
+					<p class="fehler" id="teamziel-fehler">{form.teamzielFehler}</p>
+				{/if}
 				{#if d.teamziel.von}
 					<p class="leise ohne-abstand">
 						Zuletzt geändert von {d.teamziel.von === 'co' ? 'Co-Trainer' : 'Trainer'}
@@ -337,6 +341,11 @@
 </main>
 
 <style>
+	.fehler {
+		margin: 0;
+		color: var(--rot);
+		font-size: var(--schrift-klein);
+	}
 	.coach {
 		position: relative;
 		display: flex;

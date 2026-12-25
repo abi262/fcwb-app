@@ -14,40 +14,67 @@
 		linkHref = null, // optional follow-up link, e.g. "Feedback geben"
 		linkText = ''
 	} = $props();
+
+	// An error has no address to close it: the button only hides it, so the entered values stay
+	let geschlossen = $state(false);
+	const mitKnopf = $derived(oben && typ === 'fehler' && !schliessenHref);
 </script>
 
-<!-- Longer messages (follow-up link): buttons below the text, so it stays readable -->
-<div
-	class="meldung meldung-{typ}"
-	class:oben
-	class:gestapelt={linkHref}
-	role={typ === 'fehler' ? 'alert' : 'status'}
->
-	<div class="inhalt-meldung">
-		<p class="text">
-			{#if typ === 'fehler'}
-				<span aria-hidden="true">⚠️</span>
-			{:else if typ === 'erfolg'}
-				<span aria-hidden="true">✓</span>
+{#if !geschlossen}
+	<!-- Longer messages (follow-up link): buttons below the text, so it stays readable -->
+	<div
+		class="meldung meldung-{typ}"
+		class:oben
+		class:gestapelt={linkHref}
+		role={typ === 'fehler' ? 'alert' : 'status'}
+	>
+		<div class="inhalt-meldung">
+			<p class="text">
+				{#if typ === 'fehler'}
+					<span aria-hidden="true">⚠️</span>
+				{:else if typ === 'erfolg'}
+					<span aria-hidden="true">✓</span>
+				{/if}
+				{text}
+			</p>
+			{#if linkHref}
+				<a class="folgelink" href={linkHref}>{linkText}</a>
 			{/if}
-			{text}
-		</p>
-		{#if linkHref}
-			<a class="folgelink" href={linkHref}>{linkText}</a>
-		{/if}
+		</div>
+		<div class="aktionen-zeile">
+			{#if rueckgaengigId}
+				<form
+					method="POST"
+					action={rueckgaengigAction}
+					{@attach sperreBeimSenden('Bitte warten …')}
+				>
+					<input type="hidden" name="id" value={rueckgaengigId} />
+					<button type="submit" class="link-button">Rückgängig</button>
+				</form>
+			{/if}
+			{#if schliessenHref}
+				<!-- the message is also visible further down the page: closing must not jump to the top -->
+				<a
+					class="schliessen"
+					href={schliessenHref}
+					data-sveltekit-reset="false"
+					aria-label="Meldung schliessen"
+				>
+					✕
+				</a>
+			{:else if mitKnopf}
+				<button
+					type="button"
+					class="schliessen"
+					aria-label="Meldung schliessen"
+					onclick={() => (geschlossen = true)}
+				>
+					✕
+				</button>
+			{/if}
+		</div>
 	</div>
-	<div class="aktionen-zeile">
-		{#if rueckgaengigId}
-			<form method="POST" action={rueckgaengigAction} {@attach sperreBeimSenden('Bitte warten …')}>
-				<input type="hidden" name="id" value={rueckgaengigId} />
-				<button type="submit" class="link-button">Rückgängig</button>
-			</form>
-		{/if}
-		{#if schliessenHref}
-			<a class="schliessen" href={schliessenHref} aria-label="Meldung schliessen">✕</a>
-		{/if}
-	</div>
-</div>
+{/if}
 
 <style>
 	.meldung {
@@ -154,5 +181,21 @@
 		min-height: 44px;
 		color: var(--text-leise);
 		text-decoration: none;
+	}
+	button.schliessen {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+	}
+	/* without JavaScript the button cannot work: hide it and let the error scroll away */
+	@media (scripting: none) {
+		button.schliessen {
+			display: none;
+		}
+		.oben.meldung-fehler {
+			position: static;
+		}
 	}
 </style>
