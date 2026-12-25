@@ -22,7 +22,7 @@ test('trainer releases week 5, a separate player session sees it only afterwards
 	).toBeVisible();
 
 	// trainer: overview → week 5 → edit with a validation error → save the draft
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await page.getByRole('link', { name: 'Teamwochen planen und freigeben' }).click();
 	await page.getByRole('link', { name: /Woche 5/ }).click();
 	await expect(page.getByRole('textbox', { name: /Schwerpunkt/ })).toHaveValue(

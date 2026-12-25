@@ -1,6 +1,6 @@
 // Extension 4.1.2: player selection without a password and the profile on the first start
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, wochenstand } from './fixtures.js';
+import { test, expect, wochenstand, gemeinsameSpieler } from './fixtures.js';
 
 async function keineAxeFehler(page) {
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -14,7 +14,8 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await context.clearCookies();
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
-	await expect(page.getByRole('heading', { level: 1, name: 'Wer bist du?' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /Dein Aufstieg/ })).toBeVisible();
+	await gemeinsameSpieler(page);
 	// Finding R1-2: both pages say what comes next
 	await expect(
 		page.getByText('Beim ersten Mal stellst du danach in 4 kurzen Fragen')
@@ -50,14 +51,19 @@ test('Ohne Auswahl: «Wer bist du?», dann Profil, dann die eigene Woche', async
 	await expect(wochenstand(page)).toHaveText('Diese Woche ist noch nichts geplant.');
 	await expect(wochenstand(page)).not.toContainText('0 von 0');
 
-	// The trainer sees the new profile
+	// The trainer sees the new profile (ARDOR XI: all cookies were cleared above, so sign in with the code)
 	await page.goto('/trainer');
+	await page.getByLabel('Trainer-Code').fill(process.env.TRAINER_CODE);
+	await page.getByRole('button', { name: 'Anmelden' }).click();
+	await expect(page).toHaveURL(/\/trainer$/);
+	await page.getByRole('link', { name: 'Mannschaft', exact: true }).click();
 	await expect(page.getByRole('link', { name: /Stürmer Test/ })).toContainText('Sturm');
 });
 
 test('Spieler wechseln zeigt die Einheiten des anderen Spielers', async ({ page, startseite }) => {
 	await startseite();
 	await page.getByRole('link', { name: 'Nicht Testspieler? Spieler wechseln' }).click();
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Torwart Test' }).click();
 
@@ -76,6 +82,7 @@ test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
 	const ohneQuery = (url) => new URL(url).search === '';
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 
 	const auswahl = page.waitForRequest((r) => r.method() === 'POST');
@@ -98,9 +105,11 @@ test('Nach Auswahl und Profil bleibt keine Aktion in der Adresse (G1)', async ({
 test('Auswahl und Profil ohne Barrierefreiheits-Fehler', async ({ page, context }) => {
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await keineAxeFehler(page);
 	await page.goto('/profil'); // no player selected: back to the selection
 	await expect(page).toHaveURL(/\/wer-bist-du$/);
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Stürmer Test' }).click();
 	await expect(page).toHaveURL(/\/profil$/);
@@ -114,6 +123,7 @@ test('Einrichten ohne seitliches Scrollen, auch auf kleinen Handys', async ({ pa
 		await context.clearCookies();
 		await page.setViewportSize({ width: breite, height: 664 });
 		await page.goto('/wer-bist-du');
+		await gemeinsameSpieler(page);
 		const seitenbreite = () => page.evaluate(() => document.documentElement.scrollWidth);
 		expect(await seitenbreite()).toBe(breite);
 		await page.waitForLoadState('networkidle');
@@ -121,4 +131,35 @@ test('Einrichten ohne seitliches Scrollen, auch auf kleinen Handys', async ({ pa
 		await expect(page).toHaveURL(/\/profil$/);
 		expect(await seitenbreite()).toBe(breite);
 	}
+});
+
+// Paket 19: with an existing profile the long questionnaire is folded behind «Trainingsprofil bearbeiten»
+test('Bestehendes Profil: Fragebogen eingeklappt, per Tastatur, Direktlink und bei Fehlern offen', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('/profil');
+	await page.waitForLoadState('networkidle');
+	const zusammenfassung = page.getByText('Trainingsprofil bearbeiten', { exact: true });
+	await expect(zusammenfassung).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeHidden();
+
+	// keyboard: focus the summary and open it with Enter
+	await page.locator('#trainingsprofil > summary').focus();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeVisible();
+
+	// a server error keeps the questionnaire open and focuses the first wrong group
+	for (const ort of ['Gym (Abo)', 'Zuhause', 'Draussen']) {
+		const box = page.getByRole('checkbox', { name: ort });
+		if (await box.isChecked()) await box.uncheck();
+	}
+	await page.getByRole('button', { name: 'Profil speichern' }).click();
+	await expect(page.getByText('Bitte wähle mindestens einen Ort')).toBeVisible();
+	await expect(page.locator('#trainingsprofil')).toHaveAttribute('open', '');
+	await keineAxeFehler(page);
+
+	// direct link opens it as well
+	await page.goto('/profil?bearbeiten=1#trainingsprofil');
+	await expect(page.getByRole('button', { name: 'Profil speichern' })).toBeVisible();
 });

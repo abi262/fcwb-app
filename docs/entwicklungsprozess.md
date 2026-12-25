@@ -1,0 +1,161 @@
+# Entwicklungsprozess: vom Trainingstagebuch zu ARDOR XI
+
+Stand 21.12.2026, Branch `feat/ardor-xi-13-15` (lokal, nicht gepusht). Grundlage: das Entscheidungsprotokoll der
+Projektleitung (`Prototyping/FCWB-Projektdokumentation/00-Entscheidungsprotokoll.md`, ausserhalb des Repos), README
+Kapitel 1–4 und die Commits. Wo eine Angabe fehlt, steht «offen».
+
+**Kennzeichnung jeder Aussage** (strikt getrennt):
+
+| Kürzel     | Bedeutung                                                                   |
+| ---------- | --------------------------------------------------------------------------- |
+| **[PL]**   | Entscheid der Projektleitung                                                |
+| **[TR]**   | Entscheid oder Rückmeldung des Trainers (über die Projektleitung berichtet) |
+| **[KI]**   | Vorschlag einer KI (Claude, Codex), nicht bestätigt                         |
+| **[TEST]** | Technischer Test (automatisiert oder Browserprüfung), kein Nutzertest       |
+| **[UX]**   | Tatsächliches Ergebnis eines Usability-Tests                                |
+| **[HYP]**  | Offene Hypothese, noch nicht geprüft                                        |
+
+## 1. Die Stationen
+
+| #   | Station                                | Was entstand                                                                                                                     | Gewählt                                                                                                                           | Verworfen oder zurückgestellt                                                                                             | Quelle                                                                 |
+| --- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1   | **Trainingstagebuch**                  | Ausgangsidee: festhalten, was man zwischen den Teamtrainings macht.                                                              | Daraus wurde die Wochenübersicht mit Status pro Einheit (Workflow A/B).                                                           | Ein freies Tagebuch ohne Plan: Die Befragungen (Übung 9) zeigten, dass Spieler nicht wissen, _was_ sie trainieren sollen. | [PL] Auftrag 21.12.2026; README Kap. 1                                 |
+| 2   | **Life-Reset-Inspiration**             | Tagesmissionen, Fortschritt und Level aus einer Lifestyle-App (Screenshot der Projektleitung) auf eine Fussballwoche übertragen. | Ruhe bleibt möglich, ein verpasster Tag erzwingt kein Nachholtraining.                                                            | Streaks mit Strafe, Druck zum Nachholen.                                                                                  | [PL] Entscheidungsprotokoll «Inspiration»                              |
+| 3   | **Trainingsübersicht**                 | Wochenübersicht, Detailseite, Trainer-Erfassung, Trainingspläne, XP und Level, Saisonpunkte (Pakete 01–08.5).                    | «Ausgelassen» gibt 0 Punkte ohne Abzug und ohne Lob.                                                                              | Belohnung fürs Auslassen, Abzug fürs Auslassen.                                                                           | [TR] 20.12.2026; README 4.1.1–4.1.14                                   |
+| 4   | **ARDOR-XI-Konzept**                   | Arbeitstitel, blaues Stadionlicht, Kristalle, vier Bereiche Heute, Training, Team, Profil (Pakete 09–12).                        | Vier Bereiche, Trainer-Code, OVR als markierte Simulation, Bilder nur lokal.                                                      | Fünf Reiter; offener Trainer-Bereich; Fitness-Ranglisten. Ob vier Reiter besser funktionieren: offen.                     | [PL] 21.12.2026; README 4.1.15                                         |
+| 5   | **Personalisierte Anime-Figuren**      | Porträts und Ganzkörperbilder der Projektleitung und des Captains als Stimmungsreferenz (lokal).                                 | Öffentlich nur gezeichnete SVG-Figuren; personalisierte Bilder bleiben lokal und sind git-ignoriert und aus jedem Build entfernt. | Originalfotos, HTML mit eingebetteten Bildern im Repo, Foto-zu-Anime im Prototyp.                                         | [PL] Auftrag 21.12.2026                                                |
+| 6   | **Persönlichkeitstest «Das Erwachen»** | 12 Fragen, 10 Typen, Haupt- und Nebentyp, Figur, Pakt, Enthüllung (Paket 14).                                                    | Ausgleich auf je 4 Gelegenheiten, Gleichstand mit eigener Wahl; der alte 4er-Typ heisst jetzt «Trainingsstil».                    | Auswertung nach Listenposition (bevorzugte Aether/Agni); Fingerabdruck oder Unterschrift beim Pakt.                       | [PL] Entscheide W2, W3; [KI] Auswertungsregel                          |
+| 7   | **Gamification und Kabine**            | Acht Trikotstufen E–SSS, Auren, Sammlung, Freischaltung (Paket 15).                                                              | Trikotwahl und Rang getrennt; Teammeldung nur freiwillig; Sondereditionen nur als Vorschau, bis der Trainer vergibt.              | Währung, Überraschungskristalle, Shop, Torwartserie, simulierte Erfolge.                                                  | [PL] Entscheidungsprotokoll «15 · Kabine»                              |
+| 8   | **Ganzkörper-Illustration**            | Acht fiktive Anime-Ganzkörperfiguren im Basistrikot für Profil › Ganzkörper und Enthüllung (Paket 18).                           | Illustration nur dort; echte Ausrüstung als Vektorfigur mit Text daneben; Torhüter behalten die Vektorfigur.                      | Vektorfigur überall ersetzen; Figur im kleinen Wochenkopf; weitere Bilderzeugung.                                         | [PL] Auftrag 21.12.2026; [designentscheide-18](designentscheide-18.md) |
+
+## 2. Entscheide dieser Runde (Pakete 13–15)
+
+| Datum      | Thema                                                     | Alternativen                                          | Entscheid                                                                                      | Kennz.                       |
+| ---------- | --------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------- |
+| 21.12.2026 | OVR: Paket 09 (Aktivität) oder Paket 13 (sechs Attribute) | 09 bleibt · 13 ersetzt · beide gleichwertig           | Paket 09 bleibt angezeigter Wert; Paket 13 als «Entwicklungsprofil (Simulation)» und Vergleich | [PL]                         |
+| 21.12.2026 | Verzerrte Testauswertung                                  | Entwurf lassen · ausgleichen · nur Gleichstand ändern | Ausgleichen (je Typ 4 Gelegenheiten) und Gleichstand: Szenarien → Skalenstärke → eigene Wahl   | [PL] auf [KI]-Vorschlag      |
+| 21.12.2026 | Alter Spielertyp (Paket 06)                               | ersetzen · umbenennen                                 | Umbenennen in «Trainingsstil», Daten bleiben                                                   | [PL]                         |
+| 21.12.2026 | Trikotnamen                                               | Manifest 04/06 · Paket 15                             | Paket-15-Namen, Grenzen und Rang-IDs unverändert                                               | [PL] Auftrag                 |
+| 21.12.2026 | Gewichte TW, IV, ST                                       | leer lassen · gleich verteilen · Vorschlag            | Vorschlag, sichtbar markiert                                                                   | [KI], Bestätigung [TR] offen |
+| 21.12.2026 | Attributquellen                                           | Fitnesscheck · Trainerfeedback · Trainingsaktivität   | Nur Trainingsaktivität (Kategorie → Attribut, +1 je Woche, max. +12)                           | [KI], Bestätigung [TR] offen |
+| 21.12.2026 | Sondereditionen                                           | simulieren · Vorschau · Trainer vergibt               | Vorschau mit Bedingung; nur Captain über die vorbereitete Trainer-Schnittstelle                | [KI] auf Auftrag [PL]        |
+
+## 3. Was belegt ist und was nicht
+
+- **[TEST]** Alle automatisierten Tests und Browserprüfungen: siehe [Testbericht 13–15](testbericht-ardor-xi-13-15.md).
+- **[UX]** Zu den Paketen 13–15 gibt es **noch kein Usability-Ergebnis**. Das Aufgabenblatt für den nächsten Test:
+  [aufgabenblatt-ardor-xi-13-15.md](aufgabenblatt-ardor-xi-13-15.md).
+- **[HYP]** Ein Charakter mit Aura und Pakt motiviert zu regelmässigem Training, ohne Druck aufzubauen.
+- **[HYP]** 3–5 Minuten reichen für das Erwachen; die Auswertung wird verstanden und nicht als Diagnose gelesen.
+- **[HYP]** Getrennte Werte (XP, Saisonpunkte, OVR, Trophäen) verwirren nicht.
+- **[HYP]** Die freiwillige Teammeldung eines Aufstiegs wird geschätzt und nicht als Vergleich erlebt.
+
+## 3a. Paket 16: Trainerbereich und Codex-Review (21.12.2026, Branch `feat/ardor-xi-16-quality`)
+
+- **Ausgangsprobleme [PL]:** Aus der eigenen Erfahrung als Co-Trainer: wiederholtes Nachfragen nach Zusagen,
+  unterbesetzte Helfereinsätze im Chat, Zusagen, die untergehen, kurzfristige Ausfälle und häufig wechselnde
+  Positionen. Das ist eine Erfahrung, keine geprüfte Ursache und keine Bewertung bestehender Vereinslösungen.
+- **[HYP]** Klare Aufgaben, Ersatzvorschläge auf der Stammposition und eine verbindlich freigegebene Woche erleichtern
+  die Organisation. Prüfung: [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md).
+- **Berechtigungen früher und neu:**
+
+  | Stand             | Trainer-Bereich                                  | Trainerstimme          | Freigaben               |
+  | ----------------- | ------------------------------------------------ | ---------------------- | ----------------------- |
+  | bis Paket 08      | offen, ohne Login                                | –                      | ohne Angabe, wer        |
+  | Pakete 10–15      | ein Trainer-Code, signiertes Cookie              | eine Stimme `trainer`  | ohne Angabe, wer        |
+  | Paket 16 **[PL]** | zwei Codes (Trainer, Co-Trainer), gleiche Rechte | eine gemeinsame Stimme | mit `von` und Versionen |
+
+- **Entscheide dieser Runde:**
+
+  | Thema              | Alternativen                                      | Entscheid                                                     | Kennz. |
+  | ------------------ | ------------------------------------------------- | ------------------------------------------------------------- | ------ |
+  | Rollen             | ein Code · zwei Codes · persönliche Konten        | zwei Codes mit gleichen Rechten                               | [PL]   |
+  | Umfang             | alles · P0 + P1 · P0 + P1 + Teile P2              | P0 und P1 vollständig, P2 nur bei stabilem Kern               | [PL]   |
+  | Wappen             | öffentlich lassen · lokal und neutrales Abzeichen | lokal bis zur schriftlichen Freigabe; neutrales SVG-Abzeichen | [PL]   |
+  | Trikotbilder       | öffentlich lassen · lokal und SVG-Figur           | lokal, Rechte ungeklärt                                       | [PL]   |
+  | Testdatenbank      | Ausnahme für `npm run seed` · keine Ausnahme      | auch `npm run seed` nur auf die lokale `fcwbDB_test`          | [PL]   |
+  | Erinnerungen       | Versand · vorbereiten und markieren               | nur vorbereiten und markieren, kein Versand                   | [PL]   |
+  | Ort des Dashboards | `/trainer/kader` neu · oben auf `/trainer`        | oben auf `/trainer`, Adressen unverändert                     | [KI]   |
+
+- **Verworfen oder zurückgestellt:** Demo-Rollenumschalter des Prototyps (ersetzt durch Code-Anmeldung), simulierte
+  Antworten (ersetzt durch echte Formulare), Druckfenster und Exporte (offen), automatische Benachrichtigungen,
+  Vereinsleitung und weitere Teams (P3).
+- **Grenzen:** Wer einen Code kennt, gilt als diese Rolle. Die Spielerwahl ist frei (keine persönlichen Konten).
+  Spielminuten und Trainingshinweise nur mit ausreichend bestätigten Daten.
+- **Abgrenzung zur Vereinslösung:** Die App ersetzt keine Vereinssoftware; sie bündelt nur die Abläufe dieses Teams.
+- **[TEST]** Ergebnisse: [Testbericht Paket 16](testbericht-ardor-xi-16.md). **[UX]** Noch kein Trainertest.
+- Codex-Review des Stands `cdc3500`: acht Befunde (P1–P8), alle umgesetzt (Testbericht, Abschnitt 1). Die Codex-Note
+  86/100 ist eine **subjektive technische KI-Einschätzung**, keine Bewertung durch Menschen.
+
+## 3b. Paket 19: Endkontrolle (21.12.2026, lokal, nicht gepusht)
+
+Grundlage ist das Entscheidregister der Projektleitung (`Prototyping/FCWB-Paket-19-Endkontrolle/07-Entscheide.md`,
+ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen abzugleichen.
+
+- **Informationssuche (getrennt nach Herkunft):**
+  - **[PL]** Erfahrung als Co-Trainer: häufiges Nachfragen in SpielerPlus und im Chat, zu wenige Helfer, wechselnde
+    Positionen. Konsequenz: Aufgebot, Rückmeldungen, freie Plätze und Wochenziel sichtbar machen. Grenze: Wirkung mit
+    dem Trainer noch nicht geprüft.
+  - **[PL]** Inspiration: Life Reset für Fortschritt (Station 2), Sport-Anime als Stilreferenz, ARDOR XI mit Kristall,
+    Flamme, geometrischen Linien, Nachtblau und Eisblau. Belegt durch App-Store-Screenshot und Entwürfe; **keine
+    Marktanalyse**.
+  - **[PL]** Eigenes Feedback ab Paket 08.5: Gelb unpassend, Dreieck wie Videostart, «Heute» soll direkt zur nächsten
+    Aktion führen, Navigation mobil unten. Kein Spielerzitat.
+  - **[TR]** laut Projektbericht: Start 18.01.2027, 4-3-3, positionsbezogene Fitness, Schwächen, Regeneration,
+    Auslassen neutral ohne Statuspunkte. Gesprächsnotizen sind noch zu prüfen.
+  - **[UX]** Frühere Runde: T2 übersah den Einstieg zur Ersatzaktivität (zu Hause, ohne Live-Beobachtung). T1 und E1
+    sind dieselbe Person in zwei Rollen. Erneuter Erfolg offen.
+- **Gestaltungsalternativen:**
+
+  | Thema                | Alternativen                                                             | Gewählt                                                                                                  | Kennz.                                       |
+  | -------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+  | Profilfragebogen     | immer offen · eigene Seite · eingeklappt                                 | eingeklappt hinter «Trainingsprofil bearbeiten», offen beim ersten Start, bei Fehlern und per Direktlink | [KI]-Vorschlag, im Plan von [PL] freigegeben |
+  | Trainer-Dashboard    | Aufgaben nach Dringlichkeit neu ordnen · Hauptaktion auf die Terminkarte | Hauptaktion auf die Terminkarte wie im Prototyp `Trainer.html`; Aufgabenliste bleibt                     | [KI]                                         |
+  | Persönliches Porträt | in der App bei Profilzuordnung · separate Privatvorschau                 | separate Privatvorschau, weil die Spielerwahl frei ist und keine eindeutige private Zuordnung besteht    | [PL]                                         |
+
+- **Umsetzung:** [profil/+page.svelte](../src/routes/profil/+page.svelte) (`<details>` mit Tastaturbedienung),
+  [trainer/+page.svelte](../src/routes/trainer/+page.svelte) (Terminkarte, Untertitel des Bereichs statt Spielername).
+  Ausserdem README Kap. 4.1.8–4.1.18 exakt nach dem Schema der Vorlage und eine Befundübersicht in Kap. 3.5.
+- **[TEST] Wirkung, soweit belegt:** E2E-Tests für eingeklappt, Tastatur, Fehlerfall und Direktlink
+  ([profil.spec.js](../tests/e2e/profil.spec.js)); axe und 360 px für alle Seiten
+  ([design.spec.js](../tests/e2e/design.spec.js)); Screenshots aller Hauptreiter in
+  [screenshots/ardor-xi-19](screenshots/ardor-xi-19). Ergebnisse: [Testbericht Paket 19](testbericht-ardor-xi-19.md).
+- **[UX]** Zu Paket 19 gibt es **kein Ergebnis mit Menschen**. Beide Änderungen sind keine bestätigten
+  Nutzeranforderungen.
+- **Ausblick [PL]:** Die eigene Figur bleibt vorerst in der separaten Privatvorschau ausserhalb der App. Erst mit
+  persönlichen Zugängen (Login pro Spieler) liesse sich ein Porträt eindeutig einer Person zuordnen und freiwillig in
+  der App anzeigen, weiterhin ohne Upload, Export und Teamansicht.
+
+## 3c. Paket 21: Feinschliff vor der Nutzerevaluation (22.12.2026, lokal, nicht gepusht)
+
+- **[PL] Auslöser:** Sechs Eigenbeobachtungen beim Durchklicken und die Erkenntnis, dass sich Testpersonen mit
+  gemeinsamen Beispielspielern gegenseitig beeinflussen.
+- **[PL] Entscheid:** Eigene Demo zuerst, danach Trainerbereich, Positionen, Quiz, Figuren und Einführung.
+- **Umsetzung und Nachweis:** Tabelle «Vom Befund zum Nachweis» in den [Designentscheiden 21](designentscheide-21.md),
+  Ergebnisse im [Prüfbericht](testbericht-ardor-xi-21.md).
+- **[UX]** Noch kein Ergebnis mit Menschen. Die Nutzertests folgen am 23. und 24.12.2026.
+
+## 3d. Paket 22: Rückmeldungen und Einstieg (22.12.2026, lokal, nicht gepusht)
+
+- **[UX] Auslöser:** Fünf schriftliche Rückmeldungen. Mehrfach genannt: zu viele Fragen (T4, T7) und unklare Wege
+  (T3, T7). «Heute» wurde als übersichtlich gelobt (T4).
+- **[PL] Gestaltung in vier Schritten:** erster Ansatz (A), andere Figur (B), deutlicher Anime-Stil (C), mehr Ausdruck
+  und Aura (D). Ich gab die Richtung vor, ChatGPT erzeugte die Bilder
+  ([Ablauf](designentscheide-22.md#startbild-vier-varianten-und-auswahl)).
+- **[PL] Entscheid:** Startseite nach Variante D, Kurzfassung mit neun Fragen, ein Übungsmuster in Bildern. «Heute»
+  bleibt, wie es ist.
+- **Umsetzung und Nachweis:** [Designentscheide 22](designentscheide-22.md), [Prüfbericht](testbericht-ardor-xi-22.md).
+- **[UX]** Die Wirkung ist noch nicht mit Menschen geprüft.
+
+## 4. Persönliche Reflexion (für die Projektleitung)
+
+Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
+
+- 🔲 Was hat sich vom Trainingstagebuch bis ARDOR XI für mich am stärksten verändert?
+- 🔲 Welche Entscheidung würde ich heute anders treffen?
+- 🔲 Wo hat die KI geholfen, wo musste ich korrigieren?
+- 🔲 Was nehme ich aus dem nächsten Usability-Test mit?
+- 🔲 Welche Alternative habe ich verworfen und warum? (Frage aus dem Entscheidregister, Paket 19)
+- 🔲 Was hat mich im Test überrascht?
+- 🔲 Welche KI-Ausgabe habe ich wie korrigiert?
+- 🔲 Was würde ich anders machen?

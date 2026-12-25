@@ -282,17 +282,23 @@ Tabelle in 6.1): 🔲
 
 ### 7.3 Kano-Ergebnis
 
-| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie | Folgerung |
-| -------------------- | --- | --- | --- | --- | --- | --- | --------- | --------- |
-| K1 Level-System      |     |     |     |     |     |     |           |           |
-| K2 Pläne n. Position |     |     |     |     |     |     |           |           |
-| K3 Feedback          |     |     |     |     |     |     |           |           |
-| K4 Ersatz-Aktivität  |     |     |     |     |     |     |           |           |
-| K5 Taktik-Tipps      |     |     |     |     |     |     |           |           |
-| K6 Wochenrückblick   |     |     |     |     |     |     |           |           |
-| K7 Rangliste         |     |     |     |     |     |     |           |           |
-| K8 Bonus-Training    |     |     |     |     |     |     |           |           |
-| K9 Reiter unten      |     |     |     |     |     |     |           |           |
+Stand 24.12.2026: Vollständig auswertbar ist nur **T1** (Runde 2, Spieler), also **n = 1**. Von T2 liegen nur die
+funktionalen Antworten vor, die Gegenfragen fehlen; ohne beide Antworten gibt es keine Kategorie (Nachweis
+`usability/auswertung-T2.md` auf dem Branch `docs/t2-auswertung`). Die Zahlen zählen Personen je Kategorie, Einzelwerte
+in [Abschnitt 10.4](#104-durchführung-runde-2). Mit einer Person ist das nur ein Hinweis, keine Mehrheit. Die Folgerung
+bleibt offen, bis weitere Spieler den Fragebogen vollständig ausgefüllt haben. Das Ergebnis des Folgetests ARDOR XI mit fünf Spielern steht in [Abschnitt 12.4](#124-kano).
+
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 1) | Folgerung |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | --------- |
+| K1 Level-System      | 1   | 0   | 0   | 0   | 0   | 0   | A (Begeisterung)  | 🔲        |
+| K2 Pläne n. Position | 0   | 0   | 1   | 0   | 0   | 0   | M (Basis)         | 🔲        |
+| K3 Feedback          | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K4 Ersatz-Aktivität  | 0   | 0   | 1   | 0   | 0   | 0   | M                 | 🔲        |
+| K5 Taktik-Tipps      | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K6 Wochenrückblick   | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K7 Rangliste         | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
+| K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | 🔲        |
 
 Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
 
@@ -606,3 +612,107 @@ zählt nicht in die Erfolgsquoten, den SUS oder den Kano. E1 ist dieselbe Person
   Testpersonen und dem Kano ([offene-fragen.md](offene-fragen.md), Abschnitt G).
 - **Nachweis:** 🔲 _[PDF des Reviews als `docs/usability/rohdaten/experten-review-E1.pdf`, sobald E1 der Veröffentlichung
   zugestimmt hat; sonst bleibt es bei dieser Zusammenfassung]_
+
+## 12. Folgetest ARDOR XI (Dezember 2026)
+
+Fünf Spieler haben ARDOR XI getestet: drei zusammen mit mir (moderiert), zwei allein. Alle füllten danach denselben
+Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene Fragen). In dieser Doku heissen sie
+**F1–F5**; im Formular wählten sie die Codes P1–P5. Diese Codes sind nicht dieselben Personen wie P1 und P2 aus Runde 1.
+
+### 12.1 Stichprobe und Ablauf
+
+| Person | Code im Formular | Testart        | Gerät  | Datum      | Fragebogen ausgefüllt in |
+| ------ | ---------------- | -------------- | ------ | ---------- | ------------------------ |
+| F1     | P1               | allein         | iPhone | 23./24.12. | 5:56 Min.                |
+| F2     | P2               | allein         | iPhone | 23./24.12. | 4:56 Min.                |
+| F3     | P3               | mit Moderation | iPhone | 23./24.12. | 2:56 Min.                |
+| F4     | P4               | mit Moderation | iPhone | 23./24.12. | 1:33 Min.                |
+| F5     | P5               | mit Moderation | iPhone | 23./24.12. | 2:10 Min.                |
+
+- **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand `c41e89c`. Alle fünf Tests
+  fanden am 23. oder 24.12.2026 statt, nach dem Push vom 23.12.2026.
+- **Aufgaben:** K1 nächste Einheit finden und öffnen, K2 ein Turnier statt der Einheit eintragen, K3 diesen Eintrag
+  rückgängig machen, K4 herausfinden, was fürs nächste Trikot fehlt ([Aufgabenblatt](aufgabenblatt-ardor-xi.md)).
+- **Mit Moderation (F3–F5):** Ich habe beobachtet und O/H/A/N notiert. Zeiten und Zitate habe ich nicht notiert. Die
+  drei Hinweise waren laut meinen Angaben nur Ermutigungen, ohne einen Ort in der App zu zeigen; gezählt sind sie
+  trotzdem als H.
+- **Allein (F1, F2):** Die Personen lasen die Aufgaben im Fragebogen und schätzten selbst ein, ob es geklappt hat. Das
+  ist eine **Selbstauskunft**, keine Beobachtung.
+- **Einverständnis:** Frage 1 im Fragebogen (alle fünf «Ja») und per WhatsApp. Einen unterschriebenen Bogen gibt es nicht.
+- **Rohdaten:** Nur die Antworten, ohne Zeitstempel und Kontofelder, Codes als F1–F5:
+  [rohdaten/folgetest-ardor-xi-antworten.csv](usability/rohdaten/folgetest-ardor-xi-antworten.csv). Die
+  Excel-Auswertung bleibt ausserhalb des Repositorys.
+
+### 12.2 Aufgaben
+
+Beobachtet (F3–F5): O = ohne Hilfe · H = mit Hinweis · A = abgebrochen · N = nicht gemacht. Selbstauskunft im
+Fragebogen: ✓ = «ohne Mühe» · (✓) = «mit Mühe» · – = «nicht ausprobiert».
+
+| Aufgabe            | F1 (allein) | F2 (allein) | F3 beob. / selbst | F4 beob. / selbst | F5 beob. / selbst | Erfolg beob. (O+H)  | Ohne Hilfe beob. (O) |
+| ------------------ | ----------- | ----------- | ----------------- | ----------------- | ----------------- | ------------------- | -------------------- |
+| K1 Nächste Einheit | ✓           | ✓           | O / ✓             | O / ✓             | O / ✓             | 3 / 3               | 3 / 3                |
+| K2 Turnier         | ✓           | (✓)         | O / ✓             | O / ✓             | H / ✓             | 3 / 3               | 2 / 3                |
+| K3 Rückgängig      | ✓           | –           | O / ✓             | O / (✓)           | H / ✓             | 3 / 3               | 2 / 3                |
+| K4 Nächstes Trikot | (✓)         | –           | H / ✓             | O / (✓)           | O / ✓             | 3 / 3               | 2 / 3                |
+| **Total**          |             |             |                   |                   |                   | **12 / 12 (100 %)** | **9 / 12 (75 %)**    |
+
+Beobachtung und Selbstauskunft stimmen nicht immer überein: F5 gab überall «ohne Mühe» an, brauchte bei K2 und K3 aber
+einen Hinweis. F4 gab bei K3 und K4 «mit Mühe» an und löste beide ohne Hilfe.
+
+### 12.3 SUS
+
+| Person | Testart        | Rohsumme (0–40) | SUS                          |
+| ------ | -------------- | --------------- | ---------------------------- |
+| F1     | allein         | 27              | 67.5                         |
+| F2     | allein         | 26              | 65.0                         |
+| F3     | mit Moderation | 33              | 82.5                         |
+| F4     | mit Moderation | 30              | 75.0                         |
+| F5     | mit Moderation | 40              | 100.0                        |
+| **Ø**  |                |                 | **78.0** (Spannweite 65–100) |
+
+Mit Moderation Ø 85.8, allein Ø 66.3. Der Mittelwert 78 liegt 10 Punkte über dem Vergleichswert 68 (Sauro 2011);
+nächstliegendes Adjektiv nach Bangor et al. (2009): «Good». Mit fünf Personen ist das nur eine Tendenz.
+**Einschränkung:** F4 und F5 füllten den Bogen sehr schnell aus (1:33 und 2:10 Min. für 41 Fragen). F5 gab bei allen
+zehn Aussagen den Extremwert in Richtung «gut» (SUS 100), F4 abwechselnd 4 und 2. Der hohe Wert der moderierten Gruppe
+stammt vor allem von diesen beiden Bogen.
+
+### 12.4 Kano
+
+Auswertung nach Berger et al. (1993), Personen je Kategorie, n = 5 (alle mit beiden Antworten). Kategorie = häufigste
+Nennung; bei Gleichstand «unentschieden».
+
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 5) | Folgerung            |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | -------------------- |
+| K1 Level-System      | 0   | 3   | 0   | 2   | 0   | 0   | O (Leistung)      | –                    |
+| K2 Pläne n. Position | 1   | 2   | 1   | 1   | 0   | 0   | O                 | –                    |
+| K3 Feedback          | 0   | 2   | 0   | 3   | 0   | 0   | I (indifferent)   | –                    |
+| K4 Andere Aktivität  | 0   | 3   | 2   | 0   | 0   | 0   | O                 | –                    |
+| K5 Taktik-Tipps      | 1   | 2   | 0   | 2   | 0   | 0   | unentschieden O/I | –                    |
+| K6 Wochenrückblick   | 2   | 2   | 0   | 1   | 0   | 0   | unentschieden A/O | –                    |
+| K7 Rangliste         | 3   | 1   | 0   | 1   | 0   | 0   | A (Begeisterung)  | gewählte Erweiterung |
+| K8 Bonus-Training    | 2   | 1   | 0   | 2   | 0   | 0   | unentschieden A/I | –                    |
+| K9 Reiter unten      | 1   | 3   | 1   | 0   | 0   | 0   | O                 | –                    |
+
+- F4 gab bei allen neun Funktionen dasselbe Antwortpaar («würde mich freuen» / «würde mich stören» = O). Ohne F4 wären
+  K1, K2 und K4 unentschieden; das O-Ergebnis ist also wenig stabil.
+- Das Ergebnis von T1 aus Runde 2 (Abschnitt 7.3, n = 1) ist hier nicht eingerechnet, weil es eine ältere Version und
+  einen anderen Ablauf betraf.
+
+Gewählte Erweiterung (Entscheid 24.12.2026): **Rangliste.** Sie ist das einzige klare Begeisterungsmerkmal (3 von 5
+Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
+
+### 12.5 Offene Antworten und Befunde
+
+- Figur, Trikots und Saisonreise: 3 × «motivierend» (F1, F3, F4), 2 × «egal» (F2, F5), 0 × «eher Druck».
+- Unter der Woche öffnen: F2 und F5 «ja»; F5 wünscht sich dafür Benachrichtigungen.
+- Als Erstes ändern: F1 wünscht eine bessere Übersicht über die Funktionen oder eine kurze Erklärung, F5 wusste am
+  Anfang nicht, wo beginnen und wofür die App ist. F2 «weiss nicht», F3 und F4 ohne Antwort.
+
+| Nr.  | Befund                                                    | Betroffene                    | Belegt durch                          | Schwere | Massnahme                                                                | Issue |
+| ---- | --------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------- | ------------------------------------------------------------------------ | ----- |
+| F-B1 | Zweck und Einstieg der App beim ersten Öffnen unklar      | F1, F5                        | offene Antworten                      | gering  | kurze Einführung beim ersten Start: wofür die App ist und wo man beginnt | #     |
+| F-B2 | K4 (nächstes Trikot) am häufigsten mit Mühe oder Hinweis  | F1, F3, F4; F2 nicht versucht | Beobachtung F3, Selbstauskunft F1, F4 | mittel  | keine geplant                                                            | #     |
+| F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | gering  | keine geplant                                                            | #     |
+| F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
+
+Schwere und Massnahmen: mein Entscheid vom 24.12.2026.

@@ -36,7 +36,7 @@ test('Andere Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', as
 	await expect(wochenstand(page)).toContainText('2 von 3');
 	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toContainText('Ersetzt');
 
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await expect(page.getByText('Andere Aktivität: Gym, 60 Min. – «Beine und Rumpf»')).toBeVisible();
 	await expect(wochenstand(page)).toContainText('2 von 3');
 });
@@ -53,7 +53,7 @@ test('Ersetzen lässt sich rückgängig machen', async ({ page, startseite }) =>
 
 	await expect(wochenstand(page)).toContainText('1 von 3');
 	await expect(page.getByRole('link', { name: new RegExp(FREITAG) })).toContainText('Offen');
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await expect(page.getByText('Andere Aktivität:')).toHaveCount(0);
 });
 

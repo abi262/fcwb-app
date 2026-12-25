@@ -445,6 +445,268 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+### 21.12.2026 – ARDOR XI: Heute, Training, Team (Pakete 10–12, README 4.1.15)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine`, Branch
+  `feat/ardor-xi` (lokal, nicht gepusht).
+- **Mein Auftrag:** Die Entwürfe aus Paket 10, 11 und 12 in die App übernehmen, mit Tests und ZHAW-Doku. Zuerst Plan
+  zeigen; kein Push, Merge oder Deployment.
+- **Was die KI gemacht hat:**
+  - Plan mit Bestandsaufnahme, 11 Widersprüchen zwischen Paketen und Entwürfen und Teilpaketen A0–A7 erstellt; nach
+    meiner Freigabe umgesetzt. Rückfragen zu Rollen, Bildern, OVR und Ranglisten gestellt.
+  - Basislauf aller E2E-Tests vor den Änderungen ([Log](tests-ardor-xi/e2e-basis.log)), Vorher-Screenshots.
+  - Navigation, Trainer-Code, Heute, Training mit Saisonreise und Generator, Team mit Unterreitern und
+    Trainer-Werkzeugen umgesetzt; neue reine Funktionen mit Unit-Tests; neue E2E-Tests.
+  - Beispielspieler «Abilasan» in «Flügel Test» umbenannt (gleiche ID).
+  - Entwürfe für Designentscheide, Testbericht, Aufgabenblatt und offene Fragen geschrieben.
+- **Vorschläge der KI, noch nicht bestätigt:** OVR-Formel, Zusatzmission ohne Punkte, Gold nur für Rang SS, Texte der
+  Missionen und Positionsrollen.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht ARDOR XI](testbericht-ardor-xi.md).
+- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 21.12.2026 – ARDOR XI: Profil, Erwachen, Kabine (Pakete 13–15, README 4.1.16)
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine`, neuer Branch
+  `feat/ardor-xi-13-15` ab `feat/ardor-xi` (lokal, nicht gepusht).
+- **Mein Auftrag:** Die Offline-Entwürfe der Pakete 13–15 möglichst originalgetreu übernehmen, mit Tests und
+  ZHAW-Doku; personalisierte Bilder nur lokal; nur Beispieldaten und die lokale Testdatenbank; zuerst Plan; kein
+  Push, Merge oder Deployment.
+- **Was die KI gemacht hat:**
+  - Bestandsaufnahme, Plan mit neun Widersprüchen (W1–W9) und Phasen B0–B9; nach meiner Freigabe umgesetzt.
+  - Basislauf vor den Änderungen; Build-Schutz für lokale Bilder (ein erster Entwurf löschte fälschlich eine
+    Route namens `videos` im Netlify-Ausgabeordner, korrigiert und mit Test abgesichert).
+  - Datenmodule, SVG-Figur mit acht Trikots, Siegel, Netzdiagramm, Halteknopf; Seiten Erwachen, Profil (fünf
+    Bereiche), Kabine; Verbindungen zu Heute und Team; Schnittstelle für Paket 16 ohne Oberfläche.
+  - Verteilungsskript über alle 16'777'216 Antwortkombinationen des Tests.
+  - Neue Unit- und E2E-Tests; bestehende Kabinen-Tests an die neuen Trikotnamen angepasst (Begründung im
+    [Testbericht](testbericht-ardor-xi-13-15.md)).
+  - Entwürfe für Designentscheide, Entwicklungsprozess, Testbericht, Aufgabenblatt, offene Fragen.
+- **Was ich im Chat entschieden habe (21.12.2026):** OVR aus Paket 09 bleibt angezeigt; Testauswertung ausgleichen
+  und Gleichstand mit eigener Wahl; alter Spielertyp heisst «Trainingsstil» und bleibt erhalten; Plan freigegeben.
+- **Vorschläge der KI, noch nicht bestätigt:** Gewichte für Torwart, Verteidigung und Sturm; Zuordnung
+  Übungskategorie → Attribut; Phönix-Regel; Rangtitel-Texte; Spitzname-Regeln.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht 13–15](testbericht-ardor-xi-13-15.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### 21.12.2026 – Codex-Review und Paket 16 Trainerbereich (README 4.1.17)
+
+- **Tool / Modell:** ChatGPT Codex für das Review des Stands `cdc3500`. Claude Code (Desktop-App), Modell Claude
+  Opus 5.5, im Worktree `fcwb-wt-kabine` für die Umsetzung. Neuer Branch `feat/ardor-xi-16-quality` ab `cdc3500`
+  (lokal, nicht gepusht).
+- **Mein Auftrag:**
+  - Die acht Codex-Befunde (P1–P8) beheben.
+  - Paket 16 nach dem Prototyp `Trainer.html` umsetzen.
+  - Dann Gestaltung vergleichen, alle Tests laufen lassen, die Doku nachführen und einen Abschlussbericht mit
+    Bewertung schreiben.
+  - Kein Push, Merge oder Deployment. Keine neuen Abhängigkeiten. Nur die lokale `fcwbDB_test`.
+  - Keine erfundenen Ergebnisse oder Reflexionen.
+- **Was ich im Chat entschieden habe:**
+  - Zwei Codes mit gleichen Rechten.
+  - P0 und P1 vollständig, P2 nur bei stabilem Kern.
+  - Wappen lokal bis zur schriftlichen Freigabe; öffentliche Builds mit neutralem SVG-Abzeichen.
+  - Trikotbilder lokal.
+  - Auch `npm run seed` nur auf die lokale Testdatenbank.
+  - Trainerstimme und Helferzusagen auch mit konkurrierenden Anfragen prüfen.
+  - Die Ergänzungen 1–10 zum Plan (Abschnitt 2a).
+- **Was die KI gemacht hat:**
+  - Befunde geprüft und bestätigt, Plan mit Phasen A und B; nach meiner Freigabe umgesetzt in Teilcommits.
+  - Phase A: Teamdaten, Texte, Test-DB-Prüfung, modaler Dialog, Build-Schutz mit Hashes, Repo-Prüfung, reine
+    Beispieldaten, Fehlerfokus ohne `$effect`.
+  - Phase B:
+    - Rollen und die gemeinsame Trainerstimme mit Übernahme alter Stimmen.
+    - Dashboard, Erinnerungen ohne Versand und Helfereinsätze.
+    - Taktiktafel, Live-Modus und Versionen für die Teamwochen.
+  - Neue Unit- und E2E-Tests, u. a. mit parallelen Anfragen und zwei Browser-Kontexten. Bestehende Tests nur dort
+    angepasst, wo sich das Verhalten gewollt geändert hat (Trikotfotos → SVG; Begründung im
+    [Testbericht](testbericht-ardor-xi-16.md)).
+  - Dabei selbst gefundene Fehler: doppelte Id auf der Einsatzseite, abgesagte Spieler auf der veröffentlichten Bank,
+    horizontales Scrollen bei 360 px auf zwei neuen Seiten, eine durch einen Schreibfehler der KI beschädigte Zeile in
+    den offenen Fragen (Punkt 55). Alle korrigiert.
+- **Vorschläge der KI, noch nicht bestätigt:**
+  - Reihenfolge der Ersatzvorschläge.
+  - Regeln des Trainingshinweises (nach der 75. Minute, erste 15 Minuten, mindestens 3 Berichte).
+  - Spieldauer für Überschneidungen (60 Minuten vor bis 120 Minuten nach Anpfiff).
+  - Dashboard oben auf `/trainer` statt `/trainer/kader`.
+- **Codex-Note 86/100:** subjektive technische KI-Einschätzung des Stands vorher, keine menschliche Bewertung.
+- **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht Paket 16](testbericht-ardor-xi-16.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Codex · lokaler Abschluss Paket 16 (21.12.2026)
+
+- **[TEST]** Vorhandene E2E-Protokolle geprüft, lokale Bilder mit Beispieldaten neu erstellt, Layout mit Entwürfen verglichen und Navigation in zwei Browsern nachgemessen. [Testbericht](testbericht-ardor-xi-16.md).
+- **[KI]** Platz für «Aufstellung» nach Textlänge verteilen und im Screenshot-Beispiel zwei Halbzeiten verwenden. Lokal umgesetzt. Keine Freigabe durch Testpersonen abgeleitet.
+- **Persönliche Prüfung und Reflexion:** _[von mir auszufüllen]_
+
+### Paket 17 · Visuelle Überarbeitung · 21.12.2026
+
+- **[PL]** Auftrag nach eigenem Durchklicken der Vorschau. Näher an die Entwürfe kommen und vorhandene Motive wiederverwenden.
+- **[KI]** ChatGPT erstellte acht fiktive Porträts in einem Bildauftrag. Codex setzte den Porträtausschnitt, das Flammenzeichen, den Hintergrund der Saisonreise, die Vektorfigur, die Teamnavigation und die Tests um. Für den Abschluss war keine weitere Bilderzeugung nötig.
+- **[TEST]** [Prüfbericht](testbericht-ardor-xi-17.md) und [Gestaltungsvergleich](designentscheide-17.md). Die Wirkung auf die Motivation ist offen.
+- **Meine eigene Prüfung und Bewertung:** _[persönlich ergänzen]_
+
+### Paket 18 · Abschluss mit Claude Code · 21.12.2026
+
+- **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5, im Worktree `fcwb-wt-kabine` auf
+  `feat/ardor-xi-16-quality` ab `37229f2`. Nicht gepusht, nicht deployt.
+- **[PL] Mein Auftrag (Beispiel-Prompt, gekürzt):** «Übernimm den lokalen Abschluss … Priorität 1: Bestehensvoraussetzungen,
+  Kernabläufe, Daten- und Bildschutz sowie widersprüchliche Dokumentation. Priorität 2: mobile Bedienbarkeit … und die acht
+  neuen Anime-Ganzkörpergrafiken … Niemals Tests lockern oder Ergebnisse erfinden.» Dazu die Abnahmelisten
+  `02-ABNAHME.md` und `03-ZHAW.md` aus dem Übergabepaket. Plan mit 8 Schritten, von mir freigegeben.
+- **[KI] Umgesetzt:**
+  - Ganzkörper-Illustration in Profil und Enthüllung mit Ersatz durch die Vektorfigur, Kasten «Angelegte Ausstattung»
+    und Ausnahme für Torhüter ([Designentscheide 18](designentscheide-18.md)).
+  - Selbst gefundene Probleme: Der Bildbogen hat einen hellen Hintergrund und wirkte als grauer Kasten → Rahmen mit
+    Randverlauf; die blaue Illustration hätte Torhütern ein falsches Basistrikot gezeigt → Vektorfigur.
+  - Tests: neu `paket18.spec.js` (acht Zuordnungen, Wechsel, Ausfall, Torhüter, Laden nur in sichtbaren Ansichten);
+    in `ardor-design.spec.js` die Ganzkörperansicht in die Breiten- und Textgrössenprüfung aufgenommen. Zwei bestehende
+    Prüfungen angepasst, ohne sie zu lockern: «Figur vorhanden» akzeptiert jetzt SVG **oder** die geladene
+    Illustration; vor der Messung wird auf das Ende des Ladens gewartet (sonst unterbrach SvelteKits
+    Verlaufsaktualisierung den nächsten Seitenaufruf im Test).
+  - Dokumentation: [Nachweismatrix](nachweismatrix.md), README-Kopf mit getrennten Versionen, Kap. 3.5 ohne
+    «Runde 2 läuft», Kap. 4.1.19, Kap. 6.1 (Codex und ChatGPT ergänzt), [Issue-Entwürfe](issues/paket-18.md).
+- **[TEST]** [Prüfbericht Paket 18](testbericht-ardor-xi-18.md). Keine Usability-Ergebnisse.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Paket 19 · Endkontrolle mit Claude Code · 21.12.2026
+
+Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Entscheid · KI-Werkzeug und Auftrag ·
+übernommener oder verworfener Anteil · Prüfung mit Beleg · Konsequenz.
+
+- **Datum:** 21.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `ff06e33`. Nicht gepusht, nicht deployt.
+- **Anlass:** Letzter Feinschliff vor der Abgabe; Abnahmeliste `08-Abnahme.md` mit 12 Prüffällen.
+- **Quelle:** `Prototyping/FCWB-Paket-19-Endkontrolle/` (00-START, 01-CLAUDE, 07-Entscheide, 08-Abnahme), Screens der
+  Pakete 16 und 17, `Prototyping/Projektarbeit/VORLAGE_README.md`.
+- **[PL] Eigener Entscheid:** 7-Schritte-Plan freigegeben; persönliche Figur bleibt in der separaten Privatvorschau,
+  die Einbindung mit Login wird als Ausblick dokumentiert.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.5. Auftrag: Endkontrolle aller Reiter,
+  Abnahme 08, Datenschutz-Stichprobe, README gegen Vorlage, Prozessdoku, Gesamtprüfung, lokaler Commit und ZIP.
+- **[KI] Übernommener Anteil:**
+  - Profilfragebogen eingeklappt hinter «Trainingsprofil bearbeiten» (Vorschlag aus 07, keine bestätigte
+    Nutzeranforderung). Ein bestehender Test erwartete den offenen Fragebogen; er öffnet ihn jetzt zuerst und prüft
+    danach unverändert.
+  - Trainer-Übersicht: Hauptaktion auf der Terminkarte, Untertitel des Bereichs statt Spielername.
+  - README: Selbst gefundener Befund: Kap. 4.1.8–4.1.18 hatten nicht die fünf Pflichtfelder der Vorlage. Laut Vorlage
+    gibt es dann keine Punkte. Inhalte in die Pflichtfelder umgeordnet; «Bezug zur Evaluation» nur aus Kap. 3.5
+    abgeleitet. Neue Befundübersicht in Kap. 3.5.
+  - Entwicklungsprozess Abschnitt 3b, Screenshots aller Hauptreiter.
+- **[KI] Verworfen:** Aufgabenliste des Trainers nach Dringlichkeit neu ordnen (bestehende Aufgabenreihenfolge kommt
+  aus den Daten; ohne Trainertest kein Anlass); private Porträtvorschau in der App (freie Spielerwahl).
+- **[TEST] Prüfung mit Beleg:** [Testbericht Paket 19](testbericht-ardor-xi-19.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Beide Gestaltungsänderungen gehören in den nächsten Test mit Spielern und Trainer.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Paket 21 · Feinschliff vor der Nutzerevaluation mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `09e3f9d`. Nicht gepusht, nicht deployt.
+- **Anlass:** Nutzertests am 23. und 24.12.2026; stabile Testversion hat Vorrang.
+- **Quelle:** `Prototyping/FCWB-Paket-21-Testfreigabe/` (vier Dateien) und zwei schriftliche Aufträge der
+  Projektleitung mit sechs Eigenbeobachtungen und der Ergänzung «eigene Demo».
+- **[PL] Eigener Entscheid:** Plan mit zehn Schritten freigegeben; eigene Demo mit höchster Priorität; Punkteregeln
+  bleiben; personalisierte Bilder bleiben lokal; kein Push ohne Freigabe.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Auftrag: planen, umsetzen, prüfen,
+  dokumentieren.
+- **[KI] Übernommener Anteil:** Demo mit Zufallsschlüssel, Einführung aus vorhandenen Bausteinen, Abwehrrolle als
+  freiwillige Zusatzangabe, Gutschrift nach dem Quiz, eine Trainernavigation, eigene Figur in Kabine und Team-Kopf.
+- **[KI] Verworfen:** Wissens-XP für das Quiz (nur Vorschlag), eigene Trainingsregeln je Abwehrrolle, eigenes
+  Anmeldefrist-Feld für Helfer.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 21](testbericht-ardor-xi-21.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Die Testpersonen starten mit einer eigenen Demo; offene Fragen stehen in den
+  [Designentscheiden 21](designentscheide-21.md).
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Startbild für ARDOR XI mit ChatGPT · 22.12.2026
+
+- **Datum:** 22.12.2026 (Zeitstempel der vier Bilddateien).
+- **KI-Werkzeug:** ChatGPT mit integrierter OpenAI-Bildgenerierung. Modellversion: in dieser Sitzung nicht eindeutig
+  ausgewiesen. Die Herkunftsangaben (C2PA) in allen vier Dateien nennen ChatGPT und eine KI-Erzeugung. Ausgelesen,
+  Signatur nicht geprüft.
+- **Verwendung:** Konzeption, visuelle Exploration, schrittweise Bildgenerierung und Gestaltung der Startseite.
+- **Anlass:** T7 wünschte auf der ersten Seite mehr Anime-Stil.
+- **Meine Eingaben (Auswahl, Wortlaut):**
+  1. «Kannst du mir schon mal zeigen wie du die neue Startseite im Anime Stil gestalten würdest»
+  2. «Mache es mit einem helleren Charakter noch»
+  3. «Mehr Anime Stil Blue Lock»
+  4. «Dunkle Haare wäre gut im Anime Stil bischen verrückt aber so voller Elan also so motivierender Blick in dem man
+     wirklich schon eine Aura spührt das den Spieler schon motiviert»
+  5. «Perfekt genau ihn»
+- **[KI] Anteil:** ChatGPT übersetzte die Wünsche in ausführliche Bildanweisungen und erzeugte die Varianten A bis D.
+- **[PL] Eigener Anteil:** gestalterische Richtung, jede Weiterentwicklung und die Auswahl von Variante D, verbindlich
+  und ohne Neugenerierung. Bilder, Ablauf und Begründung:
+  [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl).
+- **Inspiration:** Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI.
+- **[PL] Bestätigung:** Alle vier Figuren sind fiktiv und KI-generiert. Eine Darstellung realer Personen ist nicht
+  beabsichtigt.
+- **Übernommener Anteil:** Nur der Bildausschnitt mit der Figur D und zwei daraus gewonnene Lichtebenen
+  (`static/ardor22/`). Zuschnitt und Lichtebenen erstellte Claude Code. Logo, Texte und Knöpfe sind in der App neu als
+  SVG, Text und echte Bedienelemente gebaut.
+- **Verworfen:** A, B und C. Sie stehen nur als Vergleichsbild in der Dokumentation, nicht in der App.
+- **Grenze:** Die motivierende Wirkung ist beabsichtigt, aber nicht mit Nutzern geprüft.
+- **Schutz:** Personalisierte Figuren bleiben getrennt und nur lokal.
+
+### Paket 22 · Rückmeldungen und Einstieg mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality` ab `9b93de2`. Nicht gepusht, nicht deployt. Die laufende
+  Testversion `adf7ffd` blieb unverändert.
+- **Anlass:** Fünf schriftliche Rückmeldungen (T3, T4, T5, T7, TR2).
+- **Quelle:** `Prototyping/FCWB-Paket-22-Feedback/` mit Rückmeldungen, Projektregeln und Startseiten-Entwürfen.
+- **[PL] Eigener Entscheid:** Startbild Variante D; Reihenfolge der Bewegung; 9 Fragen als Vorschlag, 12 bleiben
+  wählbar; Orientierung nur auf Wunsch; alles nur lokal.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Auftrag: planen, 17 Projekte prüfen,
+  umsetzen, prüfen, dokumentieren.
+- **[KI] Übernommener Anteil:** Bildebenen für das Licht, Auswahl des einzigen ausgewogenen Satzes mit neun Fragen,
+  drei Zeichnungen zum Hüftheben, Seite «Wo finde ich was?», Bezeichnung «Saisonwoche».
+- **[KI] Verworfen:** 5 bis 6 Fragen (keine ausgewogene Auswahl möglich), neue Bibliotheken, Glaseffekte, Umbau von
+  «Heute» und vom Trainerbereich.
+- **Fehler der KI und Korrektur:** Der erste Testlauf nutzte einen Build ohne Namen der Testdatenbank. Er las eine leere
+  lokale Datenbank und wurde abgebrochen; Live-Daten waren nicht betroffen. Danach neu gebaut und ganz wiederholt. Zudem ging bei der neuen Auswahl «12 Fragen» ein schneller Tipp vor dem Laden verloren; ein Browser-Test fand den Fehler, er ist behoben und abgesichert.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 22](testbericht-ardor-xi-22.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Kurze Nachprüfung mit 2–3 Personen; der Trainer prüft die Haltung in den Zeichnungen.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Trikots, Coach und Spielwelt mit ChatGPT · 22.12.2026
+
+- **Werkzeug:** Bildgenerierung von ChatGPT, Modellversion nicht bekannt.
+- **Meine Wünsche [PL]:** epische Anime-Ästhetik ohne überladene Luxusmuster, Wappen auf allen Trikots, SS in Weiss und
+  Silber, A in Königsblau und Gold, SSS als Weiterentwicklung von S und SS mit Phönixkopf, Flügel nur im Hintergrund,
+  weniger Schwarz, Diamantweiss statt Gold, violette Energie, eisblaue Details, einheitliches Logo.
+- **[KI] Anteil:** Entwürfe der acht Stufen, des Coachs und mehrerer Fassungen von SS und SSS.
+- **[PL] Eigener Anteil:** Richtung, Rückmeldung nach jeder Fassung und Auswahl. Verlauf:
+  [Designentscheide 23](designentscheide-23.md#2-trikots-vom-entwurf-zur-auswahl).
+- **Verworfen:** dunkles SS, fünf Zwischenstände von SSS.
+- **Grenze:** KI-Bilder können Details verändern, etwa das Wappen. Darum liegt das Original lokal darüber, öffentlich das
+  eigene Emblem.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+### Paket 23 · Trainerbereich, Spielwelt und Übungen mit Claude Code · 22.12.2026
+
+- **Datum:** 22.12.2026, lokal auf `feat/ardor-xi-16-quality`. Nicht gepusht, nicht deployt.
+- **Anlass:** Rückmeldungen TR2, T5 und T8 sowie meine Durchsicht von Paket 22.
+- **[PL] Eigener Entscheid:** Plan mit acht Schritten freigegeben; öffentliche Bilder nur ohne Vereinswappen; SSS in
+  Diamantweiss; keine neuen Punkteregeln; alles nur lokal.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Bestandsaufnahme, Plan, Umsetzung,
+  Prüfung, Dokumentation.
+- **[KI] Übernommener Anteil:** Minutenrechnung, Ämtliplan, fünf Trainerbereiche, Tagesansicht, Karte, zusammengesetzte
+  Figuren, Zeichnungen und Texte zu 25 Übungen (Entwurf), Tests.
+- **[KI] Verworfen:** neue Abhängigkeit für Bilder, eingebettete Videos, XP für das Quiz.
+- **Fehler der KI und Korrektur:**
+  - Zwei frühere Testläufe nutzten eine lokale Testdatenbank, die gleichzeitig von einer anderen KI-Sitzung verwendet
+    wurde, und setzten sie zurück. Es waren nur Beispieldaten betroffen. Seither hat jede Testgruppe eine eigene
+    Datenbank mit eigenem Port.
+  - Ein eigenes Hilfsskript sollte den Trainer-Code aus der Testdatei lesen, um Trainerseiten zu fotografieren. Die
+    Sicherheitsprüfung lehnte das ab. Es läuft seither ohne Trainerzugang; die Trainerseiten prüfen die vorhandenen Tests.
+  - Das neue Logo sprengte bei 200 % Schrift die Breite. Ein Test fand es, es ist behoben.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 23](testbericht-ardor-xi-23.md). Keine Usability-Ergebnisse.
+- **Konsequenz:** Nachtest mit Spielern und Trainer; der Trainer prüft die Übungstexte.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+## Sicherheitsprüfung Paket 23 (22.12.2026, lokal)
+
+- **[KI] Aufgabe:** Auf Wunsch der Projektleitung verschiedene Testarten und eine defensive Sicherheitsprüfung der eigenen App auf localhost mit Beispieldaten.
+- **[TEST] Befund:** Vier Schwachstellen gefunden (kodierte Adresse umging den Trainer-Schutz; fehlende Schutz-Header; keine Login-Bremse; Open-Redirect über Steuerzeichen) und am selben Tag lokal behoben. Danach 57 Prüfungen ohne Befund. Beleg: [Prüfbericht 23](testbericht-ardor-xi-23.md), Abschnitt 3.
+- **Datenempfänger und Freigabe:** keine; nur localhost, nichts gepusht. Der kodierte Zugang betrifft dem Code nach auch die Online-Version; ein Fix dort wartet auf die Push-Freigabe.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

@@ -26,7 +26,7 @@ test('Feedback geben: Trainer sieht Bewertung und Kommentar', async ({ page, sta
 	await expect(page.getByRole('status')).toContainText(`Danke! Dein Feedback zu «${MONTAG}»`);
 	await expect(page.getByRole('radio', { name: 'Zu schwer' })).toBeChecked();
 
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await expect(page.getByText('Feedback: Zu schwer – «Tempo war zu hoch»')).toBeVisible();
 });
 
@@ -51,6 +51,6 @@ test('Wieder offen: Feedback verschwindet, kein Formular bei offenen Einheiten',
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
 	await page.getByRole('link', { name: new RegExp(MONTAG) }).click();
 	await expect(page.getByRole('button', { name: 'Feedback senden' })).toHaveCount(0);
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await expect(page.getByText('Feedback:')).toHaveCount(0);
 });

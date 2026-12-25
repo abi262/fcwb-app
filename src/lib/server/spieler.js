@@ -1,7 +1,8 @@
 // The selected player (cookie, no password – prototype, see README 4.1.2) and the current plan week
 import db from '#lib/db.js';
 import { error, redirect } from '@sveltejs/kit';
-import { SPIELER_COOKIE } from '#lib/cookies.js';
+import { DEMO_COOKIE, SPIELER_COOKIE } from '#lib/cookies.js';
+import { demoGueltig, demoInfo } from '#lib/server/demo.js';
 import {
 	datumInZuerich,
 	einheitAusSlot,
@@ -34,8 +35,32 @@ export async function gewaehlterSpieler(cookies, { profilNoetig = true } = {}) {
 		cookies.delete(SPIELER_COOKIE, { path: '/' });
 		redirect(303, '/wer-bist-du');
 	}
-	if (profilNoetig && !spieler.profil) redirect(303, '/profil');
+	if (spieler.demo) {
+		// Paket 21: the id alone opens no demo, only the key of this device (and only until it expires)
+		if (!demoGueltig(spieler, cookies.get(DEMO_COOKIE))) {
+			cookies.delete(SPIELER_COOKIE, { path: '/' });
+			redirect(303, '/wer-bist-du?meldung=demo-beendet');
+		}
+		spieler.demo = demoInfo(spieler.demo); // the hash of the key never reaches a page
+	}
+	if (profilNoetig && !spieler.profil) redirect(303, spieler.demo ? '/einfuehrung' : '/profil');
 	return spieler;
+}
+
+// Unit for the player pages. Paket 21: units of a demo open only in the session of this demo, and a
+// demo session cannot change units of the shared sample players (also not with a known link).
+// returns: unit or null (not found or not allowed; both look the same from outside)
+export async function einheitFuerSitzung(cookies, id) {
+	const einheit = await db.getEinheit(id);
+	if (!einheit || !db.demoAktiv) return einheit;
+	const aktivId = cookies.get(SPIELER_COOKIE) ?? null;
+	const [besitzer, aktiv] = await Promise.all([
+		einheit.spielerId ? db.getSpieler(einheit.spielerId) : null,
+		aktivId ? db.getSpieler(aktivId) : null
+	]);
+	if (!besitzer?.demo && !aktiv?.demo) return einheit;
+	const eigene = einheit.spielerId === aktivId;
+	return eigene && demoGueltig(besitzer, cookies.get(DEMO_COOKIE)) ? einheit : null;
 }
 
 // Plan of the current week. Creates the plan units of this week once (idempotent).

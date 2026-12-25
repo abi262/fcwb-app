@@ -9,7 +9,7 @@
 		KATEGORIE_LABEL,
 		NIVEAU_LABEL,
 		ORT_KURZ,
-		POSITION_LABEL
+		positionText
 	} from '#lib/planung.js';
 	import { WOCHENTAG_LANG } from '#lib/status.js';
 
@@ -31,8 +31,8 @@
 <AppHeader
 	titel={data.spieler.name}
 	untertitel="Trainingsplan"
-	zurueckHref="/trainer"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckHref="/trainer?bereich=mannschaft"
+	zurueckText="Zur Mannschaft"
 />
 
 <main class="inhalt">
@@ -48,7 +48,7 @@
 		{#if profil}
 			<dl class="profil">
 				<dt>Position</dt>
-				<dd>{POSITION_LABEL[profil.position]}</dd>
+				<dd>{positionText(profil)}</dd>
 				<dt>Trainingsort</dt>
 				<dd>{profil.orte.map((o) => ORT_KURZ[o]).join(', ')}</dd>
 				<dt>Niveau</dt>

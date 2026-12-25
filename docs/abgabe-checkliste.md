@@ -4,7 +4,45 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Offene Punkte (Stand 08.12.2026)
+## Aktueller Stand (22.12.2026, Paket 23)
+
+Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
+darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
+
+| Punkt                                                                       | Status | Wo / wer                                                                                            |
+| --------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
+| Paket 18 lokal umgesetzt und geprüft                                        | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
+| Lokaler Commit Paket 18                                                     | ✅     | `ff06e33`                                                                                           |
+| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
+| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅     | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
+| Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅     | [KI-Logbuch](ki-einsatz.md)                                                                         |
+| Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅     | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
+| Persönliche Begründung für Variante D bestätigt                             | ✅     | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
+| Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲     | ich ([Designentscheide 23](designentscheide-23.md))                                                 |
+| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | 🔲     | ich ([Offene Frage 70](offene-fragen.md))                                                           |
+| Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲     | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
+| Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲     | Trainer                                                                                             |
+| Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲     | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
+| Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
+| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅     | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
+| Anmeldung beider Rollen in der Vorschau geprüft                             | ✅     | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |
+| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt | ✅     | lokal im Paket-21-Ordner, nicht im Repository                                                       |
+| Fragebogen in Microsoft Forms anlegen und Link prüfen                       | 🔲     | ich                                                                                                 |
+| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)         | 🔲     | ich                                                                                                 |
+| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen        | 🔲     | ich (README 6.1)                                                                                    |
+| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                       | ✅     | `9972699`, mit eigener Freigabe                                                                     |
+| Merge und Deployment der Live-App                                           | 🔲     | ich, nur nach eigener Freigabe                                                                      |
+| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)             | 🔲     | ich                                                                                                 |
+| Folgetest mit Spielern durchführen und auswerten                            | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
+| Persönliche Felder im KI-Logbuch, Reflexion 6.3                             | 🔲     | ich                                                                                                 |
+| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen     | 🔲     | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
+| Issues aus [Entwürfen](issues/paket-18.md) anlegen                          | 🔲     | ich                                                                                                 |
+| Video (5–10 Min., selbst gesprochen, alle Workflows)                        | 🔲     | ich                                                                                                 |
+| Finales ZIP aus dem abgegebenen Commit (`git archive`)                      | 🔲     | nach dem letzten Test                                                                               |
+
+## Offene Punkte (Stand 08.12.2026, historisch)
 
 | Punkt                                                                            | Wann                 | Wo                                                             |
 | -------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |
@@ -41,6 +79,69 @@ Bewertung durch Dozierende**. ✅ erfüllt · ⚠️ teilweise · 🔲 offen. De
 | B Projektorganisation (5)                   | ⚠️     | Issues, Branches, PRs mit CI und Deploy Preview (Kap. 5)                                                                         | Issue für Paket 08.5 fehlt noch (Commits «issue pending»)                     |
 | Mindestanforderung: Online-App              | ✅     | Live-App; Deploy Preview #49 zeigt `ab0d22b` (ohne 08.5)                                                                         | 08.5 erst nach Freigabe pushen                                                |
 | Mindestanforderung: KI transparent          | ⚠️     | README 6.1 (Codex ergänzt), [ki-einsatz.md](ki-einsatz.md)                                                                       | Bestätigung der Entwürfe und 🔲-Felder durch mich                             |
+
+## Stand nach ARDOR XI (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Der Stand ist nur lokal (`feat/ardor-xi`, nicht gepusht, nicht
+deployt). Die Runde-2-Version bleibt unverändert (Tag `runde2-abgabe`, `main`).
+
+| Punkt                                | Status | Nachweis / was fehlt                                                               |
+| ------------------------------------ | ------ | ---------------------------------------------------------------------------------- |
+| Pakete 10–12 umgesetzt               | ✅     | README 4.1.15, [Designentscheide](designentscheide-ardor-xi.md)                    |
+| Tests                                | ✅     | [Testbericht ARDOR XI](testbericht-ardor-xi.md)                                    |
+| Vorher/Nachher-Screenshots           | ✅     | `docs/screenshots/ardor-xi/` (ohne Personenbilder)                                 |
+| Usability-Test mit Menschen          | 🔲     | [Aufgabenblatt ARDOR XI](aufgabenblatt-ardor-xi.md), inkl. Frage zu den Ranglisten |
+| Trainer bestätigt OVR, Mission, Gold | 🔲     | [Offene Fragen 42](offene-fragen.md)                                               |
+| Trainer-Code im Netlify-UI           | 🔲     | durch mich, vor einem Push ([Offene Fragen 43](offene-fragen.md))                  |
+| Issues A0–A7                         | 🔲     | Entwürfe in [docs/issues/ardor-xi.md](issues/ardor-xi.md), Commits «issue pending» |
+| KI-Logbuch: persönliche Felder       | 🔲     | nur durch mich                                                                     |
+| Push, PR, Merge, Deployment          | 🔲     | erst nach meiner Freigabe                                                          |
+
+## Stand nach ARDOR XI · Pakete 13–15 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-13-15` (ab `feat/ardor-xi`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                   | Status | Nachweis / was fehlt                                                              |
+| ------------------------------------------------------- | ------ | --------------------------------------------------------------------------------- |
+| Pakete 13–15 umgesetzt                                  | ✅     | README 4.1.16, [Designentscheide 13–15](designentscheide-13-15.md)                |
+| Entwicklungsprozess dokumentiert                        | ✅     | [Entwicklungsprozess](entwicklungsprozess.md); Reflexionsfelder 🔲 nur durch mich |
+| Tests                                                   | ✅     | [Testbericht 13–15](testbericht-ardor-xi-13-15.md)                                |
+| Vorher/Nachher-Screenshots                              | ✅     | `docs/screenshots/ardor-xi-13-15/` (Beispieldaten, nur gezeichnete Figuren)       |
+| Lokale Bilder nicht im Repo und nicht im Build          | ✅     | `.gitignore`, `scripts/build-schutz.js` mit Test                                  |
+| Usability-Test mit Menschen                             | 🔲     | [Aufgabenblatt 13–15](aufgabenblatt-ardor-xi-13-15.md)                            |
+| Trainer bestätigt Gewichte, Kategorien, Captain-Vergabe | 🔲     | [Offene Fragen 47–49](offene-fragen.md)                                           |
+| Bildrechte für spätere Veröffentlichung                 | 🔲     | [Offene Frage 53](offene-fragen.md)                                               |
+| Issues für 13–15                                        | 🔲     | Commits «issue pending» ([Offene Frage 54](offene-fragen.md))                     |
+| KI-Logbuch: persönliche Felder                          | 🔲     | nur durch mich                                                                    |
+| Push, PR, Merge, Deployment                             | 🔲     | erst nach meiner Freigabe                                                         |
+
+## Stand nach Codex-Review und Paket 16 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-16-quality` (ab `cdc3500`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                  | Status | Nachweis / was fehlt                                          |
+| ------------------------------------------------------ | ------ | ------------------------------------------------------------- |
+| Codex-Befunde P1–P8 behoben                            | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md), Abschnitt 1     |
+| Paket 16 P1 umgesetzt (B1–B7)                          | ✅     | README 4.1.17, [Designentscheide 16](designentscheide-16.md)  |
+| Paket 16 P2 (B8, B9, Planungsfelder)                   | 🔲     | [Offene Frage 61](offene-fragen.md)                           |
+| Tests inkl. paralleler Anfragen                        | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md)                  |
+| Screenshots als JPEG                                   | ✅     | `docs/screenshots/ardor-xi-16/` (Beispieldaten)               |
+| Wappen und Trikotbilder lokal, Build geprüft           | ✅     | `npm run build`, `npm run pruefe:repo`                        |
+| Schriftliche Freigabe Wappen, Rechte Trikotbilder      | 🔲     | [Offene Fragen 56, 57](offene-fragen.md)                      |
+| `CO_TRAINER_CODE` in Netlify                           | 🔲     | nur durch mich ([Offene Frage 58](offene-fragen.md))          |
+| Trainertest mit Menschen                               | 🔲     | [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md)     |
+| Issues für Paket 16                                    | 🔲     | Commits «issue pending» ([Offene Frage 62](offene-fragen.md)) |
+| KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                |
+| Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                     |
+
+## Paket 17 · Lokaler Stand
+
+- [x] [Gestaltung und Bildherkunft](designentscheide-17.md) sowie [technische Prüfungen](testbericht-ardor-xi-17.md) dokumentiert.
+- [ ] Persönliche Bewertung im KI-Log und Reflexion ergänzen. Bildnutzung für die Abgabe prüfen.
+- [x] Vollständige E2E-Prüfung vor dem Push (321 bestanden, 11 übersprungen, Exit 0).
+- [ ] Veröffentlichung prüfen, Vorschau auf echtem Handy und Folgetest mit Versionsangabe.
 
 ## Abgabe
 

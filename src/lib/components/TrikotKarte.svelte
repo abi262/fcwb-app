@@ -1,18 +1,35 @@
 <script>
-	// Collectible card of one jersey (Kabine, Trikot-Show). Square image, never cropped.
-	// gesperrt: shown dimmed with a lock text; the image stays visible (preview is allowed).
-	let { rang, bild = rang.kit, gesperrt = false, gross = false, hinweis = '' } = $props();
+	// Collectible card of one jersey (Kabine, Trikot-Show). Paket 23: the real kit picture with one crest
+	// (KitBild.svelte), large and never cropped. gesperrt: dark outline in the rank colour with the clear
+	// condition below; looking at a kit never unlocks it.
+	import KitBild from '#lib/components/KitBild.svelte';
+
+	// kit: other picture for the same rank (goalkeeper «TW-E», «TW-D»)
+	let { rang, kit = rang.id, gesperrt = false, gross = false, hinweis = '' } = $props();
 </script>
 
 <figure class="trikot-karte" class:gesperrt class:gross style="--rangfarbe: {rang.farbe}">
 	<div class="bildrahmen">
-		<img src={bild} alt="Trikot {rang.name}" width="512" height="512" loading="lazy" />
-		<span class="glanz" aria-hidden="true"></span>
+		<div
+			class={gesperrt ? 'silhouette' : 'figur-kit'}
+			data-kit={kit}
+			role="img"
+			aria-label="Trikot {rang.name}{gesperrt ? ', gesperrt (Silhouette)' : ''}"
+		>
+			<KitBild {kit} {gesperrt} traege />
+			{#if gesperrt}
+				<svg class="schloss" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<rect x="5" y="11" width="14" height="9" rx="2" />
+					<path d="M8 11V8a4 4 0 0 1 8 0v3" />
+				</svg>
+			{/if}
+		</div>
+		{#if !gesperrt}<span class="glanz" aria-hidden="true"></span>{/if}
 	</div>
 	<figcaption>
 		<span class="rang">{rang.id}</span>
 		<span class="name">{rang.name}</span>
-		<span class="status">{gesperrt ? `🔒 Gesperrt · ab ${rang.ab} Punkten` : hinweis}</span>
+		<span class="status">{gesperrt ? `Gesperrt · ab ${rang.ab} Punkten` : hinweis}</span>
 	</figcaption>
 </figure>
 
@@ -35,14 +52,42 @@
 		aspect-ratio: 1 / 1;
 		background: #0a1d38;
 	}
-	img {
-		display: block;
-		width: 100%;
+	/* drawn kit (public version): the figure on a glow in the rank colour */
+	.figur-kit {
 		height: 100%;
-		object-fit: contain;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(
+			circle at 50% 40%,
+			color-mix(in srgb, var(--rangfarbe) 45%, transparent),
+			transparent 70%
+		);
 	}
-	.gesperrt img {
-		filter: grayscale(0.7) brightness(0.6);
+	/* Paket 15: silhouette with a glow in the rank colour; the condition is in the text */
+	.silhouette {
+		height: 100%;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(
+			circle at 50% 45%,
+			color-mix(in srgb, var(--rangfarbe) 25%, transparent),
+			transparent 65%
+		);
+	}
+	.figur-kit,
+	.silhouette {
+		position: relative;
+		padding: 3%;
+	}
+	.schloss {
+		position: absolute;
+		left: 50%;
+		top: 52%;
+		width: 22%;
+		transform: translate(-50%, -50%);
+		fill: rgb(6 14 32 / 0.8);
+		stroke: var(--rangfarbe);
+		stroke-width: 1.6;
 	}
 	/* soft light reflex, switched off for reduced motion */
 	.glanz {
@@ -57,9 +102,6 @@
 		transform: translateX(-100%);
 		animation: glanz 4.5s ease-in-out infinite;
 		pointer-events: none;
-	}
-	.gesperrt .glanz {
-		display: none;
 	}
 	@keyframes glanz {
 		0%,

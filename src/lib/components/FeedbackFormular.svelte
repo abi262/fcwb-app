@@ -1,19 +1,10 @@
 <script>
 	import { BEWERTUNG_LABEL } from '#lib/status.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Optional feedback on a completed unit: "zu leicht / passend / zu schwer" + short comment.
 	// The trainer sees it in the trainer area. Validation on the server (pruefeFeedback).
 	let { werte, fehler = {} } = $props();
-
-	let hatFehler = $derived(Object.keys(fehler).length > 0);
-	let formular;
-	$effect(() => {
-		if (!hatFehler) return;
-		// a radio group cannot take the focus itself: focus its first option
-		const feld = formular?.querySelector('[aria-invalid="true"]');
-		(feld?.getAttribute('role') === 'radiogroup' ? feld.querySelector('input') : feld)?.focus();
-	});
 </script>
 
 <form
@@ -22,7 +13,7 @@
 	action="?/feedback"
 	novalidate
 	class="karte formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler)}
 	{@attach sperreBeimSenden('Wird gesendet …')}
 >
 	<fieldset class:ungueltig={fehler.bewertung}>

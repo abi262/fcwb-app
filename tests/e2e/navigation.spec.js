@@ -46,7 +46,8 @@ test('«Heute» nur bei der Einheit für den heutigen Wochentag', async ({ page,
 	await expect(page.getByRole('link', { name: /Antritt und Sprint/ })).toContainText(
 		'Nächste · Freitag'
 	);
-	await expect(page.getByText('Heute', { exact: true })).toHaveCount(0);
+	// ARDOR XI: «Heute» is also the name of the first tab; only the unit cards in main count
+	await expect(page.getByRole('main').getByText('Heute', { exact: true })).toHaveCount(0);
 });
 
 test('Unbekannte Adresse zeigt die deutsche Fehlerseite', async ({ page }) => {
@@ -63,11 +64,14 @@ test('Ungültige Einheit-ID zeigt eine verständliche Meldung', async ({ page })
 	await expect(page.getByText('Diese Einheit gibt es nicht (mehr).')).toBeVisible();
 });
 
-test('Status einer gelöschten Einheit ändern ergibt eine klare Meldung', async ({ page }) => {
+test('Status einer gelöschten Einheit ändern ergibt eine klare Meldung', async ({
+	page,
+	baseURL
+}) => {
 	// Valid id format, but no such unit (e.g. deleted by the trainer while the page was open)
 	const antwort = await page.request.post('/einheiten/0123456789abcdef01234567?/erledigt', {
 		form: {},
-		headers: { origin: 'http://localhost:4173' }
+		headers: { origin: baseURL }
 	});
 	expect(antwort.status()).toBe(404);
 	expect(await antwort.text()).toContain('Diese Einheit gibt es nicht (mehr).');

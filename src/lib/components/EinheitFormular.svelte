@@ -1,6 +1,6 @@
 <script>
 	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Form to create or edit a unit. Validation happens on the server (see #lib/validation.js);
 	// error messages are shown below the fields, entered values are kept.
@@ -10,10 +10,6 @@
 
 	// After a validation error, put the focus on the first invalid field, so the user
 	// (and a screen reader) lands directly where something has to be fixed (finding of 30.11.)
-	let formular;
-	$effect(() => {
-		if (hatFehler) formular?.querySelector('[aria-invalid="true"]')?.focus();
-	});
 </script>
 
 <form
@@ -21,7 +17,7 @@
 	{action}
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler)}
 	{@attach sperreBeimSenden()}
 >
 	{#if hatFehler}

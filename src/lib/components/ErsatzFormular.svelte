@@ -1,6 +1,6 @@
 <script>
 	import { ERSATZ_ART_LABEL } from '#lib/status.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { XP_MAX_PRO_AKTIVITAET } from '#lib/belohnung.js';
 
 	// Own activity instead of the planned unit (README 4.1.1). Validation on the server
@@ -10,13 +10,6 @@
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
 
 	// Same pattern as EinheitFormular: focus the first invalid field after an error
-	let formular;
-	$effect(() => {
-		if (!hatFehler) return;
-		// a radio group cannot take the focus itself: focus its first option
-		const feld = formular?.querySelector('[aria-invalid="true"]');
-		(feld?.getAttribute('role') === 'radiogroup' ? feld.querySelector('input') : feld)?.focus();
-	});
 </script>
 
 <form
@@ -24,7 +17,7 @@
 	action="?/ersetzen"
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler)}
 	{@attach sperreBeimSenden()}
 >
 	{#if hatFehler}

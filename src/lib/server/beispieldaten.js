@@ -1,4 +1,4 @@
-// Sample data of the prototype and the function that writes it into a database. Used by:
+// Sample data of the prototype (pure data, no database access). Used by:
 //  - scripts/seed-data.js (npm run seed, E2E tests, Netlify deploy previews)
 //  - db.js: "Testdaten zurücksetzen" in the trainer area (Runde 2, README 3.4.1)
 // The JSON files are imported (not read with fs), so the server build on Netlify contains them.
@@ -14,14 +14,14 @@ export const planvorlagen = planvorlagenJson;
 
 // Fixed ids, so that the E2E tests can select a player with a cookie
 export const SPIELER_IDS = {
-	abilasan: '64b000000000000000000001',
+	fluegel: '64b000000000000000000001',
 	torwart: '64b000000000000000000002',
 	stuermer: '64b000000000000000000003',
 	verteidiger: '64b000000000000000000004'
 };
 
 export const spieler = {
-	name: 'Abilasan',
+	name: 'Flügel Test',
 	// Profile given by the project owner (README 4.1.2); the units below are planned by hand
 	profil: { position: 'fluegel', orte: ['gym', 'zuhause'], niveau: 'fit', fokus: 'gemischt' },
 	plan: null,
@@ -96,6 +96,42 @@ export function weitereSpieler(heuteIso = datumInZuerich()) {
 	];
 }
 
+// Paket 23: the rest of an invented squad, so the line-up, substitutions and playing minutes can be shown
+// with eleven players. Only with { kader: true } (npm run seed, deploy preview, local view), never in the
+// small state of the E2E tests. nurKader: not offered as a sample profile on «Wer bist du?».
+export function beispielKader() {
+	const liste = [
+		['Innenverteidiger 1', 'verteidigung', 'innen'],
+		['Innenverteidiger 2', 'verteidigung', 'innen'],
+		['Aussenverteidiger 1', 'verteidigung', 'aussen'],
+		['Mittelfeld 1', 'mittelfeld'],
+		['Mittelfeld 2', 'mittelfeld'],
+		['Mittelfeld 3', 'mittelfeld'],
+		['Flügel 2', 'fluegel'],
+		['Sturm 2', 'sturm'],
+		['Aussenverteidiger 2', 'verteidigung', 'aussen'],
+		['Mittelfeld 4', 'mittelfeld'],
+		['Flügel 3', 'fluegel'],
+		['Torwart 2', 'torwart']
+	];
+	return liste.map(([name, position, unterrolle], i) => ({
+		_id: new ObjectId(`64b0000000000000000001${String(i + 1).padStart(2, '0')}`),
+		name: `${name} (Beispiel)`,
+		profil: {
+			position,
+			...(unterrolle ? { unterrolle } : {}),
+			orte: ['zuhause'],
+			niveau: 'mittel',
+			fokus: 'gemischt'
+		},
+		plan: null,
+		fokus: { titel: 'Bereit für die Rückrunde', tipp: '' },
+		verlauf: [],
+		pauseDieseWoche: false,
+		nurKader: true
+	}));
+}
+
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
 	trainer: 'Aaron'
@@ -153,33 +189,50 @@ export const einheiten = [
 	}
 ];
 
-// Delete all data in the given database (a MongoDB Db object) and insert the sample data again.
+// ARDOR XI (A5): team collections. They start empty: call-ups, replies, announcements, line-ups and
+// match reports are entered by the trainer (no invented statistics, no invented results).
+export const TEAM_SAMMLUNGEN = [
+	'spieltage',
+	'rueckmeldungen',
+	'ankuendigungen',
+	'aufstellungen',
+	'spielberichte',
+	'abstimmung_teilnahmen',
+	'abstimmung_zettel',
+	'anerkennungen',
+	// Paket 16: assignments (helper slots …), their short sign-up locks and the live mode of games
+	'einsaetze',
+	'einsatz_sperren',
+	'live_spiele'
+];
+
+// Codex review P7: this module only DESCRIBES the sample data (pure, no database access). Writing them is
+// done by src/lib/db.js («Testdaten zurücksetzen», the only database access of the app) and by the local
+// tools in scripts/seed-data.js (npm run seed, E2E reset; documented exception outside src/, only for the
+// local test database). Both delete exactly the collections in `leeren` and insert `dokumente`.
 // spielerName: the E2E tests use "Testspieler", so a test notices at once if the app
-// would show the live database ("Hallo Abilasan") instead of the test database.
-// returns: number of inserted units
-export async function schreibeBeispieldaten(db, { spielerName = spieler.name } = {}) {
-	for (const name of ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen']) {
-		await db.collection(name).deleteMany({});
-	}
-
-	// Copies, so that MongoDB does not add an _id to the shared sample objects.
-	// The main player comes first: older units without a player belong to the first player.
-	await db
-		.collection('spieler')
-		.insertMany([
-			{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.abilasan), name: spielerName },
-			...weitereSpieler()
-		]);
-	await db.collection('team').insertOne(structuredClone(team));
-	await db.collection('einheiten').insertMany(
-		einheiten.map((e) => ({
-			...structuredClone(e),
-			spielerId: SPIELER_IDS.abilasan,
-			erstelltAm: new Date()
-		}))
-	);
-	await db.collection('uebungen').insertMany(structuredClone(uebungen));
-	await db.collection('planvorlagen').insertMany(structuredClone(planvorlagen));
-
-	return einheiten.length;
+// would show the live database ("Hallo Flügel Test") instead of the test database.
+// returns: { leeren: [collection names], dokumente: { name: [docs] }, anzahlEinheiten }
+export function beispielSammlungen({ spielerName = spieler.name, kader = false } = {}) {
+	return {
+		leeren: ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen', ...TEAM_SAMMLUNGEN],
+		// Copies, so that MongoDB does not add an _id to the shared sample objects.
+		// The main player comes first: older units without a player belong to the first player.
+		dokumente: {
+			spieler: [
+				{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
+				...weitereSpieler(),
+				...(kader ? beispielKader() : [])
+			],
+			team: [structuredClone(team)],
+			einheiten: einheiten.map((e) => ({
+				...structuredClone(e),
+				spielerId: SPIELER_IDS.fluegel,
+				erstelltAm: new Date()
+			})),
+			uebungen: structuredClone(uebungen),
+			planvorlagen: structuredClone(planvorlagen)
+		},
+		anzahlEinheiten: einheiten.length
+	};
 }

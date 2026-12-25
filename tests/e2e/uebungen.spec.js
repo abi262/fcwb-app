@@ -2,7 +2,9 @@
 // exists. The trainer released all three clips for the preview (20.12.2026), he can still withdraw
 // single clips. The clip files are local only (gitignored, decision E3): where they are missing (CI,
 // online preview), the test checks that the text guide stays and says "Video folgt."
+import { MongoClient } from 'mongodb';
 import { test, expect } from './fixtures.js';
+import { bereinigeUri } from '../../scripts/seed-data.js';
 
 const CLIPS = [
 	{ id: 'wandliegestuetz', titel: 'Wandliegestütz' },
@@ -58,4 +60,41 @@ test('the trainer withdraws one clip: text only for it, the others stay; release
 	await expect(page.getByRole('status')).toContainText('«Hüftbrücke» ist freigegeben.');
 	await page.goto('/uebungen');
 	await expect(page.getByText('noch nicht vom Trainer freigegeben')).toHaveCount(0);
+});
+
+test('Übung im Detail: Aufbau, Fehler, Varianten und Videolink ohne Anfrage vor dem Tippen', async ({
+	page
+}) => {
+	const extern = [];
+	page.on('request', (r) => /fifatrainingcentre/.test(r.url()) && extern.push(r.url()));
+	const client = new MongoClient(bereinigeUri(process.env.DB_URI));
+	try {
+		await client.connect();
+		await client
+			.db(process.env.DB_NAME)
+			.collection('einheiten')
+			.updateOne(
+				{ titel: 'Stabilität für Richtungswechsel' },
+				{ $set: { uebungId: 'stabilitaet-richtungswechsel' } }
+			);
+	} finally {
+		await client.close();
+	}
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('/');
+	await page
+		.getByRole('link', { name: /Stabilität für Richtungswechsel/ })
+		.last()
+		.click();
+	const details = page.getByRole('region', { name: 'Übung im Detail' });
+	for (const text of ['Aufbau', 'Umfang', 'Typische Fehler', 'Leichter', 'Schwerer']) {
+		await expect(details.getByText(text, { exact: true })).toBeVisible();
+	}
+	await expect(details.getByText('2. Hüfte heben')).toBeVisible();
+	await expect(details.getByText('Entwurf: vom Trainer noch nicht geprüft.')).toBeVisible();
+	const link = details.getByRole('link', { name: /Video beim FIFA Training Centre/ });
+	await expect(link).toHaveAttribute('rel', /noopener/);
+	await expect(page.locator('iframe')).toHaveCount(0);
+	expect(extern).toEqual([]);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });

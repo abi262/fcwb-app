@@ -224,6 +224,31 @@ die nächste Woche, **damit** ich meine Woche reflektieren kann.
 
 Status: Kandidat; Entscheid nach Kano (K6).
 
+## ARDOR XI · Pakete 13–15 (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+
+| Nr.  | User Story                                                                                                                                                                   | Umsetzung                          | Test                                           |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------- |
+| US17 | **Als** Spieler **möchte ich** meine Spielerkarte mit Figur, Titel, Rang und OVR sehen, **damit** ich meine Entwicklung als Spielfigur erlebe.                               | `/profil`                          | `profil13.spec.js`                             |
+| US18 | **Als** Spieler **möchte ich** sehen, wie sich meine sechs Attribute entwickeln, **damit** ich weiss, woran ich arbeite.                                                     | `/profil/entwicklung` (Simulation) | `profil13.spec.js`, `entwicklung.test.js`      |
+| US19 | **Als** Spieler **möchte ich** private Ziele festlegen und Vorschläge nur auf Wunsch übernehmen, **damit** ich selbst entscheide.                                            | `/profil/ziele`                    | `profil13.spec.js`                             |
+| US20 | **Als** Spieler **möchte ich** bestimmen, was mein Team von meiner Karte sieht, **damit** Privates privat bleibt.                                                            | `/profil/sichtbarkeit`, Kader      | `profil13.spec.js`, `ardor-verbindung.spec.js` |
+| US21 | **Als** Spieler **möchte ich** freiwillig in wenigen Minuten meinen Spielertyp entdecken und jederzeit unterbrechen, **damit** der Einstieg Spass macht und nichts erzwingt. | `/erwachen`                        | `erwachen.spec.js`, `charaktere.test.js`       |
+| US22 | **Als** Spieler **möchte ich** freigeschaltete Trikots wählen, ohne meinen Rang zu verlieren, **damit** ich mein Lieblingstrikot tragen kann.                                | `/kabine`                          | `kabine.spec.js`, `kabine15.spec.js`           |
+| US23 | **Als** Spieler **möchte ich** einen Aufstieg nur teilen, wenn ich es will, **damit** kein Vergleichsdruck entsteht.                                                         | Kabine «Im Team teilen»            | `kabine15.spec.js`                             |
+| US24 | **Als** Trainer **möchte ich** später den Captain ernennen können, **damit** Sondereditionen echte Momente zeigen.                                                           | Schnittstelle Paket 16             | `trainerAktionen.test.js`                      |
+
+## ARDOR XI · Paket 16 Trainerbereich (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+
+| Nr.  | User Story                                                                                                                                                             | Umsetzung                     | Test                                                   |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------ |
+| US25 | **Als** Co-Trainer **möchte ich** mit einem eigenen Code dieselben Aufgaben erledigen wie der Trainer, **damit** wir die Arbeit teilen können.                         | `/trainer/anmelden`           | `trainer16-rollen.spec.js`, `rolle.test.js`            |
+| US26 | **Als** Trainer **möchte ich** auf einen Blick sehen, was vor dem nächsten Termin offen ist, **damit** ich nichts vergesse.                                            | `/trainer` (Dashboard)        | `trainer16-helfer.spec.js`, `trainerbereich.test.js`   |
+| US27 | **Als** Trainer **möchte ich** offene Antworten gesammelt sehen und als erinnert markieren, **damit** ich nicht jeden einzeln suchen muss.                             | `/trainer/team`               | `trainer16-helfer.spec.js`                             |
+| US28 | **Als** Spieler **möchte ich** mich für einen Helfereinsatz eintragen und wieder austragen, **damit** klar ist, wer kommt.                                             | `/team`, `/trainer/einsaetze` | `trainer16-helfer.spec.js`                             |
+| US29 | **Als** Trainer **möchte ich** bei einem Ausfall zuerst Ersatz mit passender Stammposition vorgeschlagen bekommen, **damit** ich keine zweite Position umstellen muss. | `/trainer/aufstellung`        | `trainer16-aufstellung.spec.js`, `aufstellung.test.js` |
+| US30 | **Als** Trainer **möchte ich** während des Spiels Tore und Wechsel erfassen und danach einen Bericht bestätigen, **damit** die Statistik stimmt.                       | `/trainer/live`               | `trainer16-live.spec.js`, `live.test.js`               |
+| US31 | **Als** Trainer **möchte ich** gewarnt werden, wenn der Co-Trainer inzwischen etwas geändert hat, **damit** keine Änderung verloren geht.                              | alle Trainerformulare         | `trainer16-*.spec.js` (zwei Browser-Kontexte)          |
+
 ## Won't – bewusst nicht in diesem Prototyp
 
 | Nr. | Was                                    | Begründung                                                                               |

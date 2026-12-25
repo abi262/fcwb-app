@@ -2,7 +2,9 @@ import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/
 import { DB_URI, DB_NAME } from '$app/env/private';
 import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
-import { planvorlagen, schreibeBeispieldaten } from '#lib/server/beispieldaten.js';
+import { beispielSammlungen, planvorlagen } from '#lib/server/beispieldaten.js';
+import { waehlerSchluessel } from '#lib/teamlogik.js';
+import { DEMO_MAX, demoDokumente, demoErlaubt } from '#lib/server/demo.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -41,7 +43,7 @@ function sortByWeekday(a, b) {
 // Example player:
 /*
 {
-  name: "Abilasan",
+  name: "Flügel Test",
   profil: { position: "fluegel", orte: ["gym", "zuhause"], niveau: "fit", fokus: "gemischt" }, // or null
   plan: { vorlageId: "gemischt", start: "2026-12-07", anpassungen: [{ woche, slot, uebungId }],
           extras: [{ woche, tag, uebungId }] },                                                 // or null
@@ -49,10 +51,13 @@ function sortByWeekday(a, b) {
 }
 */
 
-// returns: all players (oldest first) or null on database error
+// Paket 21: players of an own demo never appear in the roster, call-up or statistics of the shared team
+const OHNE_DEMO = { demo: { $exists: false } };
+
+// returns: all players of the team (oldest first, without demos) or null on database error
 async function getSpielerListe() {
 	try {
-		const liste = await db.collection('spieler').find({}).sort({ _id: 1 }).toArray();
+		const liste = await db.collection('spieler').find(OHNE_DEMO).sort({ _id: 1 }).toArray();
 		return liste.map(toPlain);
 	} catch (error) {
 		console.log(error.message);
@@ -78,7 +83,7 @@ async function getErsterSpielerId() {
 	try {
 		const erster = await db
 			.collection('spieler')
-			.findOne({}, { sort: { _id: 1 }, projection: { _id: 1 } });
+			.findOne(OHNE_DEMO, { sort: { _id: 1 }, projection: { _id: 1 } });
 		return erster?._id.toString() ?? null;
 	} catch (error) {
 		console.log(error.message);
@@ -108,6 +113,35 @@ const setzeSpielerkarte = (id, karte) =>
 // Equipped jersey in the Kabine (stable rank id "E" … "SSS"; the route checks that it is unlocked)
 // and the highest rank at that moment (to show a newly unlocked rank later)
 const setzeTrikot = (id, rangId, stand) => updateSpieler(id, { kabine: { trikot: rangId, stand } });
+// ARDOR XI (A3): voluntary extra mission of a calendar week ("2026-W51"), private, 0 XP and 0 points.
+// Only a tick in the player's own document; it never changes units, XP or season points.
+const setzeMission = (id, woche, erledigt) =>
+	/^\d{4}-W\d{2}$/.test(woche)
+		? updateSpieler(id, { [`missionen.${woche}`]: Boolean(erledigt) })
+		: Promise.resolve(false);
+
+// ARDOR XI Pakete 13–15: fields below `spieler.ardor` (character, Erwachen draft, appearance, pact, goals,
+// card settings, aura and effects, achievements; schema in src/lib/ardor.js). Only these sub-objects can
+// be written, each as a dot path ("erwachen.antworten"), so other player data is never overwritten.
+// None of them changes units, XP or season points.
+const ARDOR_BEREICHE = [
+	'charakter',
+	'erwachen',
+	'aussehen',
+	'pakt',
+	'ziele',
+	'profil',
+	'kabine',
+	'erfolge',
+	'einfuehrung' // Paket 21: step of the introduction { schritt, fertig }
+];
+function setzeArdor(id, felder) {
+	const pfade = Object.keys(felder ?? {});
+	if (!pfade.length || !pfade.every((p) => ARDOR_BEREICHE.includes(p.split('.')[0]))) {
+		return Promise.resolve(false);
+	}
+	return updateSpieler(id, Object.fromEntries(pfade.map((p) => [`ardor.${p}`, felder[p]])));
+}
 
 // Weekly quiz or review of one season week (Paket 07, README 4.1.8): saved once, never overwritten.
 // The filter only matches while this week has no entry yet, so a double click or two requests at the
@@ -200,19 +234,26 @@ async function speichereTeamwocheEntwurf(nr, inhalt) {
 	}
 }
 
-// Release the saved draft of a week in one atomic step (copies the draft, adds the date)
-// returns: true if released, false if there is no draft or on error
-async function gibTeamwocheFrei(nr) {
+// Release the saved draft of a week in one atomic step (copies the draft, adds the date and who released it).
+// Paket 16: with rev only the draft version the trainer previewed is released (no release of a draft the
+// other trainer changed in the meantime).
+// returns: true if released, false if there is no draft (or another version) or on error
+async function gibTeamwocheFrei(nr, rev = null, von = null) {
 	if (!Number.isInteger(nr)) return false;
 	const entwurf = `wochen.${nr}.entwurf`;
+	const bedingung = Number.isInteger(rev) ? revFilter(`${entwurf}.rev`, rev) : {};
 	try {
-		const result = await db.collection('team').updateOne({ [entwurf]: { $exists: true } }, [
-			{
-				$set: {
-					[`wochen.${nr}.freigabe`]: { $mergeObjects: [`$${entwurf}`, { am: '$$NOW' }] }
+		const result = await db
+			.collection('team')
+			.updateOne({ [entwurf]: { $exists: true }, ...bedingung }, [
+				{
+					$set: {
+						[`wochen.${nr}.freigabe`]: {
+							$mergeObjects: [`$${entwurf}`, { am: '$$NOW', freigegebenVon: { $literal: von } }]
+						}
+					}
 				}
-			}
-		]);
+			]);
 		return result.matchedCount === 1;
 	} catch (error) {
 		console.log(error.message);
@@ -232,6 +273,648 @@ async function setzeVideoFreigabe(id, freigegeben) {
 	} catch (error) {
 		console.log(error.message);
 		return false;
+	}
+}
+
+//////////////////////////////////////////
+// ARDOR XI (A5): team area – game days, replies, announcements, line-up, match reports, vote,
+// recognition. The routes validate every value (src/lib/teamlogik.js) and check the role on the
+// server; these functions only store. Ids of games are the OFV game numbers (spielplan.js),
+// ids of team trainings "training-YYYY-MM-DD".
+//////////////////////////////////////////
+
+// Run a database call; on an error log it and return the fallback (null or false)
+async function versuch(aufruf, fallback) {
+	try {
+		return await aufruf();
+	} catch (error) {
+		console.log(error.message);
+		return fallback;
+	}
+}
+
+const ohneId = ({ _id, ...rest }) => ({ ...rest, _id: _id?.toString() });
+
+// Example game day:
+/*
+{ terminId: "711975", aufgebot: ["64b…01", …], aufgebotAm: Date, version: 2,
+  zeit: "17:00", aenderungen: [{ am, alt: "16:30", neu: "17:00", grund }] }
+*/
+
+// returns: game day document of one appointment, null if none (or on error)
+const getSpieltag = (terminId) =>
+	versuch(async () => {
+		const doc = await db.collection('spieltage').findOne({ terminId: String(terminId) });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+// returns: all game day documents ([] on error is avoided: null so the page can show an error)
+const getSpieltage = () =>
+	versuch(async () => (await db.collection('spieltage').find({}).toArray()).map(ohneId), null);
+
+// Call-up by the trainer (players chosen by id). Saves a new version only for the call-up list.
+// returns: true if saved
+const setzeAufgebot = (terminId, spielerIds) =>
+	versuch(async () => {
+		const result = await db
+			.collection('spieltage')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { aufgebot: spielerIds, aufgebotAm: new Date() }, $setOnInsert: { version: 1 } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Short-notice change of the kick-off time: keeps the old time in the history and raises the
+// version, so earlier replies must be confirmed again. returns: true if saved
+const aendereSpielzeit = (terminId, altZeit, neuZeit, grund) =>
+	versuch(async () => {
+		const result = await db.collection('spieltage').updateOne(
+			{ terminId: String(terminId) },
+			{
+				$set: { zeit: neuZeit },
+				$inc: { version: 1 },
+				$push: { aenderungen: { am: new Date(), alt: altZeit, neu: neuZeit, grund } }
+			},
+			{ upsert: true }
+		);
+		return result.acknowledged;
+	}, false);
+
+// Reply of a player to an appointment (one per player and appointment, replaced on change).
+// grund is stored for the trainers only; the routes never send it to players.
+// returns: true if saved
+const speichereRueckmeldung = (terminId, spielerId, rueckmeldung) =>
+	versuch(async () => {
+		const result = await db
+			.collection('rueckmeldungen')
+			.updateOne(
+				{ terminId: String(terminId), spielerId },
+				{ $set: { ...rueckmeldung, terminId: String(terminId), spielerId, am: new Date() } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Read receipt of a changed appointment: the player saw version n
+const markiereGelesen = (terminId, spielerId, version) =>
+	versuch(async () => {
+		const result = await db
+			.collection('rueckmeldungen')
+			.updateOne(
+				{ terminId: String(terminId), spielerId },
+				{ $set: { gelesenVersion: version } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// returns: replies of one appointment, or of one player when spielerId is given; null on error
+const getRueckmeldungen = (terminId, spielerId = null) =>
+	versuch(async () => {
+		const filter = { terminId: String(terminId), ...(spielerId ? { spielerId } : {}) };
+		return (await db.collection('rueckmeldungen').find(filter).toArray()).map(ohneId);
+	}, null);
+
+// Announcements of the trainer with reactions and an optional poll.
+// { text, umfrage: { frage, optionen: [..] } | null, am, reaktionen: { spielerId: "👍" },
+//   stimmen: { spielerId: optionIndex } }
+const getAnkuendigungen = () =>
+	versuch(
+		async () =>
+			(await db.collection('ankuendigungen').find({}).sort({ am: -1 }).limit(20).toArray()).map(
+				ohneId
+			),
+		null
+	);
+
+const erstelleAnkuendigung = (ankuendigung) =>
+	versuch(async () => {
+		const result = await db
+			.collection('ankuendigungen')
+			.insertOne({ ...ankuendigung, am: new Date(), reaktionen: {}, stimmen: {} });
+		return result.acknowledged;
+	}, false);
+
+// one reaction or one poll answer per player (replaced on change); feld: "reaktionen" | "stimmen"
+const setzeAntwortAufAnkuendigung = (id, feld, spielerId, wert) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId || !['reaktionen', 'stimmen'].includes(feld)) return false;
+		const result = await db
+			.collection('ankuendigungen')
+			.updateOne({ _id: objectId }, { $set: { [`${feld}.${spielerId}`]: wert } });
+		return result.matchedCount === 1;
+	}, false);
+
+// Line-up of a game: { terminId, entwurf: { spots: { tw: spielerId, … }, bank: [ids], hinweis,
+//   aufgaben: { spotId: text } }, veroeffentlicht: { …same, am } | null }
+const getAufstellung = (terminId) =>
+	versuch(async () => {
+		const doc = await db.collection('aufstellungen').findOne({ terminId: String(terminId) });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+const speichereAufstellungsEntwurf = (terminId, entwurf) =>
+	versuch(async () => {
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { entwurf: { ...entwurf, gespeichertAm: new Date() } } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Publish the saved draft in one atomic step (players only ever see the published version)
+const veroeffentlicheAufstellung = (terminId) =>
+	versuch(async () => {
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne({ terminId: String(terminId), entwurf: { $exists: true } }, [
+				{ $set: { veroeffentlicht: { $mergeObjects: ['$entwurf', { am: '$$NOW' }] } } }
+			]);
+		return result.matchedCount === 1;
+	}, false);
+
+// Match report entered by the trainer: { terminId, toreFuer, toreGegen, ereignisse: [{ spielerId,
+//   art, minute }], minuten: { spielerId: n }, bestaetigt: true|false }. Only confirmed reports count.
+const getSpielberichte = () =>
+	versuch(async () => (await db.collection('spielberichte').find({}).toArray()).map(ohneId), null);
+
+const speichereSpielbericht = (terminId, bericht) =>
+	versuch(async () => {
+		const result = await db
+			.collection('spielberichte')
+			.updateOne(
+				{ terminId: String(terminId) },
+				{ $set: { ...bericht, terminId: String(terminId), gespeichertAm: new Date() } },
+				{ upsert: true }
+			);
+		return result.acknowledged;
+	}, false);
+
+// Player of the match (demo): who voted is stored apart from the ballots, so a ballot carries no
+// voter. A unique index on (terminId, waehler) makes a second vote of the same person fail, also for
+// requests at the same time (the database refuses the second insert).
+// Paket 16 (B1): the shared trainer vote (waehler "trainerteam") first renames an old participation
+// "trainer" of this game, so an old and a new trainer vote can never both count. "von": role label.
+// returns: "gespeichert", "vorhanden" or null on error
+async function gibStimme(terminId, waehler, fuer, gewicht, von = null) {
+	try {
+		const teilnahmen = db.collection('abstimmung_teilnahmen');
+		await teilnahmen.createIndex({ terminId: 1, waehler: 1 }, { unique: true });
+		const [schluessel, ...alte] = waehlerSchluessel(waehler);
+		if (alte.length) {
+			try {
+				await teilnahmen.updateMany(
+					{ terminId: String(terminId), waehler: { $in: alte } },
+					{ $set: { waehler: schluessel } }
+				);
+			} catch (error) {
+				// both keys exist already (not possible with this code): the vote is given
+				if (error.code === 11000) return 'vorhanden';
+				throw error;
+			}
+		}
+		try {
+			await teilnahmen.insertOne({
+				terminId: String(terminId),
+				waehler: schluessel,
+				am: new Date(),
+				...(von ? { von } : {})
+			});
+		} catch (error) {
+			if (error.code === 11000) return 'vorhanden';
+			throw error;
+		}
+		await db
+			.collection('abstimmung_zettel')
+			.insertOne({ terminId: String(terminId), fuer, gewicht });
+		return 'gespeichert';
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+const hatAbgestimmt = (terminId, waehler) =>
+	versuch(
+		async () =>
+			Boolean(
+				await db
+					.collection('abstimmung_teilnahmen')
+					.findOne({ terminId: String(terminId), waehler: { $in: waehlerSchluessel(waehler) } })
+			),
+		false
+	);
+
+// ballots only (no voter), plus the number of participants
+const getAbstimmung = (terminId) =>
+	versuch(async () => {
+		const zettel = await db
+			.collection('abstimmung_zettel')
+			.find({ terminId: String(terminId) }, { projection: { _id: 0, fuer: 1, gewicht: 1 } })
+			.toArray();
+		return { zettel };
+	}, null);
+
+// Recognition between players: { von, an, art, am } – shown to the team without the sender
+const getAnerkennungen = () =>
+	versuch(
+		async () =>
+			(
+				await db
+					.collection('anerkennungen')
+					.find({}, { projection: { von: 0 } })
+					.sort({ am: -1 })
+					.limit(30)
+					.toArray()
+			).map(ohneId),
+		null
+	);
+
+const gibAnerkennung = (von, an, art) =>
+	versuch(async () => {
+		const result = await db.collection('anerkennungen').insertOne({ von, an, art, am: new Date() });
+		return result.acknowledged;
+	}, false);
+
+//////////////////////////////////////////
+// Paket 16: trainer area (trainer and co-trainer, same rights). Optimistic versions (decision 2a/4):
+// an editable object carries `rev`; a change is only saved when the number sent by the form is still
+// the stored one, otherwise the function returns "konflikt" and nothing is overwritten.
+// `von` is the role ("trainer" | "co") of who saved, shown as «Trainer» / «Co-Trainer».
+//////////////////////////////////////////
+
+// filter part "the stored version is still `rev`" (0 = never saved with a version)
+const revFilter = (feld, rev) =>
+	rev === 0 ? { $or: [{ [feld]: { $exists: false } }, { [feld]: 0 }] } : { [feld]: rev };
+
+// unique indexes the version checks rely on (one document per game); created once per server start
+let eindeutigBereit = null;
+function eindeutigeIndexe() {
+	eindeutigBereit ??= Promise.all([
+		db.collection('aufstellungen').createIndex({ terminId: 1 }, { unique: true }),
+		db.collection('spielberichte').createIndex({ terminId: 1 }, { unique: true }),
+		db.collection('live_spiele').createIndex({ terminId: 1 }, { unique: true }),
+		// a lock of a player for the sign-up check lasts at most 30 seconds (see sperreSpieler)
+		db.collection('einsatz_sperren').createIndex({ am: 1 }, { expireAfterSeconds: 30 })
+	]).catch((error) => {
+		eindeutigBereit = null;
+		throw error;
+	});
+	return eindeutigBereit;
+}
+
+// Save the line-up draft only if it is still version `rev`.
+// returns: "gespeichert", "konflikt" or null on error
+async function speichereAufstellungMitVersion(terminId, entwurf, rev, von) {
+	try {
+		await eindeutigeIndexe();
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne(
+				{ terminId: String(terminId), ...revFilter('entwurf.rev', rev) },
+				{ $set: { entwurf: { ...entwurf, rev: rev + 1, von, gespeichertAm: new Date() } } },
+				{ upsert: rev === 0 }
+			);
+		return result.matchedCount === 1 || result.upsertedCount === 1 ? 'gespeichert' : 'konflikt';
+	} catch (error) {
+		if (error.code === 11000) return 'konflikt';
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Publish exactly the draft the trainer saw (version `rev`). returns: "gespeichert", "konflikt" or null
+const veroeffentlicheAufstellungMitVersion = (terminId, rev, von) =>
+	versuch(async () => {
+		const result = await db
+			.collection('aufstellungen')
+			.updateOne({ terminId: String(terminId), 'entwurf.rev': rev }, [
+				{ $set: { veroeffentlicht: { $mergeObjects: ['$entwurf', { am: '$$NOW', von }] } } }
+			]);
+		return result.matchedCount === 1 ? 'gespeichert' : 'konflikt';
+	}, null);
+
+// Match report with version: one document per game (unique index), so statistics never count a game
+// twice. returns: "gespeichert", "konflikt" or null on error
+async function speichereSpielberichtMitVersion(terminId, bericht, rev, von) {
+	try {
+		await eindeutigeIndexe();
+		const result = await db.collection('spielberichte').updateOne(
+			{ terminId: String(terminId), ...revFilter('rev', rev) },
+			{
+				$set: {
+					...bericht,
+					terminId: String(terminId),
+					rev: rev + 1,
+					von,
+					gespeichertAm: new Date()
+				}
+			},
+			{ upsert: rev === 0 }
+		);
+		return result.matchedCount === 1 || result.upsertedCount === 1 ? 'gespeichert' : 'konflikt';
+	} catch (error) {
+		if (error.code === 11000) return 'konflikt';
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Confirm the report the trainer saw (version `rev`); only then it counts in the statistics
+const bestaetigeSpielbericht = (terminId, rev, von) =>
+	versuch(async () => {
+		const result = await db.collection('spielberichte').updateOne(
+			{ terminId: String(terminId), rev },
+			{
+				$set: { bestaetigt: true, bestaetigtVon: von, bestaetigtAm: new Date(), korrigiert: false },
+				$inc: { rev: 1 }
+			}
+		);
+		return result.matchedCount === 1 ? 'gespeichert' : 'konflikt';
+	}, null);
+
+// Team week draft with version (team.wochen.<nr>.entwurf.rev). returns: "gespeichert", "konflikt" or null
+const speichereTeamwocheMitVersion = (nr, inhalt, rev, von) =>
+	versuch(async () => {
+		if (!Number.isInteger(nr)) return null;
+		const feld = `wochen.${nr}.entwurf`;
+		const result = await db.collection('team').updateOne(revFilter(`${feld}.rev`, rev), {
+			$set: { [feld]: { ...inhalt, rev: rev + 1, von, gespeichertAm: new Date() } }
+		});
+		return result.matchedCount === 1 ? 'gespeichert' : 'konflikt';
+	}, null);
+
+// Team goal shown to all players, with version. returns: "gespeichert", "konflikt" or null
+const setzeTeamziel = (teamziel, rev, von) =>
+	versuch(async () => {
+		const result = await db.collection('team').updateOne(revFilter('teamzielRev', rev), {
+			$set: { teamziel, teamzielRev: rev + 1, teamzielVon: von, teamzielAm: new Date() }
+		});
+		return result.matchedCount === 1 ? 'gespeichert' : 'konflikt';
+	}, null);
+
+// Reminder PREPARED by the trainer (nothing is sent): spieltage.erinnert.<spielerId> = date
+const markiereErinnert = (terminId, spielerIds) =>
+	versuch(async () => {
+		const jetzt = new Date();
+		const result = await db.collection('spieltage').updateOne(
+			{ terminId: String(terminId) },
+			{
+				$set: Object.fromEntries(spielerIds.map((id) => [`erinnert.${id}`, jetzt])),
+				$setOnInsert: { version: 1 }
+			},
+			{ upsert: true }
+		);
+		return result.acknowledged;
+	}, false);
+
+// Assignments (helper slots, club events, test games, material, car pools, single tasks):
+// { titel, art, datum, von, bis, ort, plaetze, hinweis, zusagen: [{ spielerId, am }],
+//   anfragen: [{ spielerId, am, status: 'offen' | 'abgelehnt' }] (Paket 23, missing in older ones), rev, von… }
+// Places held at the moment: confirmed sign-ups plus open requests (used inside the atomic updates)
+const BELEGT = {
+	$add: [
+		{ $size: '$zusagen' },
+		{
+			$size: {
+				$filter: {
+					input: { $ifNull: ['$anfragen', []] },
+					cond: { $eq: ['$$this.status', 'offen'] }
+				}
+			}
+		}
+	]
+};
+const getEinsaetze = () =>
+	versuch(
+		async () =>
+			(await db.collection('einsaetze').find({}).sort({ datum: 1, von: 1 }).toArray()).map(ohneId),
+		null
+	);
+
+const getEinsatz = (id) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return null;
+		const doc = await db.collection('einsaetze').findOne({ _id: objectId });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+const erstelleEinsatz = (werte, rolle) =>
+	versuch(async () => {
+		const result = await db.collection('einsaetze').insertOne({
+			...werte,
+			zusagen: [],
+			anfragen: [],
+			rev: 1,
+			erstelltVon: rolle,
+			am: new Date()
+		});
+		return result.insertedId.toString();
+	}, null);
+
+// Change an assignment only if it is still version `rev` and keeps room for the existing sign-ups.
+// returns: "gespeichert", "konflikt", "zuwenig" (fewer places than sign-ups) or null
+const aendereEinsatz = (id, rev, werte, rolle) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return null;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne(
+				{ _id: objectId, rev, $expr: { $lte: [BELEGT, werte.plaetze] } },
+				{ $set: { ...werte, geaendertVon: rolle, geaendertAm: new Date() }, $inc: { rev: 1 } }
+			);
+		if (result.matchedCount === 1) return 'gespeichert';
+		const jetzt = await db.collection('einsaetze').findOne({ _id: objectId });
+		if (!jetzt) return null;
+		return jetzt.rev !== rev ? 'konflikt' : 'zuwenig';
+	}, null);
+
+const loescheEinsatz = (id, rev) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return null;
+		const result = await db.collection('einsaetze').deleteOne({ _id: objectId, rev });
+		return result.deletedCount === 1 ? 'gespeichert' : 'konflikt';
+	}, null);
+
+// A short lock per player, so two sign-ups of the same player at the same time are checked one after
+// the other (time overlap across assignments). The lock document expires after 30 s (TTL index) if a
+// server function stops in between. returns: true if this request holds the lock
+async function sperreSpieler(spielerId) {
+	await eindeutigeIndexe();
+	for (let versuchNr = 0; versuchNr < 40; versuchNr++) {
+		try {
+			await db
+				.collection('einsatz_sperren')
+				.insertOne({ _id: `spieler:${spielerId}`, am: new Date() });
+			return true;
+		} catch (error) {
+			if (error.code !== 11000) throw error;
+			await new Promise((r) => setTimeout(r, 50));
+		}
+	}
+	return false;
+}
+
+const gibSpielerFrei = (spielerId) =>
+	versuch(() => db.collection('einsatz_sperren').deleteOne({ _id: `spieler:${spielerId}` }), null);
+
+// Sign-up in ONE atomic step: only if there is still a free place and the player is not signed up yet
+// (no overbooking, no double booking, also for requests at the same time).
+// returns: "gespeichert", "voll", "doppelt", "unbekannt" or null on error
+const sageEinsatzZu = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return 'unbekannt';
+		// an own open request already holds the place: it becomes the confirmation
+		const angefragt = await db.collection('einsaetze').updateOne(
+			{
+				_id: objectId,
+				'zusagen.spielerId': { $ne: spielerId },
+				anfragen: { $elemMatch: { spielerId, status: 'offen' } }
+			},
+			{ $pull: { anfragen: { spielerId } }, $push: { zusagen: { spielerId, am: new Date() } } }
+		);
+		if (angefragt.modifiedCount === 1) return 'gespeichert';
+		const result = await db.collection('einsaetze').updateOne(
+			{
+				_id: objectId,
+				'zusagen.spielerId': { $ne: spielerId },
+				$expr: { $lt: [BELEGT, '$plaetze'] }
+			},
+			// a player who declined before may change his mind while a place is free
+			{ $pull: { anfragen: { spielerId } }, $push: { zusagen: { spielerId, am: new Date() } } }
+		);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const jetzt = await db.collection('einsaetze').findOne({ _id: objectId });
+		if (!jetzt) return 'unbekannt';
+		return jetzt.zusagen.some((z) => z.spielerId === spielerId) ? 'doppelt' : 'voll';
+	}, null);
+
+const sageEinsatzAb = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return false;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne({ _id: objectId }, { $pull: { zusagen: { spielerId } } });
+		return result.matchedCount === 1;
+	}, false);
+
+// Paket 23: the trainer asks a player. Atomic: only while a place is free and the player is neither
+// confirmed nor asked. returns: "gespeichert", "voll", "doppelt", "unbekannt" or null on error
+const frageEinsatzAn = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return 'unbekannt';
+		const result = await db.collection('einsaetze').updateOne(
+			{
+				_id: objectId,
+				'zusagen.spielerId': { $ne: spielerId },
+				'anfragen.spielerId': { $ne: spielerId },
+				$expr: { $lt: [BELEGT, '$plaetze'] }
+			},
+			{ $push: { anfragen: { spielerId, am: new Date(), status: 'offen' } } }
+		);
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const jetzt = await db.collection('einsaetze').findOne({ _id: objectId });
+		if (!jetzt) return 'unbekannt';
+		return [...jetzt.zusagen, ...(jetzt.anfragen ?? [])].some((z) => z.spielerId === spielerId)
+			? 'doppelt'
+			: 'voll';
+	}, null);
+
+// The player declines an open request (no reason stored). returns: true if there was one
+const lehneAnfrageAb = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return false;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne(
+				{ _id: objectId, anfragen: { $elemMatch: { spielerId, status: 'offen' } } },
+				{ $set: { 'anfragen.$.status': 'abgelehnt', 'anfragen.$.beantwortetAm': new Date() } }
+			);
+		return result.modifiedCount === 1;
+	}, false);
+
+// The trainer takes a request back or clears a declined one (the player can then be asked again)
+const nimmAnfrageZurueck = (id, spielerId) =>
+	versuch(async () => {
+		const objectId = toObjectId(id);
+		if (!objectId) return false;
+		const result = await db
+			.collection('einsaetze')
+			.updateOne({ _id: objectId }, { $pull: { anfragen: { spielerId } } });
+		return result.modifiedCount === 1;
+	}, false);
+
+// Live mode of a game (B6): { terminId, rev, status, abschnitte: [{ nr, start, ende }],
+//   ereignisse: [{ id, art, spielerId, minute, text, am }], formulare: [ids] }
+// Times are server time stamps, so a reload or a second device shows the same clock.
+const getLive = (terminId) =>
+	versuch(async () => {
+		const doc = await db.collection('live_spiele').findOne({ terminId: String(terminId) });
+		return doc ? ohneId(doc) : null;
+	}, null);
+
+// One live action in one atomic step. formularId: id of the sent form; a second submit of the same form
+// (double click, reload) changes nothing. bedingung: extra filter (e.g. status), aenderung: update.
+// returns: "gespeichert", "doppelt", "konflikt" (state changed meanwhile) or null on error
+async function liveAktion(terminId, formularId, bedingung, aenderung) {
+	try {
+		await eindeutigeIndexe();
+		const filter = { terminId: String(terminId), ...bedingung };
+		const update = {
+			...aenderung,
+			$push: { ...(aenderung.$push ?? {}), formulare: formularId },
+			$inc: { ...(aenderung.$inc ?? {}), rev: 1 }
+		};
+		const result = await db
+			.collection('live_spiele')
+			.updateOne({ ...filter, formulare: { $ne: formularId } }, update);
+		if (result.matchedCount === 1) return 'gespeichert';
+		const jetzt = await db.collection('live_spiele').findOne({ terminId: String(terminId) });
+		if (jetzt?.formulare?.includes(formularId)) return 'doppelt';
+		return 'konflikt';
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
+// Start the live mode of a game once (a second start finds the document and changes nothing)
+async function starteLive(terminId, formularId, rolle) {
+	try {
+		await eindeutigeIndexe();
+		const result = await db.collection('live_spiele').updateOne(
+			{ terminId: String(terminId) },
+			{
+				$setOnInsert: {
+					terminId: String(terminId),
+					rev: 1,
+					status: 'laeuft',
+					abschnitte: [{ nr: 1, start: new Date(), ende: null }],
+					ereignisse: [],
+					formulare: [formularId],
+					gestartetVon: rolle
+				}
+			},
+			{ upsert: true }
+		);
+		return result.upsertedCount === 1 ? 'gespeichert' : 'doppelt';
+	} catch (error) {
+		if (error.code === 11000) return 'doppelt';
+		console.log(error.message);
+		return null;
 	}
 }
 
@@ -509,13 +1192,92 @@ async function deleteEinheit(id) {
 // returns: true if done, otherwise false
 async function setzeTestdatenZurueck() {
 	try {
-		await schreibeBeispieldaten(db);
+		// Codex review P7: the sample data module is pure; the writing happens here
+		// Paket 23: a database that was seeded with the sample squad gets it back
+		const kader = (await db.collection('spieler').countDocuments({ nurKader: true })) > 0;
+		const { leeren, dokumente } = beispielSammlungen({ kader });
+		// Paket 21: running demos of other people are not part of the shared sample data and stay
+		const demos = await db
+			.collection('spieler')
+			.find({ demo: { $exists: true } }, { projection: { _id: 1 } })
+			.toArray();
+		const loeschen = {
+			spieler: OHNE_DEMO,
+			einheiten: { spielerId: { $nin: demos.map((d) => d._id.toString()) } }
+		};
+		for (const name of leeren) await db.collection(name).deleteMany(loeschen[name] ?? {});
+		for (const [name, docs] of Object.entries(dokumente)) {
+			if (docs.length > 0) await db.collection(name).insertMany(docs);
+		}
 		return true;
 	} catch (error) {
 		console.log(error.message);
 		return false;
 	}
 }
+
+//////////////////////////////////////////
+// Own demo per test person (Paket 21, src/lib/server/demo.js). Only in test and preview databases.
+//////////////////////////////////////////
+
+const demoAktiv = demoErlaubt(DB_NAME);
+
+async function loescheDemos(filter) {
+	const demos = await db
+		.collection('spieler')
+		.find({ demo: { $exists: true }, ...filter }, { projection: { _id: 1 } })
+		.toArray();
+	if (!demos.length) return;
+	await db
+		.collection('einheiten')
+		.deleteMany({ spielerId: { $in: demos.map((d) => d._id.toString()) } });
+	await db.collection('spieler').deleteMany({ _id: { $in: demos.map((d) => d._id) } });
+}
+
+// Start a demo: removes expired demos and the earlier demo of this device (no growing pile of data).
+// returns: id of the new player, "voll" (too many demos) or null on error
+const starteDemo = (vorlage, { schluesselHash, alterHash = null, tag, heuteIso }) =>
+	versuch(async () => {
+		if (!demoAktiv) return null;
+		const id = new ObjectId().toString();
+		const neu = demoDokumente(vorlage, { id, schluesselHash, tag, heuteIso });
+		if (!neu) return null;
+		await loescheDemos({ 'demo.ablauf': { $lte: new Date() } });
+		const anzahl = await db.collection('spieler').countDocuments({ demo: { $exists: true } });
+		if (anzahl >= DEMO_MAX) return 'voll';
+		if (neu.einheiten.length) await db.collection('einheiten').insertMany(neu.einheiten);
+		await db.collection('spieler').insertOne(neu.spieler);
+		// only after the new demo exists, so a failure never costs the running one
+		if (alterHash) await loescheDemos({ 'demo.schluessel': alterHash });
+		return id;
+	}, null);
+
+// returns: player of the running demo with this key hash, or null
+const getDemo = (schluesselHash) =>
+	versuch(async () => {
+		if (!demoAktiv || !schluesselHash) return null;
+		return toPlain(
+			await db
+				.collection('spieler')
+				.findOne({ 'demo.schluessel': schluesselHash, 'demo.ablauf': { $gt: new Date() } })
+		);
+	}, null);
+
+// Put exactly one demo back to its start state (same id and key). returns: true if done
+const setzeDemoZurueck = (schluesselHash, { tag, heuteIso }) =>
+	versuch(async () => {
+		const alt = await getDemo(schluesselHash);
+		if (!alt) return false;
+		const neu = demoDokumente(alt.demo.vorlage, { id: alt._id, schluesselHash, tag, heuteIso });
+		const { _id, ...felder } = neu.spieler;
+		const result = await db
+			.collection('spieler')
+			.replaceOne({ _id, 'demo.schluessel': schluesselHash }, felder);
+		if (result.matchedCount !== 1) return false;
+		await db.collection('einheiten').deleteMany({ spielerId: alt._id });
+		if (neu.einheiten.length) await db.collection('einheiten').insertMany(neu.einheiten);
+		return true;
+	}, false);
 
 // export all functions so that they can be used in other files
 export default {
@@ -526,6 +1288,8 @@ export default {
 	setzePlan,
 	setzeSpielerkarte,
 	setzeTrikot,
+	setzeMission,
+	setzeArdor,
 	speichereWochenabschluss,
 	getUebungen,
 	getPlanvorlagen,
@@ -533,6 +1297,48 @@ export default {
 	speichereTeamwocheEntwurf,
 	gibTeamwocheFrei,
 	setzeVideoFreigabe,
+	getSpieltag,
+	getSpieltage,
+	setzeAufgebot,
+	aendereSpielzeit,
+	speichereRueckmeldung,
+	markiereGelesen,
+	getRueckmeldungen,
+	getAnkuendigungen,
+	erstelleAnkuendigung,
+	setzeAntwortAufAnkuendigung,
+	getAufstellung,
+	speichereAufstellungsEntwurf,
+	veroeffentlicheAufstellung,
+	getSpielberichte,
+	speichereSpielbericht,
+	gibStimme,
+	hatAbgestimmt,
+	getAbstimmung,
+	getAnerkennungen,
+	gibAnerkennung,
+	speichereAufstellungMitVersion,
+	veroeffentlicheAufstellungMitVersion,
+	speichereSpielberichtMitVersion,
+	bestaetigeSpielbericht,
+	speichereTeamwocheMitVersion,
+	setzeTeamziel,
+	markiereErinnert,
+	getEinsaetze,
+	getEinsatz,
+	erstelleEinsatz,
+	aendereEinsatz,
+	loescheEinsatz,
+	sperreSpieler,
+	gibSpielerFrei,
+	sageEinsatzZu,
+	sageEinsatzAb,
+	frageEinsatzAn,
+	lehneAnfrageAb,
+	nimmAnfrageZurueck,
+	getLive,
+	liveAktion,
+	starteLive,
 	getEinheiten,
 	erzeugePlanEinheiten,
 	ersetzePlanEinheit,
@@ -546,5 +1352,9 @@ export default {
 	setzeFeedback,
 	setzePause,
 	deleteEinheit,
-	setzeTestdatenZurueck
+	setzeTestdatenZurueck,
+	demoAktiv,
+	starteDemo,
+	getDemo,
+	setzeDemoZurueck
 };

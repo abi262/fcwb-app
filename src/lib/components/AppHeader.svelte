@@ -1,9 +1,14 @@
 <script>
-	// Blue header on every page (design variant "Trikot": jersey stripes and the club crest).
+	// Blue header on every page (design variant "Trikot": jersey stripes). Paket 23: ARDOR XI logo everywhere,
+	// the club crest only on the team pages and only on this computer (dev).
 	// Optional back link ("← Zur Wochenübersicht"). ueberlappend: extra space at the bottom,
 	// so the first card of the weekly overview can overlap the header.
 	// aktionHref/aktionText: optional link next to the title, visible without scrolling
 	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
+	import ArdorMarke from './ArdorMarke.svelte';
+	import CharakterFigur from './CharakterFigur.svelte';
+	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
+	import { dev } from '$app/environment';
 	let {
 		titel,
 		untertitel = '',
@@ -11,18 +16,20 @@
 		zurueckText = '',
 		aktionHref = '',
 		aktionText = '',
-		ueberlappend = false
+		ueberlappend = false,
+		// Paket 21: own figure of the player on the team banner
+		figur = 'f6'
 	} = $props();
 </script>
 
 <header class="app-header" class:ueberlappend>
-	<div class="header-inhalt">
+	<div class="header-inhalt" class:team={titel === 'Team'}>
+		{#if titel === 'Team'}<div class="banner" aria-hidden="true">
+				<CharakterFigur {figur} ansicht="portrait" effekte={0} />
+			</div>{/if}
 		<p class="marke">
-			<!-- Crest used with the club's permission; decorative, the text names the club.
-			     Since 4.1.5 the PNG delivered by the club contact (whole crest, original aspect ratio);
-			     the former static/fcwb-logo.jpg stays in the repository as the original. -->
-			<img class="logo" src="/fcwb/vereinswappen.png" alt="" width="40" height="40" />
-			<span>FCWB · 2. Mannschaft · Rückrunde</span>
+			<ArdorMarke verein="FCWB · 2. Mannschaft · Rückrunde" />
+			{#if dev && titel === 'Team'}<Vereinsabzeichen groesse={36} />{/if}
 		</p>
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
@@ -44,6 +51,26 @@
 </header>
 
 <style>
+	.team {
+		position: relative;
+		isolation: isolate;
+		background: #051831;
+		overflow: hidden;
+	}
+	.team .marke,
+	.team h1,
+	.team .unterzeile {
+		position: relative;
+		width: 64%;
+		text-shadow: 0 2px 4px #020a1d;
+	}
+	.banner {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 46%;
+		mask-image: linear-gradient(90deg, transparent, black 42%);
+		pointer-events: none;
+	}
 	.app-header {
 		color: var(--auf-farbe);
 		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
@@ -66,16 +93,6 @@
 		align-items: center;
 		gap: var(--abstand-2);
 		margin: 0 0 var(--abstand-2);
-		font-size: 0.75rem;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-	.logo {
-		width: 40px;
-		height: 40px;
-		object-fit: contain;
-		flex: none;
 	}
 	.zurueck {
 		display: inline-flex;

@@ -1,4 +1,6 @@
+import { dev } from '$app/environment';
 import db from '#lib/db.js';
+import { einheitFuerSitzung } from '#lib/server/spieler.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS, zaehltAlsErledigt } from '#lib/status.js';
 import { heute } from '#lib/server/heute.js';
@@ -11,8 +13,8 @@ import {
 } from '#lib/uebungsvideos.js';
 
 // Detail page of a unit
-export async function load({ params, url, fetch }) {
-	const einheit = await db.getEinheit(params.id);
+export async function load({ params, url, fetch, cookies }) {
+	const einheit = await einheitFuerSitzung(cookies, params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
@@ -21,7 +23,7 @@ export async function load({ params, url, fetch }) {
 	const liste = mitFreigaben(team?.videoFreigaben);
 	const clips =
 		einheit.uebungId && CLIPS_ZUR_UEBUNG[einheit.uebungId]
-			? clipsFuer(einheit.uebungId, await vorhandeneDateien(fetch, liste), liste)
+			? clipsFuer(einheit.uebungId, await vorhandeneDateien(fetch, liste, { lokal: dev }), liste)
 			: [];
 	return {
 		einheit,
@@ -34,7 +36,8 @@ export async function load({ params, url, fetch }) {
 }
 
 // Only these explicit actions change the status. Opening the page or going back is navigation only.
-async function setzeStatus(id, status, meldung) {
+async function setzeStatus(cookies, id, status, meldung) {
+	if (!(await einheitFuerSitzung(cookies, id))) error(404, 'Diese Einheit gibt es nicht (mehr).');
 	const ok = await db.updateStatus(id, status);
 	if (!ok) {
 		// Deleted in the meantime (e.g. by the trainer) or invalid id: say so instead of "try again"
@@ -50,12 +53,16 @@ async function setzeStatus(id, status, meldung) {
 }
 
 export const actions = {
-	erledigt: async ({ params }) => setzeStatus(params.id, STATUS.ERLEDIGT, 'erledigt'),
-	auslassen: async ({ params }) => setzeStatus(params.id, STATUS.AUSGELASSEN, 'ausgelassen'),
-	offen: async ({ params }) => setzeStatus(params.id, STATUS.OFFEN, 'offen'),
+	erledigt: async ({ params, cookies }) =>
+		setzeStatus(cookies, params.id, STATUS.ERLEDIGT, 'erledigt'),
+	auslassen: async ({ params, cookies }) =>
+		setzeStatus(cookies, params.id, STATUS.AUSGELASSEN, 'ausgelassen'),
+	offen: async ({ params, cookies }) => setzeStatus(cookies, params.id, STATUS.OFFEN, 'offen'),
 
 	// Optional feedback on a completed unit (README 4.1.1); does not change the status
-	feedback: async ({ params, request }) => {
+	feedback: async ({ params, request, cookies }) => {
+		if (!(await einheitFuerSitzung(cookies, params.id)))
+			error(404, 'Diese Einheit gibt es nicht (mehr).');
 		const { werte, fehler, feedback, gueltig } = pruefeFeedback(await request.formData());
 		if (!gueltig) {
 			return fail(400, { feedbackWerte: werte, feedbackFehler: fehler });

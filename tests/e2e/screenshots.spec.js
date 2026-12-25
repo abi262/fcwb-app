@@ -1,6 +1,6 @@
 // Screenshots for the README (not part of the normal test run).
 // Run: $env:SCREENSHOTS=1; npx playwright test screenshots --project=iphone
-import { test, expect, SPIELER_IDS } from './fixtures.js';
+import { test, expect, SPIELER_IDS, gemeinsameSpieler } from './fixtures.js';
 import { bereinigeUri, seedDatabase } from '../../scripts/seed-data.js';
 
 test.skip(!process.env.SCREENSHOTS, 'only on request (SCREENSHOTS=1)');
@@ -97,6 +97,7 @@ test('Screenshots der Trainingspläne', async ({ page, context }) => {
 
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await foto('13-wer-bist-du');
 
 	await page.waitForLoadState('networkidle');
@@ -119,6 +120,7 @@ test('Screenshots der Trainingspläne', async ({ page, context }) => {
 	await foto('17-uebung-tauschen');
 
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Torwart Test' }).click();
 	await page.getByText('Hallo Torwart Test').waitFor();

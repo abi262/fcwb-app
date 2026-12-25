@@ -7,11 +7,11 @@ test('team page: 4-3-3, role of the own position, no draft, game of the week', a
 	startseite
 }) => {
 	await startseite();
+	// ARDOR XI (A1): Team is a tab of the main navigation now (before: «Mehr» → Team)
 	await page
 		.getByRole('navigation', { name: 'Hauptnavigation' })
-		.getByRole('link', { name: 'Mehr' })
+		.getByRole('link', { name: 'Team' })
 		.click();
-	await page.getByRole('link', { name: /^Team/ }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Team' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: '4-3-3', exact: true })).toBeVisible();
 	// the test player plays on the wing

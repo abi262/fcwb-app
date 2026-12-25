@@ -13,6 +13,21 @@ export const POSITION_LABEL = {
 	sturm: 'Sturm'
 };
 
+// Paket 21: optional role of a defender (profil.unterrolle). Older profiles have none and stay valid.
+// Only a label and an order of suggestions: no other training rules, no weights.
+export const UNTERROLLE_LABEL = { innen: 'Innen', aussen: 'Aussen', flexibel: 'Flexibel' };
+const UNTERROLLE_TEXT = {
+	innen: 'Innenverteidigung',
+	aussen: 'Aussenverteidigung',
+	flexibel: 'Verteidigung (flexibel)'
+};
+
+/** Position of a profile as text, with the role of a defender when it is known; null without position */
+export function positionText(profil) {
+	const label = POSITION_LABEL[profil?.position] ?? null;
+	return (profil?.position === 'verteidigung' && UNTERROLLE_TEXT[profil.unterrolle]) || label;
+}
+
 export const ORT_LABEL = { gym: 'Gym (Abo)', zuhause: 'Zuhause', draussen: 'Draussen' };
 
 // Short labels for a unit ("Ort" field of a unit)

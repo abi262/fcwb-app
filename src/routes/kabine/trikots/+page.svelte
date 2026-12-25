@@ -1,5 +1,6 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
 
 	let { data } = $props();
@@ -11,7 +12,7 @@
 
 <AppHeader
 	titel="Trikot-Show"
-	untertitel="Acht Trikots von Heimblau bis Götterkrone"
+	untertitel="Acht Trikots von Ursprung bis Apotheosis"
 	zurueckHref="/kabine"
 	zurueckText="Zur Kabine"
 />
@@ -57,9 +58,25 @@
 		{#if data.rang.torwartKit}
 			<div class="torwart">
 				<p class="label-klein">Torwart-Variante</p>
-				<TrikotKarte rang={data.rang} bild={data.rang.torwartKit} hinweis="Gleiche Stufe" />
+				<TrikotKarte rang={data.rang} kit="TW-{data.rang.id}" hinweis="Gleiche Stufe" />
 			</div>
 		{/if}
+	</section>
+
+	<!-- looking only: nothing is unlocked or put on -->
+	<section class="karte anprobe" aria-labelledby="anprobe-titel">
+		<h2 id="anprobe-titel">So sähe es an dir aus</h2>
+		<div class="spiegel" style:--rangfarbe={data.rang.farbe}>
+			<CharakterFigur
+				figur={data.figur}
+				kit={data.rang.id}
+				aura={{ haupt: data.rang.farbe }}
+				beschreibung="Vorschau: deine Figur im Trikot {data.rang.name}"
+			/>
+		</div>
+		<p class="leise">
+			Nur eine Vorschau. Anlegen kannst du ein Trikot, wenn es freigeschaltet ist.
+		</p>
 	</section>
 
 	<a class="btn btn-sekundaer" href="/kabine">Zurück zur Kabine</a>
@@ -106,6 +123,19 @@
 	.vergleich .label-klein,
 	.torwart .label-klein {
 		margin: 0 0 0.3rem;
+	}
+	.anprobe {
+		display: grid;
+		gap: 0.6rem;
+		text-align: center;
+	}
+	.anprobe h2,
+	.anprobe p {
+		margin: 0;
+	}
+	.spiegel {
+		width: min(100%, 300px);
+		margin: 0 auto;
 	}
 	.torwart {
 		margin-top: 0.75rem;

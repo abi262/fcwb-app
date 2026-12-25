@@ -1,11 +1,12 @@
 import db from '#lib/db.js';
+import { einheitFuerSitzung } from '#lib/server/spieler.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS } from '#lib/status.js';
 import { pruefeErsatz } from '#lib/validation.js';
 
 // Form "Andere Aktivität" (own activity instead of the planned unit, README 4.1.1)
-export async function load({ params }) {
-	const einheit = await db.getEinheit(params.id);
+export async function load({ params, cookies }) {
+	const einheit = await einheitFuerSitzung(cookies, params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
@@ -17,7 +18,9 @@ export async function load({ params }) {
 }
 
 export const actions = {
-	ersetzen: async ({ params, request }) => {
+	ersetzen: async ({ params, request, cookies }) => {
+		if (!(await einheitFuerSitzung(cookies, params.id)))
+			error(404, 'Diese Einheit gibt es nicht (mehr).');
 		const { werte, fehler, ersatz, gueltig } = pruefeErsatz(await request.formData());
 		if (!gueltig) {
 			return fail(400, { werte, fehler });

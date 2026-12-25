@@ -201,3 +201,135 @@ entschieden.
     - Kontext: Die E2E-Tests liefen bisher gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Seit 08.5 läuft
       lokal eine eigene MongoDB (Entscheid E1), geschützt durch `FCWB_NUR_LOKAL=1` in `.env.test`.
     - Vorschlag: So beibehalten und im README 3.4.3 als Standard beschreiben (ist ergänzt).
+
+## I) ARDOR XI (21.12.2026)
+
+42. **OVR-Formel, Zusatzmission und Gold-Regel bestätigen.**
+    - Kontext: Vorerst als Vorschlag umgesetzt (dein Entscheid vom 21.12.). Schalter `OVR_VORSCHLAG` in
+      `src/lib/ovr.js`; Mission ohne Punkte in `src/lib/mission.js`; Gold nur für Rang SS (`rahmenFarbe`).
+    - Vorschlag: Dem Trainer vorlegen; bei Ablehnung OVR ausblenden (`OVR_VORSCHLAG = false`).
+43. **Trainer-Code für eine spätere Netlify-Vorschau.**
+    - Kontext: Ohne `TRAINER_CODE` (mindestens 8 Zeichen) ist der Trainer-Bereich gesperrt und die Anmeldung meldet
+      «nicht eingerichtet». Der Code gehört nie ins Repository.
+    - Vorschlag: Vor einem Push den Code selbst im Netlify-UI als Umgebungsvariable setzen.
+44. **Historische Dokumente mit «Abilasan» als Beispielspieler.**
+    - Kontext: README und Seed nennen jetzt «Flügel Test». Testprotokolle, Aufgabenblätter und das Logbuch von Runde 1
+      und 2 beschreiben den damaligen Stand und sind unverändert.
+    - Vorschlag: So lassen (sie dokumentieren die getestete Version). Live zeigt die App erst nach deinem `npm run seed`
+      den neuen Namen.
+45. **Issues A0–A7.**
+    - Kontext: Die GitHub-CLI ist nicht angemeldet; Entwürfe in `docs/issues/ardor-xi.md`, Commits mit «issue pending».
+    - Vorschlag: Issues anlegen und die Nummern im PR nennen.
+46. **Rückmeldungen neben SpielerPlus.**
+    - Kontext: Paket 09 sah SpielerPlus als verbindlich vor. In der App steht deshalb «Vorschau: Verbindlich bleibt
+      SpielerPlus».
+    - Vorschlag: Mit dem Trainer klären, ob die App später SpielerPlus ersetzen oder nur ergänzen soll.
+
+## J) ARDOR XI · Pakete 13–15 (21.12.2026)
+
+47. **Gewichte für Torwart, Verteidigung und Sturm.**
+    - Kontext: Paket 13 nennt Gewichte nur für Flügel und Mittelfeld; die übrigen sind ein KI-Vorschlag und in der App
+      als «Vorschlag» markiert (src/lib/entwicklung.js).
+    - Vorschlag: Mit dem Trainer bestätigen oder anpassen.
+48. **Zuordnung Übungskategorie → Attribut.**
+    - Kontext: Ausdauer → Ausdauer; Antritt → Tempo, Agilität; Kraft/Rumpf → Kraft, Stabilität; Prävention →
+      Stabilität, Reaktion (KI-Vorschlag).
+    - Vorschlag: Mit dem Trainer prüfen.
+49. **Wer vergibt Captain und weitere Sondereditionen?**
+    - Kontext: Nur Captain ist über die Schnittstelle für Paket 16 vergebbar; alle anderen bleiben Vorschau.
+    - Vorschlag: Im Trainerbereich (Paket 16) entscheiden.
+50. **Wie oft braucht es die eigene Wahl bei Gleichstand?**
+    - Kontext: Rechnerisch in 15.56 % (Haupttyp) bzw. 22.05 % (Nebentyp) aller Kombinationen; echte Antworten sind
+      nicht gleich verteilt.
+    - Vorschlag: Im Usability-Test beobachten (Aufgabenblatt P5).
+51. **Enter vor dem vollständigen Laden besiegelt den Pakt per Klick.**
+    - Kontext: Bevor JavaScript geladen ist, sendet der Knopf ohne Halten («klick»); das ist die gewollte Alternative
+      ohne JavaScript, wird aber als «klick» statt «tastatur» gespeichert.
+    - Vorschlag: So lassen; die Art des Siegels hat keine Folgen.
+52. **OVR beim Saisonwechsel.**
+    - Kontext: Übertrag von OVR und Attributen ist offen (saisonUebergang() nennt ihn als offen).
+    - Vorschlag: Vor der nächsten Saison mit dem Trainer entscheiden.
+53. **Bildrechte für eine spätere Veröffentlichung.**
+    - Kontext: Personalisierte Figuren, Logo, Karte und Wappen sind lokal; öffentlich nur gezeichnete SVG-Figuren.
+    - Vorschlag: Vor einer Veröffentlichung Freigaben einzeln schriftlich festhalten.
+54. **Issues für die Pakete 13–15.**
+    - Kontext: Commits tragen «issue pending», weil die GitHub-CLI nicht angemeldet ist.
+    - Vorschlag: Issues anlegen und im PR nennen.
+55. **Übungsclips in einem Build.**
+    - Kontext: Die Clips liegen im git-ignorierten Ordner static/videos/. Seit dem Build-Schutz (Pakete 13–15)
+      fehlt dieser Ordner in jedem Build von `npm run build`; die App zeigt dort deshalb überall «Video folgt.».
+      Mit `npm run dev` erscheinen die Clips lokal weiterhin. Auf Netlify war das schon vorher so (Ordner nicht im
+      Repo). Seit Paket 16 kopiert der Build nur eine öffentliche Kopie von static/ ohne lokale Ordner.
+    - Vorschlag: Erst wenn Trainer und gefilmte Person die Veröffentlichung freigeben, die Clips in einen öffentlichen
+      Ordner verschieben und `videos` aus scripts/build-schutz.js streichen.
+    - (Text am 21.12.2026 repariert: Eine frühere Fassung enthielt durch einen Schreibfehler der KI Steuerzeichen.)
+
+## Paket 16 · Trainerbereich und Codex-Review (21.12.2026)
+
+56. **Schriftliche Freigabe für das Vereinswappen.**
+    - Kontext: Laut Projektleitung hat der Präsident der App mündlich zugestimmt. Ob das auch die öffentliche
+      Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
+      seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
+      Die Git-Historie enthält die früheren Fassungen weiterhin (bewusst nicht umgeschrieben).
+    - Vorschlag: Schriftliche Bestätigung einholen; danach Wappen zurück nach static/ und Abzeichen ersetzen.
+57. **Rechte an den Trikotbildern.**
+    - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
+      nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
+    - Vorschlag: Herkunft und Nutzungsrechte klären, erst dann wieder öffentlich verwenden.
+58. **CO_TRAINER_CODE in Netlify.**
+    - Kontext: Ohne gesetzten Code gibt es nur den Trainer. Setzen kann ihn nur die Projektleitung.
+    - Vorschlag: Vor dem Trainertest in Netlify (und lokal in .env) einen eigenen Code setzen, nicht denselben wie
+      TRAINER_CODE.
+59. **Lighthouse-Berichte und ältere Screenshots mit dem Wappen.**
+    - Kontext: Die Berichte in docs/lighthouse/ enthalten Bildschirmfotos mit dem Wappen als eingebettete Bilder.
+      `npm run pruefe:repo` meldet sie als dokumentierte Ausnahme, bricht aber nicht ab. Auch die Screenshots in
+      docs/screenshots/ (runde1, vorher, anpfiff, paket-08-5, ardor-xi) zeigen das Wappen im Kopf. Die Screenshots
+      der Pakete 13–15 sind seit Paket 16 neu aufgenommen (JPEG, neutrales Abzeichen); die alten PNG liegen lokal
+      ausserhalb des Repos.
+    - Vorschlag: Mit Punkt 56 entscheiden; bei fehlender Freigabe Berichte und Screenshots neu erzeugen.
+60. **Fachliche Freigabe der Trainingsvorlagen und Ersatzvorschläge.**
+    - Kontext: Vorschläge der Teamwochen sind als «KI-Vorlage, fachlich nicht freigegeben» markiert. Die Reihenfolge
+      der Ersatzvorschläge (Stammposition vor positionsfremd vor eingesetzt) ist ein KI-Vorschlag.
+    - Vorschlag: Im Trainertest mit dem Trainer prüfen.
+61. **Nicht umgesetzt aus Paket 16 (P2/P3).**
+    - Zusätzliche Planungsfelder (Intensität, Spieleranzahl, Material, Aufbau, Coaching, einfacher/schwerer) und
+      kombinierbare Philosophien; eigene Formation, Laufwege; Spielerentwicklung und gezieltes Feedback (B8);
+      Druck-CSS, CSV- und PNG-Export (B9); echte Benachrichtigungen, persönliche Zugänge, weitere Teams.
+    - Vorschlag: Nach dem Trainertest priorisieren.
+62. **Issues für Paket 16.**
+    - Kontext: Commits tragen «issue pending». Branch `feat/ardor-xi-16-quality` ist lokal, nicht gepusht.
+    - Vorschlag: Issues anlegen und im PR nennen.
+63. **Abwehrrollen (Paket 21).**
+    - Kontext: «Innen», «Aussen» und «Flexibel» ordnen nur die Ersatzvorschläge. Trainingsregeln je Rolle fehlen.
+    - Vorschlag: Mit dem Trainer klären, ob sich das Training unterscheiden soll.
+64. **Wissens-XP für das Quiz (Paket 21).**
+    - Kontext: Das Quiz gibt 10 Saisonpunkte, aber keine XP. XP bleiben an Trainingsminuten gebunden.
+    - Vorschlag: Erst nach den Nutzertests entscheiden.
+65. **Anmeldefrist für Helfereinsätze (Paket 21).**
+    - Kontext: Die App zeigt nur die Tage bis zum Einsatz, keine eigene Frist.
+    - Vorschlag: Im Trainertest fragen, ob eine Frist nötig ist.
+66. **Weitere Übungen in Bildern (Paket 22).**
+    - Kontext: Hüftheben ist das Muster. Der Trainer hat die Haltung noch nicht geprüft.
+    - Vorschlag: Nach seiner Prüfung zwei bis drei weitere Übungen wählen, die TR2 nennt.
+67. **Neun Fragen als Voreinstellung (Paket 22).**
+    - Kontext: Neun Fragen sind vorausgewählt und etwas weniger gleichmässig als zwölf.
+    - Vorschlag: Nach der Nachprüfung entscheiden, ob es dabei bleibt.
+68. **Übungstexte und Zeichnungen (Paket 23).**
+    - Kontext: Aufbau, Fehler und Varianten zu 25 Übungen sind ein KI-Entwurf. Zwei Videoquellen sind geöffnet, aber
+      nicht fachlich geprüft.
+    - Vorschlag: Der Trainer prüft zuerst die acht Übungen mit Zeichnung.
+69. **Trainingseinheit mit Phasen planen (Paket 23).**
+    - Kontext: Eine Einheit mit Einleitung, Hauptteil und Ausklang lässt sich nicht als Ganzes planen.
+    - Vorschlag: Im Trainertest fragen, ob das fehlt, bevor etwas gebaut wird.
+70. **Nutzungsrechte der KI-Bilder (Paket 23).**
+    - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
+    - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
+71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).**
+    - Kontext: `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV- und OIDC-Umleitung). Hier
+      nicht ausnutzbar, weil die Verbindung ein fester Adress-String ohne SRV und OIDC ist. Der Fix ist ein grosser
+      Versionssprung auf 8.0 (neue Abhängigkeit, mögliche Anpassungen).
+    - Vorschlag: Vor der Abgabe prüfen, ob der Sprung auf 8.0 ohne Aufwand geht; sonst das Restrisiko dokumentieren.
+72. **Content-Security-Policy ohne «unsafe-inline» (Paket 23, Sicherheit).**
+    - Kontext: Die gesetzte CSP erlaubt noch Inline-Skripte, weil SvelteKit sein Start-Skript inline einfügt. Mit
+      «nonce» liesse sich das schliessen.
+    - Vorschlag: Nach der Abgabe prüfen, ob sich die CSP auf nonce umstellen lässt, ohne die App zu brechen.

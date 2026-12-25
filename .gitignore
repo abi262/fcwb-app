@@ -30,6 +30,27 @@ vite.config.ts.timestamp-*
 *-log.txt
 # except the cleaned test evidence of Paket 08.5 (no secrets, no local paths), linked in the docs
 !docs/tests-paket-08-5/**/*.log
+# and of ARDOR XI (cleaned before committing)
+!docs/tests-ardor-xi/**/*.log
+
+# ARDOR XI: personal character images, original photos and the club crest stay on this computer only.
+# The fictional pictures (kits without crest, coach, logo, season map) are re-encoded copies in static/ardor23/
+# (decision of the project owner, 22.12.2026, Paket 23).
+# The app falls back to SVG/CSS when a file is missing.
+/static/lokal/
+
+# Pakete 13–15: the HTML drafts embed personalised pictures, so they and any local copy never enter the
+# repository; screenshots with personal pictures neither. `npm run build` additionally removes
+# static/lokal/ and static/videos/ from every build output (scripts/build-schutz.js).
+*.lokal.*
+docs/**/lokal/
+Profil.html
+Erwachen.html
+Kabine.html
+Heute-*.html
+Saisonreise.html
+Team.html
+Trainer.html
 
 # Exercise clips and posters: local only until the trainer released them and their publication
 # in this public repository is cleared (decision E3, README 4.1.7)

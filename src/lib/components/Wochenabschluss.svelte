@@ -2,11 +2,13 @@
 	// Weekly quiz and review below the units (Paket 07, README 4.1.8). The links come after the
 	// units and do not change their priority. Status always as text and colour; points sober,
 	// without praise. A skipped unit is neutral: no status points, no deduction (decision 20.12.2026).
+	import { PUNKTE } from '#lib/kabine.js';
+
 	let { woche } = $props();
 </script>
 
 <section class="karte abschluss" aria-labelledby="abschluss-titel">
-	<h2 id="abschluss-titel">Wochenabschluss · Woche {woche.nr}</h2>
+	<h2 id="abschluss-titel">Wochenabschluss · Saisonwoche {woche.nr}</h2>
 	<p class="leise">
 		Saisonpunkte diese Woche: <strong>{woche.punkte} von {woche.max}</strong>
 	</p>
@@ -34,6 +36,9 @@
 			</span>
 		</li>
 	</ul>
+	<p class="leise">
+		Quiz und Rückblick geben je {PUNKTE.quiz} Saisonpunkte. XP sammelst du mit Trainingsminuten.
+	</p>
 </section>
 
 <style>

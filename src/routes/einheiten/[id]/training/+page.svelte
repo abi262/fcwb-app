@@ -1,7 +1,10 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
+	import { onDestroy } from 'svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { laufzeitSekunden, trainierteMinuten, zeitText } from '#lib/timer.js';
 
@@ -15,25 +18,33 @@
 	let jetztMs = $state(0);
 	let fertig = $state(false);
 
-	let laeuft = $derived(startMs !== null && pauseSeitMs === null && !fertig);
 	let sekunden = $derived(laufzeitSekunden({ startMs, jetztMs, pausiertMs, pauseSeitMs }));
 	let geplantSek = $derived(einheit.dauer * 60);
 	let restSek = $derived(Math.max(0, geplantSek - sekunden));
 
-	$effect(() => {
-		if (!laeuft) return;
-		const takt = setInterval(() => {
+	// Codex review P8: the clock ticks only while the timer runs. It is started and stopped by the
+	// buttons themselves (no $effect) and always stopped when the page is left.
+	let takt = null;
+	function taktStarten() {
+		taktStoppen();
+		takt = setInterval(() => {
 			jetztMs = Date.now();
 			if (laufzeitSekunden({ startMs, jetztMs, pausiertMs }) >= geplantSek) beenden();
 		}, 500);
-		return () => clearInterval(takt);
-	});
+	}
+	function taktStoppen() {
+		if (takt !== null) clearInterval(takt);
+		takt = null;
+	}
+	onDestroy(taktStoppen);
 
 	function starten() {
 		startMs = Date.now();
 		jetztMs = startMs;
+		taktStarten();
 	}
 	function pause() {
+		taktStoppen();
 		pauseSeitMs = Date.now();
 		jetztMs = pauseSeitMs;
 	}
@@ -42,6 +53,7 @@
 		pausiertMs += nun - pauseSeitMs;
 		pauseSeitMs = null;
 		jetztMs = nun;
+		taktStarten();
 	}
 
 	// Step by step (Paket 08, like the clickable prototype): the current step is shown big, the
@@ -57,6 +69,7 @@
 
 	function beenden() {
 		if (pauseSeitMs !== null) fortsetzen();
+		taktStoppen();
 		jetztMs = Date.now();
 		fertig = true;
 		eingabe = String(trainierteMinuten(laufzeitSekunden({ startMs, jetztMs, pausiertMs })));
@@ -78,7 +91,18 @@
 <main class="inhalt">
 	<section class="karte timer" aria-labelledby="timer-titel">
 		<h2 id="timer-titel" class="sr-only">Timer</h2>
-		<p class="label-klein">Geplant {einheit.dauer} Min. · {einheit.ort}</p>
+		<p class="label-klein">
+			{data.kurz ? 'Kurzversion' : 'Geplant'}
+			{einheit.dauer} Min. · {einheit.ort}
+		</p>
+		{#if startMs === null}
+			<!-- ARDOR XI (A4): same unit, shorter; links work without JavaScript -->
+			<a class="kurz-link" href={data.kurz ? '?' : '?kurz=1'}>
+				{data.kurz
+					? `Ganze Einheit (${data.dauerVoll} Min.)`
+					: `Kurzversion (${Math.max(5, Math.round(einheit.dauer / 2 / 5) * 5)} Min.)`}
+			</a>
+		{/if}
 		<p class="zeit" aria-live="off">{zeitText(restSek)}</p>
 		<!-- announced only on state changes, not every second -->
 		<p class="zustand" role="status">
@@ -113,6 +137,12 @@
 			Schritt {schritt + 1} von {anzahlSchritte} · Richtwert {zeitText(richtSek)}
 		</h2>
 		<p class="schritt-text" aria-live="polite">{einheit.schritte[schritt]}</p>
+		{#if einheit.uebungId === HUEFTHEBEN.uebung && einheit.schritte[schritt].includes('Hüftheben auf dem Rücken')}
+			<details class="bilder">
+				<summary>Bewegung in 3 Bildern</summary>
+				<Hueftheben />
+			</details>
+		{/if}
 		<div class="schritt-knoepfe">
 			<button
 				type="button"
@@ -183,6 +213,20 @@
 </main>
 
 <style>
+	.bilder summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.kurz-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
+	}
 	.timer {
 		display: flex;
 		flex-direction: column;
