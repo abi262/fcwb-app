@@ -59,7 +59,7 @@
 					class="ort {e.zustand}"
 					class:gewaehlt={e.nr === data.wahl.nr}
 					href="?etappe={e.nr}"
-					data-sveltekit-noscroll
+					data-sveltekit-reset="false"
 					data-sveltekit-replacestate
 					style:left="{ETAPPEN_ORTE[i][0]}%"
 					style:top="{ETAPPEN_ORTE[i][1]}%"
@@ -95,7 +95,7 @@
 			<p class="ohne-abstand spiel">{s.wettbewerb} am {s.datum} · {s.gegner}</p>
 		{/each}
 		{#if data.nr && data.wahl.nr !== data.nr}
-			<a class="btn btn-sekundaer" href="?etappe={data.nr}" data-sveltekit-noscroll>
+			<a class="btn btn-sekundaer" href="?etappe={data.nr}" data-sveltekit-reset="false">
 				Zur aktuellen Etappe
 			</a>
 		{/if}
