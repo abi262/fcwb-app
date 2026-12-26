@@ -760,7 +760,22 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   bestanden, 17 übersprungen, 2 Zeitüberschreitungen nur in WebKit (`demo`, `profil`), beide einzeln wiederholt je 5 von 5 grün.
 - **[TEST] Zwei Trainer-Tests in WebKit:** Eine Eingabe vor dem Aktivieren der Seite (Hydration) geht verloren, der Serverwert kommt
   zurück. Auf dem alten Stand `eba3f36` so nachgestellt: 12 von 12 rot mit denselben Meldungen wie im vollen Lauf. Die
-  unveränderten Tests fielen dort nicht von selbst aus (je 0 von 17). Nicht behoben.
+  unveränderten Tests fielen dort nicht von selbst aus (je 0 von 17). Nicht behoben. **Nachtrag 26.12.2026:** in Paket 24 behoben.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
+## Paket 24: Vollständige Figur und Qualitätskontrolle (26.12.2026, lokal)
+
+- **[PL] Eigener Entscheid:** Rückmeldung «Kopf abgeschnitten» und Auftrag, das ganze Redesign selbstständig zu prüfen. Lokale Commits
+  erlaubt, kein Push, kein Merge, keine externen Schreibaktionen.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Playwright des Projekts, lokale MongoDB in eigenen
+  Containern. Keine neuen Bilder erzeugt, nur vorhandene zusammengesetzt.
+- **[KI] Übernommener Anteil:** Figuren, Korrekturen, Tests und Dokumentation, siehe [Umsetzungsbericht](designentscheide-24.md).
+- **Fehler der KI und Korrektur:**
+  - Die Figurendateien kamen wegen eines Bedienfehlers in den Commit `e32e868` statt `455cd96`. Dieser hatte auch einen Lint-Fehler,
+    behoben in `75571de`. Die Historie bleibt unverändert.
+  - Eine neue Trennregel zerriss den Namen auf der Karte. Beim Durchsehen gefunden, behoben, jetzt mit Test.
+  - Ein neuer Name für die Etappen brach einen bestehenden Test. Die App wurde angepasst, nicht der Test.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 24](testbericht-ardor-xi-24.md). Kein echtes Handy, kein Screenreader, keine Nutzenden.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
 ## Reflexion

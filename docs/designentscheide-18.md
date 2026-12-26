@@ -10,7 +10,7 @@
 - **[PL]** Die Vektorfigur wirkte in Profil › Ganzkörper und in der Enthüllung des Erwachens schlicht. Gewünscht war
   eine hochwertige Charakterillustration im Anime-Stil, ohne die echte Ausrüstung zu verfälschen.
 - **[KI]** Für Paket 18 lag ein Bildbogen mit acht fiktiven Ganzkörperfiguren vor
-  ([`static/ardor17/kader.webp`](../static/ardor17/kader.webp), 4 × 2 Kacheln, f1–f4 oben, f5–f8 unten), dazu eine
+  ([`kader.webp`](../scripts/figuren-quellen/kader.webp), damals in `static/ardor17/`, 4 × 2 Kacheln, f1–f4 oben, f5–f8 unten), dazu eine
   Svelte-Vorlage. Es wurden in diesem Paket **keine weiteren Bilder erzeugt**.
 
 ## 2. Entscheide
@@ -61,7 +61,7 @@ dekorativ; die App behauptet keine Captain-Ernennung (per Test geprüft).
 
 ## 4. Umsetzung (Codestellen)
 
-- [`src/lib/components/AnimeGanz.svelte`](../src/lib/components/AnimeGanz.svelte): Ausschnitt aus dem Bildbogen,
+- `src/lib/components/AnimeGanz.svelte` (seit [Paket 24](designentscheide-24.md) ersetzt): Ausschnitt aus dem Bildbogen,
   Ersatz durch `CharakterFigur`, `nurVektor` für Torhüter, Rahmen.
 - [`src/routes/profil/+page.svelte`](../src/routes/profil/+page.svelte): Ganzkörper mit Hinweis und Kasten
   «Angelegte Ausstattung».

@@ -4,7 +4,35 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (22.12.2026, Paket 23)
+## Aktueller Stand (26.12.2026, Paket 24)
+
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-24-26122026). Prüfung der App: [Abnahme und
+Handyprüfung](abnahme-paket-24.md). Alle weiteren Abschnitte sind **historisch**, ausser «Abgabe» und «Video-Drehbuch».
+
+**Nur ich kann das erledigen, in dieser Reihenfolge:**
+
+- [ ] Vorschau ansehen, Paket 24 abnehmen und den Push freigeben
+- [ ] PR #52 mergen, danach Issue und PR aus dem [Entwurf](issues/paket-24.md) anlegen
+- [ ] Entscheiden: Rangliste umsetzen oder als offen stehen lassen ([Frage 73](offene-fragen.md))
+- [ ] App auf dem eigenen Handy prüfen
+- [ ] Entscheiden, welche Version ich abgebe, und sie veröffentlichen
+- [ ] Video aufnehmen, möglich ab Mittwoch 06.01.2027
+- [ ] Felder «Was ich selbst geprüft habe» im [KI-Logbuch](ki-einsatz.md) und Reflexion 6.3 im README ergänzen
+- [ ] Vier Fragen am Ende der [Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten) beantworten
+- [ ] Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md))
+- [ ] Weg für den Trainer-Code mit den Dozierenden klären (README, Testzugänge)
+- [ ] Trainer fragen: Übungstexte und Zeichnungen fachlich in Ordnung?
+- [ ] ZIP erstellen, prüfen und bis 10.01.2027 abgeben
+
+**ZIP prüfen (nach dem letzten Commit):**
+
+- [ ] `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
+- [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
+- [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
+- [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
+- [ ] Repository-Link und Video sind ebenfalls hochgeladen
+
+## Stand 22.12.2026, Paket 23 (historisch)
 
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
@@ -219,26 +247,23 @@ sind und keine `.env`.
 zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
 Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
 
-## Video-Gliederung (Stichworte, kein Sprechtext)
+## Video-Drehbuch (Stand 26.12.2026)
 
-Ziel ca. 6–7 Min. (Vorgabe ca. 5, max. 10). Aufnahme auf Handy-Grösse (Browser im iPhone-Format oder echtes
-Handy), vorher `npm run seed` und Spielerauswahl zurücksetzen. **Nur Funktionalität**, kein Code, kein Vorgehen.
+Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
+Vorher die Testdaten frisch laden und den Trainer-Code **nicht** im Bild eintippen.
 
-| Nr. | Teil                          | Inhalt (Stichworte)                                                                                                                                             | Dauer        |
-| --- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 1   | Einstieg                      | Wozu die App (Winterpause, 2. Mannschaft); Startbildschirm «Wer bist du?»                                                                                       | 0:30         |
-| 2   | Einrichten                    | «Stürmer Test» wählen → Profil mit einem Fehler absenden → Meldung → korrekt speichern → eigene Woche                                                           | 0:45         |
-| 3   | Wochenübersicht               | Wechsel zu Abilasan; Fokus mit Trainer-Tipp, «x von n», hervorgehobene Karte mit Kristall «Heute»/«Nächste» (seit 08.5 blau statt gelb), Status-Icons, Teamziel | 0:40         |
-| 4   | Workflow A                    | Einheit öffnen (Dauer, Ort, Schritte) → erledigt → Pokal, XP, Levelaufstieg → «Rückgängig» → nochmals erledigt → später «Wieder als offen»                      | 1:00         |
-| 5   | Workflow B                    | Andere Einheit → «Auslassen» → neutrale Meldung, Wochenstand bleibt, keine XP → «Rückgängig»                                                                    | 0:30         |
-| 6   | Eigene Aktivität und Feedback | Freitag: Turnier eintragen (Status «Ersetzt») → Feedback «zu schwer» mit Kommentar                                                                              | 0:45         |
-| 7   | Fortschritt                   | Level-Karte, «Mein Fortschritt»: Abzeichen, Serie, Pause-Woche                                                                                                  | 0:30         |
-| 8   | Workflow C (Trainer)          | Trainer-Bereich: Liste mit Status, Ersatz und Feedback → neue Einheit leer absenden (Fehler) → speichern → bearbeiten → löschen mit Bestätigung                 | 1:00         |
-| 9   | Trainingsplan (Trainer)       | «Verteidiger Test» → Vorlage zuweisen → 10 Wochen → Woche anpassen: Übung suchen und ersetzen → Plan entfernen (Bestätigung)                                    | 0:50         |
-| 10  | Spieler mit Plan              | Torwart: Woche n von 10, Plan-Übung mit «Basierend auf …» und Gesundheitshinweis                                                                                | 0:20         |
-| 11  | Fehlerfall und Schluss        | Unbekannte Adresse → deutsche Fehlerseite; kurzer Schluss (was die App leistet)                                                                                 | 0:20         |
-|     | **Summe**                     |                                                                                                                                                                 | **ca. 7:10** |
+| Zeit      | Zeigen                                                                                                      | Sagen (Vorschlag)                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 0:00–0:25 | «Wer bist du?», Spieler wählen                                                                              | «Die App hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren.» |
+| 0:25–0:50 | «Heute»: nächste Einheit, Woche, Teamziel                                                                   | «Ich sehe sofort, was heute ansteht und warum.»                                          |
+| 0:50–1:35 | **Workflow A:** Einheit öffnen, Schritte, «Erledigt», «Rückgängig», nochmals «Erledigt»                     | «Ein Fehler lässt sich sofort korrigieren.»                                              |
+| 1:35–2:00 | **Workflow B:** andere Einheit, «Auslassen», neutrale Meldung                                               | «Auslassen ist in Ordnung. Es gibt keinen Tadel und keinen Punkt.»                       |
+| 2:00–2:25 | «Andere Aktivität» eintragen                                                                                | «Ein Spiel mit Kollegen zählt auch.»                                                     |
+| 2:25–3:00 | Profil › Ganzkörper, Kabine, Trikotstufen                                                                   | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»               |
+| 3:00–3:25 | Training › Saisonreise, Team › Taktik und Spielplan                                                         | «Hier sehe ich den Weg bis zum Saisonstart und meine Rolle.»                             |
+| 3:25–4:30 | **Workflow C:** Trainer, neue Einheit leer absenden, Fehler, speichern, bearbeiten, löschen mit Bestätigung | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld.»                         |
+| 4:30–4:50 | Trainer › Aufstellung                                                                                       | «Auch die Aufstellung entsteht hier.»                                                    |
+| 4:50–5:00 | «Heute»                                                                                                     | «Das ist ARDOR XI.»                                                                      |
 
-Falls zu lang: Teil 10 und 11 kürzen oder streichen, Teil 6 nur Ersatz zeigen. Je nach Ergebnis des
-Usability-Tests die umgesetzten Verbesserungen und die gewählte Erweiterung einbauen. Vor der Aufnahme prüfen,
-dass alle drei Workflows (A, B, C) vorkommen.
+Wird es zu lang, zuerst die Aufstellung und die Saisonreise weglassen. **Ranglisten nur zeigen, wenn klar gesagt wird, dass es
+Beispieldaten sind.**

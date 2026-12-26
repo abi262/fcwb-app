@@ -1,4 +1,6 @@
-# Nachweismatrix nach Bewertungsraster (Stand 22.12.2026, Paket 21)
+# Nachweismatrix nach Bewertungsraster
+
+**Aktueller Stand: [Paket 24, 26.12.2026](#stand-paket-24-26122026).** Die Tabellen davor zeigen den Stand vom 22.12.2026.
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
 > Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
@@ -63,6 +65,23 @@
 | Übungen verständlich           | [uebungen.spec.js](../tests/e2e/uebungen.spec.js)                                                                                  | Texte und Zeichnungen sind Entwurf             | Trainer prüft fachlich                    |
 | Iterationen der Trikots        | [Designentscheide 23](designentscheide-23.md#2-trikots-vom-entwurf-zur-auswahl)                                                    | Entwürfe mit Wappen nur lokal                  | PL: eigene Begründung ergänzen            |
 | Öffentliche Bilder ohne Wappen | [Bildliste](designentscheide-23.md#3-bilder-und-marke), `npm run pruefe:repo`                                                      | Nutzungsrechte klärt die PL                    | PL: Bestätigung festhalten                |
+
+## Stand Paket 24 (26.12.2026)
+
+Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠️ teilweise · 🔲 offen.
+
+| Kriterium (Punkte)            | Status | Nachweis                                                                                                  | Was fehlt oder gefährdet ist                                                                                    |
+| ----------------------------- | ------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Mindestanforderungen          | ⚠️     | App online, Repository öffentlich, Evaluation ausgewertet ([README 3.5](../README.md#35-validate))        | Persönliche Felder im KI-Logbuch. Die Live-App zeigt noch die alte Version                                      |
+| A Kernfunktion (15)           | ✅     | Workflows A bis C, Schutz des Trainerbereichs, [Prüfbericht 24](testbericht-ardor-xi-24.md)               | Freie Spielerwahl ohne Login ist eine bewusste Grenze des Prototyps                                             |
+| A Usability (15)              | ⚠️     | [Vorher und Nachher](designentscheide-24.md), 53 Seiten bei sechs Breiten ohne Befund                     | Kein Test auf einem echten Handy und mit Screenreader                                                           |
+| A Vorgehen (15)               | ✅     | README 3.1 bis 3.4, [Entwicklungsprozess](entwicklungsprozess.md)                                         | Vier Fragen unten sind noch offen                                                                               |
+| A Evaluation (10)             | ⚠️     | Runde 1 (2 Personen), Runde 2 (T1, T2), Expertenreview E1, Folgetest (5 Personen, SUS 78.0)               | Die gewählte Erweiterung (Rangliste) ist nicht umgesetzt. Redesign und Paket 24 sind mit Menschen nicht geprüft |
+| A Dokumentation und Video (5) | ⚠️     | README nach Vorlage, aktuelle Screenshots, [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-26122026) | **Das Video fehlt**                                                                                             |
+| B Hohe Qualität (10)          | ✅     | Unit- und E2E-Tests in zwei Browsern, axe, CI                                                             | Lighthouse ist nur für frühere Stände gemessen                                                                  |
+| B Produkt-Erweiterungen (15)  | ✅     | README 4.1.1 bis 4.1.24, alle nach Schema                                                                 | Viele tragen ehrlich «Nein» beim Bezug zur Evaluation                                                           |
+| B Methoden (10)               | ⚠️     | User Stories, Kano mit fünf Personen, Expertenreview                                                      | Der Weg vom Kano zur Umsetzung fehlt, solange die Rangliste fehlt                                               |
+| B Projektorganisation (5)     | ⚠️     | Issues, Branches, PRs mit CI                                                                              | Issue für Paket 24 anlegen, PR #52 und Redesign-PR abschliessen                                                 |
 
 ## Fragen an mich (nur ich kann sie beantworten)
 

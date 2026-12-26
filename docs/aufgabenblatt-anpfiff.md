@@ -70,6 +70,10 @@ als N.
 | ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ---------- | ---- | ----------- | -------------- |
 |      |            |      |            |      |            |      |            |      |             |                |
 
+> **Abgleich mit der App (26.12.2026, Paket 24):** K1–K4 stimmen weiterhin. Für K4 zeigt die App mit frischen Testdaten 100 von 140
+> Punkten, es fehlen also 40 bis Rang B «Kristallherz». Für neue Tests gelten andere Wege: A6 über Profil → Kabine & Sammlung, A7 über
+> Profil → Trainingsprofil, A8 über Team → Spielplan und Training → Übungsbibliothek. Frühere Ergebnisse bleiben unverändert.
+
 ## 5. Protokoll (pro Person kopieren)
 
 Code: \_\_\_\_ · Rolle: Spieler / Trainer · Position: \_\_\_\_ · Gerät/Browser: \_\_\_\_ · Datum: \_\_\_\_

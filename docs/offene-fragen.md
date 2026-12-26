@@ -333,3 +333,11 @@ entschieden.
     - Kontext: Die gesetzte CSP erlaubt noch Inline-Skripte, weil SvelteKit sein Start-Skript inline einfügt. Mit
       «nonce» liesse sich das schliessen.
     - Vorschlag: Nach der Abgabe prüfen, ob sich die CSP auf nonce umstellen lässt, ohne die App zu brechen.
+
+73. **Rangliste aus dem Wochenplan umsetzen (Paket 24)?**
+    - Kontext: Nach dem Kano ist sie die gewählte Erweiterung, in der App stehen aber nur Beispieldaten. Die Regeln sind entschieden.
+    - Vorschlag: ja, als eigenes kleines Paket vor dem Video. Sonst im README bei «noch nicht umgesetzt» belassen.
+74. **Levelnamen Junior bis Clubikone umsetzen (Paket 24)?**
+    - Kontext: Entschieden am 25.12.2026. Ein Kommentar in `src/lib/belohnung.js` begründet die heutigen Namen: Sie sollen nicht wie ein
+      Entscheid über die Aufstellung wirken. «Stammspieler» könnte genau das tun.
+    - Vorschlag: vor der Umsetzung kurz mit dem Trainer klären.

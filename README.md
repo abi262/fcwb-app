@@ -6,6 +6,8 @@
 > - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
 > - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind auf dem PR-Branch; Paket 21 ([Feinschliff vor der Evaluation](docs/designentscheide-21.md), [Prüfbericht](docs/testbericht-ardor-xi-21.md)) ebenfalls (`adf7ffd`, Stand der Nutzertests). Paket 22 ([Rückmeldungen und Startseite](docs/designentscheide-22.md), [Prüfbericht](docs/testbericht-ardor-xi-22.md)) liegt nur lokal.
 >
+> - **Stand 26.12.2026:** Pakete 21–23 und die Auswertung des Folgetests sind auf dem PR-Branch (`eba3f36`). Das Redesign «Laser-Cyan» (4.1.23) und Paket 24 (4.1.24) liegen nur lokal auf `feat/paket-24-ganzkoerper`.
+>
 > Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
@@ -161,7 +163,20 @@
 
   Keine Tab-Leiste: Die Spielersicht hat nur zwei Ebenen, zurück geht es immer über den Link im blauen Header. Der Trainer-Bereich ist seit 4.1.4 über einen Link oben rechts im Header erreichbar. Ob Reiter unten gewünscht sind, frage ich in Runde 2 mit dem Kano-Fragebogen (K9).
 
-- **User Interface Design:** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
+- **User Interface Design, aktueller Stand (26.12.2026, ARDOR XI mit Redesign und Paket 24, lokal):** 390 px breit, Beispieldaten aus der Test-Datenbank. Ein Handy wurde simuliert, kein echtes Gerät.
+
+  | Heute                                                                                                                                                 | Einheit                                                                                                                         | Meldung nach «Erledigt»                                                                                             |
+  | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/ardor-xi-24/app-heute.webp" width="220" alt="Heute: nächste Einheit mit den Knöpfen Einheit ansehen und Andere Aktivität"> | <img src="docs/screenshots/ardor-xi-24/app-einheit.webp" width="220" alt="Einheit mit Ziel, Schritten und drei Aktionen">       | <img src="docs/screenshots/ardor-xi-24/app-meldung.webp" width="220" alt="Meldung oben mit Rückgängig">             |
+  | Die nächste Einheit steht zuoberst, mit Grund, Dauer und Material.                                                                                    | Erledigt, andere Aktivität oder auslassen: drei gleich grosse Aktionen.                                                         | Die Meldung steht oben, «Rückgängig» korrigiert sofort.                                                             |
+  | **Team**                                                                                                                                              | **Profil**                                                                                                                      | **Kabine**                                                                                                          |
+  | <img src="docs/screenshots/ardor-xi-24/app-team.webp" width="220" alt="Team mit Taktiktafel 4-3-3">                                                   | <img src="docs/screenshots/ardor-xi-24/app-profil.webp" width="220" alt="Profil Ganzkörper mit vollständiger Figur">            | <img src="docs/screenshots/ardor-xi-24/app-kabine.webp" width="220" alt="Kabine mit Trikotstufe und Saisonpunkten"> |
+  | System, eigene Rolle und Rückmeldung fürs Teamtraining.                                                                                               | Karte, Ganzkörper und Teamansicht.                                                                                              | Trikotstufen mit Saisonpunkten und nächstem Ziel.                                                                   |
+  | **Trainer: Übersicht**                                                                                                                                | **Trainer: Einheit erfassen**                                                                                                   | **Trainer: Aufstellung**                                                                                            |
+  | <img src="docs/screenshots/ardor-xi-24/app-trainer.webp" width="220" alt="Trainer-Übersicht mit nächstem Spiel und offenen Aufgaben">                 | <img src="docs/screenshots/ardor-xi-24/app-formular.webp" width="220" alt="Formular mit Fehlermeldungen direkt an den Feldern"> | <img src="docs/screenshots/ardor-xi-24/app-aufstellung.webp" width="220" alt="Taktiktafel des Trainers">            |
+  | Nächstes Spiel und was noch zu tun ist.                                                                                                               | Der Server prüft, die Meldung steht am Feld.                                                                                    | Position antippen, Spieler wählen oder tauschen.                                                                    |
+
+- **Erste Fassung (Mindestumfang, Anfang Dezember, Version der Runden 1 und 2):** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
 
   | Wochenübersicht                                                                                                                                          | Detail (offen)                                                                                                            | Meldung mit «Rückgängig»                                                                                                                   |
   | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -302,7 +317,7 @@ zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests v
 | [`testdaten.spec.js`](tests/e2e/testdaten.spec.js)         | Prototyp: «Testdaten zurücksetzen» nur nach Bestätigung, Abbrechen ändert nichts, Meldung nur nach echter Aktion, axe                                  |
 | [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js) | 4.1.2: Plan zuweisen → Übung tauschen → Spieler erledigt sie (+15 XP); ohne Gym-Abo keine Gym-Übung; Plan entfernen mit Bestätigung; axe               |
 
-**Bekannte Grenze (Stand 25.12.2026):** In WebKit fielen `trainer16-helfer.spec.js` und `trainer16-aufstellung.spec.js` in einem vollen Lauf je einmal aus. Wahrscheinliche Ursache: Eingaben vor dem Laden des JavaScripts gehen verloren, das Feld springt auf den gespeicherten Wert zurück. So nachgestellt fallen beide Tests auch auf dem Stand vor dem Redesign (`eba3f36`) aus, die Schwäche bestand also schon vorher. Einzeln wiederholt bestanden beide je 5 von 5 Läufen. Nicht behoben.
+**Eingaben vor dem Start der Seite (behoben am 26.12.2026, lokal):** `trainer16-helfer.spec.js` und `trainer16-aufstellung.spec.js` fielen in WebKit gelegentlich aus. Die Ursache lag in der App: Wer tippte, bevor das JavaScript geladen war, verlor die Eingabe, auf langsamen Handys auch im Alltag. [`frueheEingaben.js`](src/lib/frueheEingaben.js) stellt solche Eingaben jetzt wieder her. [`fruehe-eingabe.spec.js`](tests/e2e/fruehe-eingabe.spec.js) ist auf dem alten Stand rot und auf dem neuen grün. Zahlen im [Prüfbericht 24](docs/testbericht-ardor-xi-24.md).
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch.
 
@@ -318,7 +333,7 @@ Die Usability-Evaluation hat zwei Runden:
 
 - **Runde 1 (durchgeführt, 16.12.2026, `usability-v1`):** Peer-Test mit zwei Mitstudierenden in der Vorlesung SW14.
 - **Dazwischen:** Die drei Befunde aus Runde 1 sind korrigiert (Kap. 4.1.4).
-- **Runde 2 (17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** geplant mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. **Stand 21.12.2026:** Protokolliert ist eine Person (T1, mit Einschränkungen). T2 testete selbstständig zu Hause, ohne Live-Beobachtung und ohne ausgefülltes Protokoll; dokumentiert ist nur ein Befund: T2 übersah den Einstieg für eine andere Aktivität (Ersatz). Daraus entstand ein sichtbarer Knopf «Andere Aktivität» (Kap. 4.1.13); ob er wirkt, ist **noch nicht erneut geprüft**. Resultate über weitere Personen liegen nicht vor (🔲).
+- **Runde 2 (17.–20.12.2026, `usability-v2`, ab der zweiten Person `usability-v2.1`):** geplant mit Spielern der 2. Mannschaft und dem Trainer, also mit der Zielgruppe. **Stand 21.12.2026:** Protokolliert ist eine Person (T1, mit Einschränkungen). T2 testete selbstständig zu Hause, ohne Live-Beobachtung und ohne ausgefülltes Protokoll; vorhanden sind der SUS-Bogen (82.5) und schriftliche Kommentare ([Nachweis T2](docs/usability/auswertung-T2.md)). T2 übersah den Einstieg für eine andere Aktivität (Ersatz). Daraus entstand ein sichtbarer Knopf «Andere Aktivität» (Kap. 4.1.13); ob er wirkt, ist **noch nicht erneut geprüft**. Resultate über weitere Personen liegen nicht vor (🔲).
 - **Folgetest ARDOR XI (Dezember 2026, Netlify-Vorschau PR #52):** Fünf Spieler, F1–F5. Drei testeten zusammen mit mir (F3–F5, beobachtet), zwei allein (F1, F2, nur Selbstauskunft). Alle füllten denselben Fragebogen aus (Aufgaben, SUS, Kano, offene Fragen). Beobachtet bei F3–F5: Alle 12 Aufgaben gelöst, 9 davon ohne Hilfe (75 %); je ein Hinweis bei K2, K3 und K4. **SUS Ø 78** (Spannweite 65–100, «Good»), mit Moderation Ø 85.8, allein Ø 66.3. Zwei Spieler wünschen sich eine kurze Erklärung, wofür die App ist und wo man beginnt. **Einschränkungen:** fünf Personen, nur iPhone, keine Zeiten und Zitate notiert, Einverständnis nur im Fragebogen und per WhatsApp; F4 und F5 füllten den Fragebogen sehr schnell und mit gleichförmigen Antworten aus. Details: [docs/usability-test.md, Abschnitt 12](docs/usability-test.md#12-folgetest-ardor-xi-dezember-2026). Aufgabenblätter: [ARDOR XI](docs/aufgabenblatt-ardor-xi.md), [13–15](docs/aufgabenblatt-ardor-xi-13-15.md), [Trainer 16](docs/aufgabenblatt-ardor-xi-16.md); die Trainer-Aufgaben sind nicht getestet. Tests am 23./24.12.2026 mit `c41e89c`. **Folgerungen:** Beim ersten Start soll eine kurze Einführung erklären, wofür die App ist und wo man beginnt (Befund F-B1). Als Erweiterung wähle ich die Rangliste, das einzige klare Begeisterungsmerkmal im Kano (3 von 5). Rohdaten: [folgetest-ardor-xi-antworten.csv](docs/usability/rohdaten/folgetest-ardor-xi-antworten.csv).
 - **Schriftliche Rückmeldungen zu ARDOR XI (Dezember 2026):** Fünf kurze Texte, drei von aktiven Spielern (T4, T5, T7), einer von einer Person ausserhalb der Zielgruppe (T3) und einer aus Trainersicht (TR2). Gelobt wurden die Gestaltung und die Übersicht auf «Heute». Gewünscht wurden weniger Fragen im Typentest (T4, T7), mehr Anime-Stil auf der ersten Seite (T7), klarere Wege (T3, T7) und Übungen in Bildern (TR2). Es sind Selbstauskünfte ohne beobachtete Aufgaben, darum ohne SUS und Erfolgsquote. Dazu kam das Interesse eines weiteren Spielers (T8) an der Trainerplanung; das ist kein Test. Daraus entstanden Paket 22 und 23 (Kap. 4.1.21 und 4.1.22, Tabelle «Vom Befund zur offenen Nachprüfung» in den [Designentscheiden 22](docs/designentscheide-22.md)). 🔲 _[Datum, Gerät, Version und Einverständnis je Person ergänzen; Ergebnisse vom 23./24.12. nachtragen]_
 - **Zusätzliche Methode – Experten-Review E1 (17.12.2026):** Expert Walkthrough aller Aufgaben S1–S12 durch eine Person mit Informatik-Hintergrund (dieselbe Person wie T1). 34 Befunde: 5 hoch, 16 mittel, 7 niedrig, 6 gut gelöst. Zählt nicht als Usability-Test und nicht in SUS oder Erfolgsquote. Zusammenfassung: [docs/usability-test.md, Abschnitt 11](docs/usability-test.md#11-experten-review-e1-17122026).
@@ -332,7 +347,7 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
   - _Runde 2 (Plan):_ Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion ohne Bonus-Aufgabe und ohne Kano, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
 - **Stichprobe:**
   - _Runde 1:_ Zwei Mitstudierende (P1, P2), die den Prototyp vorher nicht kannten. Gerät nicht notiert. **Einschränkung:** Mitstudierende statt Zielgruppe, nur zwei Personen, Angaben selbst ausgefüllt. Die Resultate sind deshalb Hinweise auf Probleme, kein Beleg, dass die App für die Spieler funktioniert.
-  - _Runde 2 (Stand 18.12.):_ T1, Informatiker, spielt Flügel/Sturm, **nicht** aus der 2. Mannschaft; Chrome auf dem Handy; 17.12.2026 in St. Gallen. **Einschränkungen:** Die Testdaten waren nicht zurückgesetzt (S1, S2 und S11 deshalb nicht wie geplant), T1 hat auch das Experten-Review geschrieben, keine Zeiten notiert. Weitere Personen: 🔲
+  - _Runde 2 (Stand 18.12.):_ T1, Informatiker, spielt Flügel/Sturm, **nicht** aus der 2. Mannschaft; Chrome auf dem Handy; 17.12.2026 in St. Gallen. **Einschränkungen:** Die Testdaten waren nicht zurückgesetzt (S1, S2 und S11 deshalb nicht wie geplant), T1 hat auch das Experten-Review geschrieben, keine Zeiten notiert. T2, Aussenverteidigung, aus der 2. Mannschaft (Zielgruppe), **unmoderiert** zu Hause. **Einschränkungen:** Protokoll leer (Erfolg, Hilfe und Zeit nicht erfasst); Version, Gerät, Datum und Reset der Testdaten nicht bestätigt; Kano nur halb ausgefüllt. Weitere Personen gab es in Runde 2 nicht; danach folgte der Folgetest mit F1–F5.
 - **Aufgaben/Szenarien:**
   - _Runde 1:_ S1, S2, S3, S4, S8, S11 und als Bonus S12; Wortlaut des Aufgabenblatts in [docs/usability-test.md, Abschnitt 9.1](docs/usability-test.md#91-stichprobe-und-ablauf).
   - _Runde 2:_ Spieler dieselben Aufgaben wie in Runde 1 (S1, S2, S3, S4, S8, S11, Bonus S12), damit sich die Runden vergleichen lassen; Trainer S12 und S7. S11 beginnt neu als echter erster Start in einem neuen privaten Fenster. Nicht gestellt werden S5, S6, S9 und S10. Was ich gezielt beobachte: [docs/usability-test.md, Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen).
@@ -346,15 +361,19 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
     - 6 von 7 ohne Hilfe gelöst; S11 «teilweise», weil «Stürmer Test» schon eingerichtet war. Keine Zeiten.
     - S12: T1 tippte zuerst auf «Trainer-Bereich» im Kopf (Korrektur R1-1). S8: Erwartung hinter «Andere Aktivität» stimmte.
     - Gestört: Bestätigungen unter der Liste und teils vom Netlify-Badge verdeckt; nach dem Turnier fragt die App «Wie war die Übung?»; keine Rückmeldung nach dem Speichern des Profils; im Trainingsplan lassen sich Einheiten nicht direkt ersetzen.
-    - Weitere Personen: 🔲
-  - _SUS:_ T1: 77.5, über dem Durchschnitt von 68, nächstliegendes Adjektiv «Good» (Bangor et al. 2009); mit n = 1 nur ein Hinweis. Mittelwert aller Personen: 🔲
-  - _Kano (T1):_ Begeisterung (A): Level-System, Feedback, Taktik-Tipps, Wochenrückblick, Rangliste, Bonus-Training selbst auswählen; Basis (M): Pläne nach Position, andere Aktivität; indifferent (I): Reiter unten. Über alle Spieler: 🔲
+  - _Runde 2, T2 (unmoderiert, Selbstauskunft, sinngemäss):_ zählt weder als Erfolg noch als Misserfolg.
+    - S8: wusste nicht, wo sich das Turnier eintragen lässt. S11: Die Frage nach der Position wirkte beim Testprofil doppelt.
+    - S1–S3: Spielerwahl und Zahl der Übungen teilweise unklar; das Erledigen gefiel; unklar, was «Rückgängig» alles umfasst.
+  - _SUS:_ Runde 2: T1 77.5, T2 82.5, Mittelwert **80.0 (n = 2)**. Folgetest: Ø **78.0 (n = 5)**, Spannweite 65–100. Beide liegen über dem Vergleichswert 68 (Sauro 2011), nächstliegendes Adjektiv «Good» (Bangor et al. 2009). Die Runden werden **nicht** zusammengerechnet, weil Version und Ablauf verschieden waren. E1 stammt von derselben Person wie T1 und zählt nicht als weitere Antwort. So wenige Personen zeigen nur eine Tendenz.
+  - _Kano (T1):_ Begeisterung (A): Level-System, Feedback, Taktik-Tipps, Wochenrückblick, Rangliste, Bonus-Training selbst auswählen; Basis (M): Pläne nach Position, andere Aktivität; indifferent (I): Reiter unten. T2 beantwortete nur die funktionalen Fragen, deshalb keine Kategorie. Folgetest mit fünf Personen: [Kap. 4.2.3](#423-zusätzliche-methoden-user-stories-moscow-und-kano-modell).
 - **Nachweise:**
   - _Runde 1:_ [Protokoll P1](docs/usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](docs/usability/rohdaten/peer-P2-protokoll.png) · [Auswertung und Feedback Grid](docs/usability-test.md#9-runde-1--peer-test-16122026) · [Daten als JSON](docs/usability/resultate-runde1.json). Anonymisiert als P1/P2.
-  - _Runde 2:_ [Protokoll, Feedback Grid, SUS und Kano von T1](docs/usability-test.md#104-durchführung-runde-2) · [Daten als JSON](docs/usability/resultate.json) · [Experten-Review E1](docs/usability-test.md#11-experten-review-e1-17122026). Weitere Personen: 🔲
+  - _Runde 2:_ [Protokoll, Feedback Grid, SUS und Kano von T1](docs/usability-test.md#104-durchführung-runde-2) · [Daten als JSON](docs/usability/resultate.json) · [Experten-Review E1](docs/usability-test.md#11-experten-review-e1-17122026) · [Nachweis T2](docs/usability/auswertung-T2.md) (anonymisiert, das unterschriebene Original liegt nicht im Repository).
+  - _Folgetest:_ [Auswertung F1–F5](docs/usability-test.md#12-folgetest-ardor-xi-dezember-2026) · [Antworten als CSV](docs/usability/rohdaten/folgetest-ardor-xi-antworten.csv).
 - **Zusammenfassung der Resultate:**
   - _Runde 1:_ Die Hauptabläufe «erledigen und korrigieren» und «auslassen» (S1–S4) lösten beide Testpersonen ohne Hilfe. Schwierigkeiten gab es bei P1 mit der Orientierung: Trainer-Bereich finden (S12) und App einrichten (S11). P2 fand die Formulierung «Stattdessen etwas anderes gemacht» zu lang. Ob das auch für die Zielgruppe gilt, muss Runde 2 zeigen.
-  - _Runde 2:_ 🔲
+  - _Runde 2:_ Das Erledigen kam bei beiden Personen gut an. T2 fand den Eintrag für ein Turnier (S8) nicht, und E1 nennt denselben Link schwer auffindbar. Mit zwei Personen, davon eine unmoderiert, sind das Hinweise, keine Belege.
+  - _Folgetest:_ F3–F5 lösten unter Beobachtung alle 12 Aufgaben, 9 davon ohne Hilfe. Auch das Turnier (K2) gelang allen drei, einmal mit Hinweis. F1 und F5 war anfangs unklar, wofür die App ist und wo man beginnt.
 - **Abgeleitete Verbesserungen:**
   - _Runde 1, Vorschläge nach Priorität (Schweregrad 0–4 nach der SW14-Übung, vom KI-Agenten vorgeschlagen, von mir bestätigt):_
     1. Trainer-Bereich sichtbarer machen, z. B. mit einer Tab-Leiste unten (Schwere 3). Grund: P1 brauchte Hilfe und nennt es als einzigen unklaren Punkt.
@@ -371,7 +390,16 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
 
     Stand 16.12.2026 (die Navigation unten folgte am 20.12., Kap. 4.1.12): Eine Tab-Leiste habe ich noch nicht umgesetzt: Sie ist eine grössere Änderung an der Navigation, und der Link löst den Befund mit wenig Aufwand. Auch die Ideen unter 4 bleiben bis nach Runde 2 offen ([docs/offene-fragen.md](docs/offene-fragen.md)).
 
-  - _Runde 2:_ 🔲 _[Befunde mit Schwere und GitHub-Issue; gewählte Erweiterung nach Kano]_
+  - _Runde 2 und Folgetest, Befund und Stand am 26.12.2026_ (Schwere F-B1 bis F-B4: mein Entscheid, [Abschnitt 12.5](docs/usability-test.md#125-offene-antworten-und-befunde)):
+
+    | Befund                                                                                  | Änderung                                                                                                                                   | Stand                                                                                                                                  |
+    | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                                                               | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft. |
+    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                                                           | Automatisiert geprüft, nicht mit Menschen                                                                                              |
+    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Kurze Einführung beim ersten Start ist als Massnahme gewählt. Für eine eigene Demo gibt es sie seit 4.1.20, beim Beispielprofil fehlt sie. | teilweise                                                                                                                              |
+    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                                                              | offen gelassen                                                                                                                         |
+    | Gewählte Erweiterung nach Kano: Rangliste                                               | Regeln festgelegt: zählt Einheiten aus dem Wochenplan, Teilnahme standardmässig aus                                                        | **noch nicht umgesetzt**; die App zeigt nur Ranglisten mit gekennzeichneten Beispieldaten                                              |
+
   - _Übersicht aller Befunde bis Paket 19 (Stand 21.12.2026):_ Quelle in Klammern. «Automatisiert» heisst: ein Test
     prüft, dass die Änderung vorhanden ist und funktioniert, nicht, dass Menschen sie verstehen.
 
@@ -1026,8 +1054,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Abgrenzung zum Mindestumfang:** Reine Gestaltung im optionalen Bereich ARDOR XI; Workflows A–C sind unverändert.
   Kabine, gesperrte Stufen, kleiner Wochenkopf und PNG-Export behalten die dynamische Vektorfigur. Torhüter sehen
   weiterhin die Vektorfigur, weil ihr Basistrikot schwarz ist.
-- **Umsetzung:** [`AnimeGanz.svelte`](src/lib/components/AnimeGanz.svelte) schneidet die Kachel aus dem Bildbogen
-  [`static/ardor17/kader.webp`](static/ardor17/kader.webp) und fällt bei einem Ladefehler auf `CharakterFigur` zurück;
+- **Umsetzung:** Seit Paket 24 ersetzt, siehe 4.1.24. `AnimeGanz.svelte` schnitt die Kachel aus dem Bildbogen
+  [`kader.webp`](scripts/figuren-quellen/kader.webp) und fiel bei einem Ladefehler auf `CharakterFigur` zurück;
   eingebunden in [`profil/+page.svelte`](src/routes/profil/+page.svelte) und
   [`erwachen/+page.svelte`](src/routes/erwachen/+page.svelte). Keine neue Abhängigkeit, keine neue Bilderzeugung.
 - **Nachweise:** [Designentscheide 18 mit beschrifteten Screenshots aller acht Figuren, Ausfall, 320 px und Desktop](docs/designentscheide-18.md) ·
@@ -1150,17 +1178,39 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Ja. Auslöser sind das Experten-Review E1 (#4, #8, #11, #20) sowie T2 und S8. Die Wirkung ist
   noch nicht mit Personen geprüft. 🔲 _[Nachtest]_
 
+#### 4.1.24 ARDOR XI · Paket 24 · Vollständige Figur und Qualitätskontrolle (26.12.2026)
+
+- **Beschreibung & Nutzen:** Die Figur ist überall vollständig: Haare, Hals, Trikot am Körper, Hose und Schuhe. Vorher waren die
+  Haare oben gerade abgeschnitten, und das Trikot lag wie aufgeklebt auf der Figur. Dazu gehen Eingaben auf langsamen Handys nicht
+  mehr verloren, die Saisonreise springt nicht mehr nach oben, und die App bleibt mit 200 % Text bedienbar.
+- **Abgrenzung zum Mindestumfang:** Qualität und Gestaltung der Erweiterung ARDOR XI. Workflows, Punkte, Ränge und Freischaltungen
+  sind unverändert. Keine neue Abhängigkeit.
+- **Umsetzung:**
+  - Figuren: [`figuren-bauen.js`](scripts/figuren-bauen.js) baut aus den vorhandenen Zeichnungen und Trikots 80 fertige
+    Kombinationen (8 Figuren, 10 Trikots) in `static/ardor24/`. [`CharakterFigur.svelte`](src/lib/components/CharakterFigur.svelte) und
+    [`kitBild.js`](src/lib/kitBild.js) zeigen sie in Profil, Kabine, Erwachen und PNG-Export gleich.
+  - Frühe Eingaben: [`frueheEingaben.js`](src/lib/frueheEingaben.js), eingebunden im [Layout](src/routes/+layout.svelte).
+  - Barrierefreiheit: grössere Berührflächen, keine zerrissenen Wörter, einspaltige Auswahl bei grosser Schrift.
+- **Nachweise:** [Visuelles Review mit Vorher und Nachher](docs/designentscheide-24.md), [Prüfbericht 24](docs/testbericht-ardor-xi-24.md),
+  Tests [`paket18.spec.js`](tests/e2e/paket18.spec.js), [`fruehe-eingabe.spec.js`](tests/e2e/fruehe-eingabe.spec.js),
+  [`saisonreise.spec.js`](tests/e2e/saisonreise.spec.js) und [`design.spec.js`](tests/e2e/design.spec.js). Links vorher, rechts nachher:
+
+  ![Profil Ganzkörper: vorher mit abgeschnittenen Haaren, nachher vollständige Figur](docs/screenshots/ardor-xi-24/01-ganzkoerper-vorher-nachher.webp)
+
+- **Bezug zur Evaluation:** Nein. Der abgeschnittene Kopf ist eine Rückmeldung der Projektleitung beim eigenen Durchsehen, kein Ergebnis
+  eines Nutzertests. Die übrigen Punkte stammen aus einem KI-Review. Mit Spielern ist nichts davon geprüft.
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 464 automatische Tests (Stand 23.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 469 automatische Tests (Stand 26.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,
   207 Tests bestanden ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). Stand ARDOR XI auf `c41e89c`
   (23.12.2026, lokal durch Claude Code): 45 Testdateien, 464 Tests bestanden
-  ([Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+  ([Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal durch Claude Code): 46 Testdateien, 469 Tests bestanden ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -1168,7 +1218,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 23.12.2026: 412 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 26.12.2026: 456 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
 - **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal gegen eine eigene MongoDB auf
@@ -1176,9 +1226,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   vorheriger Lauf hatte einen Timeout ohne App-Fehler ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)).
   Stand ARDOR XI auf `c41e89c` (23.12.2026, lokal gegen eine eigene MongoDB): 412 Läufe, 394 bestanden,
   17 übersprungen, 1 fehlgeschlagen (Seitenwechsel in WebKit abgebrochen; die Datei danach 25 von 25 bestanden;
-  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal gegen eine eigene MongoDB): 456 Läufe, 439 bestanden, 17 übersprungen, 0 fehlgeschlagen ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 
-  **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Das betrifft nur die ersten Millisekunden und ist im Logbuch dokumentiert.
+  **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Mit langsamer Verbindung trifft das auch Menschen. Seit Paket 24 stellt die App solche Eingaben wieder her (4.1.24).
 
 - **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Vor dem Usability-Test sicherstellen, dass alle Workflows funktionieren; Befunde aus der Evaluation können als neue E2E-Tests abgesichert werden.
 
@@ -1201,7 +1251,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     Rangliste. Leistung (O): Level-System, Pläne nach Position, andere Aktivität, Reiter unten. Indifferent (I):
     Feedback. Unentschieden: Taktik-Tipps (O/I), Wochenrückblick (A/O), Bonus-Training (A/I). Eine Person gab bei allen
     Funktionen dasselbe Antwortpaar; ohne sie wären drei der O-Ergebnisse unentschieden. Nur eine Tendenz.
-- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. **Gewählt nach dem Folgetest (24.12.2026): die Rangliste.** Sie ist im Kano mit n = 5 das einzige klare Begeisterungsmerkmal (3 von 5, [Abschnitt 12.4](docs/usability-test.md#124-kano)). Begründung: Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen. Damit ändere ich den früheren Entscheid «keine Ranglisten» (Kap. 2 und 4.1.1).
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. **Gewählt nach dem Folgetest (24.12.2026): die Rangliste.** Umsetzung am 26.12.2026 noch offen. Sie ist im Kano mit n = 5 das einzige klare Begeisterungsmerkmal (3 von 5, [Abschnitt 12.4](docs/usability-test.md#124-kano)). Begründung: Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen. Damit ändere ich den früheren Entscheid «keine Ranglisten» (Kap. 2 und 4.1.1).
 
 ## 5. Projektorganisation [Optional]
 
@@ -1239,6 +1289,9 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     ([KI-Logbuch](docs/ki-einsatz.md)).
   - **Claude Code (Paket 22, 22.12.2026, Modell Claude Opus 5.6):** Startseite, Kurzfassung des Typentests,
     Übungszeichnungen, Orientierungsseite, Tests und Dokumentation.
+  - **Claude Code (Pakete 23 und 24, Redesign, 22.–26.12.2026, Modell Claude Opus 5.6):** Trainerbereich, Redesign «Laser-Cyan», Zusammenbau
+    der vollständigen Figuren aus vorhandenen Bildern (keine neue Bilderzeugung), KI-Review, Tests und Dokumentation. Genutzte Skills:
+    `frontend-design` und `code-review` ([KI-Logbuch](docs/ki-einsatz.md)).
   - **ChatGPT mit integrierter OpenAI-Bildgenerierung (22.12.2026, Modellversion nicht ausgewiesen):** vier Entwürfe
     A–D für das Startbild, schrittweise im Dialog. Richtung und Auswahl (Variante D) kamen von mir. Inspiration waren
     Fussball-Anime, insbesondere Blue Lock, und die bestehende Gestaltung von ARDOR XI. Alle vier Figuren sind fiktiv,
@@ -1311,8 +1364,8 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Usability-Evaluation: SUS nach Brooke (1996), deutsche Fassung von Ruegenhagen und Rummel ([SAP Community, gemeinfrei](https://community.sap.com/t5/additional-blog-posts-by-sap/system-usability-scale-jetzt-auch-auf-deutsch/ba-p/13487686)); Einordnung nach Bangor, A., Kortum, P. & Miller, J. (2009). Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale. _Journal of Usability Studies_, 4(3), 114–123. [uxpajournal.org/?p=1440](https://uxpajournal.org/?p=1440); Kano-Auswertung nach Berger et al. (1993). Details in [docs/usability-test.md](docs/usability-test.md), Abschnitt 6.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).
   - Benchmark (abgerufen am 29.11.2026): [B42 App Store](https://apps.apple.com/DE/app/id1453267645), [B42 Comeback-Training](https://b42-website-prod.azurewebsites.net/en/rehab-training-football) · [Trainsolo](https://apps.apple.com/us/app/trainsolo-soccer/id1582909254) · [drillstars](https://apps.apple.com/app/apple-store/id1535438614) · [coachbetter](https://apps.apple.com/la/app/coachbetter/id1568995326) · [foomla](https://apps.apple.com/ch/app/foomla/id6478580308) · [Footy Training](https://apps.apple.com/us/app/footy-training/id1272114646) · [SpielerPlus](https://apps.apple.com/DE/app/id914253760) · [Kitman Labs Performance Medicine](https://www.kitmanlabs.com/platform/performance-medicine/)
-- **Testskript & Materialien:** 🔲
-- **Rohdaten/Auswertung:** 🔲
+- **Testskript & Materialien:** [Testplan](docs/usability-test.md), [Moderationsleitfaden](docs/usability/moderationsleitfaden.md), [Aufgabenblatt Folgetest](docs/aufgabenblatt-ardor-xi.md)
+- **Rohdaten/Auswertung:** [Rohdaten Runde 1 und Folgetest](docs/usability/rohdaten), [Runde 2 als JSON](docs/usability/resultate.json), [Nachweis T2](docs/usability/auswertung-T2.md)
 - **Technische Review durch Codex (Paket 08.5, 20.12.2026):** [Bericht und Belege](docs/tests-paket-08-5/codex-review-08/Review.md),
   Umsetzung im [Testbericht Paket 08.5](docs/testbericht-paket-08-5.md). Codex vergab 82/100 nach einer selbst gewählten
   Gewichtung (Kernaufgaben 29/30, Mobilansicht 17/25, Trainingslogik 15/20, Testqualität 14/15, Datenschutz im
