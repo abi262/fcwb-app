@@ -501,6 +501,9 @@
 		min-height: 60px;
 	}
 	.marke {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 		font:
 			italic 900 1.25rem/1 Arial,
 			sans-serif;

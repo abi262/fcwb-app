@@ -97,6 +97,7 @@
 	}
 	.zusatz-felder {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5rem;
 	}
 	.zusatz-felder label {
@@ -108,6 +109,8 @@
 	}
 	input[type='time'],
 	select {
+		width: 100%;
+		min-width: 0;
 		min-height: 48px;
 		padding: 0.5rem 0.6rem;
 		border: 1px solid var(--rand);

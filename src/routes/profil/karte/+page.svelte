@@ -245,7 +245,8 @@
 	}
 	.figuren {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		/* with very large text one figure per row */
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
 		gap: 0.5rem;
 	}
 	.option {

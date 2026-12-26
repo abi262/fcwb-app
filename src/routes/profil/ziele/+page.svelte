@@ -39,14 +39,16 @@
 />
 
 <main class="inhalt">
-	<p>
+	<p class="ohne-abstand">
 		Ein Hauptziel und zwei Nebenziele. Sie erscheinen nicht im Bild und geben keine Punkte. Deine
 		nächsten Aufgaben zeigen einen Hinweis, wenn sie zu einem Ziel passen. Es kommt keine
 		zusätzliche Einheit dazu.
 	</p>
-	<p class="leise">{DATENSCHUTZ_HINWEIS}</p>
+	<p class="leise ohne-abstand">{DATENSCHUTZ_HINWEIS}</p>
 	{#if !data.gespeichert}
-		<p class="leise">Noch nicht gespeichert: Die Vorauswahl passt zu deiner Position.</p>
+		<p class="leise ohne-abstand">
+			Noch nicht gespeichert: Die Vorauswahl passt zu deiner Position.
+		</p>
 	{/if}
 
 	<form method="POST" action="?/speichern" class="karte" novalidate {@attach sperreBeimSenden()}>
@@ -83,6 +85,9 @@
 </main>
 
 <style>
+	.ohne-abstand {
+		margin: 0;
+	}
 	.feld {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);

@@ -159,7 +159,7 @@
 					<button class="btn btn-sekundaer" name="spieler" value="">Auf die Bank setzen</button>
 				</form>
 			{/if}
-			<a href={basis(t.terminId)}>Auswahl schliessen</a>
+			<a class="schliessen" href={basis(t.terminId)}>Auswahl schliessen</a>
 		</section>
 	{/if}
 
@@ -216,6 +216,11 @@
 </main>
 
 <style>
+	.schliessen {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
 	.ohne-abstand {
 		margin: 0;
 	}

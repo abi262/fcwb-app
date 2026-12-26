@@ -182,3 +182,12 @@ test('motion can be switched off and on again, it stays after a reload', async (
 	await expect(page.getByText('Bewegung: an')).toBeVisible();
 	await expect(page.locator('.app')).not.toHaveClass(/ohne-bewegung/);
 });
+
+test('P24: 200 % Text bei 360 px ragt auf Team und Spielerkarte nicht hinaus', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	for (const pfad of ['/team', '/profil/karte']) {
+		await page.goto(pfad);
+		await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+		expect(await page.evaluate(() => document.documentElement.scrollWidth), pfad).toBe(360);
+	}
+});

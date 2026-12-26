@@ -63,7 +63,7 @@
 					data-sveltekit-replacestate
 					style:left="{ETAPPEN_ORTE[i][0]}%"
 					style:top="{ETAPPEN_ORTE[i][1]}%"
-					aria-label="Etappe {e.nr}: {e.name}, {e.label}"
+					aria-label="Etappe {e.nr}{e.nr === data.nr ? ' Hier' : ''}: {e.name}, {e.label}"
 					aria-current={e.nr === data.wahl.nr ? 'true' : undefined}
 				>
 					<span class="raute"><span class="nummer">{e.nr}</span></span>
