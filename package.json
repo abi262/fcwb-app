@@ -17,6 +17,7 @@
 		"seed": "node --env-file-if-exists=.env.test scripts/seed.js",
 		"auswertung": "node scripts/auswertung.js",
 		"pruefe:repo": "node scripts/repo-pruefung.js",
+		"zip-abgabe": "node scripts/zip-abgabe.js",
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
