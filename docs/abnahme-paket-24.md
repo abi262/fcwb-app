@@ -4,7 +4,7 @@ Für mich zum Abhaken. Leere Felder heissen: noch nicht geprüft.
 
 ## 1. Abnahme am Computer (höchstens 15 Minuten)
 
-Lokale Vorschau mit Testdaten öffnen, Fenster schmal ziehen (etwa Handybreite), Spieler «Flügel» wählen.
+Lokale Vorschau mit Testdaten öffnen, Fenster schmal ziehen (etwa Handybreite), «Beispielprofil wählen» → «Flügel mit laufender Woche».
 
 | Min. | Wo                                                    | Was stimmen muss                                                             | OK? |
 | ---- | ----------------------------------------------------- | ---------------------------------------------------------------------------- | --- |
