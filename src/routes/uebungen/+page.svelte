@@ -11,7 +11,7 @@
 </svelte:head>
 
 <AppHeader
-	titel={'Übungs\u00adbibliothek'}
+	titel="Übungs&shy;bibliothek"
 	untertitel="Kurze Übungen für dein privates Training"
 	zurueckHref="/"
 	zurueckText="Zur Wochenübersicht"
