@@ -49,7 +49,7 @@
 				<li class="karte spiel" class:vorbei={s.vorbei} class:naechstes={s.id === data.naechstesId}>
 					<p class="wann">
 						<span>{s.wochentag}, {datumKurz(s.datum)} · {s.zeit} Uhr</span>
-						<span class="leise">Woche {s.woche}</span>
+						<span class="leise">Woche&nbsp;{s.woche}</span>
 					</p>
 					<p class="gegner">{s.ort === 'Heim' ? 'Heim gegen' : 'Auswärts bei'} {s.gegner}</p>
 					<p class="details">

@@ -6,35 +6,12 @@
 
 const PFAD = '/ardor23/kits/';
 export const EMBLEM = '/ardor23/emblem.webp';
-export const KOEPFE = '/ardor23/koepfe.webp';
+export const KOEPFE = '/ardor24/koepfe.webp';
+export const FLUEGEL = '/ardor24/sss-fluegel.webp';
 export const WAPPEN_LOKAL = '/lokal/fcwb/vereinswappen.png';
 
-// inside of the collar: this part of the kit is open when a figure wears it, so the neck is visible
-const KRAGEN = [
-	[40.6, 3],
-	[40.8, 7],
-	[50, 16.6],
-	[59.2, 7],
-	[59.4, 3]
-];
-const KRAGEN_HOCH = [
-	[40.5, 0],
-	[40.3, 5],
-	[49.8, 14.8],
-	[59.4, 5],
-	[59, 0]
-];
-// SSS: the arc of light above the collar stays behind the head
-const KRAGEN_SSS = [
-	[39.5, 0],
-	[41, 9],
-	[50, 17.8],
-	[59, 9],
-	[60.5, 0]
-];
-
 /** x/y: centre of the crest on the left chest (seen from the front on the right), w: its width */
-const kit = (datei, wappen, kragen = KRAGEN) => ({ src: `${PFAD}${datei}.webp`, wappen, kragen });
+const kit = (datei, wappen) => ({ src: `${PFAD}${datei}.webp`, wappen });
 const BRUST = { x: 63, y: 27, w: 8.5 };
 
 export const KIT_BILDER = {
@@ -42,10 +19,10 @@ export const KIT_BILDER = {
 	D: kit('d', BRUST),
 	C: kit('c', BRUST),
 	B: kit('b', BRUST),
-	A: kit('a', { x: 64, y: 28, w: 10.5 }, KRAGEN_HOCH),
+	A: kit('a', { x: 64, y: 28, w: 10.5 }),
 	S: kit('s', BRUST),
-	SS: kit('ss', { x: 64, y: 27.5, w: 10.5 }, KRAGEN_HOCH),
-	SSS: kit('sss', { x: 63.7, y: 30.4, w: 9.6 }, KRAGEN_SSS),
+	SS: kit('ss', { x: 64, y: 27.5, w: 10.5 }),
+	SSS: kit('sss', { x: 63.7, y: 30.4, w: 9.6 }),
 	'TW-E': kit('tw-e', BRUST),
 	'TW-D': kit('tw-d', BRUST)
 };
@@ -53,80 +30,74 @@ export const KIT_BILDER = {
 /** Picture data of a kit id (rank id or goalkeeper kit), E for unknown values */
 export const kitBildVon = (id) => KIT_BILDER[id] ?? KIT_BILDER.E;
 
-/** CSS clip-path that opens the collar (outer frame with a hole, evenodd) */
-export function kragenOffen(id) {
-	const p = kitBildVon(id).kragen;
-	const loch = [...p, p[0]].map(([x, y]) => `${x}% ${y}%`).join(', ');
-	return `polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, ${loch}, 0% 0%)`;
+// Paket 24: the figure really wears the kit. scripts/figuren-bauen.js lays every kit on each of the eight
+// full figures (hair to boots); both pictures have the same size, so they are simply drawn on each other.
+// Shorts, socks, boots and the goalkeepers' bare hands belong to the drawing and never change.
+export const FIGUR_BREITE = 313;
+export const FIGUR_HOEHE = 627;
+
+/** Full figure 1–8 with a plain dark shirt */
+export const figurBild = (nr) => `/ardor24/f${nr}.webp`;
+
+/** The kit on this figure, unknown kits as E like kitBildVon() */
+export const figurKitBild = (nr, id) =>
+	`/ardor24/f${nr}-${(id in KIT_BILDER ? id : 'E').toLowerCase()}.webp`;
+
+// centre of the crest on the left chest per figure, pixels of the figure (printed by the script)
+const FIGUR_WAPPEN = [
+	[180, 131],
+	[181.5, 140],
+	[191.5, 142],
+	[183, 142],
+	[179.5, 127.5],
+	[184.5, 137],
+	[194, 138],
+	[178.5, 128.5]
+];
+
+/** Crest on the figure in percent of its picture; the crests of A, SS and SSS sit a little lower */
+export function figurWappen(nr, id) {
+	const [x, y] = FIGUR_WAPPEN[nr - 1] ?? FIGUR_WAPPEN[0];
+	const { w } = kitBildVon(id).wappen;
+	return {
+		x: (x / FIGUR_BREITE) * 100,
+		y: ((y + (w > 9 ? 5 : 0)) / FIGUR_HOEHE) * 100,
+		w: w * 0.72
+	};
 }
 
-/** Inside of the collar behind the neck */
-export function nacken(id) {
-	const [links, spitze, rechts] = kitBildVon(id).kragen.slice(1, 4);
-	// flat arc from shoulder to shoulder: no straight edge beside the neck on the light kits
-	const mitte = (links[0] + rechts[0]) / 2;
-	const halb = (rechts[0] - links[0]) / 2;
-	const bogen = [-1, -0.7, -0.35, 0, 0.35, 0.7, 1].map((s) => [
-		+(mitte + s * halb).toFixed(2),
-		+(links[1] + 1.6 * (1 - s * s)).toFixed(2)
-	]);
-	return `polygon(${[...bogen, spitze].map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
-}
-
-/** Position of the figure on its stage (percent of the stage, which is 9 wide and 11 high) */
-export const BUEHNE = {
-	verhaeltnis: 9 / 11,
-	kopf: { links: 19, oben: 3.4, breite: 58 },
-	kitOben: 32.6
+/** Part of the figure that is shown (pixels of the figure), always with the complete hair */
+export const AUSSCHNITT = {
+	koerper: { x: 0, y: 0, b: FIGUR_BREITE, h: FIGUR_HOEHE },
+	ganz: { x: 16, y: 0, b: 270, h: 330 },
+	bueste: { x: 52, y: 0, b: 198, h: 242 }
 };
 
 /** Draws the figure in a kit on a canvas (PNG export). Only public pictures: always the emblem, never the
- *  local crest. x, y, breite: stage on the canvas. */
-export function zeichneFigur(ctx, { koepfe, trikot, emblem }, figurNr, kitId, x, y, breite) {
-	const hoehe = breite / BUEHNE.verhaeltnis;
-	const daten = kitBildVon(kitId);
-	if (koepfe) {
-		const b = koepfe.naturalWidth / 4;
-		const h = koepfe.naturalHeight / 2;
-		const n = Math.max(0, Math.min(7, figurNr - 1));
-		const k = BUEHNE.kopf;
-		const kb = (breite * k.breite) / 100;
-		ctx.drawImage(
-			koepfe,
-			(n % 4) * b,
-			Math.floor(n / 4) * h,
-			b,
-			h,
-			x + (breite * k.links) / 100,
-			y + (hoehe * k.oben) / 100,
-			kb,
-			kb
-		);
-	}
-	const ky = y + (hoehe * BUEHNE.kitOben) / 100;
-	if (trikot) {
-		ctx.save();
-		ctx.beginPath();
-		ctx.rect(x, ky, breite, breite);
-		if (koepfe) {
-			daten.kragen.forEach(([px, py], i) =>
-				ctx[i ? 'lineTo' : 'moveTo'](x + (breite * px) / 100, ky + (breite * py) / 100)
-			);
-			ctx.closePath();
-		}
-		ctx.clip('evenodd');
-		ctx.drawImage(trikot, x, ky, breite, breite);
-		ctx.restore();
-	}
-	if (emblem) {
-		const w = (breite * daten.wappen.w) / 100;
+ *  local crest. x, y, breite: place on the canvas, height 11/9 of the width. */
+export function zeichneFigur(ctx, { figur, kit, emblem, fluegel }, figurNr, kitId, x, y, breite) {
+	const a = AUSSCHNITT.ganz;
+	const hoehe = (breite * a.h) / a.b;
+	const s = breite / a.b;
+	ctx.save();
+	ctx.beginPath();
+	ctx.rect(x, y, breite, hoehe);
+	ctx.clip();
+	const voll = [x - a.x * s, y - a.y * s, FIGUR_BREITE * s, FIGUR_HOEHE * s];
+	if (fluegel) ctx.drawImage(fluegel, x, y + hoehe * 0.12, breite, breite);
+	if (figur) ctx.drawImage(figur, ...voll);
+	if (kit) ctx.drawImage(kit, ...voll);
+	if (emblem && kit) {
+		const m = figurWappen(figurNr, kitId);
+		const w = (voll[2] * m.w) / 100;
 		const h = (w * emblem.naturalHeight) / emblem.naturalWidth;
 		ctx.drawImage(
 			emblem,
-			x + (breite * daten.wappen.x) / 100 - w / 2,
-			ky + (breite * daten.wappen.y) / 100 - h / 2,
+			voll[0] + (voll[2] * m.x) / 100 - w / 2,
+			voll[1] + (voll[3] * m.y) / 100 - h / 2,
 			w,
 			h
 		);
 	}
+	ctx.restore();
 }

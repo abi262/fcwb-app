@@ -1,11 +1,11 @@
 <script>
 	// Paket 23: one kit as a picture with exactly one crest on the left chest. Public version: the ARDOR XI
 	// emblem; only `npm run dev` on this computer tries the original club crest first (kitBild.js).
-	// offen: open collar, when a figure wears the kit. gesperrt: dark outline that makes curious.
+	// gesperrt: dark outline that makes curious.
 	import { dev } from '$app/environment';
-	import { EMBLEM, WAPPEN_LOKAL, kitBildVon, kragenOffen } from '#lib/kitBild.js';
+	import { EMBLEM, WAPPEN_LOKAL, kitBildVon } from '#lib/kitBild.js';
 
-	let { kit = 'E', offen = false, gesperrt = false, traege = false } = $props();
+	let { kit = 'E', gesperrt = false, traege = false } = $props();
 
 	let k = $derived(kitBildVon(kit));
 	let wappenFehlt = $state(false);
@@ -21,7 +21,6 @@
 		height="640"
 		decoding="async"
 		loading={traege ? 'lazy' : undefined}
-		style:clip-path={offen ? kragenOffen(kit) : undefined}
 	/>
 	{#if !gesperrt}
 		<img

@@ -160,6 +160,8 @@ h3 {
 	line-height: 1.25;
 	margin: 0;
 	hyphens: auto;
+	/* only long words, never «EIN-SATZ» or «RICH-TUNGSWECHSEL» */
+	hyphenate-limit-chars: 12 6 6;
 	overflow-wrap: anywhere;
 }
 

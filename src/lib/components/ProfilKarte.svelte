@@ -112,6 +112,7 @@
 			italic 900 clamp(1.25rem, 6vw, 1.9rem)/1.05 Arial,
 			sans-serif;
 		letter-spacing: -1px;
+		color: var(--text);
 		overflow-wrap: anywhere;
 	}
 	.titel {
@@ -132,6 +133,7 @@
 		font:
 			italic 900 2.4rem/1 Arial,
 			sans-serif;
+		color: var(--text);
 	}
 	.werte small {
 		display: block;

@@ -1,7 +1,19 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RAENGE, figurKit, kabine, rangVon } from './kabine.js';
-import { EMBLEM, KIT_BILDER, KOEPFE, kitBildVon, kragenOffen, nacken } from './kitBild.js';
+import {
+	AUSSCHNITT,
+	EMBLEM,
+	FIGUR_BREITE,
+	FIGUR_HOEHE,
+	FLUEGEL,
+	KIT_BILDER,
+	KOEPFE,
+	figurBild,
+	figurKitBild,
+	figurWappen,
+	kitBildVon
+} from './kitBild.js';
 
 describe('kit pictures', () => {
 	it('has an existing public picture for every rank and both goalkeeper kits', () => {
@@ -9,7 +21,7 @@ describe('kit pictures', () => {
 			expect(KIT_BILDER[id].src).toMatch(/^\/ardor23\/kits\//);
 			expect(existsSync(`static${KIT_BILDER[id].src}`)).toBe(true);
 		}
-		for (const src of [EMBLEM, KOEPFE]) expect(existsSync(`static${src}`)).toBe(true);
+		for (const src of [EMBLEM, KOEPFE, FLUEGEL]) expect(existsSync(`static${src}`)).toBe(true);
 	});
 
 	it('uses the same picture as the rank list', () => {
@@ -24,11 +36,44 @@ describe('kit pictures', () => {
 		}
 	});
 
-	it('opens the collar and falls back to E for unknown ids', () => {
+	it('falls back to E for unknown ids', () => {
 		expect(kitBildVon('X')).toBe(KIT_BILDER.E);
-		expect(kragenOffen('SSS')).toMatch(/^polygon\(evenodd, .*50% 17\.8%/);
-		// the inside starts and ends exactly at the collar and never rises above it
-		expect(nacken('E')).toMatch(/^polygon\(40\.8% 7%, .*59\.2% 7%, 50% 16\.6%\)$/);
+		expect(figurKitBild(2, 'X')).toBe(figurKitBild(2, 'E'));
+	});
+});
+
+describe('figure in the kit', () => {
+	it('has a picture for all eight figures in all ten kits, no kit replaced by another one', () => {
+		const alle = new Set();
+		for (let nr = 1; nr <= 8; nr++) {
+			expect(existsSync(`static${figurBild(nr)}`)).toBe(true);
+			for (const id of Object.keys(KIT_BILDER)) {
+				const src = figurKitBild(nr, id);
+				expect(src).toBe(`/ardor24/f${nr}-${id.toLowerCase()}.webp`);
+				expect(existsSync(`static${src}`), src).toBe(true);
+				alle.add(src);
+			}
+		}
+		expect(alle.size).toBe(80);
+	});
+
+	it('shows the complete hair in every part and the whole figure in the full view', () => {
+		for (const a of Object.values(AUSSCHNITT)) {
+			expect(a.y).toBe(0);
+			expect(a.x + a.b).toBeLessThanOrEqual(FIGUR_BREITE);
+		}
+		expect(AUSSCHNITT.koerper).toEqual({ x: 0, y: 0, b: FIGUR_BREITE, h: FIGUR_HOEHE });
+	});
+
+	it('keeps the crest on the left chest of every figure', () => {
+		for (let nr = 1; nr <= 8; nr++)
+			for (const id of Object.keys(KIT_BILDER)) {
+				const w = figurWappen(nr, id);
+				expect(w.x).toBeGreaterThan(55);
+				expect(w.x).toBeLessThan(64);
+				expect(w.y).toBeGreaterThan(19);
+				expect(w.y).toBeLessThan(25);
+			}
 	});
 });
 

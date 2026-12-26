@@ -42,7 +42,11 @@
 	<Meldung oben text={data.meldung} schliessenHref={`/team?bereich=${data.bereich}`} />
 {/if}
 
-<AppHeader titel="Team" figur={data.figur} untertitel="{data.team.name} · {data.system}" />
+<AppHeader
+	titel="Team"
+	figur={data.figur}
+	untertitel={`${data.team.name}\u00a0· ${data.system.replaceAll('-', '\u2011')}`}
+/>
 
 <main class="inhalt">
 	<Unterreiter reiter={data.bereiche} aktiv={data.bereich} label="Bereiche im Team" basis="/team" />
@@ -379,6 +383,7 @@
 								kit={k.trikot}
 								aura={k.aura}
 								effekte={0}
+								traege
 								ansicht="bueste"
 							/>
 						</span>
@@ -488,7 +493,7 @@
 		{#if t}
 			<section class="karte" aria-labelledby="mvp-titel">
 				<p class="label-klein">Demo</p>
-				<h2 id="mvp-titel" class="klein">Spieler des Spiels · {t.gegner}</h2>
+				<h2 id="mvp-titel" class="klein">Spieler des Spiels&nbsp;· {t.gegner}</h2>
 				<p class="leise ohne-abstand">
 					Anonym: Gespeichert wird nur, dass du abgestimmt hast, nicht für wen. Die Stimme von
 					{data.team.trainer} zählt doppelt. Ergebnis erst ab {data.abstimmung.minimum} Spielerstimmen,

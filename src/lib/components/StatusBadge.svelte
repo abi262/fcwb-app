@@ -22,6 +22,7 @@
 		font-weight: 600;
 		max-width: 100%;
 		hyphens: auto;
+		hyphenate-limit-chars: 12 6 6;
 	}
 	.badge-offen {
 		background: var(--blau-hell);

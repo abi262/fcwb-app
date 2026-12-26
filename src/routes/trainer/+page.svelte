@@ -53,7 +53,7 @@
 	<section class="karte dashboard" aria-labelledby="termin-titel">
 		<p class="label-klein">Nächstes Spiel{d.termin?.bis ? ` · ${d.termin.bis}` : ''}</p>
 		{#if d.termin}
-			<h2 id="termin-titel">{d.termin.text}</h2>
+			<h2 id="termin-titel">{d.termin.text.replaceAll(' · ', '\u00a0· ')}</h2>
 			{#if d.balken}
 				<div class="balken" aria-hidden="true">
 					{#each BALKEN as b (b.id)}

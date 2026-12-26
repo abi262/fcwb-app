@@ -4,7 +4,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import { figurVon } from '#lib/aussehen.js';
-	import { EMBLEM, KOEPFE, kitBildVon, zeichneFigur } from '#lib/kitBild.js';
+	import { EMBLEM, FLUEGEL, figurBild, figurKitBild, zeichneFigur } from '#lib/kitBild.js';
 
 	let { data } = $props();
 
@@ -22,12 +22,16 @@
 			bild.onerror = () => fertig(null);
 			bild.src = src;
 		});
+	const nr = untrack(() => figurVon(data.figur.figur)?.nr ?? 1);
 	let bilder = null;
 	async function ladeBilder() {
-		const [koepfe, trikot, emblem] = await Promise.all(
-			[KOEPFE, kitBildVon(data.figur.trikot).src, EMBLEM].map(lade)
+		const mitFluegeln = data.effekte && data.figur.trikot === 'SSS';
+		const [figur, kit, emblem, fluegel] = await Promise.all(
+			[figurBild(nr), figurKitBild(nr, data.figur.trikot), EMBLEM, mitFluegeln && FLUEGEL].map(
+				(src) => (src ? lade(src) : null)
+			)
 		);
-		return { koepfe, trikot, emblem };
+		return { figur, kit, emblem, fluegel };
 	}
 
 	async function zeichnen() {
@@ -48,7 +52,7 @@
 			ctx.fillStyle = glut;
 			ctx.fillRect(0, 0, 1080, 900);
 		}
-		zeichneFigur(ctx, bilder, figurVon(data.figur.figur)?.nr ?? 1, data.figur.trikot, 500, 70, 600);
+		zeichneFigur(ctx, bilder, nr, data.figur.trikot, 500, 70, 600);
 		// calm ground for the text and a soft lower edge
 		const grund = ctx.createLinearGradient(420, 0, 640, 0);
 		grund.addColorStop(0, '#081a3cee');

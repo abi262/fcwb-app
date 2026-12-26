@@ -31,7 +31,7 @@ test('Heute shows the figure in the worn kit and the character title, without lo
 	const figur = karte.locator('.figur[data-kit]');
 	await expect(figur).toBeVisible();
 	await expect(figur).toHaveAttribute('data-kit', 'C');
-	for (const teil of ['.kopf img', '.stoff', '.wappen']) {
+	for (const teil of ['.person', '.stoff', '.wappen']) {
 		await expect.poll(() => figur.locator(teil).evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
 	}
 	await expect(page.getByRole('heading', { name: 'Dein Erwachen' })).toHaveCount(0);

@@ -1,7 +1,6 @@
 <script>
 	import { DATENSCHUTZ_HINWEIS } from '#lib/ardor.js';
 	import AppHeader from '#lib/components/AppHeader.svelte';
-	import AnimeGanz from '#lib/components/AnimeGanz.svelte';
 	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import ProfilFormular from '#lib/components/ProfilFormular.svelte';
@@ -39,7 +38,6 @@
 	let a = $derived(data.ardor);
 	// Paket 18: the illustration wears the blue outfield base kit; a goalkeeper's base kit is black,
 	// so goalkeepers keep the drawn figure in their real kit
-	let torwart = $derived(data.spieler.profil?.position === 'torwart');
 	let bearbeitenOffen = $derived(
 		Boolean(form?.allgemein || Object.keys(form?.fehler ?? {}).length) ||
 			page.url.searchParams.has('bearbeiten')
@@ -125,6 +123,7 @@
 			<section class="buehne" aria-label="Ganzkörper">
 				<div class="figur-gross">
 					<CharakterFigur
+						ansicht="koerper"
 						figur={a.karte.figur}
 						kit={a.karte.figurKit}
 						aura={{ haupt: a.karte.aura?.farbe, neben: a.karte.aura?.akzent }}
@@ -137,19 +136,15 @@
 				</h2>
 			</section>
 			<section class="kasten ausstattung" aria-labelledby="ausstattung-titel">
-				{#if !torwart}
-					<!-- the full-body sheet only exists in the blue base kit: labelled, not for goalkeepers -->
-					<div class="figur-klein">
-						<AnimeGanz figur={a.karte.figur} kit={a.karte.figurKit} />
-						<p class="leise bildhinweis">Illustration im Basistrikot, nicht dein Trikot</p>
-					</div>
-				{/if}
 				<div>
 					<h2 id="ausstattung-titel">Angelegte Ausstattung</h2>
 					<p>Trikot {a.karte.trikotName ?? a.karte.trikot}</p>
 					<p>
 						Aura {a.karte.aura?.name ?? 'noch offen'}{#if a.karte.aura?.nebenName}&nbsp;+
 							{a.karte.aura.nebenName}{/if}
+					</p>
+					<p class="leise">
+						Hose, Stutzen und Schuhe gehören zur Zeichnung und sind für alle Stufen gleich.
 					</p>
 					<a class="textlink" href="/kabine">Ausrüstung in der Kabine</a>
 				</div>
@@ -364,7 +359,7 @@
 		text-align: center;
 	}
 	.figur-gross {
-		width: min(88%, 380px);
+		width: min(74%, 300px);
 		margin: 0 auto;
 		padding-top: 1rem;
 	}
@@ -410,15 +405,6 @@
 	.profil-bearbeiten[open] {
 		padding-bottom: 1rem;
 	}
-	.figur-klein :global(.motiv) {
-		width: 72px;
-		height: auto;
-	}
-	.ausstattung .bildhinweis {
-		margin: 0.35rem 0 0;
-		font-size: 0.75rem;
-		line-height: 1.3;
-	}
 	.ausstattung {
 		display: flex;
 		gap: 0.9rem;
@@ -426,11 +412,6 @@
 	}
 	.ausstattung p {
 		margin: 0.15rem 0;
-	}
-	.figur-klein {
-		flex: none;
-		width: 96px;
-		text-align: center;
 	}
 	.textlink {
 		display: inline-block;

@@ -54,11 +54,11 @@ test('Screenshots Paket 18: Heute, Ganzkörper, Enthüllung, Ausfall, acht Figur
 	await page.waitForLoadState('networkidle');
 	await foto('03-enthuellung');
 
-	await page.route('**/ardor17/kader.webp', (r) => r.abort());
+	await page.route(/\/ardor24\/f\d\.webp/, (r) => r.abort());
 	await page.goto('/profil?ansicht=ganz');
 	await page.waitForLoadState('networkidle');
 	await foto('04-ganzkoerper-bild-fehlt', true);
-	await page.unroute('**/ardor17/kader.webp');
+	await page.unroute(/\/ardor24\/f\d\.webp/);
 
 	for (let nr = 1; nr <= 8; nr++) {
 		await setzeFigur(`f${nr}`);

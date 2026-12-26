@@ -158,10 +158,9 @@ test('without the local pictures every page shows a figure or drawing and no bro
 				.map((i) => i.src)
 		);
 		if (kaputt.length) probleme.push(`: ${kaputt.join(', ')}`);
-		// a figure is a public picture (Paket 18 and 23, not local) or a drawing (SVG)
+		// a figure is a public picture (Paket 23 and 24, not local) or a drawing (SVG)
 		const figuren =
-			(await page.locator('svg').count()) +
-			(await page.locator('.figur img, .motiv[data-quelle="illustration"] img').count());
+			(await page.locator('svg').count()) + (await page.locator('.figur img').count());
 		if (figuren === 0) probleme.push(`: keine Figur`);
 	}
 	expect(probleme).toEqual([]);

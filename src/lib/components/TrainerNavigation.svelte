@@ -71,13 +71,6 @@
 		{/each}
 	</ul>
 </nav>
-{#if SPIELTAG.some((s) => s.href === pfad)}
-	<nav class="spieltag" aria-label="Spieltag">
-		{#each SPIELTAG as s (s.href)}
-			<a href={ziel(s)} aria-current={s.href === pfad ? 'page' : undefined}>{s.text}</a>
-		{/each}
-	</nav>
-{/if}
 <div class="rolle">
 	<p>Angemeldet als {rolle}</p>
 	<div>
@@ -87,6 +80,13 @@
 		</form>
 	</div>
 </div>
+{#if SPIELTAG.some((s) => s.href === pfad)}
+	<nav class="spieltag" aria-label="Spieltag">
+		{#each SPIELTAG as s (s.href)}
+			<a href={ziel(s)} aria-current={s.href === pfad ? 'page' : undefined}>{s.text}</a>
+		{/each}
+	</nav>
+{/if}
 
 <style>
 	.spieltag {
@@ -94,8 +94,8 @@
 		grid-template-columns: 1fr 1fr;
 		gap: 0.5rem;
 		max-width: 520px;
-		margin: 0.6rem auto 0;
-		padding: 0 var(--abstand-4);
+		margin: 0 auto;
+		padding: 0 var(--abstand-4) 0.6rem;
 	}
 	.spieltag a {
 		border: 1px solid var(--rand);
