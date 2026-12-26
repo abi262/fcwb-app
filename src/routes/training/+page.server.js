@@ -14,11 +14,10 @@ import { TEAMTRAINING_TAGE, TEAMTRAINING_ZEIT, spieleTage } from '#lib/tageslage
 import { DAUERN, trainingVorschlag } from '#lib/generator.js';
 import { KATEGORIE_LABEL, ORT_KURZ, ORT_LABEL, positionText } from '#lib/planung.js';
 import { STATUS_LABEL, WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
+import { SELBST_EINGETRAGEN } from '#lib/rangliste.js';
 
 // ARDOR XI (A4, design draft Paket 11): week calendar with own units, team trainings and games,
 // the stage of the season journey, «Training zusammenstellen» and free training.
-
-const HERKUNFT_FREIWILLIG = ['generator', 'frei'];
 
 // Generator choice from the URL or a form; every value is checked against a fixed list
 function auswahlAus(werte, heute, profil) {
@@ -57,7 +56,7 @@ async function grundlagen(cookies) {
 }
 
 const freiwilligeAnzahl = (einheiten) =>
-	einheiten.filter((e) => HERKUNFT_FREIWILLIG.includes(e.herkunft)).length;
+	einheiten.filter((e) => SELBST_EINGETRAGEN.includes(e.herkunft)).length;
 
 export async function load({ cookies, url }) {
 	const { spieler, team, einheiten, uebungen, nr, spiele, heute } = await grundlagen(cookies);

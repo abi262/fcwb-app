@@ -103,6 +103,13 @@
 			</p>
 		{/if}
 
+		<OptionZeile
+			href="/team/rangliste"
+			titel="Rangliste der Woche"
+			text="Zusammen dranbleiben. Freiwillig, zählt nur Einheiten aus dem Wochenplan."
+			icon="stern"
+		/>
+
 		{#if data.training}
 			<section class="karte" aria-labelledby="training-titel">
 				<p class="label-klein">Für alle · automatisch eingeplant</p>
@@ -465,7 +472,8 @@
 			<h2 id="bsp-titel" class="klein">Weitere Ranglisten</h2>
 			<p class="ohne-abstand">{data.beispiel.hinweis}</p>
 			<p class="leise ohne-abstand klein-text">
-				Später freiwillig: Nur wer zustimmt, erscheint im Vergleich.
+				Die echte <a href="/team/rangliste">Rangliste der Woche</a> zählt nur Einheiten aus dem Wochenplan.
+				Sie ist freiwillig und von der Spielstatistik getrennt.
 			</p>
 			{#each data.beispiel.ranglisten as r (r.id)}
 				<h3>{r.titel}</h3>

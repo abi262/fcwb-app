@@ -8,6 +8,7 @@
 //   ardor.aussehen  { figur, selbstGewaehlt }      ardor.pakt { besiegelt, am, art }
 //   ardor.ziele     { haupt, neben[2] }             ardor.profil { spitzname, leitspruch, sichtbarkeit }
 //   ardor.kabine    { aura: { haupt, neben }, effekte: 0 | 1 | 2, stand }    ardor.erfolge { id: { am } }
+//   ardor.rangliste { an: boolean, seit: 'YYYY-MM-DD' } (Paket 25, default off, rangliste.js)
 // Pure functions, unit-tested (ardor.test.js).
 import { typVon } from '#lib/charaktere.js';
 import { figurFuer } from '#lib/aussehen.js';

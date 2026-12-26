@@ -107,6 +107,14 @@
 		</p>
 	</section>
 
+	<section class="karte" aria-labelledby="rangliste-titel">
+		<h2 id="rangliste-titel">Rangliste der Woche</h2>
+		<p>
+			{data.rangliste ? 'Du machst mit.' : 'Du machst nicht mit. Niemand sieht dich in der Liste.'}
+		</p>
+		<a class="btn btn-sekundaer" href="/team/rangliste">Rangliste ansehen und ändern</a>
+	</section>
+
 	<section class="karte" aria-labelledby="effekte-titel">
 		<h2 id="effekte-titel">Effekte</h2>
 		<form method="POST" action="?/effekte" {@attach sperreBeimSenden()}>

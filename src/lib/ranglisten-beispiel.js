@@ -6,7 +6,7 @@
 // Difference to Paket 09 (no rankings by training values) documented as a further development.
 
 export const BEISPIEL_HINWEIS =
-	'Beispieldaten mit erfundenen Spielern. Echte Trainingswerte werden nicht verglichen.';
+	'Beispieldaten mit erfundenen Spielern. Mit echten Werten gibt es diese Vergleiche nicht.';
 
 // invented players: letters only, no position-based identification of real teammates
 export const BEISPIEL_SPIELER = [

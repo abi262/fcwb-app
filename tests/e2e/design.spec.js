@@ -14,6 +14,7 @@ const SEITEN = [
 	['/team?bereich=statistik', 'Team'],
 	['/team?bereich=trophaeen', 'Team'],
 	['/team/spielplan', 'Team'],
+	['/team/rangliste', 'Team'],
 	['/profil', 'Profil'],
 	['/profil/karte', 'Profil'],
 	// ARDOR XI Pakete 13 and 15

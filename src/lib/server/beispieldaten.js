@@ -132,6 +132,29 @@ export function beispielKader() {
 	}));
 }
 
+// Paket 25: units the invented squad finished this week, so the weekly ranking shows a tie, places 1 to 3 and
+// one player below. Only with { kader: true }. Everybody else, the four sample profiles too, stays off.
+const KADER_RANGLISTE = { 4: 3, 7: 3, 1: 2, 10: 1 }; // number in beispielKader(): finished units
+
+function ranglisteBeispiel() {
+	const jetzt = new Date();
+	const mitspieler = beispielKader().map((s, i) =>
+		KADER_RANGLISTE[i + 1]
+			? { ...s, ardor: { rangliste: { an: true, seit: datumInZuerich(jetzt) } } }
+			: s
+	);
+	const geschafft = Object.entries(KADER_RANGLISTE).flatMap(([nr, anzahl]) =>
+		einheiten.slice(0, anzahl).map((e) => ({
+			...structuredClone(e),
+			status: 'erledigt',
+			spielerId: mitspieler[nr - 1]._id.toString(),
+			erstelltAm: jetzt,
+			statusGeaendertAm: jetzt
+		}))
+	);
+	return { mitspieler, geschafft };
+}
+
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
 	trainer: 'Aaron'
@@ -214,6 +237,7 @@ export const TEAM_SAMMLUNGEN = [
 // would show the live database ("Hallo Flügel Test") instead of the test database.
 // returns: { leeren: [collection names], dokumente: { name: [docs] }, anzahlEinheiten }
 export function beispielSammlungen({ spielerName = spieler.name, kader = false } = {}) {
+	const { mitspieler, geschafft } = kader ? ranglisteBeispiel() : { mitspieler: [], geschafft: [] };
 	return {
 		leeren: ['spieler', 'team', 'einheiten', 'uebungen', 'planvorlagen', ...TEAM_SAMMLUNGEN],
 		// Copies, so that MongoDB does not add an _id to the shared sample objects.
@@ -222,17 +246,20 @@ export function beispielSammlungen({ spielerName = spieler.name, kader = false }
 			spieler: [
 				{ ...structuredClone(spieler), _id: new ObjectId(SPIELER_IDS.fluegel), name: spielerName },
 				...weitereSpieler(),
-				...(kader ? beispielKader() : [])
+				...mitspieler
 			],
 			team: [structuredClone(team)],
-			einheiten: einheiten.map((e) => ({
-				...structuredClone(e),
-				spielerId: SPIELER_IDS.fluegel,
-				erstelltAm: new Date()
-			})),
+			einheiten: [
+				...einheiten.map((e) => ({
+					...structuredClone(e),
+					spielerId: SPIELER_IDS.fluegel,
+					erstelltAm: new Date()
+				})),
+				...geschafft
+			],
 			uebungen: structuredClone(uebungen),
 			planvorlagen: structuredClone(planvorlagen)
 		},
-		anzahlEinheiten: einheiten.length
+		anzahlEinheiten: einheiten.length + geschafft.length
 	};
 }

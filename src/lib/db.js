@@ -65,6 +65,18 @@ async function getSpielerListe() {
 	}
 }
 
+// Paket 25: only the players who switched the weekly ranking on themselves (never a demo)
+// returns: array of players or null on database error
+async function getRanglisteTeilnehmer() {
+	try {
+		const filter = { ...OHNE_DEMO, 'ardor.rangliste.an': true };
+		return (await db.collection('spieler').find(filter).sort({ _id: 1 }).toArray()).map(toPlain);
+	} catch (error) {
+		console.log(error.message);
+		return null;
+	}
+}
+
 // returns: player object or null (invalid id, not found or database error)
 async function getSpieler(id) {
 	const objectId = toObjectId(id);
@@ -133,7 +145,8 @@ const ARDOR_BEREICHE = [
 	'profil',
 	'kabine',
 	'erfolge',
-	'einfuehrung' // Paket 21: step of the introduction { schritt, fertig }
+	'einfuehrung', // Paket 21: step of the introduction { schritt, fertig }
+	'rangliste' // Paket 25: voluntary weekly ranking { an, seit }, off by default
 ];
 function setzeArdor(id, felder) {
 	const pfade = Object.keys(felder ?? {});
@@ -1281,6 +1294,7 @@ const setzeDemoZurueck = (schluesselHash, { tag, heuteIso }) =>
 
 // export all functions so that they can be used in other files
 export default {
+	getRanglisteTeilnehmer,
 	getSpielerListe,
 	getSpieler,
 	getErsterSpielerId,

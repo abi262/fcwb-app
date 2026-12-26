@@ -13,6 +13,7 @@ import {
 	pruefeSpitzname,
 	sichtbarkeitFuer
 } from '#lib/ardor.js';
+import { nimmtTeil } from '#lib/rangliste.js';
 import { FELDER, sichtbarkeitAusForm, teamAnsicht } from '#lib/sichtbarkeit.js';
 
 const FEHLER = 'Das konnte nicht gespeichert werden. Bitte versuche es nochmals.';
@@ -31,6 +32,7 @@ export async function load({ cookies, url }) {
 		typ: c.haupt ? `${c.haupt.name} · ${c.haupt.titel}` : null,
 		felder: FELDER.map((f) => ({ ...f, an: sichtbarkeit[f.id], wert: karte[f.id] ?? null })),
 		team: teamAnsicht(karte, sichtbarkeit),
+		rangliste: nimmtTeil(spieler),
 		effekte: effekteFuer(spieler),
 		effektNamen: EFFEKTE,
 		meldung: url.searchParams.get('meldung')
