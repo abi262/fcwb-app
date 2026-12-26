@@ -9,6 +9,17 @@
 			name="description"
 			content="FCWB Rückrunde: Wochenplan mit kurzen Trainingseinheiten für die individuelle Vorbereitung der 2. Mannschaft."
 		/>
+		<script>
+			// notes entries made before the app has started (src/lib/frueheEingaben.js)
+			window.fcwbFrueh = {
+				felder: new Map(),
+				merken(e) {
+					const f = e.target;
+					window.fcwbFrueh?.felder.set(f, { value: f.value, checked: f.checked });
+				}
+			};
+			document.addEventListener('input', window.fcwbFrueh.merken, true);
+		</script>
 		%sveltekit.head%
 	</head>
 

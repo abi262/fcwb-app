@@ -1,10 +1,15 @@
 <script>
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import { navigating, page } from '$app/state';
 	import HauptNavigation from '#lib/components/HauptNavigation.svelte';
 	import TrainerNavigation from '#lib/components/TrainerNavigation.svelte';
+	import { frueheEingabenZurueck } from '#lib/frueheEingaben.js';
 
 	let { data, children } = $props();
+	// the layout is mounted last: all fields of the page are ready
+	onMount(() => void frueheEingabenZurueck());
+
 	// no navigation while choosing a player: the other pages need a selected player.
 	// Paket 14: «Das Erwachen» is a full-screen scene; «Später» and the ARDOR XI mark lead back.
 	let mitNavigation = $derived(
