@@ -36,6 +36,6 @@ Eingaben verloren, wenn man tippt, bevor die Seite bereit ist.
 
 **Prüfung:** [Prüfbericht 24](../testbericht-ardor-xi-24.md). Kein echtes Handy, kein Screenreader, kein Test mit Menschen.
 
-**Nicht enthalten:** Rangliste aus dem Wochenplan, neue Levelnamen.
+**Nicht enthalten:** Rangliste aus dem Wochenplan ([Paket 25](paket-25.md)), neue Levelnamen.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

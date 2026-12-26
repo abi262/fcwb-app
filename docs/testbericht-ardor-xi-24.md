@@ -54,6 +54,9 @@ Personendaten bräuchte es ein Login.
 53 Seiten bei 320, 360, 390, 430, 768 und 1280 px, dazu 360 px mit 200 % und 320 px mit 150 % Textgrösse. Geprüft: axe (WCAG 2.2 A und AA),
 Breite, Berührflächen, fehlende Bilder. Vorher fünf kleine Mängel, nach der Korrektur keine Hinweise.
 
+**Nachtrag 26.12.2026:** Eine Wiederholung fand bei 200 % Text doch einen Fehler unter Trainer › Team. Er ist in
+[Paket 25](testbericht-ardor-xi-25.md) behoben.
+
 Der letzte Stand wurde bei 320 px und bei 360 px mit 200 % Text nochmals gemessen, die übrigen Breiten zuletzt vor den Umbruch-Korrekturen.
 Alle 48 Hauptseiten wurden zusätzlich als Bild angesehen. axe findet nur einen Teil der Hürden.
 

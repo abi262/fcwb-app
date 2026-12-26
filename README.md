@@ -6,7 +6,7 @@
 > - **Vorschau ARDOR XI:** [Deploy Preview #52](https://deploy-preview-52--fcwb-rueckrunde.netlify.app/) folgt dem letzten erfolgreichen Build des PR-Branches und ändert sich mit jedem Push.
 > - **Lokaler Arbeitsstand:** Pakete 18 ([Ganzkörper-Illustration](docs/designentscheide-18.md), [Prüfbericht](docs/testbericht-ardor-xi-18.md)) und 19 ([Endkontrolle](docs/testbericht-ardor-xi-19.md), [Nachweismatrix](docs/nachweismatrix.md)) sind auf dem PR-Branch; Paket 21 ([Feinschliff vor der Evaluation](docs/designentscheide-21.md), [Prüfbericht](docs/testbericht-ardor-xi-21.md)) ebenfalls (`adf7ffd`, Stand der Nutzertests). Paket 22 ([Rückmeldungen und Startseite](docs/designentscheide-22.md), [Prüfbericht](docs/testbericht-ardor-xi-22.md)) liegt nur lokal.
 >
-> - **Stand 26.12.2026:** Pakete 21–23 und die Auswertung des Folgetests sind auf dem PR-Branch (`eba3f36`). Das Redesign «Laser-Cyan» (4.1.23) und Paket 24 (4.1.24) liegen nur lokal auf `feat/paket-24-ganzkoerper`.
+> - **Stand 26.12.2026:** Pakete 21–23 und die Auswertung des Folgetests sind auf dem PR-Branch (`eba3f36`). Das Redesign «Laser-Cyan» (4.1.23), Paket 24 (4.1.24) und die Rangliste (4.1.25) liegen nur lokal auf `feat/paket-25-rangliste`.
 >
 > Frühere Evaluationen beziehen sich auf die jeweils angegebenen Versionen.
 
@@ -73,7 +73,7 @@
   - Wenige, konkret beschriebene Einheiten pro Woche werden eher gemacht als ein umfangreicher Plan.
   - Für einen Prototyp mit Beispieldaten genügt eine **Spielerauswahl ohne Passwort** («Wer bist du?», gespeichert in einem Cookie auf dem Gerät). Ein echtes Login wäre für den Einsatz im Verein nötig, ist aber für die Evaluation nicht entscheidend (Kap. 4.1.2).
   - Ein Plan, der zum Profil passt (Position, Trainingsort, Niveau), wird eher durchgezogen als allgemeine Übungen; der Trainer behält das letzte Wort (Kap. 4.1.2).
-- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (Spielerauswahl ohne Passwort, nur Beispieldaten), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen (_Nachtrag 24.12.2026: Ranglisten gibt es seit ARDOR XI mit Beispieldaten; nach dem Folgetest sind sie die gewählte Erweiterung, Kap. 4.2.3_). Mehrere Wochen gibt es nur über die Trainingspläne (Kap. 4.1.2); von Hand erfasste Einheiten gelten weiterhin für die aktuelle Woche.
+- **Abgrenzung [Optional]:** Kein Login und keine Rechteverwaltung (Spielerauswahl ohne Passwort, nur Beispieldaten), keine Erinnerung per WhatsApp, kein Nachweis per Pulsband, keine Ranglisten und keine Strafen (_Nachtrag 24.12.2026: Ranglisten gibt es seit ARDOR XI mit Beispieldaten; nach dem Folgetest sind sie die gewählte Erweiterung, Kap. 4.2.3. 26.12.2026: freiwillig umgesetzt, Kap. 4.1.25_). Mehrere Wochen gibt es nur über die Trainingspläne (Kap. 4.1.2); von Hand erfasste Einheiten gelten weiterhin für die aktuelle Woche.
 
 ## 3. Vorgehen & Artefakte
 
@@ -392,13 +392,13 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
 
   - _Runde 2 und Folgetest, Befund und Stand am 26.12.2026_ (Schwere F-B1 bis F-B4: mein Entscheid, [Abschnitt 12.5](docs/usability-test.md#125-offene-antworten-und-befunde)):
 
-    | Befund                                                                                  | Änderung                                                                                                                                   | Stand                                                                                                                                  |
-    | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                                                               | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft. |
-    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                                                           | Automatisiert geprüft, nicht mit Menschen                                                                                              |
-    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Kurze Einführung beim ersten Start ist als Massnahme gewählt. Für eine eigene Demo gibt es sie seit 4.1.20, beim Beispielprofil fehlt sie. | teilweise                                                                                                                              |
-    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                                                              | offen gelassen                                                                                                                         |
-    | Gewählte Erweiterung nach Kano: Rangliste                                               | Regeln festgelegt: zählt Einheiten aus dem Wochenplan, Teilnahme standardmässig aus                                                        | **noch nicht umgesetzt**; die App zeigt nur Ranglisten mit gekennzeichneten Beispieldaten                                              |
+    | Befund                                                                                  | Änderung                                                                                                                                   | Stand                                                                                                                                                 |
+    | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                                                               | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft.                |
+    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                                                           | Automatisiert geprüft, nicht mit Menschen                                                                                                             |
+    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Kurze Einführung beim ersten Start ist als Massnahme gewählt. Für eine eigene Demo gibt es sie seit 4.1.20, beim Beispielprofil fehlt sie. | teilweise                                                                                                                                             |
+    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                                                              | offen gelassen                                                                                                                                        |
+    | Gewählte Erweiterung nach Kano: Rangliste                                               | Freiwillige Rangliste der Woche, zählt geschaffte Einheiten aus dem Wochenplan (4.1.25)                                                    | Lokal umgesetzt und automatisiert geprüft, **mit Menschen nicht geprüft** ([Plan](docs/usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)) |
 
   - _Übersicht aller Befunde bis Paket 19 (Stand 21.12.2026):_ Quelle in Klammern. «Automatisiert» heisst: ein Test
     prüft, dass die Änderung vorhanden ist und funktioniert, nicht, dass Menschen sie verstehen.
@@ -456,7 +456,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   **Psychologische Begründung und Grenzen** (Recherche mit Quellen: [docs/motivation-recherche.md](docs/motivation-recherche.md)):
   - Fortschritt und Abzeichen stärken nach der Selbstbestimmungstheorie das Kompetenz- und Autonomieerleben; eine Meta-Analyse zeigt einen kleinen bis mittleren Effekt von Gamification auf Bewegung (g = 0.42).
   - Belohnungen fürs blosse Mitmachen können die freiwillige Motivation senken (Overjustification-Effekt). Deshalb gibt es XP nur für Trainingszeit, nicht fürs Öffnen oder Abhaken an sich, und die Meldungen informieren («+15 XP») statt zu fordern.
-  - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an. _Nachtrag 24.12.2026: Bei den Ranglisten habe ich den Entscheid geändert. Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen (Kano im Folgetest: Begeisterung, 3 von 5, Kap. 4.2.3). Das Risiko für tiefer Platzierte bleibt; deshalb gilt die Regel aus ARDOR XI: Vergleiche mit echten Daten nur mit freiwilliger Teilnahme, bis dahin nur Beispieldaten (Kap. 4.1.15)._
+  - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an. _Nachtrag 24.12.2026: Bei den Ranglisten habe ich den Entscheid geändert. Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen (Kano im Folgetest: Begeisterung, 3 von 5, Kap. 4.2.3). Das Risiko für tiefer Platzierte bleibt; deshalb gilt die Regel aus ARDOR XI: Vergleiche mit echten Daten nur mit freiwilliger Teilnahme, bis dahin nur Beispieldaten (Kap. 4.1.15). 26.12.2026: so umgesetzt in Kap. 4.1.25._
   - «Ausgelassen» bleibt neutral: 0 XP, kein Abzug, kein Lob (Regel aus Übung 10).
 
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflows A–C) bleibt unverändert nutzbar. Neu sind ein Status («Ersetzt»), zwei Seiten (`/einheiten/[id]/ersatz`, `/fortschritt`), zwei Formulare mit eigener Validierung und eine Berechnungslogik. Wochenwechsel und mehrere Spieler gibt es weiterhin nicht: Frühere Wochen sind als Beispieldaten im Spieler-Dokument hinterlegt (`verlauf`).
@@ -1200,17 +1200,44 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Nein. Der abgeschnittene Kopf ist eine Rückmeldung der Projektleitung beim eigenen Durchsehen, kein Ergebnis
   eines Nutzertests. Die übrigen Punkte stammen aus einem KI-Review. Mit Spielern ist nichts davon geprüft.
 
+#### 4.1.25 ARDOR XI · Paket 25 · Freiwillige Rangliste der Woche (26.12.2026)
+
+- **Beschreibung & Nutzen:** Unter Team › Rangliste sehen Spieler, wer diese Woche am meisten Einheiten aus dem eigenen Wochenplan geschafft
+  hat. Das soll zum Dranbleiben motivieren, ohne jemanden blosszustellen: Zuoberst stehen das Teamziel und die gemeinsame Zahl. Mitmachen ist
+  freiwillig und am Anfang aus. Andere sehen nur die Plätze 1 bis 3.
+- **Abgrenzung zum Mindestumfang:** Zusätzliche Seite, die Workflows A bis C sind unverändert. XP, Saisonpunkte und Trikots hängen nicht davon ab.
+  Die Spielstatistik aus Spielberichten bleibt getrennt. Keine neue Abhängigkeit.
+- **Umsetzung:**
+  - Regeln als reine Funktionen in [`rangliste.js`](src/lib/rangliste.js): «erledigt» und «ersetzt» zählen je 1, selbst eingetragenes
+    Zusatztraining nicht. Gleich viele Einheiten ergeben den gleichen Platz (1, 1, 3). Jeden Montag beginnt die Liste neu.
+  - Seite mit Erklärung, Mitmachen, Aufhören und «Rückgängig» in [`+page.svelte`](src/routes/team/rangliste/+page.svelte). Der
+    [Server](src/routes/team/rangliste/+page.server.js) sendet nur die Plätze 1 bis 3, den eigenen Eintrag und die gemeinsame Zahl. Pausen und Gründe sendet er nie.
+  - Datenbank: [`getRanglisteTeilnehmer`](src/lib/db.js) liest nur Spieler, die mitmachen.
+  - **Grenze:** Ohne Login kann jede Person jeden Beispielspieler wählen und auch dessen Teilnahme ändern. Die Einstellung beweist also nicht, wer
+    zugestimmt hat. Darum nur Beispieldaten; echte Namen erst mit Login.
+- **Nachweise:** [Entscheidweg und Regeln](docs/designentscheide-25.md), [Prüfbericht 25](docs/testbericht-ardor-xi-25.md), Tests
+  [`rangliste.test.js`](src/lib/rangliste.test.js) und [`rangliste.spec.js`](tests/e2e/rangliste.spec.js). Links Standard (aus), rechts nach dem
+  Mitmachen, mit erfundenen Spielern:
+
+  ![Rangliste der Woche: links Standard ohne Teilnahme, rechts nach dem Mitmachen mit Gleichstand auf Platz 1 und eigenem Platz 4, der nur für die Person selbst sichtbar ist](docs/screenshots/ardor-xi-25/01-rangliste-aus-an.webp)
+
+- **Bezug zur Evaluation:** Ja. Ursprünglich hatte ich Ranglisten ausgeschlossen (Kap. 4.1.1). Im Kano des Folgetests war sie das einzige klare
+  Begeisterungsmerkmal (3 von 5, keine Rückweisung, [Abschnitt 12.4](docs/usability-test.md#124-kano)). Darauf habe ich den Entscheid am 24.12.2026
+  geändert. Das alte Bedenken bestimmt die Regeln: freiwillig, kein letzter Platz, Pause unsichtbar. Fünf Personen sind nur eine Tendenz, und
+  gefragt wurde nach einer Idee, nicht nach dieser Umsetzung. Die [Nachprüfung](docs/usability-test.md#13-nachprüfung-der-rangliste-plan-26122026) ist
+  geplant und noch nicht durchgeführt.
+
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 469 automatische Tests (Stand 26.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 480 automatische Tests (Stand 26.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,
   207 Tests bestanden ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)). Stand ARDOR XI auf `c41e89c`
   (23.12.2026, lokal durch Claude Code): 45 Testdateien, 464 Tests bestanden
-  ([Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal durch Claude Code): 46 Testdateien, 469 Tests bestanden ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
+  ([Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal durch Claude Code): 46 Testdateien, 469 Tests bestanden ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). Stand Paket 25 (26.12.2026, lokal durch Claude Code): 48 Testdateien, 480 Tests bestanden ([Prüfbericht 25](docs/testbericht-ardor-xi-25.md)). Die Tests laufen zusätzlich bei jedem Push automatisch in GitHub Actions (Kap. 4.2.2).
 
   ![Testlauf vom 06.12.2026: 3 Testdateien, 25 Tests bestanden](docs/artefakte/testlauf.png)
 
@@ -1218,7 +1245,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 26.12.2026: 456 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 26.12.2026: 476 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
 - **Nachweise:** Lokaler Lauf vom 04.12.2026: 28 von 28 E2E-Tests bestanden (14 × iPhone, 14 × Desktop), 25 Unit-Tests bestanden. Nach der Erweiterung 4.1.1 (06.12.2026): 52 von 52 E2E-Läufen (26 × iPhone, 26 × Desktop) und 55 Unit-Tests bestanden. Nach der Erweiterung 4.1.2 (06.12.2026): 66 von 66 E2E-Läufen und 78 Unit-Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal gegen eine eigene MongoDB auf
@@ -1226,7 +1253,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   vorheriger Lauf hatte einen Timeout ohne App-Fehler ([Testbericht](docs/testbericht-paket-08-5.md#3-testläufe)).
   Stand ARDOR XI auf `c41e89c` (23.12.2026, lokal gegen eine eigene MongoDB): 412 Läufe, 394 bestanden,
   17 übersprungen, 1 fehlgeschlagen (Seitenwechsel in WebKit abgebrochen; die Datei danach 25 von 25 bestanden;
-  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal gegen eine eigene MongoDB): 456 Läufe, 439 bestanden, 17 übersprungen, 0 fehlgeschlagen ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+  [Prüfbericht 23](docs/testbericht-ardor-xi-23.md#1-testläufe)). Stand Paket 24 (26.12.2026, lokal gegen eine eigene MongoDB): 456 Läufe, 439 bestanden, 17 übersprungen, 0 fehlgeschlagen ([Prüfbericht 24](docs/testbericht-ardor-xi-24.md)). Stand Paket 25 (26.12.2026, ebenso): 476 Läufe, 459 bestanden, 17 übersprungen, 0 fehlgeschlagen ([Prüfbericht 25](docs/testbericht-ardor-xi-25.md)). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 
   **Gefundene Fehler (Nutzen belegt):** zu geringer Kontrast im Header (4.2:1); auf dem iPhone gingen Eingaben verloren, wenn man tippte, bevor die Seite ganz geladen war. Mit langsamer Verbindung trifft das auch Menschen. Seit Paket 24 stellt die App solche Eingaben wieder her (4.1.24).
 
@@ -1251,7 +1278,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     Rangliste. Leistung (O): Level-System, Pläne nach Position, andere Aktivität, Reiter unten. Indifferent (I):
     Feedback. Unentschieden: Taktik-Tipps (O/I), Wochenrückblick (A/O), Bonus-Training (A/I). Eine Person gab bei allen
     Funktionen dasselbe Antwortpaar; ohne sie wären drei der O-Ergebnisse unentschieden. Nur eine Tendenz.
-- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. **Gewählt nach dem Folgetest (24.12.2026): die Rangliste.** Umsetzung am 26.12.2026 noch offen. Sie ist im Kano mit n = 5 das einzige klare Begeisterungsmerkmal (3 von 5, [Abschnitt 12.4](docs/usability-test.md#124-kano)). Begründung: Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen. Damit ändere ich den früheren Entscheid «keine Ranglisten» (Kap. 2 und 4.1.1).
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Die Must-Stories US1–US4 entsprechen den Szenarien S1–S6 des Usability-Tests, US5/US12 den Trainer-Szenarien S7/S12. Das Kano-Ergebnis bestimmt, welche Erweiterung (z. B. US15 Taktik-Tipps oder US16 Wochenrückblick) nach dem Test umgesetzt wird. **Gewählt nach dem Folgetest (24.12.2026): die Rangliste.** Umgesetzt am 26.12.2026 (Kap. 4.1.25), die Nachprüfung ist offen. Sie ist im Kano mit n = 5 das einzige klare Begeisterungsmerkmal (3 von 5, [Abschnitt 12.4](docs/usability-test.md#124-kano)). Begründung: Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen. Damit ändere ich den früheren Entscheid «keine Ranglisten» (Kap. 2 und 4.1.1).
 
 ## 5. Projektorganisation [Optional]
 

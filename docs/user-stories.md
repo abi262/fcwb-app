@@ -249,15 +249,25 @@ Status: Kandidat; Entscheid nach Kano (K6).
 | US30 | **Als** Trainer **möchte ich** während des Spiels Tore und Wechsel erfassen und danach einen Bericht bestätigen, **damit** die Statistik stimmt.                       | `/trainer/live`               | `trainer16-live.spec.js`, `live.test.js`               |
 | US31 | **Als** Trainer **möchte ich** gewarnt werden, wenn der Co-Trainer inzwischen etwas geändert hat, **damit** keine Änderung verloren geht.                              | alle Trainerformulare         | `trainer16-*.spec.js` (zwei Browser-Kontexte)          |
 
+## ARDOR XI · Paket 25 Rangliste (26.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+
+| Nr.  | User Story                                                                                                                                                                       | Umsetzung         | Test                                     |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------- |
+| US32 | **Als** Spieler **möchte ich** freiwillig sehen, wie viele geplante Einheiten wir diese Woche schaffen, **damit** wir zusammen dranbleiben, ohne dass jemand blossgestellt wird. | `/team/rangliste` | `rangliste.spec.js`, `rangliste.test.js` |
+
+- **Gegeben** ich habe nichts eingestellt, **wenn** andere die Rangliste öffnen, **dann** steht nichts über mich darin.
+- **Gegeben** zwei Spieler haben gleich viele Einheiten, **wenn** die Liste erscheint, **dann** teilen sie den Platz.
+- **Gegeben** ich mache mit und bin nicht unter den ersten drei, **wenn** andere die Liste öffnen, **dann** sehen sie meinen Platz nicht.
+
 ## Won't – bewusst nicht in diesem Prototyp
 
-| Nr. | Was                                    | Begründung                                                                               |
-| --- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
-| W1  | Login und Rechteverwaltung             | Für einen Prototyp mit Beispieldaten genügt die Spielerauswahl (README Kap. 2, Annahmen) |
-| W2  | Ranglisten und Vergleich               | Widerspricht dem Fairness-Motiv «jeder soll Stammspieler werden können» (Kap. 4.1.1)     |
-| W3  | Strafen, Punktabzug, Verlust-Warnungen | Dark Patterns; «Ausgelassen» bleibt neutral (Regel aus Übung 10)                         |
-| W4  | Erinnerung per WhatsApp                | Abgrenzung in Kap. 2; Trainer: Pläne per WhatsApp «sowieso nicht eingehalten»            |
-| W5  | Nachweis per Pulsband                  | Abgrenzung in Kap. 2; zu aufwendig für den Prototyp                                      |
+| Nr. | Was                                    | Begründung                                                                                                                                      |
+| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| W1  | Login und Rechteverwaltung             | Für einen Prototyp mit Beispieldaten genügt die Spielerauswahl (README Kap. 2, Annahmen)                                                        |
+| W2  | Ranglisten und Vergleich               | Widerspricht dem Fairness-Motiv «jeder soll Stammspieler werden können» (Kap. 4.1.1). _Nachtrag 26.12.2026: Nach dem Kano geändert, siehe US32_ |
+| W3  | Strafen, Punktabzug, Verlust-Warnungen | Dark Patterns; «Ausgelassen» bleibt neutral (Regel aus Übung 10)                                                                                |
+| W4  | Erinnerung per WhatsApp                | Abgrenzung in Kap. 2; Trainer: Pläne per WhatsApp «sowieso nicht eingehalten»                                                                   |
+| W5  | Nachweis per Pulsband                  | Abgrenzung in Kap. 2; zu aufwendig für den Prototyp                                                                                             |
 
 ## Lücken und Folgerungen
 

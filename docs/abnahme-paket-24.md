@@ -1,8 +1,8 @@
-# Abnahme Paket 24 und Prüfung auf dem Handy
+# Abnahme Paket 24 und 25 und Prüfung auf dem Handy
 
 Für mich zum Abhaken. Leere Felder heissen: noch nicht geprüft.
 
-## 1. Abnahme am Computer (höchstens 15 Minuten)
+## 1. Abnahme am Computer (höchstens 20 Minuten)
 
 Lokale Vorschau mit Testdaten öffnen, Fenster schmal ziehen (etwa Handybreite), «Beispielprofil wählen» → «Flügel mit laufender Woche».
 
@@ -14,9 +14,13 @@ Lokale Vorschau mit Testdaten öffnen, Fenster schmal ziehen (etwa Handybreite),
 | 1    | Heute                                                 | Nächste Einheit zuoberst, Laser-Cyan nur für Wichtiges                       | 🔲  |
 | 2    | Einheit öffnen                                        | Erledigt, Rückgängig, Andere Aktivität, Auslassen                            | 🔲  |
 | 1    | Training › Saisonreise                                | Etappe antippen: Die Seite springt nicht nach oben                           | 🔲  |
-| 1    | Team › Statistik                                      | Ranglisten sind als Beispieldaten beschriftet                                | 🔲  |
+| 1    | Team › Statistik                                      | Spielstatistik getrennt, erfundene Ranglisten als Beispieldaten beschriftet  | 🔲  |
+| 1    | Team › Rangliste der Woche                            | Am Anfang aus. Zwei teilen Platz 1, die Erklärung ist verständlich           | 🔲  |
+| 1    | dort «In der Rangliste mitmachen»                     | Mein Platz erscheint nur für mich, «Rückgängig» entfernt ihn                 | 🔲  |
 | 2    | Trainer-Bereich                                       | Einheit erfassen, Fehler am Feld, Aufstellung                                | 🔲  |
 | 2    | [Vorher und Nachher](designentscheide-24.md)          | Die Änderung gefällt mir                                                     | 🔲  |
+
+«Heute» richtet sich nach dem echten Datum. Am Wochenende kann deshalb eine andere Karte zuoberst stehen als unter der Woche.
 
 ## 2. Prüfung auf dem eigenen Handy
 

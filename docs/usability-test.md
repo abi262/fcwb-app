@@ -742,3 +742,27 @@ Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
 | F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
 
 Schwere und Massnahmen: mein Entscheid vom 24.12.2026.
+
+## 13. Nachprüfung der Rangliste (Plan, 26.12.2026)
+
+> **Noch nicht durchgeführt.** Grund: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
+> ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Vorschlag der KI, von mir zu bestätigen 🔲.
+
+**Wer:** mindestens drei Spieler, darunter jemand, der wenig trainiert. **Womit:** Beispielprofil, eigenes Handy.
+
+| Nr. | Aufgabe (nicht vorsagen, wo es steht)                                       | Gelöst, wenn                                      | Ergebnis |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------- | -------- |
+| R1  | «Finde heraus, wer diese Woche im Team am meisten Einheiten geschafft hat.» | Rangliste gefunden                                | 🔲       |
+| R2  | «Zwei haben Platz 1. Erkläre mir, warum.»                                   | Gleich viele Einheiten                            | 🔲       |
+| R3  | «Was sehen die anderen gerade von dir?»                                     | Erkennt, dass er nicht mitmacht                   | 🔲       |
+| R4  | «Entscheide selbst, ob du mitmachen willst.» Danach: «Ändere es wieder.»    | Beide Richtungen ohne Hilfe. Nein ist auch gelöst | 🔲       |
+
+**Danach neutral fragen, in dieser Reihenfolge:**
+
+1. «Was löst diese Seite bei dir aus?»
+2. «Stell dir vor, du hast diese Woche nichts geschafft. Wie wirkt die Seite dann?»
+3. «Würdest du mitmachen? Warum, warum nicht?»
+4. Kano-Paar: «Wie fühlst du dich, wenn es diese Rangliste gibt?» und «… wenn es sie nicht gibt?»
+
+**Entscheidregel, vor dem Test festgelegt:** Nennt jemand von sich aus Druck, Scham oder «dann mache ich nicht mehr mit», überarbeite ich die
+Darstellung oder nehme die Rangliste heraus. Die Zahl der Teilnehmenden allein ist kein Erfolg.

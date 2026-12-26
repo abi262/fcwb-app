@@ -11,9 +11,9 @@ Handyprüfung](abnahme-paket-24.md). Alle weiteren Abschnitte sind **historisch*
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-- [ ] Vorschau ansehen, Paket 24 abnehmen und den Push freigeben
-- [ ] PR #52 mergen, danach Issue und PR aus dem [Entwurf](issues/paket-24.md) anlegen
-- [ ] Entscheiden: Rangliste umsetzen oder als offen stehen lassen ([Frage 73](offene-fragen.md))
+- [ ] Vorschau ansehen, Paket 24 und 25 abnehmen und den Push freigeben
+- [ ] PR #52 mergen, danach Issue und PR aus den Entwürfen [24](issues/paket-24.md) und [25](issues/paket-25.md) anlegen
+- [ ] Rangliste mit Menschen nachprüfen ([Plan](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)) und [Fragen 75 bis 77](offene-fragen.md) entscheiden
 - [ ] App auf dem eigenen Handy prüfen
 - [ ] Entscheiden, welche Version ich abgebe, und sie veröffentlichen
 - [ ] Video aufnehmen, möglich ab Mittwoch 06.01.2027
@@ -265,5 +265,5 @@ Vorher die Testdaten frisch laden und den Trainer-Code **nicht** im Bild eintipp
 | 4:30–4:50 | Trainer › Aufstellung                                                                                       | «Auch die Aufstellung entsteht hier.»                                                    |
 | 4:50–5:00 | «Heute»                                                                                                     | «Das ist ARDOR XI.»                                                                      |
 
-Wird es zu lang, zuerst die Aufstellung und die Saisonreise weglassen. **Ranglisten nur zeigen, wenn klar gesagt wird, dass es
-Beispieldaten sind.**
+Wird es zu lang, zuerst die Aufstellung und die Saisonreise weglassen. Die
+«Rangliste der Woche» lohnt sich im Video, weil sie aus der Evaluation entstand. **Dabei sagen, dass die Spieler erfunden sind.**

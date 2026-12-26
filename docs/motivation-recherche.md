@@ -92,6 +92,9 @@ Ranglisten motivieren oft die Besten und demotivieren die tiefer Platzierten
 **Folgerung:** Keine Rangliste und kein Vergleich zwischen Spielern. Das passt auch zum Fairness-Motiv aus den
 Befragungen («jeder soll die Chance haben, Stammspieler zu werden», README 3.1).
 
+_Nachtrag 26.12.2026: Nach dem Kano im Folgetest geändert. Diese Bedenken bestimmen die Regeln der freiwilligen Rangliste
+([Designentscheide 25](designentscheide-25.md))._
+
 ### 2.7 Apps mit Levels (Benchmark)
 
 | App                                                                            | Was sie macht                                                                                      | Übernommen                           | Bewusst nicht                                   |

@@ -778,6 +778,19 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 24](testbericht-ardor-xi-24.md). Kein echtes Handy, kein Screenreader, keine Nutzenden.
 - **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
 
+## Paket 25: Freiwillige Rangliste der Woche (26.12.2026, lokal)
+
+- **[PL] Eigener Entscheid:** Rangliste als Erweiterung gewählt (24.12.2026) und Anforderungen vorgegeben: nur Einheiten aus dem Wochenplan,
+  standardmässig aus, keine Gesundheitsdaten, keine Punkte, faire Gleichstände. Kein Push.
+- **KI-Werkzeug und Auftrag:** Claude Code (Desktop-App), Modell Claude Opus 5.6. Playwright des Projekts, lokale MongoDB in eigenen
+  Containern. Keine neuen Bilder erzeugt.
+- **[KI] Übernommener Anteil:** Code, Tests, Texte und Dokumentation. Vorschläge der KI sind: sichtbar nur Platz 1 bis 3, die freiwillige Einheit
+  des Saisonplans zählt, die gemeinsame Zahl und der Plan zur Nachprüfung ([Designentscheide 25](designentscheide-25.md)).
+- **Fehler der KI und Korrektur:** Im ersten Stand fehlten die Figuren in den Zeilen, weil der Platz keine Höhe hatte, und bei 320 px brach ein
+  Name mitten im Wort. Die automatischen Tests bemerkten beides nicht, erst der Blick auf die Screenshots.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 25](testbericht-ardor-xi-25.md). Kein echtes Handy, kein Screenreader, keine Nutzenden.
+- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+
 ## Reflexion
 
 Meine Reflexion (Mehrwert, was gut und was weniger gut funktioniert hat, Grenzen, Risiken, Learnings, nächstes Mal) steht in [README Kapitel 6.3](../README.md#63-reflexion).

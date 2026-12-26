@@ -334,10 +334,19 @@ entschieden.
       «nonce» liesse sich das schliessen.
     - Vorschlag: Nach der Abgabe prüfen, ob sich die CSP auf nonce umstellen lässt, ohne die App zu brechen.
 
-73. **Rangliste aus dem Wochenplan umsetzen (Paket 24)?**
+73. **Rangliste aus dem Wochenplan umsetzen?** ✅ Entschieden und umgesetzt am 26.12.2026 als Paket 25 ([README 4.1.25](../README.md)).
     - Kontext: Nach dem Kano ist sie die gewählte Erweiterung, in der App stehen aber nur Beispieldaten. Die Regeln sind entschieden.
     - Vorschlag: ja, als eigenes kleines Paket vor dem Video. Sonst im README bei «noch nicht umgesetzt» belassen.
 74. **Levelnamen Junior bis Clubikone umsetzen (Paket 24)?**
     - Kontext: Entschieden am 25.12.2026. Ein Kommentar in `src/lib/belohnung.js` begründet die heutigen Namen: Sie sollen nicht wie ein
       Entscheid über die Aufstellung wirken. «Stammspieler» könnte genau das tun.
     - Vorschlag: vor der Umsetzung kurz mit dem Trainer klären.
+75. **Rangliste mit echten Namen (Paket 25)?**
+    - Kontext: Ohne Login beweist die Einstellung nicht, wer zugestimmt hat.
+    - Vorschlag: nein, erst mit Login.
+76. **Zahl oder Anteil in der Rangliste (Paket 25)?**
+    - Kontext: Gezählt wird die Anzahl, wie beauftragt. Wer weniger Einheiten im Plan hat, kann weniger sammeln.
+    - Vorschlag: Anzahl behalten, weil sie leicht zu verstehen ist, und in der Nachprüfung fragen, ob es fair wirkt.
+77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?**
+    - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
+    - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.

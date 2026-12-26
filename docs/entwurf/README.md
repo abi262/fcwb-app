@@ -146,5 +146,5 @@ Platz. Sichtbar sind die ersten drei und der eigene Platz. Pause-Woche ohne Nach
    dort begrenzen?
 2. **Doppelter Name:** «Vereinslegende» heisst auch eine Sonderedition der Trikots (`src/lib/kabine.js:272`).
 3. **Freiwillige Einheiten in der Rangliste:** Der Entwurf zählt nur den Wochenplan, damit niemand für einen Platz mehr trainiert
-   als geplant. Annahme der KI, noch nicht bestätigt.
+   als geplant. Annahme der KI, noch nicht bestätigt. Nachtrag 26.12.2026: mit dem Auftrag zu Paket 25 so festgelegt.
 4. **Netlify-Badge:** meine Online-Prüfung.
