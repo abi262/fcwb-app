@@ -36,11 +36,13 @@
 		scroll-margin-top: 4rem;
 	}
 	summary {
+		position: relative;
 		display: flex;
+		flex-wrap: wrap; /* large text: the status moves below the title */
 		align-items: center;
-		gap: 0.6rem;
+		gap: 0.3rem 0.6rem;
 		min-height: 56px;
-		padding: 0.6rem 1rem;
+		padding: 0.6rem 40px 0.6rem 1rem;
 		list-style: none;
 		cursor: pointer;
 	}
@@ -49,9 +51,11 @@
 	}
 	summary::after {
 		content: '';
-		flex: none;
-		width: 0.55rem;
-		height: 0.55rem;
+		position: absolute;
+		top: calc(50% - 6px);
+		right: 16px;
+		width: 9px;
+		height: 9px;
 		border: solid var(--eis);
 		border-width: 0 2px 2px 0;
 		transform: rotate(45deg);
@@ -60,8 +64,8 @@
 		transform: rotate(-135deg);
 	}
 	h2 {
-		flex: 1 1 auto;
-		min-width: 0;
+		flex: 1 1 8rem;
+		min-width: min(8rem, 100%);
 		margin: 0;
 		font-size: clamp(1rem, 5vw, 1.12rem);
 		overflow-wrap: break-word;

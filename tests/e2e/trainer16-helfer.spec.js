@@ -254,3 +254,17 @@ test('Erinnerung wird nur vorbereitet und markiert, nichts wird verschickt', asy
 	await page.goto('/trainer');
 	await expect(page.getByRole('link', { name: '2 Antworten offen · alle erinnert' })).toBeVisible();
 });
+
+test('P25: bei 200 % Text stapelt die Teamseite keine Titel Buchstabe für Buchstabe', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('/trainer/team');
+	await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+	const titel = page.locator('summary h2');
+	expect(await titel.count()).toBeGreaterThan(3);
+	for (const breite of await titel.evaluateAll((a) => a.map((h) => h.clientWidth))) {
+		expect(breite).toBeGreaterThan(200);
+	}
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
