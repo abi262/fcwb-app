@@ -71,7 +71,7 @@
 	}
 	.optionen {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
 		gap: 0.4rem;
 	}
 	.option {

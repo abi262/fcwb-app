@@ -149,6 +149,17 @@
 		gap: 0.5rem;
 		font-weight: 700;
 	}
+	.wann {
+		flex-wrap: wrap;
+	}
+	.wann span:first-child {
+		flex: 1 1 10rem;
+	}
+	/* «Woche 11» stays in one piece */
+	.wann span:last-child {
+		flex: none;
+		overflow-wrap: normal;
+	}
 	.gegner {
 		overflow-wrap: anywhere;
 	}

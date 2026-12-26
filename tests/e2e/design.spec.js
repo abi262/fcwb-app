@@ -191,3 +191,18 @@ test('P24: 200 % Text bei 360 px ragt auf Team und Spielerkarte nicht hinaus', a
 		expect(await page.evaluate(() => document.documentElement.scrollWidth), pfad).toBe(360);
 	}
 });
+
+test('P24: der Name auf der Karte bricht nicht mitten im Wort', async ({ page }) => {
+	for (const breite of [320, 360, 390, 430]) {
+		await page.setViewportSize({ width: breite, height: 740 });
+		for (const pfad of ['/profil', '/profil/sichtbarkeit']) {
+			await page.goto(pfad);
+			const zeilen = await page.locator('.profilkarte h2').evaluate((h) => {
+				const bereich = document.createRange();
+				bereich.selectNodeContents(h);
+				return new Set([...bereich.getClientRects()].map((r) => Math.round(r.top))).size;
+			});
+			expect(zeilen, `${pfad} ${breite} px`).toBe(1);
+		}
+	}
+});

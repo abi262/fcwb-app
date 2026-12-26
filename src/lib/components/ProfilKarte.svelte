@@ -9,6 +9,8 @@
 
 	let farbe = $derived(karte.aura?.farbe ?? '#6eeaff');
 	let rangKurz = $derived(karte.rang ? karte.rang.split(' · ')[0] : null);
+	// longest word of the name: the font size follows it, so that a name is not cut in the middle
+	let laenge = $derived(Math.max(...karte.name.split(/[\s-]+/).map((w) => w.length), 1));
 	let ovrZahl = $derived(karte.ovr ? karte.ovr.split(' ')[0] : null);
 	let xpProzent = $derived(level?.naechstes ? level.prozent : 100);
 </script>
@@ -26,7 +28,7 @@
 		<div class="text">
 			<ArdorMarke />
 			<p class="tag">{karte.position ?? 'FCWB 2A'}</p>
-			<h2>{karte.name}</h2>
+			<h2 style:--n={laenge}>{karte.name}</h2>
 			{#if karte.titel}<strong class="titel">{karte.titel}</strong>{/if}
 			<div class="werte">
 				{#if ovrZahl}
@@ -64,6 +66,7 @@
 		color: var(--text-leise);
 	}
 	.held {
+		container-type: inline-size;
 		position: relative;
 		overflow: hidden;
 		display: flex;
@@ -109,7 +112,7 @@
 	h2 {
 		margin: 0.3rem 0 0;
 		font:
-			italic 900 clamp(1.25rem, 6vw, 1.9rem)/1.05 Arial,
+			italic 900 clamp(0.9rem, min(6vw, 74cqw / var(--n)), 1.9rem) / 1.05 Arial,
 			sans-serif;
 		letter-spacing: -1px;
 		color: var(--text);

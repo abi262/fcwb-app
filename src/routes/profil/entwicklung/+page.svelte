@@ -166,6 +166,7 @@
 		font-size: 0.92rem;
 	}
 	.name {
+		hyphens: auto;
 		overflow-wrap: anywhere;
 	}
 	.spur {

@@ -246,7 +246,7 @@
 	.figuren {
 		display: grid;
 		/* with very large text one figure per row */
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
 		gap: 0.5rem;
 	}
 	.option {

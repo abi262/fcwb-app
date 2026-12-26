@@ -63,11 +63,13 @@
 		flex: 1 1 auto;
 		min-width: 0;
 		margin: 0;
-		font-size: 1.12rem;
-		overflow-wrap: anywhere;
+		font-size: clamp(1rem, 5vw, 1.12rem);
+		overflow-wrap: break-word;
 	}
 	.status {
 		flex: 0 1 auto;
+		min-width: min-content;
+		overflow-wrap: break-word;
 		padding: 0.15rem 0.6rem;
 		border-radius: var(--radius-rund);
 		background: var(--blau-hell);
