@@ -2,6 +2,9 @@
 
 Für mich zum Abhaken. Leere Felder heissen: noch nicht geprüft.
 
+**Stand 27.12.2026:** Paket 24 und 25 in der lokalen Vorschau (`eb24e64`) von mir gesamthaft angenommen («passt so»). Die
+einzelnen Zeilen habe ich dabei nicht abgehakt. Handy (Abschnitt 2) und Workflows (Abschnitt 3) sind offen.
+
 ## 1. Abnahme am Computer (höchstens 20 Minuten)
 
 Lokale Vorschau mit Testdaten öffnen, Fenster schmal ziehen (etwa Handybreite), «Beispielprofil wählen» → «Flügel mit laufender Woche».
