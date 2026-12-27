@@ -300,7 +300,7 @@ bleibt offen, bis weitere Spieler den Fragebogen vollständig ausgefüllt haben.
 | K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
 | K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | 🔲        |
 
-Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
+Gewählte Erweiterung nach dem Test: **Rangliste**, begründet mit dem Folgetest und nicht mit dieser Tabelle ([Abschnitt 12.4](#124-kano)).
 
 ### 7.4 Befunde
 
@@ -742,6 +742,19 @@ Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
 | F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
 
 Schwere und Massnahmen: mein Entscheid vom 24.12.2026.
+
+### 12.6 Informelle Rückmeldung eines weiteren Spielers
+
+Kein Test: keine Aufgaben, keine Beobachtung nach Protokoll, kein SUS und kein Kano. Die Rückmeldung zählt in keiner Kennzahl.
+
+- **Person:** Stürmer. 🔲 _[Klären, ob diese Person schon einen Code hat (T1, T4, T5, T7, T8 oder F1–F5). Bis dahin ohne Code und nicht als weitere
+  Person gezählt. Ungefähres Datum ergänzen.]_
+- **Rückmeldung (sinngemäss):** allgemein begeistert; die entdeckten Funktionen fand er sehr cool. Er bat mich, ihm die App bei Gelegenheit
+  genauer zu erklären.
+- **[Hypothese]** Die App erschliesst sich noch nicht ganz von selbst. Das würde zu F-B1 passen. Prüfen liesse es sich mit einem Erststart
+  ohne Erklärung.
+- **Einfluss auf die Gestaltung:** Positive Rückmeldungen zu Level, Gamification und Anime-Stil haben meine Gestaltung insgesamt beeinflusst. Ob
+  sie langfristig motivieren, ist nicht geprüft.
 
 ## 13. Nachprüfung der Rangliste (Plan, 26.12.2026)
 

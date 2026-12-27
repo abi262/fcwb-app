@@ -4,29 +4,65 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (26.12.2026, Paket 24)
+## Aktueller Stand (27.12.2026, Paket 26)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-24-26122026). Prüfung der App: [Abnahme und
-Handyprüfung](abnahme-paket-24.md). Alle weiteren Abschnitte sind **historisch**, ausser «Abgabe» und «Video-Drehbuch».
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-26-27122026). Alle weiteren Abschnitte sind **historisch**, ausser
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 ist lokal committet, aber nicht gepusht.
+
+**Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Issues #57 und #58, PR #59 mit grüner CI · Fragen 75 bis 77
+entschieden · Eigenleistung und Reflexion eingetragen.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-- [ ] Vorschau ansehen, Paket 24 und 25 abnehmen und den Push freigeben
-- [ ] PR #52 mergen, danach Issue und PR aus den Entwürfen [24](issues/paket-24.md) und [25](issues/paket-25.md) anlegen
-- [ ] Rangliste mit Menschen nachprüfen ([Plan](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)) und [Fragen 75 bis 77](offene-fragen.md) entscheiden
-- [ ] App auf dem eigenen Handy prüfen
-- [ ] Entscheiden, welche Version ich abgebe, und sie veröffentlichen
-- [ ] Video aufnehmen, möglich ab Mittwoch 06.01.2027
-- [ ] Felder «Was ich selbst geprüft habe» im [KI-Logbuch](ki-einsatz.md) und Reflexion 6.3 im README ergänzen
-- [ ] Vier Fragen am Ende der [Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten) beantworten
-- [ ] Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md))
-- [ ] Weg für den Trainer-Code mit den Dozierenden klären (README, Testzugänge)
-- [ ] Trainer fragen: Übungstexte und Zeichnungen fachlich in Ordnung?
+- [ ] Änderungen aus Paket 26 ansehen, Reflexion 6.3 gegenlesen und bestätigen
+- [ ] Push auf PR #59 freigeben (Issues [#60](https://github.com/abi262/fcwb-app/issues/60) und [#61](https://github.com/abi262/fcwb-app/issues/61) sind angelegt)
+- [ ] Sechs Screens aus Figma exportieren (README 3.3)
+- [ ] Offene Angaben ergänzen: Stürmer (Code, Datum), Rückmeldungen T3 bis T8, Werkzeug und Datum der Figurenbilder
+- [ ] Umfang der Zustimmung von E1 prüfen: Gilt sie für ein öffentliches Repository? Vorher kommt das PDF nicht hinein
+- [ ] Nutzungsrechte der KI-Bilder ([Frage 70](offene-fragen.md)) und schriftliche Erlaubnis für das Wappen klären
+- [ ] Weg für den Trainer-Code mit den Dozierenden klären
+- [ ] [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen
+- [ ] Video aufnehmen, an einem Tag von Montag bis Freitag
+- [ ] Freiwillig, stärkt die Evaluation: Rangliste mit drei Spielern nachprüfen ([Plan](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)), Trainer eine Aufgabe lösen lassen
 - [ ] ZIP erstellen, prüfen und bis 10.01.2027 abgeben
+
+## Veröffentlichung der Abgabeversion
+
+**Warum die Live-App alt ist:** Sie zeigt den Commit `d04f4d3` vom 20.12.2026. Netlify baut sie aus `main`, und die neuen Pakete liegen nur in den offenen PRs #52 und #59.
+
+**Warum ein Merge allein nicht genügt:**
+
+| Hindernis                                                                                   | Folge nach einem blossen Merge                                                          | Codestelle                                              |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Die Live-App benutzt `fcwbDB`. Eigene Demos sind dort gesperrt                              | «Eigene Demo starten» fehlt, auch die Beispielprofile lassen sich nicht als Demo öffnen | `demoErlaubt()` in [demo.js](../src/lib/server/demo.js) |
+| In `fcwbDB` fehlt der Beispielkader. Das Seed-Skript lehnt diese Datenbank ab               | Nur wenige Spieler, leere Rangliste und Aufstellung                                     | [seed.js](../scripts/seed.js)                           |
+| Der Trainer-Code ist nur für Vorschauen eingerichtet (in Netlify nachgesehen am 27.12.2026) | Trainer-Bereich bleibt geschlossen, Workflow C ist nicht prüfbar                        | [rolle.js](../src/lib/server/rolle.js)                  |
+
+**Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
+Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
+
+1. [ ] Paket 26 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
+       `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
+       Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
+3. [ ] Prüfen, dass das Netlify-Guthaben für den Build reicht. Die Abrechnungsperiode endet laut Netlify am 30.12.2026; der Plan muss bis nach der Bewertung laufen.
+4. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Er enthält #52 vollständig. Erst Schritt 2, dann mergen: `DB_NAME` wird beim Build fest eingesetzt.
+5. [ ] Live prüfen: Startseite mit «Eigene Demo starten» · `/training` und `/team/rangliste` mit vier Beispielspielern · Workflow A und B ·
+       `/trainer` ohne Code gesperrt, mit Code offen · Workflow C.
+6. [ ] Alte PRs #37, #44 und #45 schliessen. **Danach keinen PR mehr bauen**, sonst setzt der Vorschau-Build die Daten der Live-App zurück.
+7. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
+8. [ ] Video aufnehmen, ZIP aus `main` erstellen.
+
+**Rückweg:** In Netlify unter «Deploys» den vorherigen Production-Deploy wieder veröffentlichen.
+**Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. Es wurden
+keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in Production auf `fcwbDB_preview` zugreifen darf.
+**Verworfen:** `fcwbDB` neu füllen (überschreibt Daten und bräuchte eine Lockerung der Seed-Sperre) und nur die Vorschau abgeben (die Live-Adresse und
+`main` blieben veraltet).
 
 **ZIP prüfen (nach dem letzten Commit):**
 
-- [ ] `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
+- [ ] Zuerst lokales `main` auf den Stand von GitHub bringen, dann `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
+- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 105 MB, davon 91 MB Screenshots (gemessen am 27.12.2026)
 - [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
 - [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
 - [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
@@ -247,23 +283,33 @@ sind und keine `.env`.
 zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
 Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
 
-## Video-Drehbuch (Stand 26.12.2026)
+## Video-Drehbuch (Stand 27.12.2026)
 
 Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
-Vorher die Testdaten frisch laden und den Trainer-Code **nicht** im Bild eintippen.
+Am 27.12.2026 in der lokalen App durchgespielt (automatisiert, Aufstellung und Spielbericht ohne Speichern, Commit `ccde4ec`, Wochentag Mittwoch).
 
-| Zeit      | Zeigen                                                                                                      | Sagen (Vorschlag)                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 0:00–0:25 | «Wer bist du?», Spieler wählen                                                                              | «Die App hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren.» |
-| 0:25–0:50 | «Heute»: nächste Einheit, Woche, Teamziel                                                                   | «Ich sehe sofort, was heute ansteht und warum.»                                          |
-| 0:50–1:35 | **Workflow A:** Einheit öffnen, Schritte, «Erledigt», «Rückgängig», nochmals «Erledigt»                     | «Ein Fehler lässt sich sofort korrigieren.»                                              |
-| 1:35–2:00 | **Workflow B:** andere Einheit, «Auslassen», neutrale Meldung                                               | «Auslassen ist in Ordnung. Es gibt keinen Tadel und keinen Punkt.»                       |
-| 2:00–2:25 | «Andere Aktivität» eintragen                                                                                | «Ein Spiel mit Kollegen zählt auch.»                                                     |
-| 2:25–3:00 | Profil › Ganzkörper, Kabine, Trikotstufen                                                                   | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»               |
-| 3:00–3:25 | Training › Saisonreise, Team › Taktik und Spielplan                                                         | «Hier sehe ich den Weg bis zum Saisonstart und meine Rolle.»                             |
-| 3:25–4:30 | **Workflow C:** Trainer, neue Einheit leer absenden, Fehler, speichern, bearbeiten, löschen mit Bestätigung | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld.»                         |
-| 4:30–4:50 | Trainer › Aufstellung                                                                                       | «Auch die Aufstellung entsteht hier.»                                                    |
-| 4:50–5:00 | «Heute»                                                                                                     | «Das ist ARDOR XI.»                                                                      |
+**Vorbereitung:** Aufnahme von Montag bis Freitag, am Sonntag steht der Spieltag zuoberst. Beispieldaten frisch. Schon vorher als Trainer anmelden,
+den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.
 
-Wird es zu lang, zuerst die Aufstellung und die Saisonreise weglassen. Die
-«Rangliste der Woche» lohnt sich im Video, weil sie aus der Evaluation entstand. **Dabei sagen, dass die Spieler erfunden sind.**
+| Zeit      | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0:00–0:25 | Startseite, «Beispielprofil wählen», «Flügel mit laufender Woche»                                                                                                            | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
+| 0:25–0:50 | «Heute»: nächste Einheit, Woche mit 1 von 3 erledigt, Teamziel                                                                                                               | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
+| 0:50–1:30 | **Workflow A:** «Einheit ansehen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                                               | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
+| 1:30–1:55 | **Workflow B:** letzte offene Einheit, zuerst den Knopf «Andere Aktivität» zeigen, dann «Heute auslassen» oder «Auslassen», neutrale Meldung                                 | «Auslassen ist in Ordnung. Es zählt nicht als erledigt, aber es gibt keinen Tadel.»                                   |
+| 1:55–2:25 | Dieselbe Einheit «Wieder als offen markieren», dann «Andere Aktivität» eintragen und speichern                                                                               | «Habe ich stattdessen mit Kollegen gespielt, trage ich das ein. Es ersetzt die geplante Einheit und zählt.»           |
+| 2:25–2:55 | Team, «Rangliste der Woche», «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                                                                     | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
+| 2:55–3:25 | Profil mit Ganzkörperfigur, Kabine mit Trikotstufen                                                                                                                          | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»                                            |
+| 3:25–3:45 | Training › Saisonreise, Team › Spielplan                                                                                                                                     | «Hier sehe ich den Weg bis zum Saisonstart.»                                                                          |
+| 3:45–4:45 | **Workflow C:** Trainer › Planung, «+ Neue Einheit erfassen», leer speichern (sechs Fehler), ausfüllen, «Einheit speichern», bearbeiten, löschen mit «Ja, endgültig löschen» | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld, gelöscht wird erst nach einer Bestätigung.»           |
+| 4:45–5:10 | Trainer › Spieltag › Aufstellung: Position antippen, vorgeschlagene Person wählen. Danach Spielbericht                                                                       | «Auch Aufstellung und Spielbericht entstehen hier.»                                                                   |
+| 5:10–5:20 | «Heute»                                                                                                                                                                      | «Das ist ARDOR XI.»                                                                                                   |
+
+**Darauf achten:**
+
+- Nach dem Auslassen steht auf der Seite nur «Wieder als offen markieren». «Andere Aktivität» erscheint erst danach wieder.
+- **Nicht sagen**, eine andere Aktivität erhöhe die Rangliste nicht: Ersetzt sie eine geplante Einheit, zählt sie. Nicht gezählt werden nur Trainings,
+  die man unter Training › «Heute eintragen» selbst erstellt.
+- «Beispielprofil wählen» startet eine eigene Demo. Was der Trainer erfasst, betrifft den gemeinsamen Beispielspieler und erscheint **nicht** in
+  dieser Demo. Darum nicht sagen «der Spieler sieht das jetzt», und die neue Einheit nur im Trainer-Bereich zeigen.
+- Wird es zu lang, zuerst Saisonreise, Spielplan und Aufstellung kürzen. Alle drei Workflows bleiben.

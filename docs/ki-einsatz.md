@@ -4,13 +4,16 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 
 ## Eingesetzte Tools
 
-| Tool / Modell                                                            | Wo eingesetzt              | Wofür                                            |
-| ------------------------------------------------------------------------ | -------------------------- | ------------------------------------------------ |
-| Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen           |
-| Claude                                                                   | Übungen 8–10               | Ideen vergleichen, Texte überarbeiten, Flowchart |
-| Figma                                                                    | Übung 10                   | Mockup, **ohne** KI-Funktionen                   |
-| Codex (OpenAI), Modell nicht im Bericht angegeben                        | Paket 08.5, 20.12.2026     | Technische Review von `ab0d22b` (Belege)         |
-| Claude Code (Desktop-App), Modell Claude Opus 5.5                        | ab 04.12.2026              | Umsetzung, Tests, Doku-Entwürfe                  |
+| Tool / Modell                                                            | Wo eingesetzt              | Wofür                                                                                                      |
+| ------------------------------------------------------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Claude (Anthropic), Modell Claude Opus 5.5, Claude-App mit Ordnerzugriff | Übung 11 / Implementierung | Plan, Code, Doku-Entwürfe, Erklärungen                                                                     |
+| Claude                                                                   | Übungen 8–10               | Ideen vergleichen, Texte überarbeiten, Flowchart                                                           |
+| Figma                                                                    | Übung 10                   | Mockup, **ohne** KI-Funktionen                                                                             |
+| Codex (OpenAI), Modell nicht im Bericht angegeben                        | Paket 08.5, 20.12.2026     | Technische Review von `ab0d22b` (Belege)                                                                   |
+| Claude Code (Desktop-App), Modell Claude Opus 5.5                        | ab 04.12.2026              | Umsetzung, Tests, Doku-Entwürfe                                                                            |
+| Claude Code (Desktop-App), Modell Claude Opus 5.6                        | ab 22.12.2026              | Pakete 22 bis 26, Redesign                                                                                 |
+| Codex (OpenAI), Modell nicht ausgewiesen                                 | Pakete 16–18, 27.12.2026   | Review, visuelle Überarbeitung, Vorprüfung für die Abgabe                                                  |
+| ChatGPT (OpenAI), Modell nicht ausgewiesen                               | Dezember 2026              | Bilder der fiktiven Figuren und Startbild; am 27.12.2026 sprachliche Hilfe bei Reflexion und Eigenleistung |
 
 ## Logbuch
 
@@ -776,7 +779,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   - Eine neue Trennregel zerriss den Namen auf der Karte. Beim Durchsehen gefunden, behoben, jetzt mit Test.
   - Ein neuer Name für die Etappen brach einen bestehenden Test. Die App wurde angepasst, nicht der Test.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 24](testbericht-ardor-xi-24.md). Kein echtes Handy, kein Screenreader, keine Nutzenden.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** siehe [Schlusskontrolle](#schlusskontrolle-durch-mich-paket-24-und-25) (27.12.2026).
 
 ## Paket 25: Freiwillige Rangliste der Woche (26.12.2026, lokal)
 
@@ -789,7 +792,36 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Fehler der KI und Korrektur:** Im ersten Stand fehlten die Figuren in den Zeilen, weil der Platz keine Höhe hatte, und bei 320 px brach ein
   Name mitten im Wort. Die automatischen Tests bemerkten beides nicht, erst der Blick auf die Screenshots.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 25](testbericht-ardor-xi-25.md). Kein echtes Handy, kein Screenreader, keine Nutzenden.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** siehe [Schlusskontrolle](#schlusskontrolle-durch-mich-paket-24-und-25) (27.12.2026).
+
+## Paket 26: Abgabe-Audit und Korrekturen (27.12.2026, lokal)
+
+- **[PL] Eigener Auftrag und Entscheide:** Zuerst nur prüfen (Phase 1), danach Korrekturplan freigegeben (Phase 2). Kein Push, kein Merge,
+  keine Live-Daten. Entschieden: echte Namen in der Rangliste erst mit persönlicher Anmeldung, die Anzahl Einheiten bleibt die Grundlage,
+  die erfundenen Beispielranglisten verschwinden ([Fragen 75 bis 77](offene-fragen.md)).
+- **KI-Werkzeuge:** Codex für eine Vorprüfung (Modell nicht ausgewiesen), Claude Code mit Claude Opus 5.6 für Audit, Korrekturen und Tests,
+  ChatGPT für die Sprache meiner persönlichen Antworten.
+- **[KI] Übernommener Anteil:** Beispielranglisten entfernt, Test ergänzt, README und Nachweise nachgeführt, Drehbuch mit der App abgeglichen,
+  Vorschlag für die Veröffentlichung.
+- **Fehler der KI und Korrektur:** Beim Entfernen der Ranglisten löschte ein automatisches Ersetzen auch gemeinsame CSS-Regeln anderer
+  Listen. Im Diff bemerkt und wiederhergestellt. Im Drehbuch stand, eine andere Aktivität zähle nicht in der Rangliste. Das stimmt nur für
+  selbst erstellte Trainings; ersetzt sie eine geplante Einheit, zählt sie. Einen Fehlalarm der Bildprüfung behob die KI zuerst mit einer
+  Ausnahme in der Regel. Die Kontrolle in Phase 3 zeigte, dass Bilder in Variablen damit unerkannt blieben. Die strenge Regel gilt wieder.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 26](testbericht-ardor-xi-26.md). Voller E2E-Lauf: 460 bestanden, 17 übersprungen, 1 fehlgeschlagen
+  (zeitabhängiger Test, danach mehrfach bestanden). Drehbuch in der lokalen App durchgespielt.
+- **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 26 ansehen]_
+
+## Schlusskontrolle durch mich (Paket 24 und 25)
+
+Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.
+
+- **Geräte:** Windows-Computer und eigenes iPhone. Andere Geräte haben andere Testpersonen benutzt. Browser und Uhrzeit habe ich nicht notiert.
+- **Selbst durchgeklickt:** Spielerauswahl und Einführung · Training erledigen, auslassen und rückgängig machen · Persönlichkeitstest,
+  Charaktere, Trikots und Spielerkarte · Trainingsplanung und Trainerbereich · Aufstellung und Spielbericht · freiwillige Rangliste ·
+  Navigation · Saisonreise.
+- **Eindruck:** Die aktuelle Version gefällt mir, besonders die Traineransicht.
+- **Code:** Einzelne wichtige Komponenten und Funktionen gelesen und mich bei Problemen damit befasst. Keine vollständige Code-Review.
+- **Frühere Felder oben:** Wo «Was ich selbst geprüft habe» leer ist, habe ich es damals nicht festgehalten. Ich trage nichts nachträglich ein.
 
 ## Reflexion
 

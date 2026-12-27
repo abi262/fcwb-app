@@ -17,25 +17,25 @@
 
 ## Übersicht
 
-| Nr.   | Rolle      | Story (Kurzform)                                          | MoSCoW | Umgesetzt  | E2E-Test                                       |
-| ----- | ---------- | --------------------------------------------------------- | ------ | ---------- | ---------------------------------------------- |
-| US1   | Spieler    | Sehen, was diese Woche und als Nächstes ansteht           | Must   | ja         | navigation.spec.js                             |
-| US2   | Spieler    | Eine Einheit ohne Vorwissen verstehen                     | Must   | ja         | Lücke (nur indirekt)                           |
-| US3   | Spieler    | Einheit als erledigt markieren und korrigieren            | Must   | ja         | erledigt.spec.js                               |
-| US4   | Spieler    | Einheit auslassen, ohne mich zu rechtfertigen             | Must   | ja         | auslassen.spec.js                              |
-| US5   | Trainer    | Einheit erfassen und bearbeiten                           | Must   | ja         | trainer.spec.js                                |
-| US6   | Trainer    | Einheit löschen, ohne versehentlich Daten zu verlieren    | Must   | ja         | trainer.spec.js                                |
-| US7   | alle       | Bei Fehlern verstehen, was passiert ist                   | Must   | ja         | navigation.spec.js                             |
-| US8   | Spieler    | Fortschritt über Wochen sehen (Level, Serie)              | Should | ja (4.1.1) | belohnung.spec.js                              |
-| US9   | Spieler    | Eigene Aktivität statt der Übung eintragen                | Should | ja (4.1.1) | ersatz.spec.js                                 |
-| US10  | Spieler    | Dem Trainer zur Übung Rückmeldung geben                   | Should | ja (4.1.1) | feedback.spec.js                               |
-| US11  | Spieler    | App für mich einrichten (Profil)                          | Should | ja (4.1.2) | profil.spec.js                                 |
-| US12  | Trainer    | Mit wenig Aufwand einen passenden Plan zuweisen           | Should | ja (4.1.2) | trainingsplan.spec.js                          |
-| US13  | Spielerrat | Ein gemeinsames Teamziel sehen                            | Should | ja         | Lücke                                          |
-| US14  | Spieler    | Die nächste Einheit auf dem Handy ohne Scrollen sehen     | Could  | ja (4.1.3) | Lücke (gemessen auf Screenshots, README 4.1.3) |
-| US15  | Spieler    | Taktik-Tipps zu meiner Position                           | Could  | nein       | – (Kano K5)                                    |
-| US16  | Spieler    | Am Wochenende einen Rückblick auf meine Woche             | Could  | nein       | – (Kano K6)                                    |
-| W1–W5 | –          | Login, Ranglisten, Strafen, WhatsApp-Erinnerung, Pulsband | Won't  | nein       | –                                              |
+| Nr.   | Rolle      | Story (Kurzform)                                          | MoSCoW | Umgesetzt                          | E2E-Test                                       |
+| ----- | ---------- | --------------------------------------------------------- | ------ | ---------------------------------- | ---------------------------------------------- |
+| US1   | Spieler    | Sehen, was diese Woche und als Nächstes ansteht           | Must   | ja                                 | navigation.spec.js                             |
+| US2   | Spieler    | Eine Einheit ohne Vorwissen verstehen                     | Must   | ja                                 | Lücke (nur indirekt)                           |
+| US3   | Spieler    | Einheit als erledigt markieren und korrigieren            | Must   | ja                                 | erledigt.spec.js                               |
+| US4   | Spieler    | Einheit auslassen, ohne mich zu rechtfertigen             | Must   | ja                                 | auslassen.spec.js                              |
+| US5   | Trainer    | Einheit erfassen und bearbeiten                           | Must   | ja                                 | trainer.spec.js                                |
+| US6   | Trainer    | Einheit löschen, ohne versehentlich Daten zu verlieren    | Must   | ja                                 | trainer.spec.js                                |
+| US7   | alle       | Bei Fehlern verstehen, was passiert ist                   | Must   | ja                                 | navigation.spec.js                             |
+| US8   | Spieler    | Fortschritt über Wochen sehen (Level, Serie)              | Should | ja (4.1.1)                         | belohnung.spec.js                              |
+| US9   | Spieler    | Eigene Aktivität statt der Übung eintragen                | Should | ja (4.1.1)                         | ersatz.spec.js                                 |
+| US10  | Spieler    | Dem Trainer zur Übung Rückmeldung geben                   | Should | ja (4.1.1)                         | feedback.spec.js                               |
+| US11  | Spieler    | App für mich einrichten (Profil)                          | Should | ja (4.1.2)                         | profil.spec.js                                 |
+| US12  | Trainer    | Mit wenig Aufwand einen passenden Plan zuweisen           | Should | ja (4.1.2)                         | trainingsplan.spec.js                          |
+| US13  | Spielerrat | Ein gemeinsames Teamziel sehen                            | Should | ja                                 | Lücke                                          |
+| US14  | Spieler    | Die nächste Einheit auf dem Handy ohne Scrollen sehen     | Could  | ja (4.1.3)                         | Lücke (gemessen auf Screenshots, README 4.1.3) |
+| US15  | Spieler    | Taktik-Tipps zu meiner Position                           | Could  | nein                               | – (Kano K5)                                    |
+| US16  | Spieler    | Am Wochenende einen Rückblick auf meine Woche             | Could  | ja, seit 20.12.2026 (README 4.1.8) | – (Kano K6)                                    |
+| W1–W5 | –          | Login, Ranglisten, Strafen, WhatsApp-Erinnerung, Pulsband | Won't  | nein                               | –                                              |
 
 ## Must – Mindestumfang
 
@@ -217,12 +217,12 @@ vorbereitet in die Rückrunde gehe.
 Status: Kandidat für die Erweiterung nach dem Test; Entscheid nach Kano (K5 in
 [usability-test.md](usability-test.md#62-kano-fragebogen-nur-spieler-nach-dem-sus-ca-6-min)).
 
-### US16 – Wochenrückblick (nicht umgesetzt)
+### US16 – Wochenrückblick (seit 20.12.2026 umgesetzt)
 
 **Als** Spieler **möchte ich** am Ende der Woche sehen, was ich erledigt und ausgelassen habe, mit einem Tipp für
 die nächste Woche, **damit** ich meine Woche reflektieren kann.
 
-Status: Kandidat; Entscheid nach Kano (K6).
+Status am 08.12.2026: Kandidat; Entscheid nach Kano (K6). _Nachtrag 27.12.2026: Umgesetzt mit Paket 07 unter `/woche/rueckblick` (README 4.1.8)._
 
 ## ARDOR XI · Pakete 13–15 (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
 

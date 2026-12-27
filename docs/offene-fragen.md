@@ -341,12 +341,12 @@ entschieden.
     - Kontext: Entschieden am 25.12.2026. Ein Kommentar in `src/lib/belohnung.js` begründet die heutigen Namen: Sie sollen nicht wie ein
       Entscheid über die Aufstellung wirken. «Stammspieler» könnte genau das tun.
     - Vorschlag: vor der Umsetzung kurz mit dem Trainer klären.
-75. **Rangliste mit echten Namen (Paket 25)?**
+75. **Rangliste mit echten Namen (Paket 25)?** _Entschieden am 27.12.2026 (ich): Echte Namen erst, wenn sich jede Person persönlich anmelden kann. Bis dahin nur Beispieldaten._
     - Kontext: Ohne Login beweist die Einstellung nicht, wer zugestimmt hat.
     - Vorschlag: nein, erst mit Login.
-76. **Zahl oder Anteil in der Rangliste (Paket 25)?**
+76. **Zahl oder Anteil in der Rangliste (Paket 25)?** _Entschieden am 27.12.2026 (ich): Die Anzahl geschaffter Einheiten bleibt. Dass Pläne mit verschiedenem Umfang nur eingeschränkt vergleichbar sind, steht als bekannte Grenze in README 4.1.25._
     - Kontext: Gezählt wird die Anzahl, wie beauftragt. Wer weniger Einheiten im Plan hat, kann weniger sammeln.
     - Vorschlag: Anzahl behalten, weil sie leicht zu verstehen ist, und in der Nachprüfung fragen, ob es fair wirkt.
-77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?**
+77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?** _Entschieden am 27.12.2026 (ich): Entfernt. Die freiwillige Rangliste der Woche und die Spielstatistik aus bestätigten Berichten bleiben._
     - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
     - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.

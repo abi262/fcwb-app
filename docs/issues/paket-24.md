@@ -1,5 +1,7 @@
 # Paket 24 · Issue- und PR-Entwurf
 
+_Nachtrag 27.12.2026: Angelegt als [#57](https://github.com/abi262/fcwb-app/issues/57), PR [#59](https://github.com/abi262/fcwb-app/pull/59). Der Text darunter ist der Entwurf vom 26.12.2026._
+
 Nichts davon ist auf GitHub angelegt. Die Nummer vergibt GitHub; danach die Commits «issue pending» im PR-Text zuordnen.
 
 ## Issue

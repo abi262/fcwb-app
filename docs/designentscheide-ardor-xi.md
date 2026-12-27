@@ -42,15 +42,15 @@ Demo-Regeln (siehe Abschnitt 3).
 
 ## 3. Abweichungen von den Entwürfen (Demo-Logik nicht übernommen)
 
-| Entwurf                           | App                                                             | Grund                              |
-| --------------------------------- | --------------------------------------------------------------- | ---------------------------------- |
-| «+5 XP» für die Bonusmission      | Zusatzmission gibt 0 XP und 0 Saisonpunkte, nur ein Häkchen     | XP nur für echte Trainingszeit     |
-| «LV. 8»                           | bestehende 6 Level                                              | Regel unverändert                  |
-| OVR 34                            | Start höchstens 30, markierte Simulation                        | Paket 09, Entscheid Projektinhaber |
-| Gegner «FC Nord», 16 Uhr          | echte Daten aus dem OFV-Spielplan                               | keine erfundenen Termine           |
-| Rollenwechsel per Knopf           | Trainer-Code, serverseitig geprüft                              | Entscheid Projektinhaber           |
-| Stimmen werden im Browser gezählt | Server zählt, keine Zwischenstände                              | Anonymität und Manipulationsschutz |
-| Ranglisten mit erfundenen Werten  | echte Spielstatistik; weitere Ranglisten nur mit «Beispiel A–E» | Entscheid Projektinhaber           |
+| Entwurf                           | App                                                                                                                   | Grund                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| «+5 XP» für die Bonusmission      | Zusatzmission gibt 0 XP und 0 Saisonpunkte, nur ein Häkchen                                                           | XP nur für echte Trainingszeit     |
+| «LV. 8»                           | bestehende 6 Level                                                                                                    | Regel unverändert                  |
+| OVR 34                            | Start höchstens 30, markierte Simulation                                                                              | Paket 09, Entscheid Projektinhaber |
+| Gegner «FC Nord», 16 Uhr          | echte Daten aus dem OFV-Spielplan                                                                                     | keine erfundenen Termine           |
+| Rollenwechsel per Knopf           | Trainer-Code, serverseitig geprüft                                                                                    | Entscheid Projektinhaber           |
+| Stimmen werden im Browser gezählt | Server zählt, keine Zwischenstände                                                                                    | Anonymität und Manipulationsschutz |
+| Ranglisten mit erfundenen Werten  | echte Spielstatistik; weitere Ranglisten nur mit «Beispiel A–E» (_27.12.2026 entfernt, [Frage 77](offene-fragen.md)_) | Entscheid Projektinhaber           |
 
 ## 4. Regeln, die unverändert bleiben
 
@@ -93,7 +93,7 @@ Paket 09 sah **keine Ranglisten nach Trainings- oder Fitnesswerten** vor. ARDOR 
 
 - **Echte Daten:** nur die Spielstatistik aus bestätigten Spielberichten.
 - **Zusätzliche Ranglisten** (Saisonpunkte, Entwicklung, OVR, Trainingskonstanz): nur mit den fiktiven Spielern
-  «Beispiel A–E», klar als Beispieldaten markiert und nie mit echten Werten gemischt.
+  «Beispiel A–E», klar als Beispieldaten markiert und nie mit echten Werten gemischt. _Nachtrag 27.12.2026: Die erfundenen Ranglisten sind entfernt ([Frage 77](offene-fragen.md))._
 - **Später im Verein:** Die Teilnahme an persönlichen Vergleichen ist freiwillig (Opt-in). Im Beispiel hat
   «Beispiel E» nicht zugestimmt und erscheint deshalb nicht.
 - **Navigation:** Paket 08.6 und 09 sahen Woche, Verlauf, Profil und Mehr vor. Der Auftrag ARDOR XI verlangt Heute,

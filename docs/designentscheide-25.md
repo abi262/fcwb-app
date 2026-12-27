@@ -50,11 +50,11 @@ Es gibt kein Login. Wer die App öffnet, kann jeden Beispielspieler wählen und 
 - **Was sie nicht kann:** beweisen, **wer** zugestimmt hat. Die Einwilligung ist im Prototyp eine Einstellung, kein Nachweis.
 - **Was trotzdem ablesbar bleibt:** Die gemeinsame Zahl umfasst auch Plätze ab 4. Machen nur wenige mit, lässt sich daraus deren Summe
   ausrechnen, aber kein Name.
-- **Folge:** Nur Beispieldaten. Mit echten Namen erst nach einem Login ([Frage 75](offene-fragen.md)).
+- **Folge:** Nur Beispieldaten. Mit echten Namen erst nach einem Login ([Frage 75](offene-fragen.md), am 27.12.2026 so entschieden).
 
 ## 5. Bekannte Grenzen
 
 - Pläne haben verschieden viele Einheiten. Wer weniger geplant hat, kann weniger sammeln. Die Seite sagt das offen. Eine Alternative wäre der
-  Anteil des eigenen Plans ([Frage 76](offene-fragen.md)).
+  Anteil des eigenen Plans ([Frage 76](offene-fragen.md), am 27.12.2026 so entschieden: die Anzahl bleibt).
 - Von Hand geplante Einheiten haben keine Woche. Hier zählt der Tag, an dem sie als geschafft markiert wurden.
 - Die Angaben sind Selbstauskunft, wie in der ganzen App.

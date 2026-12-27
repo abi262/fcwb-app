@@ -20,7 +20,7 @@ aufbieten. Ohne Aufgebot kann niemand für ein Spiel antworten.
 
 ## Frage zu den Ranglisten (nach den Aufgaben)
 
-Zeigen: Team → Statistik → «Weitere Ranglisten» (Beispieldaten).
+Zeigen: Team → Statistik → «Weitere Ranglisten» (Beispieldaten). _Seit 27.12.2026 entfernt; für neue Tests gilt der [Plan zur Rangliste der Woche](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)._
 
 1. «Motiviert dich der Vergleich oder setzt er dich unter Druck?»
 2. «Würdest du in so einer Rangliste mit deinen echten Werten erscheinen wollen?» (Ja / Nein / Kommt drauf an)

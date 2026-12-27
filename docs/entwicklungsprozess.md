@@ -153,9 +153,9 @@ Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
 
 - 🔲 Was hat sich vom Trainingstagebuch bis ARDOR XI für mich am stärksten verändert?
 - 🔲 Welche Entscheidung würde ich heute anders treffen?
-- 🔲 Wo hat die KI geholfen, wo musste ich korrigieren?
+- Wo hat die KI geholfen? Siehe [README 6.3](../README.md#63-reflexion) (27.12.2026). 🔲 Wo musste ich korrigieren?
 - 🔲 Was nehme ich aus dem nächsten Usability-Test mit?
 - 🔲 Welche Alternative habe ich verworfen und warum? (Frage aus dem Entscheidregister, Paket 19)
 - 🔲 Was hat mich im Test überrascht?
 - 🔲 Welche KI-Ausgabe habe ich wie korrigiert?
-- 🔲 Was würde ich anders machen?
+- Was würde ich anders machen? Zu Beginn mehr Informationen bei den Nutzern sammeln und regelmässig kurz testen ([README 6.3](../README.md#63-reflexion), 27.12.2026).

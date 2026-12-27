@@ -1,6 +1,6 @@
 # Nachweismatrix nach Bewertungsraster
 
-**Aktueller Stand: [Paket 24, 26.12.2026](#stand-paket-24-26122026).** Die Tabellen davor zeigen den Stand vom 22.12.2026.
+**Aktueller Stand: [Paket 26, 27.12.2026](#stand-paket-26-27122026).** Die anderen Tabellen zeigen frühere Stände.
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
 > Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
@@ -77,16 +77,33 @@ Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠�
 | A Usability (15)              | ⚠️     | [Vorher und Nachher](designentscheide-24.md), 53 Seiten bei sechs Breiten ohne Befund                     | Kein Test auf einem echten Handy und mit Screenreader                                              |
 | A Vorgehen (15)               | ✅     | README 3.1 bis 3.4, [Entwicklungsprozess](entwicklungsprozess.md)                                         | Vier Fragen unten sind noch offen                                                                  |
 | A Evaluation (10)             | ⚠️     | Runde 1 (2 Personen), Runde 2 (T1, T2), Expertenreview E1, Folgetest (5 Personen, SUS 78.0)               | Rangliste, Redesign und Paket 24 sind mit Menschen nicht geprüft                                   |
-| A Dokumentation und Video (5) | ⚠️     | README nach Vorlage, aktuelle Screenshots, [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-26122026) | **Das Video fehlt**                                                                                |
+| A Dokumentation und Video (5) | ⚠️     | README nach Vorlage, aktuelle Screenshots, [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-27122026) | **Das Video fehlt**                                                                                |
 | B Hohe Qualität (10)          | ✅     | Unit- und E2E-Tests in zwei Browsern, axe, CI                                                             | Lighthouse ist nur für frühere Stände gemessen                                                     |
 | B Produkt-Erweiterungen (15)  | ✅     | README 4.1.1 bis 4.1.25, alle nach Schema                                                                 | Viele tragen ehrlich «Nein» beim Bezug zur Evaluation, 4.1.25 «Ja»                                 |
 | B Methoden (10)               | ⚠️     | User Stories, Kano mit fünf Personen, Expertenreview                                                      | Weg vom Kano zur Umsetzung in [Designentscheide 25](designentscheide-25.md). Die Nachprüfung fehlt |
 | B Projektorganisation (5)     | ⚠️     | Issues, Branches, PRs mit CI                                                                              | Issues für Paket 24 und 25 anlegen, PR #52 und Redesign-PR abschliessen                            |
+
+## Stand Paket 26 (27.12.2026)
+
+Einschätzung der KI, **keine Note und keine Punkte**. Diese Tabelle ist der aktuelle Stand. ✅ nachgewiesen · ⚠️ teilweise · 🔲 offen.
+
+| Kriterium (Punkte)                      | Status | Nachweis                                                                                                                    | Was noch fehlt                                                                                            | Wer |
+| --------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --- |
+| Mindestanforderungen                    | ⚠️     | App und Repository öffentlich, Evaluation und KI-Deklaration im [README](../README.md)                                      | Live-App zeigt den Stand vom 20.12.2026 ([Plan](abgabe-checkliste.md#veröffentlichung-der-abgabeversion)) | ich |
+| A Kernfunktion und Technik (15)         | ✅     | Workflows A bis C, [README 3.4](../README.md#34-prototype), [Prüfbericht 26](testbericht-ardor-xi-26.md)                    | Veröffentlichung, Trainer-Code für Dozierende                                                             | ich |
+| A Nutzerzentrierung, Bedienbarkeit (15) | ⚠️     | [README 3.3 und 3.4.1](../README.md#33-decide), axe, 360 px, eigene Kontrolle auf dem iPhone                                | Bilder des Mockups im README, kein Test mit Screenreader                                                  | ich |
+| A Vorgehen (15)                         | ⚠️     | [README 3](../README.md#3-vorgehen--artefakte), Skizzen, [Entwicklungsprozess](entwicklungsprozess.md)                      | Bilder des Mockups im README                                                                              | ich |
+| A Evaluation (10)                       | ⚠️     | [README 3.5](../README.md#35-validate): Runde 1, Runde 2, Folgetest mit fünf Spielern, Kette vom Befund zum Nachtest        | Redesign, Rangliste und Trainer-Aufgaben sind mit Menschen nicht geprüft; Angaben zu T3 bis T8 lückenhaft | ich |
+| A Dokumentation und Video (5)           | ⚠️     | README nach Vorlage, [Reflexion](../README.md#63-reflexion), [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-27122026) | **Das Video fehlt**, Reflexion gegenlesen                                                                 | ich |
+| B Hohe Qualität (10)                    | ✅     | Unit- und E2E-Tests in zwei Browsern, axe, [CI](../README.md#422-end-to-end-tests-und-continuous-integration)               | Lighthouse nur für frühere Stände; [Treiber-Restrisiko](offene-fragen.md) (Frage 71)                      | –   |
+| B Produkt-Erweiterungen (15)            | ✅     | [README 4.1.1 bis 4.1.25](../README.md#4-erweiterungen-optional) nach Schema, mit Wegweiser                                 | Trainerfunktionen ohne Trainertest                                                                        | ich |
+| B Methoden und Artefakte (10)           | ⚠️     | User Stories, Kano mit fünf Personen, Expertenreview, Weg zur Rangliste in drei Schritten                                   | Nachprüfung der Rangliste                                                                                 | ich |
+| B Projektorganisation (5)               | ⚠️     | Issues, Branches, PRs mit CI ([README 5](../README.md#5-projektorganisation-optional))                                      | Pakete 08.5 bis 23 ohne Issue (offen ausgewiesen), offene PRs abschliessen                                | ich |
 
 ## Fragen an mich (nur ich kann sie beantworten)
 
 1. Stimmt die Beschreibung der Inspiration «Life Reset» in [Station 2](entwicklungsprozess.md#1-die-stationen)? Was
    habe ich für Teamwochen und Erholung bewusst anders gemacht (in eigenen Worten ergänzen)?
 2. Mit welchem KI-Werkzeug und wann entstanden die Porträts (Paket 17) und die Ganzkörperfiguren (Paket 18)?
-3. Welche Version gebe ich ab: Live-Stand Runde 2 oder ARDOR XI nach Merge?
-4. Was habe ich in den Paketen 16–18 selbst geprüft (KI-Logbuch)?
+3. Welche Version gebe ich ab: Live-Stand Runde 2 oder ARDOR XI nach Merge? _Vorgesehen ist ARDOR XI; der [Weg zur Veröffentlichung](abgabe-checkliste.md#veröffentlichung-der-abgabeversion) ist noch zu bestätigen (27.12.2026)._
+4. Was habe ich in den Paketen 16–18 selbst geprüft (KI-Logbuch)? _Damals nicht festgehalten; für Paket 24 und 25 siehe [Schlusskontrolle](ki-einsatz.md#schlusskontrolle-durch-mich-paket-24-und-25)._

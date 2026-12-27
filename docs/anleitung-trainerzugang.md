@@ -49,6 +49,11 @@ Punkte:
 - [ ] «Abmelden» und `/trainer` nochmals öffnen: wieder die Anmeldung.
 - [ ] Meldung «Der Trainer-Code ist auf diesem Server nicht eingerichtet»: Kontext oder Länge prüfen, neu bauen.
 
+## Für die Abgabe auf der Live-App
+
+Für die Live-App müssen die Codes auch im Kontext **Production** stehen. Reihenfolge und Datenbank:
+[Veröffentlichung der Abgabeversion](abgabe-checkliste.md#veröffentlichung-der-abgabeversion).
+
 ## Zugang für Dozierende und Testpersonen
 
 - Den Code persönlich oder über den vorgesehenen Abgabekanal weitergeben, nie im README oder in einer Datei im
