@@ -361,3 +361,9 @@ entschieden.
 79. **Umfang der Zustimmung zum Expertenbericht E1.** _Bleibt vorerst offen (ich, 27.12.2026)._
     - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
     - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.
+80. **Originalnachweis der Trainerantwort vom 15.11.2026.**
+    - Kontext: Die vier Sprachnachrichten sind zugeordnet (B1, B2, zweimal B3). Die Antwort des Trainers aus Übung 9 steht nur in meiner Zusammenfassung.
+    - Vorschlag: im Chat suchen. Sonst bleibt der Vermerk «Zusammenfassung» ([Befragung](usability/befragung-uebung9.md)).
+81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
+    - Kontext: Wunsch des Trainers vom 08.12.2026. Heute sind nur die Trainingsorte mehrfach wählbar.
+    - Vorschlag: im Trainertest nachfragen, welche Variante gemeint ist, danach Hauptposition plus freiwillige zweite Position.

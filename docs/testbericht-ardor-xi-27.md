@@ -44,6 +44,8 @@ Acht Seiten gemessen: Accessibility 100, SEO 100, Best Practices 96 bis 100, **P
 
 - Testpersonen erscheinen nur mit Code. Die zwei Protokollbilder aus Runde 1 enthalten keinen Namen einer Testperson.
 - Aussagen eines Mitspielers standen mit Vornamen in drei Dateien und sind jetzt ohne Namen formuliert. Im Verlauf bleiben sie sichtbar.
+- Nachtrag 27.12.2026: Befragung nach der Auswertung der Originale korrigiert ([Befragung](usability/befragung-uebung9.md)). Unbelegte wörtliche
+  Zitate sind sinngemäss formuliert, eine weitere Rückmeldung steht jetzt ohne Vornamen. Aufnahmen und PDF liegen nicht im Repository.
 - **Offen:** Die Personas heissen wie die befragten Personen ([Frage 78](offene-fragen.md)). Der Umfang der Wappen-Erlaubnis ist ungeklärt (Frage 56).
 
 ## 5. Nicht geprüft

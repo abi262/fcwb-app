@@ -1,53 +1,123 @@
-# Befragung aus Übung 9: anonymisierte Auswertung
+# Befragung aus Übung 9 und spätere Rückmeldungen des Trainers
 
-> **Vorläufig.** Grundlage ist die Zusammenfassung in meiner Abgabe zu Übung 9 (15.11.2026). Die Originalnachrichten (WhatsApp, Sprachmemos)
-> lagen der KI nicht vor und kommen nicht ins Repository. 🔲 _[Von mir mit dem Originalmaterial abzugleichen.]_
-> Auswertung durch Claude Code, 27.12.2026. Keine Antwort wurde ergänzt.
+Stand 27.12.2026, anonymisiert. Grundlage sind vier Sprachnachrichten von **drei Personen** und die Zusammenfassung in meiner Abgabe zu Übung 9
+(15.11.2026). Ein KI-Werkzeug (ChatGPT/Codex) hat die Originalaufnahmen ausgewertet, ich habe die Personen zugeordnet, Claude Code hat die
+Ergebnisse hier eingearbeitet ([KI-Logbuch](../ki-einsatz.md)). Alle Aussagen sind **sinngemäss** aus dem Schweizerdeutschen, keine wörtlichen
+Zitate. Aufnahmen, Namen und Chats bleiben privat und liegen nicht im Repository.
 
-## Vorgehen
+## Quellen: vier Sprachnachrichten, drei Personen
 
-Ich wollte prüfen, ob meine Proto-Personas stimmen. Dafür habe ich drei Personen aus der 2. Mannschaft kurze Fragen gestellt, hauptsächlich
-über WhatsApp und Sprachmemos. Die Fragen waren je nach Rolle verschieden.
+| Datum      | Person | Rolle                                      | Art der Information        |
+| ---------- | ------ | ------------------------------------------ | -------------------------- |
+| 13.11.2026 | **B1** | Führungsspieler und Mitglied im Spielerrat | Bedarfserhebung (Übung 9)  |
+| 15.11.2026 | **B2** | regulärer Spieler                          | Bedarfserhebung (Übung 9)  |
+| 22.11.2026 | **B3** | Trainer                                    | Rückmeldung zum Prototyp 1 |
+| 08.12.2026 | **B3** | derselbe Trainer, nicht nochmals gezählt   | Rückmeldung zum Prototyp 2 |
 
-| Code | Rolle                            | Kanal           | Datum      |
-| ---- | -------------------------------- | --------------- | ---------- |
-| B1   | erfahrener Spieler im Spielerrat | Sprachnachricht | 13.11.2026 |
-| B2   | Spieler                          | WhatsApp        | 15.11.2026 |
-| B3   | Trainer                          | WhatsApp        | 15.11.2026 |
+**Offen:** Meine Zusammenfassung aus Übung 9 enthält auch Antworten des Trainers vom 15.11.2026. Dafür liegt kein Original vor. Die beiden späteren
+Nachrichten sind kein Ersatz. Diese Angaben sind unten mit **[Zusammenfassung]** markiert.
 
-Ausgewertet nach Themen: Antworten gelesen, gleiche Aussagen zusammengefasst, Folge für die App notiert. Angaben zu Alter, Arbeit und Gesundheit
-sind weggelassen, weil sie für die App nicht nötig sind.
+Ob B1, B2 oder B3 später auch unter einem anderen Code (T, F oder TR) vorkommen, ist nicht festgehalten. Die Codes dürfen darum nicht
+zusammengezählt werden.
 
-## Themen
+## Teil 1: Bedarfserhebung vor der Umsetzung (Übung 9)
 
-| Thema                                      | B1                                               | B2                                              | B3                                                       | Folge für die App                                        |
-| ------------------------------------------ | ------------------------------------------------ | ----------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| **Orientierung:** Was soll ich trainieren? | –                                                | kennt nur Joggen und wenige Stabilitätsübungen  | gibt keine Pläne ab                                      | konkrete Einheiten mit Ziel, Material und Schritten      |
-| **Motivation**                             | fehlt teilweise, ein gemeinsames Ziel wäre nötig | will fit werden, es gelingt seit Längerem nicht | Eigenmotivation fehlt                                    | Teamziel, Wochenstand, später XP und Rangliste           |
-| **Zeit und Umfang**                        | beruflich wenig Zeit                             | am ehesten abends, am liebsten allein           | 2 bis 3 Einheiten pro Woche genügen                      | höchstens drei Einheiten pro Woche, Handy zuerst         |
-| **Kommunikation**                          | läuft schlecht                                   | Tipps sind teils willkommen                     | Gruppenchat und SpielerPlus mühsam, nicht alle lesen mit | Hinweis des Trainers direkt bei der Einheit              |
-| **Nachweis**                               | etwas abhaken können                             | –                                               | wichtigster Punkt: Kontrolle, ob geübt wurde             | Status, Trainer-Übersicht                                |
-| **Fairness**                               | jeder soll Stammspieler werden können            | –                                               | individuell nach Position betreuen                       | Pläne nach Position, kein letzter Platz in der Rangliste |
-| **Aufwand für den Trainer**                | –                                                | –                                               | höchstens 5 bis 10 Minuten pro Spieler                   | Vorlagen, Wochenplanung                                  |
-| **Würde die App genutzt?**                 | unsicher für alle, nützlich für Ambitionierte    | ja                                              | ja, wenn nach Position und mit wenig Aufwand             | Zielgruppe: ambitionierte Spieler                        |
+### Drei Perspektiven
 
-«–» heisst: in der Zusammenfassung steht dazu nichts.
+| Perspektive               | Ausgangslage                                                                                                                             | Bedürfnis                                                                            | Beleg                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| **B1**, Führungsspieler   | Trainiert in der Pause momentan kaum, plant einen späteren Einstieg. Manche im Team haben aus seiner Sicht eher allgemeine Fitnessziele. | **Gemeinsam:** gemeinsames Ziel, früher Plan, Hinweise, etwas zum Abhaken            | Nachricht 13.11., 00:12–02:57 und 04:41–06:29 |
+| **B2**, regulärer Spieler | Trainiert gern allein, am ehesten abends: Joggen, Intervalle, bekannte Stabilisationsübungen. Will wieder fit werden.                    | **Selbstständig:** allein durchführbar, wenig Vorgaben. Beim Joggen kaum Tipps nötig | Nachricht 15.11., 00:04–01:30                 |
+| **B3**, Trainer           | Sieht nicht, wer geübt hat. Der Gruppenchat ist mühsam, nicht alle lesen mit.                                                            | **Überblick mit wenig Aufwand:** Nachweis, Übungen nach Position                     | **[Zusammenfassung]** 15.11., Original fehlt  |
 
-## Was sich dadurch geändert hat
+**Spannung:** B1 möchte mehr gemeinsame Orientierung, B2 kommt allein gut zurecht. Daraus entstand die Gestaltungsfrage: _Wie gibt die App
+Orientierung und lässt trotzdem selbstständiges Training zu?_ Die Antwort ist ein gemeinsamer Wochenrahmen mit freien Möglichkeiten: verschieben,
+ersetzen, auslassen, freiwillig ergänzen.
 
-- **Bestätigt:** Spielern fehlt in der Pause Orientierung.
-- **Neu:** Es fehlen auch Motivation, Struktur und ein gemeinsames Ziel, nicht nur Wissen.
-- **Skeptisch:** B1 glaubt nicht, dass alle die App nutzen würden. Darum richtet sie sich zuerst an ambitionierte Spieler.
-- **Nicht umgesetzt:** Nachweis per Pulsband (B3). Das wäre für einen Prototyp zu aufwendig und heikel beim Datenschutz.
+### Weitere Angaben, nur aus der Zusammenfassung
+
+- **B1:** beruflich wenig Zeit; Kommunikation im Team läuft schlecht; jeder soll Stammspieler werden können.
+- **B3:** zwei bis drei Einheiten pro Woche genügen; höchstens 5 bis 10 Minuten Aufwand pro Spieler; Pläne per WhatsApp würden nicht eingehalten;
+  Nachweis per Pulsband als Idee.
+
+Diese Angaben haben die App beeinflusst. In der Auswertung der Originale kommen sie nicht vor, darum gelten sie als weniger gut belegt.
+
+### Von der Befragung zur Persona
+
+Die drei Proto-Personas entstanden **vor** der Befragung (Übung 8). Die Befragung hat sie geprüft und verändert.
+
+| Persona (Rolle) | Annahme oder Rolle                      | Was die Befragung ergab                                                                                         |
+| --------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Spieler         | weiss nicht, was er trainieren soll     | **Nur teilweise bestätigt.** B2 hat vertraute Übungen und trainiert gern allein. Nützlich sind Ablauf und Ziel. |
+| Führungsspieler | wünscht sich ein gemeinsames Ziel       | Bestätigt (B1). Neu: Er zweifelt, ob alle mitmachen. Zuerst sind ambitionierte Spieler angesprochen.            |
+| Trainer         | hat Wissen, aber keinen passenden Kanal | **[Zusammenfassung]** bestätigt, ohne Original                                                                  |
+
+## Teil 2: Rückmeldungen des Trainers zum Prototyp (B3)
+
+Zwei kurze Nachrichten derselben Person. Es sind **keine Usability-Tests**: keine Aufgaben, keine Beobachtung, kein SUS. Die gesehene Fassung ist
+nicht notiert.
+
+| Runde          | Was der Trainer sagte (sinngemäss)                                                                                            | Was danach geschah                                                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **22.11.2026** | Guter Eindruck nach dem Durchklicken weniger Seiten. Fragen zur Weiterentwicklung und zu Benachrichtigungen. (00:11–01:05)    | Ab 29.11. entstand die App im Code. Benachrichtigungen blieben ausserhalb des Umfangs. Seit Paket 16 kann der Trainer Erinnerungen vorbereiten, aber nicht versenden. |
+| **08.12.2026** | Bedienung wirkt **intuitiv**. Wunsch: beim Einstieg **zwei Positionen oder zwei Trainingsschwerpunkte** wählen. (00:01–00:29) | Der Wunsch ist **teilweise** abgedeckt (siehe unten). Ob die Bedienung im Alltag trägt, soll der [Trainertest](nachtest.md) zeigen.                                   |
+
+**Entwicklung zwischen den Runden:** Am Anfang ging es um die Idee und die nächsten Schritte, gut zwei Wochen später um ein konkretes Detail im
+Profil. Die zeitliche Abfolge ist belegt. Dass eine Änderung **wegen** dieser Nachrichten entstand, ist nicht belegt.
+
+### Mehrere Positionen und Schwerpunkte: Stand in der App
+
+| Möglichkeit                                      | Stand                           | Nachweis                                                                                                  |
+| ------------------------------------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Mehrere Trainingsorte im Profil                  | umgesetzt, **anderes Thema**    | [README 4.1.2](../../README.md#412-trainingspläne-nach-profil-und-position), schon vor dem 08.12.         |
+| Schwerpunkt «Gemischt»                           | umgesetzt, schon vor dem 08.12. | [`planung.js`](../../src/lib/planung.js) (`FOKUS_LABEL`)                                                  |
+| Schwerpunkt für ein freiwilliges Training wählen | umgesetzt am 21.12.             | [Seite Training](../../src/routes/training/+page.svelte), «Training zusammenstellen»                      |
+| Rolle in der Abwehr: Innen, Aussen, Flexibel     | umgesetzt am 22.12.             | [`ProfilFormular.svelte`](../../src/lib/components/ProfilFormular.svelte), nur für «Verteidigung»         |
+| **Zwei Positionen im Profil**                    | **zurückgestellt**              | Das Profil speichert genau eine Position ([`validation.js`](../../src/lib/validation.js), `pruefeProfil`) |
+| **Zwei Schwerpunkte im Profil**                  | **zurückgestellt**              | Das Profil speichert genau einen Schwerpunkt (gleiche Stelle)                                             |
+
+**Warum zurückgestellt (27.12.2026):** Vor der Abgabe kommen keine neuen Funktionen mehr dazu. Die Änderung ist grösser als ein zweites Feld: Die
+Auswahl der Übungen rechnet mit einer Position, der Planvorschlag mit einem Schwerpunkt. Beides müsste neu geregelt und getestet werden.
+
+**Vorschlag für später:** eine Hauptposition und freiwillig eine zweite Position. Die Hauptposition bestimmt den Plan, die zweite ergänzt passende
+Übungen. Bei zwei Schwerpunkten wechselt der Plan wochenweise ab. Zuerst mit dem Trainer klären, welche der beiden Varianten er meint.
+
+## Von der Quelle zum Nachweis
+
+| Quelle                           | Erkenntnis                                                    | Abgeleitete Anforderung                                      | Umsetzung                                                                                 | Nachweis                                                                                                     |
+| -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| B1, 13.11.                       | Es fehlen ein gemeinsames Ziel und ein früher Plan            | Teamziel und Wochenplan auf einen Blick                      | ✅ Wochenübersicht mit Teamziel, später Trainingspläne und Teamwoche                      | [US1, US13](../user-stories.md), [README 4.1.2](../../README.md#412-trainingspläne-nach-profil-und-position) |
+| B1, 13.11.                       | Ein Plan zum Abhaken würde helfen                             | Erledigtes sichtbar machen und korrigieren können            | ✅ Status, Wochenstand, «Rückgängig» (Workflow A)                                         | [README 2](../../README.md#2-lösungsidee), [`navigation.spec.js`](../../tests/e2e/navigation.spec.js)        |
+| B1, 13.11.                       | Einstieg erst später, wenig Training in der Pause             | Kein Druck, flexible Woche                                   | ✅ Auslassen ohne Tadel (Workflow B), verschieben, ersetzen                               | [README 4.1.1](../../README.md#411-motivation-und-eigene-aktivitäten)                                        |
+| B1, 13.11.                       | Regelmässige Hinweise und gegenseitige Motivation             | Hinweis des Trainers, freiwilliger Vergleich                 | ⚠️ Hinweis in der App und freiwillige Rangliste (gewählt nach dem Kano). Kein Versand     | [README 4.1.25](../../README.md#4125-ardor-xi--paket-25--freiwillige-rangliste-der-woche-26122026)           |
+| B2, 15.11.                       | Trainiert abends, gern allein, mit bekannten Übungen          | Einheiten allein durchführbar, am Handy, mit Ablauf und Ziel | ✅ Detailseite mit Dauer, Ort, Material, Ziel, drei Schritten                             | [US2](../user-stories.md), [README 3.3](../../README.md#33-decide)                                           |
+| B2, 15.11.                       | Beim Joggen kaum Tipps nötig                                  | Hilfen anbieten, nicht aufzwingen                            | ✅ Schritte und Bilder nur auf der Detailseite; eigene Aktivität zählt auch               | [README 4.1.1](../../README.md#411-motivation-und-eigene-aktivitäten)                                        |
+| B3, 15.11. **[Zusammenfassung]** | Wenig Zeit, will sehen, ob geübt wurde, Übungen nach Position | Vorlagen, Status je Spieler, Auswahl nach Position           | ✅ Trainer-Bereich, Planvorlagen. Pulsband bewusst nicht umgesetzt (Aufwand, Datenschutz) | [README 4.1.2](../../README.md#412-trainingspläne-nach-profil-und-position), [US12](../user-stories.md)      |
+| B3, 22.11.                       | Interesse, Fragen zu Benachrichtigungen                       | Spieler an Einheiten und Termine erinnern                    | ⏸ Zurückgestellt: braucht Konten, Einwilligung und einen Versanddienst                    | [README 7, Ausblick](../../README.md#7-anhang-optional)                                                      |
+| B3, 08.12.                       | Bedienung wirkt intuitiv                                      | Einfachen Aufbau beibehalten und prüfen                      | ⚠️ Beibehalten, mit dem Trainer noch nicht als Aufgabentest geprüft                       | [Nachtest](nachtest.md)                                                                                      |
+| B3, 08.12.                       | Zwei Positionen oder zwei Schwerpunkte wählen                 | Profil mit mehreren Angaben                                  | ⏸ Teilweise abgedeckt, Rest zurückgestellt                                                | [Stand in der App](#mehrere-positionen-und-schwerpunkte-stand-in-der-app)                                    |
+
+✅ umgesetzt · ⚠️ teilweise · ⏸ bewusst zurückgestellt. «Umgesetzt» heisst: Die Funktion passt zur Erkenntnis. Es beweist nicht, dass sie wirkt.
+
+## Potenzial über den FCWB hinaus (Hypothesen)
+
+- **Übertragbar:** Wochenplan, Status, Trainingspläne nach Position und die Rollen Spieler und Trainer sind nicht nur für ein Team gedacht. Auch
+  andere Amateurteams haben eine Winterpause ohne gemeinsames Training.
+- **Dafür nötig:** mehrere Teams und Vereine, persönliche Konten, eigene Teamnamen, Wappen und Saisondaten, Benachrichtigungen mit Einwilligung.
+- **Zweite Position:** in kleinen Kadern mit wechselnden Aufgaben vermutlich besonders nützlich.
+- **Nicht belegt:** Andere Vereine habe ich nicht befragt. Vor einer Erweiterung müssten mindestens zwei bis drei weitere Trainer befragt werden.
 
 ## Grenzen
 
-Drei Personen, die ich persönlich kenne, je eine kurze Befragung, keine gleichen Fragen. Freundliche Antworten sind möglich. Die Ergebnisse zeigen
-Richtungen, keine Häufigkeiten. Aussagen über künftige Nutzung sind Absichten, kein beobachtetes Verhalten.
+- Drei Personen, die ich persönlich kenne, mit unterschiedlichen Fragen. Freundliche Antworten sind möglich.
+- Die Ergebnisse zeigen Richtungen, keine Häufigkeiten. Sie belegen keinen allgemeinen Motivationsmangel und keine Wirkung von XP oder Ranglisten.
+- Aussagen über künftige Nutzung sind Absichten, kein beobachtetes Verhalten.
+- Ein undatierter Chat mit einer Empfehlung zu Testarten ist kein Beleg für einen Test und fliesst nicht ein.
 
-## Abgleich mit dem Original (von mir)
+## Abgleich durch mich
 
-- [ ] Zusammenfassungen stimmen mit Nachrichten und Sprachmemos überein
+- [x] Vier Sprachnachrichten den drei Personen zugeordnet (27.12.2026)
+- [ ] Sinngemässe Aussagen beim Anhören gegengeprüft
+- [ ] Originalnachweis der Trainerantwort vom 15.11.2026 gefunden, sonst bleibt der Vermerk **[Zusammenfassung]**
 - [ ] Fragen ergänzt, wie ich sie tatsächlich gestellt habe
-- [ ] Wörtliche Zitate nur mit Einverständnis der Person
-- [ ] Keine Namen, Chatverläufe oder Audiodateien im Repository
+- [x] Keine Namen, Chatverläufe oder Audiodateien im Repository

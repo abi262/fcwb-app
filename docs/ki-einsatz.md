@@ -823,8 +823,17 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Erlaubnis für das Wappen per Chat. Die Zustimmung zu E1 lasse ich offen.
 - **KI-Werkzeuge:** Claude Code mit Claude Opus 5.6, ChatGPT für die Formulierung des Auftrags. Keine neuen Bilder erzeugt.
 - **[KI] Übernommener Anteil:** zwei Darstellungskorrekturen im Trainerbereich mit Test, Lighthouse-Messung, [Bildvergleich](vergleich-mockup-app.md),
-  [Auswertung der Befragung](usability/befragung-uebung9.md) aus meiner Zusammenfassung, ergänzter Nachtest, Checklisten.
-- **Grenze der KI:** Originalnachrichten und Wappen-Chat hat sie nicht gesehen. Beides steht als meine Angabe in der Dokumentation. Die Ursache der
+  [Auswertung der Befragung](usability/befragung-uebung9.md), ergänzter Nachtest, Checklisten.
+- **[KI] Auswertung der Sprachnachrichten durch ChatGPT/Codex** (Modell nicht ausgewiesen): vier Originalaufnahmen und zwei PDF ausgewertet, mit
+  Zeitangaben und sinngemässen Zusammenfassungen aus dem Schweizerdeutschen. Das Ergebnis liegt ausserhalb des Repositorys.
+- **[PL] Zuordnung durch mich:** B1 (13.11.), B2 (15.11.) und B3, derselbe Trainer (22.11. und 08.12.). Vier Nachrichten, drei Personen.
+- **[KI] Einarbeitung durch Claude Code:** Bedarfserhebung und Prototyp-Rückmeldungen getrennt,
+  [Tabelle von der Quelle bis zum Nachweis](usability/befragung-uebung9.md#von-der-quelle-zum-nachweis), Umsetzungsstand im Code geprüft.
+- **Fehler und Korrektur:** Die Dokumentation enthielt Aussagen aus der Befragung als wörtliche Zitate, etwa zu Joggen und Stabilisation. Die
+  Auswertung der Originale belegte den Wortlaut nicht. Sie sind jetzt sinngemäss formuliert, und die Aussage «Spieler wissen nicht, was sie
+  trainieren sollen» ist auf «teilweise bestätigt» korrigiert.
+- **Grenze der KI:** Claude Code hat die Aufnahmen nicht angehört und stützt sich auf die Auswertung von Codex. Den Wappen-Chat hat sie nicht
+  gesehen. Die Trainerantwort vom 15.11. hat keinen Originalnachweis. Die Ursache der
   tiefen Performance-Werte konnte sie nur eingrenzen, nicht beweisen.
 - **Fehler der KI und Korrektur:** Frühere automatische Prüfungen bemerkten nicht, dass Wörter im Trainerbereich mitten im Wort brachen («Mannsch-aft»).
   Erst die Durchsicht der Bilder zeigte es. Neu prüft das ein Test.

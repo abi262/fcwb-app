@@ -18,7 +18,7 @@ Angabe) · drei bis fünf Spieler für den Nachtest organisiert.
 - [ ] Änderungen aus Paket 26 und 27 ansehen, Reflexion 6.3 gegenlesen und bestätigen
 - [ ] Push von Paket 27 auf PR #59 freigeben
 - [ ] [Nachtest](usability/nachtest.md) mit den organisierten Spielern und dem Trainer durchführen, Ergebnisse eintragen. Ersetzt die [Nachprüfung der Rangliste](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)
-- [ ] Befragung aus Übung 9 mit dem Originalmaterial [abgleichen](usability/befragung-uebung9.md#abgleich-mit-dem-original-von-mir)
+- [ ] Befragung aus Übung 9: Personen sind zugeordnet. Noch offen: Aussagen gegenhören und Original der Trainerantwort vom 15.11. suchen ([Liste](usability/befragung-uebung9.md#abgleich-durch-mich))
 - [ ] Offene Angaben ergänzen: Stürmer (Code, Datum), Rückmeldungen T3 bis T8, Werkzeug und Datum der Figurenbilder
 - [ ] Präsidenten nach dem Umfang der Wappen-Erlaubnis fragen ([Frage 56](offene-fragen.md), Text liegt bereit)
 - [ ] Namen der Personas klären ([Frage 78](offene-fragen.md)) und Nutzungsrechte der KI-Bilder ([Frage 70](offene-fragen.md))
