@@ -501,6 +501,8 @@ Runde 2, mit den Einschränkungen aus 10.4.
 
 ### 10.4 Durchführung Runde 2
 
+Ablauf pro Person zum Abhaken, mit den Stolpersteinen aus dem Prüflauf: [testablauf-runde2.md](testablauf-runde2.md).
+
 **Stand:** 18.12.2026, erst T1 getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle Personen kommt danach.
 
 **Stichprobe und Ablauf T1**
