@@ -167,11 +167,9 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	await expect(page.getByText('Sichtbarkeit gespeichert.')).toBeVisible();
 	await page.goto('/team?bereich=statistik');
 	await expect(page.getByRole('row', { name: /Testspieler 1/ })).toBeVisible();
-	// sample rankings are marked and never mix in real values
-	await expect(
-		page.getByText('Beispieldaten mit erfundenen Spielern.', { exact: false })
-	).toBeVisible();
-	await expect(page.getByText('Beispiel E')).toHaveCount(0);
+	// Paket 26 (question 77): the invented sample rankings are gone, only confirmed values remain
+	await expect(page.getByText('Beispieldaten mit erfundenen Spielern.')).toHaveCount(0);
+	await expect(page.getByText(/Beispiel [A-E]/)).toHaveCount(0);
 });
 
 test('Trainerseite ohne Trainer-Code ist gesperrt', async ({ page, baseURL, ohneTrainer }) => {

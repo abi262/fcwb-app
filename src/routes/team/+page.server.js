@@ -34,7 +34,6 @@ import { DEMO_TEAM_HINWEIS } from '#lib/server/demo.js';
 import { EINSATZ_ARTEN, eigenerStand, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 import { sichtbarkeitFuer } from '#lib/ardor.js';
-import { BEISPIEL_HINWEIS, KATEGORIEN, rangliste } from '#lib/ranglisten-beispiel.js';
 
 // Team (ARDOR XI, design draft Paket 12): sub-tabs Übersicht, Spieltag, Kader, Statistik, Trophäen.
 // Players only ever see the released team week and the published line-up, never a draft (4.1.9).
@@ -182,14 +181,6 @@ export async function load({ cookies, url, locals }) {
 			verborgen: Object.keys(stats.spieler).filter((id) => namen[id] && !statistikFrei.has(id))
 				.length,
 			arten: EREIGNIS_ARTEN
-		},
-		beispiel: {
-			hinweis: BEISPIEL_HINWEIS,
-			ranglisten: Object.entries(KATEGORIEN).map(([id, k]) => ({
-				id,
-				titel: k.titel,
-				liste: rangliste(id)
-			}))
 		},
 		teamOvr: OVR_VORSCHLAG ? teamOvr(alleSpieler.map((s) => ovrSimulation(s, []).wert)) : null,
 		abstimmung: {

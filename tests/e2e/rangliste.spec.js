@@ -261,3 +261,13 @@ test('ohne JavaScript bedienbar', async ({ browser, baseURL }) => {
 	await expect(page.getByRole('heading', { name: 'Du machst mit' })).toBeVisible();
 	await context.close();
 });
+
+// Paket 26 (question 77): the invented rankings are gone, the real voluntary one stays reachable
+test('Reiter Statistik zeigt keine erfundenen Ranglisten', async ({ page }) => {
+	await page.goto('/team?bereich=statistik');
+	await expect(page.getByRole('heading', { name: 'Spielstatistik' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Weitere Ranglisten' })).toHaveCount(0);
+	await expect(page.getByText(/Beispiel [A-E]/)).toHaveCount(0);
+	await page.getByRole('main').getByRole('link', { name: 'Rangliste der Woche' }).click();
+	await expect(page).toHaveURL(/\/team\/rangliste/);
+});

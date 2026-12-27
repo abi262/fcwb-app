@@ -465,28 +465,10 @@
 			<p class="leise ohne-abstand klein-text">
 				Vorbereitet: Später kann die Auswertung automatisch aus den Spielberichten entstehen.
 			</p>
-		</section>
-
-		<section class="karte beispiel" aria-labelledby="bsp-titel">
-			<p class="label-klein">Beispieldaten · Studienversion</p>
-			<h2 id="bsp-titel" class="klein">Weitere Ranglisten</h2>
-			<p class="ohne-abstand">{data.beispiel.hinweis}</p>
 			<p class="leise ohne-abstand klein-text">
-				Die echte <a href="/team/rangliste">Rangliste der Woche</a> zählt nur Einheiten aus dem Wochenplan.
-				Sie ist freiwillig und von der Spielstatistik getrennt.
+				Davon getrennt: die freiwillige <a href="/team/rangliste">Rangliste der Woche</a>. Sie zählt
+				nur Einheiten aus dem Wochenplan.
 			</p>
-			{#each data.beispiel.ranglisten as r (r.id)}
-				<h3>{r.titel}</h3>
-				<ol class="rangliste">
-					{#each r.liste as s (s.id)}
-						<li>
-							<span class="platz">{s.platz ?? '='}</span>
-							<span>{s.name}</span>
-							<span class="leise">{s.text}</span>
-						</li>
-					{/each}
-				</ol>
-			{/each}
 		</section>
 	{:else}
 		<section class="karte" aria-labelledby="ovr-titel">
@@ -737,8 +719,7 @@
 		border-color: var(--kante);
 	}
 	.liste,
-	.aufstellung,
-	.rangliste {
+	.aufstellung {
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -746,8 +727,7 @@
 		flex-direction: column;
 		gap: 0.3rem;
 	}
-	.aufstellung li,
-	.rangliste li {
+	.aufstellung li {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -760,8 +740,7 @@
 		border-color: var(--eis);
 		background: var(--blau-hell);
 	}
-	.kurz,
-	.platz {
+	.kurz {
 		min-width: 2.2rem;
 		font-weight: 800;
 		color: var(--eis);
@@ -769,9 +748,6 @@
 	.aufgabe {
 		flex-basis: 100%;
 		font-size: 0.85rem;
-	}
-	.beispiel {
-		border-style: dashed;
 	}
 	.tabelle-rahmen {
 		overflow-x: auto;
