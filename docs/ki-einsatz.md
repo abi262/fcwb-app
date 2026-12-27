@@ -803,10 +803,15 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   ChatGPT für die Sprache meiner persönlichen Antworten.
 - **[KI] Übernommener Anteil:** Beispielranglisten entfernt, Test ergänzt, README und Nachweise nachgeführt, Drehbuch mit der App abgeglichen,
   Vorschlag für die Veröffentlichung.
+- **Nachtrag vom 27.12.2026, auf meinen Auftrag «verbessere alles, was du jetzt schon kannst»:** Kurzfassung im README, kurzes Willkommen beim
+  Beispielprofil (Befund F-B1), zeitabhängiger Bewegungstest wartet nun auf den Start der Animationen, 169 Screenshots als WebP statt PNG
+  (81 auf 22 MB, gleiche Bildgrösse), Plan und Druckvorlage für den [Nachtest](usability/nachtest.md). Die Skripte für neue Screenshots
+  schreiben weiterhin PNG.
 - **Fehler der KI und Korrektur:** Beim Entfernen der Ranglisten löschte ein automatisches Ersetzen auch gemeinsame CSS-Regeln anderer
   Listen. Im Diff bemerkt und wiederhergestellt. Im Drehbuch stand, eine andere Aktivität zähle nicht in der Rangliste. Das stimmt nur für
   selbst erstellte Trainings; ersetzt sie eine geplante Einheit, zählt sie. Einen Fehlalarm der Bildprüfung behob die KI zuerst mit einer
   Ausnahme in der Regel. Die Kontrolle in Phase 3 zeigte, dass Bilder in Variablen damit unerkannt blieben. Die strenge Regel gilt wieder.
+  Ein Gesamtlauf der E2E-Tests lief teilweise gegen vergessene alte Testserver. Er wurde verworfen und wiederholt.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 26](testbericht-ardor-xi-26.md). Voller E2E-Lauf: 460 bestanden, 17 übersprungen, 1 fehlgeschlagen
   (zeitabhängiger Test, danach mehrfach bestanden). Drehbuch in der lokalen App durchgespielt.
 - **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 26 ansehen]_

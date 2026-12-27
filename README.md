@@ -9,11 +9,34 @@
 >   [Abgabe-Checkliste](docs/abgabe-checkliste.md#veröffentlichung-der-abgabeversion). 🔲 _[nach der Veröffentlichung anpassen]_
 > - Datierte Angaben weiter unten («Stand …») beschreiben den damaligen Zustand. Evaluationen gelten für die jeweils genannte Version.
 >
-> **Schnellzugang für die Bewertung:** [Workflows A–C](#2-lösungsidee) · [aktuelle Screenshots](#341-entwurf-design) ·
+> **Schnellzugang für die Bewertung:** [Das Wichtigste in 2 Minuten](#das-wichtigste-in-2-minuten) · [Workflows A–C](#2-lösungsidee) · [aktuelle Screenshots](#341-entwurf-design) ·
 > [Evaluation](#35-validate) · [Erweiterungen](#4-erweiterungen-optional) · [KI-Deklaration](#6-ki-deklaration) ·
 > [Nachweismatrix](docs/nachweismatrix.md)
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
+
+## Das Wichtigste in 2 Minuten
+
+**Problem:** In der Winterpause trainieren viele Spieler der 2. Mannschaft des FCWB ohne Plan. Es fehlen Struktur, Überblick und ein gemeinsames Ziel.
+
+**Lösung:** Die Web-App ARDOR XI zeigt jedem Spieler auf dem Handy, was heute ansteht. Der Trainer plant die Einheiten und bereitet den Spieltag vor.
+
+**Drei Workflows:** Einheit erledigen und korrigieren (A) · Einheit ohne Tadel auslassen (B) · Einheit planen, ändern und löschen als Trainer (C). [Details](#2-lösungsidee)
+
+**So wurde aus Rückmeldungen die App:**
+
+| Beobachtet                                                       | Geändert                                                                                                                    | Danach                                                                      |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Trainer-Bereich schwer zu finden (Runde 1)                       | Link im Kopf ([4.1.4](#414-korrekturen-nach-runde-1))                                                                       | T1 tippte zuerst auf den neuen Link (n = 1)                                 |
+| Eintrag für ein Turnier nicht gefunden (Runde 2)                 | sichtbarer Knopf «Andere Aktivität» ([4.1.13](#4113-anpfiff-fertigstellung-paket-08-20122026))                              | 3 von 3 beobachteten Personen lösten die Aufgabe, eine mit Hinweis          |
+| Rangliste als einziges klares Begeisterungsmerkmal (Kano, n = 5) | freiwillige Rangliste der Woche ([4.1.25](#4125-ardor-xi--paket-25--freiwillige-rangliste-der-woche-26122026))              | mit Menschen noch nicht geprüft                                             |
+| Zweck und Einstieg unklar (Folgetest, F1 und F5)                 | kurzes Willkommen beim Beispielprofil ([4.1.20](#4120-ardor-xi--paket-21--eigene-demo-einführung-und-feinschliff-22122026)) | [Nachtest](docs/usability/nachtest.md) vorbereitet, noch nicht durchgeführt |
+
+**Zahlen:** SUS im Folgetest Ø 78 (n = 5, nur eine Tendenz) · 478 Unit-Tests · E2E-Tests auf iPhone- und Desktop-Browser mit automatischer Prüfung der Barrierefreiheit.
+
+**Grenzen:** kleine Stichproben, Prototyp ohne Passwörter, darum nur Beispieldaten. Die neuesten Teile und der Trainer-Bereich sind noch nicht mit Menschen getestet.
+
+**Eigenleistung und KI:** Was ich entschieden habe und was die KI übernommen hat, steht in [Kapitel 6](#6-ki-deklaration).
 
 ## Projektübersicht & Zugänge
 
@@ -36,7 +59,7 @@
 
 ## Inhaltsverzeichnis
 
-[Projektübersicht & Zugänge](#projektübersicht--zugänge)
+[Das Wichtigste in 2 Minuten](#das-wichtigste-in-2-minuten) · [Projektübersicht & Zugänge](#projektübersicht--zugänge)
 
 1. [Ausgangslage](#1-ausgangslage)
 2. [Lösungsidee](#2-lösungsidee)
@@ -295,7 +318,7 @@
   - Kein persönliches Login für Spieler: Fokus auf die Workflows. Der Trainer-Bereich verlangt seit 4.1.15 einen Code. Seit 4.1.2 gibt es mehrere Beispielspieler mit Auswahl ohne Passwort (Cookie `fcwb_spieler`).
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
-  - **Unit-Tests mit Vitest:** anfangs 25, heute 477 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` Siehe Kap. 4.2.1.
+  - **Unit-Tests mit Vitest:** anfangs 25, heute 478 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` Siehe Kap. 4.2.1.
   - Vereinfachung: Die Status werden nicht automatisch wöchentlich zurückgesetzt; für die Evaluation setzt `npm run seed` die Daten zurück.
   - Ladezustand ohne fetch: Beim Seitenwechsel erscheint oben ein gelber Ladebalken; beim Speichern wird der Button gesperrt und zeigt «Wird gespeichert …» (verhindert doppeltes Absenden bei schlechtem Empfang).
 
@@ -320,7 +343,7 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                                                                                              |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                                                                                                           |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                                                                                                  |
-| `npm run test`        | 477 Unit-Tests (Vitest, Stand 27.12.2026) für die Logik in `src/lib` und die Skripte                                                                                                                                                          |
+| `npm run test`        | 478 Unit-Tests (Vitest, Stand 27.12.2026) für die Logik in `src/lib` und die Skripte                                                                                                                                                          |
 | `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                                                                                               |
 | `npm run test:e2e`    | 478 End-to-End-Läufe (Playwright, Stand 27.12.2026) auf **iPhone 13** (WebKit) und Desktop-Chrome gegen den Produktions-Build, davon 17 übersprungen (vor allem Screenshot-Skripte); einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                                                                                                 |
@@ -422,17 +445,17 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
 
   - _Runde 2 und Folgetest, Befund und Stand am 26.12.2026_ (Schwere F-B1 bis F-B4: mein Entscheid, [Abschnitt 12.5](docs/usability-test.md#125-offene-antworten-und-befunde)):
 
-    | Befund                                                                                  | Änderung                                                                                                                                   | Stand                                                                                                                                           |
-    | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                                                               | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft.          |
-    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                                                           | Automatisiert geprüft, nicht mit Menschen                                                                                                       |
-    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Kurze Einführung beim ersten Start ist als Massnahme gewählt. Für eine eigene Demo gibt es sie seit 4.1.20, beim Beispielprofil fehlt sie. | teilweise                                                                                                                                       |
-    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                                                              | offen gelassen                                                                                                                                  |
-    | Gewählte Erweiterung nach Kano: Rangliste                                               | Freiwillige Rangliste der Woche, zählt geschaffte Einheiten aus dem Wochenplan (4.1.25)                                                    | Umgesetzt und automatisiert geprüft, **mit Menschen nicht geprüft** ([Plan](docs/usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)) |
+    | Befund                                                                                  | Änderung                                                                                                 | Stand                                                                                                                                           |
+    | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                             | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft.          |
+    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                         | Automatisiert geprüft, nicht mit Menschen                                                                                                       |
+    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Einführung in der eigenen Demo (4.1.20). Seit 27.12.2026 auch ein kurzes Willkommen beim Beispielprofil. | Automatisiert geprüft, [Nachtest](docs/usability/nachtest.md) mit Menschen offen                                                                |
+    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                            | offen gelassen                                                                                                                                  |
+    | Gewählte Erweiterung nach Kano: Rangliste                                               | Freiwillige Rangliste der Woche, zählt geschaffte Einheiten aus dem Wochenplan (4.1.25)                  | Umgesetzt und automatisiert geprüft, **mit Menschen nicht geprüft** ([Plan](docs/usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)) |
 
   - _Beispiel einer vollständigen Kette:_ **Befund** T2 findet den Eintrag für ein Turnier nicht (S8, Runde 2), E1 nennt denselben Link schwer auffindbar. **Massnahme** Knopf «Andere Aktivität» auf der ersten Ansicht (Kap. 4.1.13). **Evidenz** [`naechste-aufgabe.spec.js`](tests/e2e/naechste-aufgabe.spec.js). **Nachtest** Folgetest K2 auf `c41e89c`: 3 von 3 beobachteten Personen lösen die Aufgabe, eine mit Hinweis. Es waren andere Personen als in Runde 2, darum ist es kein direkter Vorher-Nachher-Vergleich.
   - _Einfluss positiver Rückmeldungen:_ Lob für Level, Gamification und den Anime-Stil hat meine weitere Gestaltung beeinflusst. Es zeigt Gefallen, nicht eine Wirkung auf das Training.
-  - _Nicht mit Menschen getestet:_ Redesign (4.1.24), Paket 24, Rangliste (4.1.25) und alle Trainer-Aufgaben ab 4.1.15.
+  - _Nicht mit Menschen getestet:_ Redesign (4.1.23), Paket 24 (4.1.24), Rangliste (4.1.25), Willkommen beim Beispielprofil und alle Trainer-Aufgaben ab 4.1.15.
 
   - _Übersicht aller Befunde bis Paket 19 (Stand 21.12.2026):_ Quelle in Klammern. «Automatisiert» heisst: ein Test
     prüft, dass die Änderung vorhanden ist und funktioniert, nicht, dass Menschen sie verstehen.
@@ -1145,6 +1168,10 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Nein. Grundlage sind Eigenbeobachtungen der Projektleitung beim Durchklicken und eine
   technische Erkenntnis, keine Ergebnisse mit externen Testpersonen. Im Folgetest vom 23./24.12.2026 starteten F1–F5 mit dieser
   Version. Zwei Personen war anfangs trotzdem unklar, wofür die App ist und wo man beginnt (F-B1, Kap. 3.5).
+  Als Folge zeigt «Heute» seit dem 27.12.2026 beim Beispielprofil ein kurzes Willkommen mit dem ersten Schritt und einem Link zu «Wo finde ich was?».
+  Nach «Verstanden» erscheint es nicht mehr (`willkommenOffen` in [`einfuehrung.js`](src/lib/einfuehrung.js), Test in [`demo.spec.js`](tests/e2e/demo.spec.js)).
+
+  ![Heute beim Beispielprofil: kurzes Willkommen mit «Verstanden», darunter die nächste Einheit](docs/screenshots/ardor-xi-26/03-willkommen.webp)
 
 #### 4.1.21 ARDOR XI · Paket 22 · Startseite, kürzerer Typentest und Übung in Bildern (22.12.2026)
 
@@ -1286,7 +1313,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 477 automatische Tests (Stand 27.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 478 automatische Tests (Stand 27.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,

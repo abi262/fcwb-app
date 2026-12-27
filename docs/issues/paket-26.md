@@ -28,6 +28,18 @@ Mit meiner Freigabe angelegt als [#60](https://github.com/abi262/fcwb-app/issues
 - [ ] Spielstatistik aus bestätigten Berichten und Rangliste der Woche bleiben
 - [ ] Ein E2E-Test prüft das in beiden Browsern
 
+## Issue 3 (Entwurf, noch nicht angelegt)
+
+**Titel:** Kurzes Willkommen beim Beispielprofil (Befund F-B1)
+
+**Beschreibung:** F1 und F5 war im Folgetest unklar, wofür die App ist und wo man beginnt. Beim Beispielprofil fehlte die gewählte Massnahme.
+
+**Abnahme:**
+
+- [ ] «Heute» erklärt beim Beispielprofil in zwei Sätzen Zweck und ersten Schritt
+- [ ] Nach «Verstanden» erscheint die Karte nicht mehr
+- [ ] Der Nachtest zeigt, ob neue Personen den Einstieg finden
+
 ## Vorgeschlagene Commits
 
 1. `fix: remove invented example rankings` (Issue 2)

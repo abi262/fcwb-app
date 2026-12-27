@@ -741,7 +741,7 @@ Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
 | F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | gering  | keine geplant                                                            | #     |
 | F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
 
-Schwere und Massnahmen: mein Entscheid vom 24.12.2026.
+Schwere und Massnahmen: mein Entscheid vom 24.12.2026. F-B1 ist seit dem 27.12.2026 auch für Beispielprofile umgesetzt; geprüft wird es im [Nachtest](usability/nachtest.md).
 
 ### 12.6 Informelle Rückmeldung eines weiteren Spielers
 
@@ -758,6 +758,8 @@ Kein Test: keine Aufgaben, keine Beobachtung nach Protokoll, kein SUS und kein K
 
 ## 13. Nachprüfung der Rangliste (Plan, 26.12.2026)
 
+> **Zusammengefasst im [Nachtest](usability/nachtest.md)** (27.12.2026); dort gilt der kürzere Ablauf.
+>
 > **Noch nicht durchgeführt.** Grund: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
 > ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Vorschlag der KI, von mir zu bestätigen 🔲.
 

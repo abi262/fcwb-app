@@ -55,3 +55,14 @@ einen Spielbericht speichern; das prüfen die E2E-Tests. Korrigiert: Aufgebot al
 
 Live ist `d04f4d3` vom 20.12.2026. Vorschau #59 zeigt `e073cc1`. In Production ist nur `DB_URI` gesetzt, die Trainer-Codes gibt es nur für Vorschauen.
 Keine Werte angezeigt, nichts geändert.
+
+## 6. Nachtrag: Willkommen, stabiler Test, kleinere Bilder
+
+Stand `c4ff193` und `da12fb7`, lokal, 27.12.2026.
+
+- Lint und Check ohne Fehler, 478 Unit-Tests bestanden.
+- **Voller E2E-Lauf:** 480 Läufe, **463 bestanden, 17 übersprungen, 0 fehlgeschlagen**, 694 s, ohne automatische Wiederholung. Damit gibt es den
+  durchgehend grünen Lauf, der in Abschnitt 1 noch fehlte.
+- Ein früherer Lauf (462 bestanden, 1 fehlgeschlagen) zählt nicht: Zwei seiner drei Teile liefen gegen vergessene Testserver mit dem alten Stand.
+- `paket22.spec.js` wartet nun, bis die Animationen gestartet sind. Die geprüften Grenzen (mehr als 5 Animationen, höchstens 5 Sekunden) sind gleich.
+- Auf 360 × 640 px liegt der Knopf «Einheit ansehen» unter dem Willkommen und erst nach kurzem Scrollen im Bild, auf 390 × 844 px sofort.
