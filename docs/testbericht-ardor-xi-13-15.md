@@ -108,8 +108,8 @@
 Nur Beispieldaten und gezeichnete Figuren, lokale Bilder blockiert, reduzierte Bewegung
 (`scripts/screenshots-ardor-xi-13-15.js`):
 
-- Vorher: [Profil 360](screenshots/ardor-xi/nachher/profil-360.png), [Heute 360](screenshots/ardor-xi/nachher/heute-360.png)
-  (Stand `1ebb6ba`), [Kabine](screenshots/paket-08-5/nachher-kabine.png) (Stand Paket 08.5, Kabine bis `1ebb6ba` gleich aufgebaut).
+- Vorher: [Profil 360](screenshots/ardor-xi/nachher/profil-360.webp), [Heute 360](screenshots/ardor-xi/nachher/heute-360.webp)
+  (Stand `1ebb6ba`), [Kabine](screenshots/paket-08-5/nachher-kabine.webp) (Stand Paket 08.5, Kabine bis `1ebb6ba` gleich aufgebaut).
 - Nachher: [`screenshots/ardor-xi-13-15/nachher/`](screenshots/ardor-xi-13-15/nachher/) (Heute, Profil in drei
   Ansichten, Entwicklung, Ziele, Sichtbarkeit, Bild, Erwachen, Kabine mit Aura und Sammlung, Trikot-Show, Kader;
   je 360 und 1280 px).

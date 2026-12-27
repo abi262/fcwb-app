@@ -84,8 +84,8 @@
 > **Überblick:** Die Entwicklung vom Trainingstagebuch über die Wochenübersicht bis zu «Heute» in ARDOR XI, inklusive
 > der Inspiration durch die App «Life Reset» und den angepassten Regeln für Teamwochen und Erholung, steht mit
 > Kennzeichnung der Quelle im [Entwicklungsprozess](docs/entwicklungsprozess.md#1-die-stationen). Vergleich:
-> [ursprüngliche Wochenübersicht](docs/screenshots/1-wochenuebersicht.png) ·
-> [«Heute» bei 360 × 640](docs/screenshots/ardor-xi-18/01-heute-360x640.png).
+> [ursprüngliche Wochenübersicht](docs/screenshots/1-wochenuebersicht.webp) ·
+> [«Heute» bei 360 × 640](docs/screenshots/ardor-xi-18/01-heute-360x640.webp).
 
 ### 3.1 Understand & Define
 
@@ -206,15 +206,15 @@
 
 - **Erste Fassung (Mindestumfang, Anfang Dezember, Version der Runden 1 und 2):** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
 
-  | Wochenübersicht                                                                                                                                          | Detail (offen)                                                                                                            | Meldung mit «Rückgängig»                                                                                                                   |
-  | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-  | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Wochenübersicht mit Fokus, Wochenstand 1 von 3 und gelb markierter Einheit «Heute»"> | <img src="docs/screenshots/2-detail-offen.png" width="220" alt="Detailseite einer offenen Einheit mit Aktionen unten">    | <img src="docs/screenshots/3-meldung-rueckgaengig.png" width="220" alt="Wochenübersicht nach «erledigt»: 2 von 3, Meldung mit Rückgängig"> |
-  | Gelb = nächste offene Einheit; «Heute» nur am geplanten Tag, sonst «Nächste · Freitag».                                                                  | Ziel, 3 Schritte, Hinweis; Aktionen bleiben am unteren Rand sichtbar.                                                     | Wochenstand steigt, die nächste Einheit rückt nach, Fehler lassen sich sofort korrigieren.                                                 |
-  | **Detail (ausgelassen)**                                                                                                                                 | **Trainer-Bereich**                                                                                                       | **Formular mit Fehlern**                                                                                                                   |
-  | <img src="docs/screenshots/4-detail-ausgelassen.png" width="220" alt="Ausgelassene Einheit, neutral grau, mit «Wieder als offen markieren»">             | <img src="docs/screenshots/5-trainer-bereich.png" width="220" alt="Liste aller Einheiten mit Status und Bearbeiten-Link"> | <img src="docs/screenshots/6-formular-fehler.png" width="220" alt="Leeres Formular mit Fehlermeldungen an den Feldern">                    |
-  | Neutral grau, kein Lob – «ausgelassen» zählt nicht als erledigt.                                                                                         | Status aller Einheiten, Erfassen und Bearbeiten.                                                                          | Serverseitige Prüfung, Meldung pro Feld, Fokus springt aufs erste Fehlerfeld.                                                              |
+  | Wochenübersicht                                                                                                                                           | Detail (offen)                                                                                                             | Meldung mit «Rückgängig»                                                                                                                    |
+  | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/1-wochenuebersicht.webp" width="220" alt="Wochenübersicht mit Fokus, Wochenstand 1 von 3 und gelb markierter Einheit «Heute»"> | <img src="docs/screenshots/2-detail-offen.webp" width="220" alt="Detailseite einer offenen Einheit mit Aktionen unten">    | <img src="docs/screenshots/3-meldung-rueckgaengig.webp" width="220" alt="Wochenübersicht nach «erledigt»: 2 von 3, Meldung mit Rückgängig"> |
+  | Gelb = nächste offene Einheit; «Heute» nur am geplanten Tag, sonst «Nächste · Freitag».                                                                   | Ziel, 3 Schritte, Hinweis; Aktionen bleiben am unteren Rand sichtbar.                                                      | Wochenstand steigt, die nächste Einheit rückt nach, Fehler lassen sich sofort korrigieren.                                                  |
+  | **Detail (ausgelassen)**                                                                                                                                  | **Trainer-Bereich**                                                                                                        | **Formular mit Fehlern**                                                                                                                    |
+  | <img src="docs/screenshots/4-detail-ausgelassen.webp" width="220" alt="Ausgelassene Einheit, neutral grau, mit «Wieder als offen markieren»">             | <img src="docs/screenshots/5-trainer-bereich.webp" width="220" alt="Liste aller Einheiten mit Status und Bearbeiten-Link"> | <img src="docs/screenshots/6-formular-fehler.webp" width="220" alt="Leeres Formular mit Fehlermeldungen an den Feldern">                    |
+  | Neutral grau, kein Lob – «ausgelassen» zählt nicht als erledigt.                                                                                          | Status aller Einheiten, Erfassen und Bearbeiten.                                                                           | Serverseitige Prüfung, Meldung pro Feld, Fokus springt aufs erste Fehlerfeld.                                                               |
 
-  Fehlerseite (404/503): [docs/screenshots/7-fehlerseite.png](docs/screenshots/7-fehlerseite.png).
+  Fehlerseite (404/503): [docs/screenshots/7-fehlerseite.webp](docs/screenshots/7-fehlerseite.webp).
 
 - **Designentscheidungen:**
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
@@ -437,16 +437,16 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
   - _Übersicht aller Befunde bis Paket 19 (Stand 21.12.2026):_ Quelle in Klammern. «Automatisiert» heisst: ein Test
     prüft, dass die Änderung vorhanden ist und funktioniert, nicht, dass Menschen sie verstehen.
 
-    | Befund (Quelle)                                                                                                                                                               | Änderung                                                                                         | Beleg                                                                                                 | Stand der Nachprüfung                                                                    |
-    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-    | R1-1 Trainer-Bereich schwer zu finden (P1, Runde 1)                                                                                                                           | Link im Kopf (4.1.4), später Navigation unten (4.1.12) und Trainer-Code (4.1.15)                 | [#26](https://github.com/abi262/fcwb-app/issues/26), [design.spec.js](tests/e2e/design.spec.js)       | T1 fand den Link im Kopf (n = 1). Die heutige Navigation ist mit Menschen nicht geprüft. |
-    | R1-2 Orientierung beim Einrichten (P1, Runde 1)                                                                                                                               | Einleitung und «Frage 1 von 4» (4.1.4)                                                           | [#27](https://github.com/abi262/fcwb-app/issues/27)                                                   | Bei T1 nur teilweise beurteilbar, weil die Testdaten nicht zurückgesetzt waren.          |
-    | R1-3 Formulierung zu lang (P2, Runde 1)                                                                                                                                       | «Andere Aktivität», überall gleich (4.1.4)                                                       | [#28](https://github.com/abi262/fcwb-app/issues/28)                                                   | T1: Erwartung hinter «Andere Aktivität» stimmte (n = 1).                                 |
-    | Einstieg für eigene Aktivität übersehen (T2, Runde 2, ohne Protokoll)                                                                                                         | Knopf «Andere Aktivität» auf der ersten Ansicht (4.1.13)                                         | [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js)                                        | Automatisiert. Mit Menschen nicht erneut geprüft.                                        |
-    | B1 Navigation verdeckt Aktionen bei 360 × 640 (Codex, technisch)                                                                                                              | Layout der Startkarte (4.1.14)                                                                   | [startansicht.spec.js](tests/e2e/startansicht.spec.js)                                                | Automatisiert in 6 Grössen.                                                              |
-    | B2 Serie verlangt zwei Einheiten (Codex, technisch)                                                                                                                           | Serienregel als Vorschlag (4.1.14)                                                               | [serienregel.test.js](src/lib/serienregel.test.js)                                                    | Automatisiert. Bestätigung durch den Trainer offen.                                      |
-    | Profilbogen verlängert die Profilseite deutlich (Sichtung der Screens von Paket 18; Lösung als KI-Vorschlag, im Plan von mir freigegeben, keine bestätigte Nutzeranforderung) | Fragebogen eingeklappt hinter «Trainingsprofil bearbeiten»; offen bei Fehlern und per Direktlink | [profil.spec.js](tests/e2e/profil.spec.js), [Screenshot](docs/screenshots/ardor-xi-19/06-profil.png)  | Automatisiert inkl. Tastatur und axe. Mit Menschen nicht geprüft.                        |
-    | Hauptaktion im Trainer-Dashboard nicht beim nächsten Termin (KI-Durchsicht gegen den Prototyp `Trainer.html` von Paket 16; keine bestätigte Nutzeranforderung)                | Knopf «Aufgebot festlegen» bzw. «Rückmeldungen verwalten» direkt auf der Terminkarte             | [Screenshot](docs/screenshots/ardor-xi-19/08-trainer.png), [design.spec.js](tests/e2e/design.spec.js) | Automatisiert (axe, 360 px). Trainertest nicht durchgeführt.                             |
+    | Befund (Quelle)                                                                                                                                                               | Änderung                                                                                         | Beleg                                                                                                  | Stand der Nachprüfung                                                                    |
+    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+    | R1-1 Trainer-Bereich schwer zu finden (P1, Runde 1)                                                                                                                           | Link im Kopf (4.1.4), später Navigation unten (4.1.12) und Trainer-Code (4.1.15)                 | [#26](https://github.com/abi262/fcwb-app/issues/26), [design.spec.js](tests/e2e/design.spec.js)        | T1 fand den Link im Kopf (n = 1). Die heutige Navigation ist mit Menschen nicht geprüft. |
+    | R1-2 Orientierung beim Einrichten (P1, Runde 1)                                                                                                                               | Einleitung und «Frage 1 von 4» (4.1.4)                                                           | [#27](https://github.com/abi262/fcwb-app/issues/27)                                                    | Bei T1 nur teilweise beurteilbar, weil die Testdaten nicht zurückgesetzt waren.          |
+    | R1-3 Formulierung zu lang (P2, Runde 1)                                                                                                                                       | «Andere Aktivität», überall gleich (4.1.4)                                                       | [#28](https://github.com/abi262/fcwb-app/issues/28)                                                    | T1: Erwartung hinter «Andere Aktivität» stimmte (n = 1).                                 |
+    | Einstieg für eigene Aktivität übersehen (T2, Runde 2, ohne Protokoll)                                                                                                         | Knopf «Andere Aktivität» auf der ersten Ansicht (4.1.13)                                         | [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js)                                         | Automatisiert. Mit Menschen nicht erneut geprüft.                                        |
+    | B1 Navigation verdeckt Aktionen bei 360 × 640 (Codex, technisch)                                                                                                              | Layout der Startkarte (4.1.14)                                                                   | [startansicht.spec.js](tests/e2e/startansicht.spec.js)                                                 | Automatisiert in 6 Grössen.                                                              |
+    | B2 Serie verlangt zwei Einheiten (Codex, technisch)                                                                                                                           | Serienregel als Vorschlag (4.1.14)                                                               | [serienregel.test.js](src/lib/serienregel.test.js)                                                     | Automatisiert. Bestätigung durch den Trainer offen.                                      |
+    | Profilbogen verlängert die Profilseite deutlich (Sichtung der Screens von Paket 18; Lösung als KI-Vorschlag, im Plan von mir freigegeben, keine bestätigte Nutzeranforderung) | Fragebogen eingeklappt hinter «Trainingsprofil bearbeiten»; offen bei Fehlern und per Direktlink | [profil.spec.js](tests/e2e/profil.spec.js), [Screenshot](docs/screenshots/ardor-xi-19/06-profil.webp)  | Automatisiert inkl. Tastatur und axe. Mit Menschen nicht geprüft.                        |
+    | Hauptaktion im Trainer-Dashboard nicht beim nächsten Termin (KI-Durchsicht gegen den Prototyp `Trainer.html` von Paket 16; keine bestätigte Nutzeranforderung)                | Knopf «Aufgebot festlegen» bzw. «Rückmeldungen verwalten» direkt auf der Terminkarte             | [Screenshot](docs/screenshots/ardor-xi-19/08-trainer.webp), [design.spec.js](tests/e2e/design.spec.js) | Automatisiert (axe, 360 px). Trainertest nicht durchgeführt.                             |
 
 #### Technische Vorprüfung der Anpfiff-Vorschau (Codex, 20.12.2026)
 
@@ -523,11 +523,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Tests: 55 Unit-Tests (davon 21 in [`belohnung.test.js`](src/lib/belohnung.test.js)) und 12 neue E2E-Tests in [`belohnung.spec.js`](tests/e2e/belohnung.spec.js), [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`feedback.spec.js`](tests/e2e/feedback.spec.js), inklusive axe-Prüfung der neuen Seiten.
   - Screenshots (iPhone, automatisch erzeugt):
 
-  | Levelaufstieg                                                                                                                         | Mein Fortschritt                                                                                                               | Eigene Aktivität                                                                                                                  |
-  | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-  | <img src="docs/screenshots/8-levelaufstieg.png" width="220" alt="Wochenübersicht nach dem Erledigen: Meldung mit +15 XP und Level 3"> | <img src="docs/screenshots/9-fortschritt.png" width="220" alt="Fortschrittsseite mit Level, Serie, Pause-Woche und Abzeichen"> | <img src="docs/screenshots/10-eigene-aktivitaet.png" width="220" alt="Formular für eine eigene Aktivität mit Gym und 60 Minuten"> |
-  | **Feedback zur Übung**                                                                                                                | **Trainer-Bereich**                                                                                                            |                                                                                                                                   |
-  | <img src="docs/screenshots/11-feedback.png" width="220" alt="Erledigte Einheit mit gesendetem Feedback «Zu schwer»">                  | <img src="docs/screenshots/12-trainer-rueckmeldungen.png" width="220" alt="Trainer-Liste mit Ersatz-Aktivität und Feedback">   |                                                                                                                                   |
+  | Levelaufstieg                                                                                                                          | Mein Fortschritt                                                                                                                | Eigene Aktivität                                                                                                                   |
+  | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/8-levelaufstieg.webp" width="220" alt="Wochenübersicht nach dem Erledigen: Meldung mit +15 XP und Level 3"> | <img src="docs/screenshots/9-fortschritt.webp" width="220" alt="Fortschrittsseite mit Level, Serie, Pause-Woche und Abzeichen"> | <img src="docs/screenshots/10-eigene-aktivitaet.webp" width="220" alt="Formular für eine eigene Aktivität mit Gym und 60 Minuten"> |
+  | **Feedback zur Übung**                                                                                                                 | **Trainer-Bereich**                                                                                                             |                                                                                                                                    |
+  | <img src="docs/screenshots/11-feedback.webp" width="220" alt="Erledigte Einheit mit gesendetem Feedback «Zu schwer»">                  | <img src="docs/screenshots/12-trainer-rueckmeldungen.webp" width="220" alt="Trainer-Liste mit Ersatz-Aktivität und Feedback">   |                                                                                                                                    |
 
 - **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüft Szenario S8 ([docs/usability-test.md](docs/usability-test.md)), ob die Spieler eine andere Aktivität ohne Hilfe eintragen; S9 und S10 (Feedback, Level und Pause-Woche) wurden in Runde 1 nicht gestellt und sind auch für Runde 2 nicht geplant. In der Nachbefragung frage ich zusätzlich, ob das Level-System motiviert oder unter Druck setzt. **Resultat:** S8 lösten P1 und P2 in Runde 1 und T1 in Runde 2. T2 fand den Eintrag nicht, darum wurde der Knopf grösser (4.1.13); im Folgetest lösten K2 alle drei beobachteten Personen, eine mit Hinweis. P1 gefiel das Level-System. Im Kano des Folgetests (n = 5) sind Level-System und andere Aktivität Leistungsmerkmale, Feedback ist indifferent ([Abschnitt 12.4](docs/usability-test.md#124-kano)). S9 und S10 wurden nicht gestellt, eine langfristige Wirkung ist nicht geprüft.
 
@@ -576,16 +576,16 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Tests: 78 Unit-Tests (davon 17 in [`planung.test.js`](src/lib/planung.test.js), dazu neue Fälle in [`validation.test.js`](src/lib/validation.test.js)) und 7 neue E2E-Tests in [`profil.spec.js`](tests/e2e/profil.spec.js) und [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js), inklusive axe-Prüfung der neuen Seiten. Geprüft wird u. a.: keine Gym-Übung ohne Gym-Abo, Torwart-Übungen nur beim Torwart, Entlastungswoche kürzer, keine doppelte Übung in einer Woche, «Woche n von 10» über den Jahreswechsel.
   - Screenshots (iPhone, automatisch erzeugt mit `tests/e2e/screenshots.spec.js`):
 
-  | Wer bist du?                                                                                                                                                        | Profil beim ersten Start                                                                                                                     | Plan zuweisen                                                                                                                                               |
-  | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | <img src="docs/screenshots/13-wer-bist-du.png" width="220" alt="Liste der Beispielspieler als Buttons mit Hinweis «Prototyp»">                                      | <img src="docs/screenshots/14-profil.png" width="220" alt="Profil-Formular mit Position, Orten, Niveau, Fokus und Gesundheitshinweis">       | <img src="docs/screenshots/15-plan-zuweisen.png" width="220" alt="Trainer-Seite eines Spielers mit Profil und Auswahl der Planvorlage">                     |
-  | Auswahl ohne Passwort; gilt nur auf diesem Gerät.                                                                                                                   | Ein Bildschirm, vier Gruppen; Orte als Mehrfachauswahl.                                                                                      | Die Vorlage zum Fokus ist vorgeschlagen; Start diese oder nächste Woche.                                                                                    |
-  | **Trainingsplan mit 10 Wochen**                                                                                                                                     | **Übung tauschen**                                                                                                                           | **Woche des Spielers**                                                                                                                                      |
-  | <img src="docs/screenshots/16-trainingsplan-wochen.png" width="220" alt="Plan «Antritt und Schnelligkeit»: Woche 1 von 10 mit drei Übungen und Liste aller Wochen"> | <img src="docs/screenshots/17-uebung-tauschen.png" width="220" alt="Woche anpassen: Suche «Nordic», Montag ersetzen durch Nordic Hamstring"> | <img src="docs/screenshots/18-spieler-woche-mit-plan.png" width="220" alt="Wochenübersicht des Torwarts: Woche 4 von 10, Aufbau, drei Übungen für Zuhause"> |
-  | Erfolgsmeldung, aktuelle Woche, alle Wochen mit Phase und Datum.                                                                                                    | Suche in der Bibliothek; Ziel und Übung als Auswahl.                                                                                         | Torwart ohne Gym-Abo: nur Übungen für Zuhause, darunter eine Torwart-Übung.                                                                                 |
-  | **Übung mit Quelle**                                                                                                                                                |                                                                                                                                              |                                                                                                                                                             |
-  | <img src="docs/screenshots/19-uebung-mit-quelle.png" width="220" alt="Detail einer Plan-Übung mit «Basierend auf» und Gesundheitshinweis">                          |                                                                                                                                              |                                                                                                                                                             |
-  | «Basierend auf …» mit Link und Gesundheitshinweis.                                                                                                                  |                                                                                                                                              |                                                                                                                                                             |
+  | Wer bist du?                                                                                                                                                         | Profil beim ersten Start                                                                                                                      | Plan zuweisen                                                                                                                                                |
+  | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | <img src="docs/screenshots/13-wer-bist-du.webp" width="220" alt="Liste der Beispielspieler als Buttons mit Hinweis «Prototyp»">                                      | <img src="docs/screenshots/14-profil.webp" width="220" alt="Profil-Formular mit Position, Orten, Niveau, Fokus und Gesundheitshinweis">       | <img src="docs/screenshots/15-plan-zuweisen.webp" width="220" alt="Trainer-Seite eines Spielers mit Profil und Auswahl der Planvorlage">                     |
+  | Auswahl ohne Passwort; gilt nur auf diesem Gerät.                                                                                                                    | Ein Bildschirm, vier Gruppen; Orte als Mehrfachauswahl.                                                                                       | Die Vorlage zum Fokus ist vorgeschlagen; Start diese oder nächste Woche.                                                                                     |
+  | **Trainingsplan mit 10 Wochen**                                                                                                                                      | **Übung tauschen**                                                                                                                            | **Woche des Spielers**                                                                                                                                       |
+  | <img src="docs/screenshots/16-trainingsplan-wochen.webp" width="220" alt="Plan «Antritt und Schnelligkeit»: Woche 1 von 10 mit drei Übungen und Liste aller Wochen"> | <img src="docs/screenshots/17-uebung-tauschen.webp" width="220" alt="Woche anpassen: Suche «Nordic», Montag ersetzen durch Nordic Hamstring"> | <img src="docs/screenshots/18-spieler-woche-mit-plan.webp" width="220" alt="Wochenübersicht des Torwarts: Woche 4 von 10, Aufbau, drei Übungen für Zuhause"> |
+  | Erfolgsmeldung, aktuelle Woche, alle Wochen mit Phase und Datum.                                                                                                     | Suche in der Bibliothek; Ziel und Übung als Auswahl.                                                                                          | Torwart ohne Gym-Abo: nur Übungen für Zuhause, darunter eine Torwart-Übung.                                                                                  |
+  | **Übung mit Quelle**                                                                                                                                                 |                                                                                                                                               |                                                                                                                                                              |
+  | <img src="docs/screenshots/19-uebung-mit-quelle.png" width="220" alt="Detail einer Plan-Übung mit «Basierend auf» und Gesundheitshinweis">                           |                                                                                                                                               |                                                                                                                                                              |
+  | «Basierend auf …» mit Link und Gesundheitshinweis.                                                                                                                   |                                                                                                                                               |                                                                                                                                                              |
 
 - **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) prüfen zwei neue Szenarien ([docs/usability-test.md](docs/usability-test.md)), ob ein Spieler die App ohne Hilfe für sich einrichtet (S11) und ob jemand in der Trainer-Rolle einem Spieler einen passenden Plan gibt und eine Übung ersetzt (S12). Nach dem Test füllen alle Testpersonen den SUS-Fragebogen aus. **Resultat:** Runde 1: S11 und S12 lösten beide, P1 mit Hilfe. Runde 2: T1 löste S12 ohne Hilfe, S11 nur teilweise, weil das Testprofil schon eingerichtet war. Im Kano des Folgetests sind Pläne nach Position ein Leistungsmerkmal (n = 5, wenig stabil). Mit einem Trainer wurde S12 nicht getestet. SUS siehe Kap. 3.5.
 
@@ -622,12 +622,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - In [`belohnung.spec.js`](tests/e2e/belohnung.spec.js) prüfen die Tests den Pokal jetzt im neuen Bereich «Belohnung» statt in der Level-Karte. Texte und Werte sind unverändert.
   - Vorher/Nachher (iPhone, automatisch erzeugt):
 
-  | Vorher                                                                                                                                                  | Nachher                                                                                                                                                   |
-  | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | <img src="docs/screenshots/vorher/1-wochenuebersicht.png" width="220" alt="Alte Wochenübersicht: Fokus, Wochenstand und Level-Karte vor den Einheiten"> | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Neue Wochenübersicht: Header mit Wappen, Fokus- und Standkarte, Einheiten mit Icons"> |
-  | Die nächste Einheit liegt unterhalb des sichtbaren Bereichs.                                                                                            | Die nächste Einheit ist beim Öffnen sichtbar; Level-Karte darunter.                                                                                       |
-  | <img src="docs/screenshots/vorher/8-levelaufstieg.png" width="220" alt="Alter Levelaufstieg: Pokal oben in der Level-Karte">                            | <img src="docs/screenshots/8-levelaufstieg.png" width="220" alt="Neuer Levelaufstieg: Pokal in der obersten Karte, Haken bei der erledigten Einheit">     |
-  | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                       |
+  | Vorher                                                                                                                                                  | Nachher                                                                                                                                                    |
+  | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/vorher/1-wochenuebersicht.png" width="220" alt="Alte Wochenübersicht: Fokus, Wochenstand und Level-Karte vor den Einheiten"> | <img src="docs/screenshots/1-wochenuebersicht.webp" width="220" alt="Neue Wochenübersicht: Header mit Wappen, Fokus- und Standkarte, Einheiten mit Icons"> |
+  | Die nächste Einheit liegt unterhalb des sichtbaren Bereichs.                                                                                            | Die nächste Einheit ist beim Öffnen sichtbar; Level-Karte darunter.                                                                                        |
+  | <img src="docs/screenshots/vorher/8-levelaufstieg.png" width="220" alt="Alter Levelaufstieg: Pokal oben in der Level-Karte">                            | <img src="docs/screenshots/8-levelaufstieg.webp" width="220" alt="Neuer Levelaufstieg: Pokal in der obersten Karte, Haken bei der erledigten Einheit">     |
+  | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                        |
   - Lighthouse mobil auf der Live-App (08.12.2026, nach dem Merge, [Messung 3](docs/lighthouse/README.md#messung-3--live-app-nach-412-und-413-08122026)): Einstieg «Wer bist du?» und Trainer-Formular in allen vier Kategorien 100. Wochenübersicht: Accessibility, Best Practices und SEO 100; Performance schwankt zwischen 82 und 100 (vier Läufe). Grund ist der von Netlify eingeblendete Badge und der Kaltstart, nicht die neue Gestaltung (LCP 1.0 s, kein Layout-Shift durch die Karten). Das Ziel ≥ 95 erreicht die Wochenübersicht in zwei von vier Läufen.
 
 - **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. **Resultat:** S1 lösten in Runde 1 beide ohne Hilfe. T1 startete mit nicht zurückgesetzten Testdaten, S1 lief bei ihm deshalb nicht wie geplant. Ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind, ist nicht eigens ausgewertet. Die Gestaltung «Trikot» ist seit dem Redesign ersetzt (4.1.24).
@@ -657,12 +657,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Tests (16.12.2026, lokal): lint, check, 95 Unit-Tests und 36 E2E-Tests × iPhone/Desktop inkl. axe. Neu geprüft: Trainer-Link ohne Scrollen sichtbar, auch auf 320 × 568 px ([`navigation.spec.js`](tests/e2e/navigation.spec.js)); Einleitung, Fragen-Nummern, saubere Adresse und kein seitliches Scrollen ([`profil.spec.js`](tests/e2e/profil.spec.js)).
   - Vorher/Nachher (iPhone, automatisch erzeugt):
 
-  |                 | Runde 1 (`usability-v1`)                                                                                                            | Runde 2 (`usability-v2`)                                                                                                         |
-  | --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-  | Wochenübersicht | <img src="docs/screenshots/runde1/1-wochenuebersicht.png" width="220" alt="Wochenübersicht in Runde 1 ohne Trainer-Link im Header"> | <img src="docs/screenshots/1-wochenuebersicht.png" width="220" alt="Wochenübersicht mit Link Trainer-Bereich oben rechts">       |
-  | Wer bist du?    | <img src="docs/screenshots/runde1/13-wer-bist-du.png" width="220" alt="Spielerauswahl in Runde 1 mit Trainer-Link ganz unten">      | <img src="docs/screenshots/13-wer-bist-du.png" width="220" alt="Spielerauswahl mit neuer Einleitung und Trainer-Link im Header"> |
-  | Mein Profil     | <img src="docs/screenshots/runde1/14-profil.png" width="220" alt="Profil in Runde 1, breiter als das Handy">                        | <img src="docs/screenshots/14-profil.png" width="220" alt="Profil mit Frage 1 von 4 und einspaltigen Antworten">                 |
-  | Detail          | <img src="docs/screenshots/runde1/2-detail-offen.png" width="220" alt="Detailseite in Runde 1 mit dem langen Link">                 | <img src="docs/screenshots/2-detail-offen.png" width="220" alt="Detailseite mit dem Link Andere Aktivität">                      |
+  |                 | Runde 1 (`usability-v1`)                                                                                                             | Runde 2 (`usability-v2`)                                                                                                          |
+  | --------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+  | Wochenübersicht | <img src="docs/screenshots/runde1/1-wochenuebersicht.webp" width="220" alt="Wochenübersicht in Runde 1 ohne Trainer-Link im Header"> | <img src="docs/screenshots/1-wochenuebersicht.webp" width="220" alt="Wochenübersicht mit Link Trainer-Bereich oben rechts">       |
+  | Wer bist du?    | <img src="docs/screenshots/runde1/13-wer-bist-du.webp" width="220" alt="Spielerauswahl in Runde 1 mit Trainer-Link ganz unten">      | <img src="docs/screenshots/13-wer-bist-du.webp" width="220" alt="Spielerauswahl mit neuer Einleitung und Trainer-Link im Header"> |
+  | Mein Profil     | <img src="docs/screenshots/runde1/14-profil.webp" width="220" alt="Profil in Runde 1, breiter als das Handy">                        | <img src="docs/screenshots/14-profil.webp" width="220" alt="Profil mit Frage 1 von 4 und einspaltigen Antworten">                 |
+  | Detail          | <img src="docs/screenshots/runde1/2-detail-offen.webp" width="220" alt="Detailseite in Runde 1 mit dem langen Link">                 | <img src="docs/screenshots/2-detail-offen.webp" width="220" alt="Detailseite mit dem Link Andere Aktivität">                      |
 
 - **Bezug zur Evaluation:** **Ja.** R1-1, R1-2 und R1-3 stammen aus Runde 1 ([docs/usability-test.md, Abschnitt 9.5](docs/usability-test.md#95-befunde-runde-1)). Ob sie wirken, prüfe ich in Runde 2 mit denselben Aufgaben S8, S11 und S12 ([Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen)). **Resultat Runde 2:** T1 tippte für den Trainer-Bereich zuerst auf den neuen Link im Kopf, und seine Erwartung hinter «Andere Aktivität» stimmte (n = 1). Das Einrichten liess sich nur teilweise beurteilen, weil die Testdaten nicht zurückgesetzt waren. T2 fand den Eintrag für das Turnier nicht; daraus entstand 4.1.13.
 
@@ -683,7 +683,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Screenshots: Kabine (iPhone).
 
   <p>
-    <img src="docs/screenshots/anpfiff/06-kabine.png" alt="Kabine mit Saisonpunkten und Trikots" width="220">
+    <img src="docs/screenshots/anpfiff/06-kabine.webp" alt="Kabine mit Saisonpunkten und Trikots" width="220">
   </p>
 
 - **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
@@ -695,7 +695,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Umsetzung:** [src/lib/spielplan.js](src/lib/spielplan.js) enthält die zehn Termine aus dem OFV-Teamspielplan (Stand Paket 06, OFV-Spielnummern als feste IDs) und reine Funktionen. Die Trainingswoche wird aus dem echten Datum in Zürcher Zeit berechnet, gezählt ab dem Saisonstart Montag, 18.01.2027 (Entscheid des Trainers vom 20.12.2026; erstes Training am Dienstag, 19.01., dann Dienstag und Donnerstag je 90 Minuten): Das Trainingsspiel am Sonntag, 21.02., liegt in Woche 5, das erste Meisterschaftsspiel am 03.04. in Woche 11, das Spiel vom 10.04. in Woche 12. Die Teamwochen beim Trainer zeigen diese Spiele an; Woche 11 und 12 sind als Spielwochen markiert. Die OFV-Daten selbst sind unverändert. Die beiden Sonntagsspiele (21.02. und 02.05.) sind markiert. Die Tabelle zeigt nur unsere Zeile als «OFV-Stand nach 9 Spielen» (Rang 5, 12 Punkte, 3-3-3, 15:18) mit Links auf Spielplan und Rangliste im OFV-Matchcenter.
 - **Nachweise:** Unit-Tests [src/lib/spielplan.test.js](src/lib/spielplan.test.js) (Wochentage, Woche 5, 11 und 12, anderer Start, nächstes Spiel, Sonntagsspiele, Spiele pro Teamwoche) und E2E-Test [tests/e2e/spielplan.spec.js](tests/e2e/spielplan.spec.js) bei 360 px. Lokaler Lauf vom 20.12.2026: bestanden. Codestellen: `SPIELE` (Z. 37), `spielWoche()` (Z. 134) und `naechstesSpiel()` (Z. 146) in [spielplan.js](src/lib/spielplan.js#L134-L149).
 
-  <img src="docs/screenshots/ardor-xi-26/01-spielplan.png" width="220" alt="Spielplan: Stand der Saison, nächstes Spiel hervorgehoben und Termine mit Spielwoche">
+  <img src="docs/screenshots/ardor-xi-26/01-spielplan.webp" width="220" alt="Spielplan: Stand der Saison, nächstes Spiel hervorgehoben und Termine mit Spielwoche">
 
   _Oben steht, wo wir in der Saison stehen und welches Spiel als Nächstes kommt. Darunter folgen die Termine mit Trainingswoche (Stand 27.12.2026)._
 
@@ -722,9 +722,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 > Widersprüche und offene Entscheide (Trainingsstart, Freigaben, Bildrechte, Sichtbarkeit der Spielerdaten) stehen priorisiert im [Bericht](docs/anpfiff-bericht.md).
 
 <p>
-  <img src="docs/screenshots/anpfiff/01-woche.png" alt="Wochenübersicht der Anpfiff-Vorschau bei 360 px" width="220">
-  <img src="docs/screenshots/anpfiff/05-wochenquiz.png" alt="Wochenquiz mit Erklärung nach einer falschen Antwort" width="220">
-  <img src="docs/screenshots/anpfiff/06-kabine.png" alt="Kabine mit Saisonpunkten und Trikots" width="220">
+  <img src="docs/screenshots/anpfiff/01-woche.webp" alt="Wochenübersicht der Anpfiff-Vorschau bei 360 px" width="220">
+  <img src="docs/screenshots/anpfiff/05-wochenquiz.webp" alt="Wochenquiz mit Erklärung nach einer falschen Antwort" width="220">
+  <img src="docs/screenshots/anpfiff/06-kabine.webp" alt="Kabine mit Saisonpunkten und Trikots" width="220">
 </p>
 
 #### 4.1.8 Saisonpunkte, Wochenquiz und Rückblick (Paket 07)
@@ -746,7 +746,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Screenshots: Wochenquiz (iPhone).
 
   <p>
-    <img src="docs/screenshots/anpfiff/05-wochenquiz.png" alt="Wochenquiz mit Erklärung nach einer falschen Antwort" width="220">
+    <img src="docs/screenshots/anpfiff/05-wochenquiz.webp" alt="Wochenquiz mit Erklärung nach einer falschen Antwort" width="220">
   </p>
 
 - **Bezug zur Evaluation:** Teilweise. In der Kano-Befragung von T1 (n = 1, Kap. 3.5) stehen Wochenrückblick und Level-System unter «Begeisterung»; die Regeln selbst folgen dem Trainerentscheid vom 20.12.2026. Mit Spielern noch nicht geprüft.
@@ -766,9 +766,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Nein. Grundlage sind Wünsche und Entscheide des Trainers; mit Spielern oder dem Trainer noch nicht getestet.
 
 <p>
-  <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.png" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
-  <img src="docs/screenshots/anpfiff/03-timer-pause.png" alt="Trainings-Timer in der Pause" width="220">
-  <img src="docs/screenshots/anpfiff/04-andere-aktivitaet.png" alt="Formular Andere Aktivität eintragen" width="220">
+  <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.webp" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
+  <img src="docs/screenshots/anpfiff/03-timer-pause.webp" alt="Trainings-Timer in der Pause" width="220">
+  <img src="docs/screenshots/anpfiff/04-andere-aktivitaet.webp" alt="Formular Andere Aktivität eintragen" width="220">
 </p>
 
 #### 4.1.10 Trainings-Timer und tatsächliche Dauer
@@ -784,8 +784,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Screenshots: Timer mit Pause und Schritten (iPhone).
 
   <p>
-    <img src="docs/screenshots/anpfiff/03-timer-pause.png" alt="Trainings-Timer in der Pause" width="220">
-    <img src="docs/screenshots/anpfiff/19-timer-schritte.png" alt="Timer mit Schritt 2 von 3" width="220">
+    <img src="docs/screenshots/anpfiff/03-timer-pause.webp" alt="Trainings-Timer in der Pause" width="220">
+    <img src="docs/screenshots/anpfiff/19-timer-schritte.webp" alt="Timer mit Schritt 2 von 3" width="220">
   </p>
 
 - **Bezug zur Evaluation:** Teilweise. Der Timer selbst nein. Die Anordnung von «Andere Aktivität» kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht (Kap. 3.5); ob die Änderung wirkt, ist nicht erneut geprüft.
@@ -803,9 +803,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Nein.
 
 <p>
-  <img src="docs/screenshots/anpfiff/07-spielerkarte.png" alt="Spielerkarte mit Zeit, Typ, Figur und Siegel" width="220">
-  <img src="docs/screenshots/anpfiff/08-mehr.png" alt="Seite Mehr mit Kabine, Spielplan, Übungen und Bewegungsschalter" width="220">
-  <img src="docs/screenshots/anpfiff/11-trainer-videos.png" alt="Trainer gibt Übungsvideos einzeln frei" width="220">
+  <img src="docs/screenshots/anpfiff/07-spielerkarte.webp" alt="Spielerkarte mit Zeit, Typ, Figur und Siegel" width="220">
+  <img src="docs/screenshots/anpfiff/08-mehr.webp" alt="Seite Mehr mit Kabine, Spielplan, Übungen und Bewegungsschalter" width="220">
+  <img src="docs/screenshots/anpfiff/11-trainer-videos.webp" alt="Trainer gibt Übungsvideos einzeln frei" width="220">
 </p>
 
 #### 4.1.12 Dunkles FCWB-Design, Navigation «Mehr» und Video-Freigaben
@@ -823,7 +823,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Bezug zur Evaluation:** Teilweise. Die Navigation unten setzt Vorschlag 1 aus Runde 1 um (Tab-Leiste, Befund R1-1, Kap. 3.5); ob sie wirkt, ist nicht erneut geprüft. Farbsystem und Video-Freigabe: Nein.
 
 <p>
-  <img src="docs/screenshots/anpfiff/12-woche-desktop.png" alt="Wochenübersicht am Desktop" width="560">
+  <img src="docs/screenshots/anpfiff/12-woche-desktop.webp" alt="Wochenübersicht am Desktop" width="560">
 </p>
 
 #### 4.1.13 Anpfiff-Fertigstellung (Paket 08, 20.12.2026)
@@ -865,14 +865,14 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Ob die Änderung bei Spielern wirkt, zeigt erst der Folgetest. Die übrigen Teile übernehmen den Prototyp `Anpfiff.html` und Trainerentscheide, nicht Testbefunde.
 
 <p>
-  <img src="docs/screenshots/anpfiff/13-naechste-aufgabe.png" alt="Erster Bildschirm mit der nächsten Aufgabe und der Terminwahl" width="220">
-  <img src="docs/screenshots/anpfiff/20-ersetzt-turnier.png" alt="Wochenübersicht mit Ersetzt, Privates Turnier, 35 Minuten" width="220">
-  <img src="docs/screenshots/anpfiff/19-timer-schritte.png" alt="Timer mit Schritt 2 von 3" width="220">
+  <img src="docs/screenshots/anpfiff/13-naechste-aufgabe.webp" alt="Erster Bildschirm mit der nächsten Aufgabe und der Terminwahl" width="220">
+  <img src="docs/screenshots/anpfiff/20-ersetzt-turnier.webp" alt="Wochenübersicht mit Ersetzt, Privates Turnier, 35 Minuten" width="220">
+  <img src="docs/screenshots/anpfiff/19-timer-schritte.webp" alt="Timer mit Schritt 2 von 3" width="220">
 </p>
 <p>
-  <img src="docs/screenshots/anpfiff/14-team.png" alt="Team-Seite mit 4-3-3 und eigener Position" width="220">
-  <img src="docs/screenshots/anpfiff/15-verlauf-tagebuch.png" alt="Trainingstagebuch mit Minuten pro Woche" width="220">
-  <img src="docs/screenshots/anpfiff/17-trainer-vorschlaege.png" alt="Trainer wählt einen Vorschlag für Woche 1" width="220">
+  <img src="docs/screenshots/anpfiff/14-team.webp" alt="Team-Seite mit 4-3-3 und eigener Position" width="220">
+  <img src="docs/screenshots/anpfiff/15-verlauf-tagebuch.webp" alt="Trainingstagebuch mit Minuten pro Woche" width="220">
+  <img src="docs/screenshots/anpfiff/17-trainer-vorschlaege.webp" alt="Trainer wählt einen Vorschlag für Woche 1" width="220">
 </p>
 
 #### 4.1.14 Startansicht, Kristall und Wochenserie (Paket 08.5, 20.12.2026)
@@ -914,12 +914,12 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
     2 Einheiten». Saisonpunkte unverändert.
 - **Nachweise:** Vorher / Nachher (Screenshots unten):
 
-  | Ansicht           | Vorher                                                                                | Nachher                                                                      |
-  | ----------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-  | Start 360 × 640   | [Aktionen unter der Navigation](docs/screenshots/paket-08-5/vorher-start-360x640.png) | [beide Aktionen frei](docs/screenshots/paket-08-5/nachher-start-360x640.png) |
-  | Start 375 × 667   | [Unterkante verdeckt](docs/screenshots/paket-08-5/vorher-start-375x667.png)           | [frei](docs/screenshots/paket-08-5/nachher-start-375x667.png)                |
-  | Wochenliste       | gelbe Karte mit Play-Dreieck (Bild 13 in 4.1.13)                                      | [Kristall, blaue Karte](docs/screenshots/paket-08-5/nachher-wochenliste.png) |
-  | Serie (Unit-Test) | Pflicht erledigt + freiwillig offen: zählt nicht                                      | zählt (Vorschlag)                                                            |
+  | Ansicht           | Vorher                                                                                 | Nachher                                                                       |
+  | ----------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+  | Start 360 × 640   | [Aktionen unter der Navigation](docs/screenshots/paket-08-5/vorher-start-360x640.webp) | [beide Aktionen frei](docs/screenshots/paket-08-5/nachher-start-360x640.webp) |
+  | Start 375 × 667   | [Unterkante verdeckt](docs/screenshots/paket-08-5/vorher-start-375x667.webp)           | [frei](docs/screenshots/paket-08-5/nachher-start-375x667.webp)                |
+  | Wochenliste       | gelbe Karte mit Play-Dreieck (Bild 13 in 4.1.13)                                       | [Kristall, blaue Karte](docs/screenshots/paket-08-5/nachher-wochenliste.webp) |
+  | Serie (Unit-Test) | Pflicht erledigt + freiwillig offen: zählt nicht                                       | zählt (Vorschlag)                                                             |
 
   Durchgeführte Tests: Vorher-Test der ersten Ansicht 8 bestanden / 4 fehlgeschlagen; nachher siehe
   [Testbericht, Abschnitt 3](docs/testbericht-paket-08-5.md#3-testläufe). Neue Tests:
@@ -933,9 +933,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   Finden sie «Termin ändern»? Das zeigt erst der Folgetest mit Menschen.
 
 <p>
-  <img src="docs/screenshots/paket-08-5/nachher-start-360x640.png" alt="Erster Bildschirm bei 360 × 640: Karte mit Kristall, Einheit ansehen und Andere Aktivität über der Navigation" width="220">
-  <img src="docs/screenshots/paket-08-5/nachher-termin-offen.png" alt="Aufgeklappte Terminwahl «Wann passt es dir?»" width="220">
-  <img src="docs/screenshots/paket-08-5/nachher-wochenliste.png" alt="Wochenliste mit hervorgehobener Einheit, Kristall und Pfeil" width="220">
+  <img src="docs/screenshots/paket-08-5/nachher-start-360x640.webp" alt="Erster Bildschirm bei 360 × 640: Karte mit Kristall, Einheit ansehen und Andere Aktivität über der Navigation" width="220">
+  <img src="docs/screenshots/paket-08-5/nachher-termin-offen.webp" alt="Aufgeklappte Terminwahl «Wann passt es dir?»" width="220">
+  <img src="docs/screenshots/paket-08-5/nachher-wochenliste.webp" alt="Wochenliste mit hervorgehobener Einheit, Kristall und Pfeil" width="220">
 </p>
 
 #### 4.1.15 ARDOR XI: Heute, Training und Team (Pakete 10–12, 21.12.2026, Branch `feat/ardor-xi`)
@@ -979,9 +979,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   ([Aufgabenblatt ARDOR XI](docs/aufgabenblatt-ardor-xi.md)).
 
 <p>
-  <img src="docs/screenshots/ardor-xi/nachher/heute-320.png" alt="Heute bei 320 px: Spielerkarte mit OVR (Vorschlag), Rang, Level und Ziel, darunter die Hauptaufgabe mit Einheit ansehen und Andere Aktivität" width="200">
-  <img src="docs/screenshots/ardor-xi/nachher/training-360.png" alt="Training: Saisonreise, Wochenkalender und Generator «Training zusammenstellen»" width="200">
-  <img src="docs/screenshots/ardor-xi/nachher/team-spieltag-360.png" alt="Team, Unterreiter Spieltag: Spielkarte mit Countdown, Aufgebot und Aufstellung" width="200">
+  <img src="docs/screenshots/ardor-xi/nachher/heute-320.webp" alt="Heute bei 320 px: Spielerkarte mit OVR (Vorschlag), Rang, Level und Ziel, darunter die Hauptaufgabe mit Einheit ansehen und Andere Aktivität" width="200">
+  <img src="docs/screenshots/ardor-xi/nachher/training-360.webp" alt="Training: Saisonreise, Wochenkalender und Generator «Training zusammenstellen»" width="200">
+  <img src="docs/screenshots/ardor-xi/nachher/team-spieltag-360.webp" alt="Team, Unterreiter Spieltag: Spielkarte mit Countdown, Aufgebot und Aufstellung" width="200">
 </p>
 
 #### 4.1.16 ARDOR XI: Profil, Erwachen und Kabine (Pakete 13–15, 21.12.2026, Branch `feat/ardor-xi-13-15`)
@@ -1064,8 +1064,8 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - Screenshots: Trainerbereich (360 px, nach Paket 19): links die Taktiktafel mit Spiel und Formation 4-3-3, die ohne Aufgebot auf «Zuerst Spieler aufbieten» verweist; rechts Einsätze und Helfer mit dem Formular für einen neuen Einsatz.
 
   <p>
-    <img src="docs/screenshots/ardor-xi-19/10-trainer-aufstellung.png" alt="Trainer: Aufstellung mit Spielauswahl und Formation, noch ohne Aufgebot" width="220">
-    <img src="docs/screenshots/ardor-xi-19/11-trainer-einsaetze.png" alt="Trainer: Einsätze und Helfer, noch keine Einsätze erfasst" width="220">
+    <img src="docs/screenshots/ardor-xi-19/10-trainer-aufstellung.webp" alt="Trainer: Aufstellung mit Spielauswahl und Formation, noch ohne Aufgebot" width="220">
+    <img src="docs/screenshots/ardor-xi-19/11-trainer-einsaetze.webp" alt="Trainer: Einsätze und Helfer, noch keine Einsätze erfasst" width="220">
   </p>
 
 - **Bezug zur Evaluation:** Nein. Grundlage sind eine technische KI-Review und meine Erfahrung als Co-Trainer.
@@ -1113,7 +1113,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 - **Nachweise:** [Designentscheide 18 mit beschrifteten Screenshots aller acht Figuren, Ausfall, 320 px und Desktop](docs/designentscheide-18.md) ·
   [Prüfbericht](docs/testbericht-ardor-xi-18.md) · Tests [`paket18.spec.js`](tests/e2e/paket18.spec.js).
 
-  ![Profil › Ganzkörper mit Illustration, Hinweis «Basistrikot» und Kasten «Angelegte Ausstattung»](docs/screenshots/ardor-xi-18/02-profil-ganzkoerper.png)
+  ![Profil › Ganzkörper mit Illustration, Hinweis «Basistrikot» und Kasten «Angelegte Ausstattung»](docs/screenshots/ardor-xi-18/02-profil-ganzkoerper.webp)
 
 - **Bezug zur Evaluation:** Nein. Wunsch der Projektleitung nach eigenem Durchklicken; noch mit niemandem getestet.
   Im Folgetest soll geprüft werden, ob Spieler Illustration und tatsächliche Ausrüstung unterscheiden.
@@ -1138,9 +1138,9 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   [Anleitung Trainerzugang](docs/anleitung-trainerzugang.md) · Tests [`demo.spec.js`](tests/e2e/demo.spec.js),
   [`demo.test.js`](src/lib/server/demo.test.js), [`paket21.test.js`](src/lib/paket21.test.js).
 
-  ![Einstieg mit eigener Demo: «Neu starten» oder ein Beispielprofil wählen](docs/screenshots/ardor-xi-21/nachher-einstieg-handy.png)
+  ![Einstieg mit eigener Demo: «Neu starten» oder ein Beispielprofil wählen](docs/screenshots/ardor-xi-21/nachher-einstieg-handy.webp)
 
-  ![Quiz: Gutschrift mit altem und neuem Stand der Saisonpunkte](docs/screenshots/ardor-xi-21/nachher-quiz-fertig-handy.png)
+  ![Quiz: Gutschrift mit altem und neuem Stand der Saisonpunkte](docs/screenshots/ardor-xi-21/nachher-quiz-fertig-handy.webp)
 
 - **Bezug zur Evaluation:** Nein. Grundlage sind Eigenbeobachtungen der Projektleitung beim Durchklicken und eine
   technische Erkenntnis, keine Ergebnisse mit externen Testpersonen. Im Folgetest vom 23./24.12.2026 starteten F1–F5 mit dieser
@@ -1162,11 +1162,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   Tests [`paket22.spec.js`](tests/e2e/paket22.spec.js), [`erwachen.spec.js`](tests/e2e/erwachen.spec.js),
   [`charaktere.test.js`](src/lib/charaktere.test.js).
 
-  ![Startseite vorher, nachher und mit bestehender Demo](docs/screenshots/ardor-xi-22/01-startseite-vorher-nachher.png)
+  ![Startseite vorher, nachher und mit bestehender Demo](docs/screenshots/ardor-xi-22/01-startseite-vorher-nachher.webp)
 
-  ![Typentest vorher mit zwölf Fragen, nachher mit Auswahl 9 oder 12 und Fortschritt](docs/screenshots/ardor-xi-22/04-erwachen-vorher-nachher.png)
+  ![Typentest vorher mit zwölf Fragen, nachher mit Auswahl 9 oder 12 und Fortschritt](docs/screenshots/ardor-xi-22/04-erwachen-vorher-nachher.webp)
 
-  ![Startbild: Varianten A bis D, D ist gewählt](docs/screenshots/ardor-xi-22/08-varianten-a-bis-d.png)
+  ![Startbild: Varianten A bis D, D ist gewählt](docs/screenshots/ardor-xi-22/08-varianten-a-bis-d.webp)
 
 - **Bezug zur Evaluation:** Ja. Auslöser sind fünf schriftliche Rückmeldungen (Kap. 3.5). T7 wünschte mehr Anime-Stil
   auf der ersten Seite; daraus entstanden die Varianten A–D und die Wahl von D. Die motivierende Wirkung ist beabsichtigt,
@@ -1194,11 +1194,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   [`paket23-bereiche.spec.js`](tests/e2e/paket23-bereiche.spec.js),
   [`spielminuten.test.js`](src/lib/spielminuten.test.js).
 
-  ![Trainerbereich: Übersicht mit Coach, nächstem Spiel und Aufgaben](docs/screenshots/ardor-xi-23/11-trainer.png)
+  ![Trainerbereich: Übersicht mit Coach, nächstem Spiel und Aufgaben](docs/screenshots/ardor-xi-23/11-trainer.webp)
 
-  ![Saisonreise: Karte mit zwölf Etappen](docs/screenshots/ardor-xi-23/04-saisonreise.png)
+  ![Saisonreise: Karte mit zwölf Etappen](docs/screenshots/ardor-xi-23/04-saisonreise.webp)
 
-  ![Acht Trikots von E bis SSS](docs/screenshots/ardor-xi-23/08b-trikots-alle.png)
+  ![Acht Trikots von E bis SSS](docs/screenshots/ardor-xi-23/08b-trikots-alle.webp)
 
 - **Bezug zur Evaluation:** Teilweise. Auslöser sind TR2 (Übungen visuell erklären), T8 (Interesse an der
   Trainerplanung) und die eigene Durchsicht der Projektleitung. Der Folgetest lief zwar auf
@@ -1221,11 +1221,11 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   [Entwurf](docs/entwurf/README.md). Tests [`meldungen.spec.js`](tests/e2e/meldungen.spec.js),
   [`ersatz.spec.js`](tests/e2e/ersatz.spec.js) und [`design.spec.js`](tests/e2e/design.spec.js). Links vorher, rechts nachher:
 
-  ![Direkt nach «Andere Aktivität»: vorher ohne sichtbare Meldung, nachher Meldung oben](docs/screenshots/redesign/01-meldung-vorher-nachher.png)
+  ![Direkt nach «Andere Aktivität»: vorher ohne sichtbare Meldung, nachher Meldung oben](docs/screenshots/redesign/01-meldung-vorher-nachher.webp)
 
-  ![Einheit: vorher «Andere Aktivität» als dritte Zeile, nachher drei gleich grosse Aktionen](docs/screenshots/redesign/02-aktionen-vorher-nachher.png)
+  ![Einheit: vorher «Andere Aktivität» als dritte Zeile, nachher drei gleich grosse Aktionen](docs/screenshots/redesign/02-aktionen-vorher-nachher.webp)
 
-  ![Einheiten der Woche: vorher Titel der geplanten Einheit, nachher die echte Aktivität](docs/screenshots/redesign/03-titel-vorher-nachher.png)
+  ![Einheiten der Woche: vorher Titel der geplanten Einheit, nachher die echte Aktivität](docs/screenshots/redesign/03-titel-vorher-nachher.webp)
 
 - **Bezug zur Evaluation:** Ja. Auslöser sind das Experten-Review E1 (#4, #8, #11, #20) sowie T2 und S8. Die Wirkung ist
   noch nicht mit Personen geprüft (Grenze dieser Arbeit).

@@ -52,9 +52,9 @@ Tastaturtest in WebKit.
 
 ## 3. Startseite
 
-![Vorher, nachher und mit bestehender Demo](screenshots/ardor-xi-22/01-startseite-vorher-nachher.png)
+![Vorher, nachher und mit bestehender Demo](screenshots/ardor-xi-22/01-startseite-vorher-nachher.webp)
 
-![Vorlage Variante D neben der App bei 390 × 845](screenshots/ardor-xi-22/02-startseite-vorlage-vergleich.png)
+![Vorlage Variante D neben der App bei 390 × 845](screenshots/ardor-xi-22/02-startseite-vorlage-vergleich.webp)
 
 | Prüffall                                                                               | Ergebnis          |
 | -------------------------------------------------------------------------------------- | ----------------- |
@@ -66,17 +66,17 @@ Tastaturtest in WebKit.
 | Bilddateien zusammen 233 KB (166, 59 und 8 KB)                                         | gemessen          |
 | Beim Öffnen der Beispielprofile bleibt das Bild gleich gross                           | Sichtkontrolle ✅ |
 
-![Ablauf der Bewegung nach 0.9, 1.7, 2.2 und 5.1 Sekunden](screenshots/ardor-xi-22/07-bewegung-ablauf.png)
+![Ablauf der Bewegung nach 0.9, 1.7, 2.2 und 5.1 Sekunden](screenshots/ardor-xi-22/07-bewegung-ablauf.webp)
 
-![Startseite am Desktop vorher und nachher](screenshots/ardor-xi-22/03-startseite-desktop.png)
+![Startseite am Desktop vorher und nachher](screenshots/ardor-xi-22/03-startseite-desktop.webp)
 
 ## 4. Typentest, Übung und Orientierung
 
-![Typentest vorher und nachher](screenshots/ardor-xi-22/04-erwachen-vorher-nachher.png)
+![Typentest vorher und nachher](screenshots/ardor-xi-22/04-erwachen-vorher-nachher.webp)
 
-![Übungen vorher und nachher mit den drei Zeichnungen](screenshots/ardor-xi-22/05-hueftheben-bildfolge.png)
+![Übungen vorher und nachher mit den drei Zeichnungen](screenshots/ardor-xi-22/05-hueftheben-bildfolge.webp)
 
-![Seite Wo finde ich was](screenshots/ardor-xi-22/06-wo-finde-ich-was.png)
+![Seite Wo finde ich was](screenshots/ardor-xi-22/06-wo-finde-ich-was.webp)
 
 Zuteilung mit neun Fragen über alle 262 144 Kombinationen: 9.0 bis 11.4 % je Typ (zwölf Fragen: 9.8 bis 10.5 %).
 

@@ -28,7 +28,7 @@
 
 ### 3.1 Profil › Ganzkörper (360 px)
 
-![Profil › Ganzkörper mit Illustration f6, Hinweis «Basistrikot» und darunter dem Kasten «Angelegte Ausstattung» mit Trikot, Aura und Link zur Kabine](screenshots/ardor-xi-18/02-profil-ganzkoerper.png)
+![Profil › Ganzkörper mit Illustration f6, Hinweis «Basistrikot» und darunter dem Kasten «Angelegte Ausstattung» mit Trikot, Aura und Link zur Kabine](screenshots/ardor-xi-18/02-profil-ganzkoerper.webp)
 
 Oben die Illustration als Karte, darunter der Hinweis auf das Basistrikot. Der Kasten «Angelegte Ausstattung» zeigt die
 Vektorfigur im tatsächlichen Trikot, Trikot- und Auranamen sowie den Link «Ausrüstung in der Kabine».
@@ -37,15 +37,15 @@ Vektorfigur im tatsächlichen Trikot, Trikot- und Auranamen sowie den Link «Aus
 
 - **Vorher (erster Einbau nach Vorlage):** Der helle Hintergrund des Bildbogens stand als grauer Kasten auf dem
   dunklen Design. Das Bild wurde nicht gespeichert; der Befund ist hier beschrieben.
-- **Nachher:** [Enthüllung mit gerahmter Illustration](screenshots/ardor-xi-18/03-enthuellung.png).
+- **Nachher:** [Enthüllung mit gerahmter Illustration](screenshots/ardor-xi-18/03-enthuellung.webp).
 
 ### 3.3 Alle acht Figuren
 
-| f1                                                   | f2                                                   | f3                                                   | f4                                                   |
-| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| ![Figur f1](screenshots/ardor-xi-18/05-figur-f1.png) | ![Figur f2](screenshots/ardor-xi-18/05-figur-f2.png) | ![Figur f3](screenshots/ardor-xi-18/05-figur-f3.png) | ![Figur f4](screenshots/ardor-xi-18/05-figur-f4.png) |
-| **f5**                                               | **f6**                                               | **f7**                                               | **f8**                                               |
-| ![Figur f5](screenshots/ardor-xi-18/05-figur-f5.png) | ![Figur f6](screenshots/ardor-xi-18/05-figur-f6.png) | ![Figur f7](screenshots/ardor-xi-18/05-figur-f7.png) | ![Figur f8](screenshots/ardor-xi-18/05-figur-f8.png) |
+| f1                                                    | f2                                                    | f3                                                    | f4                                                    |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| ![Figur f1](screenshots/ardor-xi-18/05-figur-f1.webp) | ![Figur f2](screenshots/ardor-xi-18/05-figur-f2.webp) | ![Figur f3](screenshots/ardor-xi-18/05-figur-f3.webp) | ![Figur f4](screenshots/ardor-xi-18/05-figur-f4.webp) |
+| **f5**                                                | **f6**                                                | **f7**                                                | **f8**                                                |
+| ![Figur f5](screenshots/ardor-xi-18/05-figur-f5.webp) | ![Figur f6](screenshots/ardor-xi-18/05-figur-f6.webp) | ![Figur f7](screenshots/ardor-xi-18/05-figur-f7.webp) | ![Figur f8](screenshots/ardor-xi-18/05-figur-f8.webp) |
 
 **[KI]** Sichtprüfung auf dem dunklen Hintergrund: Jede Kachel zeigt genau eine vollständige Figur. Ein kleiner
 Farbschleier am linken Rand von f1 im Rohbild wird durch den Randverlauf überdeckt. Der Banner hinter f6 ist rein
@@ -53,10 +53,10 @@ dekorativ; die App behauptet keine Captain-Ernennung (per Test geprüft).
 
 ### 3.4 Ausfall, kleine Breite, Desktop, Startansicht
 
-- [Bild fehlt → Vektorfigur im Basistrikot](screenshots/ardor-xi-18/04-ganzkoerper-bild-fehlt.png)
-- [Ganzkörper bei 320 px](screenshots/ardor-xi-18/06-ganzkoerper-320.png) · [Desktop 1280 px](screenshots/ardor-xi-18/07-ganzkoerper-desktop.png)
-- Startansicht «Heute» ohne Scrollen: [360 × 640](screenshots/ardor-xi-18/01-heute-360x640.png) ·
-  [375 × 667](screenshots/ardor-xi-18/01-heute-375x667.png). Beide Hauptaktionen («Einheit ansehen», «Andere
+- [Bild fehlt → Vektorfigur im Basistrikot](screenshots/ardor-xi-18/04-ganzkoerper-bild-fehlt.webp)
+- [Ganzkörper bei 320 px](screenshots/ardor-xi-18/06-ganzkoerper-320.webp) · [Desktop 1280 px](screenshots/ardor-xi-18/07-ganzkoerper-desktop.webp)
+- Startansicht «Heute» ohne Scrollen: [360 × 640](screenshots/ardor-xi-18/01-heute-360x640.webp) ·
+  [375 × 667](screenshots/ardor-xi-18/01-heute-375x667.webp). Beide Hauptaktionen («Einheit ansehen», «Andere
   Aktivität») sind sichtbar.
 
 ## 4. Umsetzung (Codestellen)

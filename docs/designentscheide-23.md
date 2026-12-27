@@ -50,7 +50,7 @@ Reihenfolge laut Dateizeiten vom 22.12.2026: Gesamtentwurf 17:18, SS «Seraphim�
 
 🔲 _[Eigene Begründung für die SSS-Wahl in einem Satz ergänzen]_
 
-![Alle acht Trikots in der öffentlichen Fassung](screenshots/ardor-xi-23/08b-trikots-alle.png)
+![Alle acht Trikots in der öffentlichen Fassung](screenshots/ardor-xi-23/08b-trikots-alle.webp)
 
 ## 3. Bilder und Marke
 

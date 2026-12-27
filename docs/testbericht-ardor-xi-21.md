@@ -71,14 +71,14 @@ Einführungsschritt war auf kleinen Handys zu hoch, und der Hauptknopf der Train
 für alle acht Figuren geprüft. Bei 200 % Text und ohne Bilder bleiben 14 geprüfte Seiten bei 360 px ohne seitliches
 Scrollen; die Trainer-Reiter trennen lange Wörter jetzt richtig.
 
-| Bereich  | Vorher                                                                        | Nachher                                                                               |
-| -------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Einstieg | ![Einstieg vorher](screenshots/ardor-xi-21/vorher-einstieg-handy.png)         | ![Einstieg nachher](screenshots/ardor-xi-21/nachher-einstieg-handy.png)               |
-| Quiz     | ![Quiz vorher, vor der Abgabe](screenshots/ardor-xi-21/vorher-quiz-handy.png) | ![Quiz nachher mit Gutschrift](screenshots/ardor-xi-21/nachher-quiz-fertig-handy.png) |
-| Trainer  | ![Trainer vorher](screenshots/ardor-xi-21/vorher-trainer-handy.png)           | ![Trainer nachher](screenshots/ardor-xi-21/nachher-trainer-handy.png)                 |
+| Bereich  | Vorher                                                                         | Nachher                                                                                |
+| -------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Einstieg | ![Einstieg vorher](screenshots/ardor-xi-21/vorher-einstieg-handy.webp)         | ![Einstieg nachher](screenshots/ardor-xi-21/nachher-einstieg-handy.webp)               |
+| Quiz     | ![Quiz vorher, vor der Abgabe](screenshots/ardor-xi-21/vorher-quiz-handy.webp) | ![Quiz nachher mit Gutschrift](screenshots/ardor-xi-21/nachher-quiz-fertig-handy.webp) |
+| Trainer  | ![Trainer vorher](screenshots/ardor-xi-21/vorher-trainer-handy.webp)           | ![Trainer nachher](screenshots/ardor-xi-21/nachher-trainer-handy.webp)                 |
 
-Weitere Bilder: [Einführung](screenshots/ardor-xi-21/nachher-einfuehrung-handy.png) · [Position und Abwehrrolle](screenshots/ardor-xi-21/nachher-position-handy.png) ·
-[Trikot-Show](screenshots/ardor-xi-21/nachher-trikots-handy.png) · [Trainer am Desktop](screenshots/ardor-xi-21/nachher-trainer-desktop.png). Das Vorher-Bild des Quiz
+Weitere Bilder: [Einführung](screenshots/ardor-xi-21/nachher-einfuehrung-handy.webp) · [Position und Abwehrrolle](screenshots/ardor-xi-21/nachher-position-handy.webp) ·
+[Trikot-Show](screenshots/ardor-xi-21/nachher-trikots-handy.webp) · [Trainer am Desktop](screenshots/ardor-xi-21/nachher-trainer-desktop.webp). Das Vorher-Bild des Quiz
 zeigt die Seite vor der Abgabe; nach der Abgabe erschien damals nur «Quiz gespeichert.» mit den Erklärungen.
 
 ## 4a. Trainerzugang: Nachprüfung (22.12.2026)

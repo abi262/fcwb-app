@@ -32,7 +32,7 @@ Trainerbereich (die Aufgaben T1–T6 sind noch nicht ausgewertet) und die laufen
 
 ### Startbild: vier Varianten und Auswahl
 
-![Startseitenvarianten A bis D nebeneinander, D ist gewählt](screenshots/ardor-xi-22/08-varianten-a-bis-d.png)
+![Startseitenvarianten A bis D nebeneinander, D ist gewählt](screenshots/ardor-xi-22/08-varianten-a-bis-d.webp)
 
 Alle vier Entwürfe entstanden am 22.12.2026 schrittweise im Dialog mit ChatGPT (integrierte OpenAI-Bildgenerierung).
 Logo, Slogan, Knöpfe, Stadion und Alpen sind überall gleich. Unterschiedlich sind Figur und Zeichenstil.
