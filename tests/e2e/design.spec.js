@@ -207,3 +207,29 @@ test('P24: der Name auf der Karte bricht nicht mitten im Wort', async ({ page })
 		}
 	}
 });
+
+test('P27: Navigation und Aufgebot des Trainers brechen nicht mitten im Wort', async ({ page }) => {
+	for (const breite of [360, 390, 768, 1280]) {
+		await page.setViewportSize({ width: breite, height: 800 });
+		await page.goto('/trainer/team');
+		const gebrochen = await page
+			.locator('.trainer-nav a span, fieldset:has(legend) .haken')
+			.evaluateAll((teile) => {
+				const funde = [];
+				for (const teil of teile) {
+					const lauf = document.createTreeWalker(teil, NodeFilter.SHOW_TEXT);
+					for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+						for (const wort of n.data.matchAll(/[\p{L}\d]+/gu)) {
+							const bereich = document.createRange();
+							bereich.setStart(n, wort.index);
+							bereich.setEnd(n, wort.index + wort[0].length);
+							const zeilen = new Set([...bereich.getClientRects()].map((r) => Math.round(r.top)));
+							if (zeilen.size > 1) funde.push(wort[0]);
+						}
+					}
+				}
+				return funde;
+			});
+		expect(gebrochen, `${breite} px`).toEqual([]);
+	}
+});

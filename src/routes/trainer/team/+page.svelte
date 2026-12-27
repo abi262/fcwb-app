@@ -101,7 +101,7 @@
 							value={s.id}
 							checked={t.aufgebot.includes(s.id)}
 						/>
-						{s.name} <span class="leise">· {s.position}</span>
+						<span>{s.name} <span class="leise">· {s.position}</span></span>
 					</label>
 				{/each}
 			</fieldset>

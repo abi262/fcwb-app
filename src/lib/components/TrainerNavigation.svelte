@@ -185,6 +185,12 @@
 		text-decoration: underline;
 		cursor: pointer;
 	}
+	/* five long labels next to their icons need more room than the player navigation */
+	@media (min-width: 768px) {
+		.trainer-nav ul {
+			max-width: 760px;
+		}
+	}
 	@media (max-width: 767px) {
 		.trainer-nav {
 			position: fixed;
