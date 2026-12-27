@@ -3,7 +3,7 @@
 > **Stand 27.12.2026:**
 >
 > - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.25 und den Abschlusskorrekturen aus Paket 26. Sie ist als
->   [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zu sehen, noch ohne Paket 26.
+>   [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zu sehen. Zwei kleine Darstellungskorrekturen aus Paket 27 sind dort noch nicht enthalten.
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt noch einen älteren Stand von
 >   Dezember 2026. Was vor der Umstellung nötig ist, steht in der
 >   [Abgabe-Checkliste](docs/abgabe-checkliste.md#veröffentlichung-der-abgabeversion). 🔲 _[nach der Veröffentlichung anpassen]_
@@ -108,7 +108,8 @@
 > der Inspiration durch die App «Life Reset» und den angepassten Regeln für Teamwochen und Erholung, steht mit
 > Kennzeichnung der Quelle im [Entwicklungsprozess](docs/entwicklungsprozess.md#1-die-stationen). Vergleich:
 > [ursprüngliche Wochenübersicht](docs/screenshots/1-wochenuebersicht.webp) ·
-> [«Heute» bei 360 × 640](docs/screenshots/ardor-xi-18/01-heute-360x640.webp).
+> [«Heute» bei 360 × 640](docs/screenshots/ardor-xi-18/01-heute-360x640.webp) ·
+> [alle Vorher-Nachher-Bilder](docs/vergleich-mockup-app.md).
 
 ### 3.1 Understand & Define
 
@@ -129,7 +130,7 @@
 
   **Positionierung:** Personalisierte Pläne, Trainer-Zuweisung und Comeback-Programme gibt es bereits, meist im Abo und mit grossem Funktionsumfang. Unsere App ist bewusst einfacher: ein Fokus, max. 3 Einheiten pro Woche, Hinweis vom eigenen Trainer, kein Ranking (_seit 26.12.2026 freiwillig, Kap. 4.1.25_), Auslassen ohne Rechtfertigung, 5–10 Min. Aufwand pro Spieler für den Trainer. Eine Marktlücke behaupte ich nicht.
 
-- **Wesentliche Erkenntnisse:**
+- **Wesentliche Erkenntnisse** aus der Befragung von drei Personen, hauptsächlich über WhatsApp und Sprachmemos ([anonymisierte Auswertung nach Themen](docs/usability/befragung-uebung9.md), Abgleich mit dem Originalmaterial noch offen):
   - Bestätigt: Spieler wissen in der Pause nicht, was sie gezielt trainieren sollen.
   - Neu: Es fehlen vor allem Motivation, Struktur und ein gemeinsames Ziel, nicht nur Wissen.
   - Fairness («jeder soll die Chance haben, Stammspieler zu werden») ist ein starker Motivator.
@@ -153,7 +154,7 @@
 
 - **Gewählte Variante & Begründung:** Idee 2, ergänzt um den persönlichen Tipp des Trainers aus Idee 7 und die Wochensicht aus Idee 8. Kriterien: Ergebnis des Dot-Votings, Lösung des wichtigsten Problems aus den Befragungen (Struktur und konkrete Übungen), geringer Aufwand für Spieler und Trainer. Bewusst geändert gegenüber Übung 9: keine Punkte und kein Team-Fortschritt in Prozent, weil ein Häkchen nicht als Leistung oder Beitrag zum Aufstieg gelesen werden soll. Stattdessen ein persönlicher Wochenstand; das Teamziel bleibt als Kontextzeile.
 
-  **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
+  **Revidiert am 06.12.2026 – doch Punkte, aber anders:** Ein Mitspieler meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben (Details: Kap. 4.1.1). Ich habe den Entscheid deshalb überprüft (Recherche: [docs/motivation-recherche.md](docs/motivation-recherche.md)) und ein Level-System ergänzt, das die ursprüngliche Sorge ernst nimmt: XP gibt es nur für echte Trainingszeit (nicht fürs Abhaken an sich), nur den eigenen Fortschritt (keine Rangliste, kein Team-Prozent), nie Abzüge oder Verlust-Warnungen, und «Ausgelassen» bleibt neutral. Begründung: Fortschritt stärkt Kompetenz und Autonomie (Selbstbestimmungstheorie), während Belohnungen fürs blosse Mitmachen, Ranglisten und Verlustangst die Motivation untergraben können. Details: Kap. 4.1.1.
 
 - **End-to-End-Ablauf:** User Journey Map (SOLL) aus Übung 9: Erinnerung → App öffnen und sehen, was heute ansteht → Übung machen → abhaken und Fortschritt sehen. Die Workflows A und B sind in Kapitel 2 beschrieben und im Flowchart aus Übung 10 dargestellt.
 
@@ -176,7 +177,15 @@
   | 5 Woche, ausgelassen        | Stand bleibt «1 von 3», Meldung mit «Rückgängig»                                       | auslassen ohne Begründung           |
   | 6 Einheit, ausgelassen      | Statuszeile, «Wieder als offen markieren»                                              | nach Kurztest Runde 2 ergänzt       |
 
-  🔲 _[Bilder der sechs Screens aus Figma exportieren und hier einfügen]_
+  Originalbilder aus Figma, nur am Rand zugeschnitten:
+
+  | 1 Woche, offen                                                                                                         | 2 Einheit, offen                                                                                                         | 3 Woche, erledigt                                                                                                            |
+  | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/mockup/1-woche-offen.webp" width="200" alt="Figma-Mockup, Screen 1 Woche, offen">           | <img src="docs/screenshots/mockup/2-einheit-offen.webp" width="200" alt="Figma-Mockup, Screen 2 Einheit, offen">         | <img src="docs/screenshots/mockup/3-woche-erledigt.webp" width="200" alt="Figma-Mockup, Screen 3 Woche, erledigt">           |
+  | **4 Einheit, erledigt**                                                                                                | **5 Woche, ausgelassen**                                                                                                 | **6 Einheit, ausgelassen**                                                                                                   |
+  | <img src="docs/screenshots/mockup/4-einheit-erledigt.webp" width="200" alt="Figma-Mockup, Screen 4 Einheit, erledigt"> | <img src="docs/screenshots/mockup/5-woche-ausgelassen.webp" width="200" alt="Figma-Mockup, Screen 5 Woche, ausgelassen"> | <img src="docs/screenshots/mockup/6-einheit-ausgelassen.webp" width="200" alt="Figma-Mockup, Screen 6 Einheit, ausgelassen"> |
+
+  Was davon geblieben ist und was sich warum geändert hat, zeigt der [Vergleich Mockup, erste Fassung und heutige App](docs/vergleich-mockup-app.md).
 
 ### 3.4 Prototype
 
@@ -345,7 +354,7 @@ npm run dev                # http://localhost:5173
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                                                                                                  |
 | `npm run test`        | 478 Unit-Tests (Vitest, Stand 27.12.2026) für die Logik in `src/lib` und die Skripte                                                                                                                                                          |
 | `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                                                                                               |
-| `npm run test:e2e`    | 478 End-to-End-Läufe (Playwright, Stand 27.12.2026) auf **iPhone 13** (WebKit) und Desktop-Chrome gegen den Produktions-Build, davon 17 übersprungen (vor allem Screenshot-Skripte); einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test:e2e`    | 482 End-to-End-Läufe (Playwright, Stand 27.12.2026) auf **iPhone 13** (WebKit) und Desktop-Chrome gegen den Produktions-Build, davon 17 übersprungen (vor allem Screenshot-Skripte); einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                                                                                                 |
 
 **Lokale Test-Datenbank (seit Paket 08.5, 20.12.2026):** Die E2E-Tests laufen lokal gegen eine eigene MongoDB auf
@@ -373,7 +382,7 @@ zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests v
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch. Die Tabelle oben zeigt die Tests der Workflows und der ersten Erweiterungen; die übrigen Dateien in [`tests/e2e`](tests/e2e) sind bei ihrer Erweiterung in Kap. 4 verlinkt.
 
-**Lighthouse (mobil, Live-App 04.12.):** vor den Verbesserungen Performance 94, Accessibility 95, Best Practices 100, SEO 90; nach dem Merge (Kontrast und Meta-Beschreibung korrigiert) in allen vier Kategorien 100. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md). Nach 4.1.2 und 4.1.3 (08.12.): Einstieg und Formular weiterhin 100 in allen Kategorien, Wochenübersicht siehe Kap. 4.1.3.
+**Lighthouse (mobil, Live-App 04.12.):** vor den Verbesserungen Performance 94, Accessibility 95, Best Practices 100, SEO 90; nach dem Merge (Kontrast und Meta-Beschreibung korrigiert) in allen vier Kategorien 100. Details und manuelle Prüfung der Barrierefreiheit (Labels, Kontrast, Fokus, Touch-Grössen): [docs/lighthouse](docs/lighthouse/README.md). Nach 4.1.2 und 4.1.3 (08.12.): Einstieg und Formular weiterhin 100 in allen Kategorien, Wochenübersicht siehe Kap. 4.1.3. **Neu am 27.12.2026, ARDOR XI, lokaler Build:** Auf acht Seiten Accessibility und SEO je 100, Best Practices 96 bis 100, Performance 50 bis 100. Die tiefen Werte und ihre wahrscheinliche Ursache stehen offen in [Messung 4](docs/lighthouse/README.md#messung-4--ardor-xi-lokaler-build-27122026).
 
 **Gesamt-Check vor dem Usability-Test (08.12.2026):** Alle Workflows auf der Live-App mit iPhone-Grösse, 320 px und Desktop durchgespielt, Live-Datenbank vorher und nachher geseedet. Ergebnis: kein Fehler, der den Test gefährdet, vier geringe Befunde (einer behoben). Protokoll: [docs/gesamtcheck-2026-12.md](docs/gesamtcheck-2026-12.md).
 
@@ -516,7 +525,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   3. **Eigene Aktivität statt der geplanten Übung:** Match, privates Turnier, Gym, andere Übung oder Freitext, mit Dauer und Notiz. Die Einheit erhält den Status **«Ersetzt»**, zählt im Wochenstand wie «erledigt» und gibt XP nach Dauer; der Trainer sieht die Aktivität.
 
   Auslöser (je eine Rückmeldung pro Teil, keine systematische Befragung):
-  - **Level-System:** Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben. Apps wie Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark angeschaut.
+  - **Level-System:** Ein Mitspieler meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben. Apps wie Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark angeschaut.
   - **Feedback zur Übung:** Maximo gab mir am 04.12.2026 die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre.
   - **Eigene Aktivität:** eigene Überlegung; ich mache selbst oft etwas allein, um mich fit zu halten (z. B. Wandern), und das soll auch zählen.
 
@@ -701,7 +710,7 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
   - [/kabine/trikots](src/routes/kabine/trikots/+page.svelte): startet mit SSS, alle acht Stufen direkt wählbar, ab D Vergleich mit der vorigen Stufe, bei E und D die Torwart-Variante, Rückweg zur Kabine. Ohne Spieler und ohne Datenbank.
   - Gestaltung: quadratische, unbeschnittene Bilder, sanfter Lichtreflex, der bei «Bewegung reduzieren» abgeschaltet ist, Text und Farbe für jeden Zustand. Keine Töne.
 - **Nachweise:** Unit-Tests [src/lib/kabine.test.js](src/lib/kabine.test.js) (14 Tests, u. a. jede Stufe genau an ihrer Grenze und 10 Punkte darunter gesperrt) und E2E-Tests [tests/e2e/kabine.spec.js](tests/e2e/kabine.spec.js) (6 Tests × iPhone und Desktop: Anlegen, gefälschtes Formular für SSS abgelehnt, Trikot-Show, alle Bilder geladen, kein Überlauf bei 360 px, Torwart-Variante). Lokaler Lauf vom 19.12.2026: alle bestanden.
-  - **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. **Seit Paket 23 (22.12.2026, Kap. 4.1.22):** Die Trikots sind ohne Vereinswappen und mit ARDOR-XI-Emblem auch öffentlich, das Wappen bleibt lokal. Die Git-Historie enthält die früheren Dateien weiterhin.
+  - **Wappen (Stand 20.12.2026):** Laut meiner Auskunft hat der Präsident des FC Weinfelden-Bürglen der Verwendung des Wappens in der App zugestimmt. Ein schriftlicher Nachweis liegt nicht im Repository. Die KI-generierten Trikot- und Figurenbilder sind davon getrennt und brauchen einen eigenen Entscheid. **Seit Paket 16 (21.12.2026, Kap. 4.1.17):** Ob die mündliche Zustimmung auch die öffentliche Verwendung im Repository und auf Netlify abdeckt, ist nicht bestätigt. Deshalb liegen Wappen und Trikotbilder nur noch lokal (`static/lokal/fcwb/`); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB» und gezeichnete Trikots. **Seit Paket 23 (22.12.2026, Kap. 4.1.22):** Die Trikots sind ohne Vereinswappen und mit ARDOR-XI-Emblem auch öffentlich, das Wappen bleibt lokal. Die Git-Historie enthält die früheren Dateien weiterhin. **Seit 27.12.2026:** Der Präsident des FC Weinfelden-Bürglen hat mir die Nutzung des Vereinswappens per Chat erlaubt (meine Angabe, 27.12.2026). Der Chat bleibt privat und liegt nicht im Repository. Der Umfang für die Öffentlichkeit ist noch zu klären.
   - **Offen:** Rechte an den KI-generierten Trikotbildern und an der Wappen-Illustration auf E/D vor einer Veröffentlichung klären; freigegebene Wappendatei (SVG oder transparentes PNG) beim Verein anfragen. Quiz und Rückblick, Figurenwahl, Spieler-Scan, Siegel, Timer und Trainerfreigabe aus dem Entwurf sind nicht umgesetzt.
   - Screenshots: Kabine (iPhone).
 
@@ -1480,7 +1489,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln (seit 04.12. auch Branch-, Commit- und Push-Regeln); [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen. Werkzeuge des Agenten: Terminal (portables Git und Node.js), Websuche, Browser-Fenster (Playwright-Chromium für Lighthouse und Screenshots). Issues legte der Agent anfangs auf meinen Wunsch im Browser-Fenster an, in dem ich angemeldet war. Die GitHub-CLI ist inzwischen angemeldet; Pushes und Pull Requests macht der Agent nur nach meiner Freigabe. Die CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) prüft jeden Push unabhängig vom Agenten.
 - **Prüfung & Überarbeitung:**
   - _Durch mich:_ Am 30.11. die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm), Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben. Ab 04.12.: Diff in den Pull Requests gelesen (#7, #8), CI-Ergebnis angeschaut, Deploy Previews von #13, #18 und #20 auf dem Handy getestet, Lighthouse selbst gemessen, Testunterlagen gelesen. Vom Code habe ich einzelne wichtige Komponenten und Funktionen gelesen und mich bei Problemen damit befasst. Geprüft habe ich vor allem die laufende App. **Eine vollständige Code-Review durch mich gab es nicht.** Die aktuelle Version mit Paket 24 und 25 habe ich auf Windows-Computer und eigenem iPhone durchgeklickt ([Schlusskontrolle](docs/ki-einsatz.md#schlusskontrolle-durch-mich-paket-24-und-25)).
-  - _Automatisch:_ Lint, svelte-check, Unit- und E2E-Tests (iPhone und Desktop, mit axe) lokal und in der CI; am Anfang 78 Unit-Tests, heute 477 (Stand 27.12.2026). Sie fanden Fehler, die beim Durchklicken nicht auffielen (Kontrast im Header, verlorene Eingaben auf dem iPhone).
+  - _Automatisch:_ Lint, svelte-check, Unit- und E2E-Tests (iPhone und Desktop, mit axe) lokal und in der CI; am Anfang 78 Unit-Tests, heute 478 (Stand 27.12.2026). Sie fanden Fehler, die beim Durchklicken nicht auffielen (Kontrast im Header, verlorene Eingaben auf dem iPhone).
   - _Quellen und Urheberrecht:_ Links der Recherchen einzeln geprüft (dabei eine falsche PubMed-Nummer gefunden und ersetzt); Übungen in eigenen Worten mit «Basierend auf …»; keine Zahlen aus nicht geprüften Quellen (Bangor-Werte habe ich selbst geliefert); Wappen nur mit Zustimmung des Vereins. Details im [KI-Logbuch](docs/ki-einsatz.md).
 
 ### 6.3 Reflexion
@@ -1522,7 +1531,7 @@ _Inhalt von mir, sprachlich mit ChatGPT und Claude Code bearbeitet._ 🔲 _[Endf
   - Netlify-Konfiguration nach dem Kurs-Tutorial «Deployment auf Netlify» (SW07) und der [SvelteKit-Dokumentation zu adapter-netlify](https://svelte.dev/docs/kit/adapter-netlify).
   - Trainingsinhalte der Beispieldaten: selbst erstellte Beispieltexte (mit KI-Unterstützung formuliert), keine fremde Quelle.
   - Übungsbibliothek und Planvorlagen (4.1.2): Schritte in eigenen Worten, jeweils «basierend auf» der angegebenen Studie oder dem FIFA-11+-Manual; nichts wörtlich übernommen. Quellenliste: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md).
-  - Vereinswappen des FC Weinfelden-Bürglen im Header (seit 4.1.3), laut Projektleitung mündlich vom Verein für die App erlaubt. Seit Paket 16 nur noch lokal (`static/lokal/fcwb/`, nicht im Repository); öffentliche Builds zeigen ein neutrales SVG-Abzeichen (Kap. 4.1.17). Eine schriftliche Erlaubnis liegt nicht vor. Das Favicon ist ein eigenes, einfaches SVG.
+  - Vereinswappen des FC Weinfelden-Bürglen im Header (seit 4.1.3): Der Präsident des FC Weinfelden-Bürglen hat mir die Nutzung des Vereinswappens per Chat erlaubt (meine Angabe, 27.12.2026). Der Chat bleibt privat und liegt nicht im Repository. Ob das auch die öffentliche Website, das öffentliche Repository mit seinem Verlauf und die ans Wappen angelehnte Illustration auf den Trikots E und D umfasst, ist noch zu klären ([Frage 56](docs/offene-fragen.md)). Bis dahin zeigt die öffentliche App ein neutrales SVG-Abzeichen, das Wappen liegt nur lokal (Kap. 4.1.17). Das Favicon ist ein eigenes, einfaches SVG.
   - Bilder der fiktiven Figuren und das Startbild: mit KI erzeugt (ChatGPT, siehe Kap. 6.1), keine realen Personen beabsichtigt. Herkunft und Eingaben, soweit belegt: [Designentscheide 17](docs/designentscheide-17.md), [18](docs/designentscheide-18.md), [22](docs/designentscheide-22.md). Die Nutzungsrechte sind nicht abschliessend geklärt ([offene Frage 70](docs/offene-fragen.md)). Übungszeichnungen, Signet und Landschaft sind SVG-Grafiken, die mit KI für dieses Projekt entstanden.
   - Usability-Evaluation: SUS nach Brooke (1996), deutsche Fassung von Ruegenhagen und Rummel ([SAP Community, gemeinfrei](https://community.sap.com/t5/additional-blog-posts-by-sap/system-usability-scale-jetzt-auch-auf-deutsch/ba-p/13487686)); Einordnung nach Bangor, A., Kortum, P. & Miller, J. (2009). Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale. _Journal of Usability Studies_, 4(3), 114–123. [uxpajournal.org/?p=1440](https://uxpajournal.org/?p=1440); Kano-Auswertung nach Berger et al. (1993). Details in [docs/usability-test.md](docs/usability-test.md), Abschnitt 6.
   - Bibliotheken: SvelteKit/Svelte (MIT), MongoDB Node.js Driver (Apache 2.0), adapter-netlify (MIT).

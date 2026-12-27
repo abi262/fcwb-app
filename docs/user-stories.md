@@ -134,7 +134,7 @@ Fehlerseite», «Ungültige Einheit-ID …», «Status einer gelöschten Einheit
 ### US8 – Fortschritt über Wochen (Level, Serie, Pause)
 
 **Als** Spieler **möchte ich** für echte Trainingszeit XP sammeln und meine Wochen-Serie sehen, **damit** ich
-dranbleibe (Wunsch von Subi: «ein Punktesystem … damit wir dranbleiben»).
+dranbleibe (Wunsch eines Mitspielers: «ein Punktesystem … damit wir dranbleiben»).
 
 - Erledigen gibt XP nach Dauer (max. 90) und zeigt den Bonus; ein Levelaufstieg wird gefeiert, «Rückgängig» nimmt
   ihn zurück.

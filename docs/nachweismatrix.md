@@ -1,6 +1,6 @@
 # Nachweismatrix nach Bewertungsraster
 
-**Aktueller Stand: [Paket 26, 27.12.2026](#stand-paket-26-27122026).** Die anderen Tabellen zeigen frühere Stände.
+**Aktueller Stand: [Paket 27, 27.12.2026](#stand-paket-27-27122026).** Die anderen Tabellen zeigen frühere Stände.
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
 > Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
@@ -83,9 +83,26 @@ Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠�
 | B Methoden (10)               | ⚠️     | User Stories, Kano mit fünf Personen, Expertenreview                                                      | Weg vom Kano zur Umsetzung in [Designentscheide 25](designentscheide-25.md). Die Nachprüfung fehlt |
 | B Projektorganisation (5)     | ⚠️     | Issues, Branches, PRs mit CI                                                                              | Issues für Paket 24 und 25 anlegen, PR #52 und Redesign-PR abschliessen                            |
 
-## Stand Paket 26 (27.12.2026)
+## Stand Paket 27 (27.12.2026)
 
 Einschätzung der KI, **keine Note und keine Punkte**. Diese Tabelle ist der aktuelle Stand. ✅ nachgewiesen · ⚠️ teilweise · 🔲 offen.
+
+| Kriterium (Punkte)                      | Status | Nachweis                                                                                                                                                                                     | Was noch fehlt                                                                                                                         | Wer |
+| --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| Mindestanforderungen                    | ⚠️     | App und Repository öffentlich, Evaluation und KI-Deklaration im [README](../README.md)                                                                                                       | Live-App zeigt den Stand vom 20.12.2026 ([Plan](abgabe-checkliste.md#veröffentlichung-der-abgabeversion)); Umfang der Wappen-Erlaubnis | ich |
+| A Kernfunktion und Technik (15)         | ✅     | Workflows A bis C, [README 3.4](../README.md#34-prototype), [Prüfbericht 27](testbericht-ardor-xi-27.md)                                                                                     | Veröffentlichung, Trainer-Code für Dozierende                                                                                          | ich |
+| A Nutzerzentrierung, Bedienbarkeit (15) | ⚠️     | [README 3.3](../README.md#33-decide) mit Mockup-Bildern, [Vergleich](vergleich-mockup-app.md), axe, 320 bis 1280 px                                                                          | Neues Design mit Testpersonen nicht geprüft, kein Test mit Screenreader                                                                | ich |
+| A Vorgehen (15)                         | ✅     | [README 3](../README.md#3-vorgehen--artefakte), [Befragung](usability/befragung-uebung9.md), Skizzen, Mockup, [Entwicklungsprozess](entwicklungsprozess.md)                                  | Befragung mit dem Original abgleichen                                                                                                  | ich |
+| A Evaluation (10)                       | ⚠️     | [README 3.5](../README.md#35-validate): Runde 1, Runde 2, Folgetest mit fünf Spielern                                                                                                        | [Nachtest](usability/nachtest.md) vorbereitet und Personen organisiert, **nicht durchgeführt**; Angaben zu T3 bis T8 lückenhaft        | ich |
+| A Dokumentation und Video (5)           | ⚠️     | README nach Vorlage, [Reflexion](../README.md#63-reflexion), [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-27122026)                                                                  | **Das Video fehlt**, Reflexion gegenlesen                                                                                              | ich |
+| B Hohe Qualität (10)                    | ⚠️     | Unit- und E2E-Tests in zwei Browsern, axe, [CI](../README.md#422-end-to-end-tests-und-continuous-integration), [Lighthouse](lighthouse/README.md#messung-4--ardor-xi-lokaler-build-27122026) | Performance lokal 50 bis 100, auf der Live-App neu zu messen; [Treiber-Restrisiko](offene-fragen.md) (Frage 71)                        | ich |
+| B Produkt-Erweiterungen (15)            | ✅     | [README 4.1.1 bis 4.1.25](../README.md#4-erweiterungen-optional) nach Schema, mit Wegweiser                                                                                                  | Trainerfunktionen ohne Trainertest                                                                                                     | ich |
+| B Methoden und Artefakte (10)           | ⚠️     | User Stories, Kano mit fünf Personen, Expertenreview, Weg zur Rangliste in drei Schritten                                                                                                    | Nachprüfung der Rangliste im Nachtest                                                                                                  | ich |
+| B Projektorganisation (5)               | ⚠️     | Issues, Branches, PRs mit CI ([README 5](../README.md#5-projektorganisation-optional))                                                                                                       | Pakete 08.5 bis 23 ohne Issue (offen ausgewiesen), offene PRs abschliessen                                                             | ich |
+
+## Stand Paket 26 (27.12.2026)
+
+Historisch, ersetzt durch Paket 27. Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠️ teilweise · 🔲 offen.
 
 | Kriterium (Punkte)                      | Status | Nachweis                                                                                                                    | Was noch fehlt                                                                                            | Wer |
 | --------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --- |

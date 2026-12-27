@@ -9,7 +9,7 @@
 
 - Nach Übung 9 habe ich Punkte und Team-Fortschritt in Prozent bewusst weggelassen (README 3.3): Ein Häkchen
   sollte nicht als Leistung oder als Beitrag zum Aufstieg gelesen werden.
-- Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben.
+- Ein Mitspieler meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben.
   Maximo gab mir am 04.12.2026 die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre. Das sind
   zwei einzelne Rückmeldungen, keine systematische Befragung.
 - Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark

@@ -4,6 +4,8 @@ Werkzeug: Lighthouse 12 (Kommandozeile, Chromium, **mobile Emulation**: Moto G P
 Befehl: `npx lighthouse <URL> --only-categories=performance,accessibility,best-practices,seo`.
 Die HTML-Berichte in diesem Ordner lassen sich direkt im Browser öffnen.
 
+> Neuste Messung: [Messung 4, ARDOR XI (27.12.2026)](#messung-4--ardor-xi-lokaler-build-27122026).
+
 ## Messung 1 – Live-App vor den Verbesserungen (04.12.2026)
 
 | Seite                   | Performance | Accessibility | Best Practices | SEO | Bericht                                                        |
@@ -76,3 +78,36 @@ Kennzahlen Einstieg und Formular: First Contentful Paint 1.0 s, Largest Contentf
 
 Accessibility, Best Practices und SEO sind in allen Läufen 100. Der Badge gehört nicht zur App und wird auf der
 Live-Seite nur angezeigt, solange Netlify ihn einblendet. Ich ändere deshalb nichts am Code.
+
+## Messung 4 – ARDOR XI, lokaler Build (27.12.2026)
+
+Commit `9acce9f`, Lighthouse 13.7.0, mobil simuliert, Produktions-Build auf meinem PC mit Beispieldaten aus `fcwbDB_test`. **Keine Messung der
+Live-App:** Dort läuft noch der Stand vom 20.12.2026, und die Vorschau lässt sich nicht messen (HTTP 401). «Heute» dreimal gemessen (59, 61, 61),
+die anderen Seiten einmal.
+
+| Seite                                                        | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ------------------------------------------------------------ | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/` ([Bericht](lokal-2026-12-27-heute.html))           | 61          | 100           | 100            | 100 | 2.9 s | 9730 ms |
+| Einheit                                                      | 73          | 100           | 100            | 100 | 1.1 s | 1140 ms |
+| Training                                                     | 100         | 100           | 100            | 100 | 1.1 s | 10 ms   |
+| Rangliste                                                    | 68          | 100           | 100            | 100 | 0.9 s | 4620 ms |
+| Kabine ([Bericht](lokal-2026-12-27-kabine.html))             | 50          | 100           | 100            | 100 | 3.9 s | 9760 ms |
+| Trainer-Übersicht ([Bericht](lokal-2026-12-27-trainer.html)) | 97          | 100           | 100            | 100 | 2.6 s | 10 ms   |
+| Formular `/trainer/neu`                                      | 70          | 100           | 100            | 100 | 0.9 s | 3370 ms |
+| Einstieg `/wer-bist-du`                                      | 70          | 100           | 96             | 100 | 2.6 s | 1610 ms |
+
+LCP = Largest Contentful Paint, TBT = Total Blocking Time. Cumulative Layout Shift ist überall 0.
+
+**Warum die Performance so schwankt:** Fast der ganze Abzug kommt von TBT. In der Aufzeichnung von «Heute» dauert eine einzige Aufgabe im
+Hauptthread 2.8 s, verbraucht dort aber **keine Rechenzeit** (0 ms CPU). Zur gleichen Zeit wartet auch der Zeichen-Thread, und der Grafikprozess
+ist beschäftigt. Der Browser wartet also, statt Code der App auszuführen; Lighthouse rechnet die Wartezeit danach für ein langsames Handy hoch.
+Dafür sprechen auch das schlichte Formular mit 3370 ms und «Training», das in einem früheren Lauf 66 und jetzt 100 erreichte. Mit echter vierfacher
+Drosselung in Playwright dauerte die längste Aufgabe auf «Heute» rund 0.4 bis 0.6 s.
+
+Das spricht für einen Einfluss der Messumgebung. **Bewiesen ist es nicht.** Ohne Animationen und ohne Figuren blieb der Wert ähnlich.
+
+**Sicher bestätigt:** Grosse Figurenbilder kosten Zeit (LCP 2.9 s auf «Heute», 3.9 s in der Kabine; empfohlen sind höchstens 2.5 s). Kleinere
+Bildvarianten wären der nächste Schritt. Nicht umgesetzt, weil das kurz vor der Abgabe viele Bilder und Tests betrifft. Auf
+`/wer-bist-du` ist ein Bild für scharfe Bildschirme etwas zu klein (Best Practices 96).
+
+**Offen:** nach der Veröffentlichung dieselben Seiten auf der Live-App messen.

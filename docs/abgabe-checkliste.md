@@ -4,26 +4,28 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (27.12.2026, Paket 26)
+## Aktueller Stand (27.12.2026, Paket 27)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-26-27122026). Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 ist lokal committet, aber nicht gepusht.
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-27-27122026). Alle weiteren Abschnitte sind **historisch**, ausser
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 ist auf PR #59 gepusht (`5f9e15d`, CI grün). Paket 27 ist nur lokal committet.
 
-**Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Issues #57 und #58, PR #59 mit grüner CI · Fragen 75 bis 77
-entschieden · Eigenleistung und Reflexion eingetragen.
+**Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Push von Paket 26 · Issues #57, #58, #60 und #61 · Fragen 75
+bis 77 entschieden · Eigenleistung und Reflexion eingetragen · sechs Figma-Screens im README · Nutzung des Wappens per Chat erlaubt (meine
+Angabe) · drei bis fünf Spieler für den Nachtest organisiert.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-- [ ] Änderungen aus Paket 26 ansehen, Reflexion 6.3 gegenlesen und bestätigen
-- [ ] Push auf PR #59 freigeben (Issues [#60](https://github.com/abi262/fcwb-app/issues/60) und [#61](https://github.com/abi262/fcwb-app/issues/61) sind angelegt)
-- [ ] Sechs Screens aus Figma exportieren (README 3.3)
+- [ ] Änderungen aus Paket 26 und 27 ansehen, Reflexion 6.3 gegenlesen und bestätigen
+- [ ] Push von Paket 27 auf PR #59 freigeben
+- [ ] [Nachtest](usability/nachtest.md) mit den organisierten Spielern und dem Trainer durchführen, Ergebnisse eintragen. Ersetzt die [Nachprüfung der Rangliste](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)
+- [ ] Befragung aus Übung 9 mit dem Originalmaterial [abgleichen](usability/befragung-uebung9.md#abgleich-mit-dem-original-von-mir)
 - [ ] Offene Angaben ergänzen: Stürmer (Code, Datum), Rückmeldungen T3 bis T8, Werkzeug und Datum der Figurenbilder
-- [ ] Umfang der Zustimmung von E1 prüfen: Gilt sie für ein öffentliches Repository? Vorher kommt das PDF nicht hinein
-- [ ] Nutzungsrechte der KI-Bilder ([Frage 70](offene-fragen.md)) und schriftliche Erlaubnis für das Wappen klären
+- [ ] Präsidenten nach dem Umfang der Wappen-Erlaubnis fragen ([Frage 56](offene-fragen.md), Text liegt bereit)
+- [ ] Namen der Personas klären ([Frage 78](offene-fragen.md)) und Nutzungsrechte der KI-Bilder ([Frage 70](offene-fragen.md))
+- [ ] E1: Erlaubnis zur Veröffentlichung **bleibt vorerst offen**. Das PDF kommt nicht ins Repository ([Frage 79](offene-fragen.md))
 - [ ] Weg für den Trainer-Code mit den Dozierenden klären
 - [ ] [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen
 - [ ] Video aufnehmen, an einem Tag von Montag bis Freitag
-- [ ] Freiwillig, stärkt die Evaluation: Rangliste mit drei Spielern nachprüfen ([Plan](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)), Trainer eine Aufgabe lösen lassen
 - [ ] ZIP erstellen, prüfen und bis 10.01.2027 abgeben
 
 ## Veröffentlichung der Abgabeversion
@@ -41,7 +43,7 @@ entschieden · Eigenleistung und Reflexion eingetragen.
 **Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
 Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 
-1. [ ] Paket 26 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+1. [ ] Nachtest abschliessen. Paket 27 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
        `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
        Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
@@ -52,6 +54,16 @@ Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 6. [ ] Alte PRs #37, #44 und #45 schliessen. **Danach keinen PR mehr bauen**, sonst setzt der Vorschau-Build die Daten der Live-App zurück.
 7. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
 8. [ ] Video aufnehmen, ZIP aus `main` erstellen.
+
+**Mögliche gegenseitige Beeinflussung, solange Personen testen oder bewerten:**
+
+| Was                                                              | Getrennt pro Person?        | Folge                                                                     |
+| ---------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------- |
+| Beispielprofil und eigene Demo: Status, Trikot, eigene Einheiten | ja, eigene Kopie für 7 Tage | keine Beeinflussung                                                       |
+| «Gemeinsame Beispielspieler»                                     | nein                        | nicht für Tests verwenden                                                 |
+| Trainer: Einheiten, Aufgebot, Aufstellung, Teamziel              | nein                        | nur eine Person gleichzeitig als Trainer                                  |
+| «Testdaten zurücksetzen»                                         | nein                        | wirkt auf alle gemeinsamen Daten, laufende Demos bleiben                  |
+| Neuer Vorschau-Build eines PRs                                   | nein                        | lädt `fcwbDB_preview` neu, also auch die Live-App nach dem Vorschlag oben |
 
 **Rückweg:** In Netlify unter «Deploys» den vorherigen Production-Deploy wieder veröffentlichen.
 **Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. Es wurden

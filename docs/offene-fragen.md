@@ -271,7 +271,11 @@ entschieden.
       Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
       seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
       Die Git-Historie enthält die früheren Fassungen weiterhin (bewusst nicht umgeschrieben).
-    - Vorschlag: Schriftliche Bestätigung einholen; danach Wappen zurück nach static/ und Abzeichen ersetzen.
+    - **Nachtrag 27.12.2026 (meine Angabe):** Der Präsident hat mir die Nutzung per Chat erlaubt. Der Chat bleibt privat, die KI hat ihn nicht
+      gesehen. Noch zu klären ist der Umfang: öffentliche Website, öffentliches Repository mit Verlauf und alten Screenshots (Frage 59),
+      veränderte Darstellung auf den Trikots E und D, Dauer nach der Abgabe.
+    - Vorschlag: kurz nachfragen: «Gilt deine Erlaubnis auch für die öffentliche Website, das öffentliche GitHub-Repository mit den bisherigen
+      Bildern und das leicht veränderte Wappen auf den Trikots, auch nach der Abgabe?» Bis dahin bleibt das neutrale Abzeichen.
 57. **Rechte an den Trikotbildern.**
     - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
       nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
@@ -350,3 +354,10 @@ entschieden.
 77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?** _Entschieden am 27.12.2026 (ich): Entfernt. Die freiwillige Rangliste der Woche und die Spielstatistik aus bestätigten Berichten bleiben._
     - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
     - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.
+78. **Namen der Personas (Paket 27, Datenschutz).**
+    - Kontext: Die Proto-Personas heissen wie die Personen, die ich in Übung 9 befragt habe. Vornamen und Rollen stehen im öffentlichen README, im
+      Mockup und in der App («Aaron»). Aussagen eines Mitspielers sind seit Paket 27 ohne Namen formuliert, die neue Auswertung nutzt B1 bis B3.
+    - Vorschlag: Die drei Personen kurz um Erlaubnis bitten. Sonst vor der Abgabe erfundene Namen verwenden.
+79. **Umfang der Zustimmung zum Expertenbericht E1.** _Bleibt vorerst offen (ich, 27.12.2026)._
+    - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
+    - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.

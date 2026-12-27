@@ -816,6 +816,21 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   (zeitabhängiger Test, danach mehrfach bestanden). Drehbuch in der lokalen App durchgespielt.
 - **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 26 ansehen]_
 
+## Paket 27: Qualitätskontrolle und Abgabevorbereitung (27.12.2026, lokal)
+
+- **[PL] Eigener Auftrag und Angaben:** Unabhängig prüfen, nur bestätigte Fehler beheben, keine neuen Funktionen, kein Push. Von mir kommen die
+  Figma-Originalbilder, der Weg der Befragung in Übung 9 (WhatsApp und Sprachmemos), die organisierten Spieler für den Nachtest und die
+  Erlaubnis für das Wappen per Chat. Die Zustimmung zu E1 lasse ich offen.
+- **KI-Werkzeuge:** Claude Code mit Claude Opus 5.6, ChatGPT für die Formulierung des Auftrags. Keine neuen Bilder erzeugt.
+- **[KI] Übernommener Anteil:** zwei Darstellungskorrekturen im Trainerbereich mit Test, Lighthouse-Messung, [Bildvergleich](vergleich-mockup-app.md),
+  [Auswertung der Befragung](usability/befragung-uebung9.md) aus meiner Zusammenfassung, ergänzter Nachtest, Checklisten.
+- **Grenze der KI:** Originalnachrichten und Wappen-Chat hat sie nicht gesehen. Beides steht als meine Angabe in der Dokumentation. Die Ursache der
+  tiefen Performance-Werte konnte sie nur eingrenzen, nicht beweisen.
+- **Fehler der KI und Korrektur:** Frühere automatische Prüfungen bemerkten nicht, dass Wörter im Trainerbereich mitten im Wort brachen («Mannsch-aft»).
+  Erst die Durchsicht der Bilder zeigte es. Neu prüft das ein Test.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 27](testbericht-ardor-xi-27.md).
+- **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 27 ansehen]_
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.
