@@ -62,7 +62,7 @@ keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in P
 **ZIP prüfen (nach dem letzten Commit):**
 
 - [ ] Zuerst lokales `main` auf den Stand von GitHub bringen, dann `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
-- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 105 MB, davon 91 MB Screenshots (gemessen am 27.12.2026)
+- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 46 MB (gemessen am 27.12.2026, vorher 104 MB)
 - [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
 - [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
 - [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
