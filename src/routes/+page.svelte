@@ -68,6 +68,21 @@
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt">
+	{#if data.willkommen}
+		<!-- F-B1: what the app is for and where to start; compact, so the next task stays in view -->
+		<section class="karte willkommen" aria-labelledby="willkommen-titel">
+			<h2 id="willkommen-titel">Willkommen bei ARDOR XI</h2>
+			<p>
+				Die App begleitet dein Training in der Winterpause. Beginne mit der Karte hier darunter.
+			</p>
+			<div class="willkommen-aktionen">
+				<form method="POST" action="?/willkommenAusblenden" {@attach sperreBeimSenden()}>
+					<button class="btn btn-sekundaer" type="submit">Verstanden</button>
+				</form>
+				<a href="/hilfe">Wo finde ich was?</a>
+			</div>
+		</section>
+	{/if}
 	<!-- Paket 08: the next task on the first screen -->
 	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
 	{#if data.lage.art === 'training' && data.naechste}
@@ -303,6 +318,24 @@
 		align-items: center;
 		min-height: 44px;
 		font-weight: 600;
+	}
+	.willkommen {
+		padding: var(--abstand-3) var(--abstand-4);
+	}
+	.willkommen h2,
+	.willkommen p {
+		margin: 0;
+	}
+	.willkommen-aktionen {
+		display: flex;
+		align-items: center;
+		gap: var(--abstand-4);
+		margin-top: var(--abstand-2);
+	}
+	.willkommen-aktionen a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 	.teamwoche-offen {
 		margin: 0;

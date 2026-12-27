@@ -36,7 +36,7 @@ import { aufgebotFuer } from '#lib/server/team.js';
 import { auraFuer, charakterInfo, effekteFuer } from '#lib/ardor.js';
 import { figurFuer } from '#lib/aussehen.js';
 import { einladung } from '#lib/erwachen.js';
-import { einfuehrungOffen } from '#lib/einfuehrung.js';
+import { einfuehrungOffen, willkommenOffen } from '#lib/einfuehrung.js';
 import { passtZuZiel } from '#lib/entwicklung.js';
 import { uebungenNachId } from '#lib/server/ardorKarte.js';
 
@@ -162,6 +162,7 @@ export async function load({ url, cookies }) {
 		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(k),
 		zielHinweis,
 		einfuehrung: einfuehrungOffen(spieler),
+		willkommen: willkommenOffen(spieler),
 		// the introduction contains the invitation already
 		erwachen:
 			spieler.ardor?.erwachen?.einladungAus || einfuehrungOffen(spieler)
@@ -181,6 +182,17 @@ export const actions = {
 	erwachenAusblenden: async ({ cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
 		if (!(await db.setzeArdor(spieler._id, { 'erwachen.einladungAus': true }))) {
+			return fail(500, { fehler: 'Das hat nicht geklappt. Bitte versuche es nochmals.' });
+		}
+		redirect(303, '/');
+	},
+	// F-B1: close the short welcome of a sample profile (only in the own demo)
+	willkommenAusblenden: async ({ cookies }) => {
+		const spieler = await gewaehlterSpieler(cookies);
+		if (
+			willkommenOffen(spieler) &&
+			!(await db.setzeArdor(spieler._id, { 'einfuehrung.fertig': true }))
+		) {
 			return fail(500, { fehler: 'Das hat nicht geklappt. Bitte versuche es nochmals.' });
 		}
 		redirect(303, '/');

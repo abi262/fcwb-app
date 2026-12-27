@@ -345,3 +345,23 @@ test('Neue Seiten: keine axe-Fehler und kein seitliches Scrollen bei 320 px', as
 		await pruefe(pfad);
 	}
 });
+
+test('Beispielprofil: kurzes Willkommen erklärt den Einstieg und bleibt nach «Verstanden» weg (F-B1)', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 640 });
+	await starte(page, /Flügel mit laufender Woche/);
+	await expect(page).toHaveURL(/\/$/);
+	const willkommen = page.getByRole('region', { name: 'Willkommen bei ARDOR XI' });
+	await expect(willkommen).toContainText('Beginne mit der Karte hier darunter.');
+	await expect(willkommen.getByRole('link', { name: 'Wo finde ich was?' })).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+	const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+	expect(violations.map((v) => v.id)).toEqual([]);
+	await page.waitForLoadState('networkidle');
+	await willkommen.getByRole('button', { name: 'Verstanden' }).click();
+	await expect(willkommen).toHaveCount(0);
+	await page.reload();
+	await expect(page.getByText('1 von 3')).toBeVisible();
+	await expect(willkommen).toHaveCount(0);
+});

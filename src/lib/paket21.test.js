@@ -5,6 +5,7 @@ import {
 	STARTPROFIL,
 	einfuehrungOffen,
 	einfuehrungSchritt,
+	willkommenOffen,
 	naechsterSchritt
 } from './einfuehrung.js';
 import { wochenGutschrift } from './kabine.js';
@@ -17,6 +18,17 @@ const formular = (werte) => {
 	for (const [k, v] of Object.entries(werte)) for (const x of [v].flat()) f.append(k, x);
 	return f;
 };
+
+describe('Kurzes Willkommen beim Beispielprofil (F-B1)', () => {
+	it('erscheint nur in der Demo eines Beispielprofils und nur bis zum Schliessen', () => {
+		expect(willkommenOffen({})).toBe(false);
+		expect(willkommenOffen({ demo: { vorlage: 'neu' } })).toBe(false);
+		expect(willkommenOffen({ demo: { vorlage: 'fluegel' } })).toBe(true);
+		expect(
+			willkommenOffen({ demo: { vorlage: 'fluegel' }, ardor: { einfuehrung: { fertig: true } } })
+		).toBe(false);
+	});
+});
 
 describe('Einführung', () => {
 	it('zeigt Schritte nach dem Profil erst mit Profil', () => {

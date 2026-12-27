@@ -35,3 +35,12 @@ export function einfuehrungOffen(spieler) {
 	if (spieler?.demo?.vorlage !== 'neu' || spieler.ardor?.einfuehrung?.fertig) return null;
 	return { nr: IDS.indexOf(einfuehrungSchritt(spieler)) + 1, anzahl: IDS.length };
 }
+
+/**
+ * Short welcome on «Heute» for a demo with a ready profile (finding F-B1: purpose and start unclear).
+ * It is shown until the player closes it. The own demo has the full introduction instead.
+ */
+export function willkommenOffen(spieler) {
+	const vorlage = spieler?.demo?.vorlage;
+	return Boolean(vorlage) && vorlage !== 'neu' && !spieler.ardor?.einfuehrung?.fertig;
+}

@@ -63,8 +63,12 @@ test('Startseite: Bewegung endet nach höchstens 5 Sekunden und ist abschaltbar'
 	await context.clearCookies();
 	await page.goto('/wer-bist-du', { waitUntil: 'commit' });
 	await page.locator('.partikel').first().waitFor({ state: 'attached' });
-	const an = await bewegung();
-	expect(an.anzahl).toBeGreaterThan(5);
+	// the elements can exist before their styles are applied: wait until the animations have started
+	let an;
+	await expect(async () => {
+		an = await bewegung();
+		expect(an.anzahl).toBeGreaterThan(5);
+	}).toPass({ timeout: 4000, intervals: [50] });
 	expect(an.ende).toBeLessThanOrEqual(5000);
 	// usable at once, while the light still moves
 	await expect(page.getByRole('button', { name: 'Eigene Demo starten' })).toBeEnabled();
