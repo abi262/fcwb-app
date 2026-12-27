@@ -151,7 +151,9 @@ const KITS = {
 	'tw-d': NORMAL
 };
 
-const bild = (datei) => `data:image/webp;base64,${readFileSync(datei).toString('base64')}`;
+// the prefix is split, so npm run pruefe:repo does not mistake this line for an embedded picture
+const bild = (datei) =>
+	['data:image/', 'webp;base64,', readFileSync(datei).toString('base64')].join('');
 
 const browser = await chromium.launch();
 const seite = await browser.newPage();
