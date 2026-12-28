@@ -7,7 +7,7 @@
 ## Aktueller Stand (27.12.2026, Paket 27)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-27-27122026). Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 ist auf PR #59 gepusht (`5f9e15d`, CI grün). Paket 27 ist nur lokal committet.
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 und 27 sind auf PR #59 gepusht. Massgebend ist die CI des neusten Commits.
 
 **Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Push von Paket 26 · Issues #57, #58, #60 und #61 · Fragen 75
 bis 77 entschieden · Eigenleistung und Reflexion eingetragen · sechs Figma-Screens im README · Nutzung des Wappens per Chat erlaubt (meine
@@ -16,7 +16,6 @@ Angabe) · drei bis fünf Spieler für den Nachtest organisiert.
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
 - [ ] Änderungen aus Paket 26 und 27 ansehen, Reflexion 6.3 gegenlesen und bestätigen
-- [ ] Push von Paket 27 auf PR #59 freigeben
 - [ ] [Nachtest](usability/nachtest.md) mit den organisierten Spielern und dem Trainer durchführen, Ergebnisse eintragen. Ersetzt die [Nachprüfung der Rangliste](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)
 - [ ] Befragung aus Übung 9: Personen sind zugeordnet. Noch offen: Aussagen gegenhören und Original der Trainerantwort vom 15.11. suchen ([Liste](usability/befragung-uebung9.md#abgleich-durch-mich))
 - [ ] Offene Angaben ergänzen: Stürmer (Code, Datum), Rückmeldungen T3 bis T8, Werkzeug und Datum der Figurenbilder

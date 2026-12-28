@@ -32,6 +32,9 @@ automatisch auf Wörter untersucht, die mitten im Wort brechen, und auf zu klein
 
 Neu ist ein Test in `design.spec.js`. Er prüft Navigation und Aufgebot des Trainers bei vier Breiten.
 
+**Nachtrag 28.12.2026:** Dieser Test schlug in GitHub Actions fehl. Mit der breiteren Schrift dort brachen «Mannschaft» und «Organisation» bei
+360 px weiterhin um. Die Breite der fünf Einträge richtet sich jetzt nach dem Text. Der Test prüft zusätzlich mit einer breiten Schrift.
+
 Die Workflows für Spieler und Trainer deckt der E2E-Lauf ab: erledigen, auslassen, andere Aktivität, korrigieren, Rangliste, Kabine, Saisonreise,
 Demo, Planung, Aufgebot, Aufstellung, Spielbericht, Rollen und Fehlermeldungen.
 

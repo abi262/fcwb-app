@@ -209,9 +209,13 @@ test('P24: der Name auf der Karte bricht nicht mitten im Wort', async ({ page })
 });
 
 test('P27: Navigation und Aufgebot des Trainers brechen nicht mitten im Wort', async ({ page }) => {
-	for (const breite of [360, 390, 768, 1280]) {
+	const breiten = [360, 390, 768, 1280];
+	// second round with a wide font: system fonts differ (GitHub Actions and some Android phones)
+	const faelle = [null, 'Verdana, "DejaVu Sans"'].flatMap((s) => breiten.map((b) => [b, s]));
+	for (const [breite, schrift] of faelle) {
 		await page.setViewportSize({ width: breite, height: 800 });
 		await page.goto('/trainer/team');
+		if (schrift) await page.evaluate((s) => (document.body.style.fontFamily = s), schrift);
 		const gebrochen = await page
 			.locator('.trainer-nav a span, fieldset:has(legend) .haken')
 			.evaluateAll((teile) => {
@@ -230,6 +234,6 @@ test('P27: Navigation und Aufgebot des Trainers brechen nicht mitten im Wort', a
 				}
 				return funde;
 			});
-		expect(gebrochen, `${breite} px`).toEqual([]);
+		expect(gebrochen, `${breite} px, ${schrift ?? 'Systemschrift'}`).toEqual([]);
 	}
 });

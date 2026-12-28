@@ -203,9 +203,15 @@
 			padding-bottom: env(safe-area-inset-bottom);
 			box-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
 		}
-		ul {
+		/* width by label, not five equal columns: with a wide system font «Organisation» broke inside the word */
+		.trainer-nav ul {
+			display: flex;
 			padding: 0.3rem var(--abstand-1);
 			gap: 0.2rem;
+		}
+		.trainer-nav li {
+			flex: 1 1 auto;
+			min-width: 0;
 		}
 		.trainer-nav a {
 			flex-direction: column;
