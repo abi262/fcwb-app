@@ -2,6 +2,7 @@
 
 > Zum Ausdrucken. Die unterschriebenen Blätter bleiben auf Papier bei mir und werden **nicht** ins Repository
 > gestellt oder eingescannt. Im Repository erscheinen die Testpersonen nur als T1–T5.
+> Für den Kurztest zu Paket 29 gilt die [kürzere Fassung](kurztest-einverstaendnis.md).
 
 **Projekt:** Prototyp «FCWB Rückrunde», Modul Prototyping, ZHAW, HS 2026
 **Durchgeführt von:** Abilasan (Projektverantwortlicher)

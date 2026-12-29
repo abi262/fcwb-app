@@ -13,13 +13,28 @@
 | 4       | Ist klar, was zur nächsten Belohnung fehlt?          | F-B2                                 |
 | 5       | Versteht man, was andere von einem sehen?            | N1, N3                               |
 
-## Ablauf, rund zehn Minuten pro Person
+## Ablauf, rund 15 Minuten pro Person
 
 - **Drei Spieler** genügen, Codes K1 bis K3 (nicht verwechseln mit den Korrekturen K1 bis K4). Am besten ist jemand dabei, der die App noch nicht kennt.
 - Montag bis Freitag, eigenes Handy, neues privates Browserfenster. Commit der Vorschau notieren: ……………
-- [Einverständnis](einverstaendnis.md) unterschreiben lassen, lautes Denken erklären ([Leitfaden](moderationsleitfaden.md)).
+- [Einverständnis](kurztest-einverstaendnis.md) unterschreiben lassen, lautes Denken erklären ([Leitfaden](moderationsleitfaden.md)).
 - Vorschau öffnen. **Aufgabe 1 auf der Startseite stellen.** Danach selbst «App direkt ausprobieren» → «Flügel mit laufender Woche» öffnen und das Handy zurückgeben.
-- Aufgaben einzeln vorlesen und nichts erklären. Zeit ab dem Vorlesen. Frühestens nach einer Minute ohne Fortschritt helfen und das notieren.
+- Aufgaben einzeln vorlesen und nichts erklären. Pro Person ein [Einzelprotokoll](kurztest-29-protokoll.md).
+
+| Teil | Inhalt                                     | Minuten |
+| ---- | ------------------------------------------ | ------- |
+| 1    | Begrüssung, Einverständnis, lautes Denken  | 2       |
+| 2    | fünf Aufgaben                              | 8       |
+| 3    | drei Fragen                                | 2       |
+| 4    | SUS, von der Person allein ausgefüllt      | 2       |
+| 5    | Dank, danach sofort Feedback Grid ergänzen | 1       |
+
+## Zeit messen
+
+- **Start:** letztes Wort der vorgelesenen Aufgabe. **Stopp:** Bedingung aus «Gelöst, wenn» erfüllt, oder die Person sagt «fertig».
+- Eine Stoppuhr auf einem zweiten Gerät, ganze Sekunden. Fällt sie aus, das Feld leer lassen und **nicht schätzen**.
+- Frühestens nach 60 Sekunden ohne Fortschritt ein Hinweis, zuerst «Wo würdest du das suchen?». Höchstens zwei Hinweise, Wortlaut notieren.
+- Nach drei Minuten abbrechen und **A** eintragen. Lautes Denken kostet Zeit, darum die Sekunden nie als Leistung der App ausgeben.
 
 ## Aufgaben zum Vorlesen
 
@@ -43,20 +58,45 @@
 
 ## Protokoll
 
-**O** ohne Hilfe · **H** mit Hinweis · **A** abgebrochen · **N** nicht gemacht. Dazu die Zeit in Sekunden.
+Pro Person ein [Einzelprotokoll](kurztest-29-protokoll.md). Danach alle drei in die [CSV-Vorlage](rohdaten/kurztest-29-vorlage.csv) übertragen und als
+`kurztest-29-antworten.csv` speichern. Codes: **O** ohne Hilfe · **H** mit Hinweis · **T** teilweise · **A** abgebrochen · **N** nicht gestellt.
 
-| Person | kannte die App? | 1   | 2   | 3   | 4   | 5   | SUS (freiwillig) | wörtliche Aussage |
-| ------ | --------------- | --- | --- | --- | --- | --- | ---------------- | ----------------- |
-| K1     |                 |     |     |     |     |     |                  |                   |
-| K2     |                 |     |     |     |     |     |                  |                   |
-| K3     |                 |     |     |     |     |     |                  |                   |
+## Auswertung
 
-| Hat geholfen | Hat gestört | Frage | Idee |
-| ------------ | ----------- | ----- | ---- |
-|              |             |       |      |
+1. **Lösungen zählen**, zum Beispiel «2 von 3 ohne Hilfe, 1 mit Hinweis». Gelöst sind O und H, sie werden immer getrennt genannt. T und A zählen nicht als gelöst, N zählt nicht mit.
+2. **Zeit pro Aufgabe:** alle Einzelwerte und der mittlere Wert (Median) der gelösten Durchgänge. Keine Prozente und kein Vergleich mit früheren Tests, weil die Aufgaben anders sind.
+3. **SUS:** ungerade Aussagen Antwort − 1, gerade 5 − Antwort, Summe × 2.5. Einzelwerte und Mittelwert mit n nennen. Unvollständige Bögen nicht zählen.
+4. **Befunde:** jede Schwierigkeit mit Person, Aufgabe und Beobachtung als K-B1, K-B2 und so weiter. Schweregrad 0 bis 4 setze ich, nicht die KI.
+5. **Issue Map ergänzen:** [neue Zeilen](issue-map.md) für K1 bis K3 mit Priorität und Handlungsempfehlung.
+6. **README 3.5** nachführen: Ablauf, Zahlen, Befunde, Folgen. Auch schlechte Ergebnisse kommen hinein.
+
+| Aufgabe | O   | H   | T   | A   | Zeiten K1 / K2 / K3 | Median | Befunde |
+| ------- | --- | --- | --- | --- | ------------------- | ------ | ------- |
+| 1       |     |     |     |     |                     |        |         |
+| 2       |     |     |     |     |                     |        |         |
+| 3       |     |     |     |     |                     |        |         |
+| 4       |     |     |     |     |                     |        |         |
+| 5       |     |     |     |     |                     |        |         |
 
 ## Was die Ergebnisse auslösen (Vorschlag, von mir vor dem Test zu bestätigen 🔲)
 
 - Brauchen zwei von drei Personen bei **Aufgabe 3** Hilfe, werden die beiden Knöpfe auf «Heute» wieder gleich stark.
 - Brauchen zwei Personen bei einer anderen Aufgabe Hilfe, wird nur der Text oder der Platz dieser Stelle verbessert. Keine neue Funktion.
 - Drei Personen zeigen Probleme, beweisen aber keine Wirkung. Keine Prozente, keine Durchschnitte ohne Angabe von n.
+
+## Checkliste
+
+**Vorher**
+
+- [ ] Regeln oben bestätigen, bevor die erste Person testet
+- [ ] Vorschau selbst einmal durchspielen, Commit aufschreiben. Bis alle drei getestet haben, nichts pushen (ein neuer Build löscht die Demos)
+- [ ] Drei Einverständnisse, drei Protokolle und drei SUS-Bögen drucken, Stoppuhr bereitlegen
+
+**Nach jeder Person**
+
+- [ ] Protokoll sofort fertig ausfüllen, privates Browserfenster schliessen
+- [ ] Zwischen den Personen nichts an der App ändern
+
+**Am Schluss**
+
+- [ ] CSV ausfüllen, auswerten, Issue Map und README ergänzen, unterschriebene Blätter privat aufbewahren
