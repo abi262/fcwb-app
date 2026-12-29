@@ -2,7 +2,7 @@
 
 > **Kein Usability-Test.** Eine KI hat die App im Browser bedient und fünf Rollen angenommen. Es gab **keine Testpersonen**. Die Rollen zählen nicht
 > zur Stichprobe. SUS-Markierungen und Antworten aus dem Dokument sind erfunden (simuliert) und stehen deshalb nirgends in der
-> [Evaluation](../../README.md#35-validate). Der [Nachtest](nachtest.md) mit Menschen bleibt offen.
+> [Evaluation](../../README.md#35-validate). Der [Nachtest](nachtest.md#ergebnisse-29122026) mit Menschen fand am 29.12.2026 statt.
 
 ## Methode
 
@@ -42,7 +42,7 @@ den Willkommenstext nicht sieht. Der Text kam mit Paket 26 dazu. K1 ist also ein
 
 ## Nur Rolleneinschätzung, kein Befund
 
-Diese Aussagen hat die KI für eine Rolle formuliert. Sie sind **Hypothesen für den Nachtest** und dürfen nicht als Nutzermeinung zitiert werden.
+Diese Aussagen hat die KI für eine Rolle formuliert. Sie waren **Hypothesen für den Nachtest** ([Vergleich mit den echten Aussagen](nachtest.md#vergleich-mit-der-ki-simulation-keine-empirischen-daten)) und dürfen nicht als Nutzermeinung zitiert werden.
 
 | Einschätzung                                                                        | Rolle      | Im Nachtest beobachten                      |
 | ----------------------------------------------------------------------------------- | ---------- | ------------------------------------------- |
@@ -69,7 +69,8 @@ Diese Aussagen hat die KI für eine Rolle formuliert. Sie sind **Hypothesen für
 
 ## Korrekturplan
 
-**Status:** Vorschlag, wartet auf meine Freigabe 🔲. Nichts davon ist umgesetzt.
+**Status:** Von mir freigegeben und umgesetzt am 29.12.2026, **nach** dem Nachtest. Die drei Testpersonen haben diese Änderungen nicht gesehen. Prüfung:
+[Prüfbericht 28](../testbericht-ardor-xi-28.md).
 
 | Schritt | Änderung                                                                                                                                                    | Fertig, wenn                                                                                                                                                  |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,7 +80,7 @@ Diese Aussagen hat die KI für eine Rolle formuliert. Sie sind **Hypothesen für
 | 4 (K4)  | Im Formular «Für …» mit dem Namen aus der Planung, beim Erfassen und Bearbeiten                                                                             | Name stimmt mit der Seite Planung überein                                                                                                                     |
 | 5       | Lint, Check, Unit- und E2E-Tests, Prüfbericht. Danach **ein** Push zusammen mit `ffee7bc`                                                                   | CI grün, neuer Commit im Nachtest-Protokoll notiert                                                                                                           |
 
-K5 bleibt bis nach dem Nachtest offen. Keine neuen Abhängigkeiten, keine Änderung an Datenbank, Punkten oder Rangliste-Regeln.
+K5 wird nicht umgesetzt: Beide Spieler haben A5 im Nachtest erfüllt. Keine neuen Abhängigkeiten, keine Änderung an Datenbank, Punkten oder Rangliste-Regeln.
 
-**Reihenfolge:** Am sinnvollsten vor der ersten Testperson. Sonst testen alle einen Mangel, der schon bekannt ist. Hat jemand schon getestet, wird die
+**Reihenfolge (Empfehlung vom 28.12.2026, so nicht eingetroffen):** Am sinnvollsten vor der ersten Testperson. Sonst testen alle einen Mangel, der schon bekannt ist. Hat jemand schon getestet, wird die
 Version pro Person notiert.

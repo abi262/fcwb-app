@@ -636,8 +636,8 @@ zählt nicht in die Erfolgsquoten, den SUS oder den Kano. E1 ist dieselbe Person
 - **Einordnung:** Ein einzelner Experte findet viele, aber nicht alle Probleme, und bewertet sie aus seiner Sicht. Die Befunde
   ergänzen den Test mit der Zielgruppe; was davon umgesetzt wird, entscheide ich nach Runde 2 zusammen mit den Resultaten aller
   Testpersonen und dem Kano ([offene-fragen.md](offene-fragen.md), Abschnitt G).
-- **Nachweis:** 🔲 _[PDF des Reviews als `docs/usability/rohdaten/experten-review-E1.pdf`, sobald E1 der Veröffentlichung
-  zugestimmt hat; sonst bleibt es bei dieser Zusammenfassung]_
+- **Nachweis:** [Anonymisierte Abschrift aller 34 Befunde](usability/experten-review-E1.md), mit Zustimmung von E1 (meine Angabe, 29.12.2026). Das Original-PDF liegt
+  nicht im Repository.
 
 ## 12. Folgetest ARDOR XI (Dezember 2026)
 
@@ -741,14 +741,14 @@ Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
 | F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | gering  | keine geplant                                                            | #     |
 | F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
 
-Schwere und Massnahmen: mein Entscheid vom 24.12.2026. F-B1 ist seit dem 27.12.2026 auch für Beispielprofile umgesetzt; geprüft wird es im [Nachtest](usability/nachtest.md).
+Schwere und Massnahmen: mein Entscheid vom 24.12.2026. F-B1 ist seit dem 27.12.2026 auch für Beispielprofile umgesetzt; im [Nachtest](usability/nachtest.md) vom 29.12.2026 erfüllten alle drei Spieler die Aufgabe dazu.
 
 ### 12.6 Informelle Rückmeldung eines weiteren Spielers
 
 Kein Test: keine Aufgaben, keine Beobachtung nach Protokoll, kein SUS und kein Kano. Die Rückmeldung zählt in keiner Kennzahl.
 
-- **Person:** Stürmer. 🔲 _[Klären, ob diese Person schon einen Code hat (T1, T4, T5, T7, T8 oder F1–F5). Bis dahin ohne Code und nicht als weitere
-  Person gezählt. Ungefähres Datum ergänzen.]_
+- **Person:** Stürmer. Er war keine bisherige Testperson (meine Angabe, 29.12.2026). Er zeigte grosses Interesse und möchte die App persönlich kennenlernen
+  und nutzen.
 - **Rückmeldung (sinngemäss):** allgemein begeistert; die entdeckten Funktionen fand er sehr cool. Er bat mich, ihm die App bei Gelegenheit
   genauer zu erklären.
 - **[Hypothese]** Die App erschliesst sich noch nicht ganz von selbst. Das würde zu F-B1 passen. Prüfen liesse es sich mit einem Erststart
@@ -765,7 +765,8 @@ Tabelle dieses Dokuments. [Methode, Befunde und Korrekturplan](usability/ki-brow
 
 > **Zusammengefasst im [Nachtest](usability/nachtest.md)** (27.12.2026); dort gilt der kürzere Ablauf.
 >
-> **Noch nicht durchgeführt.** Grund: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
+> **Als eigener Test nicht durchgeführt.** Im [Nachtest](#14-nachtest-29122026) vom 29.12.2026 wurden R1 und R3 als A6 geprüft, dazu die Fragen 1 und 2.
+> R2, R4, Frage 3 und das Kano-Paar bleiben offen. Grund für den Plan: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
 > ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Vorschlag der KI, von mir zu bestätigen 🔲.
 
 **Wer:** mindestens drei Spieler, darunter jemand, der wenig trainiert. **Womit:** Beispielprofil, eigenes Handy.
@@ -786,3 +787,23 @@ Tabelle dieses Dokuments. [Methode, Befunde und Korrekturplan](usability/ki-brow
 
 **Entscheidregel, vor dem Test festgelegt:** Nennt jemand von sich aus Druck, Scham oder «dann mache ich nicht mehr mit», überarbeite ich die
 Darstellung oder nehme die Rangliste heraus. Die Zahl der Teilnehmenden allein ist kein Erfolg.
+
+## 14. Nachtest (29.12.2026)
+
+Drei Spieler (N1 erster Kontakt, N2 trainiert wenig, N3 ambitioniert, telefonisch) und der Trainer der 2. Mannschaft (TR-N1, dieselbe Person wie B3) haben die
+Vorschau #59 getestet. Alle Angaben, Belege und Vergleiche: [Nachtest, Ergebnisse](usability/nachtest.md#ergebnisse-29122026) ·
+[Antworten als CSV](usability/rohdaten/nachtest-antworten.csv).
+
+| Kennzahl        | Ergebnis                                                 | Einschränkung                                                                          |
+| --------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Spieleraufgaben | 18 von 18 erfüllt                                        | nachträglich von mir bestätigt, Einzelprotokoll und Zeiten fehlen                      |
+| Traineraufgaben | 3 von 3 erfüllt (planen, ändern und löschen, aufstellen) | ebenso; Aufgabe zur Übersicht nicht gestellt                                           |
+| SUS             | N1 75, N3 87.5, Ø 81.25                                  | n = 2, nicht mit anderen Runden verrechnet, kein Nachweis einer Verbesserung           |
+| Rangliste       | 3 von 3 finden sie gut                                   | N1 fühlt sich ohne Fortschritt «nicht so gut», N3 weiss nicht ganz, was angezeigt wird |
+
+**Wichtigste Erkenntnisse:** Dieselbe Rangliste spornt N2 und N3 an und kann N1 belasten, darum bleibt sie freiwillig. N3 löst alle Aufgaben und will trotzdem
+wissen, «was für was ist»: Aufgabenerfolg und Orientierung sind nicht dasselbe. Für den Trainer ersetzt die App den Chat bei einfachen Infos nicht, und sie
+nützt nur, wenn alle mitmachen.
+
+**Grenzen:** kleine Stichprobe, zwei der drei Spieler kannten die App aus einem früheren Test (Lerneffekt möglich), ein telefonischer Test, zwei SUS, Wirkung des
+Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designentscheide-28.md) kamen danach und sind nur automatisiert geprüft.

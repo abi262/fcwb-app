@@ -11,14 +11,15 @@ Zitate. Aufnahmen, Namen und Chats bleiben privat und liegen nicht im Repository
 | ---------- | ------ | ------------------------------------------ | -------------------------- |
 | 13.11.2026 | **B1** | Führungsspieler und Mitglied im Spielerrat | Bedarfserhebung (Übung 9)  |
 | 15.11.2026 | **B2** | regulärer Spieler                          | Bedarfserhebung (Übung 9)  |
-| 22.11.2026 | **B3** | Trainer                                    | Rückmeldung zum Prototyp 1 |
+| 22.11.2026 | **B3** | Trainer der 2. Mannschaft                  | Rückmeldung zum Prototyp 1 |
 | 08.12.2026 | **B3** | derselbe Trainer, nicht nochmals gezählt   | Rückmeldung zum Prototyp 2 |
 
 **Offen:** Meine Zusammenfassung aus Übung 9 enthält auch Antworten des Trainers vom 15.11.2026. Dafür liegt kein Original vor. Die beiden späteren
 Nachrichten sind kein Ersatz. Diese Angaben sind unten mit **[Zusammenfassung]** markiert.
 
-Ob B1, B2 oder B3 später auch unter einem anderen Code (T, F oder TR) vorkommen, ist nicht festgehalten. Die Codes dürfen darum nicht
-zusammengezählt werden.
+**Ergänzt am 29.12.2026 (meine Angaben):** B3 ist der Trainer der 2. Mannschaft und dieselbe Person wie TR-N1 im [Nachtest](nachtest.md). TR2 ist der Trainer
+der 1. Mannschaft, also eine andere Person. Ob B1 oder B2 später auch unter einem anderen Code (T, F oder N) vorkommen, ist nicht festgehalten. Die Codes
+dürfen darum nicht zusammengezählt werden.
 
 ## Teil 1: Bedarfserhebung vor der Umsetzung (Übung 9)
 
@@ -94,7 +95,7 @@ Auswahl der Übungen rechnet mit einer Position, der Planvorschlag mit einem Sch
 | B2, 15.11.                       | Beim Joggen kaum Tipps nötig                                  | Hilfen anbieten, nicht aufzwingen                            | ✅ Schritte und Bilder nur auf der Detailseite; eigene Aktivität zählt auch               | [README 4.1.1](../../README.md#411-motivation-und-eigene-aktivitäten)                                        |
 | B3, 15.11. **[Zusammenfassung]** | Wenig Zeit, will sehen, ob geübt wurde, Übungen nach Position | Vorlagen, Status je Spieler, Auswahl nach Position           | ✅ Trainer-Bereich, Planvorlagen. Pulsband bewusst nicht umgesetzt (Aufwand, Datenschutz) | [README 4.1.2](../../README.md#412-trainingspläne-nach-profil-und-position), [US12](../user-stories.md)      |
 | B3, 22.11.                       | Interesse, Fragen zu Benachrichtigungen                       | Spieler an Einheiten und Termine erinnern                    | ⏸ Zurückgestellt: braucht Konten, Einwilligung und einen Versanddienst                    | [README 7, Ausblick](../../README.md#7-anhang-optional)                                                      |
-| B3, 08.12.                       | Bedienung wirkt intuitiv                                      | Einfachen Aufbau beibehalten und prüfen                      | ⚠️ Beibehalten, mit dem Trainer noch nicht als Aufgabentest geprüft                       | [Nachtest](nachtest.md)                                                                                      |
+| B3, 08.12.                       | Bedienung wirkt intuitiv                                      | Einfachen Aufbau beibehalten und prüfen                      | ⚠️ Beibehalten, im Nachtest erfüllte dieselbe Person 3 von 3 Aufgaben                     | [Nachtest](nachtest.md)                                                                                      |
 | B3, 08.12.                       | Zwei Positionen oder zwei Schwerpunkte wählen                 | Profil mit mehreren Angaben                                  | ⏸ Teilweise abgedeckt, Rest zurückgestellt                                                | [Stand in der App](#mehrere-positionen-und-schwerpunkte-stand-in-der-app)                                    |
 
 ✅ umgesetzt · ⚠️ teilweise · ⏸ bewusst zurückgestellt. «Umgesetzt» heisst: Die Funktion passt zur Erkenntnis. Es beweist nicht, dass sie wirkt.
