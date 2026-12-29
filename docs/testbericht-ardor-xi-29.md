@@ -56,8 +56,8 @@ keine Verbesserung. Zahlen und Einordnung: [Messung 6](lighthouse/README.md#mess
 ## 6. Datenschutz
 
 - Echte Vornamen aus dem Verein sind in Dokumenten, Beispieldaten, Tests und Screenshots durch Pseudonyme ersetzt (Timo, Reto, Sandro).
-- **Berichtigung vom 29.12.2026:** Drei handschriftliche Skizzenfotos wurden damals übersehen ([Fundstellen](rechte-und-quellen.md#echte-namen-prüfung-vom-29122026)).
-- **Nicht erfasst:** Git-Verlauf, frühere Tags, die Figma-Datei, die Live-Datenbank und die bisherige Netlify-Vorschau.
+- **Berichtigung vom 29.12.2026:** Drei handschriftliche Skizzenfotos wurden damals übersehen ([Stand](rechte-und-quellen.md#datenschutz-echte-namen)).
+- **Nicht erfasst:** Git-Verlauf, frühere Tags, die Figma-Datei (am 29.12.2026 nachgeholt), die Live-Datenbank und die bisherige Netlify-Vorschau.
 - Keine Zugangsdaten im Repository. Das Vereinswappen ist neu öffentlich, die Originaldatei bleibt lokal.
 - **Regelverstoss:** Ein eigenes Bildskript schrieb zu Beginn Beispieldaten in eine leere lokale Testdatenbank, obwohl der Auftrag das ausschloss. Betroffen war nur `fcwbDB_test`
   in einem neuen Wegwerf-Container. Der Schreibteil ist entfernt. Danach setzten nur noch die verlangten Playwright-Tests ihre eigene Testdatenbank zurück.

@@ -55,25 +55,24 @@ genannt ([Designentscheide 22](designentscheide-22.md)). Figuren, Namen oder Log
 | MongoDB-Treiber, Playwright, TypeScript                                              | Apache 2.0 |
 | axe-core für Playwright (nur Tests)                                                  | MPL 2.0    |
 
-## Echte Namen: Prüfung vom 29.12.2026
+## Datenschutz: echte Namen
 
-Geprüft von Claude Code auf die bekannten Vornamen aus dem Verein und von zwei Mitstudierenden: alle Textdateien, fünf PDF und 404 Bilder aus `docs/` und `static/ardor29/` (auch die in Lighthouse-Berichten) mit Texterkennung, handschriftliche Skizzen und Protokolle von Auge. Dazu GitHub-Issues,
-Branches, Tags und die Figma-Datei. Generierte Figuren- und Trikotbilder wurden nicht einzeln gelesen.
+Stand 29.12.2026, geprüft von Claude Code auf die bekannten Vornamen. Texte, PDF und 404 Bilder mit Suche und Texterkennung, Skizzen und Protokolle von Auge. Generierte Figuren- und Trikotbilder
+wurden nicht einzeln gelesen. Eine Zuordnung von Pseudonymen zu Personen wird nirgends veröffentlicht.
 
-| Ort                                                      | Ergebnis                                                                                                                                     | Stand |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| Texte, Code, Beispieldaten und PDF im aktuellen Branch   | nur mein eigener Name als Verfasser und Testleiter                                                                                           | ✅    |
-| Screenshots und Lighthouse-Berichte                      | nur mein eigener Vorname in älteren Bildern                                                                                                  | ✅    |
-| Drei Skizzenfotos in `docs/artefakte/` (README 3.2)      | handschriftliche Vornamen von zwei Vereinsmitgliedern (Ideen 1–4, 5–8, Idee 2 Screens 1–2) und zwei Mitstudierenden (Ideen 1–4, 5–8)         | 🔲    |
-| Figma-Datei                                              | in allen sechs Bildschirmen ein echter Vorname: Begrüssung in 1, 3 und 5, Tipp in 1, 3 und 5, Hinweis in 2, 4 und 6. Pseudonymisierung fehlt | 🔲    |
-| GitHub-Issue #43                                         | ein Vorname im Beschrieb                                                                                                                     | 🔲    |
-| `main`, frühere Branches und Tags, eine Commit-Nachricht | alte Fassungen enthalten die Vornamen. `main` wird mit der Veröffentlichung ersetzt, der Verlauf bleibt nach meinem Entscheid unverändert    | ⚠️    |
-| Live-Datenbank                                           | nicht geprüft (kein Zugriff). Nach früherem Stand steht dort der alte Trainername                                                            | 🔲    |
+| Ort                                         | Ergebnis                                                                                                                                                 | Stand |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                       | ✅    |
+| Figma-Mockup                                | von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                   | ✅    |
+| Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text | ✅    |
+| Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                              | ✅    |
+| Handskizzen (README 3.2)                    | auf drei Fotos stehen noch handschriftliche Vornamen                                                                                                     | 🔲    |
+| GitHub ausserhalb der aktuellen Dateien     | frühere Stände und ein Issue enthalten noch Vornamen. Der Verlauf bleibt nach meinem Entscheid unverändert                                               | ⚠️    |
+| Live-Datenbank                              | nicht geprüft, kein Zugriff durch die KI                                                                                                                 | 🔲    |
 
 ## Was noch offen ist
 
-| Nr. | Aufgabe                                                                               | Wer                                          |
-| --- | ------------------------------------------------------------------------------------- | -------------------------------------------- |
-| 1   | Namen in Figma ersetzen (Timo, Reto), danach nachprüfen                               | ich                                          |
-| 2   | Vornamen auf den drei Skizzenfotos abdecken oder Einverständnis der Personen einholen | ich entscheide ([Frage 4](offene-fragen.md)) |
-| 3   | Vorname in Issue #43 und in der Live-Datenbank ersetzen                               | ich gebe frei                                |
+| Nr. | Aufgabe                                                                       | Wer            |
+| --- | ----------------------------------------------------------------------------- | -------------- |
+| 1   | Vornamen auf den drei Skizzenfotos abdecken oder Einverständnis einholen      | ich entscheide |
+| 2   | Vornamen im betroffenen Issue und in der Live-Datenbank ersetzen, falls nötig | ich gebe frei  |
