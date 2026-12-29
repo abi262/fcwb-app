@@ -13,7 +13,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 3. **Kap. 6 insgesamt freigeben.**
    - Kontext: Der Agent hat 6.1 und 6.2 aus Logbuch und Git-Verlauf ergänzt (Tabelle «Anteil der KI / Mein Anteil» pro Erweiterung, Handlungsspielraum, Eingriffe, Sitzung vom 09.12.). 6.3 ist unverändert.
    - Vorschlag: Lesen und Formulierungen anpassen; 6.3 nach dem Test um die Erfahrungen ab 04.12. ergänzen (Agent mit Terminal, Plan-Modus, Issues/PRs).
-4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.**
+4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.** _Nachtrag 29.12.2026: Offen. Drei Fotos zeigen auch Vornamen von zwei Vereinsmitgliedern._
    - Kontext: Auf den Fotos aus Übung 9 stehen die Vornamen der Personen, die beim Dot-Voting Punkte gegeben haben. Der Auftrag lautete, den Inhalt der Abgabe nicht zu verändern; deshalb sind die Fotos unverändert.
    - Vorschlag: Entweder so lassen (Vornamen, eigene Abgabe) oder die zwei Stellen überdecken; das kann der Agent mit dem bestehenden Skript machen.
 5. **Template-Abweichung: eigenes Unterkapitel 3.4.3 «Setup, Tests und Qualitätssicherung».**
@@ -249,7 +249,7 @@ entschieden.
 52. **OVR beim Saisonwechsel.**
     - Kontext: Übertrag von OVR und Attributen ist offen (saisonUebergang() nennt ihn als offen).
     - Vorschlag: Vor der nächsten Saison mit dem Trainer entscheiden.
-53. **Bildrechte für eine spätere Veröffentlichung.**
+53. **Bildrechte für eine spätere Veröffentlichung.** _Geklärt am 29.12.2026 (ich): siehe Fragen 56 und 70. Personalisierte Figuren bleiben ausschliesslich lokal._
     - Kontext: Personalisierte Figuren, Logo, Karte und Wappen sind lokal; öffentlich nur gezeichnete SVG-Figuren.
     - Vorschlag: Vor einer Veröffentlichung Freigaben einzeln schriftlich festhalten.
 54. **Issues für die Pakete 13–15.**
@@ -266,7 +266,7 @@ entschieden.
 
 ## Paket 16 · Trainerbereich und Codex-Review (21.12.2026)
 
-56. **Schriftliche Freigabe für das Vereinswappen.** _Teilweise geklärt am 29.12.2026 (ich): Die Erlaubnis des Präsidenten gilt auch für die öffentlich erreichbare App. Nicht ausdrücklich angesprochen: Verlauf des öffentlichen Repositorys und das veränderte Wappen auf den Trikots E und D. Seit Paket 29 zeigt die App das Wappen (mein Auftrag vom 29.12.2026)._
+56. **Schriftliche Freigabe für das Vereinswappen.** _Geklärt am 29.12.2026 (ich): Die Zustimmung des Präsidenten umfasst die öffentliche App, die angepassten Wappen auf den Trikots und die Veröffentlichung im GitHub-Repository._
     - Kontext: Laut Projektleitung hat der Präsident der App mündlich zugestimmt. Ob das auch die öffentliche
       Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
       seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
@@ -276,7 +276,7 @@ entschieden.
       veränderte Darstellung auf den Trikots E und D, Dauer nach der Abgabe.
     - Vorschlag: kurz nachfragen: «Gilt deine Erlaubnis auch für die öffentliche Website, das öffentliche GitHub-Repository mit den bisherigen
       Bildern und das leicht veränderte Wappen auf den Trikots, auch nach der Abgabe?» Bis dahin bleibt das neutrale Abzeichen.
-57. **Rechte an den Trikotbildern.** _Herkunft geklärt am 29.12.2026 (ich): mit ChatGPT erstellt. Rechte siehe Frage 70._
+57. **Rechte an den Trikotbildern.** _Geklärt am 29.12.2026 (ich): eigenes ChatGPT-Konto, eigene Vorlagen, angepasstes Wappen vom Präsidenten erlaubt._
     - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
       nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
     - Vorschlag: Herkunft und Nutzungsrechte klären, erst dann wieder öffentlich verwenden.
@@ -284,7 +284,7 @@ entschieden.
     - Kontext: Ohne gesetzten Code gibt es nur den Trainer. Setzen kann ihn nur die Projektleitung.
     - Vorschlag: Vor dem Trainertest in Netlify (und lokal in .env) einen eigenen Code setzen, nicht denselben wie
       TRAINER_CODE.
-59. **Lighthouse-Berichte und ältere Screenshots mit dem Wappen.**
+59. **Lighthouse-Berichte und ältere Screenshots mit dem Wappen.** _Geklärt am 29.12.2026 (ich): durch Frage 56 abgedeckt, die Dateien bleiben._
     - Kontext: Die Berichte in docs/lighthouse/ enthalten Bildschirmfotos mit dem Wappen als eingebettete Bilder.
       `npm run pruefe:repo` meldet sie als dokumentierte Ausnahme, bricht aber nicht ab. Auch die Screenshots in
       docs/screenshots/ (runde1, vorher, anpfiff, paket-08-5, ardor-xi) zeigen das Wappen im Kopf. Die Screenshots
@@ -325,7 +325,7 @@ entschieden.
 69. **Trainingseinheit mit Phasen planen (Paket 23).**
     - Kontext: Eine Einheit mit Einleitung, Hauptteil und Ausklang lässt sich nicht als Ganzes planen.
     - Vorschlag: Im Trainertest fragen, ob das fehlt, bevor etwas gebaut wird.
-70. **Nutzungsrechte der KI-Bilder (Paket 23).** _Nachtrag 29.12.2026: Alle KI-Bilder stammen aus ChatGPT (ich). Noch zu bestätigen: [Rechteverzeichnis](rechte-und-quellen.md#was-ich-noch-bestätigen-muss)._
+70. **Nutzungsrechte der KI-Bilder (Paket 23).** _Geklärt am 29.12.2026 (ich): alle KI-Bilder mit meinem eigenen ChatGPT-Konto, Vorlagen nur eigene Beschreibungen und eigenes Bildmaterial. [Rechteverzeichnis](rechte-und-quellen.md)._
     - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
     - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
 71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).** _Nachtrag 29.12.2026: Die Aussage «ohne SRV» unten war nicht belegt. Neue [Bewertung mit Möglichkeiten](sicherheit-datenbanktreiber.md). Offen: Womit beginnt `DB_URI` in Netlify?_
@@ -354,7 +354,7 @@ entschieden.
 77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?** _Entschieden am 27.12.2026 (ich): Entfernt. Die freiwillige Rangliste der Woche und die Spielstatistik aus bestätigten Berichten bleiben._
     - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
     - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.
-78. **Namen der Personas (Paket 27, Datenschutz).** _Entschieden am 29.12.2026 (ich): Pseudonyme Timo, Reto und Sandro. In Texten, Beispieldaten und Bildern des Repositorys ersetzt. Noch zu ändern: Figma-Datei und Trainername in der Live-Datenbank. Der Git-Verlauf wird nicht umgeschrieben und enthält die alten Vornamen weiterhin._
+78. **Namen der Personas (Paket 27, Datenschutz).** _Entschieden am 29.12.2026 (ich): Pseudonyme Timo, Reto und Sandro. In Texten, Beispieldaten und Screenshots des Repositorys ersetzt. Berichtigung vom 29.12.2026: Drei Skizzenfotos, Issue #43 und die Figma-Datei zeigen sie noch ([Fundstellen](rechte-und-quellen.md#echte-namen-prüfung-vom-29122026)), die Live-Datenbank ist nicht geprüft. Der Git-Verlauf wird nicht umgeschrieben und enthält die alten Vornamen weiterhin._
     - Kontext: Die Proto-Personas heissen wie die Personen, die ich in Übung 9 befragt habe. Vornamen und Rollen standen im öffentlichen README, im
       Mockup und in der App. Aussagen eines Mitspielers sind seit Paket 27 ohne Namen formuliert, die neue Auswertung nutzt B1 bis B3.
     - Vorschlag: Die drei Personen kurz um Erlaubnis bitten. Sonst vor der Abgabe erfundene Namen verwenden.

@@ -901,6 +901,10 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Trikotbilder verkleinert und gemessen, 18 Seiten auf Barrierefreiheit geprüft.
 - **Fehler der KI:** Ein Hilfsskript hatte in Paket 29 eine Tabellenzeile im README zerstört, das ging so auf GitHub. Eine Zeile der Startseite war mit der Schrift der CI 4 px zu breit, die CI von `327cc43` schlug darum fehl.
   Beides ist lokal behoben. Die frühere Aussage «nicht ausnutzbar» zum Datenbanktreiber war nicht belegt.
+- **Nachtrag vom selben Tag, Rechte und Namen:** Meine Bestätigungen zu KI-Bildern und Wappen eingetragen, OpenAI-Bedingungen gelesen, Texte, 404 Bilder, GitHub und Figma auf echte Namen geprüft
+  ([Ergebnis](rechte-und-quellen.md#echte-namen-prüfung-vom-29122026)).
+- **Weitere Fehler der KI:** Die Aussage, die Vornamen seien in allen Bildern ersetzt, stimmte nicht. Die erste Korrektur der Startseite löste nur die Breite, die CI auf `52f3639` schlug darum erneut fehl.
+  Ein neues Hilfsskript löste zudem die eigene Repo-Prüfung aus. Startseite und Skript sind lokal korrigiert.
 - **Bewusst nicht ergänzt:** fehlende Fragen aus Übung 8, Ergebnisse des Kurztests und des Screenreader-Tests. Dafür gibt es keine Quelle.
 - **Was ich selbst geprüft habe:** 🔲 _[Issue Map, README 4.2.4 bis 4.2.6 und Personas gegenlesen]_
 

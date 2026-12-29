@@ -13,27 +13,27 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 Vorlagen für Kurztest und Screenreader-Test · kleinere Trikotbilder · Korrektur für schmale Handys, an der die CI gescheitert war.
 
 **Davor erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
-Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
+Pseudonymen (Frage 78) · Rechte der KI-Bilder und Umfang der Wappen-Erlaubnis bestätigt ([Verzeichnis](rechte-und-quellen.md)) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                | Pflicht?                 | Betrifft                  |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | Push der lokalen Korrekturen freigeben, grüne CI von PR #59 abwarten                                                                   | **ja**                   | Qualität, Organisation    |
-| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                              | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
-| 3   | «How might we»-Fragen aus der Abgabe zu Übung 8 liefern ([Abgleich](uebungsabgleich.md))                                               | empfohlen, 5 Minuten     | Vorgehen                  |
-| 4   | Rechte der KI-Bilder bestätigen ([vier Bestätigungen](rechte-und-quellen.md#was-ich-noch-bestätigen-muss))                             | **ja**                   | Rechtliches               |
-| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                           | empfohlen, mit Nr. 6     | Qualität                  |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                   | **ja**                   | Mindestanforderung        |
-| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                            | empfohlen                | Organisation              |
-| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                         | **ja**                   | Kernfunktion              |
-| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                 | empfohlen                | Bedienbarkeit             |
-| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                   | **ja**                   | Dokumentation und Video   |
-| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                       | **ja**                   | Abgabe                    |
-| 12  | Echte Vornamen auch in Figma und in der Live-Datenbank ersetzen                                                                        | empfohlen                | Datenschutz               |
-| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                      | empfohlen                | Evaluation                |
-| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen            | nein                     | Dokumentation             |
-| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8, Übungsaufträge SW12 und SW13 auf Moodle prüfen | nein                     | Vorgehen, Evaluation      |
+| Nr. | Aufgabe                                                                                                                                    | Pflicht?                 | Betrifft                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------- |
+| 1   | Push der lokalen Korrekturen freigeben, grüne CI von PR #59 abwarten                                                                       | **ja**                   | Qualität, Organisation    |
+| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                                  | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
+| 3   | «How might we»-Fragen aus der Abgabe zu Übung 8 liefern ([Abgleich](uebungsabgleich.md))                                                   | empfohlen, 5 Minuten     | Vorgehen                  |
+| 4   | Vornamen in Figma ersetzen, über die drei Skizzenfotos und Issue #43 entscheiden ([Fundstellen](rechte-und-quellen.md#was-noch-offen-ist)) | **vor der Abgabe**       | Datenschutz               |
+| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                               | empfohlen, mit Nr. 6     | Qualität                  |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                       | **ja**                   | Mindestanforderung        |
+| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                                | empfohlen                | Organisation              |
+| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                             | **ja**                   | Kernfunktion              |
+| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                     | empfohlen                | Bedienbarkeit             |
+| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                       | **ja**                   | Dokumentation und Video   |
+| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                           | **ja**                   | Abgabe                    |
+| 12  | Trainername in der Live-Datenbank ersetzen, zusammen mit Nr. 6                                                                             | empfohlen                | Datenschutz               |
+| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                          | empfohlen                | Evaluation                |
+| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen                | nein                     | Dokumentation             |
+| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8, Übungsaufträge SW12 und SW13 auf Moodle prüfen     | nein                     | Vorgehen, Evaluation      |
 
 **Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest.
 
@@ -109,7 +109,7 @@ darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt
 | Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅                                                | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
 | Persönliche Begründung für Variante D bestätigt                             | ✅                                                | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
 | Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲                                                | ich ([Nachtest: Plan und Druckvorlage](usability/nachtest.md))                                      |
-| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | 🔲                                                | ich ([Offene Frage 70](offene-fragen.md))                                                           |
+| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | ✅                                                | ich ([Offene Frage 70](offene-fragen.md))                                                           |
 | Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲                                                | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
 | Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲                                                | Trainer                                                                                             |
 | Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲                                                | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
@@ -199,7 +199,7 @@ gepusht, nicht gemergt, nicht deployt.
 | Lokale Bilder nicht im Repo und nicht im Build          | ✅     | `.gitignore`, `scripts/build-schutz.js` mit Test                                  |
 | Usability-Test mit Menschen                             | 🔲     | [Aufgabenblatt 13–15](aufgabenblatt-ardor-xi-13-15.md)                            |
 | Trainer bestätigt Gewichte, Kategorien, Captain-Vergabe | 🔲     | [Offene Fragen 47–49](offene-fragen.md)                                           |
-| Bildrechte für spätere Veröffentlichung                 | 🔲     | [Offene Frage 53](offene-fragen.md)                                               |
+| Bildrechte für spätere Veröffentlichung                 | ✅     | [Offene Frage 53](offene-fragen.md)                                               |
 | Issues für 13–15                                        | 🔲     | Commits «issue pending» ([Offene Frage 54](offene-fragen.md))                     |
 | KI-Logbuch: persönliche Felder                          | 🔲     | nur durch mich                                                                    |
 | Push, PR, Merge, Deployment                             | 🔲     | erst nach meiner Freigabe                                                         |
