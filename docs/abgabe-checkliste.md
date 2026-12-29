@@ -7,7 +7,7 @@
 ## Aktueller Stand (29.12.2026, Paket 29)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-29-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
-**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59) (`45a05ce`, CI bestanden), Paket 29 noch lokal.
+**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 (`45a05ce`, CI bestanden) und Paket 29 liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
 
 **Neu erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
 Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
@@ -16,7 +16,7 @@ Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den T
 
 | Nr. | Aufgabe                                                                                                                     | Pflicht?                 | Betrifft                  |
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | Lokale Vorschau von Paket 29 ansehen, danach Push freigeben und grüne CI abwarten                                           | **ja**                   | Qualität, Organisation    |
+| 1   | Grüne CI von PR #59 abwarten, Vorschau von Paket 29 ansehen                                                                 | **ja**                   | Qualität, Organisation    |
 | 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der Vorschau durchführen                                         | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
 | 3   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                        | **ja**                   | Mindestanforderung        |
 | 4   | Trainer-Code den Dozierenden vertraulich geben                                                                              | **ja**                   | Kernfunktion              |
@@ -45,7 +45,7 @@ Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den T
 **Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
 Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 
-1. [ ] Paket 29 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+1. [ ] CI von Paket 29 auf PR #59 abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
        `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
        Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.

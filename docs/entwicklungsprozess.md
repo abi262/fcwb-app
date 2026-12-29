@@ -174,7 +174,7 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **[KI]** Claude Code hat die einzelnen Änderungen vorgeschlagen und umgesetzt.
 - **[TEST]** [Prüfbericht 28](testbericht-ardor-xi-28.md). **[UX]** Die neue Fassung ist noch nicht mit Menschen geprüft.
 
-## 3f. Paket 29: Final Design (29.12.2026, lokal, nicht gepusht)
+## 3f. Paket 29: Final Design (29.12.2026, auf PR #59)
 
 - **Auslöser:** [UX] N3, F1 und F5 zur Orientierung. [PL] Durchsicht aller Bildschirme von Paket 28 mit ChatGPT.
 - **[PL] Entscheid:** eine Hauptaktion pro Bildschirm, ein sichtbarer Spielertyp, Trainerbereich nach Aufgaben geordnet ([Designentscheide 29](designentscheide-29.md)).

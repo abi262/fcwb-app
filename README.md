@@ -2,8 +2,8 @@
 
 > **Stand 29.12.2026 (Paket 29):**
 >
-> - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.27. Paket 29 liegt erst lokal. 🔲 _[nach dem Push anpassen]_
->   Die [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zeigt Paket 28, die CI dazu ist bestanden.
+> - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.27. Veröffentlicht ist sie noch nicht. 🔲 _[nach dem Merge anpassen]_
+>   Die [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zeigt den Stand von PR #59 mit Paket 29.
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt noch einen älteren Stand von
 >   Dezember 2026. Was vor der Umstellung nötig ist, steht in der
 >   [Abgabe-Checkliste](docs/abgabe-checkliste.md#veröffentlichung-der-abgabeversion). 🔲 _[nach der Veröffentlichung anpassen]_
