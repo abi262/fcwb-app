@@ -41,14 +41,28 @@ test('Heute: Material sofort sichtbar, «Andere Aktivität» bleibt gleichwertig
 }) => {
 	await page.setViewportSize({ width: 360, height: 640 });
 	await startseite();
-	const karte = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' });
+	// the personal focus has the same name: take the card with the two actions
+	const karte = page
+		.getByRole('region', { name: 'Stabilität für Richtungswechsel' })
+		.filter({ has: page.getByRole('link', { name: 'Andere Aktivität' }) });
 	await expect(karte.locator('.btn-primaer')).toHaveCount(2);
-	const haupt = await karte.getByRole('link', { name: /^Einheit ansehen/ }).boundingBox();
-	const zweite = await karte.getByRole('link', { name: 'Andere Aktivität' }).boundingBox();
-	expect(zweite.height).toBeCloseTo(haupt.height, 0);
-	expect(zweite.y).toBeCloseTo(haupt.y, 0);
-	const material = await karte.getByText('Matte').boundingBox();
-	expect(material.y).toBeLessThan(haupt.y);
+	await expect(karte.getByRole('link', { name: /^Einheit ansehen/ })).toBeVisible();
+	await expect(karte.getByRole('link', { name: 'Andere Aktivität' })).toBeVisible();
+	const material = await karte.getByText('Matte').elementHandle();
+	// the page slides in for 0.28 s: measure everything in the same moment, not one after the other
+	const lage = await karte.evaluate((k, m) => {
+		const [haupt, zweite] = [...k.querySelectorAll('.btn-primaer')].map((b) =>
+			b.getBoundingClientRect()
+		);
+		return {
+			hoehe: zweite.height - haupt.height,
+			oben: zweite.top - haupt.top,
+			material: m.getBoundingClientRect().top - haupt.top
+		};
+	}, material);
+	expect(lage.hoehe).toBeCloseTo(0, 1);
+	expect(lage.oben).toBeCloseTo(0, 1);
+	expect(lage.material).toBeLessThan(0);
 });
 
 test('Training: die eigene Woche zuerst, Zusätzliches erst auf Wunsch', async ({ page }) => {

@@ -34,7 +34,10 @@ export default defineConfig({
 		baseURL: `http://localhost:${PORT}`,
 		locale: 'de-CH',
 		timezoneId: 'Europe/Zurich',
-		trace: 'retain-on-failure',
+		// Paket 28: the film strip of the trace cost about a third of the run time in WebKit (22 s instead of 12 s
+		// for one test) and pushed long tests over the limit under load. Steps, page snapshots, network and the
+		// screenshot of a failure are still recorded.
+		trace: { mode: 'retain-on-failure', screenshots: false },
 		screenshot: 'only-on-failure'
 	},
 	projects: [
