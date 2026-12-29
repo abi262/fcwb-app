@@ -429,9 +429,9 @@
 		}
 		.saison {
 			gap: 0.5rem;
-			font-size: 0.72rem;
+			font-size: 0.8rem;
 			letter-spacing: 0.02em;
-			white-space: nowrap;
+			text-transform: none; /* capitals are too wide for one line with the wide fonts of some phones */
 		}
 		.unterzeile {
 			font-size: 0.82rem;
