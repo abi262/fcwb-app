@@ -14,7 +14,7 @@ async function mitDb(arbeit) {
 	}
 }
 
-const NEU = 'Eigene Demo starten';
+const NEU = 'Meine Reise starten';
 
 async function neuePerson(browser, baseURL) {
 	const context = await browser.newContext({ baseURL });
@@ -25,7 +25,7 @@ async function starte(page, vorlage) {
 	await page.goto('/wer-bist-du');
 	await page.waitForLoadState('networkidle');
 	// Paket 22: the ready profiles open behind the second button of the start page
-	if (vorlage !== NEU) await page.getByText('Beispielprofil wählen').click();
+	if (vorlage !== NEU) await page.getByText('App direkt ausprobieren').click();
 	await page.getByRole('button', { name: vorlage }).first().click();
 }
 
@@ -210,7 +210,7 @@ test('Team in der Demo nur zum Ansehen, auch auf dem Server', async ({ page, bas
 	expect(anzahl).toBe(0);
 });
 
-test('Einführung: von «Eigene Demo starten» über alle Schritte zu «Heute»', async ({
+test('Einführung: von «Meine Reise starten» über alle Schritte zu «Heute»', async ({
 	page,
 	context
 }) => {

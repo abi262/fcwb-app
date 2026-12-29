@@ -154,11 +154,11 @@ test('Heute, Training, Team, Profil lead to all earlier pages', async ({ page, s
 	const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
 	await expect(nav.getByRole('link')).toHaveText(['Heute', 'Training', 'Team', 'Profil']);
 	for (const [bereich, link, titel] of [
-		['Profil', 'Verlauf', 'Mein Fortschritt'],
+		['Profil', 'Trainingsverlauf', 'Mein Fortschritt'],
 		['Profil', 'Kabine', 'Kabine'],
 		['Profil', 'Einstellungen', 'Mehr'],
 		['Training', 'Übungsbibliothek', 'Übungsbibliothek'],
-		['Team', 'Ganzer Spielplan und Tabelle', 'Spielplan']
+		['Team', 'Spielplan und Tabelle', 'Spielplan']
 	]) {
 		await nav.getByRole('link', { name: bereich }).click();
 		await page

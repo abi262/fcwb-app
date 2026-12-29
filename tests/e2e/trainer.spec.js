@@ -92,7 +92,7 @@ test('K4: das Formular sagt beim Erfassen und Bearbeiten, für wen die Einheit g
 	page
 }) => {
 	await page.goto('/trainer?bereich=planung');
-	await expect(page.getByText(`Einzeln geplant für ${TEST_SPIELER}.`)).toBeVisible();
+	await expect(page.getByText(`Einzeln geplant für ${TEST_SPIELER}`)).toBeVisible();
 	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
 	await expect(page.getByText(`Diese Einheit gilt für ${TEST_SPIELER}.`)).toBeVisible();
 	await page.goto('/trainer?bereich=planung');

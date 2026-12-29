@@ -14,11 +14,18 @@ test('next task on the first screen with time, place, material, reason and point
 	await expect(karte).toContainText('Saisonwoche 5 · Flügel');
 	await expect(karte).toContainText('15 Min. · Zuhause');
 	await expect(karte).toContainText('Termin: Mittwoch (heute)');
-	await expect(karte).toContainText('Warum:');
-	await expect(karte).toContainText('Material:');
-	await expect(karte).toContainText(/\d+ von \d+ Punkten bis /);
+	await expect(karte).toContainText('Material: Matte');
+	// Paket 29: the reason opens on demand, the way to the next jersey is an own card
+	await page.waitForLoadState('networkidle');
+	const grund = karte.getByText(/^Knie und Hüfte stabilisieren/);
+	await expect(grund).toBeHidden();
+	await karte.getByText('Warum diese Einheit?').click();
+	await expect(grund).toBeVisible();
+	await expect(page.getByRole('link', { name: /Nächste Belohnung/ })).toContainText(
+		/Noch \d+ Saisonpunkte bis «.+».*\d+ von \d+ Punkten/s
+	);
 	// visible without scrolling on the phone (iphone project) and on the desktop
-	await expect(page.getByRole('link', { name: 'Einheit ansehen →' })).toBeInViewport();
+	await expect(page.getByRole('link', { name: 'Training starten →' })).toBeInViewport();
 });
 
 test('the appointment can be moved to a later day, never into the past', async ({
@@ -101,7 +108,7 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	startseite
 }) => {
 	await startseite();
-	await page.getByRole('link', { name: 'Andere Aktivität', exact: true }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität erfassen' }).click();
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
 	await page.getByLabel(/Dauer/).fill('35');

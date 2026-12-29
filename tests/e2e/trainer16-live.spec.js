@@ -82,15 +82,15 @@ test('Anpfiff, Uhr nach Neuladen, Doppel-Submit, Korrektur, Bericht erst nach Be
 	await expect(page.getByText('1 : 1')).toBeVisible();
 	await page.waitForLoadState('networkidle');
 	const zeile = page.getByRole('listitem').filter({ hasText: 'Gegentor' });
+	// Paket 29: the correction is one tap away, directly at the event
+	await zeile.getByText('Korrigieren', { exact: true }).click();
 	await zeile.getByLabel('Minute korrigieren').fill('82');
 	await zeile.getByRole('button', { name: 'Minute ändern' }).click();
 	await expect(page.getByText('Ereignis korrigiert.')).toBeVisible();
 	await expect(page.getByRole('listitem').filter({ hasText: 'Gegentor' })).toContainText("82'");
-	await page
-		.getByRole('listitem')
-		.filter({ hasText: 'Gegentor' })
-		.getByRole('button', { name: 'Löschen' })
-		.click();
+	await page.waitForLoadState('networkidle');
+	await zeile.getByText('Korrigieren', { exact: true }).click();
+	await zeile.getByRole('button', { name: 'Löschen' }).click();
 	await expect(page.getByText('Ereignis gelöscht.')).toBeVisible();
 	await expect(page.getByText('1 : 0')).toBeVisible();
 
@@ -149,6 +149,7 @@ test('Korrektur nach der Bestätigung braucht eine neue Bestätigung', async ({ 
 
 	// correct the event, then update the report: the confirmation is gone
 	await page.waitForLoadState('networkidle');
+	await page.getByText('Korrigieren', { exact: true }).click();
 	await page.getByLabel('Minute korrigieren').fill('33');
 	await page.getByRole('button', { name: 'Minute ändern' }).click();
 	await expect(page.getByText('Ereignis korrigiert.')).toBeVisible();

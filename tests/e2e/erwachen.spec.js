@@ -38,7 +38,8 @@ const formular = (page, action, form) =>
 		maxRedirects: 0
 	});
 
-// all answers A: main type Indra, Aether and Agni tie for the second type (player chooses)
+// all answers A: main type Indra, Aether and Agni tie for the second type.
+// Paket 29 (decision of the project owner): one visible player type, a stable rule decides the second one
 async function alleFragenMitA(page, von = 1) {
 	for (let nr = von; nr <= 12; nr++) {
 		await expect(page.getByText(`Frage ${nr} von 12`)).toBeVisible();
@@ -46,7 +47,7 @@ async function alleFragenMitA(page, von = 1) {
 	}
 }
 
-test('full flow: story, twelve questions, tie choice, figure, pact with a click, reveal', async ({
+test('full flow: story, twelve questions, one visible type, figure, pact with a click, reveal', async ({
 	page
 }) => {
 	await page.goto('/erwachen');
@@ -55,19 +56,13 @@ test('full flow: story, twelve questions, tie choice, figure, pact with a click,
 	// Paket 22: nine questions are preselected; this flow uses the long version
 	await expect(page.getByRole('radio', { name: /9 Fragen/ })).toBeChecked();
 	await page.getByRole('radio', { name: /12 Fragen/ }).check();
-	await page.getByRole('button', { name: 'Geschichte starten →' }).click();
+	await page.getByRole('button', { name: 'Spielertyp entdecken' }).click();
 	await page.getByRole('button', { name: 'Ruhe' }).click();
 	await expect(page.getByRole('heading', { name: 'Du hebst den Blick.' })).toBeVisible();
 	await page.getByRole('link', { name: 'Spielertyp entdecken' }).click();
 	await alleFragenMitA(page);
 
-	// tie for the second type: the app does not decide by list order
-	await expect(page.getByRole('heading', { name: 'Dein zweiter Weg' })).toBeVisible();
-	await expect(page.getByText('Dein Haupttyp ist Indra')).toBeVisible();
-	await expect(page.getByRole('button', { name: /Aether/ })).toBeVisible();
-	await expect(page.getByRole('button', { name: /Agni/ })).toBeVisible();
-	await page.getByRole('button', { name: /Aether/ }).click();
-
+	// a tie for the second type is not a question for the player any more
 	await expect(page.getByRole('heading', { name: 'Dein Auftritt' })).toBeVisible();
 	// WebKit: a choice made while the new page hydrates can be reset (same pattern as ersatz.spec.js)
 	await page.waitForLoadState('networkidle');
@@ -87,7 +82,8 @@ test('full flow: story, twelve questions, tie choice, figure, pact with a click,
 	await expect(page).toHaveURL(/schritt=enthuellung&pakt=1/);
 	await expect(page.getByText('Pakt besiegelt')).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Indra' })).toBeVisible();
-	await expect(page.getByText('Donnerstimme · Aether als Nebentyp')).toBeVisible();
+	await expect(page.getByText('Donnerstimme', { exact: true })).toBeVisible();
+	await expect(page.getByText(/Nebentyp|Aether/)).toHaveCount(0);
 
 	// stored: types, figure, private goal, pact – no raw answers, no biometric data
 	const s = await spielerDokument();
@@ -228,10 +224,10 @@ test('pact and effect are skippable; repetition keeps the Ursprung', async ({ pa
 
 	await page.getByText('Test wiederholen').first().click();
 	await page.getByRole('button', { name: 'Test wiederholen' }).click();
-	await expect(page.getByText('Wiederholung · Dein Ursprung Nyx bleibt')).toBeVisible();
+	await expect(page.getByText('Wiederholung · Dein Spielertyp Nyx bleibt')).toBeVisible();
 	await alleFragenMitA(page);
 	await expect(
-		page.getByText('Dein Ursprung bleibt Nyx. Dein Nebentyp ist jetzt Indra.')
+		page.getByText('Dein Spielertyp bleibt Nyx. Deine neuen Antworten haben deine Aura angepasst.')
 	).toBeVisible();
 	const s = await spielerDokument();
 	expect(s.ardor.charakter).toMatchObject({ haupttyp: 'nyx', ursprung: 'nyx', nebentyp: 'indra' });

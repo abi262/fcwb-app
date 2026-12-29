@@ -27,8 +27,8 @@ test('Startseite: Bild, Slogan und beide Wege in der ersten Ansicht auf kleinen 
 		await page.goto('/wer-bist-du');
 		for (const ziel of [
 			page.getByRole('heading', { level: 1, name: 'Dein Spiel. Dein Aufstieg.' }),
-			page.getByRole('button', { name: 'Eigene Demo starten' }),
-			page.locator('summary', { hasText: 'Beispielprofil wählen' }),
+			page.getByRole('button', { name: 'Meine Reise starten' }),
+			page.locator('summary', { hasText: 'App direkt ausprobieren' }),
 			page.getByRole('link', { name: 'Trainer-Bereich' })
 		]) {
 			await expect(ziel).toBeInViewport({ ratio: 1 });
@@ -71,7 +71,7 @@ test('Startseite: Bewegung endet nach höchstens 5 Sekunden und ist abschaltbar'
 	}).toPass({ timeout: 4000, intervals: [50] });
 	expect(an.ende).toBeLessThanOrEqual(5000);
 	// usable at once, while the light still moves
-	await expect(page.getByRole('button', { name: 'Eigene Demo starten' })).toBeEnabled();
+	await expect(page.getByRole('button', { name: 'Meine Reise starten' })).toBeEnabled();
 
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/wer-bist-du');
@@ -96,14 +96,14 @@ test('Startseite: Tastatur, 200 % Text und axe mit geöffneten Beispielprofilen'
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/wer-bist-du');
 	await page.waitForLoadState('networkidle');
-	const profile = page.locator('summary', { hasText: 'Beispielprofil wählen' });
+	const profile = page.locator('summary', { hasText: 'App direkt ausprobieren' });
 	await profile.focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('button', { name: /Torwart mit Trainingsplan/ })).toBeVisible();
 	await keineAxeFehler(page);
 	await page.addStyleTag({ content: 'html { font-size: 200% }' });
 	expect(await breite(page)).toBe(360);
-	await page.getByRole('button', { name: 'Eigene Demo starten' }).focus();
+	await page.getByRole('button', { name: 'Meine Reise starten' }).focus();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/\/einfuehrung/);
 });
@@ -115,14 +115,14 @@ test('Startseite: mit eigener Demo kommt «Fortsetzen» zuerst, nichts wird zur�
 	await context.clearCookies();
 	await page.goto('/wer-bist-du');
 	await page.waitForLoadState('networkidle');
-	await page.getByText('Beispielprofil wählen').click();
+	await page.getByText('App direkt ausprobieren').click();
 	await page.getByRole('button', { name: /Torwart mit Trainingsplan/ }).click();
 	await expect(page).toHaveURL(/\/$/);
 	const id = (await context.cookies()).find((c) => c.name === 'fcwb_spieler').value;
 
 	await page.goto('/wer-bist-du');
 	await expect(page.locator('main button:visible').first()).toHaveText(/Demo fortsetzen/);
-	await expect(page.getByRole('button', { name: 'Eigene Demo starten' })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Meine Reise starten' })).toBeHidden();
 	await page.locator('summary', { hasText: 'Neue Demo starten' }).click();
 	await expect(page.getByText('Deine bisherige Demo wird dabei gelöscht.')).toBeVisible();
 	await page.getByRole('button', { name: 'Demo fortsetzen' }).click();

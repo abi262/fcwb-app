@@ -57,6 +57,9 @@ test('a saved goal adds a hint to the next task, the plan stays the same', async
 		ardor: { ziele: { haupt: 'ausdauer', neben: ['tempo', 'stabilitaet'] } }
 	});
 	await page.reload();
+	await page.waitForLoadState('networkidle');
+	// Paket 29: the reason opens on demand
+	await page.getByText('Warum diese Einheit?').click();
 	await expect(
 		page.getByText(/Passt zu deinem Ziel «(Ausdauer|Tempo|Stabilität)»\./)
 	).toBeVisible();

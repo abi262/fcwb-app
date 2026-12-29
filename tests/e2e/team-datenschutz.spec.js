@@ -134,7 +134,8 @@ test('match statistics of a player appear in the team only when he released them
 	await page.goto('/team?bereich=statistik');
 	await expect(page.locator('tbody tr')).toHaveCount(0);
 	await expect(page.getByText('1 Spieler zeigt die eigene Statistik nicht im Team.')).toBeVisible();
-	await expect(page.getByText(/Tore\s+1:0/)).toBeVisible();
+	// Paket 29: the team numbers are tiles now (games, goals, goals against)
+	await expect(page.locator('.zahlen').first()).toHaveText(/Spiele\s*1\s*Tore\s*1\s*Gegentore\s*0/);
 });
 
 test('no player page sends private data of another player', async ({ page }) => {

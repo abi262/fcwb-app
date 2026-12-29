@@ -10,7 +10,10 @@ test('Kabine shows the season points, the equipped jersey and locked ranks', asy
 	await expect(page.getByText('100 von 480 Saisonpunkten')).toBeVisible();
 	await expect(page.getByRole('img', { name: 'Trikot Sturmfront', exact: true })).toBeVisible();
 	await expect(page.getByText('Gesperrt · ab 140 Punkten')).toBeVisible();
-	await expect(page.getByText('Noch 40 Punkte bis B «Kristallherz».')).toBeVisible();
+	// Paket 29: name, picture and missing points of the next rank stand together
+	const stand = page.getByRole('region', { name: 'B · Kristallherz' });
+	await expect(stand).toContainText('Noch 40 Punkte');
+	await expect(stand).toContainText('100 von 140 Punkten bis Kristallherz');
 });
 
 test('equip a lower jersey, then the highest one again', async ({ page }) => {
@@ -52,12 +55,12 @@ test('Trikot-Show starts with SSS, compares with SS and changes nothing', async 
 // Paket 15: the equipped kit is now the SVG figure, locked kits are SVG silhouettes; the five locked
 // ones show their condition. Paket 23: the kits are crest-free pictures (static/ardor23/), released for the
 // public version; the three unlocked kits (100 points: E, D, C) are visible with name and emblem.
-test('unlocked kits are drawn, locked kits are silhouettes, the page fits a 360 px phone', async ({
+test('unlocked kits are drawn, locked kits are marked as locked, the page fits a 360 px phone', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 360, height: 780 });
 	await page.goto('/kabine');
-	await expect(page.getByRole('img', { name: /gesperrt \(Silhouette\)/ })).toHaveCount(5);
+	await expect(page.getByRole('img', { name: /^Trikot .+, gesperrt$/ })).toHaveCount(5);
 	await expect(page.getByText(/Gesperrt · ab \d+ Punkten/)).toHaveCount(5);
 	const gezeichnet = page.locator('main .figur-kit');
 	await expect(gezeichnet).toHaveCount(3);

@@ -1,7 +1,8 @@
 // Paket 08.5 / P085-01 (finding B1 of the Codex review, 20.12.2026): on the first screen of «Woche»,
 // before any scrolling, both actions of the next task are fully visible above the fixed bottom
 // navigation (phone) or below the top navigation (desktop), at least 44 px high and hit in the centre.
-// Based on the Codex template 03a; the assertions are unchanged.
+// Based on the Codex template 03a; the assertions are unchanged. Paket 29 (decision of the project owner):
+// the actions are «Training starten →» and «Andere Aktivität erfassen».
 import { test, expect } from './fixtures.js';
 
 const GROESSEN = [
@@ -22,7 +23,7 @@ for (const [width, height] of GROESSEN) {
 		});
 		const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
 		await expect(nav).toBeVisible();
-		for (const name of [/^Einheit ansehen/, /^Andere Aktivität$/]) {
+		for (const name of [/^Training starten/, /^Andere Aktivität erfassen$/]) {
 			const link = page.getByRole('link', { name });
 			await expect(link).toHaveCount(1);
 			await expect(link).toBeVisible();
@@ -61,7 +62,7 @@ for (const [width, height] of [...GROESSEN, [390, 664], [360, 800]]) {
 		await page.setViewportSize({ width, height });
 		await page.goto('/wer-bist-du');
 		await page.waitForLoadState('networkidle');
-		await page.getByText('Beispielprofil wählen').click();
+		await page.getByText('App direkt ausprobieren').click();
 		await page
 			.getByRole('button', { name: /Flügel mit laufender Woche/ })
 			.first()
@@ -74,7 +75,7 @@ for (const [width, height] of [...GROESSEN, [390, 664], [360, 800]]) {
 		for (const schrift of [null, 'Verdana, "DejaVu Sans"']) {
 			if (schrift) await page.evaluate((s) => (document.body.style.fontFamily = s), schrift);
 			expect(await page.evaluate(() => window.scrollY)).toBe(0);
-			for (const name of [/^Einheit ansehen/, /^Andere Aktivität$/]) {
+			for (const name of [/^Training starten/, /^Andere Aktivität erfassen$/]) {
 				const box = await page.getByRole('link', { name }).boundingBox();
 				expect(box.height).toBeGreaterThanOrEqual(44);
 				expect(box.y + box.height, `${name} ${schrift ?? 'Systemschrift'}`).toBeLessThanOrEqual(

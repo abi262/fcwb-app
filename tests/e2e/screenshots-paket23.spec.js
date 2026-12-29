@@ -132,7 +132,7 @@ test('Screenshots Paket 23', async ({ page, context }, info) => {
 	await page.waitForLoadState('networkidle');
 	await page.screenshot({ path: `${ordner}/01-start.png`, scale: 'css' });
 	// introduction: only in an own demo
-	await page.getByRole('button', { name: 'Eigene Demo starten' }).click();
+	await page.getByRole('button', { name: 'Meine Reise starten' }).click();
 	await page.waitForURL(/einfuehrung/);
 	await page.waitForLoadState('networkidle');
 	await page.screenshot({ path: `${ordner}/20-einfuehrung.png`, scale: 'css' });

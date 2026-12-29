@@ -64,6 +64,8 @@ const daten = async (page) => {
 	return antwort.text();
 };
 const vorne = (page) => page.getByRole('region', { name: 'Diese Woche vorne' });
+// Paket 29: the own status stands as a sentence with an icon directly above the places
+const ausgeschaltet = (page) => vorne(page).getByText('Du machst nicht mit.', { exact: true });
 const zeilen = async (page) =>
 	(await vorne(page).getByRole('listitem').allInnerTexts()).map((t) =>
 		t.replace(/\s+/g, ' ').trim()
@@ -74,7 +76,7 @@ test('standardmässig aus: niemand steht in der Liste, auch nicht in den Serverd
 }) => {
 	await mitspieler([{ name: 'Nichtdabei', anzahl: 3, an: false }]);
 	await page.goto(SEITE);
-	await expect(page.getByRole('heading', { name: 'Du machst nicht mit' })).toBeVisible();
+	await expect(ausgeschaltet(page)).toBeVisible();
 	await expect(page.getByText('Noch ist niemand in der Liste.')).toBeVisible();
 	const roh = await daten(page);
 	expect(roh).not.toContain('Nichtdabei');
@@ -109,7 +111,7 @@ test('mitmachen, rückgängig und wieder aufhören, ohne XP oder Punkte zu ände
 
 	await page.getByRole('button', { name: 'In der Rangliste mitmachen' }).click();
 	await page.getByRole('button', { name: 'Nicht mehr mitmachen' }).click();
-	await expect(page.getByRole('heading', { name: 'Du machst nicht mit' })).toBeVisible();
+	await expect(ausgeschaltet(page)).toBeVisible();
 	expect(await daten(page)).not.toContain(TEST_SPIELER);
 	expect(await punkte()).toEqual(vorher);
 
@@ -128,9 +130,9 @@ test('Gleichstand teilt den Platz, Plätze ab 4 sieht nur die Person selbst', as
 	]);
 	await page.goto(SEITE);
 	expect(await zeilen(page)).toEqual([
-		'Platz 1 Anton Beispiel 4 Einheiten',
-		'Platz 1 Zoe Beispiel 4 Einheiten',
-		'Platz 3 Mika Beispiel 3 Einheiten'
+		'Platz 1. Anton Beispiel 4 Einheiten Geteilter Platz',
+		'Platz 1. Zoe Beispiel 4 Einheiten Geteilter Platz',
+		'Platz 3. Mika Beispiel 3 Einheiten'
 	]);
 	await expect(page.getByText('13 Einheiten')).toBeVisible();
 	const roh = await daten(page);
@@ -164,7 +166,7 @@ test('gezählt werden nur geschaffte Einheiten aus dem Wochenplan dieser Woche',
 		}
 	]);
 	await page.goto(SEITE);
-	expect(await zeilen(page)).toEqual(['Platz 1 Zähltest 3 Einheiten']);
+	expect(await zeilen(page)).toEqual(['Platz 1. Zähltest 3 Einheiten']);
 	expect(await daten(page)).not.toContain('GEHEIM-NOTIZ');
 });
 
@@ -175,7 +177,7 @@ test('Pause, Verletzung und private Angaben verlassen den Server nicht', async (
 	]);
 	await page.goto(SEITE);
 	// a pause changes nothing: the entry does not disappear, so nobody can draw a conclusion
-	expect(await zeilen(page)).toEqual(['Platz 1 Pausiert 2 Einheiten']);
+	expect(await zeilen(page)).toEqual(['Platz 1. Pausiert 2 Einheiten']);
 	const roh = await daten(page);
 	for (const wort of [
 		'pauseDieseWoche',
@@ -212,7 +214,7 @@ test('eigene Demo: der Eintrag erscheint nur bei der Demo selbst', async ({
 	await mitspieler([{ name: 'Teamkollege', anzahl: 3 }]);
 	await context.clearCookies({ name: 'fcwb_spieler' });
 	await page.goto('/wer-bist-du');
-	await page.locator('summary', { hasText: 'Beispielprofil wählen' }).click();
+	await page.locator('summary', { hasText: 'App direkt ausprobieren' }).click();
 	await page.getByRole('button', { name: /Flügel mit laufender Woche/ }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await page.goto(SEITE);
@@ -222,7 +224,7 @@ test('eigene Demo: der Eintrag erscheint nur bei der Demo selbst', async ({
 
 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.fluegel, url: baseURL }]);
 	await page.goto(SEITE);
-	expect(await zeilen(page)).toEqual(['Platz 1 Teamkollege 3 Einheiten']);
+	expect(await zeilen(page)).toEqual(['Platz 1. Teamkollege 3 Einheiten']);
 });
 
 test('barrierefrei und ohne seitliches Scrollen, auch gefüllt und mit 200 % Text', async ({
@@ -258,7 +260,7 @@ test('ohne JavaScript bedienbar', async ({ browser, baseURL }) => {
 	const page = await context.newPage();
 	await page.goto(SEITE);
 	await page.getByRole('button', { name: 'In der Rangliste mitmachen' }).click();
-	await expect(page.getByRole('heading', { name: 'Du machst mit' })).toBeVisible();
+	await expect(vorne(page).getByText('Du machst mit.', { exact: true })).toBeVisible();
 	await context.close();
 });
 

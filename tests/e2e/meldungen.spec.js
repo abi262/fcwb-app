@@ -83,7 +83,7 @@ test('Termin, Zusatzmission, Feedback und wieder offen: Meldung oben', async ({
 });
 
 test('Fehler weiter unten im Formular steht ebenfalls oben', async ({ page }) => {
-	await page.goto('/training');
+	await page.goto('/training?wahl=erfassen');
 	await page.waitForLoadState('networkidle');
 	const minuten = page.getByLabel('Minuten', { exact: true });
 	await minuten.evaluate((feld) => (feld.form.noValidate = true));
@@ -105,7 +105,7 @@ test.describe('ohne JavaScript', () => {
 
 // Findings 1 to 4 of the code review (25.12.2026)
 test('Befund 1: Fehler steht auch beim Feld und ist mit ihm verbunden', async ({ page }) => {
-	await page.goto('/training');
+	await page.goto('/training?wahl=erfassen');
 	await page.waitForLoadState('networkidle');
 	const frei = page.getByRole('region', { name: 'Frei trainiert?' });
 	const minuten = frei.getByLabel('Minuten', { exact: true });
@@ -138,12 +138,22 @@ test('Befund 2: Meldung schliessen behält die Scrollposition', async ({ page, s
 	const schliessen = page.getByRole('link', { name: 'Meldung schliessen' });
 	const kreuz = await schliessen.boundingBox();
 	const hoehe = (await page.getByRole('status').first().boundingBox()).height;
-	const vorher = await page.evaluate(() => window.scrollY);
-	expect(vorher).toBeGreaterThan(800);
+	expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(800);
+	// Paket 29: the reward card is now above the visible part. When it goes, the browser corrects scrollY so
+	// that the visible part stays. The test therefore measures what a person sees: a heading on the screen.
+	const marke = await page.evaluateHandle(() =>
+		[...document.querySelectorAll('main h2')].find((h) => {
+			const { top, bottom } = h.getBoundingClientRect();
+			return top > innerHeight * 0.25 && bottom < innerHeight * 0.95;
+		})
+	);
+	const lage = () => marke.evaluate((h) => h.isConnected && h.getBoundingClientRect().top);
+	const vorher = await lage();
 	await page.mouse.click(kreuz.x + kreuz.width / 2, kreuz.y + kreuz.height / 2);
 	await expect(schliessen).toHaveCount(0);
 	// the page may move by the height of the closed message, not more
-	const nachher = await page.evaluate(() => window.scrollY);
+	const nachher = await lage();
+	expect(nachher).not.toBe(false);
 	expect(Math.abs(vorher - nachher)).toBeLessThanOrEqual(hoehe + 1);
 });
 
@@ -171,7 +181,7 @@ for (const [adresse, navigation] of [
 }
 
 test('Befund 4: Fehlermeldung lässt sich schliessen, die Eingabe bleibt', async ({ page }) => {
-	await page.goto('/training');
+	await page.goto('/training?wahl=erfassen');
 	await page.waitForLoadState('networkidle');
 	const minuten = page.getByLabel('Minuten', { exact: true });
 	await minuten.evaluate((feld) => (feld.form.noValidate = true));

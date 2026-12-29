@@ -12,8 +12,9 @@ test('Heute: Spielerkarte mit OVR als Vorschlag, Wochenstreifen und Mission ohne
 	startseite
 }) => {
 	await startseite();
-	await expect(page.getByText('Vorschlag', { exact: true }).first()).toBeVisible();
-	await expect(page.getByText(/Ziel ·/)).toBeVisible();
+	// Paket 29: OVR is called a simulation (not a rating of the player), the goal «Dein persönlicher Fokus»
+	await expect(page.getByText('Simulation', { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(/Dein persönlicher Fokus ·/)).toBeVisible();
 	const mission = page.getByText('Zusatzmission · freiwillig');
 	await expect(mission).toBeVisible();
 	await expect(page.getByText(/keine XP, keine Saisonpunkte/)).toBeVisible();
@@ -75,10 +76,12 @@ test('Training: Generator schlägt vor dem Spiel nur Erholung vor', async ({ pag
 		.getByRole('navigation', { name: 'Hauptnavigation' })
 		.getByRole('link', { name: 'Training' })
 		.click();
+	// Paket 29: the generator opens with the choice «Training erstellen» and stays open with a result
+	await page
+		.getByRole('main')
+		.getByRole('link', { name: /Training erstellen/ })
+		.click();
 	await expect(page.getByRole('heading', { name: 'Training zusammenstellen' })).toBeVisible();
-	// Paket 28: the generator opens on demand and stays open with a result
-	await page.waitForLoadState('networkidle');
-	await page.getByRole('heading', { name: 'Training zusammenstellen' }).click();
 
 	// week 5: friendly on Sunday → Saturday and Sunday only recovery
 	await page.getByLabel('Tag').selectOption('Sa');
@@ -101,6 +104,7 @@ test('Training: frei trainiert mit echten Minuten, Eingabe geprüft', async ({
 }) => {
 	await startseite();
 	await page.goto('/training');
+	await page.getByRole('link', { name: /Aktivität erfassen/ }).click();
 	await page.getByLabel('Minuten').fill('25');
 	await page.getByRole('button', { name: 'Heute eintragen' }).click();
 	await expect(page).toHaveURL(/meldung=erledigt/);

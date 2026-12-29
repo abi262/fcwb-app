@@ -6,7 +6,7 @@ test('Etappe wählen: Scrollposition und Fokus bleiben', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 700 });
 	await page.goto('/training');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: /Etappe 5/ }).click();
+	await page.getByRole('link', { name: 'Saisonreise öffnen' }).click();
 	await expect(page).toHaveURL(/\/training\/saisonreise$/);
 
 	const etappe = page.getByRole('link', { name: /^Etappe 2:/ });
@@ -28,7 +28,7 @@ test('Etappe wählen: Scrollposition und Fokus bleiben', async ({ page }) => {
 test('Zurück nach dem Tippen auf mehrere Etappen führt zum Training', async ({ page }) => {
 	await page.goto('/training');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: /Etappe 5/ }).click();
+	await page.getByRole('link', { name: 'Saisonreise öffnen' }).click();
 	for (const nr of [3, 4, 2]) {
 		await page.getByRole('link', { name: new RegExp(`^Etappe ${nr}:`) }).click();
 		await expect(page).toHaveURL(new RegExp(`etappe=${nr}$`));

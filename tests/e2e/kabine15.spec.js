@@ -65,7 +65,7 @@ test('re-wearing a lower kit keeps the rank and offers no new unlock', async ({ 
 		.getByRole('button', { name: 'Anlegen' })
 		.click();
 	await expect(page.getByRole('heading', { name: 'D · Silberfunke' })).toBeVisible();
-	await expect(page.getByText('höchster Rang C «Sturmfront»')).toBeVisible();
+	await expect(page.getByText('Höchster Rang bisher: C «Sturmfront»')).toBeVisible();
 	await expect(page.getByText('Neu freigeschaltet')).toHaveCount(0);
 	expect((await spieler()).kabine.stand).toBe('C');
 });

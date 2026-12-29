@@ -18,7 +18,7 @@ test('trainer releases week 5, a separate player session sees it only afterwards
 	const spieler = await spielerKontext.newPage();
 	await spieler.goto('/');
 	await expect(
-		spieler.getByText('Teamwoche 5: Aaron hat den Schwerpunkt noch nicht freigegeben.')
+		spieler.getByText('Teamwoche 5: Reto hat den Schwerpunkt noch nicht freigegeben.')
 	).toBeVisible();
 
 	// trainer: overview → week 5 → edit with a validation error → save the draft
@@ -51,11 +51,13 @@ test('trainer releases week 5, a separate player session sees it only afterwards
 	await expect(page.getByRole('link', { name: /Woche 5/ })).toContainText('Freigegeben');
 
 	// player: released focus with the hint, the team trainings behind a summary
+	// Paket 29 (decision of the project owner): «Heute» has one line, the whole focus is in «Team»
 	await spieler.reload();
+	await spieler.getByRole('link', { name: SCHWERPUNKT }).click();
 	await expect(spieler.getByRole('heading', { name: SCHWERPUNKT })).toBeVisible();
 	await expect(spieler.getByText('Ruf «Block» bei offenem Gegner.')).toBeVisible();
 	await spieler.getByText('Mannschaftstrainings Dienstag und Donnerstag').click();
-	await expect(spieler.getByRole('heading', { name: 'Donnerstag' })).toBeVisible();
+	await expect(spieler.getByRole('heading', { name: 'Donnerstag', exact: true })).toBeVisible();
 	await spielerKontext.close();
 });
 
@@ -75,7 +77,7 @@ test('a changed draft keeps the released version for players until the next rele
 
 	await page.goto('/');
 	await expect(
-		page.getByRole('heading', { name: 'Rückpass als gemeinsames Pressingsignal' })
+		page.getByRole('link', { name: 'Rückpass als gemeinsames Pressingsignal' })
 	).toBeVisible();
 	await expect(page.getByText('Neuer Entwurf')).toHaveCount(0);
 });

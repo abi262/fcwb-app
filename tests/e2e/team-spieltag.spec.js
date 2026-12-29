@@ -44,7 +44,7 @@ test('Grund einer Absage sieht nur der Trainer', async ({
 	await page.goto('/team?bereich=spieltag');
 	await expect(page.getByText('Du bist aufgeboten.')).toBeVisible();
 	await page.getByRole('radio', { name: 'Abwesend' }).check();
-	await page.getByLabel(/Bei «Abwesend»: Grund/).selectOption('arbeit');
+	await page.getByLabel(/Grund \(sehen nur die Trainer\)/).selectOption('arbeit');
 	await page.getByRole('button', { name: 'Rückmeldung senden' }).click();
 	await expect(page.getByText('Danke, deine Rückmeldung ist gespeichert.')).toBeVisible();
 
@@ -155,7 +155,9 @@ test('Statistik zählt nur bestätigte Spielberichte', async ({ page, startseite
 	await page.getByRole('button', { name: 'Spielbericht speichern' }).click();
 	await expect(page.getByText(/Spielbericht bestätigt/)).toBeVisible();
 	await page.goto('/team?bereich=statistik');
-	await expect(page.getByText(/Basis: 1\s+bestätigtes Spiel\s+·\s+Tore\s+2:1/)).toBeVisible();
+	await expect(page.getByText(/Basis: 1\s+bestätigtes Spiel/)).toBeVisible();
+	// Paket 29: the team numbers are tiles now
+	await expect(page.locator('.zahlen').first()).toHaveText(/Spiele\s*1\s*Tore\s*2\s*Gegentore\s*1/);
 	// Codex review P2: a player's own statistics appear in the team only after releasing them (opt-in)
 	await expect(page.getByRole('row', { name: /Testspieler 1/ })).toHaveCount(0);
 	await page.goto('/profil/sichtbarkeit');

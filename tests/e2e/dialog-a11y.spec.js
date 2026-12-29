@@ -57,8 +57,10 @@ test('the unlock dialog keeps the focus inside and makes the page behind inert',
 	expect(await imDialog(page)).toBe(true);
 
 	// the page behind cannot be clicked (the modal dialog covers it and the rest of the page is inert)
-	const hinterKlick = await page
-		.getByRole('button', { name: 'Jetzt anlegen', includeHidden: true })
+	// Paket 29: the dialog has its own «Jetzt anlegen», the one behind is in the region «Neu freigeschaltet»
+	const dahinter = page.locator('section[aria-labelledby="neu-titel"] button');
+	await expect(dahinter).toHaveCount(1);
+	const hinterKlick = await dahinter
 		.click({ timeout: 1500, trial: true })
 		.then(() => true)
 		.catch(() => false);

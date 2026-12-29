@@ -26,7 +26,7 @@ test('B1a: 320 × 568, no horizontal overflow, both actions reachable by scrolli
 	await page.setViewportSize({ width: 320, height: 568 });
 	await startseite();
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-	for (const name of [/^Einheit ansehen/, /^Andere Aktivität$/]) {
+	for (const name of [/^Training starten/, /^Andere Aktivität erfassen$/]) {
 		const link = page.getByRole('link', { name });
 		await link.scrollIntoViewIfNeeded();
 		await expect(link).toBeInViewport({ ratio: 1 });
@@ -42,7 +42,7 @@ test('B1a: 200 % text, no horizontal overflow on the start page', async ({ page,
 	for (const card of await page.locator('.einheit-karte').all()) {
 		expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 	}
-	const link = page.getByRole('link', { name: /^Einheit ansehen/ });
+	const link = page.getByRole('link', { name: /^Training starten/ });
 	await link.scrollIntoViewIfNeeded();
 	await expect(link).toBeInViewport({ ratio: 1 });
 });

@@ -32,7 +32,7 @@ const MIT_CHARAKTER = {
 	pakt: { besiegelt: true, art: 'klick' }
 };
 
-test('overview: card with OVR as simulation, rank, five areas and the Erwachen invitation', async ({
+test('overview: card with OVR as simulation, rank, all areas and the Erwachen invitation', async ({
 	page
 }) => {
 	await page.goto('/profil');
@@ -40,14 +40,19 @@ test('overview: card with OVR as simulation, rank, five areas and the Erwachen i
 	await expect(karte).toContainText('OVR · Simulation');
 	await expect(karte).toContainText('C');
 	await expect(karte).toContainText('Level');
+	const gruppen = page.getByRole('navigation', { name: 'Bereiche im Profil' });
 	for (const bereich of [
-		'Entwicklung',
-		'Meine Ziele · Privat',
-		'Kabine & Sammlung',
-		'Privatsphäre & Effekte',
-		'Karte als Bild speichern'
+		// Paket 29: grouped in Meine Entwicklung, Meine Sammlung and Mein Account
+		'Attribute',
+		'Persönliche Ziele · Privat',
+		'Kabine',
+		'Trikots',
+		'Trophäen',
+		'Spielerkarte speichern',
+		'Privatsphäre',
+		'Einstellungen'
 	]) {
-		await expect(page.getByRole('link', { name: new RegExp(`^${bereich}`) })).toBeVisible();
+		await expect(gruppen.getByRole('link', { name: new RegExp(`^${bereich}`) })).toBeVisible();
 	}
 	await expect(page.getByRole('link', { name: 'Erwachen starten' })).toBeVisible();
 	// the profile form of the first start is still there (Paket 19: folded behind «Trainingsprofil bearbeiten»)

@@ -10,7 +10,7 @@ async function oeffneErsatz(page, startseite) {
 	await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
 	// the start page has a link with the same name: wait until the unit is open
 	await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
-	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität eintragen' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Andere Aktivität' })).toBeVisible();
 	await page.waitForLoadState('networkidle');
 }
@@ -23,7 +23,7 @@ test('Andere Aktivität eintragen: zählt im Wochenstand, Trainer sieht sie', as
 	// Opening the form is navigation only
 	await page.getByRole('link', { name: '← Zur Einheit' }).click();
 	await expect(page.getByText('Offen', { exact: true })).toBeVisible();
-	await page.getByRole('link', { name: 'Andere Aktivität' }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität eintragen' }).click();
 	await page.waitForLoadState('networkidle');
 
 	await page.getByRole('radio', { name: 'Gym' }).check();
@@ -138,7 +138,9 @@ test('Ersatz-Formular ohne Barrierefreiheits-Fehler', async ({ page, startseite 
 	expect(ergebnis.violations, ergebnis.violations.map((v) => v.id).join()).toEqual([]);
 });
 
-// P2 (#54): the own activity is an equal choice, not an addition below the other two
+// P2 (#54): on the unit the own activity is an equal choice, not an addition below the other two.
+// Paket 29 (decision of the project owner): on «Heute» exactly one action is dominant; the own activity is a
+// full button of the same width right below it.
 for (const breite of [360, 320]) {
 	test(`${breite} px: drei gleich grosse Aktionen, «Andere Aktivität» wie «Erledigt»`, async ({
 		page,
@@ -148,9 +150,13 @@ for (const breite of [360, 320]) {
 		await startseite();
 		const start = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' });
 		const farbe = (ziel) => ziel.evaluate((el) => getComputedStyle(el).backgroundImage);
-		expect(await farbe(start.getByRole('link', { name: 'Andere Aktivität', exact: true }))).toBe(
-			await farbe(start.getByRole('link', { name: /^Einheit ansehen/ }))
-		);
+		const haupt = start.getByRole('link', { name: /^Training starten/ });
+		const zweite = start.getByRole('link', { name: 'Andere Aktivität erfassen' });
+		await expect(haupt).toHaveClass(/btn-primaer/);
+		await expect(zweite).toHaveClass(/btn-sekundaer/);
+		const [h, z] = await Promise.all([haupt, zweite].map((l) => l.boundingBox()));
+		expect(Math.abs(h.width - z.width)).toBeLessThanOrEqual(1);
+		expect(z.height).toBeGreaterThanOrEqual(44);
 
 		await page.getByRole('link', { name: new RegExp(FREITAG) }).click();
 		await page.waitForURL(/\/einheiten\/[0-9a-f]{24}$/);
