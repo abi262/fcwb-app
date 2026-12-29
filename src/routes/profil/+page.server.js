@@ -5,7 +5,6 @@ import { gewaehlterSpieler } from '#lib/server/spieler.js';
 import { ardorDaten } from '#lib/server/ardorKarte.js';
 import { teamAnsicht } from '#lib/sichtbarkeit.js';
 import { effekteFuer, erwachenStatus, sichtbarkeitFuer } from '#lib/ardor.js';
-import { RAENGE } from '#lib/kabine.js';
 import { positionText } from '#lib/planung.js';
 import { zielVon } from '#lib/entwicklung.js';
 import { SPIELERTYP } from '#lib/spielerkarte.js';
@@ -34,16 +33,13 @@ export async function load({ cookies, url }) {
 			ansicht: ANSICHTEN.includes(ansicht) ? ansicht : 'karte',
 			// the role of a defender only on the own card; the team sees the position only when released
 			karte: { ...karte, position: positionText(spieler.profil) },
-			stufen: RAENGE.map((r) => ({
+			stufen: kabine.raenge.map((r) => ({
 				id: r.id,
 				name: r.name,
 				farbe: r.farbe,
-				zustand:
-					r.id === karte.trikot
-						? 'angelegt'
-						: kabine.punkte >= r.ab
-							? 'frei'
-							: `gesperrt, ab ${r.ab} Punkten`
+				kit: r.figurKit,
+				zustand: r.id === karte.trikot ? 'angelegt' : r.frei ? 'frei' : 'gesperrt',
+				fehlen: r.fehlen
 			})),
 			// what teammates see: name and figure always, the kit and aura as a look, released fields only
 			team: {

@@ -2,6 +2,7 @@
 	// Paket 22: start page after the approved draft (variant D): motif, slogan and real controls in the
 	// first view; everything that is only needed sometimes stays below it.
 	import ArdorLogo from '#lib/components/ArdorLogo.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import Startbild from '#lib/components/Startbild.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
@@ -25,8 +26,10 @@
 		<input type="hidden" name="vorlage" value="neu" />
 		<button type="submit" class="btn {art}">
 			<span class="knopf-text">
-				Eigene Demo starten
-				{#if art === 'haupt'}<small>Neu anfangen, mit kurzer Einführung</small>{/if}
+				Meine Reise starten
+				{#if art === 'haupt'}
+					<small>Erstelle dein Spielerprofil und entdecke deinen Spielertyp.</small>
+				{/if}
 			</span>
 			{#if art === 'haupt'}{@render pfeil()}{/if}
 		</button>
@@ -88,12 +91,16 @@
 			{#if form?.fehler}
 				<Meldung typ="fehler" text={form.fehler} />
 			{/if}
-			<p class="saison">Rückrunde 2027</p>
+			<!-- Paket 29: a study prototype has to be recognisable before the first tap -->
+			<p class="saison">Studienprototyp · Beispieldaten</p>
 			<h1>
 				<span class="zeile">Dein Spiel.</span>
 				<span class="zeile cyan">Dein Aufstieg.</span>
 			</h1>
-			<p class="unterzeile">Dein Trainingsplan für die Winterpause.</p>
+			<p class="unterzeile"><strong>Dein Training. Deine Entwicklung. Dein Team.</strong></p>
+			<p class="unterzeile zweck">
+				Bereite dich individuell vor und wachse gemeinsam mit deiner Mannschaft.
+			</p>
 
 			<div class="knoepfe">
 				{#if !data.demoAktiv}
@@ -117,8 +124,8 @@
 					<details class="auswahl" ontoggle={zeigen}>
 						<summary class="btn kontur">
 							<span class="knopf-text">
-								Beispielprofil wählen
-								<small>Direkt in eine laufende Woche</small>
+								App direkt ausprobieren
+								<small>Starte mit einem vorbereiteten Spielerprofil.</small>
 							</span>
 						</summary>
 						<div class="stapel">{@render beispielprofile()}</div>
@@ -132,7 +139,7 @@
 				{:else if data.demoAktiv}
 					<a href="#mehr">So funktioniert’s</a>
 				{/if}
-				<a href="/trainer">Trainer-Bereich</a>
+				<a class="trainer" href="/trainer"><Icon name="taktik" groesse={20} /> Trainer-Bereich</a>
 			</p>
 		</div>
 	</div>
@@ -248,6 +255,11 @@
 		font-size: clamp(0.9rem, 3.9vw, 1.1rem);
 		line-height: 1.35;
 	}
+	.zweck {
+		margin-top: 0.15rem;
+		color: var(--text-leise);
+		font-size: 0.92rem;
+	}
 	.knoepfe {
 		display: flex;
 		flex-direction: column;
@@ -324,13 +336,27 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 0 1rem;
-		margin: 0.2rem 0 0;
+		align-items: center;
+		margin: 0.5rem 0 0;
 	}
 	.wege a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
 		font-size: 0.95rem;
+	}
+	.wege .trainer {
+		gap: 0.45rem;
+		margin-left: auto;
+		padding: 0 0.85rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius-rund);
+		color: var(--text);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.trainer :global(svg) {
+		color: var(--eis);
 	}
 	.stapel {
 		display: flex;
@@ -374,6 +400,9 @@
 
 	/* low phones: tighter, so picture, slogan, both buttons and the trainer link fit on one screen */
 	@media (max-height: 700px) and (max-width: 899px) {
+		.zweck {
+			display: none;
+		}
 		.buehne:has(.auswahl[open]) {
 			grid-template-rows: auto minmax(11rem, calc(100svh - 22.3rem)) auto;
 		}

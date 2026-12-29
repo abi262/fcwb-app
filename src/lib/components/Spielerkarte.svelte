@@ -6,6 +6,7 @@
 
 	import { rahmenFarbe } from '#lib/ovr.js';
 	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 
 	let {
@@ -40,7 +41,10 @@
 			<span class="club">· FCWB 2a</span>{#if tag}&nbsp;·
 				{tag}{/if}
 		</p>
-		<a class="trainer" href={trainerHref}>Trainer-Bereich</a>
+		<!-- Paket 29: compact, on the line of the logo; the full name stays for screen readers -->
+		<a class="trainer" href={trainerHref}>
+			<Icon name="taktik" groesse={18} /><span>Trainer<span class="sr-only">-Bereich</span></span>
+		</a>
 	</div>
 
 	<div class="mitte">
@@ -50,17 +54,13 @@
 			<dl class="werte">
 				{#if ovr}
 					<div class="wert ovr">
-						<dt>OVR <span class="vorschlag">Vorschlag</span></dt>
+						<dt>OVR <span class="vorschlag">Simulation</span></dt>
 						<dd>{ovr.wert}</dd>
 					</div>
 				{/if}
 				<div class="wert">
 					<dt>Rang</dt>
 					<dd>{rang.id}</dd>
-				</div>
-				<div class="wert">
-					<dt>Level</dt>
-					<dd>{level.nr}</dd>
 				</div>
 			</dl>
 		</div>
@@ -84,7 +84,7 @@
 	</div>
 	<div class="balken" aria-hidden="true"><i style:width="{xpProzent}%"></i></div>
 	{#if ziel}
-		<p class="ziel"><span class="leise">Ziel ·</span> {ziel}</p>
+		<p class="ziel"><span class="leise">Dein persönlicher Fokus ·</span> {ziel}</p>
 	{/if}
 </header>
 
@@ -150,9 +150,6 @@
 		justify-content: space-between;
 		gap: 0.5rem;
 	}
-	.oben {
-		flex-wrap: wrap;
-	}
 	p,
 	dl,
 	dd {
@@ -171,6 +168,8 @@
 	.trainer {
 		display: inline-flex;
 		align-items: center;
+		gap: 0.35rem;
+		flex: none;
 		min-height: 44px;
 		padding: 0 var(--abstand-3);
 		border: 1px solid rgb(255 255 255 / 0.55);

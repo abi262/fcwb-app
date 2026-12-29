@@ -1,24 +1,21 @@
 <script>
-	// Neutral club badge (decision of the project owner, 21.12.2026): the club president agreed orally to
-	// the crest IN THE APP, but whether this covers a public repository and public builds is not settled.
-	// Until it is, the crest stays local (static/lokal/fcwb/vereinswappen.png, never in git or a build)
-	// and public builds show this own drawing: a plain shield in blue and white with the letters «FCWB»,
-	// no element of the real crest. Only `npm run dev` on this computer tries the local crest first.
-	// Decorative: the text next to it names the club.
-	import { dev } from '$app/environment';
+	// Crest of FC Weinfelden-Bürglen. The club president allowed it, also for the public app (statement of the
+	// project owner, 27. and 29.12.2026, README chapter 7). static/ardor29/wappen.webp is a re-encoded cut-out
+	// (scripts/ardor29-bilder.mjs); the original stays local. If the picture cannot be loaded, an own neutral
+	// shield with the letters «FCWB» is shown. Decorative: the text next to it names the club.
 
 	let { groesse = 40 } = $props();
 	let wappenFehlt = $state(false);
 	const uid = $props.id();
 </script>
 
-{#if dev && !wappenFehlt}
+{#if !wappenFehlt}
 	<img
 		class="abzeichen"
-		src="/lokal/fcwb/vereinswappen.png"
+		src="/ardor29/wappen.webp"
 		alt=""
 		width={groesse}
-		height={groesse}
+		height={groesse * 1.15}
 		onerror={() => (wappenFehlt = true)}
 	/>
 {:else}

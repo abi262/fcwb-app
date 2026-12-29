@@ -8,7 +8,16 @@
 	import { datumKurz } from '#lib/spielplan.js';
 	import { STATUS_LABEL, WOCHENTAG_LANG } from '#lib/status.js';
 
-	let { tage, details = [], start = null, stand = null } = $props();
+	// pfad/titel/legende: the same strip on «Training» (Paket 29)
+	let {
+		tage,
+		details = [],
+		start = null,
+		stand = null,
+		pfad = '/',
+		titel = 'Deine Woche',
+		legende = false
+	} = $props();
 
 	let gewaehlt = $derived(start);
 	let d = $derived(details.find((x) => x.tag === gewaehlt) ?? null);
@@ -27,11 +36,11 @@
 
 <section class="streifen" aria-labelledby="streifen-titel">
 	<div class="kopf">
-		<h2 id="streifen-titel" class="label-klein">Deine Woche</h2>
+		<h2 id="streifen-titel" class="label-klein">{titel}</h2>
 		{#if stand?.text}<p class="stand">{stand.text}</p>{/if}
 	</div>
 	<!-- GET form: without JavaScript the server shows the chosen day -->
-	<form method="GET" action="/">
+	<form method="GET" action={pfad}>
 		<ol class="tage">
 			{#each tage as t (t.tag)}
 				<li>
@@ -64,10 +73,20 @@
 			{/each}
 		</ol>
 	</form>
+	{#if legende}
+		<ul class="legende" aria-label="Legende">
+			<li class="gruen"><Icon name="haken" groesse={14} /> erledigt</li>
+			<li><Icon name="training" groesse={14} /> offen</li>
+			<li class="grau"><Icon name="ruhe" groesse={14} /> frei</li>
+		</ul>
+	{/if}
 	<div id="tag-details" aria-live="polite">
 		{#if d}
 			<div class="details">
-				<h3>{d.bezug ? `${d.bezug} · ` : ''}{d.name}, {datumKurz(d.datum)}</h3>
+				<h3>
+					{d.bezug ? `${d.bezug} · ` : ''}{d.name}, {datumKurz(d.datum)}
+					{#if d.zeit === 'vorschau'}<span class="chip">Vorschau</span>{/if}
+				</h3>
 				{#if d.pause}
 					<p>Pausenwoche. Du musst nichts nachholen, deine Serie bleibt geschützt.</p>
 				{/if}
@@ -173,6 +192,34 @@
 		background: var(--flaeche-tief);
 		color: var(--text-leise);
 		font-size: 0.68rem;
+	}
+	.legende {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.1rem 0.9rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--text-leise);
+		font-size: 0.8rem;
+	}
+	.legende li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+	.legende :global(svg) {
+		color: var(--akzent-text);
+	}
+	.legende .gruen :global(svg) {
+		color: var(--gruen);
+	}
+	.legende .grau :global(svg) {
+		color: var(--text-leise);
+	}
+	.frei {
+		border-style: dashed;
+		background: transparent;
 	}
 	.kurz {
 		font-weight: 800;

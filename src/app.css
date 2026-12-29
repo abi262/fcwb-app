@@ -16,6 +16,12 @@
 	--blau-tief: #00303f; /* dark end of the header gradient */
 	--blau-hell: #004b5a; /* selected option, info surface, chips */
 	--akzent-text: #0bd4e4; /* links and accent text (6.7:1 on cards) */
+	--rasen: #0c4a34; /* pitch: mown stripes, edge */
+	--rasen-hell: #0f563c;
+	--rasen-rand: #2f7a59;
+	--gold: #ffd257; /* accents of places 1 to 3, never the only sign */
+	--silber: #d5e3ea;
+	--bronze: #e9a876;
 	--eis: #0bd4e4; /* highlights: progress bars, active tab, small labels */
 	/* Paket 08.5: yellow only for real warnings, gold only for rare rewards (badges, a new jersey);
 	   the next task and other highlights use ice blue (--kante) */

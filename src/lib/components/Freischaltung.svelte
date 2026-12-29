@@ -1,24 +1,28 @@
 <script>
 	// Paket 15: unlock animation of a new kit stage in six steps (1 darken, 2 seal, 3 floating crystals,
 	// 4 energy burst, 5 new kit, 6 rank and title). Only with JavaScript (opened after mount), once per rank
-	// and browser tab, always skippable (button, Escape). With reduced motion (system or the app's setting)
+	// and player on this device (Paket 29, before: per browser tab), always skippable (button, Escape). With reduced motion (system or the app's setting)
 	// the final picture appears at once. No sound, no points: the rank was already reached before.
 	// Codex review P5: a native modal <dialog> (formular.js modalDialog): the focus stays inside, the page
 	// behind is inert, Escape closes it, and the focus returns to where it was.
 	import { onMount } from 'svelte';
-	import { modalDialog } from '#lib/formular.js';
+	import { modalDialog, sperreBeimSenden } from '#lib/formular.js';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import Siegel from '#lib/components/Siegel.svelte';
 
-	let { rang, rangTitel, figur, aura, ecken = 6, effekte = 2 } = $props();
+	let { schluessel = '', rang, rangTitel, figur, aura, ecken = 6, effekte = 2 } = $props();
 
 	let offen = $state(false);
-	const SCHLUESSEL = 'ardor-freischaltung';
 
 	onMount(() => {
-		const gesehen = sessionStorage.getItem(SCHLUESSEL);
-		if (gesehen === rang.id) return;
-		sessionStorage.setItem(SCHLUESSEL, rang.id);
+		// only a mark on this device; without storage (private mode) the scene is simply shown again
+		const name = `ardor-freischaltung:${schluessel}`;
+		try {
+			if (localStorage.getItem(name) === rang.id) return;
+			localStorage.setItem(name, rang.id);
+		} catch {
+			// shown without the mark
+		}
 		offen = true;
 	});
 
@@ -61,6 +65,11 @@
 				<h2 id="freischaltung-titel">{rang.id} · {rang.name}</h2>
 				<p class="titel">{rangTitel}</p>
 				<p class="lore" id="freischaltung-text">{rang.lore}</p>
+				<form method="POST" action="?/anlegen" class="wahl" {@attach sperreBeimSenden()}>
+					<input type="hidden" name="rang" value={rang.id} />
+					<button class="btn btn-primaer">Jetzt anlegen</button>
+					<button class="btn btn-sekundaer" type="button" onclick={schliessen}>Später</button>
+				</form>
 			</div>
 		</div>
 		<!-- autofocus: the first focus inside the opened dialog (skip at once) -->
@@ -104,8 +113,7 @@
 	}
 	.figur {
 		position: relative;
-		width: 82%;
-		max-width: 320px;
+		width: min(82%, 320px, 48vh);
 	}
 	.text {
 		position: relative;
@@ -134,6 +142,12 @@
 	.lore {
 		margin: 0.3rem 0 0;
 		color: var(--text-leise);
+	}
+	.wahl {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+		margin-top: 0.9rem;
 	}
 	.kristalle {
 		position: absolute;

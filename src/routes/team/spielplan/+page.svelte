@@ -14,8 +14,8 @@
 <AppHeader
 	titel="Spielplan"
 	untertitel="{data.team.name} · {data.team.liga}"
-	zurueckHref="/"
-	zurueckText="Zur Wochenübersicht"
+	zurueckHref="/team"
+	zurueckText="Zum Team"
 />
 
 <main class="inhalt">

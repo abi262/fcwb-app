@@ -10,7 +10,7 @@ import {
 	frageErlaubt,
 	umfangWechseln
 } from './erwachen.js';
-import { auswerten, TYP_IDS } from './charaktere.js';
+import { auswerten, nebentypStabil, TYP_IDS } from './charaktere.js';
 
 const mit = (erwachen, extra = {}) => ({ _id: 'x', ardor: { erwachen, ...extra } });
 
@@ -80,19 +80,31 @@ describe('Erwachen: Ergebnis, Gleichstand und Wiederholung', () => {
 		const offen = ergebnis(entwurf(mit({ antworten: a })));
 		expect(offen).toEqual({ wahl: { art: 'haupt', typen: angebot } });
 		const gewaehlt = ergebnis(entwurf(mit({ antworten: a, gewaehlterHaupt: angebot[1] })));
-		// the chosen type is the main type and never offered or set as second type
-		const neben = gewaehlt.haupttyp ? [gewaehlt.nebentyp] : gewaehlt.wahl.typen;
-		if (gewaehlt.haupttyp) expect(gewaehlt.haupttyp).toBe(angebot[1]);
-		else expect(gewaehlt.wahl.art).toBe('neben');
-		expect(neben).not.toContain(angebot[1]);
+		// the chosen type is the main type and never set as second type; no second question (Paket 29)
+		expect(gewaehlt.haupttyp).toBe(angebot[1]);
+		expect(gewaehlt.nebentyp).toBeTruthy();
+		expect(gewaehlt.nebentyp).not.toBe(angebot[1]);
 	});
 
-	it('bietet bei Gleichstand um den Nebentyp die Wahl an', () => {
+	// Paket 29, decision of the project owner: the second type is never a question
+	it('entscheidet einen Gleichstand um den Nebentyp selbst, immer gleich', () => {
 		const a = suche((r) => r.haupttyp && r.wahlNeben);
 		const r = ergebnis(entwurf(mit({ antworten: a })));
-		expect(r.wahl.art).toBe('neben');
-		expect(r.wahl.haupttyp).toBe(auswerten(a).haupttyp);
-		expect(r.wahl.typen).not.toContain(r.wahl.haupttyp);
+		expect(r.wahl).toBeUndefined();
+		expect(r.haupttyp).toBe(auswerten(a).haupttyp);
+		expect(auswerten(a).wahlNeben).toContain(r.nebentyp);
+		expect(ergebnis(entwurf(mit({ antworten: [...a] })))).toEqual(r);
+	});
+
+	it('nimmt bei Gleichstand den nächsten Typ im Kreis nach dem Haupttyp', () => {
+		const [a, b, c, d] = TYP_IDS;
+		const letzter = TYP_IDS.at(-1);
+		expect(nebentypStabil(a, [d, c])).toBe(c);
+		expect(nebentypStabil(c, [d, b])).toBe(d);
+		// after the last type the circle starts again; the order of the candidates does not matter
+		expect(nebentypStabil(letzter, [c, b])).toBe(b);
+		expect(nebentypStabil(b, [a, letzter])).toBe(letzter);
+		expect(nebentypStabil(a, [])).toBeNull();
 	});
 
 	it('behält bei der Wiederholung den Ursprung als Haupttyp', () => {

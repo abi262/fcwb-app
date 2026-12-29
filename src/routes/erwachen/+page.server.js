@@ -95,12 +95,9 @@ export async function load({ cookies, url }) {
 	if (schritt === 'wahl') {
 		const r = ergebnis(e, charakter?.ursprung);
 		if (!r) redirect(303, ziel('frage'));
-		if (!r.wahl) redirect(303, ziel(getestet ? 'mission' : 'start'));
-		wahl = {
-			art: r.wahl.art,
-			typen: r.wahl.typen.map((id) => typInfo(typVon(id))),
-			haupttyp: typInfo(typVon(r.wahl.haupttyp))
-		};
+		// no typen: a test from before Paket 29 that waited for the choice of the second type. Nothing is
+		// left to choose; one button saves the result (opening a page never saves anything).
+		wahl = { typen: (r.wahl?.typen ?? []).map((id) => typInfo(typVon(id))) };
 	}
 
 	// the real rank of the season points (same source as Kabine), only shown on the mission page
@@ -258,16 +255,11 @@ export const actions = {
 		const e = entwurf(spieler);
 		const ursprung = spieler.ardor?.charakter?.ursprung;
 		const r = ergebnis(e, ursprung);
-		if (!r?.wahl || !r.wahl.typen.includes(typ)) {
+		if (r && !r.wahl) return abschliessen(spieler, e, r.haupttyp, r.nebentyp);
+		if (!r?.wahl.typen.includes(typ)) {
 			return fail(400, { fehler: 'Bitte wähle einen der angebotenen Typen.' });
 		}
-		if (r.wahl.art === 'neben') return abschliessen(spieler, e, r.wahl.haupttyp, typ);
 		const weiter = ergebnis({ ...e, gewaehlterHaupt: typ }, ursprung);
-		if (weiter.wahl) {
-			const fehler = await speichern(spieler, { 'erwachen.gewaehlterHaupt': typ });
-			if (fehler) return fehler;
-			redirect(303, ziel('wahl'));
-		}
 		return abschliessen(spieler, e, weiter.haupttyp, weiter.nebentyp);
 	},
 

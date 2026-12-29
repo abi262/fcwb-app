@@ -10,9 +10,24 @@ import { heute as heuteInZuerich } from '#lib/server/heute.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import { etappen } from '#lib/saisonreise.js';
-import { TEAMTRAINING_TAGE, TEAMTRAINING_ZEIT, spieleTage } from '#lib/tageslage.js';
+import {
+	TEAMTRAINING_TAGE,
+	TEAMTRAINING_ZEIT,
+	pflichtStand,
+	spieleTage,
+	tagesDetails,
+	wochenStreifen
+} from '#lib/tageslage.js';
+import { aufgebotFuer } from '#lib/server/team.js';
 import { DAUERN, trainingVorschlag } from '#lib/generator.js';
-import { KATEGORIE_LABEL, ORT_KURZ, ORT_LABEL, positionText } from '#lib/planung.js';
+import {
+	KATEGORIE_LABEL,
+	ORT_KURZ,
+	ORT_LABEL,
+	datumInZuerich,
+	montagVon,
+	positionText
+} from '#lib/planung.js';
 import { STATUS_LABEL, WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SELBST_EINGETRAGEN } from '#lib/rangliste.js';
 
@@ -80,6 +95,19 @@ export async function load({ cookies, url }) {
 		spiele: spiele.filter((s) => s.tag === tag)
 	}));
 
+	// the same strip and day details as on «Heute» (reading only)
+	const tagesInfo = {
+		heute,
+		einheiten,
+		pause: spieler.pauseDieseWoche,
+		teamTage,
+		spieleTage: await Promise.all(
+			spiele.map(async (s) => ({ ...s, aufgebot: await aufgebotFuer(s.id, spieler._id) }))
+		)
+	};
+	const tag = url.searchParams.get('tag');
+	const wahl = url.searchParams.get('wahl');
+
 	const reise = etappen(nr, (n) => freigegebeneTeamwoche(team, n));
 	const auswahl = auswahlAus(url.searchParams, heute, spieler.profil);
 	const vorschlag = auswahl
@@ -97,6 +125,20 @@ export async function load({ cookies, url }) {
 		etappe: nr ? reise[nr - 1] : null,
 		naechsteEtappe: nr && nr < 12 ? reise[nr] : reise[0],
 		kalender,
+		stand: pflichtStand(einheiten),
+		streifen: wochenStreifen(tagesInfo),
+		tagesDetails: tagesDetails({
+			...tagesInfo,
+			montag: montagVon(datumInZuerich()),
+			schwerpunkt: (nr && freigegebeneTeamwoche(team, nr)?.titel) || null
+		}),
+		// the proposal form uses «tag» as well: there it is the day of the new unit
+		tagWahl: !auswahl && WOCHENTAGE.includes(tag) ? tag : null,
+		wahl: auswahl
+			? 'erstellen'
+			: ['erstellen', 'erfassen', 'challenges'].includes(wahl)
+				? wahl
+				: null,
 		heute,
 		position: positionText(spieler.profil) ?? '',
 		auswahl,

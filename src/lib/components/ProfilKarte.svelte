@@ -4,18 +4,27 @@
 	// only contains the released fields, so this component shows whatever it gets and nothing more.
 	import ArdorMarke from './ArdorMarke.svelte';
 	import CharakterFigur from './CharakterFigur.svelte';
+	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
+	import { rangVon } from '#lib/kabine.js';
 
 	let { karte, level = null, effekte = 1, mitBasis = true } = $props();
 
 	let farbe = $derived(karte.aura?.farbe ?? '#6eeaff');
 	let rangKurz = $derived(karte.rang ? karte.rang.split(' · ')[0] : null);
+	// Paket 29: the frame has the colour of the rank (only when the rank is released)
+	let rahmen = $derived(rangVon(rangKurz)?.farbe ?? 'var(--rand)');
 	// longest word of the name: the font size follows it, so that a name is not cut in the middle
 	let laenge = $derived(Math.max(...karte.name.split(/[\s-]+/).map((w) => w.length), 1));
 	let ovrZahl = $derived(karte.ovr ? karte.ovr.split(' ')[0] : null);
 	let xpProzent = $derived(level?.naechstes ? level.prozent : 100);
 </script>
 
-<article class="profilkarte" style:--c={farbe} aria-label="Spielerkarte von {karte.name}">
+<article
+	class="profilkarte"
+	style:--c={farbe}
+	style:--r={rahmen}
+	aria-label="Spielerkarte von {karte.name}"
+>
 	<div class="held">
 		<div class="figur" aria-hidden="true">
 			<CharakterFigur
@@ -26,7 +35,7 @@
 			/>
 		</div>
 		<div class="text">
-			<ArdorMarke />
+			<div class="marken"><ArdorMarke /><Vereinsabzeichen groesse={30} /></div>
 			<p class="tag">{karte.position ?? 'FCWB 2A'}</p>
 			<h2 style:--n={laenge}>{karte.name}</h2>
 			{#if karte.titel}<strong class="titel">{karte.titel}</strong>{/if}
@@ -70,9 +79,9 @@
 		position: relative;
 		overflow: hidden;
 		display: flex;
-		min-height: 262px;
+		min-height: 300px;
 		padding: 1rem;
-		border: 1px solid #4d779e;
+		border: 2px solid var(--r);
 		border-bottom: none;
 		border-radius: 20px 20px 0 0;
 		background:
@@ -84,7 +93,7 @@
 			linear-gradient(90deg, var(--hintergrund) 2%, var(--flaeche-tief) 55%, var(--blau-hell));
 	}
 	.profilkarte:not(:has(.basis)) .held {
-		border-bottom: 1px solid #4d779e;
+		border-bottom: 2px solid var(--r);
 		border-radius: 20px;
 	}
 	.figur {
@@ -99,6 +108,11 @@
 		position: relative;
 		max-width: 56%;
 		text-shadow: 0 2px 6px var(--hintergrund);
+	}
+	.marken {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 	}
 	.tag {
 		margin: 0.7rem 0 0;
@@ -158,7 +172,8 @@
 	}
 	.basis {
 		padding: 0.85rem 1rem;
-		border: 1px solid var(--rand-leicht);
+		border: 2px solid var(--r);
+		border-top: 1px solid var(--rand-leicht);
 		border-radius: 0 0 18px 18px;
 		background: var(--flaeche-tief);
 	}

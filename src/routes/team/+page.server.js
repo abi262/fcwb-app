@@ -7,7 +7,7 @@ import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { SYSTEM, freigegebeneTeamwoche, saisonInfo, spieleDerWoche } from '#lib/teamwoche.js';
 import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
 import { ROLLEN, spotsFuer, spotsVon } from '#lib/aufstellung.js';
-import { TEAM, naechstesSpiel } from '#lib/spielplan.js';
+import { TEAM } from '#lib/spielplan.js';
 import { OVR_VORSCHLAG, ovrSimulation, teamOvr } from '#lib/ovr.js';
 import {
 	ANERKENNUNGEN,
@@ -84,6 +84,7 @@ export async function load({ cookies, url, locals }) {
 	const position = spieler.profil?.position ?? null;
 	const trainer = Boolean(locals.trainer);
 	const namen = Object.fromEntries(alleSpieler.map((s) => [s._id, s.name]));
+	const figuren = Object.fromEntries(alleSpieler.map((s) => [s._id, figurFuer(s)]));
 
 	// game of the week (or the next game) with call-up and replies; the next team training
 	const spielId = aktuellesSpielId(nr, datumInZuerich());
@@ -111,7 +112,6 @@ export async function load({ cookies, url, locals }) {
 		bereiche: BEREICHE,
 		trainer,
 		// Paket 21: in an own demo the shared team is only shown (the actions refuse as well)
-		figur: figurFuer(spieler),
 		inRangliste: nimmtTeil(spieler),
 		nurAnsehen: spieler.demo ? DEMO_TEAM_HINWEIS : null,
 		team: { name: TEAM.name, trainer: team.trainer, teamziel: team.teamziel },
@@ -120,7 +120,6 @@ export async function load({ cookies, url, locals }) {
 		teamwoche: nr ? freigegebeneTeamwoche(team, nr) : null,
 		saison: nr ? saisonInfo(nr) : null,
 		spiele: nr ? spieleDerWoche(nr).spiele : [],
-		naechstesSpiel: naechstesSpiel(datumInZuerich()),
 		position: position ? { label: POSITION_LABEL[position], rolle: ROLLEN[position] } : null,
 		markiert: spotsFuer(position),
 		antworten: ANTWORTEN,
@@ -161,6 +160,8 @@ export async function load({ cookies, url, locals }) {
 						x: s.x,
 						y: s.y,
 						name: namen[veroeffentlicht.spots?.[s.id]] ?? null,
+						// fictional portrait, released to the team like the name (roster)
+						figur: figuren[veroeffentlicht.spots?.[s.id]] ?? null,
 						aufgabe: veroeffentlicht.aufgaben?.[s.id] ?? null,
 						eigene: veroeffentlicht.spots?.[s.id] === spieler._id
 					})),
@@ -175,6 +176,9 @@ export async function load({ cookies, url, locals }) {
 		statistik: {
 			spiele: stats.spiele,
 			team: stats.team,
+			// own values: always visible to the player himself, released to the team or not
+			eigene: stats.spieler[spieler._id] ?? null,
+			eigeneFrei: statistikFrei.has(spieler._id),
 			// per player only for those who released «Spielstatistik» (same rule as the roster)
 			spieler: Object.entries(stats.spieler)
 				.filter(([id]) => statistikFrei.has(id))

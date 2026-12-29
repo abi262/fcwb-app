@@ -3,6 +3,7 @@
 	// with main and secondary aura, seal and crystals; season points and rank from the one source
 	// (kabine.js). Sub-areas Trikots, Aura, Sammlung as links (work without JavaScript).
 	import Meldung from '#lib/components/Meldung.svelte';
+	import KitBild from '#lib/components/KitBild.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
 	import ArdorMarke from '#lib/components/ArdorMarke.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
@@ -14,7 +15,9 @@
 
 	let { data, form } = $props();
 
-	let prozent = $derived(Math.round((data.punkte / data.punkteMax) * 100));
+	// Paket 29: the bar shows the way to the next rank; the season total is a quiet line below
+	let ziel = $derived(data.naechster?.rang.ab ?? data.punkteMax);
+	let prozent = $derived(Math.min(100, Math.round((data.punkte / ziel) * 100)));
 	let an = $derived(data.ausgeruestet);
 	const REITER = [
 		{ id: 'trikots', text: 'Trikots' },
@@ -29,6 +32,7 @@
 
 {#if data.neuFrei}
 	<Freischaltung
+		schluessel={data.spielerName}
 		rang={data.neuFrei}
 		rangTitel={data.rangTitel}
 		figur={data.figur}
@@ -84,35 +88,41 @@
 	</section>
 
 	<section class="karte stand" aria-labelledby="stand-titel">
-		<h2 id="stand-titel" class="sr-only">Saisonstand</h2>
-		<p class="ohne-abstand">
-			<strong>{data.punkte} von {data.punkteMax} Saisonpunkten</strong> · höchster Rang
-			{data.rang.id} «{data.rang.name}» · <span class="rangtitel">{data.rangTitel}</span>
-		</p>
+		{#if data.naechster}
+			{@const n = data.naechster.rang}
+			<div class="naechstes" style:--rangfarbe={n.farbe}>
+				<a class="vorschau" href="/kabine/trikots?stufe={n.id}">
+					<KitBild kit={data.raenge.find((r) => r.id === n.id).figurKit} gesperrt />
+					<span class="sr-only">Trikot {n.name} gross ansehen</span>
+				</a>
+				<div>
+					<p class="label-klein ohne-abstand">Nächster Rang</p>
+					<h2 id="stand-titel">{n.id} · {n.name}</h2>
+					<p class="bis ohne-abstand">Noch {data.naechster.fehlen} Punkte</p>
+				</div>
+			</div>
+		{:else}
+			<h2 id="stand-titel">Höchste Stufe erreicht</h2>
+		{/if}
 		<div
 			class="balken"
 			role="progressbar"
-			aria-label="Saisonpunkte"
+			aria-label={data.naechster ? `Saisonpunkte bis ${data.naechster.rang.name}` : 'Saisonpunkte'}
 			aria-valuemin="0"
-			aria-valuemax={data.punkteMax}
+			aria-valuemax={ziel}
 			aria-valuenow={data.punkte}
 		>
 			<span style="width: {prozent}%"></span>
 		</div>
-		<p class="leise ohne-abstand">
-			{#if data.naechster}
-				<strong class="bis">
-					{data.punkte} von {data.naechster.rang.ab} Punkten bis {data.naechster.rang.name}
-				</strong>
-				<br />Noch {data.naechster.fehlen} Punkte bis {data.naechster.rang.id} «{data.naechster.rang
-					.name}».
-			{:else}
-				Höchste Stufe erreicht.
-			{/if}
+		<p class="ohne-abstand">
+			<strong>
+				{data.punkte} von {ziel} Punkten{data.naechster ? ` bis ${data.naechster.rang.name}` : ''}
+			</strong>
 		</p>
-		<p class="leise ohne-abstand">
-			Ein tieferes Trikot anziehen ändert deinen Rang nicht. Die Aura kommt von
-			{data.typ ? `${data.typ.name} · ${data.typ.titel}` : 'deinem Spielertyp'}.
+		<p class="leise ohne-abstand klein-text">
+			Höchster Rang bisher: {data.rang.id} «{data.rang.name}», {data.rangTitel}. Ganze Saison:
+			{data.punkte} von {data.punkteMax} Saisonpunkten. Ein tieferes Trikot anziehen ändert deinen Rang
+			nicht.
 		</p>
 	</section>
 
@@ -310,8 +320,6 @@
 		overflow: hidden;
 		display: grid;
 		justify-items: center;
-		aspect-ratio: 1 / 1.16;
-		max-height: 620px;
 		margin-bottom: var(--abstand-4);
 		border: 1px solid var(--rand-leicht);
 		border-radius: 18px;
@@ -341,15 +349,16 @@
 	}
 	.figur {
 		position: relative;
-		width: min(74%, 380px);
-		margin-top: 2%;
+		width: min(88%, 400px);
+		margin-top: 0.75rem;
 	}
 	.schild {
-		position: absolute;
-		inset: auto 0 0;
-		padding: 3rem 1rem 1rem;
+		/* below the figure, so the kit is never covered (Paket 29) */
+		position: relative;
+		width: 100%;
+		padding: 0.7rem 1rem 1rem;
 		text-align: center;
-		background: linear-gradient(180deg, transparent, rgba(3, 8, 18, 0.92) 45%);
+		background: var(--hintergrund);
 	}
 	.schild h2 {
 		font-size: 1.6rem;
@@ -412,10 +421,29 @@
 	.balken span {
 		display: block;
 		height: 100%;
-		background: var(--blau);
+		background: var(--balken-verlauf);
 	}
 	.bis {
 		color: var(--akzent-text);
+		font-weight: 800;
+	}
+	.klein-text {
+		font-size: var(--schrift-klein);
+	}
+	.naechstes {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+	.vorschau {
+		flex: none;
+		width: 84px;
+		border-radius: var(--radius);
+		background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--rangfarbe) 30%, transparent),
+			transparent 70%
+		);
 	}
 	.neu {
 		border-color: var(--gelb);

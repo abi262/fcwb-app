@@ -8,26 +8,13 @@
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import OptionZeile from '#lib/components/OptionZeile.svelte';
+	import KitBild from '#lib/components/KitBild.svelte';
 	import ZahlenErklaert from '#lib/components/ZahlenErklaert.svelte';
 	import { profilZuWerten } from '#lib/validation.js';
 	import { page } from '$app/state';
 
 	let { data, form } = $props();
 
-	let weitere = $derived([
-		...(data.spieler.demo
-			? [{ href: '/demo', titel: 'Meine Demo', text: 'Fortsetzen oder zurücksetzen', icon: 'info' }]
-			: []),
-		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie', icon: 'verlauf' },
-		{ href: '/mehr', titel: 'Einstellungen', text: 'Bewegung und weitere Seiten', icon: 'info' },
-		{
-			href: '/hilfe',
-			titel: 'Wo finde ich was?',
-			text: 'Alle Bereiche und Zahlen kurz erklärt',
-			icon: 'karte'
-		},
-		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
-	]);
 	const ANSICHTEN = [
 		{ id: 'karte', name: 'Karte' },
 		{ id: 'ganz', name: 'Ganzkörper' },
@@ -43,38 +30,110 @@
 		Boolean(form?.allgemein || Object.keys(form?.fehler ?? {}).length) ||
 			page.url.searchParams.has('bearbeiten')
 	);
-	let bereiche = $derived(
+	// Paket 29: three groups instead of one long list; the trainer area stays apart
+	let gruppen = $derived(
 		a
 			? [
 					{
-						href: '/profil/entwicklung',
-						titel: 'Entwicklung',
-						text: '6 Attribute · Simulation',
-						icon: 'verlauf'
+						titel: 'Meine Entwicklung',
+						zeilen: [
+							{
+								href: '/profil/entwicklung',
+								titel: 'Attribute',
+								text: '6 Attribute · Simulation',
+								icon: 'verlauf'
+							},
+							{
+								href: '/profil/ziele',
+								titel: 'Persönliche Ziele · Privat',
+								text: a.hauptziel ? `${a.hauptziel} · 2 Nebenziele` : 'Hauptziel und 2 Nebenziele',
+								icon: 'stern'
+							},
+							{
+								href: '/fortschritt',
+								titel: 'Trainingsverlauf',
+								text: 'Deine Wochen, XP und Serie',
+								icon: 'kalender'
+							},
+							...(a.erwachen === 'fertig'
+								? [
+										{
+											href: '/erwachen?schritt=kraefte',
+											titel: 'Spielertyp',
+											text: 'Ansehen, Figur wechseln, Test wiederholen',
+											icon: 'stern'
+										}
+									]
+								: [])
+						]
 					},
 					{
-						href: '/profil/ziele',
-						titel: 'Meine Ziele · Privat',
-						text: a.hauptziel ? `${a.hauptziel} · 2 Nebenziele` : 'Hauptziel und 2 Nebenziele',
-						icon: 'stern'
+						titel: 'Meine Sammlung',
+						zeilen: [
+							{
+								href: '/kabine',
+								titel: 'Kabine',
+								text: `${a.punkte} Saisonpunkte · Trikot und Aura anlegen`,
+								icon: 'pokal'
+							},
+							{
+								href: '/kabine/trikots',
+								titel: 'Trikots',
+								text: 'Alle acht Ränge gross ansehen',
+								icon: 'trikot'
+							},
+							{
+								href: '/kabine?bereich=sammlung',
+								titel: 'Trophäen',
+								text: 'Sondereditionen und Erfolge',
+								icon: 'pokal'
+							},
+							{
+								href: '/profil/bild',
+								titel: 'Spielerkarte speichern',
+								text: 'Als Bild auf deinem Gerät, mit Feldern deiner Wahl',
+								icon: 'karte'
+							}
+						]
 					},
 					{
-						href: '/kabine',
-						titel: 'Kabine & Sammlung',
-						text: `${a.punkte} Saisonpunkte · Trikots, Aura, Trophäen`,
-						icon: 'pokal'
-					},
-					{
-						href: '/profil/sichtbarkeit',
-						titel: 'Privatsphäre & Effekte',
-						text: 'Spitzname, Leitspruch, Teamkarte, Effekte',
-						icon: 'schloss'
-					},
-					{
-						href: '/profil/bild',
-						titel: 'Karte als Bild speichern',
-						text: 'PNG mit Feldern deiner Wahl, nur lokal',
-						icon: 'karte'
+						titel: 'Mein Account',
+						zeilen: [
+							...(data.spieler.demo
+								? [
+										{
+											href: '/demo',
+											titel: 'Meine Demo',
+											text: 'Fortsetzen oder zurücksetzen',
+											icon: 'info'
+										}
+									]
+								: []),
+							{
+								href: '/profil/karte',
+								titel: data.spieler.karte ? 'Trainingsstil' : 'Trainingsstil ergänzen (freiwillig)',
+								text: a.trainingsstil ?? 'Wie du am liebsten trainierst',
+								icon: 'training'
+							},
+							{
+								href: '/profil/sichtbarkeit',
+								titel: 'Privatsphäre',
+								text: 'Was das Team sieht, Spitzname, Leitspruch, Effekte',
+								icon: 'schloss'
+							},
+							{
+								href: '/mehr',
+								titel: 'Einstellungen',
+								text: 'Bewegung und weitere Seiten',
+								icon: 'info'
+							},
+							{
+								href: '/hilfe',
+								titel: 'Hilfe',
+								text: 'Alle Bereiche und Zahlen kurz erklärt',
+								icon: 'karte'
+							}
+						]
 					}
 				]
 			: []
@@ -167,27 +226,33 @@
 		{#if a.ansicht !== 'team'}
 			<section class="kasten" aria-labelledby="stufen-titel">
 				<h2 id="stufen-titel">Deine Trikots</h2>
+				<p>Tippe auf ein Trikot, um es gross zu sehen.</p>
 				<ul class="stufen">
 					{#each a.stufen as s (s.id)}
 						<li>
 							<a
-								href="/kabine"
+								href="/kabine/trikots?stufe={s.id}"
 								class:an={s.zustand === 'angelegt'}
-								class:zu={s.zustand.startsWith('gesperrt')}
 								style:--rang={s.farbe}
-								title="{s.name}: {s.zustand}"
+								style:--rangfarbe={s.farbe}
 							>
-								<strong>{s.id}</strong>
-								<span class="sr-only">{s.name}, {s.zustand}</span>
-								<span aria-hidden="true">
-									{s.zustand === 'angelegt' ? '✓' : s.zustand === 'frei' ? 'frei' : '🔒'}
+								<KitBild kit={s.kit} gesperrt={s.zustand === 'gesperrt'} traege />
+								<strong>{s.id}<span class="sr-only"> {s.name},</span></strong>
+								<span class="zustand">
+									{#if s.zustand === 'gesperrt'}
+										<span class="sr-only">gesperrt, </span>noch {s.fehlen}
+										<span class="sr-only">Punkte</span>
+									{:else}
+										{s.zustand}
+									{/if}
 								</span>
 							</a>
 						</li>
 					{/each}
 				</ul>
 				<p>
-					Neue Trikots gibt es mit Saisonpunkten, nicht mit XP. Anlegen kannst du sie in der Kabine.
+					Neue Trikots gibt es mit Saisonpunkten, nicht mit XP. Die Zahl zeigt, wie viele Punkte
+					noch fehlen.
 				</p>
 				<details class="zahlen">
 					<summary>Was bedeuten Level, Rang und OVR?</summary>
@@ -198,11 +263,11 @@
 
 		{#if a.erwachen !== 'fertig'}
 			<section class="kasten einladung">
-				<p class="tag">Freiwillig · 9 oder 12 Fragen</p>
+				<p class="tag">Freiwillig · 9 Fragen</p>
 				<h2>Dein Erwachen</h2>
 				<p>
-					Neun Entscheidungen zeigen deinen Spielertyp, deine Aura und deinen Titel. Ohne Test fehlt
-					dir nichts: Punkte und Training bleiben gleich.
+					Welcher Spielertyp steckt in dir? Entdecke ihn und schalte deine Aura frei. Ohne Test
+					fehlt dir nichts: Punkte und Training bleiben gleich.
 				</p>
 				<a class="btn btn-primaer" href="/erwachen">
 					{a.erwachen === 'offen' ? 'Erwachen starten' : 'Erwachen fortsetzen'}
@@ -210,41 +275,29 @@
 			</section>
 		{/if}
 
-		<nav aria-label="Bereiche im Profil">
-			<ul class="bereiche">
-				{#each bereiche as b (b.href)}
-					<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
-				{/each}
-				{#if a.erwachen === 'fertig'}
-					<li>
-						<OptionZeile
-							href="/erwachen?schritt=kraefte"
-							titel="Spielertyp & Erwachen"
-							text="Deine zwei Kräfte, Figur wechseln, Test wiederholen"
-							icon="stern"
-						/>
-					</li>
-				{/if}
-			</ul>
-		</nav>
-
-		<h2 class="abschnitt">Weitere Bereiche</h2>
-		<ul class="bereiche">
-			{#each weitere as b (b.href)}
-				<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
+		<nav class="gruppen" aria-label="Bereiche im Profil">
+			{#each gruppen as g (g.titel)}
+				<section>
+					<h2 class="abschnitt">{g.titel}</h2>
+					{#if g.titel === 'Mein Account'}
+						<!-- Paket 19: with an existing profile the long questionnaire is folded away (native details,
+						     works without JavaScript). It opens on errors and for /profil?bearbeiten=1#trainingsprofil -->
+						<details class="profil-bearbeiten" id="trainingsprofil" open={bearbeitenOffen}>
+							<summary>
+								<span class="titel">Trainingsprofil bearbeiten</span>
+								<span class="leise">Position, Trainingsort, Fitness, Schwerpunkt</span>
+							</summary>
+							{@render fragebogen()}
+						</details>
+					{/if}
+					<ul class="bereiche">
+						{#each g.zeilen as b (b.href)}
+							<li><OptionZeile href={b.href} titel={b.titel} text={b.text} icon={b.icon} /></li>
+						{/each}
+					</ul>
+				</section>
 			{/each}
-		</ul>
-
-		<!-- Paket 19: with an existing profile the long questionnaire is folded away (native details, works
-		     without JavaScript and with the keyboard). It opens on errors and for the direct link
-		     /profil?bearbeiten=1#trainingsprofil. -->
-		<details class="profil-bearbeiten" id="trainingsprofil" open={bearbeitenOffen}>
-			<summary>
-				<span class="titel">Trainingsprofil bearbeiten</span>
-				<span class="leise">Position, Trainingsort, Fitness, Schwerpunkt</span>
-			</summary>
-			{@render fragebogen()}
-		</details>
+		</nav>
 	{:else}
 		{@render fragebogen()}
 	{/if}
@@ -262,13 +315,16 @@
 		<ProfilFormular {werte} fehler={form?.fehler ?? {}} abbrechenHref={erstesMal ? null : '/'} />
 	{/snippet}
 
-	<!-- Player card of Paket 06 (README 4.1.11): now called «Trainingsstil» (decision W3), data unchanged -->
-	{#if !erstesMal}
-		<a class="btn btn-sekundaer" href="/profil/karte">
-			{data.spieler.karte
-				? `Trainingsstil ansehen und ändern${a?.trainingsstil ? ` (${a.trainingsstil})` : ''}`
-				: 'Trainingsstil ergänzen (freiwillig)'}
-		</a>
+	{#if a}
+		<!-- another role, so it is not one of the own areas -->
+		<div class="trainer-zugang">
+			<OptionZeile
+				href="/trainer"
+				titel="Trainer-Bereich"
+				text="Nur mit Trainer-Code"
+				icon="taktik"
+			/>
+		</div>
 	{/if}
 
 	<Gesundheitshinweis />
@@ -294,23 +350,42 @@
 	}
 	.stufen a {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		justify-content: center;
-		gap: 0.3rem;
-		min-height: 44px;
-		border: 1px solid var(--rang);
-		border-radius: 10px;
+		height: 100%;
+		padding: 0.25rem 0.2rem 0.4rem;
+		border: 1px solid color-mix(in srgb, var(--rang) 55%, transparent);
+		border-radius: 12px;
+		background: radial-gradient(
+			circle at 50% 38%,
+			color-mix(in srgb, var(--rang) 26%, transparent),
+			transparent 68%
+		);
 		color: var(--text);
-		font-size: var(--schrift-klein);
+		line-height: 1.2;
+		text-align: center;
 		text-decoration: none;
 	}
 	.stufen .an {
-		background: var(--flaeche);
-		border-width: 2px;
+		border: 2px solid var(--rang);
+		background-color: var(--flaeche);
 	}
-	.stufen .zu {
-		border-style: dashed;
-		color: var(--text-leise);
+	.stufen .zustand {
+		font-size: 0.75rem;
+	}
+	.gruppen {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+	}
+	.gruppen section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.trainer-zugang {
+		padding-top: var(--abstand-4);
+		border-top: 1px solid var(--rand-leicht);
 	}
 	.buehne {
 		position: relative;
@@ -383,7 +458,7 @@
 		margin: 0.5rem 0 0;
 	}
 	.profil-bearbeiten {
-		margin: 1.25rem 0 0.75rem;
+		margin: 0;
 		border: 1px solid var(--rand-leicht);
 		border-radius: 16px;
 		background: var(--flaeche-tief);

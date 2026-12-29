@@ -11,6 +11,7 @@ import {
 	auswerten,
 	fragenFuer,
 	nebentypNach,
+	nebentypStabil,
 	punkte,
 	typVon,
 	wiederholen
@@ -88,26 +89,26 @@ export function antwortSetzen(e, frage, wert) {
 	return { gueltig: true, antworten };
 }
 
-/** Result of a complete test, including open choices after a tie.
- *  returns: { wahl: { art: 'haupt' | 'neben', typen } } or { haupttyp, nebentyp } or null */
+/** Result of a complete test. Only a tie for the main type is a choice of the player; the second type is
+ *  always decided by the stable rule (Paket 29).
+ *  returns: { wahl: { art: 'haupt', typen } } or { haupttyp, nebentyp } or null */
 export function ergebnis(e, ursprung = null) {
 	const fragen = fragenFuer(e.umfang);
 	if (e.antworten.length !== fragen.length) return null;
 	if (e.modus === 'wiederholung' && typVon(ursprung)) {
 		const r = wiederholen(ursprung, e.antworten, fragen);
 		if (!r) return null;
-		return r.wahlNeben
-			? { wahl: { art: 'neben', typen: r.wahlNeben, haupttyp: r.haupttyp } }
-			: { haupttyp: r.haupttyp, nebentyp: r.nebentyp };
+		return {
+			haupttyp: r.haupttyp,
+			nebentyp: r.nebentyp ?? nebentypStabil(r.haupttyp, r.wahlNeben)
+		};
 	}
 	const r = auswerten(e.antworten, fragen);
 	if (!r) return null;
 	if (r.wahlHaupt && !e.gewaehlterHaupt) return { wahl: { art: 'haupt', typen: r.wahlHaupt } };
 	const haupttyp = e.gewaehlterHaupt ?? r.haupttyp;
 	const neben = r.wahlHaupt ? nebentypNach(punkte(e.antworten, fragen), haupttyp) : r;
-	return neben.wahlNeben
-		? { wahl: { art: 'neben', typen: neben.wahlNeben, haupttyp } }
-		: { haupttyp, nebentyp: neben.nebentyp };
+	return { haupttyp, nebentyp: neben.nebentyp ?? nebentypStabil(haupttyp, neben.wahlNeben) };
 }
 
 /** The character to save after the test (first test or repetition). The raw answers are not part of it.

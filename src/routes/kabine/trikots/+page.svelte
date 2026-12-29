@@ -3,6 +3,8 @@
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
 
+	import { sperreBeimSenden } from '#lib/formular.js';
+
 	let { data } = $props();
 </script>
 
@@ -35,11 +37,41 @@
 		</ul>
 	</nav>
 
-	<section aria-labelledby="show-titel">
+	<!-- Paket 29: the own figure in this kit first, with the condition; looking unlocks nothing -->
+	<section class="karte anprobe" aria-labelledby="show-titel">
+		<div class="spiegel" style:--rangfarbe={data.rang.farbe}>
+			<CharakterFigur
+				figur={data.figur}
+				kit={data.kit}
+				aura={{ haupt: data.rang.farbe }}
+				beschreibung="Vorschau: deine Figur im Trikot {data.rang.name}"
+			/>
+		</div>
 		<h2 id="show-titel">{data.rang.id} · {data.rang.name}</h2>
 		<p class="lore">{data.rang.lore}</p>
-		<p class="leise">Freischaltung ab {data.rang.ab} Saisonpunkten.</p>
+		{#if data.stand?.angelegt}
+			<p><strong>Du trägst dieses Trikot.</strong></p>
+		{:else if data.stand?.frei}
+			<p><strong>Freigeschaltet.</strong></p>
+			<form method="POST" action="/kabine?/anlegen" {@attach sperreBeimSenden('Wird angelegt …')}>
+				<input type="hidden" name="rang" value={data.rang.id} />
+				<button class="btn btn-primaer">Jetzt anlegen</button>
+			</form>
+		{:else}
+			<p>
+				<strong>
+					Freischaltung ab {data.rang.ab} Saisonpunkten.{#if data.stand}&nbsp;Dir fehlen noch
+						{data.stand.fehlen}.{/if}
+				</strong>
+			</p>
+			<p class="leise">
+				Saisonpunkte gibt es für Wochenstatus, Quiz und Rückblick. Nur eine Vorschau.
+			</p>
+		{/if}
+	</section>
 
+	<section aria-labelledby="vergleich-titel">
+		<h2 id="vergleich-titel">Im Vergleich</h2>
 		{#if data.vorig}
 			<div class="vergleich">
 				<div>
@@ -61,22 +93,6 @@
 				<TrikotKarte rang={data.rang} kit="TW-{data.rang.id}" hinweis="Gleiche Stufe" />
 			</div>
 		{/if}
-	</section>
-
-	<!-- looking only: nothing is unlocked or put on -->
-	<section class="karte anprobe" aria-labelledby="anprobe-titel">
-		<h2 id="anprobe-titel">So sähe es an dir aus</h2>
-		<div class="spiegel" style:--rangfarbe={data.rang.farbe}>
-			<CharakterFigur
-				figur={data.figur}
-				kit={data.rang.id}
-				aura={{ haupt: data.rang.farbe }}
-				beschreibung="Vorschau: deine Figur im Trikot {data.rang.name}"
-			/>
-		</div>
-		<p class="leise">
-			Nur eine Vorschau. Anlegen kannst du ein Trikot, wenn es freigeschaltet ist.
-		</p>
 	</section>
 
 	<a class="btn btn-sekundaer" href="/kabine">Zurück zur Kabine</a>

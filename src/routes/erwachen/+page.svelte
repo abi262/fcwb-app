@@ -59,7 +59,7 @@
 		figur: 'Dein Auftritt',
 		pakt: 'Der Pakt des Erwachens',
 		enthuellung: 'Enthüllung',
-		kraefte: 'Deine zwei Kräfte',
+		kraefte: 'Dein Spielertyp',
 		evolution: 'Evolution',
 		mission: 'Erste Mission',
 		spaeter: 'Deine Woche wartet'
@@ -94,7 +94,8 @@
 		<div class="ueber">
 			<p class="tag">Rückrunde 2027 · FCWB 2A</p>
 			<h1 class="gross">Dein Erwachen</h1>
-			<p>Wenige Entscheidungen. Zwei Kräfte. Finde heraus, was dich auf dem Platz antreibt.</p>
+			<h2 class="frage-gross">Welcher Spielertyp steckt in dir?</h2>
+			<p>Entdecke deine Persönlichkeit auf dem Platz und schalte deine individuelle Aura frei.</p>
 			{#if data.getestet && data.modus !== 'wiederholung'}
 				<p>Dein Spielertyp steht fest: <strong>{data.haupt?.name}</strong>.</p>
 				<a class="knopf go" href="?schritt=mission">Weiter</a>
@@ -129,7 +130,7 @@
 						name="weiter"
 						value="geschichte"
 					>
-						Geschichte starten →
+						Spielertyp entdecken
 					</button>
 					<button class="textknopf" type="submit" name="weiter" value="fragen">
 						Direkt zu den Fragen
@@ -181,7 +182,7 @@
 			<div style:width="{((f.nr - 1) / data.anzahl) * 100}%"></div>
 		</div>
 		{#if data.modus === 'wiederholung'}
-			<p class="tag">Wiederholung · Dein Ursprung {data.haupt?.name} bleibt</p>
+			<p class="tag">Wiederholung · Dein Spielertyp {data.haupt?.name} bleibt</p>
 		{/if}
 		<MangaSzene art="strip" panel={[2, 1, 0][(f.nr - 1) % 3]} />
 		<h1 id="frage-titel">{f.titel}</h1>
@@ -220,23 +221,25 @@
 			<a class="textknopf" href="?schritt=start">← Zurück</a>
 		{/if}
 	{:else if data.schritt === 'wahl' && data.wahl}
-		<p class="tag">{data.anzahl} / {data.anzahl} · Gleichstand</p>
-		<h1>{data.wahl.art === 'haupt' ? 'Zwei Kräfte gleich stark' : 'Dein zweiter Weg'}</h1>
-		<p>
-			{#if data.wahl.art === 'haupt'}
-				Deine Antworten passen gleich gut zu mehreren Typen. Die App entscheidet das nicht für dich:
-				Wähle den Typ, der sich für dich richtig anfühlt. Der andere kann dein Nebentyp werden.
-			{:else}
-				Dein Haupttyp ist <strong>{data.wahl.haupttyp?.name}</strong>. Für den Nebentyp liegen
-				mehrere Typen gleichauf. Wähle selbst.
-			{/if}
-		</p>
+		<p class="tag">{data.anzahl} / {data.anzahl} · Energie vollständig</p>
+		{#if data.wahl.typen.length}
+			<h1>Welcher Typ bist du?</h1>
+			<p>
+				Deine Antworten passen gleich gut zu mehreren Spielertypen. Wähle den, der sich für dich
+				richtig anfühlt.
+			</p>
+		{:else}
+			<h1>Dein Ergebnis ist bereit</h1>
+		{/if}
 		<form
 			method="POST"
 			action="?/wahl"
 			class="typwahl"
 			{@attach sperreBeimSenden('Einen Moment …')}
 		>
+			{#if !data.wahl.typen.length}
+				<button class="knopf go" type="submit">Spielertyp anzeigen</button>
+			{/if}
 			{#each data.wahl.typen as t (t.id)}
 				<button class="knopf typ" type="submit" name="typ" value={t.id} style:--c={t.farbe}>
 					<span class="siegel-klein"><Siegel ecken={t.ecken} farbe={t.farbe} /></span>
@@ -345,13 +348,11 @@
 				{/each}
 			</div>
 			<h1 class="gross">{data.haupt?.name}</h1>
-			<p class="tag">
-				{data.haupt?.titel}{#if data.neben}&nbsp;· {data.neben.name} als Nebentyp{/if}
-			</p>
+			<p class="tag">{data.haupt?.titel}</p>
 			{#if wiederholung}
 				<p>
-					Dein Ursprung bleibt {data.haupt?.name}. Dein Nebentyp ist jetzt {data.neben?.name ??
-						'offen'}.
+					Dein Spielertyp bleibt {data.haupt?.name}. Deine neuen Antworten haben deine Aura
+					angepasst.
 				</p>
 			{/if}
 			<p>«{data.haupt?.leitspruch}»</p>
@@ -360,17 +361,17 @@
 			{/if}
 		</div>
 		<a class="knopf go" href="?schritt=mission">Erste Mission ansehen</a>
-		<a class="knopf" href="?schritt=kraefte">Kräfte entdecken</a>
+		<a class="knopf" href="?schritt=kraefte">Mehr über deinen Spielertyp</a>
 		<a class="textknopf" href="?schritt=mission">Effekt überspringen</a>
 	{:else if data.schritt === 'kraefte'}
 		<p class="tag">Spielerische Selbsteinschätzung · keine Diagnose</p>
-		<h1>Deine zwei Kräfte</h1>
-		{#each [data.haupt, data.neben].filter(Boolean) as t, k (t.id)}
+		<h1>Dein Spielertyp</h1>
+		{#if data.haupt}
+			{@const t = data.haupt}
 			<section class="box" style:--c={t.farbe}>
 				<div class="zeile links">
 					<span class="abzeichen"><Siegel ecken={t.ecken} farbe={t.farbe} /></span>
 					<div>
-						<p class="tag">{k ? 'Nebentyp' : 'Ursprung'}</p>
 						<h2>{t.name}</h2>
 						{t.titel} · {t.element}
 					</div>
@@ -384,7 +385,15 @@
 					<p>«{t.leitspruch}»</p>
 				</details>
 			</section>
-		{/each}
+		{/if}
+		{#if data.neben}
+			<!-- Paket 29: one visible player type; the second tendency only colours the aura -->
+			<details>
+				<summary>Mehr zu deiner Aura</summary>
+				Deine Aura trägt auch einen Farbton von {data.neben.aura}. Er kommt aus deiner
+				zweitstärksten Neigung im Test und ändert deinen Spielertyp nicht.
+			</details>
+		{/if}
 		<a class="knopf go" href="?schritt=evolution&stufe=0">Evolution entdecken</a>
 		<a class="knopf" href="?schritt=mission">Zur Mission</a>
 	{:else if data.schritt === 'evolution'}
@@ -433,7 +442,6 @@
 				<div>
 					<p class="tag">Rang {data.rang} · {data.haupt?.element}</p>
 					<h2>{data.haupt?.faehigkeit}</h2>
-					{#if data.neben}+ {data.neben.name}{/if}
 				</div>
 			</div>
 		</section>
@@ -460,7 +468,8 @@
 		<details>
 			<summary>Test wiederholen</summary>
 			<p>
-				Dein Ursprung bleibt erhalten. Der Nebentyp kann sich mit deinen neuen Antworten ändern.
+				Dein Spielertyp, dein Rang und deine Punkte bleiben erhalten. Nur der Farbton deiner Aura
+				kann sich ändern.
 			</p>
 			<form method="POST" action="?/wiederholen">
 				<button class="knopf" type="submit" name="umfang" value="kurz">Kurz mit 9 Fragen</button>

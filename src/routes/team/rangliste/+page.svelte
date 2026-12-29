@@ -1,15 +1,19 @@
 <script>
-	// Paket 25: ranking of the week. The team comes first, then the voluntary comparison. Every row looks
-	// the same (no podium, no red, no last place); the place is text, never only a colour.
+	// Paket 25: ranking of the week. The team comes first, then the voluntary comparison. No red, no last
+	// place; the place is text, never only a colour. Paket 29 (decision of the project owner): places 1 to 3
+	// get a subtle gold, silver or bronze edge, the counting rule stands directly above the places.
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import Kristall from '#lib/components/Kristall.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { einheitenText } from '#lib/rangliste.js';
 	import { datumKurz } from '#lib/spielplan.js';
 
 	let { data, form } = $props();
+	// same number, same place: say it on the row, not only by the same colour
+	const geteilt = (r) => data.oben.filter((o) => o.platz === r.platz).length > 1;
 	const MELDUNG = {
 		dabei: 'Du machst jetzt in der Rangliste mit.',
 		aus: 'Du machst nicht mehr mit. Dein Eintrag ist weg.'
@@ -41,8 +45,10 @@
 />
 
 {#snippet zeile(r)}
-	<li class="rang" class:ich={r.ich}>
-		<span class="platz"><span class="sr-only">Platz&nbsp;</span>{r.platz}</span>
+	<li class="rang platz-{r.platz}" class:ich={r.ich}>
+		<span class="platz">
+			<span class="sr-only">Platz&nbsp;</span>{r.platz}<span aria-hidden="true">.</span>
+		</span>
 		<span class="figur">
 			<CharakterFigur
 				figur={r.figur}
@@ -56,6 +62,7 @@
 		<span class="wer">
 			<strong>{r.name}</strong>
 			<span class="anzahl">{einheitenText(r.anzahl)}</span>
+			{#if geteilt(r)}<span class="du">Geteilter Platz</span>{/if}
 			{#if r.ich}<span class="du">Das bist du</span>{/if}
 		</span>
 	</li>
@@ -90,14 +97,18 @@
 		<!-- K2: the own choice comes before the places of the others -->
 		<p class="status ohne-abstand">
 			{#if data.dabei}
-				<strong>Du machst mit.</strong> Andere sehen dich nur auf Platz 1 bis 3.
+				<Icon name="haken" groesse={20} />
+				<span><strong>Du machst mit.</strong> Andere sehen dich nur auf Platz 1 bis 3.</span>
 			{:else}
-				<strong>Du machst nicht mit.</strong> Du bist für andere nicht sichtbar.
+				<Icon name="schloss" groesse={20} />
+				<span><strong>Du machst nicht mit.</strong> Du bist für andere nicht sichtbar.</span>
 			{/if}
-			<a href="#mit-titel">Ändern</a>
+		</p>
+		<p class="regel ohne-abstand">
+			Jede abgeschlossene Einheit aus dem persönlichen Wochenplan zählt. Zusatztraining verbessert
+			die Platzierung nicht. Die Auswertung beginnt jeden Montag neu.
 		</p>
 		{#if data.oben.length > 0}
-			<p class="ohne-abstand">Die Zahl zeigt geschaffte Einheiten aus dem eigenen Wochenplan.</p>
 			<ol class="liste">
 				{#each data.oben as r, i (i)}{@render zeile(r)}{/each}
 			</ol>
@@ -120,25 +131,22 @@
 		{/if}
 	</section>
 
+	<!-- Paket 29: first what others see, then the button; compact and closed until it is needed -->
 	<section class="karte" aria-labelledby="mit-titel">
-		<h2 id="mit-titel" class="klein">
-			{data.dabei ? 'Du machst mit' : 'Du machst nicht mit'}
-		</h2>
+		<h2 id="mit-titel" class="klein">Teilnahme verwalten</h2>
+		{@render sichtbar(data.dabei ? 'Das sehen andere' : 'Das sehen andere, wenn du mitmachst')}
 		{#if data.dabei}
-			<p class="ohne-abstand">
-				Du kannst jederzeit aufhören.
-				{#if data.seit}Eingeschaltet am {datumKurz(data.seit)}.{/if}
-			</p>
-			{@render sichtbar('Das sehen andere')}
 			<form method="POST" action="?/aussteigen" {@attach sperreBeimSenden()}>
 				<button class="btn btn-sekundaer">Nicht mehr mitmachen</button>
 			</form>
+			<p class="leise ohne-abstand klein-text">
+				Du kannst jederzeit aufhören.
+				{#if data.seit}Eingeschaltet am {datumKurz(data.seit)}.{/if}
+			</p>
 		{:else}
 			<p class="ohne-abstand">
-				Dir fehlt dadurch nichts: XP, Saisonpunkte und Trikots bleiben gleich. Du kannst jederzeit
-				mitmachen und wieder aufhören.
+				Dir fehlt ohne Teilnahme nichts: XP, Saisonpunkte und Trikots bleiben gleich.
 			</p>
-			{@render sichtbar('Das sehen andere, wenn du mitmachst')}
 			<form method="POST" action="?/mitmachen" {@attach sperreBeimSenden()}>
 				<button class="btn btn-primaer">In der Rangliste mitmachen</button>
 			</form>
@@ -148,28 +156,26 @@
 				Du bist in deiner eigenen Demo. Dein Eintrag erscheint nur bei dir, nicht beim Team.
 			</p>
 		{/if}
-		<p class="leise ohne-abstand klein-text">
-			Prototyp ohne Passwort: Jede Person kann jeden Beispielspieler wählen und auch diese
-			Einstellung ändern. Darum gibt es hier nur Beispieldaten.
-		</p>
 	</section>
 
-	<section class="karte" aria-labelledby="regeln-titel">
-		<h2 id="regeln-titel" class="klein">So wird gezählt</h2>
+	<details class="karte genau">
+		<summary>So wird genau gezählt</summary>
 		<ul class="regeln">
 			<li>Jede geschaffte Einheit aus deinem Wochenplan zählt 1, egal wie lange sie dauert.</li>
-			<li>Hast du stattdessen eine andere Aktivität eingetragen, zählt sie gleich viel.</li>
 			<li>
-				Zusätzliches Training, das du selbst einträgst, zählt nicht. Mehr als dein Plan bringt
-				keinen besseren Platz.
+				Hast du eine geplante Einheit durch eine andere Aktivität ersetzt, zählt sie gleich viel.
 			</li>
-			<li>Jeden Montag beginnt die Liste neu.</li>
+			<li>Zusätzliches Training, das du selbst einträgst, zählt nicht.</li>
 			<li>
 				Nicht jeder Plan hat gleich viele Einheiten. Ein Platz sagt deshalb nichts über deine
 				Leistung.
 			</li>
+			<li>
+				Prototyp ohne Passwort: Jede Person kann jeden Beispielspieler wählen und auch diese
+				Einstellung ändern. Darum gibt es hier nur Beispieldaten.
+			</li>
 		</ul>
-	</section>
+	</details>
 </main>
 
 <style>
@@ -204,11 +210,22 @@
 	.sichtbar dd:last-child {
 		margin-bottom: 0;
 	}
-	.status a {
+	.status {
 		display: flex;
-		width: fit-content;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.regel {
+		padding-left: 0.75rem;
+		border-left: 3px solid var(--akzent-text);
+	}
+	.genau summary {
+		display: flex;
 		align-items: center;
 		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
 	}
 	.klein-text {
 		font-size: var(--schrift-klein);
@@ -239,24 +256,34 @@
 		gap: 0.7rem;
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--rand-leicht);
+		border-left: 4px solid var(--medaille, var(--rand-leicht));
 		border-radius: var(--radius);
 		background: var(--flaeche-tief);
 	}
+	.platz-1 {
+		--medaille: var(--gold);
+	}
+	.platz-2 {
+		--medaille: var(--silber);
+	}
+	.platz-3 {
+		--medaille: var(--bronze);
+	}
 	.rang.ich {
-		border-color: var(--eis);
 		background: var(--blau-hell);
+		box-shadow: inset 0 0 0 1px var(--eis);
 	}
 	.platz {
-		min-width: 1.6rem;
+		min-width: 2rem;
 		font: var(--titel-schrift);
 		font-size: 1.7rem;
-		color: var(--eis);
+		color: var(--medaille, var(--text));
 	}
 	.figur {
 		position: relative;
 		flex: none;
-		width: 56px;
-		height: 56px;
+		width: 68px;
+		height: 68px;
 		overflow: hidden;
 		border-radius: var(--radius-klein);
 	}

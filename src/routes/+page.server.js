@@ -13,6 +13,7 @@ import {
 import {
 	aktuelleSaisonWoche,
 	einheitGutschrift,
+	figurKit,
 	kabine,
 	PUNKTE_PRO_WOCHE,
 	saisonWochen
@@ -159,7 +160,15 @@ export async function load({ url, cookies }) {
 		naechsteId: naechste?._id ?? null,
 		naechste: naechste ?? null,
 		position: positionText(spieler.profil) ?? '',
-		kabine: (({ punkte, rang, naechster }) => ({ punkte, rang, naechster }))(k),
+		// the jersey of the next rank as this player would wear it (goalkeepers have their own D)
+		kabine: {
+			punkte: k.punkte,
+			rang: k.rang,
+			naechster: k.naechster && {
+				...k.naechster,
+				figurKit: figurKit(k.naechster.rang, spieler.profil?.position)
+			}
+		},
 		zielHinweis,
 		einfuehrung: einfuehrungOffen(spieler),
 		willkommen: willkommenOffen(spieler),

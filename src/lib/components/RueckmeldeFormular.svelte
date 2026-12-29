@@ -1,7 +1,7 @@
 <script>
 	// ARDOR XI (A5): reply to an appointment: dabei, verspätet (time), unsicher, abwesend (reason).
-	// Works without JavaScript: the time and the reason fields are always in the form; the server
-	// only uses them for «verspätet» and «abwesend». The reason is visible to trainers only.
+	// Paket 29: the time is only shown for «Verspätet», the reason only for «Abwesend» (CSS :has, so it works
+	// without JavaScript too); the server only uses them for these two answers. The reason is visible to trainers only.
 	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { terminId, antworten, gruende, eigene = null, idPrefix = 'r' } = $props();
@@ -30,8 +30,8 @@
 		</div>
 	</fieldset>
 	<div class="zusatz-felder">
-		<label for="{idPrefix}-uhrzeit" class:leise={aktuell !== 'verspaetet'}>
-			Bei «Verspätet»: ungefähr da um
+		<label for="{idPrefix}-uhrzeit" class="uhrzeit">
+			Ungefähr da um
 			<input
 				id="{idPrefix}-uhrzeit"
 				name="uhrzeit"
@@ -40,8 +40,8 @@
 				required={aktuell === 'verspaetet'}
 			/>
 		</label>
-		<label for="{idPrefix}-grund" class:leise={aktuell !== 'abwesend'}>
-			Bei «Abwesend»: Grund (sehen nur die Trainer)
+		<label for="{idPrefix}-grund" class="grund">
+			Grund (sehen nur die Trainer)
 			<select id="{idPrefix}-grund" name="grund" required={aktuell === 'abwesend'}>
 				<option value="">Bitte wählen</option>
 				{#each Object.entries(gruende) as [id, text] (id)}
@@ -95,10 +95,17 @@
 		height: 20px;
 		accent-color: var(--eis);
 	}
+	.rueckmeldung:not(:has([value='verspaetet']:checked, [value='abwesend']:checked)) .zusatz-felder {
+		display: none;
+	}
 	.zusatz-felder {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5rem;
+	}
+	.rueckmeldung:not(:has([value='verspaetet']:checked)) .uhrzeit,
+	.rueckmeldung:not(:has([value='abwesend']:checked)) .grund {
+		display: none;
 	}
 	.zusatz-felder label {
 		display: flex;

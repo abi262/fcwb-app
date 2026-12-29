@@ -14,7 +14,7 @@
 			class={gesperrt ? 'silhouette' : 'figur-kit'}
 			data-kit={kit}
 			role="img"
-			aria-label="Trikot {rang.name}{gesperrt ? ', gesperrt (Silhouette)' : ''}"
+			aria-label="Trikot {rang.name}{gesperrt ? ', gesperrt' : ''}"
 		>
 			<KitBild {kit} {gesperrt} traege />
 			{#if gesperrt}

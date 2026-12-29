@@ -420,6 +420,19 @@ export function nebentypNach(p, haupttyp) {
 		: { nebentyp: null, wahlNeben: gruppe };
 }
 
+/** Paket 29 (decision of the project owner): nobody has to choose the second type. Points, then scenario
+ *  points, then scale points decide (rangfolge). If types are still level, the next one after the main type
+ *  in the fixed order of the ten types is taken (a circle, so no type is preferred). Same answers, same
+ *  result. */
+export function nebentypStabil(haupttyp, kandidaten) {
+	const start = TYP_IDS.indexOf(haupttyp);
+	return (
+		TYP_IDS.map((_, i) => TYP_IDS[(start + 1 + i) % TYP_IDS.length]).find((id) =>
+			(kandidaten ?? []).includes(id)
+		) ?? null
+	);
+}
+
 /** Repetition of the test later in the season: the original main type (Ursprung) always stays,
  *  the strongest OTHER tendency of the new answers becomes the second type.
  *  returns: { haupttyp: ursprung, nebentyp, wahlNeben } or null */

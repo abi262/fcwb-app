@@ -1,14 +1,12 @@
 <script>
 	// Blue header on every page (design variant "Trikot": jersey stripes). Paket 23: ARDOR XI logo everywhere,
-	// the club crest only on the team pages and only on this computer (dev).
+	// the club crest only on the team page. Paket 29: team picture of the eight fictional figures there.
 	// Optional back link ("← Zur Wochenübersicht"). ueberlappend: extra space at the bottom,
 	// so the first card of the weekly overview can overlap the header.
 	// aktionHref/aktionText: optional link next to the title, visible without scrolling
 	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
 	import ArdorMarke from './ArdorMarke.svelte';
-	import CharakterFigur from './CharakterFigur.svelte';
 	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
-	import { dev } from '$app/environment';
 	let {
 		titel,
 		untertitel = '',
@@ -16,20 +14,22 @@
 		zurueckText = '',
 		aktionHref = '',
 		aktionText = '',
-		ueberlappend = false,
-		// Paket 21: own figure of the player on the team banner
-		figur = 'f6'
+		ueberlappend = false
 	} = $props();
 </script>
 
 <header class="app-header" class:ueberlappend>
 	<div class="header-inhalt" class:team={titel === 'Team'}>
-		{#if titel === 'Team'}<div class="banner" aria-hidden="true">
-				<CharakterFigur {figur} ansicht="portrait" effekte={0} />
-			</div>{/if}
+		{#if titel === 'Team'}<img
+				class="banner"
+				src="/ardor29/team.webp"
+				alt=""
+				width="1200"
+				height="640"
+			/>{/if}
 		<p class="marke">
 			<ArdorMarke verein="FCWB · 2. Mannschaft · Rückrunde" />
-			{#if dev && titel === 'Team'}<Vereinsabzeichen groesse={36} />{/if}
+			{#if titel === 'Team'}<Vereinsabzeichen groesse={36} />{/if}
 		</p>
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
@@ -51,24 +51,48 @@
 </header>
 
 <style>
+	/* team picture between two dark areas, so logo, title and text keep their contrast */
 	.team {
 		position: relative;
 		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		min-height: 236px;
 		background: var(--hintergrund);
 		overflow: hidden;
+	}
+	.team .marke {
+		justify-content: space-between;
+	}
+	.team h1 {
+		margin-top: auto;
 	}
 	.team .marke,
 	.team h1,
 	.team .unterzeile {
 		position: relative;
-		width: 64%;
 		text-shadow: 0 2px 4px var(--hintergrund);
+	}
+	.team::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(
+			var(--hintergrund) 12%,
+			transparent 38% 52%,
+			color-mix(in srgb, var(--hintergrund) 88%, transparent) 78%,
+			var(--hintergrund)
+		);
 	}
 	.banner {
 		position: absolute;
-		inset: 0 0 0 auto;
-		width: 46%;
-		mask-image: linear-gradient(90deg, transparent, black 42%);
+		inset: 2.6rem 0 auto;
+		z-index: -1;
+		width: 100%;
+		height: 190px;
+		object-fit: cover;
+		object-position: 50% 12%;
 		pointer-events: none;
 	}
 	.app-header {

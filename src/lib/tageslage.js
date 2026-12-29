@@ -211,6 +211,8 @@ export function tagesDetails({
 			datum: plusTage(montag, i),
 			heute: i === heuteNr,
 			bezug: i === heuteNr ? 'Heute' : i === heuteNr + 1 ? 'Morgen' : null,
+			// Paket 29: a coming day is only a preview, a day that is over only a look back
+			zeit: i === heuteNr ? 'heute' : i > heuteNr ? 'vorschau' : 'vorbei',
 			pause,
 			frei: !pause && eintraege.length === 0,
 			// same rule as «Heute»: the day before a game belongs to recovery

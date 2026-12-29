@@ -122,7 +122,7 @@
 		</p>
 		<div class="knoepfe">
 			{#if startMs === null}
-				<button type="button" class="btn btn-primaer" onclick={starten}>Training starten</button>
+				<button type="button" class="btn btn-primaer" onclick={starten}>Timer starten</button>
 			{:else if !fertig}
 				{#if pauseSeitMs === null}
 					<button type="button" class="btn btn-sekundaer" onclick={pause}>Pause</button>

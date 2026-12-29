@@ -1,12 +1,12 @@
 <script>
-	import FokusKarte from '#lib/components/FokusKarte.svelte';
 	import Wochenstand from '#lib/components/Wochenstand.svelte';
 	import EinheitKarte from '#lib/components/EinheitKarte.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import LevelKarte from '#lib/components/LevelKarte.svelte';
 	import Belohnung from '#lib/components/Belohnung.svelte';
 	import Wochenabschluss from '#lib/components/Wochenabschluss.svelte';
-	import TeamwocheKarte from '#lib/components/TeamwocheKarte.svelte';
+	import NaechsteBelohnung from '#lib/components/NaechsteBelohnung.svelte';
+	import OptionZeile from '#lib/components/OptionZeile.svelte';
+	import Begriffe from '#lib/components/Begriffe.svelte';
 	import NaechsteAufgabe from '#lib/components/NaechsteAufgabe.svelte';
 	import Spielerkarte from '#lib/components/Spielerkarte.svelte';
 	import TagesKarte from '#lib/components/TagesKarte.svelte';
@@ -23,6 +23,21 @@
 	let keineOffen = $derived(pflicht.length > 0 && !pflicht.some((e) => e.status === STATUS.OFFEN));
 	// Praise only if everything was really done; skipped units do not count as done
 	let alleErledigt = $derived(pflicht.length > 0 && anzahlErledigt === pflicht.length);
+
+	let planText = $derived(
+		!data.plan
+			? ''
+			: data.plan.phase
+				? `Dein Trainingsplan: Woche ${data.plan.nr} von ${data.plan.wochen} · ${data.plan.phase}`
+				: data.plan.nr < 1
+					? 'Trainingsplan startet bald'
+					: 'Trainingsplan abgeschlossen'
+	);
+	let serieText = $derived(
+		data.serie.wochen === 0
+			? 'Serie beginnt mit deiner nächsten aktiven Woche'
+			: `Serie: ${data.serie.wochen} ${data.serie.wochen === 1 ? 'Woche' : 'Wochen'}`
+	);
 </script>
 
 <svelte:head>
@@ -65,8 +80,8 @@
 	effekte={data.karte.effekte}
 />
 
-<!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
-     next unit is visible on a phone right away; the level card comes after the units -->
+<!-- Paket 29, order decided by the project owner: 1 player card, 2 training of today, 3 week and
+     progress, 4 next reward, 5 voluntary mission. Everything else is one line at the end. -->
 <main class="inhalt">
 	<!-- Paket 08: the next task on the first screen -->
 	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
@@ -75,18 +90,21 @@
 			<NaechsteAufgabe
 				einheit={data.naechste}
 				position={data.position}
-				kabine={data.kabine}
 				heute={data.heute}
 				woche={data.teamwocheNr}
+				tipp={data.spieler.fokus?.tipp ?? ''}
+				trainer={data.team.trainer}
+				zielHinweis={data.zielHinweis ?? ''}
 			/>
-			{#if data.zielHinweis}
-				<!-- Paket 13: a hint only, the plan stays the same (no extra unit) -->
-				<p class="ziel-hinweis">Passt zu deinem Ziel «{data.zielHinweis}».</p>
-			{/if}
 		{:else}
 			<TagesKarte lage={data.lage} trainer={data.team.trainer} />
 		{/if}
 	{/snippet}
+
+	{#if data.belohnung}
+		<!-- directly below the message about the finished unit -->
+		<Belohnung belohnung={data.belohnung} />
+	{/if}
 
 	{#if data.willkommen}
 		<!-- F-B1: what the app is for and where to start. K1 (AI browser check, 28.12.2026): only one short
@@ -117,17 +135,17 @@
 		</a>
 	{/if}
 
-	<FokusKarte fokus={data.spieler.fokus} trainer={data.team.trainer} plan={data.plan}>
+	<div class="karte woche">
+		{#if planText}<p class="plan">{planText}</p>{/if}
 		<!-- only voluntary units (game week): the week hint instead of "0 von 0" -->
 		{#if pflicht.length > 0 || data.einheiten.length === 0}
 			<Wochenstand erledigt={anzahlErledigt} total={pflicht.length} />
 		{:else if data.plan?.hinweis}
 			<p class="wochen-hinweis">{data.plan.hinweis}</p>
 		{/if}
-		{#if data.belohnung}
-			<Belohnung belohnung={data.belohnung} />
-		{/if}
-	</FokusKarte>
+		<!-- no stand text here: the Wochenstand above already says «x von n» (no duplicate) -->
+		<Wochenstreifen tage={data.streifen} details={data.tagesDetails} start={data.tagWahl} />
+	</div>
 
 	<section aria-labelledby="einheiten-titel">
 		<h2 id="einheiten-titel">Deine Einheiten diese Woche</h2>
@@ -170,12 +188,7 @@
 		{/if}
 	</section>
 
-	<!-- ARDOR XI (A3): compact week; the count only for compulsory units (never «0 von 0») -->
-	<div class="karte">
-		<!-- no stand text here: the Wochenstand above already says «x von n» (no duplicate) -->
-		<Wochenstreifen tage={data.streifen} details={data.tagesDetails} start={data.tagWahl} />
-	</div>
-
+	<NaechsteBelohnung kabine={data.kabine} />
 	{#if data.mission}
 		<!-- voluntary extra mission (proposal): private tick, 0 XP, 0 season points -->
 		<section class="karte mission" aria-labelledby="mission-titel">
@@ -194,24 +207,30 @@
 			</p>
 		</section>
 	{/if}
-	{#if data.teamwoche}
-		<TeamwocheKarte
-			woche={data.teamwoche}
-			trainer={data.team.trainer}
-			system={data.system}
-			teamLink
-		/>
-	{:else if data.teamwocheNr}
-		<p class="karte leise teamwoche-offen">
-			Teamwoche {data.teamwocheNr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
-		</p>
-	{/if}
-
 	{#if data.wochenabschluss}
 		<Wochenabschluss woche={data.wochenabschluss} />
 	{/if}
 
-	<LevelKarte level={data.level} serie={data.serie} xpWoche={data.xpWoche} />
+	<nav class="weiteres" aria-label="Mehr zu deiner Woche">
+		{#if data.teamwoche}
+			<OptionZeile
+				href="/team"
+				icon="taktik"
+				titel={data.teamwoche.schwerpunkt}
+				text={`Teamwoche ${data.teamwoche.nr} · ${data.system} und deine Rolle`}
+			/>
+		{:else if data.teamwocheNr}
+			<p class="leise ohne-abstand">
+				Teamwoche {data.teamwocheNr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
+			</p>
+		{/if}
+		<OptionZeile
+			href="/fortschritt"
+			icon="verlauf"
+			titel="Mein Fortschritt und Abzeichen"
+			text={`Diese Woche +${data.xpWoche} XP · ${serieText}`}
+		/>
+	</nav>
 
 	{#if data.erwachen}
 		<!-- Paket 14: quiet, dismissable invitation below the tasks; skipping it has no disadvantage -->
@@ -235,6 +254,8 @@
 
 	<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>
 
+	<Begriffe />
+
 	<footer class="fuss">
 		<a href="/hilfe">Wo finde ich was?</a>
 		<a href="/profil">Mein Profil</a>
@@ -246,11 +267,16 @@
 </main>
 
 <style>
-	.ziel-hinweis {
-		margin: calc(-1 * var(--abstand-2)) 0 var(--abstand-3);
+	.woche,
+	.weiteres {
+		display: flex;
+		flex-direction: column;
+		gap: var(--abstand-3);
+	}
+	.plan {
+		margin: 0;
 		color: var(--akzent-text);
-		font-size: var(--schrift-klein);
-		font-weight: 600;
+		font-weight: 800;
 	}
 	.erwachen {
 		display: flex;
@@ -315,7 +341,7 @@
 		font-size: var(--schrift-klein);
 	}
 	.wochen-hinweis {
-		margin: 0.5rem 0 0;
+		margin: 0;
 		color: var(--akzent-text);
 		font-weight: 600;
 	}
@@ -344,9 +370,6 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-	}
-	.teamwoche-offen {
-		margin: 0;
 	}
 	.teamziel {
 		margin: 0;

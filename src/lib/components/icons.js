@@ -18,5 +18,15 @@ export const ICON_PFADE = {
 	stern: 'M12 3l2.4 5 5.6.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.6-.8z',
 	schloss: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
 	info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',
-	video: 'M4 6h12v12H4zM16 10l4-2v8l-4-2'
+	video: 'M4 6h12v12H4zM16 10l4-2v8l-4-2',
+	// tactics board: pitch with a cross, a circle and a running path
+	taktik:
+		'M3 5h18v14H3zM12 5v14M6 8l2.6 2.6M8.6 8L6 10.6M16.8 13.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M8 14.5c2 1.6 4.2.6 6.8-.2',
+	plus: 'M12 5v14M5 12h14',
+	buch: 'M12 6c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V4c-3.4 0-6 .6-8 2zM12 6v14',
+	trikot: 'M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-.6 1.6-2 2.4-4 2.4S8.6 5.6 8 4z',
+	suche: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5',
+	megafon: 'M4 10v4h3l8 4V6l-8 4zM18.5 9.5a4 4 0 0 1 0 5M8 14.5V19h2.5v-3',
+	wechsel: 'M5 8h13M14.5 4.5L18 8l-3.5 3.5M19 16H6M9.5 12.5L6 16l3.5 3.5',
+	fahne: 'M6 21V4M6 5h11l-2.5 3.5L17 12H6'
 };

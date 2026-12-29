@@ -1,7 +1,7 @@
 <script>
 	// Paket 23: one kit as a picture with exactly one crest on the left chest. Public version: the ARDOR XI
 	// emblem; only `npm run dev` on this computer tries the original club crest first (kitBild.js).
-	// gesperrt: dark outline that makes curious.
+	// gesperrt: darkened, but the design stays recognisable (Paket 29).
 	import { dev } from '$app/environment';
 	import { EMBLEM, WAPPEN_LOKAL, kitBildVon } from '#lib/kitBild.js';
 
@@ -76,6 +76,6 @@
 		filter: none;
 	}
 	.gesperrt .stoff {
-		filter: brightness(0.16) saturate(0.5) drop-shadow(0 0 5px var(--rangfarbe, #72eaff));
+		filter: brightness(0.42) saturate(0.6) drop-shadow(0 0 5px var(--rangfarbe, #72eaff));
 	}
 </style>
