@@ -48,7 +48,7 @@ im Hintergrund. Diamantweisse Kanten lösen die goldenen Akzente ab, dazu violet
 
 Reihenfolge laut Dateizeiten vom 22.12.2026: Gesamtentwurf 17:18, SS «Seraphim» 17:29, A mit erstem SSS 17:32, «Apotheosis» 17:35, Phönixkopf 17:37, Goldlinien 17:38, Amethyst 17:41, Diamantweiss 17:43. Punkte, Schwellen und Freischaltungen sind unverändert.
 
-🔲 _[Eigene Begründung für die SSS-Wahl in einem Satz ergänzen]_
+**Mein Grund (29.12.2026):** Die Varianten mit viel Gold wirkten auf mich überladen. Darum habe ich das diamantweisse Design gewählt.
 
 ![Alle acht Trikots in der öffentlichen Fassung](screenshots/ardor-xi-23/08b-trikots-alle.webp)
 

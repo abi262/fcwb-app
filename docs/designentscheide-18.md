@@ -75,7 +75,7 @@ dekorativ; die App behauptet keine Captain-Ernennung (per Test geprüft).
 
 - `kader.webp`: KI-generierte, fiktive Figuren aus einem Bildauftrag auf Basis des fiktiven Porträtatlas aus Paket 17.
   Keine echten Personen, keine Fotos, keine Gesichtserkennung. Werkzeug und Nutzungsbedingungen:
-  🔲 _[von mir zu bestätigen: welches KI-Werkzeug, Datum des Bildauftrags]_.
+  ChatGPT (von mir bestätigt, 29.12.2026). Modellversion und Datum des Bildauftrags sind nicht festgehalten.
 - Der hochauflösende PNG-Entwurf bleibt ausserhalb des Repositorys.
 
 ## 6. Offen

@@ -4,28 +4,45 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (27.12.2026, Paket 27)
+## Aktueller Stand (29.12.2026, Paket 28)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-27-27122026). Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 und 27 sind auf PR #59 gepusht. Massgebend ist die CI des neusten Commits.
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-nach-dem-nachtest-29122026). Alle weiteren Abschnitte sind **historisch**, ausser
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 und 27 sind auf PR #59 gepusht, die CI-Korrektur, die KI-Prüfung, der Nachtest und Paket 28 samt K1 bis K4 liegen noch lokal. Massgebend ist die CI des neusten Commits.
 
 **Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Push von Paket 26 · Issues #57, #58, #60 und #61 · Fragen 75
-bis 77 entschieden · Eigenleistung und Reflexion eingetragen · sechs Figma-Screens im README · Nutzung des Wappens per Chat erlaubt (meine
-Angabe) · drei bis fünf Spieler für den Nachtest organisiert.
+bis 77 entschieden · Eigenleistung und Reflexion eingetragen · sechs Figma-Screens im README · Wappen auch für die öffentliche App erlaubt (meine
+Angabe) · Nachtest mit drei Spielern und Trainer · alle vier einverstanden · E1 anonymisiert aufgenommen · Rangliste bleibt freiwillig · Bildwerkzeug bestätigt ·
+persönliche Angaben zu Idee, Eigenleistung und Reflexion eingearbeitet.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-- [ ] Änderungen aus Paket 26 und 27 ansehen, Reflexion 6.3 gegenlesen und bestätigen
-- [ ] [Nachtest](usability/nachtest.md) mit den organisierten Spielern und dem Trainer durchführen, Ergebnisse eintragen. Ersetzt die [Nachprüfung der Rangliste](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026)
-- [ ] Befragung aus Übung 9: Personen sind zugeordnet. Noch offen: Aussagen gegenhören und Original der Trainerantwort vom 15.11. suchen ([Liste](usability/befragung-uebung9.md#abgleich-durch-mich))
-- [ ] Offene Angaben ergänzen: Stürmer (Code, Datum), Rückmeldungen T3 bis T8, Werkzeug und Datum der Figurenbilder
-- [ ] Präsidenten nach dem Umfang der Wappen-Erlaubnis fragen ([Frage 56](offene-fragen.md), Text liegt bereit)
-- [ ] Namen der Personas klären ([Frage 78](offene-fragen.md)) und Nutzungsrechte der KI-Bilder ([Frage 70](offene-fragen.md))
-- [ ] E1: Erlaubnis zur Veröffentlichung **bleibt vorerst offen**. Das PDF kommt nicht ins Repository ([Frage 79](offene-fragen.md))
+- [ ] Lokale Vorschau von Paket 28 ansehen, Reflexion 6.3 gegenlesen und bestätigen
+- [x] [Nachtest](usability/nachtest.md#ergebnisse-29122026) mit drei Spielern und einem Trainer durchgeführt und ausgewertet (29.12.2026)
+- [ ] Push freigeben und CI abwarten
+- [ ] Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)
+- [ ] Werkzeug der KI-Browserprüfung vom 28.12. nennen
+- [ ] Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md)), Namen der Personas klären ([Frage 78](offene-fragen.md))
+- [ ] Befragung aus Übung 9: Aussagen gegenhören, Original der Trainerantwort vom 15.11. suchen ([Liste](usability/befragung-uebung9.md#abgleich-durch-mich))
 - [ ] Weg für den Trainer-Code mit den Dozierenden klären
 - [ ] [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen
 - [ ] Video aufnehmen, an einem Tag von Montag bis Freitag
 - [ ] ZIP erstellen, prüfen und bis 10.01.2027 abgeben
+
+**Fehlende Nachweise, abschliessend (29.12.2026):**
+
+| Nr. | Fehlt                                                                                        | Betrifft                         | Nachholbar?                   |
+| --- | -------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------- |
+| 1   | Video                                                                                        | Dokumentation und Video (5)      | ja, **Pflicht**               |
+| 2   | Live-App mit dem Abgabestand, Trainer-Code für Dozierende                                    | Mindestanforderung, Kernfunktion | ja, **Pflicht**               |
+| 3   | ZIP bis 10.01.2027                                                                           | Abgabe                           | ja, **Pflicht**               |
+| 4   | Push und grüne CI für den letzten Stand                                                      | Qualität, Organisation           | ja                            |
+| 5   | KI-Bildrechte, Persona-Namen (Fragen 70, 78)                                                 | Mindestanforderung Rechtliches   | ja                            |
+| 6   | Reflexion 6.3 bestätigen, zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md) | Dokumentation, KI                | ja                            |
+| 7   | Werkzeug der KI-Browserprüfung, getestete Version des Nachtests                              | KI-Transparenz, Evaluation       | ja                            |
+| 8   | Original der Trainerantwort vom 15.11., Aussagen gegenhören (Frage 80)                       | Vorgehen                         | vielleicht                    |
+| 9   | Datum, Gerät und Version zu T3 bis T8                                                        | Evaluation                       | vielleicht                    |
+| 10  | SUS von N2, Zeiten, Hinweise pro Aufgabe, Antwort zum Design                                 | Evaluation                       | nein, als Grenze dokumentiert |
+| 11  | Test der vereinfachten Fassung mit Menschen, Screenreader-Test                               | Bedienbarkeit                    | ja, freiwillig                |
 
 ## Veröffentlichung der Abgabeversion
 
@@ -42,7 +59,7 @@ Angabe) · drei bis fünf Spieler für den Nachtest organisiert.
 **Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
 Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 
-1. [ ] Nachtest abschliessen. Paket 27 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+1. [ ] Paket 28 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
        `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
        Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
@@ -84,38 +101,38 @@ keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in P
 Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
 darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
 
-| Punkt                                                                       | Status | Wo / wer                                                                                            |
-| --------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
-| Paket 18 lokal umgesetzt und geprüft                                        | ✅     | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
-| Lokaler Commit Paket 18                                                     | ✅     | `ff06e33`                                                                                           |
-| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅     | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
-| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅     | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
-| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅     | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
-| Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅     | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
-| Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅     | [KI-Logbuch](ki-einsatz.md)                                                                         |
-| Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅     | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
-| Persönliche Begründung für Variante D bestätigt                             | ✅     | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
-| Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲     | ich ([Nachtest: Plan und Druckvorlage](usability/nachtest.md))                                      |
-| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | 🔲     | ich ([Offene Frage 70](offene-fragen.md))                                                           |
-| Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲     | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
-| Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲     | Trainer                                                                                             |
-| Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲     | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
-| Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅     | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
-| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅     | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
-| Anmeldung beider Rollen in der Vorschau geprüft                             | ✅     | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |
-| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt | ✅     | lokal im Paket-21-Ordner, nicht im Repository                                                       |
-| Fragebogen in Microsoft Forms anlegen und Link prüfen                       | 🔲     | ich                                                                                                 |
-| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)         | 🔲     | ich                                                                                                 |
-| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen        | 🔲     | ich (README 6.1)                                                                                    |
-| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                       | ✅     | `9972699`, mit eigener Freigabe                                                                     |
-| Merge und Deployment der Live-App                                           | 🔲     | ich, nur nach eigener Freigabe                                                                      |
-| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)             | 🔲     | ich                                                                                                 |
-| Folgetest mit Spielern durchführen und auswerten                            | 🔲     | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
-| Persönliche Felder im KI-Logbuch, Reflexion 6.3                             | 🔲     | ich                                                                                                 |
-| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen     | 🔲     | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
-| Issues aus [Entwürfen](issues/paket-18.md) anlegen                          | 🔲     | ich                                                                                                 |
-| Video (5–10 Min., selbst gesprochen, alle Workflows)                        | 🔲     | ich                                                                                                 |
-| Finales ZIP aus dem abgegebenen Commit (`git archive`)                      | 🔲     | nach dem letzten Test                                                                               |
+| Punkt                                                                       | Status                                            | Wo / wer                                                                                            |
+| --------------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Paket 18 lokal umgesetzt und geprüft                                        | ✅                                                | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
+| Lokaler Commit Paket 18                                                     | ✅                                                | `ff06e33`                                                                                           |
+| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅                                                | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
+| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅                                                | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅                                                | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅                                                | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
+| Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅                                                | [KI-Logbuch](ki-einsatz.md)                                                                         |
+| Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅                                                | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
+| Persönliche Begründung für Variante D bestätigt                             | ✅                                                | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
+| Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲                                                | ich ([Nachtest: Plan und Druckvorlage](usability/nachtest.md))                                      |
+| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | 🔲                                                | ich ([Offene Frage 70](offene-fragen.md))                                                           |
+| Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲                                                | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
+| Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲                                                | Trainer                                                                                             |
+| Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲                                                | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
+| Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅                                                | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
+| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅                                                | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
+| Anmeldung beider Rollen in der Vorschau geprüft                             | ✅                                                | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |
+| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt | ✅                                                | lokal im Paket-21-Ordner, nicht im Repository                                                       |
+| Fragebogen in Microsoft Forms anlegen und Link prüfen                       | 🔲                                                | ich                                                                                                 |
+| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)         | 🔲                                                | ich                                                                                                 |
+| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen        | ✅ ChatGPT (29.12.2026), Datum nicht festgehalten | ich (README 6.1)                                                                                    |
+| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                       | ✅                                                | `9972699`, mit eigener Freigabe                                                                     |
+| Merge und Deployment der Live-App                                           | 🔲                                                | ich, nur nach eigener Freigabe                                                                      |
+| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)             | 🔲                                                | ich                                                                                                 |
+| Folgetest mit Spielern durchführen und auswerten                            | 🔲                                                | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
+| Persönliche Felder im KI-Logbuch, Reflexion 6.3                             | 🔲                                                | ich                                                                                                 |
+| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen     | 🔲                                                | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
+| Issues aus [Entwürfen](issues/paket-18.md) anlegen                          | 🔲                                                | ich                                                                                                 |
+| Video (5–10 Min., selbst gesprochen, alle Workflows)                        | 🔲                                                | ich                                                                                                 |
+| Finales ZIP aus dem abgegebenen Commit (`git archive`)                      | 🔲                                                | nach dem letzten Test                                                                               |
 
 ## Offene Punkte (Stand 08.12.2026, historisch)
 

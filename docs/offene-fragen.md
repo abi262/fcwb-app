@@ -266,7 +266,7 @@ entschieden.
 
 ## Paket 16 · Trainerbereich und Codex-Review (21.12.2026)
 
-56. **Schriftliche Freigabe für das Vereinswappen.**
+56. **Schriftliche Freigabe für das Vereinswappen.** _Teilweise geklärt am 29.12.2026 (ich): Die Erlaubnis des Präsidenten gilt auch für die öffentlich erreichbare App. Nicht ausdrücklich angesprochen: Verlauf des öffentlichen Repositorys und das veränderte Wappen auf den Trikots E und D. Es bleibt beim neutralen Abzeichen._
     - Kontext: Laut Projektleitung hat der Präsident der App mündlich zugestimmt. Ob das auch die öffentliche
       Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
       seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
@@ -276,7 +276,7 @@ entschieden.
       veränderte Darstellung auf den Trikots E und D, Dauer nach der Abgabe.
     - Vorschlag: kurz nachfragen: «Gilt deine Erlaubnis auch für die öffentliche Website, das öffentliche GitHub-Repository mit den bisherigen
       Bildern und das leicht veränderte Wappen auf den Trikots, auch nach der Abgabe?» Bis dahin bleibt das neutrale Abzeichen.
-57. **Rechte an den Trikotbildern.**
+57. **Rechte an den Trikotbildern.** _Herkunft geklärt am 29.12.2026 (ich): mit ChatGPT erstellt. Rechte siehe Frage 70._
     - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
       nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
     - Vorschlag: Herkunft und Nutzungsrechte klären, erst dann wieder öffentlich verwenden.
@@ -358,7 +358,7 @@ entschieden.
     - Kontext: Die Proto-Personas heissen wie die Personen, die ich in Übung 9 befragt habe. Vornamen und Rollen stehen im öffentlichen README, im
       Mockup und in der App («Aaron»). Aussagen eines Mitspielers sind seit Paket 27 ohne Namen formuliert, die neue Auswertung nutzt B1 bis B3.
     - Vorschlag: Die drei Personen kurz um Erlaubnis bitten. Sonst vor der Abgabe erfundene Namen verwenden.
-79. **Umfang der Zustimmung zum Expertenbericht E1.** _Bleibt vorerst offen (ich, 27.12.2026)._
+79. **Umfang der Zustimmung zum Expertenbericht E1.** _Geklärt am 29.12.2026 (ich): Anonymisierte Veröffentlichung erlaubt. [Abschrift ohne Bilder und Metadaten](usability/experten-review-E1.md) aufgenommen._
     - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
     - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.
 80. **Originalnachweis der Trainerantwort vom 15.11.2026.**
@@ -367,7 +367,14 @@ entschieden.
 81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
     - Kontext: Wunsch des Trainers vom 08.12.2026. Heute sind nur die Trainingsorte mehrfach wählbar.
     - Vorschlag: im Trainertest nachfragen, welche Variante gemeint ist, danach Hauptposition plus freiwillige zweite Position.
-82. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?**
+82. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?** _Entschieden am 29.12.2026 (ich): K1 bis K4 umgesetzt, nach dem Nachtest._
     - Kontext: Vier kleine Änderungen (Einstieg, Rangliste, Aufstellung, Formular) sind geplant, nichts ist umgesetzt
       ([Korrekturplan](usability/ki-browserpruefung-preview59.md#korrekturplan)).
     - Vorschlag: ja, vor der ersten Testperson, mit einem gemeinsamen Push. K5 (XP und Saisonpunkte) erst nach dem Nachtest entscheiden.
+83. **Rangliste nach dem Nachtest so behalten?** _Entschieden am 29.12.2026 (ich): ja, freiwillig und am Anfang aus._
+    - Kontext: N2 motiviert sie, N1 fühlt sich ohne Fortschritt «nicht so gut» ([Erkenntnisse](usability/nachtest.md#erkenntnisse)). Dem Wortlaut nach ist die
+      Entscheidregel nicht erfüllt.
+    - Vorschlag: behalten, freiwillig und am Anfang aus. Keine weitere Funktion vor der Abgabe.
+84. **Fehlende Angaben zum Nachtest.** _Geklärt am 29.12.2026 (ich): TR-N1 ist B3, alle vier sind mit der anonymen Verwendung einverstanden. Offen bleibt nur die getestete Version._
+    - Kontext: Einverständnis des Trainers, getestete Version (vermutlich `2a0eea1`) und ob TR-N1 derselbe Trainer ist wie B3 aus Übung 9.
+    - Vorschlag: alle drei kurz bestätigen. Stimmt der Trainer nicht zu, werden seine Aussagen entfernt.

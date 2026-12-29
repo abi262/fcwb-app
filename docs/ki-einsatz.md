@@ -852,7 +852,34 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   einen Spieler ohne diesen Text.
 - **Grenze der KI:** Sie zeigt, ob ein Weg funktioniert, nicht, ob Menschen ihn verstehen. Alle vier Spielerrollen beruhen auf demselben Durchlauf. Das
   Dokument benutzt die Codes der echten Testpersonen, darum heissen die Rollen hier KI-1 bis KI-4 und KI-T.
-- **Was ich selbst geprüft habe:** 🔲 _[Befunde ansehen, Korrekturplan freigeben]_
+- **Was ich selbst geprüft habe:** Korrekturplan freigegeben (29.12.2026). 🔲 _[Befunde ansehen]_
+
+## Nachtest auswerten und K1 bis K4 umsetzen (29.12.2026, lokal)
+
+- **[PL] Eigener Anteil:** Nachtest mit drei Spielern und einem Trainer durchgeführt (N3 später nachgereicht). Aufgabenerfüllung, Geräte und Einverständnis der Spieler
+  nachträglich bestätigt. K1 bis K4 freigegeben, sieben Themen für die Auswertung vorgegeben.
+- **[KI] Claude Code mit Claude Opus 5.6:** alle drei Testblätter als Bild gelesen, weil Notizen und Markierungen im Textexport fehlen. SUS unabhängig
+  nachgerechnet (N1 75, N3 87.5, Ø 81.25), [Ergebnisse](usability/nachtest.md#ergebnisse-29122026) dokumentiert, vier Korrekturen mit Tests umgesetzt.
+- **Trennung:** Protokoll, nachträgliche Angabe, Deutung und Simulation stehen getrennt. Kein simulierter Wert ist in der Evaluation.
+- **Fehler der KI-Simulation:** Sie nahm an, wer wenig trainiert, meide die Rangliste. N2 sagte das Gegenteil. Die Akzeptanz im Team erwähnte sie nicht.
+- **Grenze:** Die KI war beim Test nicht dabei. Die Deutung der kurzen Antworten ist ein Vorschlag.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
+- **Was ich selbst geprüft habe:** 🔲 _[Auswertung gegenlesen, K1 bis K4 auf dem Handy ansehen]_
+
+## Paket 28: Vereinfachung, Evaluation und persönliche Angaben (29.12.2026, lokal)
+
+- **[PL] Auftrag und Entscheid:** Oberfläche vereinfachen, wichtigste Aktionen hervorheben, Orientierung verbessern, Anime-Identität behalten
+  ([Wortlaut](designentscheide-28.md#mein-entscheid)). Keine neue Funktion.
+- **[PL] Persönliche Angaben:** Personen und Zustimmungen, Ursprung der Idee, Inspiration, Prioritäten, Eigenleistung, Reflexion, Verantwortung und Ausblick. Ich habe
+  die offenen Fragen zusammen mit ChatGPT beantwortet, die Inhalte stammen von mir.
+- **[KI] Claude Code mit Claude Opus 5.6:** 49 Seiten vorher und nachher fotografiert, acht Änderungen vorgeschlagen und umgesetzt, Tests ergänzt, meine Angaben
+  eingeordnet und sprachlich bearbeitet, E1 ohne Bilder und Vornamen abgeschrieben.
+- **Korrigiert:** Der erste Entwurf zählte nur zwei Spieler. Eine neue Beschriftung sagte zuerst «Das sieht niemand». Das stimmte nicht ganz, darum heisst sie jetzt
+  «Das zeigt die Liste nie». Ein Satz über meine Programmierkenntnisse, den ich nicht gesagt hatte, ist wieder gestrichen.
+  Claude Code hatte «Andere Aktivität» auf «Heute» abgeschwächt. Ein bestehender Test meldete es, der Knopf ist wieder gleichwertig.
+- **Grenze:** Dass die neue Fassung verständlicher ist, ist eine Annahme. Sie ist automatisiert geprüft, nicht mit Menschen.
+- **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
+- **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau ansehen, persönliche Texte gegenlesen]_
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

@@ -30,16 +30,19 @@ Kapitel 1–4 und die Commits. Wo eine Angabe fehlt, steht «offen».
 
 ## 1a. Informationsbeschaffung und ihr Einfluss
 
-Ergänzt am 27.12.2026. Die Trainer-Rückmeldungen zählen als **eine** Person (B3). Details und Nachweise:
+Ergänzt am 27.12.2026. Die Rückmeldungen des Trainers der 2. Mannschaft (B3, im Nachtest TR-N1) zählen als **eine** Person. TR2 ist der Trainer der 1. Mannschaft. Details und Nachweise:
 [Befragung und Rückmeldungen](usability/befragung-uebung9.md#von-der-quelle-zum-nachweis).
 
-| Zeitpunkt  | Quelle                                                 | Neue Information                                              | Einfluss auf das Produkt                                                  |
-| ---------- | ------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 13.–15.11. | Befragung: B1, B2 (Original), B3 (nur Zusammenfassung) | Gemeinsames Ziel gegen selbstständiges Training               | Wochenrahmen mit Teamziel, Einheiten allein machbar, auslassen ohne Tadel |
-| 22.11.     | **[TR]** B3 zum Prototyp                               | Guter erster Eindruck, Frage nach Benachrichtigungen          | Benachrichtigungen zurückgestellt, Umsetzung im Code ab 29.11.            |
-| 08.12.     | **[TR]** B3 zum Prototyp                               | Bedienung intuitiv, Wunsch nach zwei Positionen/Schwerpunkten | Teilweise abgedeckt, Rest zurückgestellt                                  |
-| 16.–20.12. | **[UX]** Runde 1 und 2                                 | Einstiege schwer zu finden                                    | Link im Kopf, Knopf «Andere Aktivität»                                    |
-| 23./24.12. | **[UX]** Folgetest mit fünf Spielern                   | Rangliste begeistert, Zweck beim Start unklar                 | Freiwillige Rangliste (Paket 25), kurzes Willkommen                       |
+| Zeitpunkt  | Quelle                                                     | Neue Information                                                                                           | Einfluss auf das Produkt                                                                       |
+| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 13.–15.11. | Befragung: B1, B2 (Original), B3 (nur Zusammenfassung)     | Gemeinsames Ziel gegen selbstständiges Training                                                            | Wochenrahmen mit Teamziel, Einheiten allein machbar, auslassen ohne Tadel                      |
+| 22.11.     | **[TR]** B3 zum Prototyp                                   | Guter erster Eindruck, Frage nach Benachrichtigungen                                                       | Benachrichtigungen zurückgestellt, Umsetzung im Code ab 29.11.                                 |
+| 08.12.     | **[TR]** B3 zum Prototyp                                   | Bedienung intuitiv, Wunsch nach zwei Positionen/Schwerpunkten                                              | Teilweise abgedeckt, Rest zurückgestellt                                                       |
+| 16.–20.12. | **[UX]** Runde 1 und 2                                     | Einstiege schwer zu finden                                                                                 | Link im Kopf, Knopf «Andere Aktivität»                                                         |
+| 23./24.12. | **[UX]** Folgetest mit fünf Spielern                       | Rangliste begeistert, Zweck beim Start unklar                                                              | Freiwillige Rangliste (Paket 25), kurzes Willkommen                                            |
+| 28.12.     | **[KI]** Browserprüfung mit simulierten Rollen             | Knöpfe beim ersten Öffnen verdeckt, drei weitere Stellen                                                   | Vier kleine Korrekturen (K1 bis K4), umgesetzt nach dem Nachtest                               |
+| 29.12.     | **[UX]** Nachtest mit drei Spielern und einem Trainer (B3) | Rangliste spornt an und kann belasten; unklar, «was für was ist»; Chat bleibt nötig; alle müssen mitmachen | Freiwilligkeit bestätigt, eigener Status zuoberst, Oberfläche vereinfacht; keine neue Funktion |
+| Dezember   | Informelles Gespräch mit einem Stürmer (kein Test)         | Grosses Interesse, möchte die App kennenlernen und nutzen                                                  | Keine Änderung, als Interesse festgehalten                                                     |
 
 **Muster:** Die Fragen wurden mit jeder Runde konkreter: zuerst das Bedürfnis, dann der Eindruck, dann einzelne Abläufe. Die Abfolge ist belegt.
 Dass eine Änderung wegen einer der beiden Trainer-Nachrichten entstand, ist nicht belegt.
@@ -163,15 +166,26 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **Umsetzung und Nachweis:** [Designentscheide 22](designentscheide-22.md), [Prüfbericht](testbericht-ardor-xi-22.md).
 - **[UX]** Die Wirkung ist noch nicht mit Menschen geprüft.
 
+## 3e. Paket 28: einfachere Oberfläche (29.12.2026, lokal, nicht gepusht)
+
+- **Auslöser:** [UX] N3 weiss nicht ganz, was angezeigt wird und «was für was ist». [PL] Beim eigenen Benutzen fiel mir dasselbe auf.
+- **[PL] Persönliche Produktentscheidung des Projektverantwortlichen:** vereinfachen, wichtigste Aktionen hervorheben, Orientierung verbessern, visuelle
+  Identität behalten ([Wortlaut](designentscheide-28.md#mein-entscheid)).
+- **[KI]** Claude Code hat die einzelnen Änderungen vorgeschlagen und umgesetzt.
+- **[TEST]** [Prüfbericht 28](testbericht-ardor-xi-28.md). **[UX]** Die neue Fassung ist noch nicht mit Menschen geprüft.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
-Diese Felder fülle ich selbst aus. Die KI hat hier bewusst nichts eingetragen.
+Die Antworten stammen von mir (27. und 29.12.2026), sprachlich mit KI bearbeitet. Leere Felder fülle ich selbst aus. Ausführlich:
+[README 6.3](../README.md#63-reflexion).
 
 - 🔲 Was hat sich vom Trainingstagebuch bis ARDOR XI für mich am stärksten verändert?
-- 🔲 Welche Entscheidung würde ich heute anders treffen?
-- Wo hat die KI geholfen? Siehe [README 6.3](../README.md#63-reflexion) (27.12.2026). 🔲 Wo musste ich korrigieren?
-- 🔲 Was nehme ich aus dem nächsten Usability-Test mit?
-- 🔲 Welche Alternative habe ich verworfen und warum? (Frage aus dem Entscheidregister, Paket 19)
+- **Was würde ich heute anders machen?** Früher mehr Informationen sammeln und regelmässig kurz testen. Dann wären die grossen Designänderungen gegen Ende
+  kleiner geworden. Verbrauch, Kosten und Nutzungslimits kläre ich am Anfang.
+- **Wo hat die KI geholfen?** Beim Programmieren, bei Ideen, Bildern, Tests und Dokumentation.
+- **Was habe ich korrigiert?** Die Trikotentwürfe mehrmals. Überladene Varianten mit zu viel Gold habe ich abgelehnt.
+- **Welche Alternative habe ich verworfen?** Für SSS die goldenen Fassungen zugunsten von Diamantweiss
+  ([Verlauf](designentscheide-23.md)).
+- **Was nehme ich aus dem [Nachtest](usability/nachtest.md#erkenntnisse) mit?** Die App hat viele sinnvolle Funktionen, aber nicht alle wissen, wo sie
+  anfangen sollen. Darum habe ich die Oberfläche vereinfachen lassen.
 - 🔲 Was hat mich im Test überrascht?
-- 🔲 Welche KI-Ausgabe habe ich wie korrigiert?
-- Was würde ich anders machen? Zu Beginn mehr Informationen bei den Nutzern sammeln und regelmässig kurz testen ([README 6.3](../README.md#63-reflexion), 27.12.2026).
