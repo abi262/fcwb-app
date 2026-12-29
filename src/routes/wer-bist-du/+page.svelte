@@ -401,10 +401,12 @@
 	/* low phones: tighter, so picture, slogan, both buttons and the trainer link fit on one screen */
 	@media (max-height: 700px) and (max-width: 899px) {
 		.zweck {
-			display: none;
+			font-size: 0.85rem;
+			line-height: 1.3;
 		}
+		.buehne,
 		.buehne:has(.auswahl[open]) {
-			grid-template-rows: auto minmax(11rem, calc(100svh - 22.3rem)) auto;
+			grid-template-rows: auto minmax(9rem, 1fr) auto;
 		}
 		h1 {
 			font-size: clamp(1.35rem, 9.2vw, 2.4rem);
@@ -417,6 +419,26 @@
 		.kontur {
 			min-height: 48px;
 			padding-block: 0.5rem;
+		}
+	}
+	/* very low phones (320 × 568): the short claim says enough, the picture gets smaller */
+	@media (max-height: 600px) and (max-width: 899px) {
+		.zweck,
+		.knopf-text small {
+			display: none;
+		}
+		.saison {
+			gap: 0.5rem;
+			font-size: 0.72rem;
+			letter-spacing: 0.02em;
+			white-space: nowrap;
+		}
+		.unterzeile {
+			font-size: 0.82rem;
+		}
+		.buehne,
+		.buehne:has(.auswahl[open]) {
+			grid-template-rows: auto minmax(7.5rem, 1fr) auto;
 		}
 	}
 	/* desktop: picture on the left, slogan and controls on the right */

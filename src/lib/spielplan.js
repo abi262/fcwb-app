@@ -27,7 +27,7 @@ export const TABELLE = {
 	tore: '15:18'
 };
 
-// Season start confirmed by the trainer (Aaron update, 20.12.2026): week 1 starts on Monday 18 January
+// Season start confirmed by the trainer (trainer update, 20.12.2026): week 1 starts on Monday 18 January
 // 2027, the first team training is on Tuesday 19 January (Tuesday and Thursday, 90 minutes each).
 // So the training game on 21 February falls in week 5 and the first league game on 3 April in week 11.
 export const SAISONSTART = '2027-01-18';

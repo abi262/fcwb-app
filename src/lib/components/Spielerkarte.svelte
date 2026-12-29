@@ -38,12 +38,11 @@
 	<div class="oben">
 		<p class="marke">
 			<ArdorMarke />
-			<span class="club">· FCWB 2a</span>{#if tag}&nbsp;·
-				{tag}{/if}
+			<span class="club">· FCWB 2a</span>{#if tag}<span class="tag">· {tag}</span>{/if}
 		</p>
-		<!-- Paket 29: compact, on the line of the logo; the full name stays for screen readers -->
-		<a class="trainer" href={trainerHref}>
-			<Icon name="taktik" groesse={18} /><span>Trainer<span class="sr-only">-Bereich</span></span>
+		<!-- Paket 29: compact, on the line of the logo; screen readers get the full name -->
+		<a class="trainer" href={trainerHref} aria-label="Trainer-Bereich">
+			<Icon name="taktik" groesse={18} /><span>Trainer</span>
 		</a>
 	</div>
 
@@ -91,6 +90,11 @@
 <style>
 	@media (max-width: 460px) {
 		.club {
+			display: none;
+		}
+	}
+	@media (max-width: 350px) {
+		.tag {
 			display: none;
 		}
 	}
@@ -277,5 +281,25 @@
 		position: relative;
 		font-size: 0.9rem;
 		font-weight: 700;
+	}
+	/* low phones: OVR and rank on one line, so both actions of the day stay above the navigation */
+	@media (max-height: 700px) and (max-width: 520px) {
+		.spielerkarte {
+			padding-block: var(--abstand-2);
+			gap: 0.25rem;
+		}
+		.marke {
+			letter-spacing: 0.04em;
+			white-space: nowrap;
+		}
+		.mitte .text {
+			flex-basis: 78%;
+		}
+		.werte {
+			gap: 0.3rem;
+		}
+		.wert {
+			padding: 0.1rem 0.45rem;
+		}
 	}
 </style>

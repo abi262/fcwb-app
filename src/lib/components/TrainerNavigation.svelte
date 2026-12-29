@@ -71,7 +71,7 @@
 		{/each}
 	</ul>
 </nav>
-<div class="rolle">
+<section class="rolle" aria-label="Anmeldung">
 	<p>Angemeldet als {rolle}</p>
 	<div>
 		<a href="/">Zur Spieleransicht</a>
@@ -79,7 +79,7 @@
 			<button type="submit">Abmelden</button>
 		</form>
 	</div>
-</div>
+</section>
 {#if SPIELTAG.some((s) => s.href === pfad)}
 	<nav class="spieltag" aria-label="Spieltag">
 		{#each SPIELTAG as s (s.href)}

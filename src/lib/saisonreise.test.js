@@ -68,8 +68,8 @@ describe('Karte der Saisonreise (Paket 23)', () => {
 	});
 	it('erklärt jeden Zustand, ohne etwas freizuschalten', () => {
 		const e = { zeitraum: '1. Feb. – 7. Feb.' };
-		expect(etappenHinweis({ ...e, zustand: 'vorschau' }, 'Aaron')).toMatch(/ab 1\. Feb\..*Aaron/);
-		expect(etappenHinweis({ ...e, zustand: 'wartet' }, 'Aaron')).toMatch(/noch nicht freigegeben/);
+		expect(etappenHinweis({ ...e, zustand: 'vorschau' }, 'Reto')).toMatch(/ab 1\. Feb\..*Reto/);
+		expect(etappenHinweis({ ...e, zustand: 'wartet' }, 'Reto')).toMatch(/noch nicht freigegeben/);
 		expect(etappenHinweis({ ...e, zustand: 'aktuell' })).toBeTruthy();
 		expect(etappenHinweis({ ...e, zustand: 'archiv' })).toBeTruthy();
 	});

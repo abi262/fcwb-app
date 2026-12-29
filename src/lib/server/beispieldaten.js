@@ -157,7 +157,7 @@ function ranglisteBeispiel() {
 
 export const team = {
 	teamziel: 'Gemeinsam fit in die Rückrunde starten',
-	trainer: 'Aaron'
+	trainer: 'Reto'
 };
 
 // Sample content written for the prototype (no external source)
