@@ -572,22 +572,30 @@ S8 erwartete T1 hinter dem Link das Formular zum Eintragen der Aktivität; das s
 | K8 Bonus-Training selbst auswählen | 1 / 3                                | A                |
 | K9 Reiter unten                    | 3 / 3                                | I (indifferent)  |
 
-**Befunde aus T1** (mit der Nummer im Experten-Review E1, Abschnitt 11). Schweregrad 🔲: wird nach Runde 2 über alle Personen
-festgelegt.
+**Schweregrade R2-1 bis R2-16 (nachträgliche Bewertung, 29.12.2026):** Ich habe die Werte nach der gemeinsamen Auswertung mit ChatGPT bestätigt.
+Sie wurden also **nicht** am Testtag vergeben. Skala und Faktoren stammen aus der Übung 14 (Usability Evaluation, Folie 16): Wie häufig tritt das
+Problem auf? Wie schwierig ist es zu beheben oder zu umgehen? Lässt es sich einmalig beheben oder kommt es immer wieder? 0 = kein Problem ·
+1 = kosmetisch · 2 = klein, tiefe Priorität · 3 = gross, hohe Priorität · 4 = Katastrophe, kein Release möglich. Kein Befund erhielt eine 4. Die
+Kurzbegründungen hat Claude Code nach diesen Faktoren aus den dokumentierten Befunden formuliert.
 
-| Nr.   | Befund                                                                           | Quelle        | E1                                                                                         |
-| ----- | -------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |
-| R2-1  | Testdaten vor dem Test nicht zurückgesetzt                                       | T1, E1        | Top 1 (umgesetzt in `usability-v2.1`, [#32](https://github.com/abi262/fcwb-app/issues/32)) |
-| R2-2  | Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt            | T1, E1        | #4, #8, #21                                                                                |
-| R2-3  | «Fussball/Match» und «Privates Turnier» unklar                                   | T1, E1        | #16                                                                                        |
-| R2-4  | Nach einer anderen Aktivität fragt die App «Wie war die Übung?»                  | T1, E1        | #21                                                                                        |
-| R2-5  | Ersetzte Einheit zeigt weiter die geplante Übung statt der Aktivität             | T1 (Idee), E1 | #20                                                                                        |
-| R2-6  | Keine Rückmeldung nach dem Speichern des Profils                                 | T1, E1        | #26                                                                                        |
-| R2-7  | Einrichten für ein bestehendes Profil nicht auffindbar                           | T1, E1        | #1                                                                                         |
-| R2-8  | Trainer: Einheiten unter «Diese Woche» nicht anklickbar, Ersetzen nur weit unten | T1, E1        | #30                                                                                        |
-| R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        |
-| R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         |
-| R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        |
+**App oder Testaufbau:** R2-1 und R2-16 betreffen nur den Test. R2-13 liegt eher am Testprofil, R2-14 an Aufgabenblatt und App. Ihr Schweregrad sagt
+darum wenig über die Qualität der App. Die Bewertungen von E1 (Abschnitt 11) sind unverändert und nicht mit diesen Werten verrechnet.
+
+**Befunde aus T1** (mit der Nummer im Experten-Review E1, Abschnitt 11):
+
+| Nr.   | Befund                                                                           | Quelle        | E1                                                                                         | Schwere (0–4) | Betrifft   | Kurze Begründung                                                                        |
+| ----- | -------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ | ------------- | ---------- | --------------------------------------------------------------------------------------- |
+| R2-1  | Testdaten vor dem Test nicht zurückgesetzt                                       | T1, E1        | Top 1 (umgesetzt in `usability-v2.1`, [#32](https://github.com/abi262/fcwb-app/issues/32)) | **3**         | Testaufbau | verfälschte S1, S2 und S11 von Anfang an, T1 konnte es nicht selbst beheben             |
+| R2-2  | Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt            | T1, E1        | #4, #8, #21                                                                                | **3**         | App        | tritt bei jedem Statuswechsel auf, wichtige Rückmeldung bleibt unbemerkt                |
+| R2-3  | «Fussball/Match» und «Privates Turnier» unklar                                   | T1, E1        | #16                                                                                        | **2**         | App        | kostet einen Moment Überlegen, der Eintrag gelingt trotzdem                             |
+| R2-4  | Nach einer anderen Aktivität fragt die App «Wie war die Übung?»                  | T1, E1        | #21                                                                                        | **2**         | App        | falsche Frage nach jeder anderen Aktivität, verwirrt, hält aber nicht auf               |
+| R2-5  | Ersetzte Einheit zeigt weiter die geplante Übung statt der Aktivität             | T1 (Idee), E1 | #20                                                                                        | **3**         | App        | bleibt nach jedem Ersetzen falsch sichtbar und lässt sich vom Spieler nicht korrigieren |
+| R2-6  | Keine Rückmeldung nach dem Speichern des Profils                                 | T1, E1        | #26                                                                                        | **2**         | App        | unklar, ob gespeichert wurde. Durch erneutes Öffnen prüfbar                             |
+| R2-7  | Einrichten für ein bestehendes Profil nicht auffindbar                           | T1, E1        | #1                                                                                         | **3**         | App        | ohne Hinweis kein Weg zum Ziel, eine wichtige Funktion bleibt unentdeckt                |
+| R2-8  | Trainer: Einheiten unter «Diese Woche» nicht anklickbar, Ersetzen nur weit unten | T1, E1        | #30                                                                                        | **2**         | App        | Umweg über die Liste weiter unten möglich, aber jedes Mal nötig                         |
+| R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        | **3**         | App        | kann dazu führen, dass der Trainer für den falschen Spieler plant                       |
+| R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         | **2**         | App        | Begriff wird falsch oder gar nicht verstanden, die Aufgabe bleibt lösbar                |
+| R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        | **0**         | Idee       | kein Usability-Problem. Auslassen ohne Begründung ist so gewollt (Workflow B)           |
 
 **T2** (Details: [Nachweis T2](usability/auswertung-T2.md))
 
@@ -601,15 +609,15 @@ festgelegt.
 - **SUS T2:** Antworten 4, 1, 4, 1, 3, 2, 4, 1, 4, 1 → Rohsumme 33 von 40, **SUS 82.5**. Mittelwert T1 und T2: **80.0 (n = 2)**,
   mit `npm run auswertung` nachgerechnet.
 - **Kano T2:** nur die neun funktionalen Antworten (1, 1, 3, 2, 1, 1, 1, 2, 1), alle Gegenfragen fehlen. Keine Kategorie bestimmt.
-- **Befunde aus T2** (Selbstauskunft, Schweregrad 🔲 wie bei T1):
+- **Befunde aus T2** (Selbstauskunft, Schweregrade nachträglich wie bei T1):
 
-| Nr.   | Befund                                                                                   | Quelle | Bezug                    |
-| ----- | ---------------------------------------------------------------------------------------- | ------ | ------------------------ |
-| R2-12 | Ort zum Eintragen des Turniers nicht gefunden (S8), von T2 als wichtig markiert          | T2     | E1 #11; T1 fand den Link |
-| R2-13 | Positionsfrage wirkte nach Wahl des Testprofils «Stürmer Test» doppelt (S11)             | T2     | evtl. Testaufbau         |
-| R2-14 | Welcher Spieler zu wählen ist und wie viele Übungen zu bearbeiten sind, teilweise unklar | T2     | Aufgabenblatt und App    |
-| R2-15 | Unklar, ob mehrere Aktionen rückgängig gemacht werden können (S3)                        | T2     | –                        |
-| R2-16 | Zeitangabe für Test und Fragebögen im Aufgabenblatt unklar zugeordnet                    | T2     | Testunterlagen           |
+| Nr.   | Befund                                                                                   | Quelle | Bezug                    | Schwere (0–4) | Betrifft           | Kurze Begründung                                                           |
+| ----- | ---------------------------------------------------------------------------------------- | ------ | ------------------------ | ------------- | ------------------ | -------------------------------------------------------------------------- |
+| R2-12 | Ort zum Eintragen des Turniers nicht gefunden (S8), von T2 als wichtig markiert          | T2     | E1 #11; T1 fand den Link | **3**         | App                | T2 fand den Weg nicht, eine Kernaufgabe blieb ungelöst                     |
+| R2-13 | Positionsfrage wirkte nach Wahl des Testprofils «Stürmer Test» doppelt (S11)             | T2     | evtl. Testaufbau         | **1**         | eher Testaufbau    | nur beim Testprofil beobachtet, beantwortbar, keine Folgen                 |
+| R2-14 | Welcher Spieler zu wählen ist und wie viele Übungen zu bearbeiten sind, teilweise unklar | T2     | Aufgabenblatt und App    | **2**         | Testaufbau und App | Unsicherheit am Anfang, betrifft Aufgabenblatt und Spielerwahl             |
+| R2-15 | Unklar, ob mehrere Aktionen rückgängig gemacht werden können (S3)                        | T2     | –                        | **2**         | App                | Unsicherheit beim Korrigieren, die einzelne Aktion lässt sich zurücknehmen |
+| R2-16 | Zeitangabe für Test und Fragebögen im Aufgabenblatt unklar zugeordnet                    | T2     | Testunterlagen           | **1**         | Testaufbau         | nur in den Unterlagen, ohne Einfluss auf die Bedienung                     |
 
 ## 11. Experten-Review E1 (17.12.2026)
 

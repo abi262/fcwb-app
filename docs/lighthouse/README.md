@@ -129,3 +129,21 @@ Gleiches Vorgehen wie Messung 4, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_te
 
 **Einordnung:** Paket 28 ändert Reihenfolge und Texte, nicht die Bilder. Die Unterschiede zu Messung 4 gehen in beide Richtungen (Trainer-Übersicht 97 → 64, Rangliste 68 → 75) und
 stammen wieder fast ganz aus TBT. Mit je einem Lauf lässt sich daraus weder eine Verbesserung noch eine Verschlechterung ableiten.
+
+## Messung 6 – Paket 29, lokaler Build (29.12.2026)
+
+Gleiches Vorgehen wie Messung 5, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_test`. «Heute» dreimal gemessen (71, 95, 96), die anderen Seiten einmal.
+
+| Seite                   | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ----------------------- | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/`, erster Lauf  | 71          | 100           | 100            | 100 | 1.1 s | 2260 ms |
+| Einheit                 | 100         | 100           | 100            | 100 | 1.1 s | 50 ms   |
+| Training                | 97          | 100           | 100            | 100 | 2.6 s | 30 ms   |
+| Rangliste               | 100         | 100           | 100            | 100 | 1.1 s | 0 ms    |
+| Kabine                  | 69          | 100           | 100            | 100 | 3.9 s | 780 ms  |
+| Trainer-Übersicht       | 96          | 100           | 100            | 100 | 2.7 s | 0 ms    |
+| Formular `/trainer/neu` | 100         | 100           | 100            | 100 | 0.9 s | 0 ms    |
+| Einstieg `/wer-bist-du` | 96          | 100           | 96             | 100 | 2.7 s | 20 ms   |
+
+**Einordnung:** Die Werte sind höher als bei Messung 5. Das ist **kein Beweis für eine schnellere App**: Der Unterschied steckt fast ganz in TBT, das auf diesem PC stark schwankt, wie die drei
+Läufe von «Heute» zeigen. Stabil ist der Befund zur Kabine: Die grosse Figur braucht 3.9 s bis zur vollen Anzeige, empfohlen sind höchstens 2.5 s.

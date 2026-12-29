@@ -166,13 +166,20 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **Umsetzung und Nachweis:** [Designentscheide 22](designentscheide-22.md), [Prüfbericht](testbericht-ardor-xi-22.md).
 - **[UX]** Die Wirkung ist noch nicht mit Menschen geprüft.
 
-## 3e. Paket 28: einfachere Oberfläche (29.12.2026, lokal, nicht gepusht)
+## 3e. Paket 28: einfachere Oberfläche (29.12.2026, auf PR #59, CI bestanden)
 
 - **Auslöser:** [UX] N3 weiss nicht ganz, was angezeigt wird und «was für was ist». [PL] Beim eigenen Benutzen fiel mir dasselbe auf.
 - **[PL] Persönliche Produktentscheidung des Projektverantwortlichen:** vereinfachen, wichtigste Aktionen hervorheben, Orientierung verbessern, visuelle
   Identität behalten ([Wortlaut](designentscheide-28.md#mein-entscheid)).
 - **[KI]** Claude Code hat die einzelnen Änderungen vorgeschlagen und umgesetzt.
 - **[TEST]** [Prüfbericht 28](testbericht-ardor-xi-28.md). **[UX]** Die neue Fassung ist noch nicht mit Menschen geprüft.
+
+## 3f. Paket 29: Final Design (29.12.2026, lokal, nicht gepusht)
+
+- **Auslöser:** [UX] N3, F1 und F5 zur Orientierung. [PL] Durchsicht aller Bildschirme von Paket 28 mit ChatGPT.
+- **[PL] Entscheid:** eine Hauptaktion pro Bildschirm, ein sichtbarer Spielertyp, Trainerbereich nach Aufgaben geordnet ([Designentscheide 29](designentscheide-29.md)).
+- **[KI]** Claude Code hat umgesetzt und geprüft. **[TEST]** [Prüfbericht 29](testbericht-ardor-xi-29.md).
+- **[UX]** Noch nicht mit Menschen geprüft. Vorbereitet: [Kurztest mit fünf Aufgaben](usability/kurztest-29.md).
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 

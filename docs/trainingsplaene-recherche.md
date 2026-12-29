@@ -7,10 +7,10 @@
 
 ## 1. Ausgangslage
 
-- Heute plant Trainer Aaron jede Einheit einzeln. Für mehrere Spieler mit unterschiedlicher Position, Ausrüstung
+- Heute plant Trainer Reto jede Einheit einzeln. Für mehrere Spieler mit unterschiedlicher Position, Ausrüstung
   und Fitness ist das viel Aufwand, und die Übungen passen nicht immer (z. B. Gym-Übung für jemanden ohne Abo).
-- Ziel: Aaron wählt pro Spieler einen fertigen Plan. Die App plant die Wochen automatisch und filtert die Übungen
-  nach Profil. Aaron kann einzelne Übungen austauschen.
+- Ziel: Reto wählt pro Spieler einen fertigen Plan. Die App plant die Wochen automatisch und filtert die Übungen
+  nach Profil. Reto kann einzelne Übungen austauschen.
 
 ## 2. Erkenntnisse
 

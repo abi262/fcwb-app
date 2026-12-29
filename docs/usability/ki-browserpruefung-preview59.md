@@ -10,7 +10,7 @@
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Quelle      | `FCWB_Nachtest_59.pdf`, 10 Seiten, 28.12.2026. Liegt ausserhalb des Repositorys                                                                |
 | Umgebung    | In-App-Browser unter Windows, Vorschau #59, Commit laut Dokument unbekannt. Kein echtes Handy, keine Android-Tastatur, keine Touch-Bedienung   |
-| Werkzeug    | KI, im Dokument nicht genannt 🔲 _[Werkzeug und Modell ergänzen]_                                                                              |
+| Werkzeug    | Claude Code (von mir bestätigt, 29.12.2026). Modellversion nicht festgehalten                                                                  |
 | Ablauf      | **Ein** gemeinsamer Durchlauf als Spieler und einer im Trainerbereich, danach aus vier Spielerrollen und einer Trainerrolle kommentiert        |
 | Aufgaben    | A1 bis A6 und drei Traineraufgaben aus einer **älteren** Fassung des Testblatts. Die Aufgabe zur Trainer-Übersicht (heute B1) fehlt            |
 | Auswertung  | Claude Code (Claude Opus 5.6), 28. und 29.12.2026: alle Seiten gelesen, mit dem Code verglichen, strittige Stellen lokal nachgemessen          |

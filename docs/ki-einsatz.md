@@ -11,7 +11,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 | Figma                                                                    | Übung 10                   | Mockup, **ohne** KI-Funktionen                                                                             |
 | Codex (OpenAI), Modell nicht im Bericht angegeben                        | Paket 08.5, 20.12.2026     | Technische Review von `ab0d22b` (Belege)                                                                   |
 | Claude Code (Desktop-App), Modell Claude Opus 5.5                        | ab 04.12.2026              | Umsetzung, Tests, Doku-Entwürfe                                                                            |
-| Claude Code (Desktop-App), Modell Claude Opus 5.6                        | ab 22.12.2026              | Pakete 22 bis 26, Redesign                                                                                 |
+| Claude Code (Desktop-App), Modell Claude Opus 5.6                        | ab 22.12.2026              | Pakete 22 bis 29, Redesign                                                                                 |
 | Codex (OpenAI), Modell nicht ausgewiesen                                 | Pakete 16–18, 27.12.2026   | Review, visuelle Überarbeitung, Vorprüfung für die Abgabe                                                  |
 | ChatGPT (OpenAI), Modell nicht ausgewiesen                               | Dezember 2026              | Bilder der fiktiven Figuren und Startbild; am 27.12.2026 sprachliche Hilfe bei Reflexion und Eigenleistung |
 
@@ -212,7 +212,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Gute Situation:** Die erste Messung der Wochenübersicht ergab nur 82 Punkte. Statt die Zahl zu übernehmen oder am Code zu drehen, wiederholte der Agent die Messung und las den Bericht: Ursache ist der von Netlify eingeblendete Badge, nicht die App. Alle vier Werte stehen in der Doku.
 - **Schlechte Situation:** Ein Lighthouse-Lauf brach ohne Werte ab, und der leere Bericht wurde zuerst gespeichert. Beim Auslesen bemerkt, gelöscht und neu gemessen. Ausserdem zeigte erst der Live-Test, dass die Live-Datenbank seit #18 nie neu geseedet worden war; ohne den Seed hätten die Testpersonen nur «Abilasan» ohne Profil gesehen.
 - **Was ich entschieden habe:** Seeden der Live-Datenbank erlaubt und den Handy-Hotspot eingeschaltet; den Seed hat der Agent ausgeführt.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen – z. B. Live-App nach dem Seed auf meinem Handy geöffnet, Lighthouse-Bericht angeschaut]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 09.12.2026 – Selbstständige Sitzung: Doku, Auswertungsskript, Befunde G1/G3, Abgabe (Issues #22, #24)
 
@@ -242,7 +242,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Zweimal schrieb ein PowerShell-Befehl mit relativem Pfad in den falschen Worktree, weil .NET ein anderes Arbeitsverzeichnis hatte als die Shell. Beide Male bemerkt und mit `git restore` rückgängig gemacht; danach nur noch absolute Pfade.
   - Ein Commit auf Branch C enthielt den neuen Test an der falschen Stelle (Teil-Commit per Patch), weil eine Zeilennummer verschoben war. Beim Kontrollieren bemerkt und noch vor dem Push mit `--amend` korrigiert (nur lokal).
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Antworten auf docs/offene-fragen.md]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 16.12.2026 – Usability-Test Runde 1 (Peer-Test) auswerten (README 3.5, Issue #22)
 
@@ -257,7 +257,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Gute Situation:** Das Skript meldete 100 % Erfolg, obwohl eine Person zweimal Hilfe brauchte. Der Agent bemerkte, dass «ja» im Testplan «ohne Hilfe» bedeutet, und weist deshalb beide Werte aus (14 von 14 gelöst, 12 von 14 ohne Hilfe).
 - **Schlechte Situation:** 🔲 _[von mir auszufüllen, falls mir beim Prüfen etwas auffällt]_
 - **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2). 🔲 _[weitere Entscheide von mir zu ergänzen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Tabellen mit den Protokollen verglichen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 16.12.2026 – Korrekturen nach Runde 1 und Vorbereitung Runde 2 (README 3.5 und 4.1.4)
 
@@ -270,7 +270,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Gute Situation:** Beim Anschauen der neuen Screenshots fiel dem Agenten auf, dass die Profilseite breiter war als das Handy. Der Fehler war schon in `usability-v1`, und kein Test hatte ihn bemerkt. Er ist behoben und hat jetzt einen eigenen Test.
 - **Schlechte Situation:** Die erste Korrektur dieses Fehlers reichte nicht, «Mittelfeld/Zentrum» ragte noch aus dem Feld. Das sah der Agent erst auf dem nächsten Screenshot. Auch das PDF passte nach einer Änderung zuerst nicht mehr auf die A4-Seiten.
 - **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben. 🔲 _[weitere Entscheide von mir zu ergänzen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen, z. B. Deploy Preview auf dem Handy, PDF ausgedruckt, QR-Code gescannt]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 18.12.2026 – Runde 2: Reset der Testdaten, T1 und Experten-Review E1 (README 3.4.1 und 3.5)
 
@@ -294,7 +294,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   während Runde 2 läuft. Die Sicherheitsprüfung von Claude Code hat den Befehl blockiert; der Agent hat ihn danach ohne den Seed
   wiederholt.
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – Kabine und Trikot-Show aus Entwurf 04/06 (README 4.1.5, Issue #40)
 
@@ -314,7 +314,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Gute Situation:** Im Browser-Test fiel auf, dass «Neu freigeschaltet» auch nach einer bewusst tieferen Trikotwahl erschien. Der
   Agent speichert seither den Rang beim Anlegen und zeigt den Hinweis nur nach einem echten Aufstieg.
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – OFV-Spielplan und Übungsbibliothek (README 4.1.6 und 4.1.7, Issues #41 und #42)
 
@@ -325,7 +325,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   Statt die Videodateien beim Bauen zu suchen, prüft die Seite auf dem Server, ob die Datei erreichbar ist; so funktioniert es auch
   auf Netlify.
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – Anpfiff-Vorschau nach Paket 06/07 (README 4.1.8–4.1.13, Arbeitspakete P1–P7)
 
@@ -353,13 +353,13 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   Eingaben vor dem Laden der Seite gingen verloren, und Absendungen wurden abgebrochen. Der Agent hat die Tests angepasst
   (warten, bis die Seite bereit ist), nicht die App.
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
-### 20.12.2026 – Aaron-Update: Saisonstart, Punkteregel, Clips und Navigation unten (README 4.1.6–4.1.12)
+### 20.12.2026 – Trainer-Update: Saisonstart, Punkteregel, Clips und Navigation unten (README 4.1.6–4.1.12)
 
 - **Tool / Modell:** Claude Code (Desktop-App), Modell Claude Opus 5.5; Grundlage sind meine Dateien im Ordner
-  `07-App-Entwurf/Aaron-Update` (Entscheide aus dem Trainergespräch, Auftrag, Folgetest-Blatt).
-- **Mein Auftrag:** Aarons neuere Entscheide in der Anpfiff-Vorschau umsetzen: Saisonstart 18.01.2027, «Ausgelassen» ohne
+  `07-App-Entwurf/Trainer-Update` (Entscheide aus dem Trainergespräch, Auftrag, Folgetest-Blatt).
+- **Mein Auftrag:** Retos neuere Entscheide in der Anpfiff-Vorschau umsetzen: Saisonstart 18.01.2027, «Ausgelassen» ohne
   Statuspunkte und ohne Abzug, Traineransicht, drei Clips, Handyansicht bei 360 px; Navigation am Handy unten; Selbsttest nur
   als Vorschlag; README, KI-Log und Aufgabenblatt nachführen. Zuerst Plan zeigen, nur Testdatenbank, kein Push.
 - **Was die KI gemacht hat:**
@@ -374,7 +374,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - geprüft, dass die Netlify-Vorschau für Besucher ohne Login keinen Netlify-Hinweis enthält;
   - Wappen-Zustimmung und Clip-Freigabe so dokumentiert, wie ich sie berichtet habe; offene Entscheide getrennt aufgeführt.
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 20.12.2026 – Paket 08: Anpfiff-Fertigstellung (README 4.1.13)
 
@@ -397,7 +397,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Testläufe der KI** (keine Usability-Ergebnisse): Unit 191/191, Lint und Prettier sauber, svelte-check 0 Fehler,
   Build ok, E2E 150 bestanden, 8 übersprungen (Screenshot-Skripte), 0 fehlgeschlagen (iPhone, Desktop, Pilot; 7,1 Min.).
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 - **Nachtrag Zahlen (20.12.2026, Paket 08.5):** Die 150 bestandenen E2E-Tests gehören zu `329c34e`. Nach dem Fix
   «vergangener Tag, heute vorausgewählt» (`ab0d22b`, ein neuer Test in zwei Browsern) waren es 152 / 8 / 0. Beide
   Zahlen stimmen für ihren Stand ([testbericht-paket-08-5.md, Abschnitt 6](testbericht-paket-08-5.md#6-150-oder-152-bestandene-e2e-tests)).
@@ -424,7 +424,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   > für mich nicht zum blauen Auftritt. Für die weitere Gestaltung bevorzuge ich die blaue Flamme mit dem Diamanten. Ich
   > habe Codex beauftragt, die Vorschau technisch zu prüfen und eine Übergabe für Claude Code vorzubereiten.»
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 20.12.2026 – Paket 08.5 (b): Umsetzung durch Claude Code (README 4.1.14)
 
@@ -446,7 +446,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
     Hintergrund-Protokolle.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht, Abschnitt 3](testbericht-paket-08-5.md#3-testläufe).
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 21.12.2026 – ARDOR XI: Heute, Training, Team (Pakete 10–12, README 4.1.15)
 
@@ -466,7 +466,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   Missionen und Positionsrollen.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht ARDOR XI](testbericht-ardor-xi.md).
 - **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 21.12.2026 – ARDOR XI: Profil, Erwachen, Kabine (Pakete 13–15, README 4.1.16)
 
@@ -490,7 +490,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Vorschläge der KI, noch nicht bestätigt:** Gewichte für Torwart, Verteidigung und Sturm; Zuordnung
   Übungskategorie → Attribut; Phönix-Regel; Rangtitel-Texte; Spitzname-Regeln.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht 13–15](testbericht-ardor-xi-13-15.md).
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 21.12.2026 – Codex-Review und Paket 16 Trainerbereich (README 4.1.17)
 
@@ -533,7 +533,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Dashboard oben auf `/trainer` statt `/trainer/kader`.
 - **Codex-Note 86/100:** subjektive technische KI-Einschätzung des Stands vorher, keine menschliche Bewertung.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht Paket 16](testbericht-ardor-xi-16.md).
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Codex · lokaler Abschluss Paket 16 (21.12.2026)
 
@@ -569,7 +569,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Dokumentation: [Nachweismatrix](nachweismatrix.md), README-Kopf mit getrennten Versionen, Kap. 3.5 ohne
     «Runde 2 läuft», Kap. 4.1.19, Kap. 6.1 (Codex und ChatGPT ergänzt), [Issue-Entwürfe](issues/paket-18.md).
 - **[TEST]** [Prüfbericht Paket 18](testbericht-ardor-xi-18.md). Keine Usability-Ergebnisse.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Paket 19 · Endkontrolle mit Claude Code · 21.12.2026
 
@@ -597,7 +597,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   aus den Daten; ohne Trainertest kein Anlass); private Porträtvorschau in der App (freie Spielerwahl).
 - **[TEST] Prüfung mit Beleg:** [Testbericht Paket 19](testbericht-ardor-xi-19.md). Keine Usability-Ergebnisse.
 - **Konsequenz:** Beide Gestaltungsänderungen gehören in den nächsten Test mit Spielern und Trainer.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Paket 21 · Feinschliff vor der Nutzerevaluation mit Claude Code · 22.12.2026
 
@@ -616,7 +616,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 21](testbericht-ardor-xi-21.md). Keine Usability-Ergebnisse.
 - **Konsequenz:** Die Testpersonen starten mit einer eigenen Demo; offene Fragen stehen in den
   [Designentscheiden 21](designentscheide-21.md).
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Startbild für ARDOR XI mit ChatGPT · 22.12.2026
 
@@ -665,7 +665,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   lokale Datenbank und wurde abgebrochen; Live-Daten waren nicht betroffen. Danach neu gebaut und ganz wiederholt. Zudem ging bei der neuen Auswahl «12 Fragen» ein schneller Tipp vor dem Laden verloren; ein Browser-Test fand den Fehler, er ist behoben und abgesichert.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht Paket 22](testbericht-ardor-xi-22.md). Keine Usability-Ergebnisse.
 - **Konsequenz:** Kurze Nachprüfung mit 2–3 Personen; der Trainer prüft die Haltung in den Zeichnungen.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Trikots, Coach und Spielwelt mit ChatGPT · 22.12.2026
 
@@ -679,7 +679,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Verworfen:** dunkles SS, fünf Zwischenstände von SSS.
 - **Grenze:** KI-Bilder können Details verändern, etwa das Wappen. Darum liegt das Original lokal darüber, öffentlich das
   eigene Emblem.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### Paket 23 · Trainerbereich, Spielwelt und Übungen mit Claude Code · 22.12.2026
 
@@ -701,14 +701,14 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   - Das neue Logo sprengte bei 200 % Schrift die Breite. Ein Test fand es, es ist behoben.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 23](testbericht-ardor-xi-23.md). Keine Usability-Ergebnisse.
 - **Konsequenz:** Nachtest mit Spielern und Trainer; der Trainer prüft die Übungstexte.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ## Sicherheitsprüfung Paket 23 (22.12.2026, lokal)
 
 - **[KI] Aufgabe:** Auf Wunsch der Projektleitung verschiedene Testarten und eine defensive Sicherheitsprüfung der eigenen App auf localhost mit Beispieldaten.
 - **[TEST] Befund:** Vier Schwachstellen gefunden (kodierte Adresse umging den Trainer-Schutz; fehlende Schutz-Header; keine Login-Bremse; Open-Redirect über Steuerzeichen) und am selben Tag lokal behoben. Danach 57 Prüfungen ohne Befund. Beleg: [Prüfbericht 23](testbericht-ardor-xi-23.md), Abschnitt 3.
 - **Datenempfänger und Freigabe:** keine; nur localhost, nichts gepusht. Der kodierte Zugang betrifft dem Code nach auch die Online-Version; ein Fix dort wartet auf die Push-Freigabe.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ## Redesign «Laser-Cyan», Phasen 1 und 2 (24./25.12.2026, lokal)
 
@@ -728,7 +728,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   ausgegeben) und meldete es danach. Seither setzt sie die Testwerte direkt.
 - **[TEST] Prüfung mit Beleg:** Messung der Meldungen und axe-Prüfung im [Entwurf](entwurf/README.md). Getestet gegen eine
   Kopie der lokalen `fcwbDB_test`, Seed nicht ausgeführt. Keine Usability-Ergebnisse.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ## Redesign «Laser-Cyan», Phase 3 (25.12.2026, lokal)
 
@@ -745,7 +745,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   wiederholt: 52 bestanden, 2 Fehler. Dieselben zwei Tests je achtmal: neuer Stand 0 Fehler, alter Stand `eba3f36` 4 Fehler.
   Ursache sind Wettläufe in den Tests; der Feedback-Test wartet jetzt auf den Seitenwechsel. Kontrast: axe auf 49 Seiten bei
   360 px ohne Befund. Nicht geprüft: echtes Handy, Screenreader.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ## Redesign «Laser-Cyan», Phase 4: Review und Fixes (25.12.2026, lokal)
 
@@ -764,7 +764,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[TEST] Zwei Trainer-Tests in WebKit:** Eine Eingabe vor dem Aktivieren der Seite (Hydration) geht verloren, der Serverwert kommt
   zurück. Auf dem alten Stand `eba3f36` so nachgestellt: 12 von 12 rot mit denselben Meldungen wie im vollen Lauf. Die
   unveränderten Tests fielen dort nicht von selbst aus (je 0 von 17). Nicht behoben. **Nachtrag 26.12.2026:** in Paket 24 behoben.
-- **Was ich selbst geprüft habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ## Paket 24: Vollständige Figur und Qualitätskontrolle (26.12.2026, lokal)
 
@@ -845,7 +845,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[PL] Eigener Auftrag:** Das PDF der Browserprüfung auswerten, Beobachtung und Rolleneinschätzung trennen, Korrekturplan erstellen. Keine
   Codeänderung, kein Push. Simulierte SUS-Werte und Meinungen nicht in die Evaluation übernehmen.
 - **[KI] Browserprüfung:** Eine KI bediente die Vorschau im Browser und beschrieb den Weg aus fünf simulierten Rollen (vier Spieler, ein Trainer).
-  Werkzeug und Modell stehen nicht im Dokument 🔲 _[ergänzen]_.
+  Das Werkzeug war Claude Code (meine Angabe, 29.12.2026). Die Modellversion ist nicht festgehalten.
 - **[KI] Auswertung durch Claude Code (Claude Opus 5.6):** zehn Seiten gelesen, mit dem Code verglichen, strittige Stellen lokal mit isolierter
   Testdatenbank nachgemessen, Vorschläge bewertet: [Methode, Befunde und Korrekturplan](usability/ki-browserpruefung-preview59.md).
 - **Fehler der KI:** Der Willkommenstext aus Paket 26 schob die wichtigsten Knöpfe beim ersten Öffnen aus dem Bild. Der bestehende Test prüfte nur
@@ -880,7 +880,19 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Ein neuer Test von Claude Code mass zwei bewegte Knöpfe nacheinander und schlug einmal zu Unrecht an. Er ist korrigiert.
 - **Grenze:** Dass die neue Fassung verständlicher ist, ist eine Annahme. Sie ist automatisiert geprüft, nicht mit Menschen.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
-- **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau ansehen, persönliche Texte gegenlesen]_
+- **Was ich selbst geprüft habe:** Bildschirme mit ChatGPT einzeln durchgesehen, Reflexion bestätigt (29.12.2026).
+
+## Paket 29: Final Design (29.12.2026, lokal)
+
+- **[PL] Auftrag und Entscheid:** Bildschirme von Paket 28 mit ChatGPT durchgesehen, alle Gestaltungsentscheide persönlich freigegeben
+  ([Übersicht](designentscheide-29.md#mein-entscheid)). Dazu bestätigt: Reflexion 6.3, Schweregrade R2-1 bis R2-16, Werkzeug der KI-Browserprüfung, Pseudonyme.
+- **[KI] Claude Code mit Claude Opus 5.6:** Umsetzung, Tests, Vergleichsbilder, Dokumentation. Mannschaftsbild aus vorhandenen Figuren zusammengesetzt, kein neues KI-Bild.
+- **Korrigiert:** Die neue Startseite war bei 320 und 360 px unten abgeschnitten, und «Andere Aktivität erfassen» lag beim ersten Öffnen teilweise unter der
+  Navigation. Bestehende Tests haben beides gemeldet. Einige Beschreibungen des Zustands vorher waren ungenau und sind anhand der Bilder berichtigt.
+- **Regelverstoss der KI:** Ein eigenes Bildskript schrieb zuerst Beispieldaten in eine leere, neue lokale Testdatenbank, obwohl der Auftrag das ausschloss. Betroffen
+  war nur `fcwbDB_test` in einem Wegwerf-Container. Der Teil ist entfernt.
+- **Testerwartungen:** An neue Texte und Wege angepasst, weil ich die Texte so entschieden habe. Der Prüfzweck blieb gleich, die Fälle stehen im [Prüfbericht 29](testbericht-ardor-xi-29.md).
+- **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau von Paket 29 ansehen]_
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

@@ -4,45 +4,31 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (29.12.2026, Paket 28)
+## Aktueller Stand (29.12.2026, Paket 29)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-nach-dem-nachtest-29122026). Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 26 und 27 sind auf PR #59 gepusht, die CI-Korrektur, die KI-Prüfung, der Nachtest und Paket 28 samt K1 bis K4 liegen noch lokal. Massgebend ist die CI des neusten Commits.
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-29-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
+**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59) (`45a05ce`, CI bestanden), Paket 29 noch lokal.
 
-**Erledigt:** Paket 24 und 25 abgenommen und auf Computer und iPhone durchgeklickt · Push von Paket 26 · Issues #57, #58, #60 und #61 · Fragen 75
-bis 77 entschieden · Eigenleistung und Reflexion eingetragen · sechs Figma-Screens im README · Wappen auch für die öffentliche App erlaubt (meine
-Angabe) · Nachtest mit drei Spielern und Trainer · alle vier einverstanden · E1 anonymisiert aufgenommen · Rangliste bleibt freiwillig · Bildwerkzeug bestätigt ·
-persönliche Angaben zu Idee, Eigenleistung und Reflexion eingearbeitet.
+**Neu erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
+Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-- [ ] Lokale Vorschau von Paket 28 ansehen, Reflexion 6.3 gegenlesen und bestätigen
-- [x] [Nachtest](usability/nachtest.md#ergebnisse-29122026) mit drei Spielern und einem Trainer durchgeführt und ausgewertet (29.12.2026)
-- [ ] Push freigeben und CI abwarten
-- [ ] Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)
-- [ ] Werkzeug der KI-Browserprüfung vom 28.12. nennen
-- [ ] Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md)), Namen der Personas klären ([Frage 78](offene-fragen.md))
-- [ ] Befragung aus Übung 9: Aussagen gegenhören, Original der Trainerantwort vom 15.11. suchen ([Liste](usability/befragung-uebung9.md#abgleich-durch-mich))
-- [ ] Weg für den Trainer-Code mit den Dozierenden klären
-- [ ] [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen
-- [ ] Video aufnehmen, an einem Tag von Montag bis Freitag
-- [ ] ZIP erstellen, prüfen und bis 10.01.2027 abgeben
+| Nr. | Aufgabe                                                                                                                     | Pflicht?                 | Betrifft                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
+| 1   | Lokale Vorschau von Paket 29 ansehen, danach Push freigeben und grüne CI abwarten                                           | **ja**                   | Qualität, Organisation    |
+| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der Vorschau durchführen                                         | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
+| 3   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                        | **ja**                   | Mindestanforderung        |
+| 4   | Trainer-Code den Dozierenden vertraulich geben                                                                              | **ja**                   | Kernfunktion              |
+| 5   | Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md))                                                      | **ja**                   | Rechtliches               |
+| 6   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                        | **ja**                   | Dokumentation und Video   |
+| 7   | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                            | **ja**                   | Abgabe                    |
+| 8   | Echte Vornamen auch in Figma und in der Live-Datenbank ersetzen                                                             | empfohlen                | Datenschutz               |
+| 9   | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                           | empfohlen                | Evaluation                |
+| 10  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen | nein                     | Dokumentation             |
+| 11  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8                                      | nein                     | Vorgehen, Evaluation      |
 
-**Fehlende Nachweise, abschliessend (29.12.2026):**
-
-| Nr. | Fehlt                                                                                        | Betrifft                         | Nachholbar?                   |
-| --- | -------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------- |
-| 1   | Video                                                                                        | Dokumentation und Video (5)      | ja, **Pflicht**               |
-| 2   | Live-App mit dem Abgabestand, Trainer-Code für Dozierende                                    | Mindestanforderung, Kernfunktion | ja, **Pflicht**               |
-| 3   | ZIP bis 10.01.2027                                                                           | Abgabe                           | ja, **Pflicht**               |
-| 4   | Push und grüne CI für den letzten Stand                                                      | Qualität, Organisation           | ja                            |
-| 5   | KI-Bildrechte, Persona-Namen (Fragen 70, 78)                                                 | Mindestanforderung Rechtliches   | ja                            |
-| 6   | Reflexion 6.3 bestätigen, zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md) | Dokumentation, KI                | ja                            |
-| 7   | Werkzeug der KI-Browserprüfung, getestete Version des Nachtests                              | KI-Transparenz, Evaluation       | ja                            |
-| 8   | Original der Trainerantwort vom 15.11., Aussagen gegenhören (Frage 80)                       | Vorgehen                         | vielleicht                    |
-| 9   | Datum, Gerät und Version zu T3 bis T8                                                        | Evaluation                       | vielleicht                    |
-| 10  | SUS von N2, Zeiten, Hinweise pro Aufgabe, Antwort zum Design                                 | Evaluation                       | nein, als Grenze dokumentiert |
-| 11  | Test der vereinfachten Fassung mit Menschen, Screenreader-Test                               | Bedienbarkeit                    | ja, freiwillig                |
+**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest.
 
 ## Veröffentlichung der Abgabeversion
 
@@ -52,20 +38,20 @@ persönliche Angaben zu Idee, Eigenleistung und Reflexion eingearbeitet.
 
 | Hindernis                                                                                   | Folge nach einem blossen Merge                                                          | Codestelle                                              |
 | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Die Live-App benutzt `fcwbDB`. Eigene Demos sind dort gesperrt                              | «Eigene Demo starten» fehlt, auch die Beispielprofile lassen sich nicht als Demo öffnen | `demoErlaubt()` in [demo.js](../src/lib/server/demo.js) |
+| Die Live-App benutzt `fcwbDB`. Eigene Demos sind dort gesperrt                              | «Meine Reise starten» fehlt, auch die Beispielprofile lassen sich nicht als Demo öffnen | `demoErlaubt()` in [demo.js](../src/lib/server/demo.js) |
 | In `fcwbDB` fehlt der Beispielkader. Das Seed-Skript lehnt diese Datenbank ab               | Nur wenige Spieler, leere Rangliste und Aufstellung                                     | [seed.js](../scripts/seed.js)                           |
 | Der Trainer-Code ist nur für Vorschauen eingerichtet (in Netlify nachgesehen am 27.12.2026) | Trainer-Bereich bleibt geschlossen, Workflow C ist nicht prüfbar                        | [rolle.js](../src/lib/server/rolle.js)                  |
 
 **Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
 Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 
-1. [ ] Paket 28 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+1. [ ] Paket 29 auf PR #59 bringen, CI abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
        `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
        Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
 3. [ ] Prüfen, dass das Netlify-Guthaben für den Build reicht. Die Abrechnungsperiode endet laut Netlify am 30.12.2026; der Plan muss bis nach der Bewertung laufen.
 4. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Er enthält #52 vollständig. Erst Schritt 2, dann mergen: `DB_NAME` wird beim Build fest eingesetzt.
-5. [ ] Live prüfen: Startseite mit «Eigene Demo starten» · `/training` und `/team/rangliste` mit vier Beispielspielern · Workflow A und B ·
+5. [ ] Live prüfen: Startseite mit «Meine Reise starten» · `/training` und `/team/rangliste` mit vier Beispielspielern · Workflow A und B ·
        `/trainer` ohne Code gesperrt, mit Code offen · Workflow C.
 6. [ ] Alte PRs #37, #44 und #45 schliessen. **Danach keinen PR mehr bauen**, sonst setzt der Vorschau-Build die Daten der Live-App zurück.
 7. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
@@ -311,22 +297,22 @@ sind und keine `.env`.
 zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
 Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
 
-## Video-Drehbuch (Stand 27.12.2026)
+## Video-Drehbuch (Stand 29.12.2026)
 
 Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
-Am 27.12.2026 in der lokalen App durchgespielt (automatisiert, Aufstellung und Spielbericht ohne Speichern, Commit `ccde4ec`, Wochentag Mittwoch).
+Beschriftungen an Paket 29 angepasst. Vor der Aufnahme einmal selbst durchspielen: Automatisiert durchgespielt wurde nur die Fassung vom 27.12.2026.
 
 **Vorbereitung:** Aufnahme von Montag bis Freitag, am Sonntag steht der Spieltag zuoberst. Beispieldaten frisch. Schon vorher als Trainer anmelden,
 den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.
 
 | Zeit      | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 0:00–0:25 | Startseite, «Beispielprofil wählen», «Flügel mit laufender Woche», Willkommen mit «Verstanden» schliessen                                                                    | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
-| 0:25–0:50 | «Heute»: nächste Einheit, Woche mit 1 von 3 erledigt, Teamziel                                                                                                               | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
-| 0:50–1:30 | **Workflow A:** «Einheit ansehen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                                               | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
+| 0:00–0:25 | Startseite, «App direkt ausprobieren», «Flügel mit laufender Woche», Willkommen mit «Verstanden» schliessen                                                                  | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
+| 0:25–0:50 | «Heute»: nächste Einheit mit «Training starten», nächste Belohnung, Woche mit 1 von 3 erledigt, Teamziel                                                                     | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
+| 0:50–1:30 | **Workflow A:** «Einheit ansehen, verkürzen oder auslassen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                     | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
 | 1:30–1:55 | **Workflow B:** letzte offene Einheit, zuerst den Knopf «Andere Aktivität» zeigen, dann «Heute auslassen» oder «Auslassen», neutrale Meldung                                 | «Auslassen ist in Ordnung. Es zählt nicht als erledigt, aber es gibt keinen Tadel.»                                   |
 | 1:55–2:25 | Dieselbe Einheit «Wieder als offen markieren», dann «Andere Aktivität» eintragen und speichern                                                                               | «Habe ich stattdessen mit Kollegen gespielt, trage ich das ein. Es ersetzt die geplante Einheit und zählt.»           |
-| 2:25–2:55 | Team, «Rangliste der Woche», «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                                                                     | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
+| 2:25–2:55 | Team, «Rangliste der Woche», Regel und «Teilnahme verwalten» zeigen, «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                             | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
 | 2:55–3:25 | Profil mit Ganzkörperfigur, Kabine mit Trikotstufen                                                                                                                          | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»                                            |
 | 3:25–3:45 | Training › Saisonreise, Team › Spielplan                                                                                                                                     | «Hier sehe ich den Weg bis zum Saisonstart.»                                                                          |
 | 3:45–4:45 | **Workflow C:** Trainer › Planung, «+ Neue Einheit erfassen», leer speichern (sechs Fehler), ausfüllen, «Einheit speichern», bearbeiten, löschen mit «Ja, endgültig löschen» | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld, gelöscht wird erst nach einer Bestätigung.»           |
@@ -338,6 +324,6 @@ den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste S
 - Nach dem Auslassen steht auf der Seite nur «Wieder als offen markieren». «Andere Aktivität» erscheint erst danach wieder.
 - **Nicht sagen**, eine andere Aktivität erhöhe die Rangliste nicht: Ersetzt sie eine geplante Einheit, zählt sie. Nicht gezählt werden nur Trainings,
   die man unter Training › «Heute eintragen» selbst erstellt.
-- «Beispielprofil wählen» startet eine eigene Demo. Was der Trainer erfasst, betrifft den gemeinsamen Beispielspieler und erscheint **nicht** in
+- Ein Profil unter «App direkt ausprobieren» startet eine eigene Demo. Was der Trainer erfasst, betrifft den gemeinsamen Beispielspieler und erscheint **nicht** in
   dieser Demo. Darum nicht sagen «der Spieler sieht das jetzt», und die neue Einheit nur im Trainer-Bereich zeigen.
 - Wird es zu lang, zuerst Saisonreise, Spielplan und Aufstellung kürzen. Alle drei Workflows bleiben.

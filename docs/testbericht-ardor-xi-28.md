@@ -52,3 +52,5 @@ ist das weder belegt besser noch schlechter, die Werte schwanken. Zahlen und Ein
 ## 6. Nicht geprüft
 
 Wirkung auf Testpersonen, echtes Handy mit diesem Stand, Screenreader, CI und Netlify-Vorschau (nicht gepusht), Live-App.
+
+**Nachtrag 29.12.2026:** Der Stand `45a05ce` liegt seither auf PR #59. CI und Netlify-Vorschau sind bestanden.

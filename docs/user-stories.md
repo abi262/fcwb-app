@@ -1,8 +1,8 @@
 # User Stories mit Akzeptanzkriterien und MoSCoW
 
 > Erstellt am 08.12.2026 als zusätzliche Methode aus dem Requirements Engineering (README Kap. 4.2.3).
-> **Nachträglich abgeleitet** aus README Kap. 1–2, den Proto-Personas aus Übung 8/9 (Subi = Spieler,
-> Aaron = Trainer, Ramon = Spielerrat), dem Referenz-Mockup (Übung 10) und den umgesetzten Erweiterungen.
+> **Nachträglich abgeleitet** aus README Kap. 1–2, den Proto-Personas aus Übung 8/9 (Timo = Spieler,
+> Reto = Trainer, Sandro = Spielerrat; frei gewählte Pseudonyme für Personas nach echten Vereinsmitgliedern), dem Referenz-Mockup (Übung 10) und den umgesetzten Erweiterungen.
 > Neue Anforderungen sind hier nicht dazuerfunden. Die Stories dienen als Prüfliste: Jede Story verweist auf den
 > E2E-Test, der ihre Akzeptanzkriterien automatisch prüft. Fehlt ein Test, steht dort **Lücke**.
 
