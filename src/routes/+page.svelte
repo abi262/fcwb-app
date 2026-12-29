@@ -68,13 +68,33 @@
 <!-- Design "Trikot" (README 4.1.3): focus and weekly progress in one card, then the units, so the
      next unit is visible on a phone right away; the level card comes after the units -->
 <main class="inhalt">
+	<!-- Paket 08: the next task on the first screen -->
+	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
+	{#snippet hauptaufgabe()}
+		{#if data.lage.art === 'training' && data.naechste}
+			<NaechsteAufgabe
+				einheit={data.naechste}
+				position={data.position}
+				kabine={data.kabine}
+				heute={data.heute}
+				woche={data.teamwocheNr}
+			/>
+			{#if data.zielHinweis}
+				<!-- Paket 13: a hint only, the plan stays the same (no extra unit) -->
+				<p class="ziel-hinweis">Passt zu deinem Ziel «{data.zielHinweis}».</p>
+			{/if}
+		{:else}
+			<TagesKarte lage={data.lage} trainer={data.team.trainer} />
+		{/if}
+	{/snippet}
+
 	{#if data.willkommen}
-		<!-- F-B1: what the app is for and where to start; compact, so the next task stays in view -->
-		<section class="karte willkommen" aria-labelledby="willkommen-titel">
-			<h2 id="willkommen-titel">Willkommen bei ARDOR XI</h2>
-			<p>
-				Die App begleitet dein Training in der Winterpause. Beginne mit der Karte hier darunter.
-			</p>
+		<!-- F-B1: what the app is for and where to start. K1 (AI browser check, 28.12.2026): only one short
+		     text above the task, so both actions stay in the first view; the rest follows below the card -->
+		<section class="willkommen" aria-labelledby="willkommen-titel">
+			<h2 id="willkommen-titel" class="sr-only">Willkommen bei ARDOR XI</h2>
+			<p>Dein Training für die Winterpause. Beginne mit der Karte hier darunter.</p>
+			{@render hauptaufgabe()}
 			<div class="willkommen-aktionen">
 				<form method="POST" action="?/willkommenAusblenden" {@attach sperreBeimSenden()}>
 					<button class="btn btn-sekundaer" type="submit">Verstanden</button>
@@ -82,24 +102,10 @@
 				<a href="/hilfe">Wo finde ich was?</a>
 			</div>
 		</section>
-	{/if}
-	<!-- Paket 08: the next task on the first screen -->
-	<!-- exactly one main task: the next unit, or the situation of the day (rest, team, game, pause) -->
-	{#if data.lage.art === 'training' && data.naechste}
-		<NaechsteAufgabe
-			einheit={data.naechste}
-			position={data.position}
-			kabine={data.kabine}
-			heute={data.heute}
-			woche={data.teamwocheNr}
-		/>
-		{#if data.zielHinweis}
-			<!-- Paket 13: a hint only, the plan stays the same (no extra unit) -->
-			<p class="ziel-hinweis">Passt zu deinem Ziel «{data.zielHinweis}».</p>
-		{/if}
 	{:else}
-		<TagesKarte lage={data.lage} trainer={data.team.trainer} />
+		{@render hauptaufgabe()}
 	{/if}
+
 	{#each data.anfragen as a (a._id)}
 		<a class="karte-hinweis" href="/team#einsatz-titel">
 			{data.team.trainer} fragt dich an: <strong>{a.titel}</strong> · {a.wann}
@@ -320,17 +326,19 @@
 		font-weight: 600;
 	}
 	.willkommen {
-		padding: var(--abstand-3) var(--abstand-4);
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
 	}
-	.willkommen h2,
-	.willkommen p {
+	.willkommen > p {
 		margin: 0;
+		font-size: var(--schrift-klein);
+		line-height: 1.35;
 	}
 	.willkommen-aktionen {
 		display: flex;
 		align-items: center;
 		gap: var(--abstand-4);
-		margin-top: var(--abstand-2);
 	}
 	.willkommen-aktionen a {
 		display: inline-flex;

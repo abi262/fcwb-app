@@ -42,7 +42,13 @@
 			</div>
 		</section>
 	{:else}
-		<EinheitFormular {werte} {fehler} action="?/speichern" submitText="Änderungen speichern" />
+		<EinheitFormular
+			{werte}
+			{fehler}
+			fuer={data.fuer}
+			action="?/speichern"
+			submitText="Änderungen speichern"
+		/>
 
 		<section class="loeschen-bereich" aria-labelledby="loeschen-bereich-titel">
 			<h2 id="loeschen-bereich-titel">Einheit entfernen</h2>

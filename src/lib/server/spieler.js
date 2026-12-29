@@ -101,3 +101,10 @@ export async function einheitenDerWoche(spieler, woche) {
 	const ersterId = await db.getErsterSpielerId();
 	return db.getEinheiten(spieler._id, woche, ersterId === spieler._id);
 }
+
+// Name of the player a single unit belongs to (without a unit: a new one; same rule as einheitenDerWoche)
+// returns: name or null (unknown or database error; the form then simply does not name anybody)
+export async function empfaengerName(einheit = null) {
+	const id = einheit?.spielerId ?? (await db.getErsterSpielerId());
+	return id ? ((await db.getSpieler(id))?.name ?? null) : null;
+}

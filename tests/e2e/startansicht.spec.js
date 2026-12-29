@@ -53,3 +53,34 @@ for (const [width, height] of GROESSEN) {
 		}
 	});
 }
+
+// K1 (AI browser check, 28.12.2026): the very first visit of a sample profile shows a short welcome. It
+// pushed both actions under the navigation, because the tests above use a player without the welcome.
+for (const [width, height] of [...GROESSEN, [390, 664], [360, 800]]) {
+	test(`first visit with welcome ${width}x${height}: both actions free`, async ({ page }) => {
+		await page.setViewportSize({ width, height });
+		await page.goto('/wer-bist-du');
+		await page.waitForLoadState('networkidle');
+		await page.getByText('Beispielprofil wählen').click();
+		await page
+			.getByRole('button', { name: /Flügel mit laufender Woche/ })
+			.first()
+			.click();
+		const hinweis = page.getByText('Beginne mit der Karte hier darunter.');
+		await expect(hinweis).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		const bar = await page.getByRole('navigation', { name: 'Hauptnavigation' }).boundingBox();
+		// second round with a wide font: system fonts differ (GitHub Actions and some Android phones)
+		for (const schrift of [null, 'Verdana, "DejaVu Sans"']) {
+			if (schrift) await page.evaluate((s) => (document.body.style.fontFamily = s), schrift);
+			expect(await page.evaluate(() => window.scrollY)).toBe(0);
+			for (const name of [/^Einheit ansehen/, /^Andere Aktivität$/]) {
+				const box = await page.getByRole('link', { name }).boundingBox();
+				expect(box.height).toBeGreaterThanOrEqual(44);
+				expect(box.y + box.height, `${name} ${schrift ?? 'Systemschrift'}`).toBeLessThanOrEqual(
+					width < 600 ? bar.y - 4 : height
+				);
+			}
+		}
+	});
+}

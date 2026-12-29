@@ -4,7 +4,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { LEERE_WERTE } from '#lib/validation.js';
 
-	let { form } = $props();
+	let { data, form } = $props();
 
 	// After a validation error the server sends back the entered values and the errors
 	let werte = $derived(form?.werte ?? LEERE_WERTE);
@@ -26,5 +26,11 @@
 />
 
 <main class="inhalt">
-	<EinheitFormular {werte} {fehler} action="?/erfassen" submitText="Einheit speichern" />
+	<EinheitFormular
+		{werte}
+		{fehler}
+		fuer={data.fuer}
+		action="?/erfassen"
+		submitText="Einheit speichern"
+	/>
 </main>

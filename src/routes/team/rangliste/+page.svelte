@@ -61,6 +61,16 @@
 	</li>
 {/snippet}
 
+<!-- Paket 28 (N3: «weiss nicht ganz was alles angezeigt wird»): what is shown and what never is -->
+{#snippet sichtbar(titel)}
+	<dl class="sichtbar">
+		<dt>{titel}</dt>
+		<dd>Name, Figur mit Trikot und Zahl deiner Einheiten. Nur, wenn du auf Platz 1 bis 3 bist.</dd>
+		<dt>Das zeigt die Liste nie</dt>
+		<dd>Ausgelassene Einheiten, Pausen, Gründe, Minuten und Plätze ab 4.</dd>
+	</dl>
+{/snippet}
+
 <main class="inhalt">
 	<section class="karte karte-akzent gemeinsam" aria-labelledby="ziel-titel">
 		<p class="label-klein">Teamziel von {data.trainer}</p>
@@ -77,7 +87,17 @@
 
 	<section class="karte" aria-labelledby="liste-titel">
 		<h2 id="liste-titel" class="klein">Diese Woche vorne</h2>
+		<!-- K2: the own choice comes before the places of the others -->
+		<p class="status ohne-abstand">
+			{#if data.dabei}
+				<strong>Du machst mit.</strong> Andere sehen dich nur auf Platz 1 bis 3.
+			{:else}
+				<strong>Du machst nicht mit.</strong> Du bist für andere nicht sichtbar.
+			{/if}
+			<a href="#mit-titel">Ändern</a>
+		</p>
 		{#if data.oben.length > 0}
+			<p class="ohne-abstand">Die Zahl zeigt geschaffte Einheiten aus dem eigenen Wochenplan.</p>
 			<ol class="liste">
 				{#each data.oben as r, i (i)}{@render zeile(r)}{/each}
 			</ol>
@@ -106,22 +126,19 @@
 		</h2>
 		{#if data.dabei}
 			<p class="ohne-abstand">
-				Andere sehen deinen Namen, deine Figur und die Zahl deiner Einheiten, wenn du auf Platz 1
-				bis 3 bist.
+				Du kannst jederzeit aufhören.
 				{#if data.seit}Eingeschaltet am {datumKurz(data.seit)}.{/if}
 			</p>
+			{@render sichtbar('Das sehen andere')}
 			<form method="POST" action="?/aussteigen" {@attach sperreBeimSenden()}>
 				<button class="btn btn-sekundaer">Nicht mehr mitmachen</button>
 			</form>
 		{:else}
 			<p class="ohne-abstand">
-				Niemand sieht dich in der Liste. Dir fehlt dadurch nichts: XP, Saisonpunkte und Trikots
-				bleiben gleich.
+				Dir fehlt dadurch nichts: XP, Saisonpunkte und Trikots bleiben gleich. Du kannst jederzeit
+				mitmachen und wieder aufhören.
 			</p>
-			<p class="ohne-abstand">
-				Wenn du mitmachst, sehen andere deinen Namen, deine Figur und die Zahl deiner Einheiten,
-				sobald du auf Platz 1 bis 3 bist. Du kannst jederzeit wieder aufhören.
-			</p>
+			{@render sichtbar('Das sehen andere, wenn du mitmachst')}
 			<form method="POST" action="?/mitmachen" {@attach sperreBeimSenden()}>
 				<button class="btn btn-primaer">In der Rangliste mitmachen</button>
 			</form>
@@ -151,7 +168,6 @@
 				Nicht jeder Plan hat gleich viele Einheiten. Ein Platz sagt deshalb nichts über deine
 				Leistung.
 			</li>
-			<li>Gründe, Pausen und Ausgelassenes erscheinen nie.</li>
 		</ul>
 	</section>
 </main>
@@ -175,6 +191,24 @@
 	.ohne-abstand,
 	.label-klein {
 		margin: 0;
+	}
+	.sichtbar {
+		margin: 0;
+	}
+	.sichtbar dt {
+		font-weight: 800;
+	}
+	.sichtbar dd {
+		margin: 0.1rem 0 0.6rem;
+	}
+	.sichtbar dd:last-child {
+		margin-bottom: 0;
+	}
+	.status a {
+		display: flex;
+		width: fit-content;
+		align-items: center;
+		min-height: 44px;
 	}
 	.klein-text {
 		font-size: var(--schrift-klein);

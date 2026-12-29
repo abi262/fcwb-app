@@ -271,3 +271,28 @@ test('Reiter Statistik zeigt keine erfundenen Ranglisten', async ({ page }) => {
 	await page.getByRole('main').getByRole('link', { name: 'Rangliste der Woche' }).click();
 	await expect(page).toHaveURL(/\/team\/rangliste/);
 });
+
+test('K2: der eigene Status steht über den Plätzen und ist ohne Scrollen sichtbar', async ({
+	page
+}) => {
+	await mitspieler([
+		{ name: 'Zoe Beispiel', anzahl: 3 },
+		{ name: 'Anton Beispiel', anzahl: 3 }
+	]);
+	for (const [width, height] of [
+		[360, 800],
+		[390, 664]
+	]) {
+		await page.setViewportSize({ width, height });
+		await page.goto(SEITE);
+		const status = vorne(page).getByText('Du machst nicht mit.');
+		await expect(status).toBeVisible();
+		const box = await status.boundingBox();
+		const nav = await page.getByRole('navigation', { name: 'Hauptnavigation' }).boundingBox();
+		expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
+		const erste = await vorne(page).getByRole('listitem').first().boundingBox();
+		expect(box.y).toBeLessThan(erste.y);
+	}
+	await page.getByRole('button', { name: 'In der Rangliste mitmachen' }).click();
+	await expect(vorne(page).getByText('Du machst mit.')).toBeVisible();
+});

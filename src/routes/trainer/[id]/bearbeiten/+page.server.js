@@ -2,6 +2,7 @@ import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { einheitZuWerten, pruefeEinheit } from '#lib/validation.js';
 import { GELOESCHT_COOKIE } from '#lib/cookies.js';
+import { empfaengerName } from '#lib/server/spieler.js';
 
 // Edit an existing unit (content only; the status is changed by the player)
 // ?loeschen=1 shows the confirmation step before deleting
@@ -12,6 +13,7 @@ export async function load({ params, url }) {
 	}
 	return {
 		einheit,
+		fuer: await empfaengerName(einheit),
 		werte: einheitZuWerten(einheit),
 		loeschenBestaetigen: url.searchParams.get('loeschen') === '1'
 	};

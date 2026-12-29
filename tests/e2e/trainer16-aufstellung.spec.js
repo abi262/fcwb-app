@@ -148,3 +148,25 @@ test('Änderung des Co-Trainers wird nicht still überschrieben', async ({
 	expect(doc.entwurf.formation).toBe('3-5-2');
 	expect(doc.entwurf.von).toBe('co');
 });
+
+test('K3: ohne Aufgebot führt die Position direkt zum Aufbieten, ohne leere Tauschliste', async ({
+	page
+}) => {
+	const pfad = `/trainer/aufstellung?spiel=${SPIEL}&wahl=st`;
+	await page.goto(pfad);
+	const auswahl = page.getByRole('region', { name: /Position ST/ });
+	await expect(auswahl.getByLabel('Tauschen mit')).toHaveCount(0);
+	await auswahl.getByRole('link', { name: 'Spieler für diese Position aufbieten' }).click();
+	await expect(page).toHaveURL(new RegExp(`/trainer/team\\?spiel=${SPIEL}#aufgebot-titel`));
+
+	// with a call-up and at least one taken position, swapping is there again
+	await vorbereiten();
+	await page.goto(pfad);
+	await expect(auswahl.getByLabel('Tauschen mit')).toBeVisible();
+	await expect(auswahl.getByRole('link', { name: /aufbieten/ })).toHaveCount(0);
+	await auswahl.getByLabel('Tauschen mit').selectOption('lf');
+	await auswahl.getByRole('button', { name: 'Tauschen' }).click();
+	await expect(page.getByRole('status')).toContainText('Entwurf gespeichert.');
+	await page.goto(pfad);
+	await expect(page.getByRole('heading', { name: /Position ST: Testspieler/ })).toBeVisible();
+});

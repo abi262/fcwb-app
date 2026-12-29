@@ -1,5 +1,5 @@
 // Workflow C: the trainer creates and edits a unit (with server-side validation)
-import { test, expect } from './fixtures.js';
+import { test, expect, TEST_SPIELER } from './fixtures.js';
 
 // Wait until Svelte has taken over the page (hydration). On the slower WebKit/iPhone,
 // text typed before that is reset (finding from the first test run, see docs/ki-einsatz.md).
@@ -86,4 +86,19 @@ test('Einheit löschen nur nach Bestätigung', async ({ page }) => {
 		'Die Einheit «Antritt und Sprint» wurde gelöscht.'
 	);
 	await expect(page.getByText('Antritt und Sprint', { exact: true })).toHaveCount(0);
+});
+
+test('K4: das Formular sagt beim Erfassen und Bearbeiten, für wen die Einheit gilt', async ({
+	page
+}) => {
+	await page.goto('/trainer?bereich=planung');
+	await expect(page.getByText(`Einzeln geplant für ${TEST_SPIELER}.`)).toBeVisible();
+	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
+	await expect(page.getByText(`Diese Einheit gilt für ${TEST_SPIELER}.`)).toBeVisible();
+	await page.goto('/trainer?bereich=planung');
+	await page
+		.getByRole('link', { name: /^Bearbeiten/ })
+		.first()
+		.click();
+	await expect(page.getByText(`Diese Einheit gilt für ${TEST_SPIELER}.`)).toBeVisible();
 });

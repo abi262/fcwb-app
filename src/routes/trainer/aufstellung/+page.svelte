@@ -7,6 +7,8 @@
 	let { data, form } = $props();
 
 	let t = $derived(data.termin);
+	// swapping only makes sense when at least one position is taken (K3)
+	let jemandAufgestellt = $derived(data.spots.some((s) => s.spielerId));
 	let gewaehlt = $derived(data.spots.find((s) => s.id === data.wahl) ?? null);
 	const basis = (spiel) => `/trainer/aufstellung?spiel=${spiel}`;
 	const STUFE = {
@@ -115,7 +117,14 @@
 				<p class="warnung ohne-abstand">{gewaehlt.name} hat abgesagt: Bitte ersetzen.</p>
 			{/if}
 			<h3>Ersatzvorschläge</h3>
-			{#if data.vorschlaege.length === 0}
+			{#if data.aufgebot === 0}
+				<p class="ohne-abstand">
+					Noch kein Aufgebot.
+					<a class="schliessen" href="/trainer/team?spiel={t.terminId}#aufgebot-titel">
+						Spieler für diese Position aufbieten
+					</a>
+				</p>
+			{:else if data.vorschlaege.length === 0}
 				<p class="leise ohne-abstand">Kein verfügbarer Spieler im Aufgebot.</p>
 			{:else}
 				<ul class="vorschlaege">
@@ -138,19 +147,21 @@
 					{/each}
 				</ul>
 			{/if}
-			<h3>Mit anderer Position tauschen</h3>
-			<form method="POST" action="?/tauschen" class="inline" {@attach sperreBeimSenden()}>
-				<input type="hidden" name="spiel" value={t.terminId} />
-				<input type="hidden" name="rev" value={data.rev} />
-				<input type="hidden" name="spot" value={gewaehlt.id} />
-				<label for="tausch-mit">Tauschen mit</label>
-				<select id="tausch-mit" name="mit">
-					{#each data.feldspieler as f (f.id)}
-						<option value={f.id}>{f.kurz} · {f.name}</option>
-					{/each}
-				</select>
-				<button class="btn btn-sekundaer">Tauschen</button>
-			</form>
+			{#if jemandAufgestellt}
+				<h3>Mit anderer Position tauschen</h3>
+				<form method="POST" action="?/tauschen" class="inline" {@attach sperreBeimSenden()}>
+					<input type="hidden" name="spiel" value={t.terminId} />
+					<input type="hidden" name="rev" value={data.rev} />
+					<input type="hidden" name="spot" value={gewaehlt.id} />
+					<label for="tausch-mit">Tauschen mit</label>
+					<select id="tausch-mit" name="mit">
+						{#each data.feldspieler as f (f.id)}
+							<option value={f.id}>{f.kurz} · {f.name}</option>
+						{/each}
+					</select>
+					<button class="btn btn-sekundaer">Tauschen</button>
+				</form>
+			{/if}
 			{#if gewaehlt.name}
 				<form method="POST" action="?/setzen" {@attach sperreBeimSenden()}>
 					<input type="hidden" name="spiel" value={t.terminId} />
