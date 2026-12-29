@@ -64,4 +64,4 @@ keine Verbesserung. Zahlen und Einordnung: [Messung 6](lighthouse/README.md#mess
 
 ## 7. Nicht geprüft
 
-Wirkung auf Testpersonen, echtes Handy mit diesem Stand, Screenreader, CI und Netlify-Vorschau (nicht gepusht), Live-App.
+Wirkung auf Testpersonen, echtes Handy mit diesem Stand, Screenreader, Live-App. CI und Netlify-Vorschau sind seit `c65e903` geprüft ([README 4.2.2](../README.md#422-end-to-end-tests-und-continuous-integration)).

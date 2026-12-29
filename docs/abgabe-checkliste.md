@@ -7,7 +7,7 @@
 ## Aktueller Stand (29.12.2026, Paket 29)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
-**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 (`45a05ce`, CI bestanden) und Paket 29 liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
+**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 und Paket 29 (`c65e903`, CI bestanden am 29.12.2026) liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
 
 **Am 29.12.2026 ergänzt und gepusht (`c65e903`):** Issue Map · Kapitel 4.2.4 bis 4.2.6 · Personas · Übungsabgleich · Rechteverzeichnis · Treiberbewertung · Bereinigungsplan ·
 Vorlagen für Kurztest und Screenreader-Test · kleinere Trikotbilder · Korrektur für schmale Handys, an der die CI gescheitert war.
@@ -19,7 +19,7 @@ Pseudonymen (Frage 78) · Vornamen auf den Skizzenfotos überdeckt · Figma-Mock
 
 | Nr. | Aufgabe                                                                                                                                 | Pflicht?                 | Betrifft                  |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | Push der letzten Korrekturen an der Dokumentation freigeben (kein Eingriff in die App)                                                  | **ja**                   | Dokumentation             |
+| 1   | ✅ Push der Dokumentation am 29.12.2026 freigegeben                                                                                     | erledigt                 | Dokumentation             |
 | 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                               | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
 | 3   | «Wie könnten wir»-Fragen: ✅ aus der Abgabe vom 10.11.2026 übernommen. [README 3.1](../README.md#31-understand--define) kurz gegenlesen | empfohlen, 2 Minuten     | Vorgehen                  |
 | 4   | Vornamen in einem GitHub-Issue ersetzen ([Datenschutz](rechte-und-quellen.md#datenschutz-echte-namen))                                  | empfohlen, 1 Minute      | Datenschutz               |
@@ -52,7 +52,7 @@ Pseudonymen (Frage 78) · Vornamen auf den Skizzenfotos überdeckt · Figma-Mock
 **Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
 Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
 
-1. [ ] CI von Paket 29 auf PR #59 abwarten, Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
+1. [ ] CI von Paket 29 ist grün (29.12.2026). Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
        `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
        Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
