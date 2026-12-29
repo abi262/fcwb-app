@@ -400,6 +400,22 @@
 
 	/* low phones: tighter, so picture, slogan, both buttons and the trainer link fit on one screen */
 	@media (max-height: 700px) and (max-width: 899px) {
+		/* one line each, also with the wide system fonts of some phones: a wrapped line pushes the links out */
+		.saison {
+			gap: 0.5rem;
+			font-size: 0.8rem;
+			letter-spacing: 0.02em;
+			text-transform: none;
+		}
+		.unterzeile {
+			font-size: 0.82rem;
+		}
+		.wege {
+			column-gap: 0.5rem;
+		}
+		.wege a {
+			font-size: 0.85rem;
+		}
 		.zweck {
 			font-size: 0.85rem;
 			line-height: 1.3;
@@ -426,15 +442,6 @@
 		.zweck,
 		.knopf-text small {
 			display: none;
-		}
-		.saison {
-			gap: 0.5rem;
-			font-size: 0.8rem;
-			letter-spacing: 0.02em;
-			text-transform: none; /* capitals are too wide for one line with the wide fonts of some phones */
-		}
-		.unterzeile {
-			font-size: 0.82rem;
 		}
 		.buehne,
 		.buehne:has(.auswahl[open]) {

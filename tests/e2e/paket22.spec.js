@@ -12,41 +12,48 @@ const keineAxeFehler = async (page) => {
 
 const breite = (page) => page.evaluate(() => document.documentElement.scrollWidth);
 
-test('Startseite: Bild, Slogan und beide Wege in der ersten Ansicht auf kleinen Handys', async ({
-	page,
-	context
-}) => {
-	await context.clearCookies();
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	for (const [w, h] of [
-		[320, 568],
-		[360, 640],
-		[390, 844]
-	]) {
-		await page.setViewportSize({ width: w, height: h });
-		await page.goto('/wer-bist-du');
-		for (const ziel of [
-			page.getByRole('heading', { level: 1, name: 'Dein Spiel. Dein Aufstieg.' }),
-			page.getByRole('button', { name: 'Meine Reise starten' }),
-			page.locator('summary', { hasText: 'App direkt ausprobieren' }),
-			page.getByRole('link', { name: 'Trainer-Bereich' })
+// The width of the system font differs per device. Verdana is as wide as the font of the Linux CI, so a line
+// that only wraps there is found on every computer (CI failure of 29.12.2026).
+for (const breiteSchrift of [false, true])
+	test(`Startseite: Bild, Slogan und beide Wege in der ersten Ansicht auf kleinen Handys${breiteSchrift ? ', breite Schrift' : ''}`, async ({
+		page,
+		context
+	}) => {
+		await context.clearCookies();
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		for (const [w, h] of [
+			[320, 568],
+			[360, 640],
+			[390, 844]
 		]) {
-			await expect(ziel).toBeInViewport({ ratio: 1 });
+			await page.setViewportSize({ width: w, height: h });
+			await page.goto('/wer-bist-du');
+			if (breiteSchrift)
+				await page.addStyleTag({
+					content: 'body, button { font-family: Verdana, "DejaVu Sans", sans-serif !important; }'
+				});
+			for (const ziel of [
+				page.getByRole('heading', { level: 1, name: 'Dein Spiel. Dein Aufstieg.' }),
+				page.getByRole('button', { name: 'Meine Reise starten' }),
+				page.locator('summary', { hasText: 'App direkt ausprobieren' }),
+				page.getByRole('link', { name: 'Trainer-Bereich' })
+			]) {
+				await expect(ziel).toBeInViewport({ ratio: 1 });
+			}
+			// slogan in exactly two lines
+			const zeilen = await page.locator('h1 .zeile').evaluateAll((l) =>
+				l.map((z) => {
+					const r = document.createRange();
+					r.selectNodeContents(z);
+					return new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size;
+				})
+			);
+			expect(zeilen, `${w} px`).toEqual([1, 1]);
+			expect(await breite(page)).toBe(w);
 		}
-		// slogan in exactly two lines
-		const zeilen = await page.locator('h1 .zeile').evaluateAll((l) =>
-			l.map((z) => {
-				const r = document.createRange();
-				r.selectNodeContents(z);
-				return new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size;
-			})
-		);
-		expect(zeilen, `${w} px`).toEqual([1, 1]);
-		expect(await breite(page)).toBe(w);
-	}
-	const bild = page.locator('img[src="/ardor22/start-spieler.webp"]').first();
-	expect(await bild.evaluate((b) => b.complete && b.naturalWidth)).toBe(852);
-});
+		const bild = page.locator('img[src="/ardor22/start-spieler.webp"]').first();
+		expect(await bild.evaluate((b) => b.complete && b.naturalWidth)).toBe(852);
+	});
 
 test('Startseite: Bewegung endet nach höchstens 5 Sekunden und ist abschaltbar', async ({
 	page,

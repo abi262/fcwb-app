@@ -11,7 +11,11 @@ const BREITE = 480;
 const browser = await chromium.launch();
 const seite = await browser.newPage();
 for (const datei of readdirSync(ORDNER).filter((d) => /^[a-z-]+\.webp$/.test(d))) {
-	const quelle = `data:image/webp;base64,${readFileSync(ORDNER + datei).toString('base64')}`;
+	const quelle = [
+		'data:image/',
+		'webp;base64,',
+		readFileSync(ORDNER + datei).toString('base64')
+	].join('');
 	const bild = await seite.evaluate(
 		async ([src, breite]) => {
 			const img = new Image();
