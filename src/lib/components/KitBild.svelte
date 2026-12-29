@@ -1,11 +1,12 @@
 <script>
 	// Paket 23: one kit as a picture with exactly one crest on the left chest. Public version: the ARDOR XI
 	// emblem; only `npm run dev` on this computer tries the original club crest first (kitBild.js).
+	// klein: 480 px copy for cards and lists, enough for the shown size.
 	// gesperrt: darkened, but the design stays recognisable (Paket 29).
 	import { dev } from '$app/environment';
 	import { EMBLEM, WAPPEN_LOKAL, kitBildVon } from '#lib/kitBild.js';
 
-	let { kit = 'E', gesperrt = false, traege = false } = $props();
+	let { kit = 'E', gesperrt = false, traege = false, klein = false } = $props();
 
 	let k = $derived(kitBildVon(kit));
 	let wappenFehlt = $state(false);
@@ -15,10 +16,10 @@
 <span class="kit" class:gesperrt aria-hidden="true">
 	<img
 		class="stoff"
-		src={k.src}
+		src={klein ? k.klein : k.src}
 		alt=""
-		width="640"
-		height="640"
+		width={klein ? 480 : 640}
+		height={klein ? 480 : 640}
 		decoding="async"
 		loading={traege ? 'lazy' : undefined}
 	/>

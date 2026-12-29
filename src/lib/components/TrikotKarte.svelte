@@ -16,7 +16,7 @@
 			role="img"
 			aria-label="Trikot {rang.name}{gesperrt ? ', gesperrt' : ''}"
 		>
-			<KitBild {kit} {gesperrt} traege />
+			<KitBild {kit} {gesperrt} traege klein={!gross} />
 			{#if gesperrt}
 				<svg class="schloss" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<rect x="5" y="11" width="14" height="9" rx="2" />

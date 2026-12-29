@@ -13,7 +13,9 @@
 </script>
 
 <a class="karte belohnung" href="/kabine">
-	<span class="bild"><KitBild kit={n?.figurKit ?? n?.rang.id ?? kabine.rang.id} traege /></span>
+	<span class="bild">
+		<KitBild kit={n?.figurKit ?? n?.rang.id ?? kabine.rang.id} traege klein />
+	</span>
 	<span class="text">
 		<span class="label-klein">{n ? 'Nächste Belohnung' : 'Meine Kabine'}</span>
 		{#if n}

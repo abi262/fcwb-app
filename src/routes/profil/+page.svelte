@@ -236,7 +236,7 @@
 								style:--rang={s.farbe}
 								style:--rangfarbe={s.farbe}
 							>
-								<KitBild kit={s.kit} gesperrt={s.zustand === 'gesperrt'} traege />
+								<KitBild kit={s.kit} gesperrt={s.zustand === 'gesperrt'} traege klein />
 								<strong>{s.id}<span class="sr-only"> {s.name},</span></strong>
 								<span class="zustand">
 									{#if s.zustand === 'gesperrt'}

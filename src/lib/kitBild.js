@@ -11,7 +11,11 @@ export const FLUEGEL = '/ardor24/sss-fluegel.webp';
 export const WAPPEN_LOKAL = '/lokal/fcwb/vereinswappen.png';
 
 /** x/y: centre of the crest on the left chest (seen from the front on the right), w: its width */
-const kit = (datei, wappen) => ({ src: `${PFAD}${datei}.webp`, wappen });
+const kit = (datei, wappen) => ({
+	src: `${PFAD}${datei}.webp`,
+	klein: `${PFAD}${datei}-480.webp`, // for cards and lists, scripts/kits-verkleinern.js
+	wappen
+});
 const BRUST = { x: 63, y: 27, w: 8.5 };
 
 export const KIT_BILDER = {

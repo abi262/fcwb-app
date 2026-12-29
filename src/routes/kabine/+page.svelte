@@ -92,7 +92,7 @@
 			{@const n = data.naechster.rang}
 			<div class="naechstes" style:--rangfarbe={n.farbe}>
 				<a class="vorschau" href="/kabine/trikots?stufe={n.id}">
-					<KitBild kit={data.raenge.find((r) => r.id === n.id).figurKit} gesperrt />
+					<KitBild kit={data.raenge.find((r) => r.id === n.id).figurKit} gesperrt traege klein />
 					<span class="sr-only">Trikot {n.name} gross ansehen</span>
 				</a>
 				<div>

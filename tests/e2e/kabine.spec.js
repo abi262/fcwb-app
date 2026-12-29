@@ -111,7 +111,7 @@ test('goalkeepers see the black kit for E and D', async ({ page, context, baseUR
 	await expect(kit(sturmfront)).toHaveAttribute('data-kit', 'C');
 	await expect(kit(silberfunke).locator('.stoff')).toHaveAttribute(
 		'src',
-		'/ardor23/kits/tw-d.webp'
+		'/ardor23/kits/tw-d-480.webp'
 	);
 	// nothing of the local folder is requested in a public build
 	await expect(page.locator('img[src*="/lokal/"]')).toHaveCount(0);
