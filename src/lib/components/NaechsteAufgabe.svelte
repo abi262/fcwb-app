@@ -43,7 +43,10 @@
 				{#if einheit.freiwillig}· freiwillig{/if}
 			</p>
 			<h2 id="aufgabe-titel">{einheit.titel}</h2>
-			<p class="meta">{einheit.dauer} Min. · {einheit.ort}</p>
+			<p class="meta">
+				<span>{einheit.dauer} Min. · {einheit.ort}</span>
+				<span>· <span class="sr-only">Material:</span> {einheit.material}</span>
+			</p>
 		</div>
 	</div>
 
@@ -100,7 +103,6 @@
 	{#if einheit.ziel}
 		<p class="warum"><strong>Warum:</strong> {einheit.ziel}</p>
 	{/if}
-	<p class="material"><strong>Material:</strong> {einheit.material}</p>
 	<p class="leise klein">
 		Keine Zeit? In der Einheit kannst du sie auslassen. Es entsteht kein Nachholdruck.
 	</p>
@@ -252,12 +254,10 @@
 		font-weight: 600;
 		font-size: var(--schrift-klein);
 	}
-	.warum,
-	.material {
+	.warum {
 		color: var(--text-leise);
 	}
-	.warum strong,
-	.material strong {
+	.warum strong {
 		color: var(--text);
 	}
 	.klein {

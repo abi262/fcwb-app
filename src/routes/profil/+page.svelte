@@ -8,6 +8,7 @@
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import OptionZeile from '#lib/components/OptionZeile.svelte';
+	import ZahlenErklaert from '#lib/components/ZahlenErklaert.svelte';
 	import { profilZuWerten } from '#lib/validation.js';
 	import { page } from '$app/state';
 
@@ -22,7 +23,7 @@
 		{
 			href: '/hilfe',
 			titel: 'Wo finde ich was?',
-			text: 'Alle Bereiche auf einen Blick',
+			text: 'Alle Bereiche und Zahlen kurz erklärt',
 			icon: 'karte'
 		},
 		{ href: '/trainer', titel: 'Trainer-Bereich', text: 'Nur mit Trainer-Code', icon: 'schloss' }
@@ -185,7 +186,13 @@
 						</li>
 					{/each}
 				</ul>
-				<p>Neue Trikots gibt es mit Saisonpunkten. Anlegen kannst du sie in der Kabine.</p>
+				<p>
+					Neue Trikots gibt es mit Saisonpunkten, nicht mit XP. Anlegen kannst du sie in der Kabine.
+				</p>
+				<details class="zahlen">
+					<summary>Was bedeuten Level, Rang und OVR?</summary>
+					<ZahlenErklaert />
+				</details>
 			</section>
 		{/if}
 
@@ -275,6 +282,15 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.4rem;
+	}
+	.zahlen summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
 	}
 	.stufen a {
 		display: flex;

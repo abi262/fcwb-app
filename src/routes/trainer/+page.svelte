@@ -153,9 +153,6 @@
 			</section>
 		{/if}
 
-		<a class="btn btn-primaer" href="/trainer/woche">Teamwochen planen und freigeben</a>
-		<!-- Exercise clips: released one by one (README 4.1.7) -->
-		<a class="btn btn-sekundaer" href="/trainer/videos">Übungsvideos prüfen und freigeben</a>
 		<section aria-labelledby="liste-titel" class="einzeln">
 			<h2 id="liste-titel">Alle Einheiten dieser Woche</h2>
 			<p class="leise ohne-abstand">Einzeln geplant für {data.spieler.name}.</p>
@@ -180,6 +177,18 @@
 				</ul>
 			{/if}
 		</section>
+		<!-- Paket 28: one main action (new unit); the other two ways are rows below the list -->
+		<nav class="wege" aria-label="Weitere Planung">
+			<a class="karte weg" href="/trainer/woche">
+				<strong>Teamwochen planen und freigeben</strong><span>Schwerpunkt für alle Spieler</span>
+			</a>
+			<!-- Exercise clips: released one by one (README 4.1.7) -->
+			<a class="karte weg" href="/trainer/videos">
+				<strong>Übungsvideos prüfen und freigeben</strong><span>
+					Erst danach für Spieler sichtbar
+				</span>
+			</a>
+		</nav>
 	{:else if bereich === 'mannschaft'}
 		<nav class="wege" aria-label="Aufgebot">
 			<a class="karte weg" href="/trainer/team{spiel}#aufgebot-titel">
@@ -213,27 +222,30 @@
 							<span class="leise">{s.erledigt} von {s.total} Einheiten erledigt</span>
 						</a>
 						<!-- Paket 08: progress of the last 4 weeks; private notes stay private -->
-						<table class="verlauf-tabelle">
-							<caption class="sr-only">Verlauf {s.name}, letzte 4 Wochen</caption>
-							<thead>
-								<tr>
-									<th scope="col">Woche</th>
-									<th scope="col">Status</th>
-									<th scope="col">Einh.</th>
-									<th scope="col">Min.</th>
-								</tr>
-							</thead>
-							<tbody>
-								{#each s.wochen as w (w.nr)}
-									<tr class:aktuell={w.aktuell}>
-										<th scope="row">W{w.nr}</th>
-										<td>{w.status}</td>
-										<td>{w.einheiten}</td>
-										<td>{w.minuten}</td>
+						<details class="verlauf">
+							<summary>Verlauf <span class="sr-only">von {s.name}</span></summary>
+							<table class="verlauf-tabelle">
+								<caption class="sr-only">Verlauf {s.name}, letzte 4 Wochen</caption>
+								<thead>
+									<tr>
+										<th scope="col">Woche</th>
+										<th scope="col">Status</th>
+										<th scope="col">Einh.</th>
+										<th scope="col">Min.</th>
 									</tr>
-								{/each}
-							</tbody>
-						</table>
+								</thead>
+								<tbody>
+									{#each s.wochen as w (w.nr)}
+										<tr class:aktuell={w.aktuell}>
+											<th scope="row">W{w.nr}</th>
+											<td>{w.status}</td>
+											<td>{w.einheiten}</td>
+											<td>{w.minuten}</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						</details>
 					</li>
 				{/each}
 			</ul>
@@ -341,6 +353,22 @@
 </main>
 
 <style>
+	.verlauf summary::after {
+		content: '+';
+		margin-left: 0.4rem;
+	}
+	.verlauf[open] summary::after {
+		content: '−';
+	}
+	.verlauf summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: 1rem;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
+	}
 	.fehler {
 		margin: 0;
 		color: var(--rot);

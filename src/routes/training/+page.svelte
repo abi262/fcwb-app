@@ -33,24 +33,10 @@
 />
 
 <main class="inhalt">
-	<!-- season journey: point in the season, not performance -->
-	<a class="karte karte-akzent reise" href="/training/saisonreise">
-		<span class="symbol"><Icon name="karte" groesse={26} /></span>
-		<span class="reise-text">
-			<span class="label-klein">Saisonreise</span>
-			{#if data.etappe}
-				<strong>Etappe {data.etappe.nr} · {data.etappe.name}</strong>
-				<span class="leise">{data.etappe.label} · {data.etappe.zeitraum}</span>
-			{:else}
-				<strong>12 Etappen ab 18.01.2027</strong>
-				<span class="leise">Vorschau: Etappe 1 «{data.naechsteEtappe.name}»</span>
-			{/if}
-		</span>
-		<span class="pfeil"><Icon name="pfeil" /></span>
-	</a>
-
-	<section class="karte" aria-labelledby="kalender-titel">
+	<!-- Paket 28: the own week first; the way of the team, extras and prepared parts below -->
+	<section class="karte karte-akzent" aria-labelledby="kalender-titel">
 		<h2 id="kalender-titel">Diese Woche</h2>
+		<p class="leise ohne-abstand">Dein Plan und die Termine des Teams.</p>
 		<ol class="kalender">
 			{#each data.kalender as t (t.tag)}
 				<li class="tag" class:heute={t.heute} aria-current={t.heute ? 'date' : undefined}>
@@ -98,78 +84,21 @@
 		</p>
 	</section>
 
-	<section class="karte" aria-labelledby="generator-titel">
-		<h2 id="generator-titel">Training zusammenstellen</h2>
-		<p class="leise ohne-abstand">
-			Für {data.position || 'deine Position'}. Das Ergebnis ist freiwillig und zählt nicht für dein
-			Wochenziel. Vor einem Spiel schlägt die App nur Erholung vor.
-		</p>
-		<form method="GET" class="generator">
-			<label>
-				Schwerpunkt
-				<select name="kategorie" value={a.kategorie ?? 'antritt'}>
-					{#each Object.entries(data.optionen.kategorien) as [id, text] (id)}
-						<option value={id}>{text}</option>
-					{/each}
-				</select>
-			</label>
-			<label>
-				Dauer
-				<select name="dauer" value={String(a.dauer ?? 20)}>
-					{#each data.optionen.dauern as d (d)}
-						<option value={String(d)}>{d} Min.</option>
-					{/each}
-				</select>
-			</label>
-			<label>
-				Ort
-				<select name="ort" value={a.ort ?? 'zuhause'}>
-					{#each Object.entries(data.optionen.orte) as [id, text] (id)}
-						<option value={id}>{text}</option>
-					{/each}
-				</select>
-			</label>
-			<label>
-				Material
-				<select name="material" value={a.material ?? 'mit'}>
-					<option value="mit">Mit Material</option>
-					<option value="ohne">Ohne Geräte</option>
-				</select>
-			</label>
-			<label>
-				Tag
-				<select name="tag" value={a.tag ?? data.heute}>
-					{#each data.optionen.tage as tag (tag)}
-						<option value={tag}>{tag}{tag === data.heute ? ' (heute)' : ''}</option>
-					{/each}
-				</select>
-			</label>
-			<button class="btn btn-sekundaer">Vorschlag zeigen</button>
-		</form>
-
-		{#if data.vorschlag}
-			<div class="vorschlag" role="status">
-				{#if data.vorschlag.uebung}
-					<p class="label-klein">
-						{data.vorschlag.modus === 'erholung' ? 'Nur Erholung' : 'Vorschlag'} · {data.vorschlag
-							.dauer} Min.
-					</p>
-					<h3>{data.vorschlag.uebung.name}</h3>
-					<p class="ohne-abstand">{data.vorschlag.uebung.ziel}</p>
-					<p class="leise ohne-abstand">Material: {data.vorschlag.uebung.material}</p>
-					<p class="leise ohne-abstand">{data.vorschlag.grund}</p>
-					<form method="POST" action="?/eintragen" {@attach sperreBeimSenden()}>
-						{#each Object.entries(a) as [k, v] (k)}
-							{#if k !== 'position'}<input type="hidden" name={k} value={v} />{/if}
-						{/each}
-						<button class="btn btn-primaer">Als freiwillige Einheit eintragen</button>
-					</form>
-				{:else}
-					<p class="ohne-abstand"><strong>{data.vorschlag.grund}</strong></p>
-				{/if}
-			</div>
-		{/if}
-	</section>
+	<!-- season journey: point in the season, not performance -->
+	<a class="karte reise" href="/training/saisonreise">
+		<span class="symbol"><Icon name="karte" groesse={26} /></span>
+		<span class="reise-text">
+			<span class="label-klein">Saisonreise · Weg des Teams</span>
+			{#if data.etappe}
+				<strong>Etappe {data.etappe.nr} · {data.etappe.name}</strong>
+				<span class="leise">{data.etappe.label} · {data.etappe.zeitraum}</span>
+			{:else}
+				<strong>12 Etappen ab 18.01.2027</strong>
+				<span class="leise">Vorschau: Etappe 1 «{data.naechsteEtappe.name}»</span>
+			{/if}
+		</span>
+		<span class="pfeil"><Icon name="pfeil" /></span>
+	</a>
 
 	<section class="karte" aria-labelledby="frei-titel">
 		<h2 id="frei-titel">Frei trainiert?</h2>
@@ -203,29 +132,83 @@
 		</form>
 	</section>
 
-	<section class="karte" aria-labelledby="challenge-titel">
-		<h2 id="challenge-titel">Challenges</h2>
-		<p class="leise ohne-abstand">
-			Vorbereitet: Challenges sind ein Teil der Einheit, kein Zusatztraining, und bringen keine
-			Punkte.
-		</p>
-		<ul class="challenges">
-			<li><strong>Boss-Challenge</strong> · am Ende einer Etappe, vom Trainer freigegeben</li>
-			<li><strong>Team-Challenge</strong> · gemeinsames Ziel im Teamtraining</li>
-			<li>
-				<strong>Positions-Challenge</strong> · eine Aufgabe für {data.position || 'deine Position'}
-			</li>
-			<li>
-				<strong>Duell</strong> · nur mit gegenseitiger Zustimmung. In der Studienversion noch nicht aktiv.
-			</li>
-		</ul>
-		<button type="button" class="btn btn-sekundaer" disabled aria-describedby="duell-hinweis">
-			Duell anfragen
-		</button>
-		<p id="duell-hinweis" class="leise ohne-abstand klein">
-			Noch nicht verfügbar: Duelle brauchen persönliche Zugänge und die Zustimmung beider Spieler.
-		</p>
-	</section>
+	<details class="karte falte" open={Boolean(data.vorschlag || form?.fehler)}>
+		<summary>
+			<h2 id="generator-titel">Training zusammenstellen</h2>
+			<span class="leise">Vorschlag nach Zeit, Ort und Material</span>
+		</summary>
+		<div class="falte-inhalt">
+			<p class="leise ohne-abstand">
+				Für {data.position || 'deine Position'}. Das Ergebnis ist freiwillig und zählt nicht für
+				dein Wochenziel. Vor einem Spiel schlägt die App nur Erholung vor.
+			</p>
+			<form method="GET" class="generator">
+				<label>
+					Schwerpunkt
+					<select name="kategorie" value={a.kategorie ?? 'antritt'}>
+						{#each Object.entries(data.optionen.kategorien) as [id, text] (id)}
+							<option value={id}>{text}</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					Dauer
+					<select name="dauer" value={String(a.dauer ?? 20)}>
+						{#each data.optionen.dauern as d (d)}
+							<option value={String(d)}>{d} Min.</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					Ort
+					<select name="ort" value={a.ort ?? 'zuhause'}>
+						{#each Object.entries(data.optionen.orte) as [id, text] (id)}
+							<option value={id}>{text}</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					Material
+					<select name="material" value={a.material ?? 'mit'}>
+						<option value="mit">Mit Material</option>
+						<option value="ohne">Ohne Geräte</option>
+					</select>
+				</label>
+				<label>
+					Tag
+					<select name="tag" value={a.tag ?? data.heute}>
+						{#each data.optionen.tage as tag (tag)}
+							<option value={tag}>{tag}{tag === data.heute ? ' (heute)' : ''}</option>
+						{/each}
+					</select>
+				</label>
+				<button class="btn btn-sekundaer">Vorschlag zeigen</button>
+			</form>
+
+			{#if data.vorschlag}
+				<div class="vorschlag" role="status">
+					{#if data.vorschlag.uebung}
+						<p class="label-klein">
+							{data.vorschlag.modus === 'erholung' ? 'Nur Erholung' : 'Vorschlag'} · {data.vorschlag
+								.dauer} Min.
+						</p>
+						<h3>{data.vorschlag.uebung.name}</h3>
+						<p class="ohne-abstand">{data.vorschlag.uebung.ziel}</p>
+						<p class="leise ohne-abstand">Material: {data.vorschlag.uebung.material}</p>
+						<p class="leise ohne-abstand">{data.vorschlag.grund}</p>
+						<form method="POST" action="?/eintragen" {@attach sperreBeimSenden()}>
+							{#each Object.entries(a) as [k, v] (k)}
+								{#if k !== 'position'}<input type="hidden" name={k} value={v} />{/if}
+							{/each}
+							<button class="btn btn-primaer">Als freiwillige Einheit eintragen</button>
+						</form>
+					{:else}
+						<p class="ohne-abstand"><strong>{data.vorschlag.grund}</strong></p>
+					{/if}
+				</div>
+			{/if}
+		</div>
+	</details>
 
 	<OptionZeile
 		href="/uebungen"
@@ -238,9 +221,64 @@
 			Spiel dieser Etappe: {data.etappe.spiele.map((s) => `${s.datum} ${s.gegner}`).join(', ')}
 		</p>
 	{/if}
+
+	<details class="karte falte">
+		<summary>
+			<h2 id="challenge-titel">Challenges</h2>
+			<span class="leise">Vorbereitet, noch nicht aktiv</span>
+		</summary>
+		<div class="falte-inhalt">
+			<p class="leise ohne-abstand">
+				Vorbereitet: Challenges sind ein Teil der Einheit, kein Zusatztraining, und bringen keine
+				Punkte.
+			</p>
+			<ul class="challenges">
+				<li><strong>Boss-Challenge</strong> · am Ende einer Etappe, vom Trainer freigegeben</li>
+				<li><strong>Team-Challenge</strong> · gemeinsames Ziel im Teamtraining</li>
+				<li>
+					<strong>Positions-Challenge</strong> · eine Aufgabe für {data.position ||
+						'deine Position'}
+				</li>
+				<li>
+					<strong>Duell</strong> · nur mit gegenseitiger Zustimmung. In der Studienversion noch nicht
+					aktiv.
+				</li>
+			</ul>
+			<button type="button" class="btn btn-sekundaer" disabled aria-describedby="duell-hinweis">
+				Duell anfragen
+			</button>
+			<p id="duell-hinweis" class="leise ohne-abstand klein">
+				Noch nicht verfügbar: Duelle brauchen persönliche Zugänge und die Zustimmung beider Spieler.
+			</p>
+		</div>
+	</details>
 </main>
 
 <style>
+	.falte summary {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 48px;
+		cursor: pointer;
+	}
+	.falte summary h2::after {
+		content: ' +';
+		color: var(--akzent-text);
+	}
+	.falte[open] summary h2::after {
+		content: ' −';
+	}
+	.falte h2 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+	.falte-inhalt {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		margin-top: 0.6rem;
+	}
 	.ohne-abstand {
 		margin: 0;
 	}

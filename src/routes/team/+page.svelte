@@ -56,59 +56,27 @@
 	{/if}
 
 	{#if data.bereich === 'uebersicht'}
-		<section class="karte karte-akzent feld-karte" aria-labelledby="feld-titel">
-			<p class="label-klein">Unser System</p>
-			<h2 id="feld-titel">4-3-3</h2>
-			<!-- pitch: text alternative in the text below, the drawing is decorative -->
-			<svg viewBox="0 0 100 140" class="feld" aria-hidden="true" focusable="false">
-				<rect x="2" y="2" width="96" height="136" rx="3" class="linie" />
-				<line x1="2" y1="70" x2="98" y2="70" class="linie" />
-				<circle cx="50" cy="70" r="11" class="linie" />
-				<rect x="26" y="114" width="48" height="24" class="linie" />
-				<rect x="26" y="2" width="48" height="24" class="linie" />
-				{#each SPOTS as s (s.id)}
-					<g class="spot" class:markiert={data.markiert.includes(s.id)}>
-						<circle cx={s.x} cy={s.y} r="7" />
-						<text x={s.x} y={s.y + 2.4} text-anchor="middle">{s.kurz}</text>
-					</g>
-				{/each}
-			</svg>
-			<p class="leise ohne-abstand">
-				Ballbesitz und Pressing: Torwart, Viererkette, drei im Zentrum, zwei Flügel und eine Spitze.
-				{#if data.position}Deine Position ist hervorgehoben.{/if}
-			</p>
-		</section>
-
-		{#if data.position}
-			<section class="karte" aria-labelledby="rolle-titel">
-				<p class="label-klein">Für dich · {data.position.label}</p>
-				<h2 id="rolle-titel" class="klein">Deine Rolle im 4-3-3</h2>
-				<p class="ohne-abstand">{data.position.rolle}</p>
-				<p class="leise ohne-abstand klein-text">
-					Allgemeiner Hinweis (Entwurf Co-Trainer). Was diese Woche gilt, steht im Schwerpunkt von
-					{data.team.trainer}.
+		<!-- Paket 28: what is next for the team comes first, the general explanation of the system last -->
+		<section class="karte karte-akzent" aria-labelledby="spiele-titel">
+			<h2 id="spiele-titel" class="klein">Spiele</h2>
+			{#each data.spiele as spiel (spiel)}
+				<p class="ohne-abstand"><strong>Diese Woche:</strong> {spiel}</p>
+			{/each}
+			{#if data.saison && data.saison.modus !== 'Aufbau'}
+				<p class="ohne-abstand"><span class="chip">{data.saison.modusLabel}</span></p>
+			{/if}
+			{#if data.naechstesSpiel && data.spiele.length === 0}
+				<p class="ohne-abstand">
+					Nächstes Spiel: <strong>
+						{wochentagVon(data.naechstesSpiel.datum)}, {datumKurz(data.naechstesSpiel.datum)}, {data
+							.naechstesSpiel.zeit} Uhr
+					</strong>
+					· {data.naechstesSpiel.ort === 'Heim' ? 'gegen' : 'bei'}
+					{data.naechstesSpiel.gegner}
 				</p>
-			</section>
-		{/if}
-
-		{#if data.teamwoche}
-			<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
-		{:else if data.nr}
-			<p class="karte leise ohne-abstand">
-				Teamwoche {data.nr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
-			</p>
-		{:else}
-			<p class="karte leise ohne-abstand">
-				Die Rückrunde beginnt am 18.01.2027. Ab dann steht hier der Schwerpunkt der Woche.
-			</p>
-		{/if}
-
-		<OptionZeile
-			href="/team/rangliste"
-			titel="Rangliste der Woche"
-			text="Zusammen dranbleiben. Freiwillig, zählt nur Einheiten aus dem Wochenplan."
-			icon="stern"
-		/>
+			{/if}
+			<a class="btn btn-sekundaer" href="/team/spielplan">Ganzer Spielplan und Tabelle</a>
+		</section>
 
 		{#if data.training}
 			<section class="karte" aria-labelledby="training-titel">
@@ -133,6 +101,27 @@
 				{/if}
 				<p class="leise ohne-abstand klein-text">Vorschau: Verbindlich bleibt SpielerPlus.</p>
 			</section>
+		{/if}
+
+		<OptionZeile
+			href="/team/rangliste"
+			titel="Rangliste der Woche"
+			text={data.inRangliste
+				? 'Du machst mit. Gezählt werden Einheiten aus deinem Wochenplan.'
+				: 'Freiwillig. Du machst nicht mit und bist für andere nicht sichtbar.'}
+			icon="stern"
+		/>
+
+		{#if data.teamwoche}
+			<TeamwocheKarte woche={data.teamwoche} trainer={data.team.trainer} system={data.system} />
+		{:else if data.nr}
+			<p class="karte leise ohne-abstand">
+				Teamwoche {data.nr}: {data.team.trainer} hat den Schwerpunkt noch nicht freigegeben.
+			</p>
+		{:else}
+			<p class="karte leise ohne-abstand">
+				Die Rückrunde beginnt am 18.01.2027. Ab dann steht hier der Schwerpunkt der Woche.
+			</p>
 		{/if}
 
 		<section class="karte" aria-labelledby="ank-titel">
@@ -181,27 +170,6 @@
 			{/each}
 		</section>
 
-		<section class="karte" aria-labelledby="spiele-titel">
-			<h2 id="spiele-titel" class="klein">Spiele</h2>
-			{#each data.spiele as spiel (spiel)}
-				<p class="ohne-abstand"><strong>Diese Woche:</strong> {spiel}</p>
-			{/each}
-			{#if data.saison && data.saison.modus !== 'Aufbau'}
-				<p class="ohne-abstand"><span class="chip">{data.saison.modusLabel}</span></p>
-			{/if}
-			{#if data.naechstesSpiel && data.spiele.length === 0}
-				<p class="ohne-abstand">
-					Nächstes Spiel: <strong>
-						{wochentagVon(data.naechstesSpiel.datum)}, {datumKurz(data.naechstesSpiel.datum)}, {data
-							.naechstesSpiel.zeit} Uhr
-					</strong>
-					· {data.naechstesSpiel.ort === 'Heim' ? 'gegen' : 'bei'}
-					{data.naechstesSpiel.gegner}
-				</p>
-			{/if}
-			<a class="btn btn-sekundaer" href="/team/spielplan">Ganzer Spielplan und Tabelle</a>
-		</section>
-
 		<!-- Paket 16 (B4): assignments of the team; only free places and the own sign-up are shown -->
 		<section class="karte" aria-labelledby="einsatz-titel">
 			<h2 id="einsatz-titel" class="klein">Einsätze und Helfer</h2>
@@ -248,6 +216,41 @@
 				</article>
 			{/each}
 		</section>
+
+		<section class="karte feld-karte" aria-labelledby="feld-titel">
+			<p class="label-klein">Unser System</p>
+			<h2 id="feld-titel">4-3-3</h2>
+			<!-- pitch: text alternative in the text below, the drawing is decorative -->
+			<svg viewBox="0 0 100 140" class="feld" aria-hidden="true" focusable="false">
+				<rect x="2" y="2" width="96" height="136" rx="3" class="linie" />
+				<line x1="2" y1="70" x2="98" y2="70" class="linie" />
+				<circle cx="50" cy="70" r="11" class="linie" />
+				<rect x="26" y="114" width="48" height="24" class="linie" />
+				<rect x="26" y="2" width="48" height="24" class="linie" />
+				{#each SPOTS as s (s.id)}
+					<g class="spot" class:markiert={data.markiert.includes(s.id)}>
+						<circle cx={s.x} cy={s.y} r="7" />
+						<text x={s.x} y={s.y + 2.4} text-anchor="middle">{s.kurz}</text>
+					</g>
+				{/each}
+			</svg>
+			<p class="leise ohne-abstand">
+				Ballbesitz und Pressing: Torwart, Viererkette, drei im Zentrum, zwei Flügel und eine Spitze.
+				{#if data.position}Deine Position ist hervorgehoben.{/if}
+			</p>
+		</section>
+
+		{#if data.position}
+			<section class="karte" aria-labelledby="rolle-titel">
+				<p class="label-klein">Für dich · {data.position.label}</p>
+				<h2 id="rolle-titel" class="klein">Deine Rolle im 4-3-3</h2>
+				<p class="ohne-abstand">{data.position.rolle}</p>
+				<p class="leise ohne-abstand klein-text">
+					Allgemeiner Hinweis (Entwurf Co-Trainer). Was diese Woche gilt, steht im Schwerpunkt von
+					{data.team.trainer}.
+				</p>
+			</section>
+		{/if}
 
 		{#if data.team.teamziel}
 			<p class="teamziel"><strong>Teamziel:</strong> {data.team.teamziel}</p>

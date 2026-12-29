@@ -76,6 +76,9 @@ test('Training: Generator schlägt vor dem Spiel nur Erholung vor', async ({ pag
 		.getByRole('link', { name: 'Training' })
 		.click();
 	await expect(page.getByRole('heading', { name: 'Training zusammenstellen' })).toBeVisible();
+	// Paket 28: the generator opens on demand and stays open with a result
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('heading', { name: 'Training zusammenstellen' }).click();
 
 	// week 5: friendly on Sunday → Saturday and Sunday only recovery
 	await page.getByLabel('Tag').selectOption('Sa');

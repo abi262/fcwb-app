@@ -24,7 +24,10 @@
 	<form method="POST" action="/demo?/starten" {@attach sperreBeimSenden('Bitte warten …')}>
 		<input type="hidden" name="vorlage" value="neu" />
 		<button type="submit" class="btn {art}">
-			Eigene Demo starten
+			<span class="knopf-text">
+				Eigene Demo starten
+				{#if art === 'haupt'}<small>Neu anfangen, mit kurzer Einführung</small>{/if}
+			</span>
 			{#if art === 'haupt'}{@render pfeil()}{/if}
 		</button>
 	</form>
@@ -90,7 +93,7 @@
 				<span class="zeile">Dein Spiel.</span>
 				<span class="zeile cyan">Dein Aufstieg.</span>
 			</h1>
-			<p class="unterzeile">Trainiere individuell. Wachse mit deinem Team.</p>
+			<p class="unterzeile">Dein Trainingsplan für die Winterpause.</p>
 
 			<div class="knoepfe">
 				{#if !data.demoAktiv}
@@ -112,7 +115,12 @@
 				{:else}
 					{@render neueDemo('haupt')}
 					<details class="auswahl" ontoggle={zeigen}>
-						<summary class="btn kontur">Beispielprofil wählen</summary>
+						<summary class="btn kontur">
+							<span class="knopf-text">
+								Beispielprofil wählen
+								<small>Direkt in eine laufende Woche</small>
+							</span>
+						</summary>
 						<div class="stapel">{@render beispielprofile()}</div>
 					</details>
 				{/if}
@@ -140,12 +148,6 @@
 					Dein Spielstand gehört nur dir. Andere Testpersonen sehen und verändern ihn nicht. Ohne
 					Registrierung, nur mit Beispieldaten.
 				</p>
-				<ul class="erklaerung">
-					<li>
-						<strong>Eigene Demo:</strong> mit kurzer Einführung zu Position, Training und Figur. Überspringbar.
-					</li>
-					<li><strong>Beispielprofil:</strong> direkt in eine laufende Woche.</li>
-				</ul>
 			</section>
 
 			<details class="karte gemeinsam">
@@ -276,6 +278,16 @@
 		color: #fff;
 		list-style: none;
 	}
+	.haupt,
+	.kontur {
+		padding-block: 0.3rem;
+		line-height: 1.25;
+	}
+	.knopf-text small {
+		display: block;
+		font-size: 0.8rem;
+		font-weight: 500;
+	}
 	.kontur::-webkit-details-marker {
 		display: none;
 	}
@@ -328,10 +340,6 @@
 	.stapel h2,
 	.ohne-abstand {
 		margin: 0;
-	}
-	.erklaerung {
-		margin: 0;
-		padding-left: 1.1rem;
 	}
 	.liste {
 		list-style: none;

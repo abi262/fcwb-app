@@ -3,6 +3,7 @@
 	// change the order of «Heute».
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import ZahlenErklaert from '#lib/components/ZahlenErklaert.svelte';
 
 	const BEREICHE = [
 		{
@@ -31,6 +32,7 @@
 			text: 'Spiele, Aufgebot und Mitspieler',
 			ziele: [
 				['/team', 'Team und nächstes Spiel'],
+				['/team/rangliste', 'Rangliste der Woche (freiwillig)'],
 				['/team/spielplan', 'Spielplan und Tabelle']
 			]
 		},
@@ -71,6 +73,11 @@
 			</ul>
 		</section>
 	{/each}
+
+	<section class="karte" aria-labelledby="zahlen-titel">
+		<h2 id="zahlen-titel">Was bedeuten die Zahlen?</h2>
+		<ZahlenErklaert />
+	</section>
 
 	<section class="karte" aria-labelledby="wochen-titel">
 		<h2 id="wochen-titel">Zwei Wochenzahlen</h2>

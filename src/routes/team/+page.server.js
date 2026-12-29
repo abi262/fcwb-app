@@ -32,6 +32,7 @@ import {
 } from '#lib/server/team.js';
 import { DEMO_TEAM_HINWEIS } from '#lib/server/demo.js';
 import { EINSATZ_ARTEN, eigenerStand, freiePlaetze, konflikteFuer } from '#lib/trainerbereich.js';
+import { nimmtTeil } from '#lib/rangliste.js';
 import { teamKarten } from '#lib/server/ardorKarte.js';
 import { sichtbarkeitFuer } from '#lib/ardor.js';
 
@@ -111,6 +112,7 @@ export async function load({ cookies, url, locals }) {
 		trainer,
 		// Paket 21: in an own demo the shared team is only shown (the actions refuse as well)
 		figur: figurFuer(spieler),
+		inRangliste: nimmtTeil(spieler),
 		nurAnsehen: spieler.demo ? DEMO_TEAM_HINWEIS : null,
 		team: { name: TEAM.name, trainer: team.trainer, teamziel: team.teamziel },
 		system: SYSTEM,
