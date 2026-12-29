@@ -5,18 +5,21 @@ Containern. Kein Seed und kein Schreibzugriff ausserhalb davon, kein Push, kein 
 
 ## 1. Testläufe
 
-| Prüfung                                                     | Ergebnis                                                                                               |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Lint (ESLint, Prettier)                                     | ohne Fehler                                                                                            |
-| svelte-check                                                | 0 Fehler, 0 Warnungen                                                                                  |
-| Unit-Tests                                                  | 47 Dateien, 478 Tests bestanden                                                                        |
-| Build mit Schutz vor lokalen Bildern                        | ohne Fehler                                                                                            |
-| E2E, alle 516 Läufe (iPhone in WebKit, Desktop in Chromium) | **496 bestanden, 17 übersprungen, 3 fehlgeschlagen**. Die drei einzeln wiederholt: 15 von 15 bestanden |
-| Repo-Prüfung                                                | keine lokalen Bilder                                                                                   |
+| Prüfung                                                     | Ergebnis                                                                              |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Lint (ESLint, Prettier)                                     | ohne Fehler                                                                           |
+| svelte-check                                                | 0 Fehler, 0 Warnungen                                                                 |
+| Unit-Tests                                                  | 47 Dateien, 478 Tests bestanden                                                       |
+| Build mit Schutz vor lokalen Bildern                        | ohne Fehler                                                                           |
+| E2E, alle 516 Läufe (iPhone in WebKit, Desktop in Chromium) | **499 bestanden, 17 übersprungen, 0 fehlgeschlagen** (Schlusslauf, ohne Wiederholung) |
+| Repo-Prüfung                                                | keine lokalen Bilder                                                                  |
 
-**Zu den drei Fehlern:** Alle in WebKit, alle «Test timeout of 30000ms exceeded»: zwei Tests in `demo.spec.js` (eigene Demo getrennt, axe bei 320 px) und einer in
-`paket23-spiel-aemtli.spec.js` (Spielbericht). Vier Testreihen liefen gleichzeitig auf demselben Computer. Einzeln dauern die Tests 10 bis 26 Sekunden, der längste liegt also
-auch ohne Last nahe an der Grenze. Test und App sind unverändert. Einen vollständigen Lauf ohne Fehler gibt es für diesen Stand nicht.
+**Vorgeschichte des Schlusslaufs:** Der erste vollständige Lauf hatte 496 bestandene, 17 übersprungene und 3 fehlgeschlagene Läufe, alle drei Zeitüberschreitungen (30 s) in WebKit.
+
+- **Ursache, gemessen:** Die Aufzeichnung (`trace`) nahm von jedem Test ein Bildband auf. Ohne Bildband brauchten die drei Tests 12, 10 und 7 statt 22, 16 und 10 Sekunden (je eine Messung). Vier Testreihen gleichzeitig trieben sie über die Grenze.
+- **Behebung:** In `playwright.config.js` ist nur das Bildband ausgeschaltet. Bei Fehlern bleiben Schritte, Seitenstände, Netzwerk und Bildschirmfoto. Zeitgrenze, Tests und Prüfungen sind unverändert, die App auch. Gelaufen wird in zwei statt vier Reihen.
+- **Geprüft und verworfen:** Die Daueranimationen auf «Heute» senken in WebKit unter Windows die Bildrate (rund 12 statt 61 Bilder pro Sekunde). Klicks dauern mit und ohne sie etwa gleich lang. Wie flüssig ein echtes iPhone zeichnet, ist nicht gemessen.
+- **Zusätzlich gefunden:** Der nächste Lauf hatte einen Fehler in einem neuen Test von Paket 28. Er mass zwei Knöpfe nacheinander, während die Seite noch einlief (0.51 statt höchstens 0.5 Pixel). Jetzt misst er beide im selben Augenblick und mit engerer Toleranz: 30 von 30 Wiederholungen bestanden, danach der Schlusslauf.
 
 **Übersprungene Tests:** 16 Läufe erzeugen nur Bilder für die Dokumentation und starten nur auf Wunsch (`SCREENSHOTS=1`). Ein Tastaturtest ist in WebKit ausgeschlossen, weil Tab dort Links
 standardmässig überspringt. In Chromium läuft er.

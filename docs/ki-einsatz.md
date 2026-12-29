@@ -877,6 +877,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Korrigiert:** Der erste Entwurf zählte nur zwei Spieler. Eine neue Beschriftung sagte zuerst «Das sieht niemand». Das stimmte nicht ganz, darum heisst sie jetzt
   «Das zeigt die Liste nie». Ein Satz über meine Programmierkenntnisse, den ich nicht gesagt hatte, ist wieder gestrichen.
   Claude Code hatte «Andere Aktivität» auf «Heute» abgeschwächt. Ein bestehender Test meldete es, der Knopf ist wieder gleichwertig.
+  Ein neuer Test von Claude Code mass zwei bewegte Knöpfe nacheinander und schlug einmal zu Unrecht an. Er ist korrigiert.
 - **Grenze:** Dass die neue Fassung verständlicher ist, ist eine Annahme. Sie ist automatisiert geprüft, nicht mit Menschen.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
 - **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau ansehen, persönliche Texte gegenlesen]_
