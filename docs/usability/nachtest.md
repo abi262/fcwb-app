@@ -3,6 +3,9 @@
 > **Noch nicht durchgeführt.** Entwurf von Claude Code (27.12.2026), von mir zu bestätigen 🔲. Leere Felder bleiben leer, bis jemand getestet hat.
 > Zum Ausdrucken: [Spieler und Trainer mit Protokoll (PDF)](nachtest.pdf).
 
+> Die [KI-gestützte Browserprüfung](ki-browserpruefung-preview59.md) vom 28.12.2026 ist **nicht** dieser Test. Ihre Rollen heissen im PDF N1 bis N4 und
+> TR-N1, gehören aber nicht in die Tabellen unten. Die Codes bleiben für echte Personen frei.
+
 ## Was der Test klären soll
 
 | Frage                                                                         | Warum                                                                              | Aufgabe    |

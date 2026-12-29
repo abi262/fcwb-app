@@ -840,6 +840,20 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 27](testbericht-ardor-xi-27.md).
 - **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 27 ansehen]_
 
+## KI-gestützte Browserprüfung der Vorschau #59 (28./29.12.2026, lokal)
+
+- **[PL] Eigener Auftrag:** Das PDF der Browserprüfung auswerten, Beobachtung und Rolleneinschätzung trennen, Korrekturplan erstellen. Keine
+  Codeänderung, kein Push. Simulierte SUS-Werte und Meinungen nicht in die Evaluation übernehmen.
+- **[KI] Browserprüfung:** Eine KI bediente die Vorschau im Browser und beschrieb den Weg aus fünf simulierten Rollen (vier Spieler, ein Trainer).
+  Werkzeug und Modell stehen nicht im Dokument 🔲 _[ergänzen]_.
+- **[KI] Auswertung durch Claude Code (Claude Opus 5.6):** zehn Seiten gelesen, mit dem Code verglichen, strittige Stellen lokal mit isolierter
+  Testdatenbank nachgemessen, Vorschläge bewertet: [Methode, Befunde und Korrekturplan](usability/ki-browserpruefung-preview59.md).
+- **Fehler der KI:** Der Willkommenstext aus Paket 26 schob die wichtigsten Knöpfe beim ersten Öffnen aus dem Bild. Der bestehende Test prüfte nur
+  einen Spieler ohne diesen Text.
+- **Grenze der KI:** Sie zeigt, ob ein Weg funktioniert, nicht, ob Menschen ihn verstehen. Alle vier Spielerrollen beruhen auf demselben Durchlauf. Das
+  Dokument benutzt die Codes der echten Testpersonen, darum heissen die Rollen hier KI-1 bis KI-4 und KI-T.
+- **Was ich selbst geprüft habe:** 🔲 _[Befunde ansehen, Korrekturplan freigeben]_
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.

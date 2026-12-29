@@ -756,6 +756,11 @@ Kein Test: keine Aufgaben, keine Beobachtung nach Protokoll, kein SUS und kein K
 - **Einfluss auf die Gestaltung:** Positive Rückmeldungen zu Level, Gamification und Anime-Stil haben meine Gestaltung insgesamt beeinflusst. Ob
   sie langfristig motivieren, ist nicht geprüft.
 
+### 12.7 KI-gestützte Browserprüfung (28.12.2026), kein Test mit Menschen
+
+Eine KI hat die Vorschau #59 aus fünf simulierten Rollen bedient. Sie zählt nicht zur Stichprobe. Erfolg, SUS und Aussagen daraus stehen in keiner
+Tabelle dieses Dokuments. [Methode, Befunde und Korrekturplan](usability/ki-browserpruefung-preview59.md)
+
 ## 13. Nachprüfung der Rangliste (Plan, 26.12.2026)
 
 > **Zusammengefasst im [Nachtest](usability/nachtest.md)** (27.12.2026); dort gilt der kürzere Ablauf.

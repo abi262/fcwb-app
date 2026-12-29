@@ -367,3 +367,7 @@ entschieden.
 81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
     - Kontext: Wunsch des Trainers vom 08.12.2026. Heute sind nur die Trainingsorte mehrfach wählbar.
     - Vorschlag: im Trainertest nachfragen, welche Variante gemeint ist, danach Hauptposition plus freiwillige zweite Position.
+82. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?**
+    - Kontext: Vier kleine Änderungen (Einstieg, Rangliste, Aufstellung, Formular) sind geplant, nichts ist umgesetzt
+      ([Korrekturplan](usability/ki-browserpruefung-preview59.md#korrekturplan)).
+    - Vorschlag: ja, vor der ersten Testperson, mit einem gemeinsamen Push. K5 (XP und Saisonpunkte) erst nach dem Nachtest entscheiden.
