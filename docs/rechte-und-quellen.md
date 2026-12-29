@@ -66,13 +66,12 @@ wurden nicht einzeln gelesen. Eine Zuordnung von Pseudonymen zu Personen wird ni
 | Figma-Mockup                                | von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                   | ✅    |
 | Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text | ✅    |
 | Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                              | ✅    |
-| Handskizzen (README 3.2)                    | auf drei Fotos stehen noch handschriftliche Vornamen                                                                                                     | 🔲    |
+| Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                | ✅    |
 | GitHub ausserhalb der aktuellen Dateien     | frühere Stände und ein Issue enthalten noch Vornamen. Der Verlauf bleibt nach meinem Entscheid unverändert                                               | ⚠️    |
 | Live-Datenbank                              | nicht geprüft, kein Zugriff durch die KI                                                                                                                 | 🔲    |
 
 ## Was noch offen ist
 
-| Nr. | Aufgabe                                                                       | Wer            |
-| --- | ----------------------------------------------------------------------------- | -------------- |
-| 1   | Vornamen auf den drei Skizzenfotos abdecken oder Einverständnis einholen      | ich entscheide |
-| 2   | Vornamen im betroffenen Issue und in der Live-Datenbank ersetzen, falls nötig | ich gebe frei  |
+| Nr. | Aufgabe                                                                       | Wer           |
+| --- | ----------------------------------------------------------------------------- | ------------- |
+| 1   | Vornamen im betroffenen Issue und in der Live-Datenbank ersetzen, falls nötig | ich gebe frei |

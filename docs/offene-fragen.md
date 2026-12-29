@@ -13,7 +13,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 3. **Kap. 6 insgesamt freigeben.**
    - Kontext: Der Agent hat 6.1 und 6.2 aus Logbuch und Git-Verlauf ergänzt (Tabelle «Anteil der KI / Mein Anteil» pro Erweiterung, Handlungsspielraum, Eingriffe, Sitzung vom 09.12.). 6.3 ist unverändert.
    - Vorschlag: Lesen und Formulierungen anpassen; 6.3 nach dem Test um die Erfahrungen ab 04.12. ergänzen (Agent mit Terminal, Plan-Modus, Issues/PRs).
-4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.** _Nachtrag 29.12.2026: Offen. Betroffen sind drei Fotos._
+4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.** _Entschieden am 29.12.2026 (ich): Vornamen auf drei Fotos überdeckt, Originale nur lokal._
    - Kontext: Auf den Fotos aus Übung 9 stehen die Vornamen der Personen, die beim Dot-Voting Punkte gegeben haben. Der Auftrag lautete, den Inhalt der Abgabe nicht zu verändern; deshalb sind die Fotos unverändert.
    - Vorschlag: Entweder so lassen (Vornamen, eigene Abgabe) oder die zwei Stellen überdecken; das kann der Agent mit dem bestehenden Skript machen.
 5. **Template-Abweichung: eigenes Unterkapitel 3.4.3 «Setup, Tests und Qualitätssicherung».**
@@ -354,7 +354,7 @@ entschieden.
 77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?** _Entschieden am 27.12.2026 (ich): Entfernt. Die freiwillige Rangliste der Woche und die Spielstatistik aus bestätigten Berichten bleiben._
     - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
     - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.
-78. **Namen der Personas (Paket 27, Datenschutz).** _Entschieden am 29.12.2026 (ich): Pseudonyme Timo, Reto und Sandro. In Texten, Beispieldaten und Screenshots des Repositorys ersetzt. Figma-Mockup am 29.12.2026 von mir ersetzt und nachgeprüft. Offen: drei Skizzenfotos, ein Issue und die Live-Datenbank ([Stand](rechte-und-quellen.md#datenschutz-echte-namen)). Der Git-Verlauf wird nicht umgeschrieben._
+78. **Namen der Personas (Paket 27, Datenschutz).** _Entschieden am 29.12.2026 (ich): Pseudonyme Timo, Reto und Sandro. In Texten, Beispieldaten und Screenshots des Repositorys ersetzt. Figma-Mockup am 29.12.2026 von mir ersetzt und nachgeprüft. Skizzenfotos am selben Tag überdeckt. Offen: ein Issue und die Live-Datenbank ([Stand](rechte-und-quellen.md#datenschutz-echte-namen)). Der Git-Verlauf wird nicht umgeschrieben._
     - Kontext: Die Proto-Personas trugen ursprünglich echte Vornamen. Diese standen im README, im Mockup und in der App. Aussagen eines Mitspielers sind seit Paket 27 ohne Namen formuliert, die neue Auswertung nutzt B1 bis B3.
     - Vorschlag: Die drei Personen kurz um Erlaubnis bitten. Sonst vor der Abgabe erfundene Namen verwenden.
 79. **Umfang der Zustimmung zum Expertenbericht E1.** _Geklärt am 29.12.2026 (ich): Anonymisierte Veröffentlichung erlaubt. [Abschrift ohne Bilder und Metadaten](usability/experten-review-E1.md) aufgenommen._
