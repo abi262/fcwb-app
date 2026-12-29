@@ -1,5 +1,6 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
+import { figurFuer } from '#lib/aussehen.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { GELOESCHT_COOKIE, ZURUECKGESETZT_COOKIE } from '#lib/cookies.js';
 import { zaehltAlsErledigt } from '#lib/status.js';
@@ -90,6 +91,7 @@ async function dashboard(uebersicht, wochenNr) {
 				wann: `${datumKurz(e.datum)}, ${tageBis(e.datum, heute)}`
 			})),
 		beteiligung: beteiligung(uebersicht),
+		trainer: team.trainer,
 		teamziel: {
 			text: team.teamziel ?? '',
 			rev: team.teamzielRev ?? 0,
@@ -101,7 +103,7 @@ async function dashboard(uebersicht, wochenNr) {
 
 // Trainer overview: all players with their training plan (README 4.1.2) and the units
 // planned by hand for the first player (as before the plans existed)
-export async function load({ url, cookies }) {
+export async function load({ url, cookies, locals }) {
 	const liste = await db.getSpielerListe();
 	if (!liste || liste.length === 0) error(503, DATEN_FEHLER);
 
@@ -116,6 +118,8 @@ export async function load({ url, cookies }) {
 			_id: spieler._id,
 			name: spieler.name,
 			position: positionText(spieler.profil),
+			gruppe: spieler.profil?.position ?? null,
+			figur: figurFuer(spieler),
 			plan,
 			erledigt: einheiten.filter((e) => zaehltAlsErledigt(e.status)).length,
 			total: einheiten.length,
@@ -141,6 +145,7 @@ export async function load({ url, cookies }) {
 		),
 		// only what the page shows: no profile, notes or review answers reach the browser (Paket 08)
 		spieler: { _id: liste[0]._id, name: liste[0].name },
+		co: locals.trainer?.rolle === 'co',
 		einheiten: einheitenErster,
 		uebersicht,
 		dashboard: await dashboard(uebersicht, aktuelleSaisonWoche(liste[0])),

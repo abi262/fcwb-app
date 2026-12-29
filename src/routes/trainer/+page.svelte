@@ -2,6 +2,11 @@
 	// Paket 23: five short areas instead of one long page (?bereich=…). The overview is the control centre
 	// with real data only; every form is in exactly one area.
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import OptionZeile from '#lib/components/OptionZeile.svelte';
+	import { page } from '$app/state';
+	import { POSITION_LABEL } from '#lib/planung.js';
 	import Wochenstand from '#lib/components/Wochenstand.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import TrainerEinheit from '#lib/components/TrainerEinheit.svelte';
@@ -16,6 +21,23 @@
 	let bereich = $derived(form?.teamzielFehler ? 'organisation' : data.bereich);
 	let titel = $derived(BEREICHE.find((b) => b.id === bereich)?.text ?? '');
 	let spiel = $derived(d.termin ? `?spiel=${d.termin.terminId}` : '');
+	// Paket 29: the four things a trainer does most, one tap away
+	let schnell = $derived([
+		{ href: '/trainer?bereich=planung', text: 'Training planen', icon: 'kalender' },
+		{ href: `/trainer/aufstellung${spiel}`, text: 'Aufstellung erstellen', icon: 'taktik' },
+		{ href: '/trainer?bereich=mannschaft', text: 'Mannschaft verwalten', icon: 'team' },
+		{ href: `/trainer/team${spiel}#bericht-titel`, text: 'Spielbericht erfassen', icon: 'buch' }
+	]);
+	// search and filter of the players: a GET form, so it works without JavaScript
+	let suche = $derived((page.url.searchParams.get('suche') ?? '').trim());
+	let gruppe = $derived(page.url.searchParams.get('position') ?? '');
+	let gefiltert = $derived(
+		data.uebersicht.filter(
+			(s) =>
+				(!gruppe || s.gruppe === gruppe) &&
+				s.name.toLocaleLowerCase('de').includes(suche.toLocaleLowerCase('de'))
+		)
+	);
 	const BALKEN = [
 		{ id: 'zugesagt', text: 'Zugesagt' },
 		{ id: 'unsicher', text: 'Unsicher' },
@@ -94,12 +116,31 @@
 		<div class="coach">
 			<img src="/ardor23/trainer.webp" alt="" width="860" height="1075" decoding="async" />
 			<div>
-				<p class="gross">Dein Team.</p>
-				<p class="gross cyan">Dein Plan.</p>
+				<p class="gross">Hallo {data.co ? 'Co-Trainer' : d.trainer}.</p>
+				<p class="gross cyan">Dein Team. Dein Plan.</p>
 			</div>
 		</div>
 
 		{@render spielKarte(true)}
+
+		<nav aria-label="Schnellzugriff">
+			<ul class="schnell">
+				{#each schnell as s (s.text)}
+					<li>
+						<a href={s.href}><Icon name={s.icon} groesse={26} /><span>{s.text}</span></a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+
+		{#if d.woche}
+			<OptionZeile
+				href="/trainer/woche/{d.woche.nr}"
+				titel="Schwerpunkt der Woche {d.woche.nr}"
+				text="{d.woche.schwerpunkt} · {d.woche.status}"
+				icon="stern"
+			/>
+		{/if}
 
 		<section class="karte" aria-labelledby="erledigen-titel">
 			<h2 id="erledigen-titel">Zu erledigen</h2>
@@ -142,20 +183,62 @@
 			{/if}
 		</section>
 	{:else if bereich === 'planung'}
-		{#if d.woche}
-			<section class="karte" aria-labelledby="woche-titel">
-				<p class="label-klein">Diese Woche · Woche {d.woche.nr} von 12</p>
-				<h2 id="woche-titel">{d.woche.schwerpunkt}</h2>
-				<p class="ohne-abstand">Status: <strong>{d.woche.status}</strong></p>
-				<a class="btn btn-sekundaer termin-aktion" href="/trainer/woche/{d.woche.nr}">
-					Aktuelle Woche öffnen
-				</a>
-			</section>
-		{/if}
+		<!-- Paket 29: four kinds of planning, each with one sentence about who it is for -->
+		<nav aria-label="Weitere Planung">
+			<ul class="arten">
+				<li>
+					<OptionZeile
+						href={d.woche ? `/trainer/woche/${d.woche.nr}` : '/trainer/woche'}
+						titel="Mannschaftstraining"
+						text={d.woche
+							? `Aktuelle Woche ${d.woche.nr}: ${d.woche.schwerpunkt} · ${d.woche.status}`
+							: 'Schwerpunkt der aktuellen Woche für alle'}
+						icon="team"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/trainer?bereich=mannschaft#spieler-titel"
+						titel="Individualtraining"
+						text="Spieler wählen und einen Trainingsplan zuteilen"
+						icon="profil"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/trainer/woche"
+						titel="Wochenplanung"
+						text="Teamwochen planen und freigeben, alle 12 Wochen"
+						icon="kalender"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/uebungen?von=trainer"
+						titel="Übungsbibliothek"
+						text="Übungen mit Bild, Ziel, Material und Ablauf"
+						icon="training"
+					/>
+				</li>
+				<li>
+					<!-- Exercise clips: released one by one (README 4.1.7) -->
+					<OptionZeile
+						href="/trainer/videos"
+						titel="Übungsvideos prüfen und freigeben"
+						text="Erst danach für Spieler sichtbar"
+						icon="video"
+					/>
+				</li>
+			</ul>
+		</nav>
 
 		<section aria-labelledby="liste-titel" class="einzeln">
-			<h2 id="liste-titel">Alle Einheiten dieser Woche</h2>
-			<p class="leise ohne-abstand">Einzeln geplant für {data.spieler.name}.</p>
+			<h2 id="liste-titel">Einheiten dieser Woche</h2>
+			<p class="fuer-spieler">
+				<Icon name="profil" groesse={20} /><span>
+					Einzeln geplant für <strong>{data.spieler.name}</strong>
+				</span>
+			</p>
 			<a class="btn btn-primaer" href="/trainer/neu">+ Neue Einheit erfassen</a>
 
 			<Wochenstand erledigt={anzahlErledigt} total={data.einheiten.length} />
@@ -177,49 +260,82 @@
 				</ul>
 			{/if}
 		</section>
-		<!-- Paket 28: one main action (new unit); the other two ways are rows below the list -->
-		<nav class="wege" aria-label="Weitere Planung">
-			<a class="karte weg" href="/trainer/woche">
-				<strong>Teamwochen planen und freigeben</strong><span>Schwerpunkt für alle Spieler</span>
-			</a>
-			<!-- Exercise clips: released one by one (README 4.1.7) -->
-			<a class="karte weg" href="/trainer/videos">
-				<strong>Übungsvideos prüfen und freigeben</strong><span>
-					Erst danach für Spieler sichtbar
-				</span>
-			</a>
-		</nav>
 	{:else if bereich === 'mannschaft'}
-		<nav class="wege" aria-label="Aufgebot">
-			<a class="karte weg" href="/trainer/team{spiel}#aufgebot-titel">
-				<strong>Aufgebot</strong><span>Spieler für das nächste Spiel wählen</span>
-			</a>
-			<a class="karte weg" href="/trainer/team{spiel}#rueck-titel">
-				<strong>Rückmeldungen</strong><span>Zusagen, Absagen und offene Antworten</span>
-			</a>
-			<a class="karte weg" href="/trainer/team{spiel}#ank-titel">
-				<strong>Ankündigung</strong><span>Nachricht oder Umfrage an das Team</span>
-			</a>
+		<nav aria-label="Aufgebot">
+			<ul class="arten">
+				<li>
+					<OptionZeile
+						href="/trainer/team{spiel}#aufgebot-titel"
+						titel="Aufgebot"
+						text="Spieler für das nächste Spiel wählen"
+						icon="team"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/trainer/team{spiel}#rueck-titel"
+						titel="Rückmeldungen"
+						text="Zusagen, Absagen und offene Antworten"
+						icon="haken"
+					/>
+				</li>
+			</ul>
 		</nav>
 		<!-- Training plans per player (README 4.1.2) -->
 		<section aria-labelledby="spieler-titel">
 			<h2 id="spieler-titel">Spieler und Trainingspläne</h2>
+			<p class="ohne-abstand">
+				{data.uebersicht.length} Spieler · {data.uebersicht.filter((s) => s.plan).length} mit Trainingsplan
+				· {data.uebersicht.reduce((n, s) => n + s.erledigt, 0)} von
+				{data.uebersicht.reduce((n, s) => n + s.total, 0)} Einheiten erledigt
+			</p>
+			<form method="GET" class="filter" role="search">
+				<input type="hidden" name="bereich" value="mannschaft" />
+				<div>
+					<label for="f-suche">Name</label>
+					<input id="f-suche" name="suche" type="search" maxlength="40" value={suche} />
+				</div>
+				<div>
+					<label for="f-position">Position</label>
+					<select id="f-position" name="position" value={gruppe}>
+						<option value="">Alle</option>
+						{#each Object.entries(POSITION_LABEL) as [id, text] (id)}
+							<option value={id}>{text}</option>
+						{/each}
+					</select>
+				</div>
+				<button class="btn btn-sekundaer">Filtern</button>
+			</form>
+			{#if suche || gruppe}
+				<p class="ohne-abstand" role="status">
+					{gefiltert.length} von {data.uebersicht.length} Spielern.
+					<a href="/trainer?bereich=mannschaft#spieler-titel">Alle zeigen</a>
+				</p>
+			{/if}
 			<ul class="liste">
-				{#each data.uebersicht as s (s._id)}
+				{#each gefiltert as s (s._id)}
 					<li>
 						<a class="karte spieler-zeile" href={`/trainer/spieler/${s._id}`}>
-							<span class="titel">{s.name}</span>
-							<span class="leise">
-								{s.position ?? 'Profil fehlt noch'}
+							<span class="portrait">
+								<CharakterFigur figur={s.figur} ansicht="portrait" effekte={0} traege />
 							</span>
-							<span class="plan" class:ohne-plan={!s.plan}>
-								{#if s.plan}
-									{s.plan.name} · Woche {s.plan.nr} von {s.plan.wochen}
-								{:else}
-									Kein Trainingsplan
-								{/if}
+							<span class="angaben">
+								<span class="titel">{s.name}</span>
+								<span class="leise">{s.position ?? 'Profil fehlt noch'}</span>
+								<span class="plan" class:ohne-plan={!s.plan}>
+									{#if s.plan}
+										{s.plan.name} · Woche {s.plan.nr} von {s.plan.wochen}
+									{:else if s.total}
+										Einzelne Einheiten, noch kein Trainingsplan
+									{:else}
+										Noch kein Trainingsplan
+									{/if}
+								</span>
+								<span class="mini-balken" aria-hidden="true">
+									<span style:width="{s.total ? (100 * s.erledigt) / s.total : 0}%"></span>
+								</span>
+								<span class="leise">{s.erledigt} von {s.total} Einheiten erledigt</span>
 							</span>
-							<span class="leise">{s.erledigt} von {s.total} Einheiten erledigt</span>
 						</a>
 						<!-- Paket 08: progress of the last 4 weeks; private notes stay private -->
 						<details class="verlauf">
@@ -253,27 +369,47 @@
 	{:else if bereich === 'spieltag'}
 		{@render spielKarte(false)}
 
-		<nav class="wege" aria-label="Spieltag">
-			<a class="karte weg" href="/trainer/aufstellung{spiel}">
-				<strong>Aufstellung</strong><span>Taktiktafel, Formation, Veröffentlichen</span>
-			</a>
-			<a class="karte weg" href="/trainer/live{spiel}">
-				<strong>Live-Modus</strong><span>Startelf, Tore, Karten, Wechsel, Spielende</span>
-			</a>
-			<a class="karte weg" href="/trainer/team{spiel}#bericht-titel">
-				<strong>Spielbericht</strong><span>Resultat und Spielminuten prüfen und bestätigen</span>
-			</a>
-			<a class="karte weg" href="/trainer/team{spiel}#zeit-titel">
-				<strong>Kurzfristige Änderung</strong><span>Neue Zeit melden, Zusagen neu einholen</span>
-			</a>
-		</nav>
+		<!-- Paket 29: the match day in the order it happens -->
+		{#each [{ titel: 'Vor dem Spiel', wege: [['/trainer/team' + spiel + '#aufgebot-titel', 'Aufgebot', 'Spieler aufbieten', 'team'], ['/trainer/team' + spiel + '#rueck-titel', 'Rückmeldungen', 'Zusagen, Absagen und offene Antworten', 'haken'], ['/trainer/aufstellung' + spiel, 'Aufstellung und Taktik', 'Taktiktafel, Formation, Veröffentlichen', 'taktik'], ['/trainer/team' + spiel + '#zeit-titel', 'Kurzfristige Änderung', 'Neue Zeit melden, Zusagen neu einholen', 'uhr']] }, { titel: 'Während des Spiels', wege: [['/trainer/live' + spiel, 'Live-Modus', 'Tore, Vorlagen, Auswechslungen und Karten', 'spiel']] }, { titel: 'Nach dem Spiel', wege: [['/trainer/team' + spiel + '#bericht-titel', 'Spielbericht', 'Resultat und Einsatzminuten prüfen und bestätigen', 'buch'], ['/team?bereich=statistik', 'Statistik', 'Entsteht aus den bestätigten Berichten', 'verlauf']] }] as phase, i (phase.titel)}
+			<section class="phase" aria-labelledby="phase-{i}">
+				<h2 id="phase-{i}"><span class="nr" aria-hidden="true">{i + 1}</span>{phase.titel}</h2>
+				<ul class="arten">
+					{#each phase.wege as [href, name, text, icon] (href)}
+						<li><OptionZeile {href} titel={name} {text} {icon} /></li>
+					{/each}
+				</ul>
+			</section>
+		{/each}
 	{:else}
-		<nav class="wege" aria-label="Organisation">
-			<a class="karte weg" href="/trainer/einsaetze">
-				<strong>Einsätze und Helfer ({d.einsaetze})</strong><span>
-					Ämtli, Helfer, Anlässe und Fahrten
-				</span>
-			</a>
+		<nav aria-label="Organisation">
+			<ul class="arten">
+				<li>
+					<OptionZeile
+						href="/trainer/team{spiel}#ank-titel"
+						titel="Ankündigungen und Umfragen"
+						text="Nachricht oder Frage an das ganze Team"
+						icon="megafon"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/trainer/team{spiel}#rueck-titel"
+						titel="Rückmeldungen"
+						text={d.balken
+							? `${d.balken.offen} offen für ${d.termin.gegner}`
+							: 'Noch kein Aufgebot, noch keine Antworten'}
+						icon="haken"
+					/>
+				</li>
+				<li>
+					<OptionZeile
+						href="/trainer/einsaetze"
+						titel="Einsätze und Helfer ({d.einsaetze})"
+						text="Ämtli, Helfer, Anlässe und Fahrten: wer, wann, freie Plätze"
+						icon="team"
+					/>
+				</li>
+			</ul>
 		</nav>
 		{#if d.offeneEinsaetze.length}
 			<section class="karte" aria-label="Freie Helferplätze">
@@ -460,26 +596,120 @@
 		font-size: 0.75rem;
 		font-weight: 700;
 	}
-	.wege {
+	.arten,
+	.schnell {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.schnell {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	}
+	.schnell a {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.4rem;
+		height: 100%;
+		min-height: 84px;
+		padding: 0.8rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius);
+		background: var(--karte-akzent);
+		color: var(--text);
+		font-weight: 800;
+		text-decoration: none;
+	}
+	.schnell a:hover {
+		border-color: var(--eis);
+	}
+	.schnell a :global(svg) {
+		color: var(--akzent-text);
+	}
+	.phase {
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
 	}
-	.weg {
+	.phase h2 {
 		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+	}
+	.nr {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.9rem;
+		height: 1.9rem;
+		border-radius: 50%;
+		background: var(--blau);
+		color: var(--auf-akzent);
+		font:
+			800 1rem Arial,
+			sans-serif;
+	}
+	.fuer-spieler {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--radius);
+		background: var(--blau-hell);
+	}
+	.filter {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+		align-items: end;
+		gap: 0.5rem;
+		margin: 0.7rem 0;
+	}
+	.filter label {
+		display: block;
+		margin-bottom: 0.2rem;
+		font-weight: 700;
+	}
+	.filter input,
+	.filter select {
+		width: 100%;
+		min-height: 48px;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid var(--rand);
+		border-radius: var(--radius);
+		background: var(--flaeche-tief);
+		color: var(--text);
+		font: inherit;
+	}
+	.portrait {
+		flex: none;
+		width: 60px;
+		height: 60px;
+		overflow: hidden;
+		border: 2px solid var(--rand);
+		border-radius: 50%;
+	}
+	.angaben {
+		display: flex;
+		flex: 1;
 		flex-direction: column;
 		gap: 0.1rem;
-		min-height: 56px;
-		padding: 0.8rem 1rem;
-		color: var(--text-leise);
-		text-decoration: none;
+		min-width: 0;
 	}
-	.weg strong {
-		color: var(--akzent-text);
-		font-size: 1.08rem;
+	.mini-balken {
+		height: 6px;
+		margin: 0.25rem 0 0.1rem;
+		overflow: hidden;
+		border-radius: var(--radius-rund);
+		background: var(--blau-hell);
 	}
-	.weg:hover {
-		border-color: var(--eis);
+	.mini-balken span {
+		display: block;
+		height: 100%;
+		background: var(--balken-verlauf);
 	}
 	.ohne-abstand {
 		margin: 0;
@@ -593,8 +823,8 @@
 	}
 	.spieler-zeile {
 		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
+		align-items: center;
+		gap: 0.8rem;
 		padding: 0.75rem 1rem;
 		color: var(--text);
 		text-decoration: none;

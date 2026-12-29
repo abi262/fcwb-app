@@ -28,5 +28,6 @@ export const ICON_PFADE = {
 	suche: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5',
 	megafon: 'M4 10v4h3l8 4V6l-8 4zM18.5 9.5a4 4 0 0 1 0 5M8 14.5V19h2.5v-3',
 	wechsel: 'M5 8h13M14.5 4.5L18 8l-3.5 3.5M19 16H6M9.5 12.5L6 16l3.5 3.5',
+	'karte-rot': 'M7 4h10v16H7z',
 	fahne: 'M6 21V4M6 5h11l-2.5 3.5L17 12H6'
 };

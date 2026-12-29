@@ -2,6 +2,7 @@
 	// Paket 23: match report entered after the game. The trainer enters who really started, the
 	// substitutions, sendings-off and the final whistle; the minutes are calculated (spielminuten.js, the
 	// server checks and calculates again). Goals, substitutions and cards: any number of rows.
+	// Paket 29: six numbered steps from the result to the confirmation; a summary shows what is missing.
 	// Old reports without a starting eleven stay readable: their minutes are shown as entered by hand.
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { spieleDurch } from '#lib/spielminuten.js';
@@ -30,7 +31,9 @@
 			standard: einzeln('standard').map(zeile),
 			defensiv: einzeln('defensiv').map(zeile),
 			elf: bericht?.startelf?.length ? [...bericht.startelf] : [...vorschlagElf],
-			ende: bericht?.spielende ?? 90
+			ende: bericht?.spielende ?? 90,
+			fuer: bericht?.toreFuer ?? null,
+			gegen: bericht?.toreGegen ?? null
 		};
 	}
 	const start = startwerte();
@@ -41,6 +44,9 @@
 	let defensiv = $state(start.defensiv);
 	let elf = $state(start.elf);
 	let ende = $state(start.ende);
+	let fuer = $state(start.fuer);
+	let gegen = $state(start.gegen);
+	let offeneTore = $derived((fuer ?? 0) - tore.filter((t) => t.spielerId).length);
 
 	const nameVon = (id) => spieler.find((s) => s.id === id)?.name ?? 'Ein Spieler';
 	const zahl = (wert) => (wert === '' || wert == null ? null : Number(wert));
@@ -70,6 +76,10 @@
 	const weg = (liste, z) => liste.filter((x) => x.nr !== z.nr);
 </script>
 
+{#snippet schritt(nummer, text)}
+	<h3 id="schritt-{nummer}"><span class="nr" aria-hidden="true">{nummer}</span>{text}</h3>
+{/snippet}
+
 {#snippet auswahl(name, id, label, wert, leer)}
 	<label class="sr-only" for={id}>{label}</label>
 	<select {id} {name} value={wert ?? ''}>
@@ -82,28 +92,15 @@
 	<input type="hidden" name="spiel" value={spielId} />
 	<input type="hidden" name="rev" value={rev} />
 
+	{@render schritt(1, 'Endresultat')}
 	<div class="drei">
 		<label>
 			Tore FCWB
-			<input
-				name="toreFuer"
-				type="number"
-				min="0"
-				max="30"
-				required
-				defaultValue={bericht?.toreFuer ?? ''}
-			/>
+			<input name="toreFuer" type="number" min="0" max="30" required bind:value={fuer} />
 		</label>
 		<label>
 			Gegentore
-			<input
-				name="toreGegen"
-				type="number"
-				min="0"
-				max="30"
-				required
-				defaultValue={bericht?.toreGegen ?? ''}
-			/>
+			<input name="toreGegen" type="number" min="0" max="30" required bind:value={gegen} />
 		</label>
 		<label>
 			Spielende (Min.)
@@ -111,11 +108,18 @@
 		</label>
 	</div>
 
+	{@render schritt(2, 'Torschützen und Vorlagen')}
 	<fieldset>
-		<legend>Tore und Vorlagen</legend>
+		<legend class="sr-only">Tore und Vorlagen</legend>
 		{#each tore as z, i (z.nr)}
 			<div class="zeile tor">
-				<div>{@render auswahl('tor', `tor-${i}`, `Tor ${i + 1}`, z.spielerId, 'Torschütze')}</div>
+				<div>
+					<label class="sr-only" for="tor-{i}">Tor {i + 1}</label>
+					<select id="tor-{i}" name="tor" bind:value={z.spielerId}>
+						<option value={undefined}>Torschütze</option>
+						{#each spieler as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
+					</select>
+				</div>
 				<div>
 					{@render auswahl(
 						'tor-assist',
@@ -150,6 +154,7 @@
 		</button>
 	</fieldset>
 
+	{@render schritt(3, 'Auswechslungen')}
 	<details class="unterteil" open={elf.length > 0 && elf.length < 11}>
 		<summary>
 			<strong>Tatsächliche Startelf</strong> <span class="leise">{elf.length} von 11</span>
@@ -166,7 +171,7 @@
 	</details>
 
 	<fieldset>
-		<legend>Auswechslungen</legend>
+		<legend class="sr-only">Auswechslungen</legend>
 		{#each wechsel as z, i (z.nr)}
 			<div class="zeile wechsel">
 				<label class="sr-only" for="w-min-{i}">Minute von Wechsel {i + 1}</label>
@@ -204,6 +209,7 @@
 		</button>
 	</fieldset>
 
+	{@render schritt(4, 'Karten und besondere Leistungen')}
 	<details class="unterteil" open={karten.length + standard.length + defensiv.length > 0}>
 		<summary>
 			<strong>Karten und weitere Aktionen</strong> <span class="leise">freiwillig</span>
@@ -264,8 +270,8 @@
 		{/each}
 	</details>
 
-	<section class="minuten" aria-labelledby="minuten-titel">
-		<h3 id="minuten-titel">Einsatzminuten</h3>
+	<section class="minuten" aria-labelledby="schritt-5">
+		{@render schritt(5, 'Berechnete Einsatzminuten')}
 		{#if vorschau.fehler}
 			<p class="warnung" role="status">{vorschau.fehler}</p>
 		{:else if vorschau.zuverlaessig}
@@ -300,6 +306,29 @@
 		{/if}
 	</section>
 
+	{@render schritt(6, 'Zusammenfassung und Bestätigung')}
+	<ul class="zusammen" aria-live="polite">
+		<li>
+			Resultat: <strong>{fuer == null || gegen == null ? 'fehlt noch' : `${fuer}:${gegen}`}</strong>
+		</li>
+		<li>
+			Torschützen: <strong>
+				{offeneTore === 0
+					? 'vollständig'
+					: offeneTore > 0
+						? `${offeneTore} noch nicht erfasst`
+						: `${-offeneTore} mehr als Tore im Resultat`}
+			</strong>
+		</li>
+		<li>
+			Auswechslungen: <strong>{wechsel.length}</strong> · Karten: <strong>{karten.length}</strong>
+		</li>
+		<li>
+			Einsatzminuten: <strong>
+				{vorschau.fehler ? 'bitte prüfen' : vorschau.zuverlaessig ? 'berechnet' : 'unbekannt'}
+			</strong>
+		</li>
+	</ul>
 	<label class="haken">
 		<input type="checkbox" name="bestaetigt" value="ja" checked={bericht?.bestaetigt} />
 		Bericht ist geprüft und bestätigt
@@ -331,6 +360,37 @@
 	h3,
 	p {
 		margin: 0;
+	}
+	h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin-top: 0.6rem;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--rand-leicht);
+		font-size: 1.1rem;
+	}
+	.nr {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.7rem;
+		height: 1.7rem;
+		border-radius: 50%;
+		background: var(--blau);
+		color: var(--auf-akzent);
+		font-weight: 800;
+		font-size: 0.95rem;
+	}
+	.zusammen {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		margin: 0;
+		padding: 0.7rem 0.9rem;
+		border-radius: var(--radius);
+		background: var(--flaeche-tief);
+		list-style: none;
 	}
 	.drei {
 		display: grid;

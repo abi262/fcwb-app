@@ -18,7 +18,10 @@ test('360 px: all three released clips show with the poster of the same name, or
 }) => {
 	await page.setViewportSize({ width: 360, height: 780 });
 	await page.goto('/uebungen');
-	await expect(page.getByRole('heading', { level: 2 })).toHaveText(CLIPS.map((c) => c.titel));
+	// Paket 29: the clips are one part of the library now (below the exercises with instructions)
+	await expect(
+		page.getByRole('list', { name: 'Kurzübungen mit Video' }).getByRole('heading')
+	).toHaveText(CLIPS.map((c) => c.titel));
 	await expect(page.getByText('Hände an Wand · Körper bleibt in einer Linie')).toBeVisible();
 	await expect(page.getByText('noch nicht vom Trainer freigegeben')).toHaveCount(0);
 	let dateien = 0;

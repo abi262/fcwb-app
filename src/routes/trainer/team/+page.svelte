@@ -6,6 +6,7 @@
 	import SpielberichtFormular from '#lib/components/SpielberichtFormular.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
+	import { POSITION_LABEL } from '#lib/planung.js';
 
 	let { data, form } = $props();
 
@@ -25,6 +26,17 @@
 		const drin = JSON.stringify(bericht ?? {});
 		return data.spieler.filter((s) => t.aufgebot.includes(s.id) || drin.includes(s.id));
 	});
+	// Paket 29: call-up grouped by position, with the reply as text and colour
+	let gruppen = $derived(
+		[...Object.entries(POSITION_LABEL), [null, 'Position offen']]
+			.map(([id, text]) => ({ text, spieler: data.spieler.filter((s) => s.gruppe === id) }))
+			.filter((g) => g.spieler.length)
+	);
+	let gewaehltAnzahl = $state(null);
+	const zaehlen = (e) =>
+		(gewaehltAnzahl = e.currentTarget.querySelectorAll('[name="spieler"]:checked').length);
+	const antwortVon = (id) =>
+		data.rueckmeldungen.find((r) => r.spielerId === id)?.antwort ?? 'offen';
 	let offeneAntworten = $derived(data.zusammenfassung.offen + data.zusammenfassung.erneut);
 
 	// Paket 23: which section is open. After an action the one just used, otherwise the next step:
@@ -89,20 +101,37 @@
 			Nur aufgebotene Spieler können für das Spiel antworten. Das Teamtraining gilt automatisch für
 			alle.
 		</p>
-		<form method="POST" action="?/aufgebot" class="formular" {@attach sperreBeimSenden()}>
+		<form
+			method="POST"
+			action="?/aufgebot"
+			class="formular"
+			onchange={zaehlen}
+			{@attach sperreBeimSenden()}
+		>
 			<input type="hidden" name="spiel" value={t.terminId} />
 			<fieldset>
 				<legend>Spieler aufbieten</legend>
-				{#each data.spieler as s (s.id)}
-					<label class="haken">
-						<input
-							type="checkbox"
-							name="spieler"
-							value={s.id}
-							checked={t.aufgebot.includes(s.id)}
-						/>
-						<span>{s.name} <span class="leise">· {s.position}</span></span>
-					</label>
+				<p class="ohne-abstand" role="status">
+					<strong>{gewaehltAnzahl ?? t.aufgebot.length}</strong> von {data.spieler.length} ausgewählt
+				</p>
+				{#each gruppen as g (g.text)}
+					<p class="gruppe">{g.text}</p>
+					{#each g.spieler as s (s.id)}
+						<label class="haken">
+							<input
+								type="checkbox"
+								name="spieler"
+								value={s.id}
+								checked={t.aufgebot.includes(s.id)}
+							/>
+							<span class="wer">{s.name} <span class="leise">· {s.position}</span></span>
+							{#if t.aufgebot.includes(s.id)}
+								<span class="antwort {antwortVon(s.id)}">
+									{data.antworten[antwortVon(s.id)] ?? 'Offen'}
+								</span>
+							{/if}
+						</label>
+					{/each}
 				{/each}
 			</fieldset>
 			<button class="btn btn-primaer">Aufgebot speichern</button>
@@ -294,6 +323,11 @@
 		<p class="leise ohne-abstand">
 			Nur ein bestätigter Bericht zählt in der Statistik. Die Einsatzminuten rechnet die App aus.
 		</p>
+		{#if data.liveBeendet && !data.bericht}
+			<a class="btn btn-primaer" href="/trainer/live?spiel={t.terminId}#bericht-titel">
+				Aus dem Live-Modus übernehmen
+			</a>
+		{/if}
 		{#if data.bericht?.korrigiert}
 			<p class="warnung ohne-abstand" role="status">
 				Nach der Bestätigung korrigiert: Der Bericht zählt erst wieder, wenn er neu bestätigt ist.
@@ -367,6 +401,34 @@
 	legend,
 	label {
 		font-weight: 700;
+	}
+	.gruppe {
+		margin: 0.6rem 0 0;
+		color: var(--akzent-text);
+		font-size: var(--schrift-klein);
+		font-weight: 800;
+	}
+	.wer {
+		flex: 1;
+		min-width: 0;
+	}
+	.antwort {
+		padding: 0.1rem 0.55rem;
+		border: 1px solid currentcolor;
+		border-radius: var(--radius-rund);
+		color: var(--text-leise);
+		font-size: var(--schrift-klein);
+		font-weight: 700;
+	}
+	.antwort.dabei,
+	.antwort.verspaetet {
+		color: var(--gruen);
+	}
+	.antwort.unsicher {
+		color: var(--gelb);
+	}
+	.antwort.abwesend {
+		color: var(--rot);
 	}
 	.haken {
 		display: flex;

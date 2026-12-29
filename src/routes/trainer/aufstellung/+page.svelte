@@ -1,5 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
+	import Spielfeld from '#lib/components/Spielfeld.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { datumKurz } from '#lib/spielplan.js';
@@ -75,39 +77,54 @@
 	{/if}
 
 	<section class="karte" aria-labelledby="feld-titel">
-		<h2 id="feld-titel">Spielfeld {data.formation}</h2>
+		<div class="kopfzeile">
+			<h2 id="feld-titel">Spielfeld {data.formation}</h2>
+			<span class="zustand" class:live={data.veroeffentlicht?.gleich}>
+				{!data.veroeffentlicht
+					? 'Entwurf'
+					: data.veroeffentlicht.gleich
+						? '✓ Veröffentlicht'
+						: 'Entwurf geändert'}
+			</span>
+		</div>
 		<p class="leise ohne-abstand">
 			Position antippen, dann Spieler wählen oder mit einer anderen Position tauschen.
 		</p>
-		<div class="feld">
-			<span class="linie mitte" aria-hidden="true"></span>
-			<span class="linie strafraum" aria-hidden="true"></span>
-			<ul>
-				{#each data.spots as s (s.id)}
-					<li style:left="{s.x}%" style:top="{(s.y / 140) * 100}%">
-						<a
-							class="spot"
-							class:leer={!s.name}
-							class:fremd={s.fremd}
-							class:abgesagt={s.abgesagt}
-							class:gewaehlt={data.wahl === s.id}
-							href="{basis(t.terminId)}&wahl={s.id}#auswahl-titel"
-							aria-current={data.wahl === s.id ? 'true' : undefined}
-						>
-							<span class="kurz">{s.kurz}</span>
-							<span class="name">{s.name ?? 'offen'}</span>
-							<span class="sr-only">
-								{s.fremd ? ', positionsfremd' : ''}{s.abgesagt ? ', hat abgesagt' : ''}
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
+		<Spielfeld
+			beschriftung="Positionen auf dem Feld"
+			spots={data.spots.map((s) => ({
+				...s,
+				gewaehlt: data.wahl === s.id,
+				hinweis: [s.fremd && 'positionsfremd', s.abgesagt && 'hat abgesagt']
+					.filter(Boolean)
+					.join(', '),
+				href: `${basis(t.terminId)}&wahl=${s.id}#auswahl-titel`
+			}))}
+		/>
 		<p class="legende leise ohne-abstand">
 			<span class="punkt fremd" aria-hidden="true"></span> positionsfremd ·
 			<span class="punkt abgesagt" aria-hidden="true"></span> hat abgesagt
 		</p>
+	</section>
+
+	<section class="karte" aria-labelledby="bank-titel">
+		<h2 id="bank-titel">Ersatzbank ({data.bank.length})</h2>
+		{#if data.bank.length === 0}
+			<p class="leise ohne-abstand">Niemand auf der Bank.</p>
+		{:else}
+			<ul class="bank portraits">
+				{#each data.bank as b (b.id)}
+					<li class:abgesagt={b.abgesagt}>
+						<span class="portrait">
+							<CharakterFigur figur={b.figur} ansicht="portrait" effekte={0} traege />
+						</span>
+						<span>
+							<strong>{b.name}</strong> · {b.position}<br /><span class="leise">{b.antwort}</span>
+						</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</section>
 
 	{#if gewaehlt}
@@ -173,21 +190,6 @@
 			<a class="schliessen" href={basis(t.terminId)}>Auswahl schliessen</a>
 		</section>
 	{/if}
-
-	<section class="karte" aria-labelledby="bank-titel">
-		<h2 id="bank-titel">Ersatzbank ({data.bank.length})</h2>
-		{#if data.bank.length === 0}
-			<p class="leise ohne-abstand">Niemand auf der Bank.</p>
-		{:else}
-			<ul class="bank">
-				{#each data.bank as b (b.id)}
-					<li class:abgesagt={b.abgesagt}>
-						<strong>{b.name}</strong> · {b.position} · <span class="leise">{b.antwort}</span>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</section>
 
 	<section class="karte" aria-labelledby="hinweis-titel">
 		<h2 id="hinweis-titel">Taktischer Hinweis</h2>
@@ -281,88 +283,40 @@
 		flex-direction: column;
 		gap: 0.5rem;
 	}
-	.feld {
-		position: relative;
-		width: 100%;
-		max-width: 26rem;
-		margin: 0.6rem auto 0.4rem;
-		aspect-ratio: 100 / 140;
-		border-radius: var(--radius);
-		background: linear-gradient(180deg, #0d3b2a, #0a2e21);
-		border: 2px solid #2f7a59;
-		overflow: hidden;
-	}
-	.linie {
-		position: absolute;
-		border: 1px solid rgba(255, 255, 255, 0.35);
-	}
-	.linie.mitte {
-		left: 0;
-		right: 0;
-		top: 50%;
-		border-width: 1px 0 0;
-	}
-	.linie.strafraum {
-		left: 25%;
-		right: 25%;
-		bottom: 0;
-		height: 14%;
-		border-bottom: 0;
-	}
-	.feld ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.feld li {
-		position: absolute;
-		transform: translate(-50%, -50%);
-	}
-	.spot {
+	.kopfzeile {
 		display: flex;
-		flex-direction: column;
+		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
-		min-width: 48px;
-		min-height: 48px;
-		max-width: 5.2rem;
-		padding: 0.15rem 0.3rem;
-		border-radius: 12px;
-		background: var(--flaeche-tief);
-		border: 2px solid var(--akzent-text);
-		color: var(--text);
-		text-decoration: none;
-		text-align: center;
-		line-height: 1.1;
+		justify-content: space-between;
+		gap: 0.3rem 0.8rem;
 	}
-	.spot .kurz {
+	.kopfzeile h2 {
+		margin: 0;
+	}
+	.zustand {
+		padding: 0.15rem 0.7rem;
+		border: 1px solid var(--gelb);
+		border-radius: var(--radius-rund);
+		color: var(--gelb);
+		font-size: var(--schrift-klein);
 		font-weight: 800;
-		font-size: 0.8rem;
-		color: var(--akzent-text);
 	}
-	.spot .name {
-		font-size: 0.72rem;
+	.zustand.live {
+		border-color: var(--gruen);
+		color: var(--gruen);
+	}
+	.portraits li {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+	.portrait {
+		flex: none;
+		width: 44px;
+		height: 44px;
 		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 4.6rem;
-	}
-	.spot.leer {
-		border-style: dashed;
-		opacity: 0.85;
-	}
-	.spot.fremd {
-		border-color: var(--gelb);
-	}
-	.spot.abgesagt {
-		border-color: var(--rot);
-	}
-	.spot.gewaehlt {
-		background: var(--akzent-text);
-		color: var(--auf-akzent);
-	}
-	.spot.gewaehlt .kurz {
-		color: var(--auf-akzent);
+		border: 2px solid var(--rand);
+		border-radius: 50%;
 	}
 	.legende {
 		font-size: var(--schrift-klein);

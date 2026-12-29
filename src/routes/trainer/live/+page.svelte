@@ -1,6 +1,8 @@
 <script>
 	import { onDestroy, onMount } from 'svelte';
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Vereinsabzeichen from '#lib/components/Vereinsabzeichen.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 	import { spielMinute } from '#lib/live.js';
@@ -24,6 +26,26 @@
 			? spielMinute({ abschnitte: [live.abschnitt] }, jetzt)
 			: live?.uhr
 	);
+	const ART_ICON = {
+		tor: 'spiel',
+		gegentor: 'spiel',
+		wechsel: 'wechsel',
+		karte: 'karte-rot',
+		standard: 'fahne',
+		beobachtung: 'info'
+	};
+	const ereignisText = (e) =>
+		[
+			data.arten[e.art] +
+				(e.spieler ? `: ${e.spieler}` : '') +
+				(e.assist ? ` (Vorlage ${e.assist})` : '') +
+				(e.raus ? `: ${e.raus} raus, ${e.rein} rein` : ''),
+			e.farbe,
+			e.standard,
+			e.text
+		]
+			.filter(Boolean)
+			.join(' · ');
 	const STATUS = { laeuft: 'läuft', halbzeit: 'Halbzeit', beendet: 'beendet' };
 	const VERLAUF = { aufgeholt: 'Rückstand aufgeholt', verspielt: 'Führung verspielt' };
 	const basis = (spiel) => `/trainer/live?spiel=${spiel}`;
@@ -78,9 +100,14 @@
 		<section class="karte anzeige" aria-labelledby="stand-titel">
 			<h2 id="stand-titel" class="sr-only">Spielstand</h2>
 			<p class="stand" aria-live="polite">
-				<span>FCWB</span>
+				<span class="mannschaft"><Vereinsabzeichen groesse={42} />FCWB</span>
 				<strong>{data.vorschau.toreFuer} : {data.vorschau.toreGegen}</strong>
-				<span>{t.gegner}</span>
+				<span class="mannschaft">
+					<svg viewBox="0 0 40 46" width="40" height="46" aria-hidden="true" focusable="false">
+						<path d="M20 2 37 7v16c0 11-8 17-17 21C11 40 3 34 3 23V7Z" />
+					</svg>
+					{t.gegner}
+				</span>
 			</p>
 			<p class="uhr ohne-abstand">
 				<span class="minute">{uhr?.text ?? '–'}</span>
@@ -164,8 +191,9 @@
 				<fieldset class="arten">
 					<legend>Art</legend>
 					{#each Object.entries(data.arten) as [id, label] (id)}
-						<label class="art">
+						<label class="art gross {id}">
 							<input type="radio" name="art" value={id} bind:group={art} />
+							<Icon name={ART_ICON[id]} groesse={26} />
 							{label}
 						</label>
 					{/each}
@@ -239,40 +267,39 @@
 						<li>
 							<p class="ohne-abstand">
 								<strong>{e.minute}'</strong>
-								{data.arten[e.art]}{#if e.spieler}: {e.spieler}{/if}{#if e.assist}
-									(Vorlage {e.assist}){/if}{#if e.raus}: {e.raus} raus, {e.rein} rein{/if}{#if e.farbe}
-									· {e.farbe}{/if}{#if e.standard}
-									· {e.standard}{/if}{#if e.text}
-									· {e.text}{/if}{#if e.korrigiert}
-									<span class="leise">(korrigiert)</span>{/if}
+								{ereignisText(e)}
+								{#if e.korrigiert}<span class="leise">(korrigiert)</span>{/if}
 							</p>
-							<div class="inline">
-								<form
-									method="POST"
-									action="?/korrigieren"
-									class="inline"
-									{@attach sperreBeimSenden()}
-								>
-									<input type="hidden" name="spiel" value={t.terminId} />
-									<input type="hidden" name="formularId" value={data.formularId} />
-									<input type="hidden" name="id" value={e.id} />
-									<label for="min-{e.id}" class="sr-only">Minute korrigieren</label>
-									<input
-										id="min-{e.id}"
-										class="kurzfeld"
-										name="minute"
-										inputmode="numeric"
-										value={e.minute}
-									/>
-									<button class="btn btn-sekundaer">Minute ändern</button>
-								</form>
-								<form method="POST" action="?/loeschen" {@attach sperreBeimSenden()}>
-									<input type="hidden" name="spiel" value={t.terminId} />
-									<input type="hidden" name="formularId" value={data.formularId} />
-									<input type="hidden" name="id" value={e.id} />
-									<button class="btn btn-sekundaer">Löschen</button>
-								</form>
-							</div>
+							<details class="korrektur">
+								<summary>Korrigieren</summary>
+								<div class="inline">
+									<form
+										method="POST"
+										action="?/korrigieren"
+										class="inline"
+										{@attach sperreBeimSenden()}
+									>
+										<input type="hidden" name="spiel" value={t.terminId} />
+										<input type="hidden" name="formularId" value={data.formularId} />
+										<input type="hidden" name="id" value={e.id} />
+										<label for="min-{e.id}" class="sr-only">Minute korrigieren</label>
+										<input
+											id="min-{e.id}"
+											class="kurzfeld"
+											name="minute"
+											inputmode="numeric"
+											value={e.minute}
+										/>
+										<button class="btn btn-sekundaer">Minute ändern</button>
+									</form>
+									<form method="POST" action="?/loeschen" {@attach sperreBeimSenden()}>
+										<input type="hidden" name="spiel" value={t.terminId} />
+										<input type="hidden" name="formularId" value={data.formularId} />
+										<input type="hidden" name="id" value={e.id} />
+										<button class="btn btn-sekundaer">Löschen</button>
+									</form>
+								</div>
+							</details>
 						</li>
 					{/each}
 				</ol>
@@ -410,15 +437,64 @@
 		text-align: center;
 	}
 	.stand {
-		display: flex;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.8rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.6rem;
 		margin: 0 0 0.3rem;
-		flex-wrap: wrap;
+	}
+	.mannschaft {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		min-width: 0;
+		font-weight: 700;
+	}
+	.mannschaft svg {
+		fill: var(--flaeche-tief);
+		stroke: var(--text-leise);
+		stroke-width: 1.6;
+	}
+	.gross {
+		position: relative;
+		min-height: 60px;
+		font-weight: 800 !important;
+	}
+	.gross input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+	}
+	.gross:has(input:checked) {
+		border-color: var(--eis);
+		background: var(--blau-hell);
+		box-shadow: inset 0 0 0 1px var(--eis);
+	}
+	.gross:has(input:focus-visible) {
+		outline: 3px solid var(--akzent-text);
+		outline-offset: 2px;
+	}
+	.gross.tor :global(svg) {
+		color: var(--gruen);
+	}
+	.gross.gegentor :global(svg),
+	.gross.karte :global(svg) {
+		color: var(--rot);
+	}
+	.korrektur summary {
+		display: flex;
+		align-items: center;
+		width: fit-content;
+		color: var(--akzent-text);
+		font-weight: 700;
 	}
 	.stand strong {
-		font-size: 2rem;
+		font: var(--titel-schrift);
+		font-size: 3rem;
 	}
 	.minute {
 		font-size: 1.4rem;

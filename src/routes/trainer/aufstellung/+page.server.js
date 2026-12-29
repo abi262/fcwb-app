@@ -1,4 +1,5 @@
 import db from '#lib/db.js';
+import { figurFuer } from '#lib/aussehen.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
 import { SPIELER_COOKIE } from '#lib/cookies.js';
@@ -61,6 +62,7 @@ export async function load({ url, cookies, locals }) {
 	}));
 	const positionen = Object.fromEntries(spieler.map((s) => [s.id, s.position]));
 	const namen = Object.fromEntries(spieler.map((s) => [s.id, s.name]));
+	const figuren = Object.fromEntries(alleSpieler.map((s) => [s._id, figurFuer(s)]));
 	const texte = Object.fromEntries(spieler.map((s) => [s.id, s.text]));
 	const gewaehlt = url.searchParams.get('wahl');
 	const wahl = spotsVon(formation).some((s) => s.id === gewaehlt) ? gewaehlt : null;
@@ -90,6 +92,7 @@ export async function load({ url, cookies, locals }) {
 			...s,
 			spielerId: spots[s.id] ?? null,
 			name: namen[spots[s.id]] ?? null,
+			figur: figuren[spots[s.id]] ?? null,
 			fremd: fremd.has(s.id),
 			antwort: ANTWORTEN[antworten[spots[s.id]]] ?? null,
 			abgesagt: antworten[spots[s.id]] === 'abwesend'
@@ -99,6 +102,7 @@ export async function load({ url, cookies, locals }) {
 			.map((id) => ({
 				id,
 				name: namen[id] ?? '?',
+				figur: figuren[id] ?? 'f1',
 				position: texte[id] ?? 'Position offen',
 				antwort: ANTWORTEN[antworten[id]] ?? 'Noch keine Antwort',
 				abgesagt: antworten[id] === 'abwesend'

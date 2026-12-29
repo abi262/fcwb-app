@@ -47,11 +47,12 @@ async function gewaehltesSpiel(url, cookies) {
 
 export async function load({ url, cookies, locals }) {
 	const spielId = await gewaehltesSpiel(url, cookies);
-	const [termin, alleSpieler, aufstellung, berichte] = await Promise.all([
+	const [termin, alleSpieler, aufstellung, berichte, live] = await Promise.all([
 		spielTermin(spielId),
 		db.getSpielerListe(),
 		db.getAufstellung(spielId),
-		db.getSpielberichte()
+		db.getSpielberichte(),
+		db.getLive(spielId)
 	]);
 	if (!termin || !alleSpieler || !berichte) error(503, DATEN_FEHLER);
 	// Paket 16 (B1): one shared vote of trainer and co-trainer (an old vote of A2 counts too)
@@ -71,7 +72,8 @@ export async function load({ url, cookies, locals }) {
 		spieler: alleSpieler.map((s) => ({
 			id: s._id,
 			name: s.name,
-			position: positionText(s.profil) ?? 'Position offen'
+			position: positionText(s.profil) ?? 'Position offen',
+			gruppe: s.profil?.position ?? null
 		})),
 		antworten: ANTWORTEN,
 		rueckmeldungen: rueck.liste.map((r) => ({ ...r, name: namen[r.spielerId] ?? '?' })),
@@ -84,6 +86,8 @@ export async function load({ url, cookies, locals }) {
 		bericht: berichte.find((b) => b.terminId === spielId) ?? null,
 		// starting eleven of the published line-up as a suggestion for the report
 		vorschlagElf: Object.values(aufstellung?.veroeffentlicht?.spots ?? {}),
+		// Paket 29: a finished live game can be taken over instead of typing everything again
+		liveBeendet: live?.status === 'beendet',
 		vorbei: termin.datum <= datumInZuerich(),
 		trainerGestimmt,
 		// Paket 16 (B3): open replies with the prepared reminder (copy text, nothing is sent)

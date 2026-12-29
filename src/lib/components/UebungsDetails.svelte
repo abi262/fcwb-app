@@ -6,48 +6,53 @@
 	import Bewegungsbild from './Bewegungsbild.svelte';
 
 	// ohneBild: the page shows an own picture sequence already
-	let { uebungId, schritte = [], ohneBild = false } = $props();
+	let { uebungId, schritte = [], ohneBild = false, kompakt = false } = $props();
 
 	let d = $derived(detailsFuer(uebungId));
 	let umfang = $derived(umfangAus(schritte));
 </script>
 
-{#if d}
+{#snippet inhalt()}
+	{#if d.bild && !ohneBild}<Bewegungsbild bild={d.bild} />{/if}
+	<dl>
+		<dt>Aufbau</dt>
+		<dd>{d.aufbau}</dd>
+		{#if umfang.length}
+			<dt>Umfang</dt>
+			<dd>{umfang.join(' · ')}</dd>
+		{/if}
+		<dt>Typische Fehler</dt>
+		<dd>
+			<ul>
+				{#each d.fehler as f (f)}<li>{f}</li>{/each}
+			</ul>
+		</dd>
+		<dt>Leichter</dt>
+		<dd>{d.leichter}</dd>
+		<dt>Schwerer</dt>
+		<dd>{d.schwerer}</dd>
+	</dl>
+	{#if d.video}
+		<p>
+			<a href={d.video.url} rel="external noopener noreferrer" target="_blank">
+				Video beim {d.video.anbieter} ansehen<span class="sr-only"> (öffnet eine neue Seite) </span>
+			</a>
+			<span class="leise">
+				{d.video.zeigt} · {d.video.sprache} · geprüft am {datumKurz(d.video.geprueft)}. Du verlässt
+				die App.
+			</span>
+		</p>
+	{/if}
+	<p class="leise">{ENTWURF_HINWEIS}</p>
+{/snippet}
+
+{#if d && kompakt}
+	<!-- Paket 29: inside an opened row of the exercise library -->
+	<div class="details">{@render inhalt()}</div>
+{:else if d}
 	<section class="karte details" aria-labelledby="details-titel">
 		<h2 id="details-titel">Übung im Detail</h2>
-		{#if d.bild && !ohneBild}<Bewegungsbild bild={d.bild} />{/if}
-		<dl>
-			<dt>Aufbau</dt>
-			<dd>{d.aufbau}</dd>
-			{#if umfang.length}
-				<dt>Umfang</dt>
-				<dd>{umfang.join(' · ')}</dd>
-			{/if}
-			<dt>Typische Fehler</dt>
-			<dd>
-				<ul>
-					{#each d.fehler as f (f)}<li>{f}</li>{/each}
-				</ul>
-			</dd>
-			<dt>Leichter</dt>
-			<dd>{d.leichter}</dd>
-			<dt>Schwerer</dt>
-			<dd>{d.schwerer}</dd>
-		</dl>
-		{#if d.video}
-			<p>
-				<a href={d.video.url} rel="external noopener noreferrer" target="_blank">
-					Video beim {d.video.anbieter} ansehen<span class="sr-only">
-						(öffnet eine neue Seite)
-					</span>
-				</a>
-				<span class="leise">
-					{d.video.zeigt} · {d.video.sprache} · geprüft am {datumKurz(d.video.geprueft)}. Du
-					verlässt die App.
-				</span>
-			</p>
-		{/if}
-		<p class="leise">{ENTWURF_HINWEIS}</p>
+		{@render inhalt()}
 	</section>
 {/if}
 

@@ -48,6 +48,37 @@ describe('Einsatzminuten (Paket 23)', () => {
 			expect(r.minuten).toEqual({});
 		}
 	});
+	// Paket 29: special cases that really happen in the 4. Liga
+	it('Wechsel und Platzverweis in derselben Minute zählen in der eingegebenen Reihenfolge', () => {
+		const r = spieleDurch({
+			startelf: ELF,
+			ereignisse: [
+				{ art: 'wechsel', minute: 70, raus: ELF[0], rein: 'x' },
+				{ art: 'karte', minute: 70, spielerId: 'x', farbe: 'rot' }
+			]
+		});
+		expect(r).toMatchObject({ fehler: null, zuverlaessig: true });
+		expect(r.minuten[ELF[0]]).toBe(70);
+		expect(r.minuten.x).toBe(0);
+	});
+
+	it('Nachspielzeit, Wechsel mit dem Schlusspfiff und Rot auf der Bank', () => {
+		const r = spieleDurch({
+			startelf: ELF,
+			ereignisse: [
+				{ art: 'karte', minute: 30, spielerId: 'bank', farbe: 'rot' },
+				{ art: 'wechsel', minute: 95, raus: ELF[1], rein: 'y' }
+			],
+			ende: 95
+		});
+		expect(r.fehler).toBeNull();
+		expect(r.minuten[ELF[1]]).toBe(95);
+		expect(r.minuten.y).toBe(0);
+		expect(r.minuten.bank ?? 0).toBe(0);
+		// eleven players for 95 minutes, a card on the bench takes nobody off the pitch
+		expect(Object.values(r.minuten).reduce((a, m) => a + m, 0)).toBe(11 * 95);
+	});
+
 	it('ohne vollständige Startelf sind die Minuten unbekannt', () => {
 		expect(spieleDurch({ startelf: null, ereignisse: [wechsel(20, 'A', 'B')] })).toEqual({
 			fehler: null,
