@@ -1,11 +1,31 @@
 # Nachweismatrix nach Bewertungsraster
 
-**Aktueller Stand: [Paket 29, 29.12.2026](#stand-paket-29-29122026).** Die anderen Tabellen zeigen frühere Stände.
+**Aktuell gilt nur die [Bewertungsmatrix vom 29.12.2026](#bewertungsmatrix-29122026).** Alle weiteren Tabellen zeigen frühere Stände.
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
 > Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
 > Diese Tabelle zeigt nur, wo ein Nachweis liegt und was fehlt. Status: ✅ Nachweis vorhanden · ⚠️ teilweise ·
 > 🔲 offen. Verantwortlich: **PL** = ich (Projektleitung), **KI** = vorbereitbar durch den Agenten.
+
+## Bewertungsmatrix (29.12.2026)
+
+Einschätzung der KI, die an diesem Projekt mitgearbeitet hat. **Keine Note, keine Punkte und keine unabhängige Prüfung.** Jede Zeile trennt drei Dinge: was belegt ist, was sich noch
+beheben lässt, und was vom Urteil der Dozierenden abhängt.
+
+| Kriterium (Punkte)                          | Tatsächlich erfüllt und belegt                                                                                                                                               | Noch konkret behebbar                                                                                                                                         | Subjektives Risiko                                                                                 |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Mindestanforderungen**                    | Repository öffentlich, App online, Evaluation ausgewertet, KI deklariert ([README](../README.md))                                                                            | Live-App auf die Abgabeversion bringen, Trainer-Code übergeben, Rechte der KI-Bilder bestätigen ([Liste](rechte-und-quellen.md#was-ich-noch-bestätigen-muss)) | –                                                                                                  |
+| **A Kernfunktion und Technik (15)**         | Workflows A bis C mit Datenbank, Validierung und Tests ([README 3.4](../README.md#34-prototype))                                                                             | Veröffentlichung                                                                                                                                              | Ob Beispielspieler ohne Login als ausreichend gelten                                               |
+| **A Nutzerzentrierung, Bedienbarkeit (15)** | Mockup, Korrekturen aus vier Testrunden, 18 Seiten ohne axe-Verstoss ([Prüfung](usability/screenreader-test.md#was-automatisch-geprüft-ist-29122026-lokal-chromium))         | [Kurztest](usability/kurztest-29.md) und [Screenreader-Test](usability/screenreader-test.md) durchführen. Offene Befunde R2-3, R2-6, R2-10                    | Grosser Funktionsumfang kann überladen wirken. Geschmack beim Anime-Stil                           |
+| **A Vorgehen (15)**                         | Alle Phasen mit Artefakten, [Übungsabgleich](uebungsabgleich.md), [Personas](personas.md), [Entwicklungsprozess](entwicklungsprozess.md)                                     | «How might we»-Fragen aus Übung 8 ergänzen, Original der Trainerantwort (Frage 80)                                                                            | Wie stark die App vom Mockup abweichen darf. User Stories entstanden nachträglich                  |
+| **A Evaluation (10)**                       | Runde 1, Runde 2, Folgetest, Nachtest, [Issue Map](usability/issue-map.md) mit Folgen ([README 3.5](../README.md#35-validate))                                               | Kurztest mit Zeiten und Einzelprotokoll, Version des Nachtests bestätigen                                                                                     | Kleine Stichproben, Nachtest ohne Zeiten, Issue Map nachträglich. Das lässt sich nicht mehr ändern |
+| **A Dokumentation und Video (5)**           | README nach Vorlage mit Kurzfassungen, Screenshots, [KI-Logbuch](ki-einsatz.md)                                                                                              | **Das Video fehlt** ([Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-29122026))                                                                          | Umfang der Dokumentation, trotz Kürzung lang                                                       |
+| **B Hohe Qualität (10)**                    | Unit- und E2E-Tests in zwei Browsern, [Messungen](lighthouse/README.md), kleinere Bilder in der Kabine                                                                       | Grüne CI nach dem nächsten Push, Messung auf der Live-App, [Datenbankadresse prüfen](sicherheit-datenbanktreiber.md)                                          | Ob «hohe Qualität» auch ohne Nachprüfung der letzten Fassung mit Menschen gilt                     |
+| **B Produkterweiterungen (15)**             | 27 Einträge nach Schema, die wichtigsten mit Bezug zu Tests ([README 4](../README.md#4-erweiterungen-optional))                                                              | –                                                                                                                                                             | Viele Erweiterungen ohne Bezug zur Evaluation. Menge zählt nicht automatisch als Nutzen            |
+| **B Methoden und Artefakte (10)**           | User Stories, Kano (n = 5), [Expertenreview](../README.md#425-expertenreview-e1-expert-walkthrough), [KI-Agenten-Workflow](../README.md#426-angepasster-ki-agenten-workflow) | –                                                                                                                                                             | Expertenreview durch dieselbe Person wie T1                                                        |
+| **B Projektorganisation (5)**               | [README 4.2.4](../README.md#424-projektorganisation-mit-issues-pull-requests-und-ci) nach Schema, Issues, PRs, CI                                                            | [Bereinigungsplan](issues/bereinigungsplan.md) freigeben und ausführen                                                                                        | Pakete 08.5 bis 23 ohne Issue, ein sehr grosser PR                                                 |
+
+**Nicht mehr nachholbar:** SUS-Bogen von N2, Zeiten und Hinweise im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23.
 
 ## Mindestanforderungen (Voraussetzung für das Bestehen)
 
@@ -84,6 +104,8 @@ Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠�
 | B Projektorganisation (5)     | ⚠️     | Issues, Branches, PRs mit CI                                                                              | Issues für Paket 24 und 25 anlegen, PR #52 und Redesign-PR abschliessen                            |
 
 ## Stand Paket 29 (29.12.2026)
+
+> Historisch, ersetzt durch die [Bewertungsmatrix](#bewertungsmatrix-29122026).
 
 Einschätzung der KI, **keine Note und keine Punkte**. ✅ nachgewiesen · ⚠️ teilweise. Was noch zu tun ist, steht nur in der [Abgabe-Checkliste](abgabe-checkliste.md#aktueller-stand-29122026-paket-29).
 

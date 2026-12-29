@@ -894,6 +894,16 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Testerwartungen:** An neue Texte und Wege angepasst, weil ich die Texte so entschieden habe. Der Prüfzweck blieb gleich, die Fälle stehen im [Prüfbericht 29](testbericht-ardor-xi-29.md).
 - **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau von Paket 29 ansehen]_
 
+## Nachweise vervollständigen (29.12.2026, lokal)
+
+- **[PL] Auftrag:** Dokumentationslücken lokal schliessen, 13 Punkte, keine neuen Funktionen, kein Push. Angaben von mir: alle KI-Bilder aus ChatGPT, Wappen vom Präsidenten erlaubt, private Charaktere bleiben lokal.
+- **[KI] Claude Code mit Claude Opus 5.6:** Übungsaufträge und Dokumente abgeglichen, [Issue Map](usability/issue-map.md) aus bestehenden Befunden geordnet, README umgebaut, Verzeichnisse und Testvorlagen erstellt,
+  Trikotbilder verkleinert und gemessen, 18 Seiten auf Barrierefreiheit geprüft.
+- **Fehler der KI:** Ein Hilfsskript hatte in Paket 29 eine Tabellenzeile im README zerstört, das ging so auf GitHub. Eine Zeile der Startseite war mit der Schrift der CI 4 px zu breit, die CI von `327cc43` schlug darum fehl.
+  Beides ist lokal behoben. Die frühere Aussage «nicht ausnutzbar» zum Datenbanktreiber war nicht belegt.
+- **Bewusst nicht ergänzt:** fehlende Fragen aus Übung 8, Ergebnisse des Kurztests und des Screenreader-Tests. Dafür gibt es keine Quelle.
+- **Was ich selbst geprüft habe:** 🔲 _[Issue Map, README 4.2.4 bis 4.2.6 und Personas gegenlesen]_
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.

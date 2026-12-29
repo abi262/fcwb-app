@@ -6,27 +6,34 @@
 
 ## Aktueller Stand (29.12.2026, Paket 29)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#stand-paket-29-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
 **historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 (`45a05ce`, CI bestanden) und Paket 29 liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
 
-**Neu erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
+**Am 29.12.2026 lokal ergänzt, noch nicht gepusht:** Issue Map · Kapitel 4.2.4 bis 4.2.6 · Personas · Übungsabgleich · Rechteverzeichnis · Treiberbewertung · Bereinigungsplan ·
+Vorlagen für Kurztest und Screenreader-Test · kleinere Trikotbilder · Korrektur für schmale Handys, an der die CI gescheitert war.
+
+**Davor erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
 Pseudonymen (Frage 78) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                     | Pflicht?                 | Betrifft                  |
-| --- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | Grüne CI von PR #59 abwarten, Vorschau von Paket 29 ansehen                                                                 | **ja**                   | Qualität, Organisation    |
-| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der Vorschau durchführen                                         | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
-| 3   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                        | **ja**                   | Mindestanforderung        |
-| 4   | Trainer-Code den Dozierenden vertraulich geben                                                                              | **ja**                   | Kernfunktion              |
-| 5   | Nutzungsrechte der KI-Bilder bestätigen ([Frage 70](offene-fragen.md))                                                      | **ja**                   | Rechtliches               |
-| 6   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                        | **ja**                   | Dokumentation und Video   |
-| 7   | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                            | **ja**                   | Abgabe                    |
-| 8   | Echte Vornamen auch in Figma und in der Live-Datenbank ersetzen                                                             | empfohlen                | Datenschutz               |
-| 9   | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                           | empfohlen                | Evaluation                |
-| 10  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen | nein                     | Dokumentation             |
-| 11  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8                                      | nein                     | Vorgehen, Evaluation      |
+| Nr. | Aufgabe                                                                                                                                | Pflicht?                 | Betrifft                  |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
+| 1   | Push der lokalen Korrekturen freigeben, grüne CI von PR #59 abwarten                                                                   | **ja**                   | Qualität, Organisation    |
+| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                              | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
+| 3   | «How might we»-Fragen aus der Abgabe zu Übung 8 liefern ([Abgleich](uebungsabgleich.md))                                               | empfohlen, 5 Minuten     | Vorgehen                  |
+| 4   | Rechte der KI-Bilder bestätigen ([vier Bestätigungen](rechte-und-quellen.md#was-ich-noch-bestätigen-muss))                             | **ja**                   | Rechtliches               |
+| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                           | empfohlen, mit Nr. 6     | Qualität                  |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                   | **ja**                   | Mindestanforderung        |
+| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                            | empfohlen                | Organisation              |
+| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                         | **ja**                   | Kernfunktion              |
+| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                 | empfohlen                | Bedienbarkeit             |
+| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                   | **ja**                   | Dokumentation und Video   |
+| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                       | **ja**                   | Abgabe                    |
+| 12  | Echte Vornamen auch in Figma und in der Live-Datenbank ersetzen                                                                        | empfohlen                | Datenschutz               |
+| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                      | empfohlen                | Evaluation                |
+| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen            | nein                     | Dokumentation             |
+| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8, Übungsaufträge SW12 und SW13 auf Moodle prüfen | nein                     | Vorgehen, Evaluation      |
 
 **Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest.
 
@@ -81,6 +88,9 @@ keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in P
 - [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
 - [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
 - [ ] Repository-Link und Video sind ebenfalls hochgeladen
+
+<details>
+<summary><b>Historische Zwischenstände vom 08. bis 22.12.2026</b> (nicht mehr gültig)</summary>
 
 ## Stand 22.12.2026, Paket 23 (historisch)
 
@@ -221,6 +231,8 @@ gepusht, nicht gemergt, nicht deployt.
 - [x] Vollständige E2E-Prüfung vor dem Push (321 bestanden, 11 übersprungen, Exit 0).
 - [ ] Veröffentlichung prüfen, Vorschau auf echtem Handy und Folgetest mit Versionsangabe.
 
+</details>
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |
@@ -241,6 +253,9 @@ git archive --format=zip --output=fcwb-app.zip main
 `git archive` nimmt nur versionierte Dateien, deshalb fehlen `.env` und `node_modules` automatisch. Alternative:
 auf GitHub «Code → Download ZIP». ZIP danach öffnen und prüfen, dass `README.md`, `src/` und `docs/` enthalten
 sind und keine `.env`.
+
+<details>
+<summary><b>Erster Abgleich mit den Anforderungen vom 08.12.2026</b> (historisch)</summary>
 
 ## Rahmen & Tools
 
@@ -296,6 +311,8 @@ sind und keine `.env`.
 **Schema-Check Kap. 4:** Jede Erweiterung hat die Felder in dieser Reihenfolge: Beschreibung & Nutzen · Abgrenzung
 zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
 Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
+
+</details>
 
 ## Video-Drehbuch (Stand 29.12.2026)
 

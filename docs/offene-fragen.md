@@ -325,10 +325,10 @@ entschieden.
 69. **Trainingseinheit mit Phasen planen (Paket 23).**
     - Kontext: Eine Einheit mit Einleitung, Hauptteil und Ausklang lässt sich nicht als Ganzes planen.
     - Vorschlag: Im Trainertest fragen, ob das fehlt, bevor etwas gebaut wird.
-70. **Nutzungsrechte der KI-Bilder (Paket 23).**
+70. **Nutzungsrechte der KI-Bilder (Paket 23).** _Nachtrag 29.12.2026: Alle KI-Bilder stammen aus ChatGPT (ich). Noch zu bestätigen: [Rechteverzeichnis](rechte-und-quellen.md#was-ich-noch-bestätigen-muss)._
     - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
     - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
-71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).**
+71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).** _Nachtrag 29.12.2026: Die Aussage «ohne SRV» unten war nicht belegt. Neue [Bewertung mit Möglichkeiten](sicherheit-datenbanktreiber.md). Offen: Womit beginnt `DB_URI` in Netlify?_
     - Kontext: `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV- und OIDC-Umleitung). Hier
       nicht ausnutzbar, weil die Verbindung ein fester Adress-String ohne SRV und OIDC ist. Der Fix ist ein grosser
       Versionssprung auf 8.0 (neue Abhängigkeit, mögliche Anpassungen).

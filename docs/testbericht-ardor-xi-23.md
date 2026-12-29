@@ -82,7 +82,8 @@ abgelehnt, überlange Anfragen abgewiesen, Fehlerseiten verraten keine Interna.
 
 **Offen:** `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV/OIDC); hier nicht ausnutzbar (fester
 Adress-String), Fix nur per grossem Versionssprung. Die CSP erlaubt noch Inline-Skripte (SvelteKit-Start). Beides in
-[`offene-fragen.md`](offene-fragen.md), Fragen 71–72.
+[`offene-fragen.md`](offene-fragen.md), Fragen 71–72. _Berichtigung 29.12.2026: «Nicht ausnutzbar» war nicht belegt, siehe
+[Bewertung](sicherheit-datenbanktreiber.md)._
 
 ## 4. Bildvergleich mit den Vorlagen
 

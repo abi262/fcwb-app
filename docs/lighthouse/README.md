@@ -147,3 +147,19 @@ Gleiches Vorgehen wie Messung 5, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_te
 
 **Einordnung:** Die Werte sind höher als bei Messung 5. Das ist **kein Beweis für eine schnellere App**: Der Unterschied steckt fast ganz in TBT, das auf diesem PC stark schwankt, wie die drei
 Läufe von «Heute» zeigen. Stabil ist der Befund zur Kabine: Die grosse Figur braucht 3.9 s bis zur vollen Anzeige, empfohlen sind höchstens 2.5 s.
+
+## Messung 7 – Kabine mit kleineren Trikotbildern (29.12.2026, lokal)
+
+**Änderung:** Die Trikotvorschauen sind höchstens 202 px breit, geladen wurden 640 px. Neu gibt es Kopien mit 480 px ([Skript](../../scripts/kits-verkleinern.js)). Die grosse Ansicht benutzt weiter das Original.
+
+| Kabine                                                            | vorher                    | nachher          |
+| ----------------------------------------------------------------- | ------------------------- | ---------------- |
+| Übertragene Datenmenge (Lighthouse)                               | 769 KB                    | 607 KB (−21 %)   |
+| LCP in Lighthouse, mobil simuliert                                | 3.85 bis 3.86 s (5 Läufe) | 3.63 s (2 Läufe) |
+| Figur vollständig geladen, gedrosselt auf 1.6 Mbit/s (je 3 Läufe) | 3.91 bis 3.99 s           | 3.48 bis 3.52 s  |
+| LCP im selben gedrosselten Versuch                                | 2.96 bis 3.01 s           | 2.85 bis 2.91 s  |
+
+**Qualität:** Alte und neue Bilder nebeneinander bei dreifacher Pixeldichte verglichen, kein sichtbarer Unterschied (Prüfung durch die KI).
+
+**Einordnung:** Eine kleine, wiederholbare Verbesserung. Der empfohlene Wert von 2.5 s ist **weiterhin nicht erreicht**. Die Gesamtnote «Performance» schwankte zwischen 64 und 89 und sagt hier nichts aus.
+Eine höhere Ladepriorität für die Figur brachte nichts und wurde wieder entfernt.

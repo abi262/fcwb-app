@@ -181,6 +181,16 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **[KI]** Claude Code hat umgesetzt und geprüft. **[TEST]** [Prüfbericht 29](testbericht-ardor-xi-29.md).
 - **[UX]** Noch nicht mit Menschen geprüft. Vorbereitet: [Kurztest mit fünf Aufgaben](usability/kurztest-29.md).
 
+## 3g. Nachweise vervollständigen (29.12.2026, lokal)
+
+Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, ob alle Anforderungen belegt sind.
+
+- **Gefunden:** Die Issue Map aus SW14 fehlte, Projektorganisation, Expertenreview und KI-Workflow waren nicht nach Schema beschrieben, die Personas standen nur in der Übungsabgabe.
+- **Ergänzt:** [Issue Map](usability/issue-map.md) (nachträglich), README 4.2.4 bis 4.2.6, [Personas](personas.md), [Übungsabgleich](uebungsabgleich.md).
+- **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README.
+- **An der App nur zwei Dinge:** kleinere Trikotbilder und eine Zeile auf der Startseite, die auf sehr schmalen Handys zu breit war. Die CI hatte das gemeldet, lokal war es wegen einer anderen Schrift nicht sichtbar.
+- **Offen geblieben:** die Fragen aus Übung 8, der [Kurztest](usability/kurztest-29.md), der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Die Antworten stammen von mir (27. und 29.12.2026), sprachlich mit KI bearbeitet. Leere Felder fülle ich selbst aus. Ausführlich:
