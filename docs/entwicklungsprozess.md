@@ -187,9 +187,9 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 
 - **Gefunden:** Die Issue Map aus SW14 fehlte, Projektorganisation, Expertenreview und KI-Workflow waren nicht nach Schema beschrieben, die Personas standen nur in der Übungsabgabe.
 - **Ergänzt:** [Issue Map](usability/issue-map.md) (nachträglich), README 4.2.4 bis 4.2.6, [Personas](personas.md), [Übungsabgleich](uebungsabgleich.md).
-- **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README.
+- **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README (Kapitel 6.1, tatsächlich erst bei der Schlusskontrolle behoben).
 - **An der App nur zwei Dinge:** kleinere Trikotbilder und eine Zeile auf der Startseite, die auf sehr schmalen Handys zu breit war. Die CI hatte das gemeldet, lokal war es wegen einer anderen Schrift nicht sichtbar.
-- **Offen geblieben:** die Fragen aus Übung 8, der [Kurztest](usability/kurztest-29.md), der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15.
+- **Offen geblieben:** der [Kurztest](usability/kurztest-29.md), der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15.
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 

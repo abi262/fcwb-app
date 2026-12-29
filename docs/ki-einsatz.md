@@ -905,8 +905,16 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   ([Ergebnis](rechte-und-quellen.md#datenschutz-echte-namen)). Die Namen in Figma habe ich danach selbst ersetzt, Claude Code hat die Datei und die Mockup-Bilder verglichen.
 - **Weitere Fehler der KI:** Die Aussage, die Vornamen seien in allen Bildern ersetzt, stimmte nicht. Die erste Korrektur der Startseite löste nur die Breite, die CI auf `52f3639` schlug darum erneut fehl.
   Ein neues Hilfsskript löste zudem die eigene Repo-Prüfung aus. Startseite und Skript sind lokal korrigiert.
-- **Bewusst nicht ergänzt:** fehlende Fragen aus Übung 8, Ergebnisse des Kurztests und des Screenreader-Tests. Dafür gibt es keine Quelle.
+- **Bewusst nicht ergänzt:** Ergebnisse des Kurztests und des Screenreader-Tests. Dafür gibt es keine Quelle.
 - **Was ich selbst geprüft habe:** 🔲 _[Issue Map, README 4.2.4 bis 4.2.6 und Personas gegenlesen]_
+
+## Schlusskontrolle vor der Abgabe (29.12.2026, lokal)
+
+- **[PL] Auftrag:** Push der fünf Commits bis `c65e903` freigegeben, danach Raster, Übungen, Vorlage und alle Nachweise nochmals prüfen. Keine neuen Funktionen, kein weiterer Push.
+- **[KI] Claude Code mit Claude Opus 5.6:** Kapitel, Felder und alle 33 Erweiterungen per Skript mit der Moodle-Vorlage verglichen, SUS-Werte aus den Rohdaten nachgerechnet, Vorschau #59 in zwei Browsern geprüft.
+- **Gefunden und ergänzt:** die drei «Wie könnten wir»-Fragen aus meiner Abgabe zu Übung 8 (wörtlich), ein Diagramm zu Workflow C.
+- **Fehler der KI:** Die Tabellenzeile in README 6.1 war weiter oben als behoben gemeldet, stand aber noch defekt da. Und die Abgabe zu Übung 8 galt als nicht vorhanden, obwohl sie im Projektordner lag.
+- **Was ich selbst geprüft habe:** 🔲 _[README 3.1 und 3.3 gegenlesen]_
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

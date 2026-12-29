@@ -9,7 +9,7 @@
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
 **historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 (`45a05ce`, CI bestanden) und Paket 29 liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
 
-**Am 29.12.2026 lokal ergänzt, noch nicht gepusht:** Issue Map · Kapitel 4.2.4 bis 4.2.6 · Personas · Übungsabgleich · Rechteverzeichnis · Treiberbewertung · Bereinigungsplan ·
+**Am 29.12.2026 ergänzt und gepusht (`c65e903`):** Issue Map · Kapitel 4.2.4 bis 4.2.6 · Personas · Übungsabgleich · Rechteverzeichnis · Treiberbewertung · Bereinigungsplan ·
 Vorlagen für Kurztest und Screenreader-Test · kleinere Trikotbilder · Korrektur für schmale Handys, an der die CI gescheitert war.
 
 **Davor erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
@@ -17,23 +17,23 @@ Pseudonymen (Frage 78) · Vornamen auf den Skizzenfotos überdeckt · Figma-Mock
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                | Pflicht?                 | Betrifft                  |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | Push der lokalen Korrekturen freigeben, grüne CI von PR #59 abwarten                                                                   | **ja**                   | Qualität, Organisation    |
-| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                              | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
-| 3   | «How might we»-Fragen aus der Abgabe zu Übung 8 liefern ([Abgleich](uebungsabgleich.md))                                               | empfohlen, 5 Minuten     | Vorgehen                  |
-| 4   | Vornamen in einem GitHub-Issue ersetzen ([Datenschutz](rechte-und-quellen.md#datenschutz-echte-namen))                                 | empfohlen, 1 Minute      | Datenschutz               |
-| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                           | empfohlen, mit Nr. 6     | Qualität                  |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                   | **ja**                   | Mindestanforderung        |
-| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                            | empfohlen                | Organisation              |
-| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                         | **ja**                   | Kernfunktion              |
-| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                 | empfohlen                | Bedienbarkeit             |
-| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                   | **ja**                   | Dokumentation und Video   |
-| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                       | **ja**                   | Abgabe                    |
-| 12  | Namen in der Live-Datenbank prüfen und falls nötig ersetzen, zusammen mit Nr. 6                                                        | empfohlen                | Datenschutz               |
-| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                      | empfohlen                | Evaluation                |
-| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen            | nein                     | Dokumentation             |
-| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8, Übungsaufträge SW12 und SW13 auf Moodle prüfen | nein                     | Vorgehen, Evaluation      |
+| Nr. | Aufgabe                                                                                                                                 | Pflicht?                 | Betrifft                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
+| 1   | Push der letzten Korrekturen an der Dokumentation freigeben (kein Eingriff in die App)                                                  | **ja**                   | Dokumentation             |
+| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                               | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
+| 3   | «Wie könnten wir»-Fragen: ✅ aus der Abgabe vom 10.11.2026 übernommen. [README 3.1](../README.md#31-understand--define) kurz gegenlesen | empfohlen, 2 Minuten     | Vorgehen                  |
+| 4   | Vornamen in einem GitHub-Issue ersetzen ([Datenschutz](rechte-und-quellen.md#datenschutz-echte-namen))                                  | empfohlen, 1 Minute      | Datenschutz               |
+| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                            | empfohlen, mit Nr. 6     | Qualität                  |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                    | **ja**                   | Mindestanforderung        |
+| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                             | empfohlen                | Organisation              |
+| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                          | **ja**                   | Kernfunktion              |
+| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                  | empfohlen                | Bedienbarkeit             |
+| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                    | **ja**                   | Dokumentation und Video   |
+| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                        | **ja**                   | Abgabe                    |
+| 12  | Namen in der Live-Datenbank prüfen und falls nötig ersetzen, zusammen mit Nr. 6                                                         | empfohlen                | Datenschutz               |
+| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                       | empfohlen                | Evaluation                |
+| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen             | nein                     | Dokumentation             |
+| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8                                                  | nein                     | Vorgehen, Evaluation      |
 
 **Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest.
 

@@ -63,7 +63,7 @@ wurden nicht einzeln gelesen. Eine Zuordnung von Pseudonymen zu Personen wird ni
 | Ort                                         | Ergebnis                                                                                                                                                 | Stand |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
 | Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                       | ✅    |
-| Figma-Mockup                                | von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                   | ✅    |
+| Figma-Mockup                                | neun Vorkommen von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                    | ✅    |
 | Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text | ✅    |
 | Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                              | ✅    |
 | Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                | ✅    |
