@@ -4,7 +4,7 @@ Werkzeug: Lighthouse 12 (Kommandozeile, Chromium, **mobile Emulation**: Moto G P
 Befehl: `npx lighthouse <URL> --only-categories=performance,accessibility,best-practices,seo`.
 Die HTML-Berichte in diesem Ordner lassen sich direkt im Browser öffnen.
 
-> Neuste Messung: [Messung 4, ARDOR XI (27.12.2026)](#messung-4--ardor-xi-lokaler-build-27122026).
+> Neuste Messung: [Messung 5, Paket 28 (29.12.2026)](#messung-5--paket-28-lokaler-build-29122026).
 
 ## Messung 1 – Live-App vor den Verbesserungen (04.12.2026)
 
@@ -111,3 +111,21 @@ Bildvarianten wären der nächste Schritt. Nicht umgesetzt, weil das kurz vor de
 `/wer-bist-du` ist ein Bild für scharfe Bildschirme etwas zu klein (Best Practices 96).
 
 **Offen:** nach der Veröffentlichung dieselben Seiten auf der Live-App messen.
+
+## Messung 5 – Paket 28, lokaler Build (29.12.2026)
+
+Gleiches Vorgehen wie Messung 4, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_test`. «Heute» dreimal gemessen (62, 62, 64), die anderen Seiten einmal.
+
+| Seite                   | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ----------------------- | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/`               | 62          | 100           | 100            | 100 | 2.8 s | 6090 ms |
+| Einheit                 | 69          | 100           | 100            | 100 | 1.1 s | 3510 ms |
+| Training                | 95          | 100           | 100            | 100 | 1.1 s | 260 ms  |
+| Rangliste               | 75          | 100           | 100            | 100 | 0.9 s | 1320 ms |
+| Kabine                  | 58          | 100           | 100            | 100 | 3.8 s | 3080 ms |
+| Trainer-Übersicht       | 64          | 100           | 100            | 100 | 2.5 s | 4290 ms |
+| Formular `/trainer/neu` | 73          | 100           | 100            | 100 | 0.9 s | 1750 ms |
+| Einstieg `/wer-bist-du` | 74          | 100           | 96             | 100 | 2.6 s | 1030 ms |
+
+**Einordnung:** Paket 28 ändert Reihenfolge und Texte, nicht die Bilder. Die Unterschiede zu Messung 4 gehen in beide Richtungen (Trainer-Übersicht 97 → 64, Rangliste 68 → 75) und
+stammen wieder fast ganz aus TBT. Mit je einem Lauf lässt sich daraus weder eine Verbesserung noch eine Verschlechterung ableiten.
