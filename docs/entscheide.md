@@ -1,7 +1,7 @@
 # Entscheidungsregister
 
 > Die wichtigsten Entscheide auf einer Seite. Zusammengestellt am 30.12.2026 von Claude Code aus README, Designentscheiden und [offenen Fragen](offene-fragen.md), nichts ist neu.
-> Entschieden habe ich. Was davon die KI vorgeschlagen hat, steht im [KI-Logbuch](ki-einsatz.md). «–» heisst: keine Alternative dokumentiert. 🔲 _[von mir gegenlesen: Daten und Gründe]_
+> Entschieden habe ich. Was davon die KI vorgeschlagen hat, steht im [KI-Logbuch](ki-einsatz.md). «–» heisst: keine Alternative dokumentiert. Daten und Gründe habe ich gelesen und am 30.12.2026 bestätigt.
 
 | Datum                | Entscheid                                                     | Vorher oder Alternative                            | Grund                                                                        | Quelle                                                                                                         |
 | -------------------- | ------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |

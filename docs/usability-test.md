@@ -829,7 +829,7 @@ Ein Spieler (Z1, kannte die App nicht) und ein Trainer (TR-Z1, telefonisch) habe
 | Dauer der Aufgaben | je ungefähr 10 Minuten                                                                                        | geschätzt, keine Einzelzeiten                                                          |
 | Eindruck           | Z1: übersichtlich, verständlich. TR-Z1: sehr positiv                                                          | Einzelfälle, sinngemäss                                                                |
 | Befund             | Z-B1: Bedeutung des Haupttyps zuerst nicht ganz klar                                                          | geringfügig, selbst gelöst                                                             |
-| Befund             | Z-B2: Was andere in der Rangliste sehen, erst mit Erklärung verstanden                                        | offen, Schwere noch nicht vergeben                                                     |
+| Befund             | Z-B2: Was andere in der Rangliste sehen, erst mit Erklärung verstanden                                        | offen, Schwere 2 (klein)                                                               |
 | Wunsch             | Z-W1: Übungsvideos für unerfahrene Trainer                                                                    | zukünftige Erweiterung                                                                 |
 | SUS                | keiner                                                                                                        | nicht erhoben, darum nichts berechnet oder geschätzt                                   |
 

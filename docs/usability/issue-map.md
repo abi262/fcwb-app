@@ -41,7 +41,7 @@ Die Zahl in Klammern ist der Schweregrad. «–» heisst: in diesem Schritt kein
 ## Issues mit Priorität und Stand
 
 **Regel für die Priorität:** Schweregrad 3 oder 4 = hoch, 1 oder 2 = tief, 0 oder Idee = nichts ändern. Der Folgetest benutzte die Stufen gering und mittel, beide gelten hier als tief.
-Schweregrade von Runde 1, Runde 2 und Folgetest sind bestätigt, die Werte zu N-B1 bis N-B5 sind ein **unbestätigter Vorschlag**.
+Alle Schweregrade sind von mir bestätigt, die Werte zu N-B1 bis N-B5 und Z-B2 am 30.12.2026 nach einem Vorschlag der KI.
 **Stand** heisst: im Code von Paket 29 nachgesehen am 29.12.2026, R2-3, R2-6 und R2-10 mit Paket 30 am 30.12.2026.
 
 ### Hohe Priorität
@@ -75,7 +75,7 @@ Schweregrade von Runde 1, Runde 2 und Folgetest sind bestätigt, die Werte zu N-
 | N-B2, N-B3 | Kein Vorteil bei kurzen Infos, Nutzen nur mit allen                      | keine Funktion                                                    | im Ausblick festgehalten                                                                                                          |
 | N-B4, N-B5 | Unklar, was die Liste zeigt und wofür was da ist                         | erklären und vereinfachen                                         | umgesetzt (4.1.26, 4.1.27). N-B5: Z1 nennt die App übersichtlich (Einzelfall). N-B4: nicht als gelöst belegt, siehe Z-B2          |
 | Z-B1       | Bedeutung des Haupttyps (in der App «Spielertyp») zuerst nicht ganz klar | Erklärung näher zum Begriff, falls es wieder vorkommt             | keine Änderung vor der Abgabe. Z1 verstand es nach dem Lesen der vorhandenen Erklärung selbst                                     |
-| Z-B2       | Was andere in der Rangliste sehen, erst mit Erklärung verstanden         | zuerst ohne Erklärung nachprüfen, dann Text oder Platz verbessern | **offen**, Schwere noch nicht vergeben. Zeitpunkt und Art der Erklärung sind nicht festgehalten                                   |
+| Z-B2       | Was andere in der Rangliste sehen, erst mit Erklärung verstanden         | zuerst ohne Erklärung nachprüfen, dann Text oder Platz verbessern | **offen**, Schwere 2 (tief). Z1 fragte während der Aufgabe nach, danach wurde es erklärt                                          |
 
 ### Nichts ändern
 

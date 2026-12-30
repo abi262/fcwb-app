@@ -914,7 +914,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[KI] Claude Code mit Claude Opus 5.6:** Kapitel, Felder und alle 33 Erweiterungen per Skript mit der Moodle-Vorlage verglichen, SUS-Werte aus den Rohdaten nachgerechnet, Vorschau #59 in zwei Browsern geprüft.
 - **Gefunden und ergänzt:** die drei «Wie könnten wir»-Fragen aus meiner Abgabe zu Übung 8 (wörtlich), ein Diagramm zu Workflow C.
 - **Fehler der KI:** Die Tabellenzeile in README 6.1 war weiter oben als behoben gemeldet, stand aber noch defekt da. Und die Abgabe zu Übung 8 galt als nicht vorhanden, obwohl sie im Projektordner lag.
-- **Was ich selbst geprüft habe:** 🔲 _[README 3.1 und 3.3 gegenlesen]_
+- **Was ich selbst geprüft habe:** README Kapitel 3 gelesen (meine Angabe, 30.12.2026).
 
 ## Paket 30: Abschlussaudit (30.12.2026, lokal)
 
@@ -926,7 +926,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Frage 80 zerstört. Beides ist korrigiert.
 - **Von den Agenten gefunden und korrigiert:** Der erste Plan für den Abschlusstest liess Auslassen und Korrigieren weg. Dazu mehrere zu günstige oder veraltete Aussagen zur Evaluation.
 - **Nicht getan:** kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
-- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026). 🔲 _[Daten und Gründe im Entscheidungsregister bestätigen]_
+- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026). Daten und Gründe im Entscheidungsregister bestätigt (30.12.2026).
 
 ### Nachtrag vom 30.12.2026
 
@@ -941,7 +941,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[KI] Claude Code mit Claude Opus 5.6:** meine Zusammenfassung anonymisiert eingetragen, mit früheren Runden verglichen, Grenzen formuliert und nach fehlenden Angaben gefragt. Die KI war bei keinem Test dabei.
 - **Fehler der KI:** Die erste Fassung ging von ausgefüllten Testbögen aus. Es gibt keine, der Test war mündlich. Danach zählte sie «6 von 6» Aufgaben, obwohl nur eine Gesamtangabe vorliegt. Beides nach meinen Rückmeldungen am 30.12.2026 korrigiert.
 - **Nicht erfunden:** kein SUS, keine Einzelzeiten, keine Zitate. Der Erfolg der Aufgaben ist meine Gesamtangabe und so gekennzeichnet, der getestete Commit ist abgeleitet.
-- **Was ich selbst geprüft habe:** 🔲 _[Ergebnisse und Vergleich gegenlesen]_
+- **Was ich selbst geprüft habe:** Dokument zum Abschlusstest gelesen (meine Angabe, 30.12.2026).
 
 ## Paket 31, Phase 1: Dokumentation vor der Abgabe (30.12.2026, lokal)
 
@@ -960,8 +960,9 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Dabei gefunden:** Die Anleitung zum lokalen Einrichten führte zu einer leeren App ohne Trainer-Bereich. Sie ist ergänzt, aber nicht auf einem frischen Computer ausprobiert. Dazu drei Fehler im Code: Eine manipulierte Eingabe konnte die Team-Seite für alle lahmlegen, ein Datenbankausfall sah aus wie eine gelöschte Einheit, und die Quelle von vier Übungen war nicht mehr abrufbar.
 - **[PL] Entscheid:** Die drei Korrekturen habe ich nach dem Vorschlag der KI freigegeben. Umgesetzt und getestet hat sie Claude Code (`0432188`, [Nachtrag im Prüfbericht](testbericht-paket-30.md#6-nachtrag-paket-31c-30122026)).
 - **Fehler der KI:** «Alle Aufgaben ohne Hilfe» stand an vielen Stellen, obwohl nur eine Gesamtangabe vorlag. Und 4.2 stellte Methoden als zusätzlich dar, ohne zu sagen, dass die Vorlesung sie erwähnt. Beides ist berichtigt.
-- **Nicht getan:** keine neue Funktion, kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
-- **Was ich selbst geprüft habe:** 🔲 _[Tabelle der fünf Entscheide und Angaben zum Abschlusstest gegenlesen]_
+- **Nicht getan:** keine neue Funktion, kein Test mit Menschen, kein Zugriff auf Live-Daten. Der Push auf PR #59 kam nach meiner Freigabe (30.12.2026), kein Merge.
+- **Was ich selbst geprüft habe:** Tabelle der fünf Entscheide, Entscheidungsregister, README Kapitel 3 und Abschlusstest gelesen, die Gründe der fünf Entscheide einzeln bestätigt (30.12.2026).
+- **[PL] Von mir ergänzt oder entschieden (30.12.2026, auf Fragen der KI):** Auswertungsregeln vor beiden Tests bestätigt, Z1 fragte bei C5 nach, Schwere 2 für Z-B2, Schweregrade N-B1 bis N-B5, Prioritäten US17 bis US32. Den neuen Schlusssatz zur Rangliste in der Reflexion 6.3 hat die KI formuliert, ich habe ihn übernommen.
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

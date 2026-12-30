@@ -186,13 +186,13 @@ Die KI fand technische Mängel zuverlässig. Gefühle und das Zusammenspiel im T
 
 ### Befunde und Folgen
 
-| Befund                                                  | Wer   | Schwere (Vorschlag 🔲) | Folge                                                                                                  | Nochmals mit Menschen geprüft |
-| ------------------------------------------------------- | ----- | ---------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| N-B1 Rangliste kann bei einer schlechten Woche belasten | N1    | 2                      | Bleibt freiwillig und am Anfang aus, eigener Status zuoberst (K2)                                      | nein                          |
-| N-B2 Kein Vorteil gegenüber dem Chat bei kurzen Infos   | TR-N1 | 1                      | Keine Änderung. App nicht als Ersatz für den Chat darstellen                                           | –                             |
-| N-B3 Nutzen nur, wenn alle mitmachen                    | TR-N1 | 2                      | Keine Funktion. Einführung im Team steht im Ausblick                                                   | –                             |
-| N-B4 Unklar, was die Rangliste zeigt                    | N3    | 2                      | «Das sehen andere» und «Das zeigt die Liste nie» auf der Seite ([Paket 28](../designentscheide-28.md)) | nein                          |
-| N-B5 Unklar, welche Funktion wofür da ist               | N3    | 2                      | Oberfläche vereinfacht, Wichtigstes zuerst, Zahlen erklärt ([Paket 28](../designentscheide-28.md))     | nein                          |
+| Befund                                                  | Wer   | Schwere (KI-Vorschlag, von mir bestätigt am 30.12.2026) | Folge                                                                                                  | Nochmals mit Menschen geprüft |
+| ------------------------------------------------------- | ----- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| N-B1 Rangliste kann bei einer schlechten Woche belasten | N1    | 2                                                       | Bleibt freiwillig und am Anfang aus, eigener Status zuoberst (K2)                                      | nein                          |
+| N-B2 Kein Vorteil gegenüber dem Chat bei kurzen Infos   | TR-N1 | 1                                                       | Keine Änderung. App nicht als Ersatz für den Chat darstellen                                           | –                             |
+| N-B3 Nutzen nur, wenn alle mitmachen                    | TR-N1 | 2                                                       | Keine Funktion. Einführung im Team steht im Ausblick                                                   | –                             |
+| N-B4 Unklar, was die Rangliste zeigt                    | N3    | 2                                                       | «Das sehen andere» und «Das zeigt die Liste nie» auf der Seite ([Paket 28](../designentscheide-28.md)) | nein                          |
+| N-B5 Unklar, welche Funktion wofür da ist               | N3    | 2                                                       | Oberfläche vereinfacht, Wichtigstes zuerst, Zahlen erklärt ([Paket 28](../designentscheide-28.md))     | nein                          |
 
 A5 (nächstes Trikot) ist von allen drei erfüllt. An den Regeln zu XP und Saisonpunkten (K5) ändert sich darum nichts, nur die Erklärung ist neu.
 

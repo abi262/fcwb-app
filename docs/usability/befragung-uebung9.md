@@ -129,6 +129,6 @@ Auswahl der Übungen rechnet mit einer Position, der Planvorschlag mit einem Sch
 - [x] Vier Sprachnachrichten den drei Personen zugeordnet (27.12.2026)
 - [ ] Sinngemässe Aussagen beim Anhören gegengeprüft
 - [x] Zuordnung vom 15.11.2026 geklärt: Sprachnachricht von B2, WhatsApp-Antwort von B3 (30.12.2026)
-- [ ] WhatsApp-Chat des Trainers vom 15.11.2026 angesehen, sonst bleibt der Vermerk **[Zusammenfassung]**
+- [x] WhatsApp-Chat des Trainers vom 15.11.2026 ist noch vorhanden (meine Angabe, 30.12.2026). Die KI hat ihn nicht gesehen, darum bleibt der Vermerk **[Zusammenfassung]**
 - [ ] Fragen ergänzt, wie ich sie tatsächlich gestellt habe
 - [x] Keine Namen, Chatverläufe oder Audiodateien im Repository

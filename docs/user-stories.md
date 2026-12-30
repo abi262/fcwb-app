@@ -224,7 +224,9 @@ die nächste Woche, **damit** ich meine Woche reflektieren kann.
 
 Status am 08.12.2026: Kandidat; Entscheid nach Kano (K6). _Nachtrag 27.12.2026: Umgesetzt mit Paket 07 unter `/woche/rueckblick` (README 4.1.8)._
 
-## ARDOR XI · Pakete 13–15 (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+## ARDOR XI · Pakete 13–15 (21.12.2026, Entwurf der KI)
+
+**Priorität: Could** (von mir festgelegt am 30.12.2026, nachträglich).
 
 | Nr.  | User Story                                                                                                                                                                   | Umsetzung                          | Test                                           |
 | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------- |
@@ -237,7 +239,9 @@ Status am 08.12.2026: Kandidat; Entscheid nach Kano (K6). _Nachtrag 27.12.2026: 
 | US23 | **Als** Spieler **möchte ich** einen Aufstieg nur teilen, wenn ich es will, **damit** kein Vergleichsdruck entsteht.                                                         | Kabine «Im Team teilen»            | `kabine15.spec.js`                             |
 | US24 | **Als** Trainer **möchte ich** später den Captain ernennen können, **damit** Sondereditionen echte Momente zeigen.                                                           | Schnittstelle Paket 16             | `trainerAktionen.test.js`                      |
 
-## ARDOR XI · Paket 16 Trainerbereich (21.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+## ARDOR XI · Paket 16 Trainerbereich (21.12.2026, Entwurf der KI)
+
+**Priorität: Should** (von mir festgelegt am 30.12.2026, nachträglich).
 
 | Nr.  | User Story                                                                                                                                                             | Umsetzung                     | Test                                                   |
 | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------ |
@@ -249,7 +253,9 @@ Status am 08.12.2026: Kandidat; Entscheid nach Kano (K6). _Nachtrag 27.12.2026: 
 | US30 | **Als** Trainer **möchte ich** während des Spiels Tore und Wechsel erfassen und danach einen Bericht bestätigen, **damit** die Statistik stimmt.                       | `/trainer/live`               | `trainer16-live.spec.js`, `live.test.js`               |
 | US31 | **Als** Trainer **möchte ich** gewarnt werden, wenn der Co-Trainer inzwischen etwas geändert hat, **damit** keine Änderung verloren geht.                              | alle Trainerformulare         | `trainer16-*.spec.js` (zwei Browser-Kontexte)          |
 
-## ARDOR XI · Paket 25 Rangliste (26.12.2026, Entwurf der KI, Priorität von mir zu bestätigen 🔲)
+## ARDOR XI · Paket 25 Rangliste (26.12.2026, Entwurf der KI)
+
+**Priorität: Could** (von mir festgelegt am 30.12.2026, nachträglich).
 
 | Nr.  | User Story                                                                                                                                                                       | Umsetzung         | Test                                     |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------- |

@@ -198,7 +198,7 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **Der rote Faden:** Orientierung fehlte in Runde 1 (P1), im Folgetest (F1, F5) und im Nachtest (N3). Daraus entstand der Entscheid, zu vereinfachen statt auszubauen. Der erste neue Spieler danach nennt dieses Problem nicht mehr. Das ist ein
   Einzelfall und kein Beweis.
 - **[PL] Entscheid:** keine neuen Funktionen vor der Abgabe, Übungsvideos kommen in den Ausblick. Die Erklärung zum Haupttyp bleibt unverändert, weil sie genügte.
-- **Was ich beim nächsten Mal anders machen würde (Vorschlag der KI, 🔲 von mir zu bestätigen):** die Ergebnisse pro Aufgabe sofort notieren und den SUS vor dem Gespräch ausfüllen lassen. Ohne Protokoll fehlen Umwege, Zeiten und SUS.
+- **Was ich beim nächsten Mal anders machen würde (Vorschlag der KI, von mir bestätigt am 30.12.2026):** die Ergebnisse pro Aufgabe sofort notieren und den SUS vor dem Gespräch ausfüllen lassen. Ohne Protokoll fehlen Umwege, Zeiten und SUS.
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
