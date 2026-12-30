@@ -1,5 +1,7 @@
 # Kurztest der vereinfachten Fassung (Paket 29): fünf Aufgaben
 
+> **Ersetzt am 30.12.2026 durch den [Abschlusstest](abschlusstest-30.md).** Dieser Kurztest wurde nie durchgeführt und bleibt nur als früherer Stand stehen.
+>
 > **Vorbereitet am 29.12.2026, noch nicht durchgeführt.** Den Test führe ich selbst durch. Plan und Aufgaben hat Claude Code vorgeschlagen. Unten stehen
 > keine Ergebnisse, bis echte Personen getestet haben. Der frühere [Nachtest](nachtest.md) prüfte eine Fassung vor Paket 28.
 

@@ -9,6 +9,9 @@
 | [GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c), CVE-2026-126837 (08.12.2026) | kritisch          | 3.3.3 bis vor 7.8.0 | 7.8.0      | **Möglich, wenn die Verbindung mit `mongodb+srv://` beginnt.** Mit `mongodb://` nicht                                  |
 | [GHSA-c5cf-gf4q-92vj](https://github.com/advisories/GHSA-c5cf-gf4q-92vj), CVE-2026-126835 (10.12.2026) | mittel (CVSS 6.5) | 6.7.0 bis vor 7.9.0 | 7.9.0      | Nein. Es braucht eine Anmeldung per OIDC, die App benutzt keine ([`db.js`](../src/lib/db.js) übergibt nur die Adresse) |
 
+**Nachtrag 30.12.2026:** `npm audit` meldet zusätzlich `minimatch` 11.0.0 bis 11.0.24 (mittel, [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr)). Das Paket gehört nur zu den Entwicklungswerkzeugen:
+`npm audit --omit=dev` nennt es nicht, die veröffentlichte App ist nicht betroffen. `npm audit fix` würde es ohne Versionssprung beheben. Nicht ausgeführt, weil es die Abhängigkeiten ändert.
+
 ## Korrektur einer früheren Aussage
 
 Der Prüfbericht zu Paket 23 und Frage 71 nannten die erste Lücke «nicht ausnutzbar», weil die Verbindung «ohne SRV» sei. **Das war nicht belegt.** Die Vorlage

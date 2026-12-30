@@ -360,20 +360,20 @@ entschieden.
 79. **Umfang der Zustimmung zum Expertenbericht E1.** _Geklärt am 29.12.2026 (ich): Anonymisierte Veröffentlichung erlaubt. [Abschrift ohne Bilder und Metadaten](usability/experten-review-E1.md) aufgenommen._
     - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
     - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.
-      $1 _Ergänzt am 29.12.2026 (ich): Vor dem 22. November gab es ein informelles Gespräch über die Projektidee. Ein Original der Antwort vom 15.11. ist es nicht, der Vermerk «Zusammenfassung» bleibt._
+80. **Originalnachweis der Trainerantwort vom 15.11.2026.** _Ergänzt am 29.12.2026 (ich): Vor dem 22. November gab es ein informelles Gespräch über die Projektidee. Ein Original der Antwort vom 15.11. ist es nicht, der Vermerk «Zusammenfassung» bleibt._
     - Kontext: Die vier Sprachnachrichten sind zugeordnet (B1, B2, zweimal B3). Die Antwort des Trainers aus Übung 9 steht nur in meiner Zusammenfassung.
     - Vorschlag: im Chat suchen. Sonst bleibt der Vermerk «Zusammenfassung» ([Befragung](usability/befragung-uebung9.md)).
-80. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
+81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
     - Kontext: Wunsch des Trainers vom 08.12.2026. Heute sind nur die Trainingsorte mehrfach wählbar.
     - Vorschlag: im Trainertest nachfragen, welche Variante gemeint ist, danach Hauptposition plus freiwillige zweite Position.
-81. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?** _Entschieden am 29.12.2026 (ich): K1 bis K4 umgesetzt, nach dem Nachtest._
+82. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?** _Entschieden am 29.12.2026 (ich): K1 bis K4 umgesetzt, nach dem Nachtest._
     - Kontext: Vier kleine Änderungen (Einstieg, Rangliste, Aufstellung, Formular) sind geplant, nichts ist umgesetzt
       ([Korrekturplan](usability/ki-browserpruefung-preview59.md#korrekturplan)).
     - Vorschlag: ja, vor der ersten Testperson, mit einem gemeinsamen Push. K5 (XP und Saisonpunkte) erst nach dem Nachtest entscheiden.
-82. **Rangliste nach dem Nachtest so behalten?** _Entschieden am 29.12.2026 (ich): ja, freiwillig und am Anfang aus._
+83. **Rangliste nach dem Nachtest so behalten?** _Entschieden am 29.12.2026 (ich): ja, freiwillig und am Anfang aus._
     - Kontext: N2 motiviert sie, N1 fühlt sich ohne Fortschritt «nicht so gut» ([Erkenntnisse](usability/nachtest.md#erkenntnisse)). Dem Wortlaut nach ist die
       Entscheidregel nicht erfüllt.
     - Vorschlag: behalten, freiwillig und am Anfang aus. Keine weitere Funktion vor der Abgabe.
-83. **Fehlende Angaben zum Nachtest.** _Geklärt am 29.12.2026 (ich): TR-N1 ist B3, alle vier sind mit der anonymen Verwendung einverstanden. Offen bleibt nur die getestete Version._
+84. **Fehlende Angaben zum Nachtest.** _Geklärt am 29.12.2026 (ich): TR-N1 ist B3, alle vier sind mit der anonymen Verwendung einverstanden. Offen bleibt nur die getestete Version._
     - Kontext: Einverständnis des Trainers, getestete Version (vermutlich `2a0eea1`) und ob TR-N1 derselbe Trainer ist wie B3 aus Übung 9.
     - Vorschlag: alle drei kurz bestätigen. Stimmt der Trainer nicht zu, werden seine Aussagen entfernt.

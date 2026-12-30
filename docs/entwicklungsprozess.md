@@ -1,8 +1,7 @@
 # Entwicklungsprozess: vom Trainingstagebuch zu ARDOR XI
 
-Stand 21.12.2026, Branch `feat/ardor-xi-13-15` (lokal, nicht gepusht). Grundlage: das Entscheidungsprotokoll der
-Projektleitung (`Prototyping/FCWB-Projektdokumentation/00-Entscheidungsprotokoll.md`, ausserhalb des Repos), README
-Kapitel 1–4 und die Commits. Wo eine Angabe fehlt, steht «offen».
+Begonnen am 21.12.2026, danach je Paket ergänzt. Grundlage: mein Entscheidungsprotokoll (liegt ausserhalb des Repositorys und ist darum für Dritte nicht prüfbar), README
+Kapitel 1–4 und die Commits. Die wichtigsten Entscheide mit öffentlichen Belegen: [Entscheidungsregister](entscheide.md). Wo eine Angabe fehlt, steht «offen».
 
 **Kennzeichnung jeder Aussage** (strikt getrennt):
 
@@ -179,7 +178,7 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **Auslöser:** [UX] N3, F1 und F5 zur Orientierung. [PL] Durchsicht aller Bildschirme von Paket 28 mit ChatGPT.
 - **[PL] Entscheid:** eine Hauptaktion pro Bildschirm, ein sichtbarer Spielertyp, Trainerbereich nach Aufgaben geordnet ([Designentscheide 29](designentscheide-29.md)).
 - **[KI]** Claude Code hat umgesetzt und geprüft. **[TEST]** [Prüfbericht 29](testbericht-ardor-xi-29.md).
-- **[UX]** Noch nicht mit Menschen geprüft. Vorbereitet: [Kurztest mit fünf Aufgaben](usability/kurztest-29.md).
+- **[UX]** Noch nicht mit Menschen geprüft. Vorbereitet: [Abschlusstest](usability/abschlusstest-30.md).
 
 ## 3g. Nachweise vervollständigen (29.12.2026, lokal)
 
@@ -189,7 +188,7 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **Ergänzt:** [Issue Map](usability/issue-map.md) (nachträglich), README 4.2.4 bis 4.2.6, [Personas](personas.md), [Übungsabgleich](uebungsabgleich.md).
 - **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README (Kapitel 6.1, tatsächlich erst bei der Schlusskontrolle behoben).
 - **An der App nur zwei Dinge:** kleinere Trikotbilder und eine Zeile auf der Startseite, die auf sehr schmalen Handys zu breit war. Die CI hatte das gemeldet, lokal war es wegen einer anderen Schrift nicht sichtbar.
-- **Offen geblieben:** der [Kurztest](usability/kurztest-29.md), der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15.
+- **Offen geblieben:** ein Test mit Menschen, der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15. _Nachtrag 30.12.2026: R2-3, R2-6 und R2-10 sind mit Paket 30 umgesetzt, der Test heisst jetzt [Abschlusstest](usability/abschlusstest-30.md)._
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 

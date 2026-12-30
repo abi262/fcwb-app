@@ -1,5 +1,7 @@
 # Einzelprotokoll Kurztest (pro Person ein Blatt)
 
+> **Ersetzt durch die [Druckvorlagen des Abschlusstests](abschlusstest-30.md).** Nie benutzt.
+>
 > **Vorlage, noch leer.** Dreimal ausdrucken oder kopieren. Aufgaben und Regeln: [Kurztest](kurztest-29.md). Während des Tests nur notieren, nicht deuten.
 
 | Code | Datum, Uhrzeit | Gerät, Browser | Commit der Vorschau | kannte die App? | Ort oder Telefon |

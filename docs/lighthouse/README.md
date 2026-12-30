@@ -163,3 +163,41 @@ Läufe von «Heute» zeigen. Stabil ist der Befund zur Kabine: Die grosse Figur 
 
 **Einordnung:** Eine kleine, wiederholbare Verbesserung. Der empfohlene Wert von 2.5 s ist **weiterhin nicht erreicht**. Die Gesamtnote «Performance» schwankte zwischen 64 und 89 und sagt hier nichts aus.
 Eine höhere Ladepriorität für die Figur brachte nichts und wurde wieder entfernt.
+
+## Messung 8 – Kabine, zwei Versuche ohne Übernahme (30.12.2026, lokal)
+
+Gleiche Bedingungen für alle Varianten: Produktions-Build, Chromium, 390 px Breite, gedrosselt auf 1.6 Mbit/s mit 150 ms Verzögerung, abwechselnd gemessen.
+
+| Versuch                                      | LCP vorher      | LCP nachher     | Entscheid |
+| -------------------------------------------- | --------------- | --------------- | --------- |
+| Figur zusätzlich in 704 px, Pixeldichte 1.75 | 2.85 bis 2.90 s | 2.51 bis 2.57 s | verworfen |
+| dasselbe, Pixeldichte 3 (übliche iPhones)    | 2.94 s          | 2.76 bis 2.86 s | verworfen |
+| Trikotkarten mit tieferer Ladepriorität      | 2.81 bis 2.96 s | 2.80 bis 2.93 s | verworfen |
+
+**Warum verworfen:** Die kleineren Figuren wären 88 zusätzliche Dateien (4.3 MB) und helfen auf Handys mit hoher Pixeldichte kaum, weil diese weiter das grosse Bild laden. Die Ladepriorität wirkt nicht messbar.
+Der empfohlene Wert von 2.5 s ist in der Kabine **weiterhin nicht erreicht**. Die Kabine liegt ausserhalb der Workflows A bis C.
+
+## Messung 9 – Paket 30, lokaler Build (30.12.2026)
+
+Lighthouse 13.7.0, Standardwerte für Handys, `fcwbDB_test`, Endstand `40458fb`.
+
+| Seite             | Performance | Accessibility | Best Practices | SEO | LCP   |
+| ----------------- | ----------- | ------------- | -------------- | --- | ----- |
+| Heute (dreimal)   | 72, 72, 68  | 100           | 100            | 100 | 1.1 s |
+| Einheit           | 83          | 100           | 100            | 100 | 1.1 s |
+| Training          | 65          | 100           | 100            | 100 | 2.6 s |
+| Rangliste         | 73          | 100           | 100            | 100 | 1.1 s |
+| Kabine            | 72          | 100           | 100            | 100 | 3.7 s |
+| Trainer-Übersicht | 67          | 100           | 100            | 100 | 2.7 s |
+| Neue Einheit      | 70          | 100           | 100            | 100 | 0.9 s |
+| Startseite        | 75          | 100           | 96             | 100 | 2.7 s |
+
+**Einordnung:** Die Performance war an diesem Tag auf diesem Computer durchgehend tief und schwankte stark, auch mit dem unveränderten Stand von Paket 29. Fünfmal gemessen:
+
+| Seite        | Paket 29           | Paket 30            | LCP beide |
+| ------------ | ------------------ | ------------------- | --------- |
+| Neue Einheit | 90, 93, 72, 70, 81 | 70, 70, 71, 70, 100 | 0.9 s     |
+| Training     | 71, 67, 68, 67, 67 | 65, 65, 66, 67, 75  | 2.6 s     |
+
+Beim Formular liegt Paket 30 im Median tiefer (70 statt 81). Darum habe ich die Rechenzeit der Seiten im Browser zusätzlich direkt gemessen, elfmal abwechselnd: Neue Einheit 78 ms vorher und 76 ms nachher,
+Training 90 und 91 ms. **Die App ist also weder schneller noch langsamer geworden**, der Unterschied stammt aus der schwankenden Sperrzeit (10 bis 7820 ms). Aussagekräftig wird erst eine Messung auf der Live-App.

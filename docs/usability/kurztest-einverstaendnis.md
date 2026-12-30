@@ -1,5 +1,7 @@
 # Einverständnis zum Kurztest «ARDOR XI»
 
+> **Ersetzt:** Das Einverständnis zum [Abschlusstest](abschlusstest-30.md) steht auf Seite 1 der Druckvorlagen.
+>
 > Zum Ausdrucken, eine Seite pro Person. Unterschriebene Blätter bleiben auf Papier bei mir und kommen **nicht** ins Repository.
 > Kurzfassung der [ersten Erklärung](einverstaendnis.md), angepasst an Dauer und Personencode des Kurztests.
 

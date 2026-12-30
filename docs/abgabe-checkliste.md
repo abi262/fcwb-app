@@ -4,38 +4,29 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (29.12.2026, Paket 29)
+## Aktueller Stand (30.12.2026, Paket 30)
 
-Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind
-**historisch**, ausser «Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 28 und Paket 29 (`c65e903`, CI bestanden am 29.12.2026) liegen auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), nicht gemergt.
-
-**Am 29.12.2026 ergänzt und gepusht (`c65e903`):** Issue Map · Kapitel 4.2.4 bis 4.2.6 · Personas · Übungsabgleich · Rechteverzeichnis · Treiberbewertung · Bereinigungsplan ·
-Vorlagen für Kurztest und Screenreader-Test · kleinere Trikotbilder · Korrektur für schmale Handys, an der die CI gescheitert war.
-
-**Davor erledigt:** Reflexion 6.3 bestätigt · Schweregrade R2-1 bis R2-16 bestätigt · Werkzeug der KI-Browserprüfung genannt (Claude Code) · Personas und Beispieldaten mit
-Pseudonymen (Frage 78) · Vornamen auf den Skizzenfotos überdeckt · Figma-Mockup mit Pseudonymen, nachgeprüft und mit den Bildern im Repository verglichen (29.12.2026) · Rechte der KI-Bilder und Umfang der Wappen-Erlaubnis bestätigt ([Verzeichnis](rechte-und-quellen.md)) · Kapitel 4.2.3 im vorgegebenen Schema · Weg für den Trainer-Code entschieden (getrennt und vertraulich, wenn möglich über Moodle).
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind **historisch**, ausser
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 29 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59) (`fbf1f2f`, CI bestanden), Paket 30 nur lokal.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                 | Pflicht?                 | Betrifft                  |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- |
-| 1   | ✅ Push der Dokumentation am 29.12.2026 freigegeben                                                                                     | erledigt                 | Dokumentation             |
-| 2   | [Kurztest](usability/kurztest-29.md) mit drei Personen auf der neuen Vorschau durchführen                                               | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit |
-| 3   | «Wie könnten wir»-Fragen: ✅ aus der Abgabe vom 10.11.2026 übernommen. [README 3.1](../README.md#31-understand--define) kurz gegenlesen | empfohlen, 2 Minuten     | Vorgehen                  |
-| 4   | Vornamen in einem GitHub-Issue ersetzen ([Datenschutz](rechte-und-quellen.md#datenschutz-echte-namen))                                  | empfohlen, 1 Minute      | Datenschutz               |
-| 5   | In Netlify nachsehen, ob `DB_URI` mit `mongodb+srv://` beginnt ([Bewertung](sicherheit-datenbanktreiber.md))                            | empfohlen, mit Nr. 6     | Qualität                  |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen, Live-App prüfen                                                    | **ja**                   | Mindestanforderung        |
-| 7   | [Bereinigungsplan](issues/bereinigungsplan.md) für Issues und PRs freigeben                                                             | empfohlen                | Organisation              |
-| 8   | Trainer-Code den Dozierenden vertraulich geben                                                                                          | **ja**                   | Kernfunktion              |
-| 9   | [Screenreader-Test](usability/screenreader-test.md), 15 Minuten mit dem eigenen iPhone                                                  | empfohlen                | Bedienbarkeit             |
-| 10  | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                    | **ja**                   | Dokumentation und Video   |
-| 11  | ZIP erstellen, prüfen und bis 10.01.2027 abgeben                                                                                        | **ja**                   | Abgabe                    |
-| 12  | Namen in der Live-Datenbank prüfen und falls nötig ersetzen, zusammen mit Nr. 6                                                         | empfohlen                | Datenschutz               |
-| 13  | Getestete Version des Nachtests bestätigen (vermutlich `2a0eea1`)                                                                       | empfohlen                | Evaluation                |
-| 14  | Zwei leere Felder im [Entwicklungsprozess](entwicklungsprozess.md#4-persönliche-reflexion-für-die-projektleitung) ausfüllen             | nein                     | Dokumentation             |
-| 15  | Original der Trainerantwort vom 15.11. suchen (Frage 80), Datum und Gerät zu T3 bis T8                                                  | nein                     | Vorgehen, Evaluation      |
+| Nr. | Aufgabe                                                                                                                                                                | Pflicht?                 | Betrifft                  | Bis                  |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- | -------------------- |
+| 1   | Paket 30 ansehen und den Push auf PR #59 freigeben, CI abwarten                                                                                                        | empfohlen                | Qualität, Bedienbarkeit   | 31.12.               |
+| 2   | Regeln im [Abschlusstest](usability/abschlusstest-30.md#auswertungsregeln-vor-dem-test-festgelegt) bestätigen, dann drei bis fünf Personen testen, Montag bis Freitag  | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit | 06.01.               |
+| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                 | empfohlen                | Bedienbarkeit             | 06.01.               |
+| 4   | Ergebnisse auswerten und eintragen lassen, auch schlechte                                                                                                              | mit Nr. 2                | Evaluation                | 07.01.               |
+| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                               | empfohlen                | Datenschutz, Organisation | 07.01.               |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md)) | **ja**                   | Mindestanforderung        | 07.01.               |
+| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                         | **ja**                   | Kernfunktion              | 08.01.               |
+| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                   | **ja**                   | Dokumentation und Video   | 08.01.               |
+| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                      | **ja**                   | Abgabe                    | 09.01., Frist 10.01. |
+| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                        | empfohlen                | Vorgehen, KI-Deklaration  | 08.01.               |
+| 11  | Version des Nachtests bestätigen (vermutlich `2a0eea1`), Original der Trainerantwort vom 15.11. suchen (Frage 80)                                                      | empfohlen                | Evaluation, Vorgehen      | 08.01.               |
+| 12  | Namen in der alten Live-Datenbank `fcwbDB` prüfen                                                                                                                      | empfohlen                | Datenschutz               | 07.01.               |
 
-**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest.
+**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23.
 
 ## Veröffentlichung der Abgabeversion
 
@@ -49,30 +40,39 @@ Pseudonymen (Frage 78) · Vornamen auf den Skizzenfotos überdeckt · Figma-Mock
 | In `fcwbDB` fehlt der Beispielkader. Das Seed-Skript lehnt diese Datenbank ab               | Nur wenige Spieler, leere Rangliste und Aufstellung                                     | [seed.js](../scripts/seed.js)                           |
 | Der Trainer-Code ist nur für Vorschauen eingerichtet (in Netlify nachgesehen am 27.12.2026) | Trainer-Bereich bleibt geschlossen, Workflow C ist nicht prüfbar                        | [rolle.js](../src/lib/server/rolle.js)                  |
 
-**Vorschlag (von mir zu bestätigen 🔲):** Die Live-App benutzt für die Bewertung die Beispieldatenbank `fcwbDB_preview`. Es braucht keine
-Codeänderung, und die alte Datenbank `fcwbDB` bleibt unberührt.
+**Zwei Wege, einen davon wähle ich 🔲.** Beide lassen die alte Datenbank `fcwbDB` unberührt.
 
-1. [ ] CI von Paket 29 ist grün (29.12.2026). Vorschau #59 kurz prüfen. Der Vorschau-Build lädt die Beispieldaten frisch.
-2. [ ] Netlify, Projekt `fcwb-rueckrunde`, **Environment variables**, Kontext **Production**: `DB_NAME` = `fcwbDB_preview`, dazu
-       `TRAINER_CODE` und `CO_TRAINER_CODE` (je mindestens 8 Zeichen, verschieden). Prüfen, dass `DB_URI` in Production auf denselben
-       Cluster zeigt und das Datenbankkonto auf `fcwbDB_preview` zugreifen darf.
-3. [ ] Prüfen, dass das Netlify-Guthaben für den Build reicht. Die Abrechnungsperiode endet laut Netlify am 30.12.2026; der Plan muss bis nach der Bewertung laufen.
-4. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Er enthält #52 vollständig. Erst Schritt 2, dann mergen: `DB_NAME` wird beim Build fest eingesetzt.
-5. [ ] Live prüfen: Startseite mit «Meine Reise starten» · `/training` und `/team/rangliste` mit vier Beispielspielern · Workflow A und B ·
-       `/trainer` ohne Code gesperrt, mit Code offen · Workflow C.
-6. [ ] Alte PRs #37, #44 und #45 schliessen. **Danach keinen PR mehr bauen**, sonst setzt der Vorschau-Build die Daten der Live-App zurück.
-7. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
-8. [ ] Video aufnehmen, ZIP aus `main` erstellen.
+|          | A: eigene Beispieldatenbank `fcwbDB_demo` (empfohlen)                                                           | B: Datenbank der Vorschau `fcwbDB_preview`                                         |
+| -------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Trennung | Produktion, Vorschau und Tests haben je eine eigene Datenbank                                                   | Produktion und Vorschau teilen sich eine                                           |
+| Risiko   | Kleine Codeänderung: Der erste Produktions-Build füllt die leere Datenbank einmal, spätere Builds ändern nichts | **Jeder Vorschau-Build löscht die Daten der Live-App**, auch während der Bewertung |
+| Aufwand  | vorbereitete Änderung einspielen und auf PR #59 prüfen                                                          | keine Codeänderung                                                                 |
+| Geprüft  | Regeln mit Unit-Tests. Der erste Lauf auf Netlify ist **nicht** geprüft                                         | Datenbank läuft seit dem 22.12. in der Vorschau                                    |
+
+Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die Startseite, der Trainer-Bereich meldet aber einen Fehler (lokal geprüft am 30.12.2026).
+
+1. [ ] Weg wählen. Bei A zuerst die vorbereitete Änderung einspielen und auf PR #59 pushen, CI abwarten.
+2. [ ] Netlify, Projekt `fcwb-rueckrunde`: Guthaben und Abrechnungsperiode ansehen (laut Netlify endet sie am 30.12.2026). Es braucht Guthaben für mindestens zwei Builds, und der Plan muss bis nach der Bewertung laufen.
+3. [ ] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` setzen (je mindestens 8 Zeichen, verschieden). Bei B zusätzlich `DB_NAME` = `fcwbDB_preview`. Bei A steht der Name in `netlify.toml`,
+       dann darf in Netlify **kein** anderes `DB_NAME` für Production stehen.
+4. [ ] Prüfen, dass das Datenbankkonto in `DB_URI` auf die gewählte Datenbank lesen und schreiben darf (MongoDB Atlas, «Database Access»).
+5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
+6. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
+7. [ ] Live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
+       `/trainer` ohne Code gesperrt · mit Code offen · Workflow C: erfassen, ändern, löschen · Seite neu laden, Stand bleibt.
+8. [ ] Alte PRs #52, #37, #44 und #45 schliessen. Bei Weg B **danach keinen PR mehr bauen**.
+9. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
+10. [ ] Kurz vor der Bewertung als Trainer «Testdaten zurücksetzen»: Die Beispieldaten altern, die Rangliste der Woche ist sonst leer.
 
 **Mögliche gegenseitige Beeinflussung, solange Personen testen oder bewerten:**
 
-| Was                                                              | Getrennt pro Person?        | Folge                                                                     |
-| ---------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------- |
-| Beispielprofil und eigene Demo: Status, Trikot, eigene Einheiten | ja, eigene Kopie für 7 Tage | keine Beeinflussung                                                       |
-| «Gemeinsame Beispielspieler»                                     | nein                        | nicht für Tests verwenden                                                 |
-| Trainer: Einheiten, Aufgebot, Aufstellung, Teamziel              | nein                        | nur eine Person gleichzeitig als Trainer                                  |
-| «Testdaten zurücksetzen»                                         | nein                        | wirkt auf alle gemeinsamen Daten, laufende Demos bleiben                  |
-| Neuer Vorschau-Build eines PRs                                   | nein                        | lädt `fcwbDB_preview` neu, also auch die Live-App nach dem Vorschlag oben |
+| Was                                                              | Getrennt pro Person?        | Folge                                                       |
+| ---------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------- |
+| Beispielprofil und eigene Demo: Status, Trikot, eigene Einheiten | ja, eigene Kopie für 7 Tage | keine Beeinflussung                                         |
+| «Gemeinsame Beispielspieler»                                     | nein                        | nicht für Tests verwenden                                   |
+| Trainer: Einheiten, Aufgebot, Aufstellung, Teamziel              | nein                        | nur eine Person gleichzeitig als Trainer                    |
+| «Testdaten zurücksetzen»                                         | nein                        | wirkt auf alle gemeinsamen Daten, laufende Demos bleiben    |
+| Neuer Vorschau-Build eines PRs                                   | nein                        | lädt `fcwbDB_preview` neu, also auch die Live-App bei Weg B |
 
 **Rückweg:** In Netlify unter «Deploys» den vorherigen Production-Deploy wieder veröffentlichen.
 **Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. Es wurden

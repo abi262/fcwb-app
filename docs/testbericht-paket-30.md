@@ -1,0 +1,49 @@
+# Prüfbericht ARDOR XI · Paket 30 (30.12.2026)
+
+Claude Code, lokal auf Windows. Aufgebaut auf `fbf1f2f` (Paket 29), geprüfter App-Code `40458fb`. Datenbank nur `fcwbDB_test` in eigenen lokalen Containern. Keine Live-Daten, kein Seed-Befehl
+(die Browsertests füllen ihre Testdatenbank selbst), kein Push, kein Deployment.
+
+## 1. Testläufe
+
+| Prüfung                                                 | Ergebnis                                                                                                                                                                                  |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint (ESLint, Prettier)                                 | ohne Fehler                                                                                                                                                                               |
+| svelte-check                                            | 609 Dateien, 0 Fehler, 0 Warnungen                                                                                                                                                        |
+| Unit-Tests                                              | 47 Dateien, 481 Tests bestanden                                                                                                                                                           |
+| Build                                                   | ohne Fehler                                                                                                                                                                               |
+| Browsertests, iPhone 13 (WebKit) und Desktop (Chromium) | 542 Läufe auf dem Endstand: **525 bestanden, 17 übersprungen, 0 fehlgeschlagen** (16 reine Bildskripte, ein Tastaturtest in WebKit)                                                       |
+| Bildvergleich mit Paket 29                              | 36 Seiten bei 320, 390 und 1280 px. Unterschiede nur auf «Mehr» (neuer Link zurück) und im Formular «Neue Einheit» (Beispieltexte besser lesbar). Keine Überbreite, keine defekten Bilder |
+| Lighthouse 13.7.0                                       | acht Seiten: Accessibility 100, SEO 100, Best Practices 96 bis 100, **Performance 65 bis 83**, siehe [Messung 9](lighthouse/README.md)                                                    |
+| Links in README und `docs/`                             | kein defekter interner Link. Externe Links nicht geprüft                                                                                                                                  |
+
+## 2. Was der erste volle Lauf gefunden hat
+
+Der erste volle Lauf vor dem Commit hatte **518 bestandene und 7 fehlgeschlagene** Tests. Kein bestehender Test wurde angepasst oder abgeschwächt.
+
+| Fehlgeschlagen                                                                             | Ursache                                                                         | Folge                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Kabine bei 200 % Schrift 417 statt 360 px breit (beide Browser), Startseite 364 px         | Der Name «ARDOR XI» durfte nicht mehr umbrechen, eine Änderung aus diesem Paket | zurückgenommen                                                       |
+| «Andere Aktivität erfassen» bei 360 × 640 mit breiter Schrift 8 px zu tief (beide Browser) | Kopfzeile der Spielerkarte durfte umbrechen, ebenfalls aus diesem Paket         | zurückgenommen                                                       |
+| Fehler beim Training auf dem iPhone nicht sichtbar                                         | **echter Mangel:** Safari setzt den Fokus, bleibt aber oben auf der Seite       | behoben für alle Formulare ([`formular.js`](../src/lib/formular.js)) |
+| Datenschutzhinweis, WebKit: ein Seitenwechsel unterbrach den nächsten                      | nicht wiederholbar, achtmal wiederholt und achtmal bestanden                    | keine Änderung                                                       |
+
+## 3. Vorher und nachher gemessen
+
+| Thema                                              | Vorher (`fbf1f2f`)                                                                           | Nachher                                                                    | Bedingung                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Datenbank beim Start nicht erreichbar              | erste Antwort nach 30 s, danach **dauerhaft Fehler 500**, auch als die Datenbank wieder lief | Fehlerseite nach 5 s, **sofort wieder normal**, sobald die Datenbank läuft | gleiche Datenbank, beide Server gleichzeitig                 |
+| Gleiche Plan-Einheit viermal gleichzeitig angelegt | in 39 von 40 Versuchen doppelt                                                               | in 0 von 40                                                                | nachgestellt direkt in MongoDB, ohne und mit dem neuen Index |
+| Fremde Einheit über ihre Adresse geöffnet          | bei gemeinsamen Beispielspielern sichtbar                                                    | 404, auch beim Senden                                                      | Test in `paket30.spec.js`                                    |
+| Beispieltexte in leeren Feldern                    | Kontrast rund 2.6 : 1                                                                        | Farbe der übrigen Nebentexte, von axe ohne Verstoss geprüft                | –                                                            |
+
+**Kabine:** Zwei Versuche, die Bilder schneller zu laden, brachten auf üblichen Handys nichts und wurden verworfen ([Messung 8](lighthouse/README.md)).
+
+## 4. Datenbank für die Produktion
+
+Eine leere Datenbank wurde lokal geprüft: Startseite und Anmeldung funktionieren, `/trainer` meldet Fehler 503. Darum genügt ein neuer Datenbankname allein nicht. Die beiden möglichen Wege stehen in der
+[Abgabe-Checkliste](abgabe-checkliste.md#veröffentlichung-der-abgabeversion). Nichts davon ist ausgeführt.
+
+## 5. Nicht geprüft
+
+Wirkung auf Menschen, echtes Handy, echter Screenreader, Live-App, CI und Netlify mit diesem Stand. Die Prüfung der Bedienung, der Technik und der Dokumentation machten KI-Agenten. Zwei weitere geplante
+Prüfungen (Dozentensicht, Evaluation) lagen beim Abschluss nicht vor.

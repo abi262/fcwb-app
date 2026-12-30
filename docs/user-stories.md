@@ -47,7 +47,7 @@ nächste offene Einheit sehen, **damit** ich ohne Nachdenken weiss, was ich heut
 - Gegeben drei Einheiten (Mo erledigt, Mi und Fr offen), wenn heute Mittwoch ist, dann ist die Mittwochs-Einheit
   gelb hervorgehoben und mit «Heute» beschriftet.
 - Wenn die nächste offene Einheit an einem anderen Tag liegt, dann heisst sie «Nächste · ‹Tag›» bzw.
-  «Nachholen · ‹Tag›», nie «Heute».
+  «Nachholen · war am ‹Tag› geplant», nie «Heute».
 - Der Wochenstand zeigt «x von n erledigt»; jeder Status steht als Text und Farbe.
 - Öffnen einer Einheit und Zurückgehen ändert keinen Status.
 

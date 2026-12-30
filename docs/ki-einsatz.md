@@ -916,6 +916,17 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Fehler der KI:** Die Tabellenzeile in README 6.1 war weiter oben als behoben gemeldet, stand aber noch defekt da. Und die Abgabe zu Übung 8 galt als nicht vorhanden, obwohl sie im Projektordner lag.
 - **Was ich selbst geprüft habe:** 🔲 _[README 3.1 und 3.3 gegenlesen]_
 
+## Paket 30: Abschlussaudit (30.12.2026, lokal)
+
+- **[PL] Auftrag:** Projekt unabhängig gegen Raster, Vorlage und Übungen prüfen, R2-3, R2-6 und R2-10 beheben, Unterlagen für einen Abschlusstest erstellen. Keine neue Funktionsrunde, kein Push.
+- **[KI] Claude Code mit Claude Opus 5.6:** Fünf Review-Agenten mit getrennten Aufträgen gestartet. Drei haben berichtet (Bedienung, Technik, Dokumentation), zwei nicht (Dozentensicht, Evaluation). Sie sind dieselbe Art KI und
+  **keine unabhängigen Personen**. Ihre Befunde wurden vor der Umsetzung am Code oder mit einem Test nachgeprüft.
+- **Umgesetzt:** [Prüfbericht 30](testbericht-paket-30.md). **Verworfen nach Messung:** kleinere Figurenbilder und eine tiefere Ladepriorität der Trikotkarten, weil sie auf üblichen Handys nichts brachten.
+- **Fehler der KI:** Mehrere Aussagen im README waren veraltet (Farbe des Ladebalkens, Zahl der Planvorlagen, elf fehlende Collections, Rolle von `FokusKarte`). In den [offenen Fragen](offene-fragen.md) hatte ein Hilfsskript den Titel von
+  Frage 80 zerstört. Beides ist korrigiert.
+- **Nicht getan:** kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
+- **Was ich selbst geprüft habe:** 🔲 _[Paket 30 ansehen, Entscheidungsregister und Befundketten gegenlesen]_
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.

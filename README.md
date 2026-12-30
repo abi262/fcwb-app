@@ -1,17 +1,15 @@
 # Projektdokumentation - FCWB Rückrunde: individuelle Vorbereitung für die 2. Mannschaft
 
-> **Stand 29.12.2026 (Paket 29):**
+> **Stand 30.12.2026 (Paket 30):**
 >
-> - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.27. Veröffentlicht ist sie noch nicht. 🔲 _[nach dem Merge anpassen]_
+> - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.28. Veröffentlicht ist sie noch nicht. 🔲 _[nach dem Merge anpassen]_
 >   Die [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zeigt den Stand von PR #59 mit Paket 29.
 > - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt noch einen älteren Stand von
 >   Dezember 2026. Was vor der Umstellung nötig ist, steht in der
 >   [Abgabe-Checkliste](docs/abgabe-checkliste.md#veröffentlichung-der-abgabeversion). 🔲 _[nach der Veröffentlichung anpassen]_
 > - Datierte Angaben weiter unten («Stand …») beschreiben den damaligen Zustand. Evaluationen gelten für die jeweils genannte Version.
 >
-> **Schnellzugang für die Bewertung:** [Das Wichtigste in 2 Minuten](#das-wichtigste-in-2-minuten) · [Workflows A–C](#2-lösungsidee) · [aktuelle Screenshots](#341-entwurf-design) ·
-> [Evaluation](#35-validate) · [Erweiterungen](#4-erweiterungen-optional) · [KI-Deklaration](#6-ki-deklaration) ·
-> [Nachweismatrix](docs/nachweismatrix.md)
+> **Schnellzugang für die Bewertung:** [Das Wichtigste in 2 Minuten](#das-wichtigste-in-2-minuten) · [Bewertungsnavigation](#bewertungsnavigation)
 
 [![CI](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abi262/fcwb-app/actions/workflows/ci.yml)
 
@@ -35,9 +33,25 @@
 
 **Zahlen:** SUS im Folgetest Ø 78 (n = 5, nur eine Tendenz), im Nachtest Ø 81.25 (n = 2) · Nachtest: 21 von 21 Aufgaben erfüllt, nachträglich bestätigt · 481 Unit-Tests · E2E-Tests auf iPhone- und Desktop-Browser mit automatischer Prüfung der Barrierefreiheit.
 
-**Grenzen:** kleine Stichproben, Prototyp ohne Passwörter, darum nur Beispieldaten. Der Nachtest vom 29.12.2026 umfasst drei Spieler und einen Trainer, ohne Zeiten und Einzelprotokoll. Die Vereinfachung danach (Paket 28 und 29) ist nur automatisiert geprüft. Ein [Kurztest](docs/usability/kurztest-29.md) ist vorbereitet.
+**Grenzen:** kleine Stichproben, Prototyp ohne Passwörter, darum nur Beispieldaten. Der Nachtest vom 29.12.2026 umfasst drei Spieler und einen Trainer, ohne Zeiten und Einzelprotokoll. Alles danach (Pakete 28 bis 30) ist nur automatisiert geprüft. Ein [Abschlusstest](docs/usability/abschlusstest-30.md) ist vorbereitet, aber noch nicht durchgeführt.
 
 **Eigenleistung und KI:** Was ich entschieden habe und was die KI übernommen hat, steht in [Kapitel 6](#6-ki-deklaration).
+
+### Bewertungsnavigation
+
+| Kriterium                                | Zuerst ansehen                                                                         | Vertiefung                                                                                                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Kernfunktionalität und Technik (15)      | [Workflows A–C](#2-lösungsidee)                                                        | [Umsetzung und Datenmodell](#342-umsetzung-technik) · [`db.js`](src/lib/db.js)                                                                         |
+| Nutzerzentrierung und Bedienbarkeit (15) | [aktuelle Screenshots](#341-entwurf-design)                                            | [Mockup](#33-decide) · [Mockup und App im Vergleich](docs/vergleich-mockup-app.md)                                                                     |
+| Vorgehen (15)                            | [Kapitel 3](#3-vorgehen--artefakte)                                                    | [Entscheidungsregister](docs/entscheide.md) · [Befragung aus Übung 9](docs/usability/befragung-uebung9.md) · [Übungsabgleich](docs/uebungsabgleich.md) |
+| Evaluation (10)                          | [Kapitel 3.5](#35-validate)                                                            | [Befundketten vom Problem zum Nachtest](docs/usability/befundketten.md) · [Issue Map](docs/usability/issue-map.md)                                     |
+| Dokumentation und Video (5)              | diese Seite, Video auf Moodle                                                          | [KI-Deklaration](#6-ki-deklaration) · [KI-Logbuch](docs/ki-einsatz.md)                                                                                 |
+| Hohe Qualität im Mindestumfang (10)      | [Qualitätssicherung](#343-setup-tests-und-qualitätssicherung)                          | [Prüfbericht 30](docs/testbericht-paket-30.md) · [Messungen](docs/lighthouse/README.md)                                                                |
+| Produkt- und Funktionserweiterungen (15) | [Wegweiser in Kapitel 4](#4-erweiterungen-optional)                                    | [4.1.1](#411-motivation-und-eigene-aktivitäten) bis 4.1.28                                                                                             |
+| Zusätzliche Methoden (10)                | [User Stories und Kano](#423-zusätzliche-methoden-user-stories-moscow-und-kano-modell) | [Expertenreview](#425-expertenreview-e1-expert-walkthrough) · [KI-Agenten-Workflow](#426-angepasster-ki-agenten-workflow)                              |
+| Projektorganisation (5)                  | [Kapitel 4.2.4](#424-projektorganisation-mit-issues-pull-requests-und-ci)              | [Kapitel 5](#5-projektorganisation-optional)                                                                                                           |
+
+Rechte und Datenschutz: [Rechte und Quellen](docs/rechte-und-quellen.md). Alle Nachweise mit Grenzen: [Nachweismatrix](docs/nachweismatrix.md).
 
 ## Projektübersicht & Zugänge
 
@@ -269,20 +283,23 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
 
   **Navigation:** Bis Runde 2 gab es bewusst keine Tab-Leiste, weil die Spielersicht nur zwei Ebenen hatte. Seit 4.1.12 steht die Navigation unten (Heute, Training, Team, Profil). Im Folgetest waren die Reiter unten ein Leistungsmerkmal (Kano, n = 5).
 
-- **User Interface Design, aktueller Stand (29.12.2026, Paket 29):** 390 px breit, Beispieldaten aus der Test-Datenbank. Ein Handy wurde simuliert, kein echtes Gerät. Einheit, Meldung und Formular sind Aufnahmen vom 26.12.2026, Details weichen dort leicht ab.
+- **User Interface Design, aktueller Stand (30.12.2026, Paket 30):** 390 px breit, Beispieldaten aus der Test-Datenbank. Ein Handy wurde simuliert, kein echtes Gerät. Einheit, Meldung und Formular sind vom 30.12.2026 (Paket 30), die übrigen vom 29.12.2026.
 
-  | Heute                                                                                                                                                                        | Einheit                                                                                                                         | Meldung nach «Erledigt»                                                                                                                   |
-  | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-  | <img src="docs/screenshots/ardor-xi-29/app-heute.webp" width="220" alt="Heute: nächste Einheit mit der Hauptaktion Training starten und darunter Andere Aktivität erfassen"> | <img src="docs/screenshots/ardor-xi-24/app-einheit.webp" width="220" alt="Einheit mit Ziel, Schritten und drei Aktionen">       | <img src="docs/screenshots/ardor-xi-24/app-meldung.webp" width="220" alt="Meldung oben mit Rückgängig">                                   |
-  | Eine Hauptaktion: die nächste Einheit starten. Dauer, Ort und Material stehen darüber.                                                                                       | Erledigt, andere Aktivität oder auslassen: drei gleich grosse Aktionen.                                                         | Die Meldung steht oben, «Rückgängig» korrigiert sofort.                                                                                   |
-  | **Team**                                                                                                                                                                     | **Profil**                                                                                                                      | **Kabine**                                                                                                                                |
-  | <img src="docs/screenshots/ardor-xi-29/app-team.webp" width="220" alt="Team mit Mannschaftsbild, nächstem Spiel und Wappen des FCWB">                                        | <img src="docs/screenshots/ardor-xi-29/app-profil.webp" width="220" alt="Profil mit Spielerkarte und Trikotsammlung">           | <img src="docs/screenshots/ardor-xi-29/app-kabine.webp" width="220" alt="Kabine mit grosser Figur und nächstem Rang">                     |
-  | Nächstes Spiel, danach Rückmeldung fürs Teamtraining.                                                                                                                        | Karte, Trikots und Bereiche in drei Gruppen.                                                                                    | Trikotstufen mit Saisonpunkten und nächstem Ziel.                                                                                         |
-  | **Trainer: Übersicht**                                                                                                                                                       | **Trainer: Einheit erfassen**                                                                                                   | **Trainer: Aufstellung**                                                                                                                  |
-  | <img src="docs/screenshots/ardor-xi-29/app-trainer.webp" width="220" alt="Trainer-Übersicht mit Begrüssung und nächstem Spiel">                                              | <img src="docs/screenshots/ardor-xi-24/app-formular.webp" width="220" alt="Formular mit Fehlermeldungen direkt an den Feldern"> | <img src="docs/screenshots/ardor-xi-29/app-aufstellung.webp" width="220" alt="Aufstellung mit Spielfeld, Figuren und offenen Positionen"> |
-  | Nächstes Spiel und was noch zu tun ist.                                                                                                                                      | Der Server prüft, die Meldung steht am Feld.                                                                                    | Position antippen, Spieler wählen oder tauschen.                                                                                          |
+  | Heute                                                                                                                                                                        | Einheit                                                                                                                      | Meldung nach «Erledigt»                                                                                                                   |
+  | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+  | <img src="docs/screenshots/ardor-xi-29/app-heute.webp" width="220" alt="Heute: nächste Einheit mit der Hauptaktion Training starten und darunter Andere Aktivität erfassen"> | <img src="docs/screenshots/paket-30/app-einheit.webp" width="220" alt="Einheit mit Ziel, Schritten und drei Aktionen">       | <img src="docs/screenshots/paket-30/app-meldung.webp" width="220" alt="Meldung oben mit Rückgängig">                                      |
+  | Eine Hauptaktion: die nächste Einheit starten. Dauer, Ort und Material stehen darüber.                                                                                       | Erledigt, andere Aktivität oder auslassen: drei gleich grosse Aktionen.                                                      | Die Meldung steht oben, «Rückgängig» korrigiert sofort.                                                                                   |
+  | **Team**                                                                                                                                                                     | **Profil**                                                                                                                   | **Kabine**                                                                                                                                |
+  | <img src="docs/screenshots/ardor-xi-29/app-team.webp" width="220" alt="Team mit Mannschaftsbild, nächstem Spiel und Wappen des FCWB">                                        | <img src="docs/screenshots/ardor-xi-29/app-profil.webp" width="220" alt="Profil mit Spielerkarte und Trikotsammlung">        | <img src="docs/screenshots/ardor-xi-29/app-kabine.webp" width="220" alt="Kabine mit grosser Figur und nächstem Rang">                     |
+  | Nächstes Spiel, danach Rückmeldung fürs Teamtraining.                                                                                                                        | Karte, Trikots und Bereiche in drei Gruppen.                                                                                 | Trikotstufen mit Saisonpunkten und nächstem Ziel.                                                                                         |
+  | **Trainer: Übersicht**                                                                                                                                                       | **Trainer: Einheit erfassen**                                                                                                | **Trainer: Aufstellung**                                                                                                                  |
+  | <img src="docs/screenshots/ardor-xi-29/app-trainer.webp" width="220" alt="Trainer-Übersicht mit Begrüssung und nächstem Spiel">                                              | <img src="docs/screenshots/paket-30/app-formular.webp" width="220" alt="Formular mit Fehlermeldungen direkt an den Feldern"> | <img src="docs/screenshots/ardor-xi-29/app-aufstellung.webp" width="220" alt="Aufstellung mit Spielfeld, Figuren und offenen Positionen"> |
+  | Nächstes Spiel und was noch zu tun ist.                                                                                                                                      | Der Server prüft, die Meldung steht am Feld.                                                                                 | Position antippen, Spieler wählen oder tauschen.                                                                                          |
 
 - **Erste Fassung (Mindestumfang, Anfang Dezember, Version der Runden 1 und 2):** Screenshots im iPhone-Format (390 × 844), automatisch erzeugt mit Playwright aus der Test-Datenbank (`tests/e2e/screenshots.spec.js`, fester Wochentag Mittwoch).
+
+  <details>
+  <summary><b>Bilder der ersten Fassung</b></summary>
 
   | Wochenübersicht                                                                                                                                           | Detail (offen)                                                                                                             | Meldung mit «Rückgängig»                                                                                                                    |
   | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -294,7 +311,14 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
 
   Fehlerseite (404/503): [docs/screenshots/7-fehlerseite.webp](docs/screenshots/7-fehlerseite.webp).
 
+  </details>
+
 - **Designentscheidungen:**
+  - **Heute gültig, in Kürze:** eine Hauptaktion pro Bildschirm · Status immer mit Text und Farbe · nur ausdrückliche Aktionen ändern den Status · «Ausgelassen» bleibt neutral, ohne Lob und Tadel · Meldungen stehen oben, mit «Rückgängig» · Eingaben prüft der Server, Fehler stehen am Feld. Gründe und Daten: [Entscheidungsregister](docs/entscheide.md).
+
+  <details>
+  <summary><b>Alle Designentscheidungen und Abweichungen vom Mockup, nach Datum</b></summary>
+
   - **Übernommen aus dem Mockup:** mobile first und einspaltig, grosse Buttons (mind. 48 px), FCWB-Blau `#2F74C0` für Header und Hauptaktion, Gelb für die heutige Einheit, Grün für «erledigt»; Status immer mit Text und Farbe; Aktionen und Meldung direkt unter dem Inhalt; nur die ausdrücklichen Aktionen ändern den Status.
   - **Gestaltung verfeinert (06.12., Variante «Trikot», Kap. 4.1.3):** Seiten, Inhalte, Texte und Workflows bleiben wie im Mockup. Neu sind:
     - ein Header mit Trikot-Streifen und dem FCWB-Wappen (mit Zustimmung des Vereins);
@@ -317,7 +341,7 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
   - **Abweichungen für die Trainingspläne (4.1.2), nicht im Mockup:** Vor der Wochenübersicht stehen beim ersten Öffnen die Seiten «Wer bist du?» und «Mein Profil». Die Fokus-Karte zeigt bei einem Plan zusätzlich «Trainingsplan: Woche 4 von 10 · Aufbau». Unten auf der Wochenübersicht stehen neu «Mein Profil» und «Spieler wechseln». Plan-Übungen tragen auf der Detailseite einen Gesundheitshinweis und die Quelle («Basierend auf …»). Farben, Karten, Status und Aktionen bleiben wie im Mockup.
   - **Abweichungen für die Kabine (4.1.5, Vorschau, nicht im Mockup):** Zwei neue Seiten /kabine und /kabine/trikots mit dunklen Sammelkarten für die Trikots. Sie sind von den getesteten Seiten aus nicht verlinkt, damit Runde 2 unverändert bleibt. Im blauen Kopf aller Seiten steht neu das vollständige Vereinswappen als PNG (static/fcwb/vereinswappen.png) statt des bisherigen JPG; das Original static/fcwb-logo.jpg bleibt im Repository.
   - **Abweichungen für Paket 16 (Trainerbereich, 21.12.2026, Kap. 4.1.17):**
-    - Wappen und Trikotfotos sind nur noch lokal. Öffentlich zeigt der Kopf ein neutrales SVG-Abzeichen «FCWB», und die Trikots sind gezeichnete Figuren.
+    - Wappen und Trikotfotos waren ab hier nur noch lokal; öffentlich zeigte der Kopf ein neutrales SVG-Abzeichen «FCWB». _Seit 29.12.2026 ist das Wappen mit Erlaubnis des Präsidenten wieder öffentlich ([Rechte](docs/rechte-und-quellen.md))._ Die Trikots sind gezeichnete Figuren.
     - Der Trainer-Bereich hat eine eigene Navigation: Übersicht | Planung | Aufstellung | Live.
     - Das Dashboard steht oben auf `/trainer`. Kader und Einheiten folgen darunter unter derselben Adresse; der Plan sah dafür `/trainer/kader` vor.
     - Statt des Rollenumschalters im Prototyp gibt es eine Anmeldung mit zwei Codes.
@@ -330,6 +354,8 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
     - Die nächste Einheit ist nicht mehr gelb, sondern in Cyan hervorgehoben (seit dem Redesign, Kap. 4.1.23). «Heute» steht weiterhin nur am geplanten Tag.
     - Der Fokus des Trainers steht als Tipp in der Aufgabenkarte statt in einer eigenen Karte. Das Teamziel bleibt unten auf «Heute».
 
+  </details>
+
 - **Inspiration und eigene Gestaltung:** Anstoss waren der Fussball-Anime Blue Lock, eine weitere App, die ich gesehen hatte ([Entwicklungsprozess, Station 2](docs/entwicklungsprozess.md#1-die-stationen)), und meine ältere Idee eines persönlichen Entwicklungs-Dashboards. Anime und spielerischer Fortschritt würden mich selbst motivieren, und mehrere Spieler aus meinem Umfeld mögen Anime ebenfalls. Darin sah ich eine Chance für Motivation und Bindung an die App. Ob das für die ganze Mannschaft gilt, ist nicht geprüft.
 - **Mockups:** Die ursprünglichen Figma-Mockups habe ich selbst gestaltet, ohne Figma-KI. Weiterentwickelt habe ich sie mit eigener Inspiration, Rückmeldungen und ChatGPT. Welche Idee von mir kam, was die KI vorschlug und was ich angepasst habe, zeigt die [Übersicht der Gestaltungsentscheide](docs/designentscheide-28.md#persönliche-gestaltungsentscheide-im-ganzen-projekt).
 
@@ -340,7 +366,7 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
 - **Vorgehen bei der Implementierung:** Zuerst habe ich mit dem KI-Agenten einen Plan erstellt (Routen, Komponenten, Datenmodell, Arbeitspakete) und freigegeben. Danach wurden Grundgerüst und Datenbankanbindung, dann Workflow A/B, dann das Trainer-Formular mit Validierung umgesetzt; UI-Feinschliff zum Schluss. Der Agent hat den Code geschrieben; ich habe gestartet, getestet und deployt. Nach einem Review (30.11.) habe ich die Verbesserungen in 10 kleinen Arbeitspaketen umgesetzt und jedes Paket selbst in VS Code committet (siehe Kap. 5). Details zur Arbeitsteilung mit der KI: Kapitel 6.
 - **Struktur & Komponenten:**
   - Routen: siehe Tabelle in 3.4.1. Datenladen in `+page.server.js` (`load`), Änderungen ausschliesslich über **Form Actions** (wie in Übung 6), danach `redirect(303)` mit der Meldung in der URL (`/?meldung=erledigt&id=…`).
-  - Komponenten in [`src/lib/components`](src/lib/components): `AppHeader`, `FokusKarte`, `Wochenstand`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten).
+  - Komponenten in [`src/lib/components`](src/lib/components): im Mindestumfang `AppHeader`, `EinheitKarte`, `StatusBadge`, `Meldung` (inkl. «Rückgängig»), `EinheitFormular` (für Erfassen und Bearbeiten). Heute sind es über 50, zum Beispiel `NaechsteAufgabe` und `Wochenstreifen` auf «Heute»; die übrigen stehen bei der jeweiligen Erweiterung in Kapitel 4.
   - Löschen: Action `loeschen` in [`trainer/[id]/bearbeiten/+page.server.js`](src/routes/trainer/%5Bid%5D/bearbeiten/+page.server.js) prüft serverseitig, ob die Einheit existiert, und ruft `db.deleteEinheit(id)` auf.
   - Hilfsmodule: [`status.js`](src/lib/status.js) (Status, Wochentage, Beschriftung «Heute»/«Nächste»), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen), [`formular.js`](src/lib/formular.js) (Button beim Speichern sperren), [`server/heute.js`](src/lib/server/heute.js) (heutiger Wochentag in Europe/Zurich).
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
@@ -352,9 +378,11 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
   | `team`         | Teamziel, Name des Trainers                                                                                                                                                                                                                                                                             |
   | `einheiten`    | Titel, Wochentag, Reihenfolge, Dauer, Ort, Material, Ziel, Schritte (1–3), Hinweis, Status (`offen`/`erledigt`/`ausgelassen`/`ersetzt`), optional `ersatz` und `feedback`; seit 4.1.2 `spielerId` und bei Plan-Einheiten `woche` (ISO-Woche), `herkunft: 'plan'`, `slot`, `uebungId`, `phase`, `quelle` |
   | `uebungen`     | 4.1.2: Übungsbibliothek (25 Übungen) mit Kategorie, Positionen, Orten, Mindestniveau, Dauer, Schritten und Quelle; geladen aus [`data/uebungen.json`](data/uebungen.json)                                                                                                                               |
-  | `planvorlagen` | 4.1.2: zwei 10-Wochen-Vorlagen mit Phasen und Slots (Mo/Mi/Fr + Kategorie); geladen aus [`data/planvorlagen.json`](data/planvorlagen.json)                                                                                                                                                              |
+  | `planvorlagen` | 4.1.2: zwei 10-Wochen-Vorlagen mit Phasen und Slots, dazu zwei Saisonvorlagen über 12 Wochen (Mo/Mi/Fr + Kategorie); geladen aus [`data/planvorlagen.json`](data/planvorlagen.json)                                                                                                                     |
 
-  Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzt die Datenbank zurück, z. B. vor jedem Usability-Test. Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
+  Mit den Erweiterungen kamen dazu: `spieltage`, `rueckmeldungen`, `ankuendigungen` (Termine und Antworten) · `aufstellungen`, `live_spiele`, `spielberichte` (Spieltag) · `einsaetze`, `einsatz_sperren` (Helferdienste) · `abstimmung_teilnahmen`, `abstimmung_zettel`, `anerkennungen` (Team). Teilnahme und Stimmzettel sind getrennt gespeichert. Das Diagramm unten zeigt den Kern.
+
+  Beispieldaten erzeugt das Skript [`scripts/seed.js`](scripts/seed.js) (`npm run seed`); es setzte die Datenbank bis Runde 2 vor einem Test zurück. Heute läuft es nur noch gegen die lokale Testdatenbank (siehe Kap. 3.4.3). Der Connection-String steht lokal in `.env` (nicht im Repo) und auf Netlify als Umgebungsvariable `DB_URI`.
 
   **Drei getrennte Datenbanken** (Variable `DB_NAME`, wird beim Build fest eingebaut):
 
@@ -382,8 +410,8 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
   - Meldung mit «Rückgängig» ohne zusätzliches JavaScript: Die Meldung ist ein kleines Formular, das die Action `rueckgaengig` aufruft. Das funktioniert robust auf jedem Handy.
   - Validierung nur auf dem Server (Formular mit `novalidate`), damit alle Fehlermeldungen einheitlich auf Deutsch und am richtigen Feld erscheinen.
   - **Unit-Tests mit Vitest:** anfangs 25, heute 481 Tests für die reine Logik in `src/lib` (Wochentag in Europe/Zurich inkl. Mitternacht UTC und Sommerzeit, nächste offene Einheit, Formularvalidierung mit Grenzwerten, Meldungen). Start mit `npm run test` Siehe Kap. 4.2.1.
-  - Vereinfachung: Die Status werden nicht automatisch wöchentlich zurückgesetzt; für die Evaluation setzt `npm run seed` die Daten zurück.
-  - Ladezustand ohne fetch: Beim Seitenwechsel erscheint oben ein gelber Ladebalken; beim Speichern wird der Button gesperrt und zeigt «Wird gespeichert …» (verhindert doppeltes Absenden bei schlechtem Empfang).
+  - Vereinfachung im Mindestumfang: Die Status von Hand erfasster Einheiten werden nicht automatisch wöchentlich zurückgesetzt. Seit dem Folgetest arbeitet jede Testperson in einer eigenen Demo mit frischen Beispieldaten (Kap. 4.1.20).
+  - Ladezustand ohne fetch: Beim Seitenwechsel erscheint oben ein Ladebalken (anfangs gelb, seit dem Redesign türkis); beim Speichern wird der Button gesperrt und zeigt «Wird gespeichert …» (verhindert doppeltes Absenden bei schlechtem Empfang).
 
 #### 3.4.3. Setup, Tests und Qualitätssicherung
 
@@ -406,18 +434,20 @@ npm run dev                # http://localhost:5173
 | `npm run lint`        | Formatierung (Prettier) und Code-Regeln (ESLint)                                                                                                                                                                                                           |
 | `npm run format`      | formatiert alle Dateien automatisch                                                                                                                                                                                                                        |
 | `npm run check`       | svelte-check: Typen und Svelte-Warnungen (muss 0 Fehler, 0 Warnungen zeigen)                                                                                                                                                                               |
-| `npm run test`        | 481 Unit-Tests (Vitest, Stand 29.12.2026) für die Logik in `src/lib` und die Skripte                                                                                                                                                                       |
+| `npm run test`        | 481 Unit-Tests (Vitest, Stand 30.12.2026) für die Logik in `src/lib` und die Skripte                                                                                                                                                                       |
 | `npm run auswertung`  | rechnet die Tabellen für den Usability-Test aus `docs/usability/resultate.json` (keine Prüfung, nur Auswertung)                                                                                                                                            |
-| `npm run test:e2e`    | 530 End-to-End-Läufe (Playwright, Stand 29.12.2026) auf **iPhone 13** (WebKit) und Desktop-Chrome gegen den Produktions-Build, davon 17 ohne Prüfzweck in diesem Browser (vor allem Bildskripte); einmalig vorher `npx playwright install chromium webkit` |
+| `npm run test:e2e`    | 542 End-to-End-Läufe (Playwright, Stand 30.12.2026) auf **iPhone 13** (WebKit) und Desktop-Chrome gegen den Produktions-Build, davon 17 ohne Prüfzweck in diesem Browser (vor allem Bildskripte); einmalig vorher `npx playwright install chromium webkit` |
 | `npm run test:e2e:ui` | dieselben Tests mit grafischer Oberfläche (gut zum Vorführen)                                                                                                                                                                                              |
 
 **Lokale Test-Datenbank (seit Paket 08.5, 20.12.2026):** Die E2E-Tests laufen lokal gegen eine eigene MongoDB auf
 `127.0.0.1` statt gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Die Datei `.env.test` (nicht im
-Repository) setzt `DB_URI=mongodb://127.0.0.1:<Port>`, `DB_NAME=fcwbDB_test` und `FCWB_NUR_LOKAL=1`;
-[playwright.config.js](playwright.config.js) lädt sie vor `.env` und bricht ab, wenn `DB_URI` dann nicht auf Loopback
-zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests verwenden dieselbe Konfiguration.
+Repository) setzt `DB_URI=mongodb://127.0.0.1:<Port>` und `DB_NAME=fcwbDB_test`. [playwright.config.js](playwright.config.js) lädt nur diese Datei, nie `.env`, und bricht vor dem ersten Test ab,
+wenn es nicht genau diese Datenbank auf dem eigenen Computer ist. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests verwenden dieselbe Konfiguration.
 
 **E2E-Tests und Live-Daten:** Die E2E-Tests nutzen immer die Datenbank `fcwbDB_test` und setzen sie vor **jedem** Test auf die Beispieldaten zurück ([`tests/e2e/fixtures.js`](tests/e2e/fixtures.js)). Die Fixture wählt zudem per Cookie den ersten Beispielspieler aus, damit die älteren Tests ohne «Wer bist du?» starten. Als Sicherung heisst der Spieler dort «Testspieler»: Zeigt die App «Hallo Flügel Test» (Live-Daten; bis ARDOR XI «Hallo Abilasan»), bricht der Test vor dem ersten Klick ab. Der Wochentag ist im Test auf Mittwoch fixiert (`FCWB_HEUTE=Mi`), damit «Heute» und «Nächste · Freitag» an jedem Tag gleich geprüft werden.
+
+<details>
+<summary><b>Was die einzelnen Testdateien abdecken</b></summary>
 
 | Test-Datei                                                 | Abgedeckt                                                                                                                                              |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -432,6 +462,8 @@ zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests v
 | [`testdaten.spec.js`](tests/e2e/testdaten.spec.js)         | Prototyp: «Testdaten zurücksetzen» nur nach Bestätigung, Abbrechen ändert nichts, Meldung nur nach echter Aktion, axe                                  |
 | [`trainingsplan.spec.js`](tests/e2e/trainingsplan.spec.js) | 4.1.2: Plan zuweisen → Übung tauschen → Spieler erledigt sie (+15 XP); ohne Gym-Abo keine Gym-Übung; Plan entfernen mit Bestätigung; axe               |
 
+</details>
+
 **Eingaben vor dem Start der Seite (behoben am 26.12.2026):** `trainer16-helfer.spec.js` und `trainer16-aufstellung.spec.js` fielen in WebKit gelegentlich aus. Die Ursache lag in der App: Wer tippte, bevor das JavaScript geladen war, verlor die Eingabe, auf langsamen Handys auch im Alltag. [`frueheEingaben.js`](src/lib/frueheEingaben.js) stellt solche Eingaben jetzt wieder her. [`fruehe-eingabe.spec.js`](tests/e2e/fruehe-eingabe.spec.js) ist auf dem alten Stand rot und auf dem neuen grün. Zahlen im [Prüfbericht 24](docs/testbericht-ardor-xi-24.md).
 
 **Continuous Integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) läuft bei jedem Push und Pull Request: `npm ci` → lint → check → Unit-Tests → Build → E2E-Tests. Die E2E-Tests laufen dort gegen eine leere MongoDB in einem Container, deshalb braucht die CI **kein Secret** und Atlas bleibt unberührt. Bei Fehlern lädt die CI den Playwright-Bericht als Artefakt hoch. Die Tabelle oben zeigt die Tests der Workflows und der ersten Erweiterungen; die übrigen Dateien in [`tests/e2e`](tests/e2e) sind bei ihrer Erweiterung in Kap. 4 verlinkt.
@@ -444,13 +476,13 @@ zeigt. So gibt es keinen stillen Rückgriff auf Atlas. Build, Server und Tests v
 
 **In Kürze**
 
-| Test                  | Personen                         | Ergebnis                                                                    | Wichtigste Folge                                  |
-| --------------------- | -------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------- |
-| Runde 1, 16.12.       | 2 Mitstudierende                 | 14 von 14 gelöst, 12 ohne Hilfe                                             | Trainer-Bereich sichtbar gemacht (4.1.4)          |
-| Runde 2, 17.–20.12.   | T1 beobachtet, T2 Selbstauskunft | T1: 6 von 7 ohne Hilfe. SUS 77.5 und 82.5                                   | Meldungen und «Andere Aktivität» (4.1.13, 4.1.23) |
-| Folgetest, 23./24.12. | 5 Spieler, 3 davon beobachtet    | 12 von 12 gelöst, 9 ohne Hilfe. SUS Ø 78                                    | freiwillige Rangliste (4.1.25)                    |
-| Nachtest, 29.12.      | 3 Spieler, 1 Trainer             | 21 von 21 erfüllt, nachträglich bestätigt, ohne Zeiten                      | einfachere Oberfläche (4.1.26, 4.1.27)            |
-| Kurztest              | 3 geplant                        | **noch nicht durchgeführt** ([Vorbereitung](docs/usability/kurztest-29.md)) | offen                                             |
+| Test                  | Personen                         | Ergebnis                                                                                   | Wichtigste Folge                                  |
+| --------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Runde 1, 16.12.       | 2 Mitstudierende                 | 14 von 14 gelöst, 12 ohne Hilfe                                                            | Trainer-Bereich sichtbar gemacht (4.1.4)          |
+| Runde 2, 17.–20.12.   | T1 beobachtet, T2 Selbstauskunft | T1: 6 von 7 ohne Hilfe. SUS 77.5 und 82.5                                                  | Meldungen und «Andere Aktivität» (4.1.13, 4.1.23) |
+| Folgetest, 23./24.12. | 5 Spieler, 3 davon beobachtet    | 12 von 12 gelöst, 9 ohne Hilfe. SUS Ø 78                                                   | freiwillige Rangliste (4.1.25)                    |
+| Nachtest, 29.12.      | 3 Spieler, 1 Trainer             | 21 von 21 erfüllt, nachträglich bestätigt, ohne Zeiten                                     | einfachere Oberfläche (4.1.26, 4.1.27)            |
+| Abschlusstest         | 3 bis 5 geplant                  | **noch nicht durchgeführt** ([Plan und Druckvorlagen](docs/usability/abschlusstest-30.md)) | offen                                             |
 
 Alle Befunde nach Person und Arbeitsschritt mit Priorität: [Issue Map](docs/usability/issue-map.md) (nachträglich am 29.12.2026 erstellt). Noch offen sind daraus R2-3, R2-6, R2-10 und R2-15, teilweise R2-8.
 
@@ -469,17 +501,23 @@ Die Usability-Evaluation hat zwei Runden, einen Folgetest und einen Nachtest. Da
 
 Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Moderationsleitfaden](docs/usability/moderationsleitfaden.md) · [Einverständniserklärung](docs/usability/einverstaendnis.md) · [Checkliste Testtag](docs/usability/checkliste-testtag.md) · Unterlagen pro Person für Runde 2 als PDF: [Spieler](docs/usability/aufgabenblatt-runde2.pdf), [Trainer](docs/usability/aufgabenblatt-runde2-trainer.pdf).
 
-- **Getestete Version:** Runde 1 mit `usability-v1`, Runde 2 mit `usability-v2`; Links und Commits siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Getestete Version:** Runde 1 mit `usability-v1`, Runde 2 mit `usability-v2`, Folgetest auf `c41e89c`, Nachtest auf der Vorschau #59 (Commit nicht notiert, vermutlich `2a0eea1` 🔲); Links und Commits siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
 - **Ziele der Prüfung:** Verstehen die Spieler die App ohne Erklärung? Im Einzelnen: die nächste Einheit finden (S1), erledigen und korrigieren (S2–S3), bewusst auslassen (S4), eine andere Aktivität eintragen (S8), die App beim ersten Start einrichten (S11); in der Trainer-Rolle eine Einheit erfassen (S7) und einen Plan zuweisen und anpassen (S12). Dazu die Gebrauchstauglichkeit insgesamt (SUS) und welche Funktion als Nächstes den grössten Nutzen bringt (Kano, Kap. 4.2.3). Geprüft werden damit auch die Annahmen aus Kap. 2.
 - **Vorgehen:**
   - _Runde 1:_ Moderiert, vor Ort, mit lautem Denken, ca. 12 Min. pro Person. Aufgaben schriftlich auf einem Blatt, ohne Button-Namen. Die Testpersonen füllten Protokoll (geschafft, Hilfe, Zeit, Zitat) und Feedback Grid selbst aus. Ohne SUS und Kano.
   - _Runde 2 (Plan):_ Moderierter Test mit lautem Denken, einzeln, 25–30 Min. pro Person, auf dem eigenen Handy der Testperson mit der Live-App (Kurzversion ohne Bonus-Aufgabe und ohne Kano, wenn weniger Zeit). Szenarien ohne Button-Namen (Learning aus Übung 10). Pro Szenario: Weg, Erfolg ja/teilweise/nein, Hilfe, Fehler/Umwege, Zeit, Zitate. Danach Nachbefragung, SUS (deutsche Fassung) und Kano-Fragebogen. Vor jeder Person `npm run seed` und Spielerauswahl zurücksetzen. Anonymisiert als T1–T5, schriftliches Einverständnis.
+  - _Folgetest (Dezember 2026):_ vier kurze Aufgaben, danach SUS und Kano. Drei Personen beobachtet, zwei füllten allein aus ([Abschnitt 12](docs/usability-test.md#12-folgetest-ardor-xi-dezember-2026)).
+  - _Nachtest (29.12.2026):_ sechs Spieler- und drei Traineraufgaben, danach Fragen und SUS. Zeiten und Hinweise wurden nicht notiert ([Protokoll](docs/usability/nachtest.md#ergebnisse-29122026)).
 - **Stichprobe:**
   - _Runde 1:_ Zwei Mitstudierende (P1, P2), die den Prototyp vorher nicht kannten. Gerät nicht notiert. **Einschränkung:** Mitstudierende statt Zielgruppe, nur zwei Personen, Angaben selbst ausgefüllt. Die Resultate sind deshalb Hinweise auf Probleme, kein Beleg, dass die App für die Spieler funktioniert.
   - _Runde 2 (Stand 18.12.):_ T1, Informatiker, spielt Flügel/Sturm, **nicht** aus der 2. Mannschaft; Chrome auf dem Handy; 17.12.2026 in St. Gallen. **Einschränkungen:** Die Testdaten waren nicht zurückgesetzt (S1, S2 und S11 deshalb nicht wie geplant), T1 hat auch das Experten-Review geschrieben, keine Zeiten notiert. T2, Aussenverteidigung, aus der 2. Mannschaft (Zielgruppe), **unmoderiert** zu Hause. **Einschränkungen:** Protokoll leer (Erfolg, Hilfe und Zeit nicht erfasst); Version, Gerät, Datum und Reset der Testdaten nicht bestätigt; Kano nur halb ausgefüllt. Weitere Personen gab es in Runde 2 nicht; danach folgte der Folgetest mit F1–F5.
+  - _Folgetest:_ F1–F5. SUS von allen fünf, Aufgaben von F3–F5 beobachtet.
+  - _Nachtest:_ N1–N3 als Spieler, zwei davon mit früherer Testerfahrung, und TR-N1, der Trainer der 2. Mannschaft. **Einschränkung:** klein, teils bekannt mit der App, N3 telefonisch.
 - **Aufgaben/Szenarien:**
   - _Runde 1:_ S1, S2, S3, S4, S8, S11 und als Bonus S12; Wortlaut des Aufgabenblatts in [docs/usability-test.md, Abschnitt 9.1](docs/usability-test.md#91-stichprobe-und-ablauf).
   - _Runde 2:_ Spieler dieselben Aufgaben wie in Runde 1 (S1, S2, S3, S4, S8, S11, Bonus S12), damit sich die Runden vergleichen lassen; Trainer S12 und S7. S11 beginnt neu als echter erster Start in einem neuen privaten Fenster. Nicht gestellt werden S5, S6, S9 und S10. Was ich gezielt beobachte: [docs/usability-test.md, Abschnitt 10](docs/usability-test.md#10-runde-2--wirken-die-korrekturen).
+  - _Folgetest:_ K1 bis K4 (Einheit öffnen, Turnier eintragen, rückgängig machen, nächstes Trikot).
+  - _Nachtest:_ Spieler A1 bis A6 (Zweck, K1 bis K4 im gleichen Wortlaut, Rangliste), Trainer B2 bis B4 (planen, ändern und löschen, aufstellen).
 - **Kennzahlen & Beobachtungen:**
   - _Runde 1 (n = 2, 14 Durchgänge):_
     - Alle 14 Durchgänge gelöst, 12 davon ohne Hilfe (86 %). Hilfe brauchte P1 bei S11 (App einrichten) und S12 (Trainer-Bereich).
@@ -524,18 +562,18 @@ Unterlagen: [Testplan, Protokolle und Auswertung](docs/usability-test.md) · [Mo
 
   - _Runde 2 und Folgetest, Befund und Stand am 29.12.2026_ (Schwere F-B1 bis F-B4: mein Entscheid, [Abschnitt 12.5](docs/usability-test.md#125-offene-antworten-und-befunde)):
 
-    | Befund                                                                                  | Änderung                                                                                                 | Stand                                                                                                                                  |
-    | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                             | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft. |
-    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                         | Automatisiert geprüft, nicht mit Menschen                                                                                              |
-    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Einführung in der eigenen Demo (4.1.20). Seit 27.12.2026 auch ein kurzes Willkommen beim Beispielprofil. | Nachtest: Aufgabe A1 von 3 von 3 erfüllt (nachträglich bestätigt). N3 fehlt die Zuordnung der Funktionen, darum Paket 28 (4.1.26)      |
-    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                            | offen gelassen                                                                                                                         |
-    | Gewählte Erweiterung nach Kano: Rangliste                                               | Freiwillige Rangliste der Woche, zählt geschaffte Einheiten aus dem Wochenplan (4.1.25)                  | Umgesetzt. [Nachtest](docs/usability/nachtest.md#erkenntnisse): 3 von 3 positiv, N1 mit Vorbehalt                                      |
+    | Befund                                                                                  | Änderung                                                                                                 | Stand                                                                                                                                                                                                                                                   |
+    | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | Turnier eintragen nicht gefunden (T2, E1)                                               | «Andere Aktivität» als gleichwertiger Knopf (4.1.13, 4.1.23)                                             | Folgetest K2 auf `c41e89c`: 3 von 3 gelöst, einer mit Hinweis. Die gleichwertige Gestaltung aus 4.1.23 ist mit Menschen nicht geprüft. Seit Paket 29 ist der Knopf wieder schwächer; der [Abschlusstest](docs/usability/abschlusstest-30.md) prüft das. |
+    | Meldung unter der Liste (T1, E1)                                                        | Meldung oben und beim Scrollen sichtbar (4.1.23)                                                         | Automatisiert geprüft, nicht mit Menschen                                                                                                                                                                                                               |
+    | F-B1 Zweck und Einstieg unklar (F1, F5), gering                                         | Einführung in der eigenen Demo (4.1.20). Seit 27.12.2026 auch ein kurzes Willkommen beim Beispielprofil. | Nachtest: Aufgabe A1 von 3 von 3 erfüllt (nachträglich bestätigt). N3 fehlt die Zuordnung der Funktionen, darum Paket 28 (4.1.26)                                                                                                                       |
+    | F-B2 bis F-B4 (nächstes Trikot, Turnier und Rückgängig mit Hinweis, Benachrichtigungen) | keine geplant                                                                                            | offen gelassen                                                                                                                                                                                                                                          |
+    | Gewählte Erweiterung nach Kano: Rangliste                                               | Freiwillige Rangliste der Woche, zählt geschaffte Einheiten aus dem Wochenplan (4.1.25)                  | Umgesetzt. [Nachtest](docs/usability/nachtest.md#erkenntnisse): 3 von 3 positiv, N1 mit Vorbehalt                                                                                                                                                       |
 
-  - _Beispiel einer vollständigen Kette:_ **Befund** T2 findet den Eintrag für ein Turnier nicht (S8, Runde 2), E1 nennt denselben Link schwer auffindbar. **Massnahme** Knopf «Andere Aktivität» auf der ersten Ansicht (Kap. 4.1.13). **Evidenz** [`naechste-aufgabe.spec.js`](tests/e2e/naechste-aufgabe.spec.js). **Nachtest** Folgetest K2 auf `c41e89c`: 3 von 3 beobachteten Personen lösen die Aufgabe, eine mit Hinweis. Es waren andere Personen als in Runde 2, darum ist es kein direkter Vorher-Nachher-Vergleich.
+  - _Beispiel einer vollständigen Kette:_ **Befund** T2 findet den Eintrag für ein Turnier nicht (S8, Runde 2), E1 nennt denselben Link schwer auffindbar. **Massnahme** Knopf «Andere Aktivität» auf der ersten Ansicht (Kap. 4.1.13). **Evidenz** [`naechste-aufgabe.spec.js`](tests/e2e/naechste-aufgabe.spec.js). **Nachtest** Folgetest K2 auf `c41e89c`: 3 von 3 beobachteten Personen lösen die Aufgabe, eine mit Hinweis. Es waren andere Personen als in Runde 2, darum ist es kein direkter Vorher-Nachher-Vergleich. Zehn solche Ketten mit ihren Grenzen: [Befundketten](docs/usability/befundketten.md).
   - _Einfluss positiver Rückmeldungen:_ Lob für Level, Gamification und den Anime-Stil hat meine weitere Gestaltung beeinflusst. Es zeigt Gefallen, nicht eine Wirkung auf das Training.
   - _Nachtest vom 29.12.2026, Folgen:_ Die Rangliste ist weiterhin freiwillig und zeigt den eigenen Status jetzt zuoberst. Der Trainerbereich ersetzt den Chat nicht. Dazu vier Korrekturen aus der KI-Browserprüfung, erst **nach** dem Nachtest umgesetzt ([K1 bis K4](docs/usability/ki-browserpruefung-preview59.md#korrekturplan)): kürzerer Einstieg, eigener Status in der Rangliste, direkter Weg zum Aufgebot, Name im Trainerformular. Aus der Aussage von N3 und meiner eigenen Nutzung entstand danach die Vereinfachung der Oberfläche (Kap. 4.1.26).
-  - _Nicht mit Menschen geprüft:_ K1 bis K4, Paket 28 und Paket 29 (vorbereitet: [Kurztest mit fünf Aufgaben](docs/usability/kurztest-29.md)), die Wirkung von Farben und Figuren, die Trainer-Übersicht, Spielbericht und Rollen sowie die Wirkung auf das Training über längere Zeit.
+  - _Nicht mit Menschen geprüft:_ K1 bis K4 und die Pakete 28 bis 30 (vorbereitet: [Abschlusstest](docs/usability/abschlusstest-30.md)), die Wirkung von Farben und Figuren, die Trainer-Übersicht, Spielbericht und Rollen sowie die Wirkung auf das Training über längere Zeit.
 
 <details>
 <summary><b>Übersicht aller Befunde bis Paket 19</b> (Stand 21.12.2026, historisch)</summary>
@@ -593,12 +631,13 @@ Umgesetzt vor der Usability-Evaluation (damit sie mitgetestet wird): 4.1.1 Motiv
 | Spielerkarte, Typentest, Kabine                     | Identifikation und sichtbarer Fortschritt           | 4.1.16, 4.1.18 bis 4.1.21                             | Rückmeldungen und Folgetest                                       |
 | Sichtbare Meldungen, gleichwertige Aktionen         | Fehler sofort erkennen und korrigieren              | 4.1.23                                                | Folge aus E1, T1 und T2                                           |
 | Freiwillige Rangliste                               | gemeinsam dranbleiben                               | 4.1.25                                                | Folge aus dem Kano im Folgetest                                   |
+| Verständlichere Rückmeldungen, Absicherung          | Auswahl, Profil und Nachholen klarer                | 4.1.28                                                | Folge aus R2-3, R2-6 und R2-10, noch nicht mit Menschen geprüft   |
 | Einfachere Oberfläche, klare Hauptaktion            | schneller sehen, was zu tun ist                     | 4.1.26, 4.1.27                                        | Folge aus dem Nachtest, noch nicht mit Menschen geprüft           |
 
 Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI, User Stories und Kano, Projektorganisation, Expertenreview und KI-Agenten-Workflow ([4.2](#42-weitere-erweiterungen)).
 
 <details>
-<summary><b>Alle 27 Software-Erweiterungen nach Datum</b></summary>
+<summary><b>Alle 28 Software-Erweiterungen nach Datum</b></summary>
 
 - [4.1.1](#411-motivation-und-eigene-aktivitäten) Motivation und eigene Aktivitäten
 - [4.1.2](#412-trainingspläne-nach-profil-und-position) Trainingspläne nach Profil und Position
@@ -627,6 +666,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
 - [4.1.25](#4125-ardor-xi--paket-25--freiwillige-rangliste-der-woche-26122026) Paket 25 · Freiwillige Rangliste der Woche (26.12.2026)
 - [4.1.26](#4126-ardor-xi--paket-28--einfachere-oberfläche-und-orientierung-29122026) Paket 28 · Einfachere Oberfläche und Orientierung (29.12.2026)
 - [4.1.27](#4127-ardor-xi--paket-29--final-design-und-klare-hauptaktionen-29122026) Paket 29 · Final Design und klare Hauptaktionen (29.12.2026)
+- [4.1.28](#4128-ardor-xi--paket-30--verständlichere-rückmeldungen-und-absicherung-30122026) Paket 30 · Verständlichere Rückmeldungen und Absicherung (30.12.2026)
 
 </details>
 
@@ -652,7 +692,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   - **Bewusst nicht umgesetzt:** Strafen und Punktabzug, Schuld- oder Drohmeldungen, Verlust-Warnungen («deine Serie ist in Gefahr»), Tages-Streaks und **Ranglisten**. Verlustangst und sozialer Vergleich wirken als Dark Patterns und demotivieren tiefer Platzierte; das widerspricht dem Fairness-Motiv der Mannschaft («jeder soll die Chance haben, Stammspieler zu werden»). Level-Namen spielen deshalb auch nicht auf die Aufstellung an. _Nachtrag 24.12.2026: Bei den Ranglisten habe ich den Entscheid geändert. Die Testpersonen in der Umfrage und in den Tests, die ich geführt habe, würden sich über eine Rangliste freuen (Kano im Folgetest: Begeisterung, 3 von 5, Kap. 4.2.3). Das Risiko für tiefer Platzierte bleibt; deshalb gilt die Regel aus ARDOR XI: Vergleiche mit echten Daten nur mit freiwilliger Teilnahme, bis dahin nur Beispieldaten (Kap. 4.1.15). 26.12.2026: so umgesetzt in Kap. 4.1.25._
   - «Ausgelassen» bleibt neutral: 0 XP, kein Abzug, kein Lob (Regel aus Übung 10).
 
-- **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflows A–C) bleibt unverändert nutzbar. Neu sind ein Status («Ersetzt»), zwei Seiten (`/einheiten/[id]/ersatz`, `/fortschritt`), zwei Formulare mit eigener Validierung und eine Berechnungslogik. Wochenwechsel und mehrere Spieler gibt es weiterhin nicht: Frühere Wochen sind als Beispieldaten im Spieler-Dokument hinterlegt (`verlauf`).
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Workflows A–C) bleibt unverändert nutzbar. Neu sind ein Status («Ersetzt»), zwei Seiten (`/einheiten/[id]/ersatz`, `/fortschritt`), zwei Formulare mit eigener Validierung und eine Berechnungslogik. Wochenwechsel und mehrere Spieler gab es hier noch nicht (seit 4.1.2 vorhanden): Frühere Wochen waren als Beispieldaten im Spieler-Dokument hinterlegt (`verlauf`).
 
 - **Umsetzung:**
   - **Logik als reine Funktionen** in [`src/lib/belohnung.js`](src/lib/belohnung.js): `xpFuerEinheit`, `levelAus`, `wochenSerie`, `abzeichen`, `levelAufstieg`, `belohnungFuer`. Alles wird bei jedem Aufruf aus den Daten berechnet (kein Ereignis-Log), deshalb bleibt «Rückgängig» automatisch konsistent. Aufstieg und neue Abzeichen erscheinen nur, wenn genau diese Einheit sie ausgelöst hat (Stand mit vs. ohne diese Einheit). So bleibt sie auch nach dem Neuladen ehrlich (Regel «Meldung nur, wenn sie zum Stand passt»).
@@ -690,7 +730,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
 
   Auslöser: Wunsch des Trainers aus Übung 9 nach Übungen nach Position und nach wenig Aufwand (5–10 Min. pro Spieler), Benchmark (foomla: Vorschläge nach Position und Niveau, Kap. 3.1) und die Annahme, dass nicht jeder Spieler ein Gym-Abo hat. Recherche mit Quellen und Regeln für die Bibliothek: [docs/trainingsplaene-recherche.md](docs/trainingsplaene-recherche.md) (u. a. FIFA 11+, Nordic Hamstring, Copenhagen Adduction, Intervalltraining, Taper).
 
-- **Abgrenzung zum Mindestumfang:** Die Workflows A–C bleiben unverändert. Plan-Einheiten sind normale Einheiten (gleiche Status, XP und Feedback wie in 4.1.1), sie werden nur automatisch erzeugt. Neu sind mehrere Spieler, zwei Spieler-Seiten (`/wer-bist-du`, `/profil`), zwei Trainer-Seiten (`/trainer/spieler/[id]`, `/trainer/spieler/[id]/woche/[nr]`), zwei Collections und eine Planungslogik. Die von Hand erfassten Einheiten (Workflow C) gelten wie bisher für die aktuelle Woche des ersten Spielers. Kein Login und keine Rechte: Jeder kann jeden Spieler wählen und den Trainer-Bereich öffnen (Prototyp mit Beispieldaten).
+- **Abgrenzung zum Mindestumfang:** Die Workflows A–C bleiben unverändert. Plan-Einheiten sind normale Einheiten (gleiche Status, XP und Feedback wie in 4.1.1), sie werden nur automatisch erzeugt. Neu sind mehrere Spieler, zwei Spieler-Seiten (`/wer-bist-du`, `/profil`), zwei Trainer-Seiten (`/trainer/spieler/[id]`, `/trainer/spieler/[id]/woche/[nr]`), zwei Collections und eine Planungslogik. Die von Hand erfassten Einheiten (Workflow C) gelten wie bisher für die aktuelle Woche des ersten Spielers. Kein Login: Jeder kann einen Beispielspieler wählen. Der Trainer-Bereich war damals offen und ist seit 4.1.15 mit einem Code geschützt.
 
 - **Umsetzung:**
   - **Planungslogik als reine Funktionen** in [`src/lib/planung.js`](src/lib/planung.js):
@@ -777,7 +817,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   | Pokal in der Level-Karte über den Einheiten.                                                                                                            | Pokal direkt unter dem Wochenstand.                                                                                                                        |
   - Lighthouse mobil auf der Live-App (08.12.2026, nach dem Merge, [Messung 3](docs/lighthouse/README.md#messung-3--live-app-nach-412-und-413-08122026)): Einstieg «Wer bist du?» und Trainer-Formular in allen vier Kategorien 100. Wochenübersicht: Accessibility, Best Practices und SEO 100; Performance schwankt zwischen 82 und 100 (vier Läufe). Grund ist der von Netlify eingeblendete Badge und der Kaltstart, nicht die neue Gestaltung (LCP 1.0 s, kein Layout-Shift durch die Karten). Das Ziel ≥ 95 erreicht die Wochenübersicht in zwei von vier Läufen.
 
-- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. **Resultat:** S1 lösten in Runde 1 beide ohne Hilfe. T1 startete mit nicht zurückgesetzten Testdaten, S1 lief bei ihm deshalb nicht wie geplant. Ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind, ist nicht eigens ausgewertet. Die Gestaltung «Trikot» ist seit dem Redesign ersetzt (4.1.24).
+- **Bezug zur Evaluation:** Nein, vor der Evaluation umgesetzt. Im Usability-Test (SW14) beobachte ich bei S1, ob die Testpersonen die nächste Einheit sofort finden, ohne zu scrollen. In der Nachbefragung frage ich, ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind. **Resultat:** S1 lösten in Runde 1 beide ohne Hilfe. T1 startete mit nicht zurückgesetzten Testdaten, S1 lief bei ihm deshalb nicht wie geplant. Ob die App «wie eine Fussball-App» wirkt und ob die Icons verständlich sind, ist nicht eigens ausgewertet. Die Gestaltung «Trikot» ist seit dem Redesign ersetzt (4.1.23).
 
 #### 4.1.4 Korrekturen nach Runde 1
 
@@ -833,7 +873,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
     <img src="docs/screenshots/anpfiff/06-kabine.webp" alt="Kabine mit Saisonpunkten und Trikots" width="220">
   </p>
 
-- **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde noch mit niemandem getestet, auch nicht mit T2. Im nächsten Test möchte ich prüfen, ob Vorschau und tatsächliche Freischaltung verständlich sind und ob der Rang zu unnötigen Zusatzeinheiten verleitet.
+- **Bezug zur Evaluation:** Nein. Die Kabine entstand während Runde 2 auf einem eigenen Branch und wurde damals mit niemandem getestet. _Nachtrag:_ Im Folgetest fanden 3 von 3 beobachteten Personen heraus, was zum nächsten Trikot fehlt, 2 davon ohne Hilfe ([Aufgabe K4](docs/usability-test.md#12-folgetest-ardor-xi-dezember-2026)). Nicht geprüft ist, ob der Rang zu unnötigen Zusatzeinheiten verleitet.
 
 #### 4.1.6 OFV-Spielplan 2027 (Vorschau, Paket 06)
 
@@ -860,7 +900,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   - **Offen:** Ob die Videodateien ins Repository kommen (heute lokal, Entscheid E3) und damit auch in einer Netlify-Vorschau erscheinen.
 - **Bezug zur Evaluation:** Nein, noch nicht getestet.
 
-> **Anpfiff-Vorschau (4.1.8–4.1.12):** Die folgenden Kapitel bauen die App nach den Entwurfspaketen 06 und 07 zur «Anpfiff»-App aus. Sie liegen auf dem eigenen Branch `feat/anpfiff-vorschau`. Die getestete Version von Runde 2 (Tag `runde2-abgabe`) bleibt unverändert. Alle Screenshots zeigen die Vorschau mit Beispieldaten aus der Testdatenbank («Testspieler»), keine echten Personen. Welche Prüfung woher stammt, steht getrennt:
+> **Anpfiff-Vorschau (4.1.8–4.1.12):** Die folgenden Kapitel bauen die App nach den Entwurfspaketen 06 und 07 zur «Anpfiff»-App aus. Sie liegen auf dem eigenen Branch `feat/anpfiff-vorschau`. Die getestete Version von Runde 2 (Tag `usability-v2.1`) bleibt unverändert. Alle Screenshots zeigen die Vorschau mit Beispieldaten aus der Testdatenbank («Testspieler»), keine echten Personen. Welche Prüfung woher stammt, steht getrennt:
 >
 > - **Automatisierte Tests** (Vitest, Playwright, Gesamtlauf vom 19.12.2026: 166 Unit-Tests und 132 E2E-Tests bestanden, 8 übersprungen: die beiden Screenshot-Skripte, die nur mit `SCREENSHOTS=1` laufen);
 > - **eigene Browserprüfungen** des KI-Assistenten ([docs/browserpruefungen-anpfiff.md](docs/browserpruefungen-anpfiff.md));
@@ -910,7 +950,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   - Stand 20.12.2026: Saisonstart 18.01.2027 ist entschieden (4.1.6). Reto möchte den Wochenfokus und den Fortschritt der Spieler sehen. Welche Fortschrittswerte er sieht, wird vor dem Teampilot geklärt. Private Notizen und Rückblicke bleiben privat.
   - Offen: Ob die Paket-08-Vorschläge für die Wochen 1, 5, 11 und 12 so gelten (vorläufige Entwürfe des Co-Trainers, siehe 4.1.13), welche Fortschrittswerte Reto im Teampilot sieht und ob die App echt mit der Mannschaft eingesetzt wird (je ein eigener Entscheid).
 - **Nachweise:** Unit-Tests [src/lib/teamwoche.test.js](src/lib/teamwoche.test.js). E2E-Test [tests/e2e/teamwoche.spec.js](tests/e2e/teamwoche.spec.js) mit getrennter Spieler-Sitzung: Ein Entwurf ist unsichtbar, erst nach der Freigabe sieht ihn der Spieler. Screenshot unten links: Vorschau vor der Freigabe.
-- **Bezug zur Evaluation:** Nein. Grundlage sind Wünsche und Entscheide des Trainers; mit Spielern oder dem Trainer noch nicht getestet.
+- **Bezug zur Evaluation:** Nein. Grundlage sind Wünsche und Entscheide des Trainers. Die Teamwoche selbst kam auch im Nachtest nicht als Aufgabe vor.
 
 <p>
   <img src="docs/screenshots/anpfiff/10-trainer-teamwoche-vorschau.webp" alt="Vorschau der Teamwoche für den Trainer vor der Freigabe" width="220">
@@ -935,7 +975,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
     <img src="docs/screenshots/anpfiff/19-timer-schritte.webp" alt="Timer mit Schritt 2 von 3" width="220">
   </p>
 
-- **Bezug zur Evaluation:** Teilweise. Der Timer selbst nein. Die Anordnung von «Andere Aktivität» kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht (Kap. 3.5); ob die Änderung wirkt, ist nicht erneut geprüft.
+- **Bezug zur Evaluation:** Teilweise. Der Timer selbst nein. Die Anordnung von «Andere Aktivität» kommt aus Runde 2: T2 fand den Einstieg für ein privates Turnier nicht (Kap. 3.5); im Folgetest lösten 3 von 3 beobachteten Personen die passende Aufgabe K2, eine mit Hinweis.
 
 #### 4.1.11 Spielerkarte (Spieler-Scan Teil 2, freiwillig)
 
@@ -1009,7 +1049,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   - **Vorher:** Ein kurzer Textlink auf der Einheit, und in der Wochenübersicht nur «Ersetzt».
   - **Änderung:** Ein Knopf «Andere Aktivität» schon auf dem ersten Bildschirm (Karte «Nächste Aufgabe») und auf der Einheit. Die Übersicht zeigt «Ersetzt · Privates Turnier · 35 Min.».
   - **Neuer Nachweis:** E2E-Test «tournament as own activity …» in [naechste-aufgabe.spec.js](tests/e2e/naechste-aufgabe.spec.js) und Bild 20 unten.
-  - Ob die Änderung bei Spielern wirkt, zeigt erst der Folgetest. Die übrigen Teile übernehmen den Prototyp `Anpfiff.html` und Trainerentscheide, nicht Testbefunde.
+  - **Nachprüfung:** Im Folgetest lösten 3 von 3 beobachteten Personen die Aufgabe K2, eine mit Hinweis (Kap. 3.5). Die übrigen Teile übernehmen den Prototyp `Anpfiff.html` und Trainerentscheide, nicht Testbefunde.
 
 <p>
   <img src="docs/screenshots/anpfiff/13-naechste-aufgabe.webp" alt="Erster Bildschirm mit der nächsten Aufgabe und der Terminwahl" width="220">
@@ -1216,7 +1256,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   </p>
 
 - **Bezug zur Evaluation:** Nein. Grundlage sind eine technische KI-Review und meine Erfahrung als Co-Trainer.
-  **Kein Trainertest durchgeführt**; vorbereitet: [Aufgabenblatt Trainertest](docs/aufgabenblatt-ardor-xi-16.md).
+  Damals ohne Trainertest ([Aufgabenblatt](docs/aufgabenblatt-ardor-xi-16.md)). _Nachtrag 29.12.2026:_ Ein Trainer (TR-N1) löste im [Nachtest](docs/usability/nachtest.md#ergebnisse-29122026) alle drei Trainer-Aufgaben (planen, ändern und löschen, aufstellen). Der Live-Modus kam nicht vor.
 
 #### 4.1.18 ARDOR XI · Paket 17 · Visuelle Überarbeitung
 
@@ -1353,7 +1393,7 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
 
 - **Bezug zur Evaluation:** Teilweise. Auslöser sind TR2 (Übungen visuell erklären), T8 (Interesse an der
   Trainerplanung) und die eigene Durchsicht der Projektleitung. Der Folgetest lief zwar auf
-  diesem Stand, prüfte aber keine Trainer-Aufgaben. Ein Test mit einem Trainer fehlt (Grenze dieser Arbeit).
+  diesem Stand, prüfte aber keine Trainer-Aufgaben. _Nachtrag 29.12.2026:_ Der Nachtest mit einem Trainer (TR-N1) prüfte Planung und Aufstellung, nicht die Übungsbilder.
 
 #### 4.1.23 Redesign «Laser-Cyan»: sichtbare Meldungen und gleichwertige Aktionen (25.12.2026)
 
@@ -1473,13 +1513,33 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   ![Seite Heute: vorher zwei gleich starke Knöpfe, nachher Training starten als Hauptaktion](docs/screenshots/ardor-xi-29/02-heute.webp)
 
 - **Bezug zur Evaluation:** Ja. N3 wusste im [Nachtest](docs/usability/nachtest.md#erkenntnisse) nicht ganz, «was für was ist», F1 und F5 war der Einstieg unklar. **Nicht belegt** ist,
-  dass die neue Fassung hilft. Bewusstes Risiko: T2 und E1 fanden «Andere Aktivität» früher nicht. Aufgabe 3 im [Kurztest](docs/usability/kurztest-29.md) prüft das.
+  dass die neue Fassung hilft. Bewusstes Risiko: T2 und E1 fanden «Andere Aktivität» früher nicht. Aufgabe C3 im [Abschlusstest](docs/usability/abschlusstest-30.md) prüft das.
+
+#### 4.1.28 ARDOR XI · Paket 30 · Verständlichere Rückmeldungen und Absicherung (30.12.2026)
+
+- **Beschreibung & Nutzen:** Drei Befunde aus Runde 2 waren noch offen: Zwei Auswahlen klangen gleich, das Speichern des Trainingsprofils wurde nicht bestätigt, und «Nachholen · Montag» war missverständlich. Alle drei sind behoben.
+  Dazu kommen technische Mängel, die eine Schlussprüfung mit KI-Agenten fand und die hier nachgemessen sind.
+- **Abgrenzung zum Mindestumfang:** Keine neue Funktion und kein Redesign. Der Mindestumfang verlangt keine Absicherung gegen gleichzeitige Zugriffe oder einen Ausfall der Datenbank.
+- **Umsetzung:**
+  - **R2-3:** «Fussball / Match» und «Privates Turnier» tragen je ein Beispiel ([`ErsatzFormular.svelte`](src/lib/components/ErsatzFormular.svelte)). Gespeicherte Werte bleiben gleich.
+  - **R2-6:** Nach dem Speichern steht auf «Heute» einmal «Trainingsprofil gespeichert.» ([`profil`](src/routes/profil/+page.server.js)).
+  - **R2-10:** «Nachholen · war am Montag geplant» ([`status.js`](src/lib/status.js)).
+  - **Eingaben und Tastatur:** Eine falsche Minutenzahl im Training führt direkt zum Feld, der Live-Modus behält nach einem Fehler alle Eingaben, und der Fokus bleibt beim Timer und in der Wochenleiste erhalten
+    ([`training`](src/routes/einheiten/[id]/training/+page.svelte), [`live`](src/routes/trainer/live/+page.svelte)).
+  - **Zugriff:** Eine Einheit öffnet sich nur für den ausgewählten Spieler, auch wenn jemand ihre Adresse kennt ([`spieler.js`](src/lib/server/spieler.js)). Das ersetzt kein Login.
+  - **Datenbank:** Ein eindeutiger Index verhindert doppelte Plan-Einheiten, und die App verbindet sich nach einem Ausfall wieder von selbst ([`db.js`](src/lib/db.js)).
+- **Nachweise:** [Prüfbericht 30 mit Vorher-Nachher-Messungen](docs/testbericht-paket-30.md), Tests in [`paket30.spec.js`](tests/e2e/paket30.spec.js).
+
+  ![Links die Auswahl der Aktivität mit Beispielen, in der Mitte die Bestätigung nach dem Speichern des Profils, rechts die Zeile Nachholen](docs/screenshots/paket-30/drei-befunde.webp)
+
+- **Bezug zur Evaluation:** Ja. R2-3, R2-6 und R2-10 stammen von T1 aus [Runde 2](docs/usability-test.md#104-durchführung-runde-2). **Nicht belegt** ist, ob die Texte jetzt verstanden werden. Das prüfen die Aufgaben C3 und C6 und die Zusatzfrage CZ im
+  [Abschlusstest](docs/usability/abschlusstest-30.md).
 
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 Automatisierte Unit-Tests (Vitest)
 
-- **Beschreibung & Nutzen:** 481 automatische Tests (Stand 29.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
+- **Beschreibung & Nutzen:** 481 automatische Tests (Stand 30.12.2026; ursprünglich 25, seit der Erweiterung 4.1.1 auch XP, Level, Serie und Abzeichen, seit 4.1.2 Filter, Phasen und Wochen der Trainingspläne) prüfen die Logik, die man von Hand schlecht testen kann: die Berechnung von «Heute» in der Schweizer Zeitzone (auch um Mitternacht UTC und in der Sommerzeit), die Wahl der nächsten offenen Einheit, die Formularvalidierung mit Grenzwerten und die Rückmeldungen. So fallen Fehler wie der frühere «Heute»-Bug vor dem Deployment auf.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine automatisierten Tests; geprüft wird dort die funktionierende App.
 - **Umsetzung:** Vitest als devDependency, eigene [`vitest.config.js`](vitest.config.js), Tests in [`src/lib/status.test.js`](src/lib/status.test.js), [`src/lib/validation.test.js`](src/lib/validation.test.js) , [`src/lib/meldungen.test.js`](src/lib/meldungen.test.js), [`src/lib/belohnung.test.js`](src/lib/belohnung.test.js) und [`src/lib/planung.test.js`](src/lib/planung.test.js); Befehl `npm run test`. Geschrieben vom KI-Agenten, ausgeführt und committet von mir (siehe Kap. 6).
 - **Nachweise:** Testlauf vom 06.12.2026 auf meinem PC: «Test Files 3 passed, Tests 25 passed» (Bild unten); nach der Erweiterung 4.1.1 am selben Tag: «Test Files 4 passed, Tests 55 passed»; nach 4.1.2: 5 Testdateien, 78 Tests bestanden. Stand Paket 08.5 (20.12.2026, lokal durch Claude Code): 17 Testdateien,
@@ -1493,10 +1553,10 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
 
 #### 4.2.2 End-to-End-Tests und Continuous Integration
 
-- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 29.12.2026: 532 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
+- **Beschreibung & Nutzen:** Playwright-Tests (anfangs 33, davon 12 für die Erweiterung 4.1.1 und 7 für 4.1.2; Stand 30.12.2026: 542 Läufe) klicken die Workflows wie ein Spieler bzw. Trainer durch, auf einem simulierten iPhone 13 und auf Desktop. GitHub Actions führt bei jedem Push Lint, Check, Unit- und E2E-Tests sowie den Build aus. Fehler fallen so vor dem Deployment auf, nicht erst bei den Testpersonen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt; ergänzt die manuellen Tests.
 - **Umsetzung:** Ablauf in [`ci.yml`](.github/workflows/ci.yml), Projekte und feste Testumgebung in [`playwright.config.js`](playwright.config.js), Reset vor jedem Test in [`fixtures.js`](tests/e2e/fixtures.js), Beispiel Workflow A in [`erledigt.spec.js`](tests/e2e/erledigt.spec.js); Übersicht in Kap. 3.4.3. Eigene Test-Datenbank mit Reset vor jedem Test, axe-core für automatische Barrierefreiheitsprüfung, Deploy Previews mit eigener Datenbank.
-- **Nachweise:** Stand 29.12.2026, `691e601` (lokal, eigene MongoDB, drei Teile gleichzeitig): 516 Läufe, 515 bestanden, 1 übersprungen (Tastaturtest in WebKit), 0 fehlgeschlagen. 16 reine Bildläufe nicht gestartet. **CI:** Der Lauf auf `327cc43` schlug fehl, weil eine Zeile der Startseite bei 320 px mit der Schrift der CI 4 px zu breit war. Nach `379d2fd` stimmte die Breite, auf `52f3639` brach dieselbe Zeile aber um und schob den Trainer-Link aus dem Bild (2 von 530 Läufen fehlgeschlagen). Behoben in `691e601`, der Test prüft jetzt zusätzlich mit einer breiten Schrift. Auf `c65e903` sind **beide Läufe bestanden**: [Push](https://github.com/abi262/fcwb-app/actions/runs/52612683775) mit 515 bestanden und 17 übersprungen, [Pull Request](https://github.com/abi262/fcwb-app/actions/runs/52612693553) mit 514 bestanden, 17 übersprungen und 1 Test erst im zweiten Anlauf (Zeitüberschreitung beim Laden einer Seite). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
+- **Nachweise:** Stand 30.12.2026, `40458fb` (lokal, vier Teile gleichzeitig): 542 Läufe, **525 bestanden, 17 übersprungen, 0 fehlgeschlagen** ([Prüfbericht 30](docs/testbericht-paket-30.md)), noch ohne CI. Der erste Lauf fand sieben Fehlschläge, sechs davon durch Änderungen aus diesem Paket. Stand 29.12.2026, `691e601` (lokal, eigene MongoDB, drei Teile gleichzeitig): 516 Läufe, 515 bestanden, 1 übersprungen (Tastaturtest in WebKit), 0 fehlgeschlagen. 16 reine Bildläufe nicht gestartet. **CI:** Der Lauf auf `327cc43` schlug fehl, weil eine Zeile der Startseite bei 320 px mit der Schrift der CI 4 px zu breit war. Nach `379d2fd` stimmte die Breite, auf `52f3639` brach dieselbe Zeile aber um und schob den Trainer-Link aus dem Bild (2 von 530 Läufen fehlgeschlagen). Behoben in `691e601`, der Test prüft jetzt zusätzlich mit einer breiten Schrift. Auf `c65e903` sind **beide Läufe bestanden**: [Push](https://github.com/abi262/fcwb-app/actions/runs/52612683775) mit 515 bestanden und 17 übersprungen, [Pull Request](https://github.com/abi262/fcwb-app/actions/runs/52612693553) mit 514 bestanden, 17 übersprungen und 1 Test erst im zweiten Anlauf (Zeitüberschreitung beim Laden einer Seite). CI-Läufe: [GitHub Actions](https://github.com/abi262/fcwb-app/actions).
 
   <details>
   <summary>Frühere Testläufe seit dem 04.12.2026</summary>
@@ -1564,10 +1624,10 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
   | Pull Requests        | Feature-Branch, Vorschau von Netlify, Merge nur durch mich                                                                    | 15 gemergt, 5 offen                                                                                   |
   | Automatische Prüfung | Lint, Check, Unit-Tests, Build und E2E bei jedem Push                                                                         | [ci.yml](.github/workflows/ci.yml), [Läufe](https://github.com/abi262/fcwb-app/actions)               |
   | Versionen für Tests  | Tags für die getesteten Stände                                                                                                | `usability-v1`, `usability-v2`, `usability-v2.1`                                                      |
-  | Pakete 06 bis 29     | Auftrag, Umsetzung, Prüfbericht, Entscheide                                                                                   | [Designentscheide 29](docs/designentscheide-29.md), [Prüfbericht 29](docs/testbericht-ardor-xi-29.md) |
+  | Pakete 06 bis 30     | Auftrag, Umsetzung, Prüfbericht, Entscheide                                                                                   | [Designentscheide 29](docs/designentscheide-29.md), [Prüfbericht 29](docs/testbericht-ardor-xi-29.md) |
   | Offene Entscheide    | Der Agent legt Fragen vor, ich entscheide                                                                                     | [Offene Fragen](docs/offene-fragen.md)                                                                |
 
-  **Was nicht ideal lief:** Für die Pakete 08.5 bis 23, 28 und 29 gibt es keine Issues, 116 Commits tragen «issue pending». Ich lege sie für die alten Pakete nicht nachträglich an. Labels und Meilensteine habe ich kaum benutzt. PR #59 ist mit mehreren Paketen zu gross geworden. Der [Bereinigungsplan](docs/issues/bereinigungsplan.md) zeigt, wie ich offene Issues und PRs abschliesse.
+  **Was nicht ideal lief:** Für die Pakete 08.5 bis 23 und 28 bis 30 gibt es keine Issues, 116 Commits tragen «issue pending». Ich lege sie für die alten Pakete nicht nachträglich an. Labels und Meilensteine habe ich kaum benutzt. PR #59 ist mit mehreren Paketen zu gross geworden. Der [Bereinigungsplan](docs/issues/bereinigungsplan.md) zeigt, wie ich offene Issues und PRs abschliesse.
 
 - **Nachweise:**
 
@@ -1629,9 +1689,9 @@ Dazu kommen sechs Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit CI
 > Als Erweiterung mit Nutzen, Abgrenzung und Nachweisen beschrieben in [Kapitel 4.2.4](#424-projektorganisation-mit-issues-pull-requests-und-ci). Hier stehen die Einzelheiten.
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/` (Routen in `src/routes`, Komponenten und Datenbankzugriff in `src/lib`), Beispieldaten in `scripts/`, Dokumentation und KI-Logbuch in `docs/`, Agenten-Anweisungen in `AGENTS.md`.
-- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku; für 4.1.2: #14 Spielerauswahl und Profil, #15 automatische Planung und Filter, #16 Doku und Usability-Test, #17 Trainer weist Plan zu und tauscht Übungen; für 4.1.3: #19 Gestaltung «Trikot»; Abschluss und Testvorbereitung: #21 Lighthouse und Gesamt-Check, #22 Usability-Test vorbereiten, #23 zusätzliche Methoden (User Stories, Kano), #24 Abgabe vorbereiten). Danach: #26–#28 Befunde aus Runde 1, #30, #33, #38 und #39 Runde 2, #32 Testdaten zurücksetzen, #40–#42 Kabine, Spielplan und Übungsvideos (Paket 06), #53–#56 Redesign, #57 Paket 24, #58 Paket 25, #60 und #61 Paket 26. **Lücke:** Für die Pakete 08.5 bis 23 habe ich keine Issues angelegt; ihre Commits tragen «issue pending». Ich lege sie nicht nachträglich an, damit kein falscher Ablauf entsteht. Nachvollziehbar sind diese Pakete über [Issue-Entwürfe](docs/issues), Designentscheide und Prüfberichte. Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus Runde 1 sind als Issues erfasst, die späteren in der Befundtabelle in Kap. 3.5.
-- **Pull Requests (Stand 27.12.2026):** 15 gemergt (#7 bis #51). Offen sind [#59](https://github.com/abi262/fcwb-app/pull/59) mit dem aktuellen Stand, [#52](https://github.com/abi262/fcwb-app/pull/52), das vollständig in #59 enthalten ist, und die älteren #37, #44 und #45, die nicht in die Abgabe einfliessen.
-- **Arbeitspakete:** Seit 19.12. nummerierte Pakete (06 bis 29) mit eigenem Auftrag. Zu den grösseren Paketen ab 08.5 gibt es Prüfberichte. Entscheide stehen in den Designentscheiden, offene Punkte in den [offenen Fragen](docs/offene-fragen.md).
+- **Issue-Management:** Seit 04.12. ein [GitHub Issue](https://github.com/abi262/fcwb-app/issues) pro Arbeitspaket (#1 Qualität, #2 E2E-Tests, #3 CI/Netlify, #4 Robustheit/UX/A11y, #5 Aufräumen, #6 Doku; für die Erweiterung 4.1.1: #9 Level-System, #10 Feedback, #11 eigene Aktivität, #12 Recherche/Doku; für 4.1.2: #14 Spielerauswahl und Profil, #15 automatische Planung und Filter, #16 Doku und Usability-Test, #17 Trainer weist Plan zu und tauscht Übungen; für 4.1.3: #19 Gestaltung «Trikot»; Abschluss und Testvorbereitung: #21 Lighthouse und Gesamt-Check, #22 Usability-Test vorbereiten, #23 zusätzliche Methoden (User Stories, Kano), #24 Abgabe vorbereiten). Danach: #26–#28 Befunde aus Runde 1, #30, #33, #38 und #39 Runde 2, #32 Testdaten zurücksetzen, #40–#42 Kabine, Spielplan und Übungsvideos (Paket 06), #53–#56 Redesign, #57 Paket 24, #58 Paket 25, #60 und #61 Paket 26. **Lücke:** Für die Pakete 08.5 bis 23 und 28 bis 30 habe ich keine Issues angelegt; ihre Commits tragen «issue pending». Ich lege sie nicht nachträglich an, damit kein falscher Ablauf entsteht. Nachvollziehbar sind diese Pakete über [Issue-Entwürfe](docs/issues), Designentscheide und Prüfberichte. Gearbeitet wird auf einem Branch; ein Pull Request mit CI und Deploy Preview wird nach meiner Prüfung gemergt. Befunde aus Runde 1 sind als Issues erfasst, die späteren in der Befundtabelle in Kap. 3.5.
+- **Pull Requests (Stand 30.12.2026):** 15 gemergt (#7 bis #51). Offen sind [#59](https://github.com/abi262/fcwb-app/pull/59) mit dem aktuellen Stand, [#52](https://github.com/abi262/fcwb-app/pull/52), das vollständig in #59 enthalten ist, und die älteren #37, #44 und #45, die nicht in die Abgabe einfliessen.
+- **Arbeitspakete:** Seit 19.12. nummerierte Pakete (06 bis 30) mit eigenem Auftrag. Zu den grösseren Paketen ab 08.5 gibt es Prüfberichte. Entscheide stehen in den Designentscheiden, offene Punkte in den [offenen Fragen](docs/offene-fragen.md).
 - **Commit-Praxis:** Sprechende Commits nach dem Schema `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Seit dem Review vom 30.11. committe ich selbst in VS Code, ein Commit pro Arbeitspaket (ab `900954e`). Die ersten Commits entstanden über ein Hilfsskript in grösseren Gruppen; vier davon (`1af8807`–`ae8dc52`) tragen eine unpassende Message. Die korrekte Zuordnung steht in [docs/ki-einsatz.md](docs/ki-einsatz.md); die Historie wurde bewusst nicht umgeschrieben. Seit 04.12. committet der KI-Agent kleine Schritte mit Issue-Nummer (z. B. `fix: clear messages for empty states … #4`); ich prüfe den Pull Request und merge ihn.
 
 ## 6. KI-Deklaration
@@ -1677,6 +1737,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - **KI-gestützte Browserprüfung (28.12.2026):** Bedienung der Vorschau #59 aus fünf simulierten Rollen mit Claude Code (von mir bestätigt, 29.12.2026). Die Modellversion dieses Durchlaufs ist nicht festgehalten. Auswertung und Nachmessung mit Claude Code, Claude Opus 5.6 ([Methode](docs/usability/ki-browserpruefung-preview59.md)).
   - **Claude Code (Paket 28, 29.12.2026, Modell Claude Opus 5.6):** Nachtest ausgewertet, Oberfläche nach meinem Entscheid vereinfacht, Tests und Dokumentation.
   - **ChatGPT und Claude Code (Paket 29, 29.12.2026):** Mit ChatGPT habe ich die Bildschirme von Paket 28 durchgesehen und die Gestaltung entschieden (Modell nicht festgehalten). Claude Code (Modell Claude Opus 5.6) hat umgesetzt, getestet und dokumentiert.
+  - **Claude Code (Paket 30, 30.12.2026, Modell Claude Opus 5.6):** Schlussprüfung mit Review-Agenten (Bedienung, Technik, Dokumentation), Behebung der offenen Befunde, Testunterlagen, Entscheidungsregister und Befundketten. Die Agenten sind KI, keine unabhängigen Personen.
   - Im Figma-Mockup wurden keine KI-Funktionen verwendet (von mir bestätigt am 27.12.2026). Weitere KI-Werkzeuge als ChatGPT bzw. Codex und
     Claude bzw. Claude Code habe ich nicht eingesetzt.
 - **Zweck & Umfang**:
@@ -1694,7 +1755,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     | 4.2.3 User Stories und Kano             | Stories aus der bestehenden Doku abgeleitet, Kano-Fragebogen und Auswertung vorbereitet                     | Unterlagen gelesen; Bangor-Werte samt Quelle selbst geliefert                                                                                               |
 
   - **Testvorbereitung und Abschluss (08.–09.12.):** Testplan, Moderationsleitfaden, Einverständniserklärung, Checkliste, Abgabe-Checkliste, Gesamt-Check der Live-App, Lighthouse-Messung 3; am 09.12. Skizzen-Fotos, Link-Prüfung, Auswertungsskript und vorbereitete Fehlerbehebungen (nur lokal, siehe Logbuch).
-  - Seit 04.12. committet der Agent selbst in kleinen Schritten (mit meiner Zustimmung, Regel in `AGENTS.md`); alle Commits laufen unter meinem Git-Namen. Die Dokumentation hat der Agent entworfen; ich habe sie gelesen und, wo nötig, korrigiert.
+  - Seit 04.12. committet der Agent selbst in kleinen Schritten (mit meiner Zustimmung, Regel in `AGENTS.md`); alle Commits laufen unter meinem Git-Namen. Die Dokumentation hat der Agent entworfen; ich habe sie gelesen und, wo nötig, korrigiert (für die Pakete 26 bis 30 noch nicht bestätigt 🔲).
 - **Eigene Leistung (Abgrenzung):**
   - _In Kürze:_ Einen grossen Teil der technischen Umsetzung hat die KI übernommen, mein Anteil an von Hand geschriebenem Code ist gering. Von mir stammen das Problem und die Produktidee, die Informationsbeschaffung, Anforderungen und Prioritäten, die Figma-Mockups, die Auswahl und Überarbeitung der Designvarianten, die Steuerung der KI-Arbeiten sowie die Organisation und Durchführung der Nutzertests. Den generierten Code habe ich regelmässig gelesen, die App selbst ausprobiert, Fehler gemeldet und die Produktentscheide getroffen.
   - _Was ich technisch verstehe:_ die grundlegenden Zusammenhänge zwischen Frontend, Backend, Datenbank, Svelte-Komponenten, GitHub mit Commits und Branches, Netlify und automatisierten Tests.
@@ -1722,7 +1783,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     | **Selbst gemacht:** Nutzertests organisiert und durchgeführt                                      | Testbogen und Auswertung vorbereitet                         | [Kap. 3.5](#35-validate)                                                                                                                         | bestätigt 29.12.2026                                  |
     | **Selbst gemacht:** Funktionskontrollen auf Windows-Computer und iPhone, Beurteilung der Entwürfe | keine                                                        | [KI-Logbuch, Schlusskontrolle](docs/ki-einsatz.md#schlusskontrolle-durch-mich-paket-24-und-25)                                                   | bestätigt 27.12.2026                                  |
 
-  - _Commits richtig lesen:_ Alle Commits laufen unter meinem Namen, auch wenn die KI den Code geschrieben hat. Von 285 Commits (Stand `e073cc1`) nennen 52 im Commit-Text Claude als Mitautor, 9 nur mein Konto `abi262`, 224 niemanden. Ein Commit ohne Vermerk ist **kein** Beleg, dass ich den Code selbst programmiert habe.
+  - _Commits richtig lesen:_ Alle Commits laufen unter meinem Namen, auch wenn die KI den Code geschrieben hat. Von 285 Commits (Stand `e073cc1`, 26.12.2026) nennen 52 im Commit-Text Claude als Mitautor, 9 nur mein Konto `abi262`, 224 niemanden. Ein Commit ohne Vermerk ist **kein** Beleg, dass ich den Code selbst programmiert habe.
 
 ### 6.2 Vorgehen mit KI
 
@@ -1735,10 +1796,10 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Prompt-Vorgehen & Kontext:** Ausführlicher Auftrag mit App-Idee, Mindestumfang, Regeln (keine Secrets, keine Dependencies ohne Rückfrage, Logins mache ich selbst) und Verweisen auf die Kursunterlagen als Kontext (Übung 6 als Code-Stil, Netlify-Tutorial, Mockup aus Übung 10). Ab 04.12. pro Aufgabe ein Auftrag mit Ziel, Rahmen (Feature-Freeze, keine Pushes, keine Live-Datenbank) und den Dateien, die der Agent zuerst lesen soll. Für einen Wechsel in einen neuen Chat liess ich den Agenten einen Übergabe-Prompt mit dem aktuellen Stand schreiben.
 - **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md) mit Projektinfo, Stack, Befehlen, Konventionen und Regeln (seit 04.12. auch Branch-, Commit- und Push-Regeln); [CLAUDE.md](CLAUDE.md) verweist darauf, damit Claude, Copilot und Codex dieselben Anweisungen nutzen. Werkzeuge des Agenten: Terminal (portables Git und Node.js), Websuche, Browser-Fenster (Playwright-Chromium für Lighthouse und Screenshots). Issues legte der Agent anfangs auf meinen Wunsch im Browser-Fenster an, in dem ich angemeldet war. Die GitHub-CLI ist inzwischen angemeldet; Pushes und Pull Requests macht der Agent nur nach meiner Freigabe. Die CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) prüft jeden Push unabhängig vom Agenten.
 - **Prüfung & Überarbeitung:**
-  - _Durch mich:_ Am 30.11. die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm), Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben. Ab 04.12.: Diff in den Pull Requests gelesen (#7, #8), CI-Ergebnis angeschaut, Deploy Previews von #13, #18 und #20 auf dem Handy getestet, Lighthouse selbst gemessen, Testunterlagen gelesen. Den generierten Code habe ich regelmässig gelesen, vor allem wichtige Komponenten und Funktionen, und mich bei Problemen damit befasst. Geprüft habe ich vor allem die laufende App. **Eine vollständige Code-Review durch mich gab es nicht.** Die aktuelle Version mit Paket 24 und 25 habe ich auf Windows-Computer und eigenem iPhone durchgeklickt ([Schlusskontrolle](docs/ki-einsatz.md#schlusskontrolle-durch-mich-paket-24-und-25)).
+  - _Durch mich:_ Am 30.11. die Live-App auf Handy und Computer selbst getestet (Startseite, Formular, Bearbeiten, Fehlerseite, manipulierte URL, kleiner Bildschirm), Workflow A und B durchgespielt, das Formular mit leeren und falschen Eingaben geprüft und eine Testeinheit erfasst. Die gefundenen Probleme (u. a. vortäuschbare Löschmeldung, verdeckte Buttons) hat der Agent danach behoben. Ab 04.12.: Diff in den Pull Requests gelesen (#7, #8), CI-Ergebnis angeschaut, Deploy Previews von #13, #18 und #20 auf dem Handy getestet, Lighthouse selbst gemessen, Testunterlagen gelesen. Den generierten Code habe ich regelmässig gelesen, vor allem wichtige Komponenten und Funktionen, und mich bei Problemen damit befasst. Geprüft habe ich vor allem die laufende App. **Eine vollständige Code-Review durch mich gab es nicht.** Die damalige Version mit Paket 24 und 25 habe ich auf Windows-Computer und eigenem iPhone durchgeklickt ([Schlusskontrolle](docs/ki-einsatz.md#schlusskontrolle-durch-mich-paket-24-und-25)).
   - _Zusammenspiel:_ eigene Nutzung, Vergleich von Screenshots, Rückmeldungen echter Nutzer, automatisierte Tests und die gegenseitige Kontrolle verschiedener KI-Systeme.
   - _Nutzungslimits:_ Die Limits der KI-Werkzeuge waren eine Herausforderung. Darum wurden klare Arbeitspakete, Sicherungen und schriftliche Übergaben zwischen den Systemen wichtig.
-  - _Automatisch:_ Lint, svelte-check, Unit- und E2E-Tests (iPhone und Desktop, mit axe) lokal und in der CI; am Anfang 78 Unit-Tests, heute 481 (Stand 29.12.2026). Sie fanden Fehler, die beim Durchklicken nicht auffielen (Kontrast im Header, verlorene Eingaben auf dem iPhone).
+  - _Automatisch:_ Lint, svelte-check, Unit- und E2E-Tests (iPhone und Desktop, mit axe) lokal und in der CI; am Anfang 78 Unit-Tests, heute 481 (Stand 30.12.2026). Sie fanden Fehler, die beim Durchklicken nicht auffielen (Kontrast im Header, verlorene Eingaben auf dem iPhone).
   - _Quellen und Urheberrecht:_ Links der Recherchen einzeln geprüft (dabei eine falsche PubMed-Nummer gefunden und ersetzt); Übungen in eigenen Worten mit «Basierend auf …»; keine Zahlen aus nicht geprüften Quellen (Bangor-Werte habe ich selbst geliefert); Wappen nur mit Zustimmung des Vereins. Details im [KI-Logbuch](docs/ki-einsatz.md).
 
 ### 6.3 Reflexion
@@ -1765,7 +1826,7 @@ Besonders wertvoll war für mich, dass die Zusammenhänge zwischen den Modulen d
 
 | Modul                    | Im Projekt angewendet                                   | Beispiel                                                                                                                             |
 | ------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| IT-Projektmanagement     | Arbeitspakete, Prioritäten, Planung, Qualitätssicherung | nummerierte Pakete mit Issues und Freigabe vor jedem Push ([Kap. 5](#5-projektorganisation-optional))                                |
+| IT-Projektmanagement     | Arbeitspakete, Prioritäten, Planung, Qualitätssicherung | nummerierte Pakete, teilweise mit Issues, und Freigabe vor jedem Push ([Kap. 5](#5-projektorganisation-optional))                    |
 | Prozessmodellierung      | Abläufe der Nutzer verstehen und gestalten              | Workflows A bis C mit Korrekturweg ([Kap. 2](#2-lösungsidee))                                                                        |
 | Data Management          | Informationen strukturieren und speichern               | Spieler, Einheiten und Status in MongoDB ([Kap. 3.4.2](#342-umsetzung-technik))                                                      |
 | Data Analytics           | Tests und Rückmeldungen auswerten                       | SUS, Kano und Befundtabellen ([Kap. 3.5](#35-validate))                                                                              |
@@ -1793,7 +1854,8 @@ Besonders stolz bin ich auf das Design und das Interesse aus beiden Mannschaften
 
 _Inhaltliche Grundlage sind meine eigenen Erfahrungen und Antworten. ChatGPT und Claude Code haben beim Strukturieren und Formulieren geholfen. Von mir bestätigt am 29.12.2026._
 
-**Reflexion zum Mindestumfang (30.11.2026, unverändert)**
+<details>
+<summary><b>Reflexion zum Mindestumfang (30.11.2026, unverändert)</b></summary>
 
 | Bereich                                      | Meine Reflexion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1806,6 +1868,8 @@ _Inhaltliche Grundlage sind meine eigenen Erfahrungen und Antworten. ChatGPT und
 | **Was ich nächstes Mal anders machen würde** | Beim nächsten Projekt würde ich die Entwicklung noch stärker in einzelne Schritte aufteilen und jede Funktion direkt nach der Umsetzung testen. Ausserdem würde ich von Anfang an selbst in kleinen Commits arbeiten und Änderungen dokumentieren. Ich würde auch früher mit Tests auf dem Handy beginnen und die Anforderungen vor der Umsetzung genauer überprüfen. Ausserdem würde ich die Kosten der Plattform im Blick behalten (jeder Push kostet auf Netlify Credits) und vor Änderungen an Zugangsdaten prüfen, ob ein neuer Deploy möglich ist.                                                                                                                                                                                                                        |
 
 **Mein persönliches Fazit:** Durch das Projekt habe ich gelernt, dass KI die Entwicklung einer Anwendung deutlich erleichtern und beschleunigen kann. Gleichzeitig habe ich festgestellt, dass man sich nicht vollständig auf die Ergebnisse verlassen darf. Die eigene Kontrolle, das Verständnis des Codes und das selbstständige Testen bleiben sehr wichtig. Für mich ist KI deshalb vor allem ein unterstützendes Werkzeug und kein Ersatz für das eigene Verständnis und die eigene Arbeit.
+
+</details>
 
 ## 7. Anhang [Optional]
 
