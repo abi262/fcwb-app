@@ -74,3 +74,25 @@ Ein Review-Agent fand drei Fehler, die Projektleitung gab die Korrektur frei. Ge
 | Browsertests       | 546 Läufe (4 neu): **529 bestanden, 17 übersprungen, 0 fehlgeschlagen**. iPhone 13 (WebKit) 264 und 9, Desktop (Chromium) 265 und 8 |
 
 Kein bestehender Test wurde angepasst oder abgeschwächt, `teamlogik.test.js` ist um zwei Prüfungen erweitert. Bereits geladene Übungen in einer bestehenden Datenbank behalten den alten Link, bis sie neu gefüllt wird.
+
+## 7. Nachtrag Audit (30.12.2026)
+
+Vier Prüfagenten suchten nochmals nach Fehlern, zwei betrafen den Code. Lokal auf Windows, Datenbank nur `fcwbDB_test` in eigenen lokalen MongoDB-Instanzen. Kein Push, keine Live-Daten.
+
+| Fehler                                      | Vorher                                                                                                                           | Nachher                                                                                                   | Nachweis                                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Planseite eines Spielers im Trainer-Bereich | Die ausgelieferten Daten enthielten private Ziele, Rückblicke und Antworten des Spielers. Sichtbar auf der Seite waren sie nicht | Der Server gibt nur Name und Profil weiter                                                                | Test sucht fiktive Marker in den ausgelieferten Daten, schlägt am alten Build fehl |
+| Veraltetes Formular «Andere Aktivität»      | überschrieb eine inzwischen erledigte Einheit und löschte ihr Feedback                                                           | gespeicherter Stand bleibt, Hinweis «Diese Einheit war nicht mehr offen. Es gilt der gespeicherte Stand.» | Test mit zwei Fenstern, schlägt am alten Build fehl                                |
+
+| Prüfung                              | Ergebnis                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Lint, svelte-check                   | ohne Fehler, 0 Warnungen                                                                         |
+| Unit-Tests                           | 50 Dateien, 492 Tests bestanden                                                                  |
+| Build                                | ohne Fehler                                                                                      |
+| Browsertests, ganzer Lauf            | 550 Läufe (4 neu), vier Teile gleichzeitig: 529 bestanden, 17 übersprungen, **4 fehlgeschlagen** |
+| Die 4 Fehlschläge einzeln wiederholt | alle bestanden                                                                                   |
+| Endstand mit dem neuen Hinweis       | betroffene Testdateien auf beiden Browsern: Desktop 57 von 57, iPhone 57 von 57 bestanden        |
+
+**Zu den 4 Fehlschlägen:** Zweimal fehlte meinem Testaufbau die Portangabe für den Live-Test (Aufbau, nicht App). Zwei iPhone-Tests überschritten bei voller Last das Zeitlimit von 30 s. Einer davon lief beim ersten Wiederholen nochmals ins Zeitlimit und bestand danach allein in 16 s.
+
+**Grenze:** Der ganze Lauf entstand kurz vor dem Hinweis «nicht mehr offen». Nach dieser kleinen Ergänzung liefen Unit-Tests, Build und die betroffenen Browsertests, nicht nochmals alle 550. Die CI prüft den vollständigen Stand erst nach einem Push.

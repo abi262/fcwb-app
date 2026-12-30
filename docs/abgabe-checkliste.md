@@ -11,20 +11,20 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                                                                                                                          | Pflicht?  | Betrifft                  | Bis                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------- | -------------------- |
-| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                                                               | empfohlen | Qualität, Bedienbarkeit   | 31.12.               |
-| 2   | ✅ Abschlusstest mit einem Spieler und einem Trainer durchgeführt ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)). Weitere Personen sind freiwillig                                                                                     | nein      | Evaluation, Bedienbarkeit | 06.01.               |
-| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                                                           | empfohlen | Bedienbarkeit             | 06.01.               |
-| 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, aus der Erinnerung, am 30.12.2026 je Aufgabe berichtigt, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen | nein      | Evaluation, Datenschutz   | 02.01.               |
-| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                                                         | empfohlen | Datenschutz, Organisation | 07.01.               |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                           | **ja**    | Mindestanforderung        | 07.01.               |
-| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                                                                                                   | **ja**    | Kernfunktion              | 08.01.               |
-| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                                                             | **ja**    | Dokumentation und Video   | 08.01.               |
-| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                                                                                                | **ja**    | Abgabe                    | 09.01., Frist 10.01. |
-| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                                                                  | empfohlen | Vorgehen, KI-Deklaration  | 08.01.               |
-| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. privat sichern (vorhanden, Frage 80)                                                | empfohlen | Evaluation, Vorgehen      | 08.01.               |
-| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                                                                   | empfohlen | Datenschutz               | 07.01.               |
+| Nr. | Aufgabe                                                                                                                                                                                                                                          | Pflicht?  | Betrifft                  | Bis                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------- | --------------------------- |
+| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                                                               | empfohlen | Qualität, Bedienbarkeit   | 31.12.                      |
+| 2   | ✅ Abschlusstest mit einem Spieler und einem Trainer durchgeführt ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)). Weitere Personen sind freiwillig                                                                                     | nein      | Evaluation, Bedienbarkeit | 06.01.                      |
+| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                                                           | empfohlen | Bedienbarkeit             | 06.01.                      |
+| 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, aus der Erinnerung, am 30.12.2026 je Aufgabe berichtigt, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen | nein      | Evaluation, Datenschutz   | 02.01.                      |
+| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                                                         | empfohlen | Datenschutz, Organisation | 07.01.                      |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                           | **ja**    | Mindestanforderung        | 07.01.                      |
+| 7   | Trainer-Code und Co-Trainer-Code nur in die Texteingabe der Moodle-Abgabe schreiben, nie ins Repository                                                                                                                                          | **ja**    | Kernfunktion              | 08.01.                      |
+| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                                                             | **ja**    | Dokumentation und Video   | 08.01.                      |
+| 9   | ZIP auf GitHub herunterladen, prüfen und mit Video, URL und Code auf Moodle abgeben ([Vorgaben](#abgabe))                                                                                                                                        | **ja**    | Abgabe                    | 09.01., Frist 10.01., 23:59 |
+| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                                                                  | empfohlen | Vorgehen, KI-Deklaration  | 08.01.                      |
+| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. privat sichern (vorhanden, Frage 80)                                                | empfohlen | Evaluation, Vorgehen      | 08.01.                      |
+| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                                                                   | empfohlen | Datenschutz               | 07.01.                      |
 
 **Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23. Im Abschlusstest: Protokoll, Einzelzeiten, SUS und die [offenen Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben).
 
@@ -97,12 +97,13 @@ Nach dem Merge benutzt die App `fcwbDB` nicht mehr. Ob ich die alte Datenbank da
 
 **ZIP prüfen (nach dem letzten Commit):**
 
-- [ ] Zuerst lokales `main` auf den Stand von GitHub bringen, dann `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
-- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 54 MB (Probe-ZIP vom 30.12.2026)
+- [ ] Auf GitHub den Branch `main` wählen, dann **Code → Download ZIP**. Die Datei nicht selbst packen und nicht verändern
+- [ ] ZIP in einen leeren Ordner entpacken. Darin liegt ein Ordner `fcwb-app-main`, `README.md` steht direkt in diesem Ordner
+- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 54 MB (Probe-ZIP vom 30.12.2026, mit dem eigenen Skript). Die Grenze ist mir noch nicht bekannt
 - [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
 - [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
-- [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
-- [ ] Repository-Link und Video sind ebenfalls hochgeladen
+- [ ] Letzter Commit auf GitHub notiert, danach nichts mehr auf `main` geändert
+- [ ] Links und Bilder im README in einem privaten Browserfenster auf GitHub angesehen
 
 <details>
 <summary><b>Historische Zwischenstände vom 08. bis 22.12.2026</b> (nicht mehr gültig)</summary>
@@ -253,20 +254,23 @@ gepusht, nicht gemergt, nicht deployt.
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |
 | ------------------------- | --------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------- |
 | GitHub-Repository (URL)   | Sourcecode und Projektdokumentation (.md, Moodle-Vorlage), Zugang für alle Dozierenden  | ✅     | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) (öffentlich) |
-| ZIP-Datei des Repositorys | wie oben                                                                                | 🔲     | Anleitung unten                                                               |
+| ZIP-Datei des Repositorys | auf GitHub über Code → Download ZIP                                                     | 🔲     | Anleitung unten                                                               |
 | Video (Datei)             | Kommentierter Walkthrough, Funktionalität **vollständig**; nicht über Vorgehen und Code | 🔲     | Gliederung unten                                                              |
 | Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | Ziel 6–7 Min.                                                                 |
 | Video: Sprache            | Hochdeutsch, Schweizerdeutsch oder Englisch, **selbst gesprochen** (keine KI-Audiospur) | 🔲     | Ich muss nicht zu sehen sein                                                  |
-| Frist                     | gemäss Moodle                                                                           | 🔲     | 10.01.2027                                                                    |
+| Frist                     | gemäss Moodle                                                                           | ✅     | Sonntag, 10.01.2027, 23:59 Uhr                                                |
 
-**ZIP erstellen** (vom finalen Stand auf `main`, ohne `node_modules`, `.env` und Build-Ordner):
+**Vorgaben aus Moodle** (von mir nachgesehen und bestätigt am 30.12.2026):
 
-```powershell
-npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe
-```
+- [ ] **Datei 1:** Repository als ZIP, heruntergeladen über GitHub → Code → Download ZIP ([Prüfliste](#namen-in-der-alten-live-datenbank-prüfen) unter «ZIP prüfen»)
+- [ ] **Datei 2:** Video mit der Präsentation des Prototyps
+- [ ] **Texteingabe:** URL des Repositorys und die Testzugänge, die nicht im README stehen (Trainer-Code, Co-Trainer-Code). Die Codes stehen nur dort
+- [x] Offizielle Dokumentationsvorlage verwendet, Kapitelstruktur unverändert (per Skript mit der Vorlage verglichen)
+- [x] `README.md` liegt im obersten Ordner des Repositorys
+- [x] Repository öffentlich. Falls ich es je auf privat stelle: Zugang für `mmeisterhans` und `bkuehnis` einrichten
+- [ ] Nach dem Hochladen beide Dateien auf Moodle nochmals herunterladen und öffnen
 
-Das Skript packt nur Dateien, die in Git gespeichert sind, und prüft den Inhalt danach. Zuerst lokales `main` auf den Stand von GitHub bringen.
-Das ZIP danach in einen leeren Ordner entpacken und `README.md`, `src/` und `docs/` ansehen.
+Das eigene Skript `npm.cmd run zip-abgabe` ist nur noch eine Probe vor dem Merge. Abgegeben wird die Datei von GitHub.
 
 <details>
 <summary><b>Erster Abgleich mit den Anforderungen vom 08.12.2026</b> (historisch)</summary>

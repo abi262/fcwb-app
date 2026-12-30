@@ -1,7 +1,7 @@
 # Vom Mockup zur App: Vergleich in Bildern
 
 Stand 27.12.2026. Links die Originalscreens aus meinem Figma-Mockup (Übung 10), in der Mitte die erste Fassung vom Dezember
-(Runden 1 und 2), rechts die heutige App (Commit `9acce9f`, 390 × 844 px, erfundene Beispieldaten aus `fcwbDB_test`, simuliertes Handy).
+(Stand nach den Korrekturen aus Runde 1), rechts die heutige App (Commit `9acce9f`, 390 × 844 px, erfundene Beispieldaten aus `fcwbDB_test`, simuliertes Handy).
 Zusammenstellung durch Claude Code, die Mockup-Bilder sind unverändert, nur am Rand zugeschnitten.
 
 ## 1. Die sechs Screens

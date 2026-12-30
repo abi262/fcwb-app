@@ -370,6 +370,13 @@ draussen. Die App zeigt dir, was ansteht, und du hältst fest, was du gemacht ha
 Rohdaten: [Protokoll P1](usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](usability/rohdaten/peer-P2-protokoll.png)
 (ein Name ist unkenntlich gemacht). Die Zitate sind hier sprachlich leicht geglättet, der Originalwortlaut steht in den Bildern.
 
+**Herkunft der Bilder:** Erhebung und Aufnahme stammen von mir (meine Angabe, 30.12.2026). Die Bilder zeigen das digital ausgefüllte Formular. Danach liefen beide Dateien
+über Claude: In ihren Metadaten steht, dass Claude sie ausgegeben hat und dabei erstellt oder verändert haben kann. Einzelne Bearbeitungsschritte nennen sie nicht.
+
+- **Sichtbar:** Bei P2 ist ein Name weichgezeichnet. Bei P1 fehlt der Kopf des Formulars.
+- **Nicht belegt:** wer den Namen unkenntlich gemacht hat, womit das geschah und ob P1 dabei zugeschnitten wurde. Als Claude Code die Dateien am 16.12.2026 ins Repository aufnahm, sahen sie schon so aus.
+- **Grenze:** Unbearbeitete Fassungen liessen sich in den Projektordnern nicht finden (gesucht am 30.12.2026).
+
 **P1** (Zeiten nicht notiert)
 
 | Szenario | Geschafft | Hilfe  | Zitat / Beobachtung                                                       |
@@ -815,7 +822,7 @@ wissen, «was für was ist»: Aufgabenerfolg und Orientierung sind nicht dasselb
 nützt nur, wenn alle mitmachen.
 
 **Grenzen:** kleine Stichprobe, zwei der drei Spieler kannten die App aus einem früheren Test (Lerneffekt möglich), ein telefonischer Test, zwei SUS, Wirkung des
-Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designentscheide-28.md) kamen danach und sind nur automatisiert geprüft.
+Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designentscheide-28.md) kamen danach und waren zu diesem Zeitpunkt nur automatisiert geprüft. Der Abschlusstest (Abschnitt 15) gibt dazu einen ersten Hinweis, keinen Nachweis.
 
 ## 15. Abschlusstest (30.12.2026)
 

@@ -852,7 +852,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   einen Spieler ohne diesen Text.
 - **Grenze der KI:** Sie zeigt, ob ein Weg funktioniert, nicht, ob Menschen ihn verstehen. Alle vier Spielerrollen beruhen auf demselben Durchlauf. Das
   Dokument benutzt die Codes der echten Testpersonen, darum heissen die Rollen hier KI-1 bis KI-4 und KI-T.
-- **Was ich selbst geprüft habe:** Korrekturplan freigegeben (29.12.2026). 🔲 _[Befunde ansehen]_
+- **Was ich selbst geprüft habe:** Korrekturplan freigegeben (29.12.2026). Die einzelnen Befunde: nicht separat bestätigt (Stand 30.12.2026).
 
 ## Nachtest auswerten und K1 bis K4 umsetzen (29.12.2026, lokal)
 
@@ -864,7 +864,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Fehler der KI-Simulation:** Sie nahm an, wer wenig trainiert, meide die Rangliste. N2 sagte das Gegenteil. Die Akzeptanz im Team erwähnte sie nicht.
 - **Grenze:** Die KI war beim Test nicht dabei. Die Deutung der kurzen Antworten ist ein Vorschlag.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
-- **Was ich selbst geprüft habe:** 🔲 _[Auswertung gegenlesen, K1 bis K4 auf dem Handy ansehen]_
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
 ## Paket 28: Vereinfachung, Evaluation und persönliche Angaben (29.12.2026, lokal)
 
@@ -906,7 +906,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Weitere Fehler der KI:** Die Aussage, die Vornamen seien in allen Bildern ersetzt, stimmte nicht. Die erste Korrektur der Startseite löste nur die Breite, die CI auf `52f3639` schlug darum erneut fehl.
   Ein neues Hilfsskript löste zudem die eigene Repo-Prüfung aus. Startseite und Skript sind lokal korrigiert.
 - **Bewusst nicht ergänzt:** Ergebnisse des Kurztests und des Screenreader-Tests. Dafür gibt es keine Quelle.
-- **Was ich selbst geprüft habe:** 🔲 _[Issue Map, README 4.2.4 bis 4.2.6 und Personas gegenlesen]_
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
 ## Schlusskontrolle vor der Abgabe (29.12.2026, lokal)
 
@@ -949,7 +949,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[KI] Claude Code mit Claude Opus 5.6:** Markierungen geprüft. Belegtes eingetragen, nicht mehr Feststellbares als Grenze gekennzeichnet, offene persönliche Fragen gesammelt. [Prüfreihenfolge](pruefreihenfolge.md) geschrieben, Links und Vorlage geprüft.
 - **Fehler der KI:** siehe den Eintrag oben: Sie nahm ausgefüllte Testbögen an und schrieb danach zu genaue Aufgabenzahlen. Beides ist berichtigt.
 - **Nicht getan:** keine Codeänderung, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
-- **Was ich selbst geprüft habe:** 🔲 _[Änderungen lesen]_
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
 ## Paket 31C: Schlussprüfung (30.12.2026, lokal)
 
@@ -963,6 +963,15 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Nicht getan:** keine neue Funktion, kein Test mit Menschen, kein Zugriff auf Live-Daten. Der Push auf PR #59 kam nach meiner Freigabe (30.12.2026), kein Merge.
 - **Was ich selbst geprüft habe:** Tabelle der fünf Entscheide, Entscheidungsregister, README Kapitel 3 und Abschlusstest gelesen, die Gründe der fünf Entscheide einzeln bestätigt (30.12.2026).
 - **[PL] Von mir ergänzt oder entschieden (30.12.2026, auf Fragen der KI):** Auswertungsregeln vor beiden Tests bestätigt, Z1 fragte bei C5 nach, Schwere 2 für Z-B2, Schweregrade N-B1 bis N-B5, Prioritäten US17 bis US32. Den neuen Schlusssatz zur Rangliste in der Reflexion 6.3 hat die KI formuliert, ich habe ihn übernommen. Die Antworten zur grössten Veränderung und zur Überraschung in den Tests sind meine, geklärt mit Rückfragen von ChatGPT (Modell nicht festgehalten) und von mir bestätigt. Claude Code hat sie fast wörtlich eingetragen und die Personen allgemeiner beschrieben.
+
+### Audit und Korrekturen (30.12.2026, lokal)
+
+- **[PL] Auftrag:** Projekt nochmals gegen alle neun Kriterien prüfen, die gefundenen Fehler lokal beheben, meine Antworten zu Protokollbildern, Mockup, Testpersonen, Netlify und Moodle eintragen. Kein Push.
+- **[KI] Claude Code mit Claude Opus 5.6:** vier Prüfagenten (dieselbe Art KI, keine unabhängigen Personen), danach zwei Codekorrekturen und die Berichtigung widersprüchlicher Stellen in der Doku. ChatGPT/Codex hat meine Angaben gesammelt und eine Stichprobe gemacht.
+- **Dabei gefunden:** Die Planseite eines Spielers schickte dem Browser des Trainers auch private Ziele und Rückblicke, angezeigt wurden sie nicht. Und ein veraltetes Formular konnte eine erledigte Einheit überschreiben. Beides ist behoben und mit Tests belegt ([Nachtrag im Prüfbericht](testbericht-paket-30.md#7-nachtrag-audit-30122026)).
+- **Fehler der KI:** Im README stand, private Rückblicke verliessen den Server nicht. Das stimmte für diese eine Seite nicht. Mehrere Stellen beschrieben noch einen alten Stand, zum Beispiel «nicht verlinkt» bei Seiten, die längst verlinkt sind.
+- **Offen gelassen, Lösungsvorschlag liegt vor:** Beim Wochenwechsel zählen Punkte aus dem Wochenplan nicht weiter, und Spieler- und Traineransicht nennen verschiedene nächste Termine.
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

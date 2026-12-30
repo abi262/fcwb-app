@@ -54,18 +54,19 @@ Reihenfolge laut Dateizeiten vom 22.12.2026: Gesamtentwurf 17:18, SS «Seraphim�
 
 ## 3. Bilder und Marke
 
-| Bild                                                | Im Repository und öffentlich     | Nur auf dem Computer der Projektleitung |
-| --------------------------------------------------- | -------------------------------- | --------------------------------------- |
-| ARDOR-XI-Logo und Emblem                            | ✅ `static/ardor23/`             | Original in voller Grösse               |
-| Acht Trikots, zwei Torwarttrikots                   | ✅ ohne Wappen, mit Emblem       | Fassungen mit Vereinswappen             |
-| Fiktiver Coach                                      | ✅                               | Original                                |
-| Saisonkarte, Szene «Flutlicht im Regen»             | ✅                               | Original der Karte                      |
-| Acht fiktive Spieler, Startfigur                    | ✅ `static/ardor17/`, `ardor22/` | –                                       |
-| Vereinswappen                                       | ❌                               | ✅ nur im Entwicklungsmodus             |
-| Personalisierte Figuren, Originalfotos, Übungsclips | ❌                               | ✅                                      |
+| Bild                                                | Im Repository und öffentlich       | Nur auf dem Computer der Projektleitung |
+| --------------------------------------------------- | ---------------------------------- | --------------------------------------- |
+| ARDOR-XI-Logo und Emblem                            | ✅ `static/ardor23/`               | Original in voller Grösse               |
+| Acht Trikots, zwei Torwarttrikots                   | ✅ ohne Wappen, mit Emblem         | Fassungen mit Vereinswappen             |
+| Fiktiver Coach                                      | ✅                                 | Original                                |
+| Saisonkarte, Szene «Flutlicht im Regen»             | ✅                                 | Original der Karte                      |
+| Acht fiktive Spieler, Startfigur                    | ✅ `static/ardor17/`, `ardor22/`   | –                                       |
+| Vereinswappen                                       | ❌ (seit Paket 29 ✅, siehe unten) | ✅ nur im Entwicklungsmodus             |
+| Personalisierte Figuren, Originalfotos, Übungsclips | ❌                                 | ✅                                      |
 
 - **Freigabe [PL], 22.12.2026:** Fiktive Figuren, Coach, Trikots, Saisonkarte und Logo dürfen ohne Vereinswappen
   öffentlich sein, «sofern die Nutzungsrechte geklärt sind». Geklärt am 29.12.2026: [Rechteverzeichnis](rechte-und-quellen.md).
+- **Nachtrag 30.12.2026:** Das Vereinswappen liegt seit Paket 29 mit Erlaubnis des Präsidenten als `static/ardor29/wappen.webp` im Repository.
 - **Kein Wappen im Bild [Test]:** Die öffentlichen Dateien sind neu gespeicherte, verkleinerte Kopien. Das Wappen ist
   mit Stoff aus demselben Trikot ersetzt, darüber liegt das Emblem. Der Build bricht ab, wenn eine lokale Datei darin
   auftaucht ([`build-schutz.js`](../scripts/build-schutz.js)).

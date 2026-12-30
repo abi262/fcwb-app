@@ -3,7 +3,7 @@
 **Aktuell gilt nur die [Bewertungsmatrix vom 29.12.2026](#bewertungsmatrix-29122026), nachgeführt am 30.12.2026.** Kurze Wege zu jedem Kriterium: [Bewertungsnavigation](../README.md#bewertungsnavigation). Alle weiteren Tabellen zeigen frühere Stände.
 
 > Grundlage: «PT Projekt – Anforderungen und Bewertung» (Teil A 60 Punkte, Teil B 40 Punkte, Mindestanforderungen).
-> Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Projektcheckliste 10.01.2027. **Keine Selbstnote:**
+> Massgeblich bleiben Moodle und die Kleinklasse; Abgabe laut Moodle am Sonntag, 10.01.2027, 23:59 Uhr (von mir nachgesehen, 30.12.2026). **Keine Selbstnote:**
 > Diese Tabelle zeigt nur, wo ein Nachweis liegt und was fehlt. Status: ✅ Nachweis vorhanden · ⚠️ teilweise ·
 > 🔲 offen. Verantwortlich: **PL** = ich (Projektleitung), **KI** = vorbereitbar durch den Agenten.
 

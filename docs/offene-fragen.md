@@ -97,7 +97,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 24. **Fehlende Angaben zum Ablauf.**
     - Kontext: Nicht bekannt sind das Gerät, die Art der Hilfe bei S11 und S12, ob vor jeder Person geseedet wurde und der Gesamteindruck (Feld leer).
     - Vorschlag: Falls ich mich sicher erinnere, in Abschnitt 9.1 bzw. 9.2 ergänzen; sonst «nicht notiert» lassen. Am wichtigsten ist, wobei P1 bei S11 Hilfe brauchte.
-25. **Protokollbilder: Herkunft und Beschriftung.**
+25. ~~**Protokollbilder: Herkunft und Beschriftung.**~~ Beantwortet am 30.12.2026: Ich habe die Protokolle selbst erhoben und aufgenommen. Was belegt ist und was nicht, steht in [Abschnitt 9.2](usability-test.md#92-protokolle).
     - Kontext: Die zwei PNG sind Bilder des digital ausgefüllten Protokolls. Bei P2 ist ein Name unkenntlich gemacht. In den Metadaten steht, dass die Dateien über Claude ausgegeben und möglicherweise bearbeitet wurden. Auf dem Bild von P2 steht zudem die Überschrift «Protokoll Testperson 1», bei P1 fehlt der Kopf.
     - Vorschlag: Die unbearbeiteten Originale privat aufbewahren (nicht im Repo), falls jemand die Nachweise prüfen will. Kurz bestätigen, dass ausser dem Namen nichts geändert wurde und P1/P2 richtig zugeordnet sind.
 26. ~~**Issue-Entwürfe für die Befunde ab «mittel».**~~ Erledigt am 16.12.2026: angelegt als [#26](https://github.com/abi262/fcwb-app/issues/26), [#27](https://github.com/abi262/fcwb-app/issues/27) und [#28](https://github.com/abi262/fcwb-app/issues/28), umgesetzt auf `fix/korrekturen-runde1` (R1-1 als Link in der Kopfzeile, R1-3 als «Andere Aktivität»).

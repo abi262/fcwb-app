@@ -17,7 +17,7 @@ Branch `feat/paket-25-rangliste`, aufgebaut auf Paket 24, nicht gepusht. Prüfer
 | 29.12.2026            | Nachtest mit Menschen: Rangliste als Aufgabe A6 und in der Nachbefragung                                                                                              | [Nachtest](usability/nachtest.md#ergebnisse-29122026), [früherer Plan](usability-test.md#13-nachprüfung-der-rangliste-plan-26122026) |
 
 **Wie stark ist der Beleg?** Fünf Personen sind nur eine Tendenz. F4 gab bei allen Funktionen dasselbe Antwortpaar; das betrifft hier die eine
-Nennung «Leistung». Gefragt wurde nach «wer hat diese Woche am meisten trainiert?». Gebaut ist bewusst etwas Milderes. Ob die Begeisterung auch
+Nennung «Leistung». Der Fragebogen nannte zwei Dinge in einer Frage: «Rangliste / Team-Wettbewerb (wer hat diese Woche am meisten trainiert?)». Welcher Teil gefiel, lässt sich darum nicht trennen. Gebaut ist bewusst etwas Milderes. Ob die Begeisterung auch
 dafür gilt, ist **nicht belegt**.
 
 ## 2. Regeln und ihre Gründe
