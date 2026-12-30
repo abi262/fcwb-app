@@ -117,6 +117,6 @@ Zwei Schwächen aus dem Audit, nach Vorschlag der KI von der Projektleitung frei
 
 **Zu den 3 Fehlschlägen:** Alle in `demo.spec.js` auf dem iPhone-Profil, jedes Mal das Zeitlimit von 30 s, während mehrere Läufe gleichzeitig liefen. Die ganze Datei allein wiederholt: 11 von 11 bestanden, ohne Änderung am Code.
 
-**Angepasst:** Die Browsertests laufen neu mit einem festen Datum (`FCWB_SAISONTAG`, 17.02.2027), weil die Termine nicht mehr von der Profilwoche abhängen. Ein bestehender Test (`spielplan.spec.js`) erwartet deshalb einen anderen Text. Der frühere Text vor Saisonbeginn ist weiterhin mit einem Unit-Test geprüft.
+**Angepasst:** Die Browsertests laufen neu mit einem festen Datum (`FCWB_SAISONTAG`, 17.02.2027), weil die Termine nicht mehr von der Profilwoche abhängen. Ein bestehender Test (`spielplan.spec.js`) erwartet deshalb einen anderen Text. Der Text vor Saisonbeginn hat damit keinen automatischen Test mehr. Geprüft ist die Berechnung dahinter (Unit-Test), den Text selbst hat die KI im Browser am echten Datum gesehen.
 
 **Grenzen:** Einen echten Montag hat niemand beobachtet, der Wechsel ist mit gesetztem Datum simuliert. Die Saisonwoche eines Profils zählt weiter seinen Verlauf. Die CI prüft diesen Stand erst nach einem Push.
