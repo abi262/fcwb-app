@@ -31,7 +31,10 @@ export async function load({ params, url, fetch, cookies }) {
 		trainer: team?.trainer ?? 'Trainer',
 		istHeute: einheit.wochentag === heute(),
 		// "Thanks" only if the feedback is really saved (the URL alone proves nothing)
-		feedbackGespeichert: url.searchParams.get('meldung') === 'feedback' && Boolean(einheit.feedback)
+		feedbackGespeichert:
+			url.searchParams.get('meldung') === 'feedback' && Boolean(einheit.feedback),
+		// An outdated form changed nothing (only true while the unit is not open)
+		veraltet: url.searchParams.get('meldung') === 'veraltet' && einheit.status !== STATUS.OFFEN
 	};
 }
 

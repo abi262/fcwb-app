@@ -1169,23 +1169,25 @@ async function setzeErledigtMitDauer(id, minuten) {
 
 // The player did an own activity instead of the planned unit: status "ersetzt" + details
 // ersatz: { art, artText?, dauer, notiz } (validated with pruefeErsatz)
-// returns: true if saved, otherwise false
+// Only an open unit: an outdated form must not overwrite a finished unit and its feedback.
+// returns: "gespeichert", "vorhanden" (no longer open) or null (not found or error)
 async function setzeErsatz(id, ersatz) {
 	const objectId = toObjectId(id);
-	if (!objectId) return false;
+	if (!objectId) return null;
 	try {
 		const result = await db.collection('einheiten').updateOne(
-			{ _id: objectId },
+			{ _id: objectId, status: STATUS.OFFEN },
 			{
 				$set: { status: STATUS.ERSETZT, ersatz, statusGeaendertAm: new Date() },
 				$unset: { feedback: '' }
 			}
 		);
-		if (result.matchedCount === 0) console.log('No unit with id ' + id);
-		return result.matchedCount === 1;
+		if (result.modifiedCount === 1) return 'gespeichert';
+		const einheit = await db.collection('einheiten').findOne({ _id: objectId });
+		return einheit ? 'vorhanden' : null;
 	} catch (error) {
 		console.log(error.message);
-		return false;
+		return null;
 	}
 }
 

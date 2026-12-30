@@ -34,6 +34,13 @@
 	/>
 {/if}
 
+{#if data.veraltet}
+	<Meldung
+		oben
+		typ="info"
+		text="Diese Einheit war nicht mehr offen. Es gilt der gespeicherte Stand."
+	/>
+{/if}
 {#if form?.fehler}
 	<Meldung oben typ="fehler" text={form.fehler} />
 {/if}

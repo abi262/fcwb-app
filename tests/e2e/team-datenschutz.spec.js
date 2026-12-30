@@ -156,6 +156,26 @@ test('no player page sends private data of another player', async ({ page }) => 
 	}
 });
 
+test('no trainer page sends private goals, reviews or the pact of a player', async ({ page }) => {
+	await torwartMit(nurFelder('titel'));
+	for (const pfad of [
+		'/trainer',
+		'/trainer?bereich=mannschaft',
+		`/trainer/spieler/${SPIELER_IDS.torwart}`,
+		'/trainer/team',
+		'/trainer/aufstellung',
+		'/trainer/einsaetze',
+		'/trainer/live'
+	]) {
+		const text = await serverDaten(page, pfad);
+		expect(text, pfad).not.toContain('GEHEIM');
+		expect(text, pfad).not.toContain('besiegelt');
+	}
+	// the training profile the trainer needs for the plan is still there
+	await page.goto(`/trainer/spieler/${SPIELER_IDS.torwart}`);
+	await expect(page.getByRole('region', { name: 'Profil' })).toContainText('Mittelfeld');
+});
+
 test('the privacy note is honest about the study version', async ({ page }) => {
 	const hinweis =
 		'Diese Studienversion verwendet Beispieldaten und besitzt noch keine persönlichen Spielerzugänge.';

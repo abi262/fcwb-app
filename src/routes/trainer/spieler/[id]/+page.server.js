@@ -71,7 +71,8 @@ export async function load({ params, url }) {
 					: null;
 
 	return {
-		spieler,
+		// Only what the page shows: private goals, reviews and answers of the player stay on the server
+		spieler: { _id: spieler._id, name: spieler.name, profil: spieler.profil },
 		vorlagen: vorlagen.map(({ id, name, beschreibung, wochen }) => ({
 			id,
 			name,

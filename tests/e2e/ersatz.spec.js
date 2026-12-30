@@ -112,6 +112,36 @@ test('360 px: «Andere Aktivität eintragen» neben Erledigen und Auslassen, Tur
 	).toBeInViewport();
 });
 
+test('Ein veraltetes Formular überschreibt keine erledigte Einheit', async ({
+	page,
+	context,
+	startseite
+}) => {
+	await oeffneErsatz(page, startseite);
+	const einheit = page.url().replace(/\/ersatz.*$/, '');
+	// the same unit is finished with feedback in a second tab
+	const tab2 = await context.newPage();
+	await tab2.goto(einheit);
+	await tab2.waitForLoadState('networkidle');
+	await tab2.getByRole('button', { name: 'Als erledigt markieren' }).click();
+	await tab2.waitForURL(/meldung=erledigt/);
+	await tab2.goto(einheit);
+	await tab2.waitForLoadState('networkidle');
+	await tab2.getByRole('radio', { name: 'Passend' }).check();
+	await tab2.getByLabel(/Kommentar/).fill('Bleibt erhalten');
+	await tab2.getByRole('button', { name: 'Feedback senden' }).click();
+	await tab2.waitForURL(/feedback/);
+	await expect(tab2.getByLabel(/Kommentar/)).toHaveValue('Bleibt erhalten');
+
+	await page.getByRole('radio', { name: 'Gym' }).check();
+	await page.getByLabel(/Dauer/).fill('60');
+	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
+	await page.waitForURL(/meldung=veraltet/);
+	await expect(page.getByText('Diese Einheit war nicht mehr offen.')).toBeVisible();
+	await expect(page.getByText('Erledigt', { exact: true })).toBeVisible();
+	await expect(page.getByLabel(/Kommentar/)).toHaveValue('Bleibt erhalten');
+});
+
 test('Formular prüft die Eingaben und behält sie', async ({ page, startseite }) => {
 	await oeffneErsatz(page, startseite);
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();

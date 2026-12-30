@@ -26,8 +26,8 @@ export const actions = {
 			return fail(400, { werte, fehler });
 		}
 
-		const ok = await db.setzeErsatz(params.id, ersatz);
-		if (!ok) {
+		const ergebnis = await db.setzeErsatz(params.id, ersatz);
+		if (!ergebnis) {
 			if ((await db.getEinheit(params.id)) === null) {
 				error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
 			}
@@ -37,6 +37,8 @@ export const actions = {
 				allgemein: 'Die Aktivität konnte nicht gespeichert werden. Bitte versuche es nochmals.'
 			});
 		}
+		// "vorhanden": no longer open (second tab, back button): nothing is changed, say so on the unit
+		if (ergebnis === 'vorhanden') redirect(303, `/einheiten/${params.id}?meldung=veraltet`);
 		// Back to the weekly overview with a message (incl. "Rückgängig"), like workflow A
 		redirect(303, `/?meldung=ersetzt&id=${params.id}`);
 	}
