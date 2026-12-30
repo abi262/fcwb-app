@@ -957,9 +957,10 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[PL] Eigene Angaben:** Zum Abschlusstest habe ich je Aufgabe nachgetragen, was ich erinnere. Dabei zeigte sich, dass Z1 bei C5 eine Erklärung brauchte. Die Angaben hat ChatGPT/Codex mit mir gesammelt.
 - **[KI] Claude Code mit Claude Opus 5.6:** Aussagen zum Abschlusstest in README, Auswertung, Rohdaten, Issue Map und Befundketten berichtigt, die [Tabelle der fünf Entscheide](../README.md#von-der-information-zum-entscheid) aus vorhandenen Belegen zusammengestellt, die Abgrenzung in 4.2
   mit den Vorlesungsunterlagen verglichen, Links und Vorlage geprüft. Zwei Review-Agents (dieselbe Art KI, keine unabhängigen Personen) lasen den Code und das README.
-- **Dabei gefunden:** Die Anleitung zum lokalen Einrichten führte zu einer leeren App ohne Trainer-Bereich. Sie ist ergänzt, aber nicht auf einem frischen Computer ausprobiert. Drei Schwächen im Code liegen mir zur Entscheidung vor, geändert ist nichts.
+- **Dabei gefunden:** Die Anleitung zum lokalen Einrichten führte zu einer leeren App ohne Trainer-Bereich. Sie ist ergänzt, aber nicht auf einem frischen Computer ausprobiert. Dazu drei Fehler im Code: Eine manipulierte Eingabe konnte die Team-Seite für alle lahmlegen, ein Datenbankausfall sah aus wie eine gelöschte Einheit, und die Quelle von vier Übungen war nicht mehr abrufbar.
+- **[PL] Entscheid:** Die drei Korrekturen habe ich nach dem Vorschlag der KI freigegeben. Umgesetzt und getestet hat sie Claude Code (`0432188`, [Nachtrag im Prüfbericht](testbericht-paket-30.md#6-nachtrag-paket-31c-30122026)).
 - **Fehler der KI:** «Alle Aufgaben ohne Hilfe» stand an vielen Stellen, obwohl nur eine Gesamtangabe vorlag. Und 4.2 stellte Methoden als zusätzlich dar, ohne zu sagen, dass die Vorlesung sie erwähnt. Beides ist berichtigt.
-- **Nicht getan:** keine Codeänderung, kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
+- **Nicht getan:** keine neue Funktion, kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
 - **Was ich selbst geprüft habe:** 🔲 _[Tabelle der fünf Entscheide und Angaben zum Abschlusstest gegenlesen]_
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
