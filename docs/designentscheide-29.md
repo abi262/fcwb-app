@@ -218,7 +218,7 @@ bleiben · dezente Bewegung, die sich ausschalten lässt.
 
 1. **Eine Hauptaktion statt zwei gleicher Knöpfe.** T2 und E1 fanden den Eintrag für eine andere Aktivität früher nicht. Darum blieben die Knöpfe in Paket 28
    gleich stark. Ich habe mich jetzt trotzdem für eine klare Hauptaktion entschieden. Der zweite Knopf bleibt gleich breit, ohne Scrollen sichtbar und direkt
-   darunter. **Risiko:** Er könnte wieder übersehen werden. Aufgabe C3 im Abschlusstest prüft genau das.
+   darunter. **Risiko:** Er könnte wieder übersehen werden. Aufgabe C4 im Abschlusstest prüft genau das.
 2. **Wappen in der App.** Der Präsident des FCWB hat die Nutzung auch für die öffentliche App erlaubt (meine Angabe, 29.12.2026). Es ist kein Vektorbild, die Datei ist auf 204 × 238 px
    verkleinert. Gegner haben ein neutrales Symbol.
 3. **Mannschaftsbild.** Es ist aus sieben vorhandenen, freigegebenen Figuren zusammengesetzt ([Skript](../scripts/ardor29-bilder.mjs)). Es wurde kein neues Bild erzeugt.

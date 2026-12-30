@@ -45,5 +45,4 @@ Eine leere Datenbank wurde lokal geprüft: Startseite und Anmeldung funktioniere
 
 ## 5. Nicht geprüft
 
-Wirkung auf Menschen, echtes Handy, echter Screenreader, Live-App, CI und Netlify mit diesem Stand. Die Prüfung der Bedienung, der Technik und der Dokumentation machten KI-Agenten. Zwei weitere geplante
-Prüfungen (Dozentensicht, Evaluation) lagen beim Abschluss nicht vor.
+Wirkung auf Menschen, echtes Handy, echter Screenreader, Live-App, CI und Netlify mit diesem Stand. Fünf KI-Agenten prüften Dozentensicht, Bedienung, Technik, Evaluation und Dokumentation. Das sind keine unabhängigen Personen.

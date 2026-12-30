@@ -919,11 +919,12 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 ## Paket 30: Abschlussaudit (30.12.2026, lokal)
 
 - **[PL] Auftrag:** Projekt unabhängig gegen Raster, Vorlage und Übungen prüfen, R2-3, R2-6 und R2-10 beheben, Unterlagen für einen Abschlusstest erstellen. Keine neue Funktionsrunde, kein Push.
-- **[KI] Claude Code mit Claude Opus 5.6:** Fünf Review-Agenten mit getrennten Aufträgen gestartet. Drei haben berichtet (Bedienung, Technik, Dokumentation), zwei nicht (Dozentensicht, Evaluation). Sie sind dieselbe Art KI und
+- **[KI] Claude Code mit Claude Opus 5.6:** Fünf Review-Agenten mit getrennten Aufträgen (Dozentensicht, Bedienung, Technik, Evaluation, Dokumentation). Sie sind dieselbe Art KI und
   **keine unabhängigen Personen**. Ihre Befunde wurden vor der Umsetzung am Code oder mit einem Test nachgeprüft.
 - **Umgesetzt:** [Prüfbericht 30](testbericht-paket-30.md). **Verworfen nach Messung:** kleinere Figurenbilder und eine tiefere Ladepriorität der Trikotkarten, weil sie auf üblichen Handys nichts brachten.
 - **Fehler der KI:** Mehrere Aussagen im README waren veraltet (Farbe des Ladebalkens, Zahl der Planvorlagen, elf fehlende Collections, Rolle von `FokusKarte`). In den [offenen Fragen](offene-fragen.md) hatte ein Hilfsskript den Titel von
   Frage 80 zerstört. Beides ist korrigiert.
+- **Von den Agenten gefunden und korrigiert:** Der erste Plan für den Abschlusstest liess Auslassen und Korrigieren weg. Dazu mehrere zu günstige oder veraltete Aussagen zur Evaluation.
 - **Nicht getan:** kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
 - **Was ich selbst geprüft habe:** 🔲 _[Paket 30 ansehen, Entscheidungsregister und Befundketten gegenlesen]_
 

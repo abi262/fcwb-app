@@ -10,7 +10,7 @@
 > **Zwei Runden:** Runde 1 (Peer-Test mit zwei Mitstudierenden, 16.12.2026, Version `usability-v1`) ist durchgeführt und in
 > [Abschnitt 9](#9-runde-1--peer-test-16122026) ausgewertet. Danach habe ich die drei Befunde korrigiert (README 4.1.4).
 > Die Abschnitte 1–7 beschreiben **Runde 2** (17.–20.12.2026, Version `usability-v2`) mit Spielern der 2. Mannschaft und dem
-> Trainer; deren Resultate sind noch offen. Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
+> Trainer; Resultate: [Abschnitt 10](#10-runde-2--wirken-die-korrekturen) und [Abschnitt 12](#12-folgetest-ardor-xi-dezember-2026). Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
 >
 > Zum Ausdrucken für Runde 2: ein PDF pro Person, [Spieler (5 Seiten)](usability/aufgabenblatt-runde2.pdf) und [Trainer (4 Seiten)](usability/aufgabenblatt-runde2-trainer.pdf).
 
@@ -510,8 +510,8 @@ Rückmeldung zu S8 (Eintrag nicht gefunden) spricht aber gegen ein «wirkt» bei
 
 Ablauf pro Person zum Abhaken, mit den Stolpersteinen aus dem Prüflauf: [testablauf-runde2.md](testablauf-runde2.md).
 
-**Stand:** 19.12.2026, T1 (moderiert) und T2 (unmoderiert) getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle
-Personen kommt danach.
+**Stand:** 19.12.2026, T1 (moderiert) und T2 (unmoderiert) getestet. Weitere Personen kamen in Runde 2 nicht dazu. Fünf andere testeten im
+[Folgetest](#12-folgetest-ardor-xi-dezember-2026).
 
 **Stichprobe und Ablauf T1**
 
@@ -664,7 +664,8 @@ Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene 
 | F5     | P5               | mit Moderation | iPhone | 23./24.12. | 2:10 Min.                |
 
 - **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand `c41e89c`. Alle fünf Tests
-  fanden am 23. oder 24.12.2026 statt, nach dem Push vom 23.12.2026.
+  fanden am 23. oder 24.12.2026 statt, laut meiner Angabe nach dem Push. _Nachtrag 30.12.2026:_ Der Push war erst um 23:37 Uhr. Ein Test früher am 23.12. hätte
+  `adf7ffd` gezeigt. Den genauen Tag je Person habe ich nicht notiert. 🔲
 - **Aufgaben:** K1 nächste Einheit finden und öffnen, K2 ein Turnier statt der Einheit eintragen, K3 diesen Eintrag
   rückgängig machen, K4 herausfinden, was fürs nächste Trikot fehlt ([Aufgabenblatt](aufgabenblatt-ardor-xi.md)).
 - **Mit Moderation (F3–F5):** Ich habe beobachtet und O/H/A/N notiert. Zeiten und Zitate habe ich nicht notiert. Die

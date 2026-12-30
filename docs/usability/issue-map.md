@@ -43,14 +43,14 @@ Schweregrade von Runde 1, Runde 2 und Folgetest sind bestätigt, die Werte zu N-
 
 ### Hohe Priorität
 
-| Issue | Was ist passiert?                                  | Handlungsempfehlung         | Stand                                                             | Mit Menschen nachgeprüft?                                                                                                                          |
-| ----- | -------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1-1  | Trainer-Bereich nur mit Hilfe gefunden             | Einstieg sichtbar machen    | umgesetzt ([4.1.4](../../README.md#414-korrekturen-nach-runde-1)) | ja, T1 tippte zuerst auf den neuen Link (n = 1)                                                                                                    |
-| R2-2  | Bestätigung unter der Liste nicht gesehen          | Meldung oben anzeigen       | umgesetzt (4.1.23)                                                | nein                                                                                                                                               |
-| R2-5  | Ersetzte Einheit zeigt weiter die alte Übung       | echte Aktivität als Titel   | umgesetzt (4.1.23)                                                | nein                                                                                                                                               |
-| R2-7  | Einrichten bei bestehendem Profil nicht auffindbar | fester Platz im Profil      | umgesetzt, «Trainingsprofil bearbeiten» im Reiter Profil          | nein                                                                                                                                               |
-| R2-9  | Trainer-Kopf nennt den falschen Spieler            | neutralen Untertitel zeigen | umgesetzt                                                         | nein                                                                                                                                               |
-| R2-12 | Eintrag für ein Turnier nicht gefunden             | sichtbarer Knopf            | umgesetzt (4.1.13, 4.1.23)                                        | Folgetest: 3 von 3 gelöst, eine Person mit Hinweis. In Paket 29 ist der Knopf wieder schwächer, das prüft der [Abschlusstest](abschlusstest-30.md) |
+| Issue | Was ist passiert?                                  | Handlungsempfehlung         | Stand                                                             | Mit Menschen nachgeprüft?                                                                                                                            |
+| ----- | -------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1-1  | Trainer-Bereich nur mit Hilfe gefunden             | Einstieg sichtbar machen    | umgesetzt ([4.1.4](../../README.md#414-korrekturen-nach-runde-1)) | ja, T1 tippte zuerst auf den neuen Link (n = 1)                                                                                                      |
+| R2-2  | Bestätigung unter der Liste nicht gesehen          | Meldung oben anzeigen       | umgesetzt (4.1.23)                                                | nein                                                                                                                                                 |
+| R2-5  | Ersetzte Einheit zeigt weiter die alte Übung       | echte Aktivität als Titel   | umgesetzt (4.1.23)                                                | nein                                                                                                                                                 |
+| R2-7  | Einrichten bei bestehendem Profil nicht auffindbar | fester Platz im Profil      | umgesetzt, «Trainingsprofil bearbeiten» im Reiter Profil          | nein                                                                                                                                                 |
+| R2-9  | Trainer-Kopf nennt den falschen Spieler            | neutralen Untertitel zeigen | umgesetzt                                                         | nein                                                                                                                                                 |
+| R2-12 | Eintrag für ein Turnier nicht gefunden             | sichtbarer Knopf            | umgesetzt (4.1.13, 4.1.23)                                        | Folgetest: 3 von 3 gelöst, eine Person mit Hinweis. In Paket 29 ist der Knopf wieder schwächer, das prüft C4 im [Abschlusstest](abschlusstest-30.md) |
 
 ### Tiefe Priorität
 
@@ -80,7 +80,8 @@ R2-11 (Auslassen ohne Grund ist gewollt) · F-B4 (Benachrichtigungen, im Ausblic
 
 Die Übung fragt, ob das Konzept grundsätzlich angepasst werden muss. Aus den Befunden:
 
-- **Der Kern trägt.** Erledigen, korrigieren und auslassen lösten in allen beobachteten Tests alle Personen, teils mit Hinweis.
+- **Der Kern trägt.** Erledigen und auslassen lösten P1, P2 und T1, teils mit Hinweis. Korrigieren lösten auch die drei beobachteten Personen des Folgetests. **Grenze:** Erledigen und Auslassen hat noch niemand
+  aus der 2. Mannschaft unter Beobachtung gemacht. Das holen C2 und C3 im [Abschlusstest](abschlusstest-30.md) nach.
 - **Die Orientierung war das wiederkehrende Problem.** Einstieg, Trainer-Bereich und die Zuordnung der Funktionen tauchen in jeder Runde auf (R1-1, R1-2, R2-7, F-B1, N-B5). Darum wurde
   die Oberfläche in Paket 28 und 29 vereinfacht und nicht weiter ausgebaut.
 - **Offen bleibt**, ob diese Vereinfachung hilft. Das kann nur der [Abschlusstest](abschlusstest-30.md) zeigen. Alle wichtigen Ketten auf einen Blick: [Befundketten](befundketten.md).

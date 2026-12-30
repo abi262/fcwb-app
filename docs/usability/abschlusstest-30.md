@@ -7,17 +7,17 @@
 
 ## Was der Test klären soll
 
-| Frage                                                                                | Herkunft                            | Aufgabe        |
-| ------------------------------------------------------------------------------------ | ----------------------------------- | -------------- |
-| Sind Zweck und erster Schritt ohne Erklärung klar?                                   | F-B1, N-B5, Pakete 28 und 29        | C1             |
-| Führt die Hauptaktion bis zum Abschluss?                                             | Paket 29                            | C2             |
-| Wird der schwächere Knopf für eine andere Aktivität noch gefunden?                   | R2-12, bewusstes Risiko in Paket 29 | C3             |
-| Kann man die beiden Fussball-Auswahlen unterscheiden?                                | R2-3, Paket 30                      | C3             |
-| Ist klar, was zur nächsten Belohnung fehlt?                                          | F-B2, Paket 29                      | C4             |
-| Versteht man, was andere von einem sehen?                                            | N-B1, N-B4, Paket 28                | C5             |
-| Bemerkt man, dass das Trainingsprofil gespeichert ist?                               | R2-6, Paket 30                      | C6             |
-| Versteht man die Zeile «Nachholen»?                                                  | R2-10, Paket 30                     | Zusatzfrage CZ |
-| Findet ein Trainer allein heraus, was zu tun ist, und kann er planen und aufstellen? | B1 fehlte im Nachtest, Paket 29     | D1 bis D4      |
+| Frage                                                                                | Herkunft                                    | Aufgabe        |
+| ------------------------------------------------------------------------------------ | ------------------------------------------- | -------------- |
+| Sind Zweck und erster Schritt ohne Erklärung klar?                                   | F-B1, N-B5, Pakete 28 und 29                | C1             |
+| Führt die Hauptaktion bis zum Abschluss?                                             | Paket 29                                    | C2             |
+| Wird der schwächere Knopf für eine andere Aktivität noch gefunden?                   | R2-12, bewusstes Risiko in Paket 29         | C4             |
+| Kann man die beiden Fussball-Auswahlen unterscheiden?                                | R2-3, Paket 30                              | C4             |
+| Kann man eine Einheit auslassen und das wieder rückgängig machen?                    | Workflow B, seit Runde 2 nicht mehr geprüft | C3             |
+| Versteht man, was andere von einem sehen?                                            | N-B1, N-B4, Paket 28                        | C5             |
+| Bemerkt man, dass das Trainingsprofil gespeichert ist?                               | R2-6, Paket 30                              | C6             |
+| Versteht man die Zeile «Nachholen»?                                                  | R2-10, Paket 30                             | Zusatzfrage CZ |
+| Findet ein Trainer allein heraus, was zu tun ist, und kann er planen und aufstellen? | B1 fehlte im Nachtest, Paket 29             | D1 bis D4      |
 
 ## Wer
 
@@ -44,17 +44,22 @@
 
 ## Aufgaben für Spieler (vorlesen, nichts erklären)
 
-| Nr.    | Aufgabe                                                                                                                                                                                                                | Gelöst, wenn (nicht vorlesen)                                                                                                                                                           |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **C1** | «Ein Mitspieler schickt dir diese Seite. Schau sie kurz an, ohne etwas anzutippen. Wozu ist sie da, und was würdest du zuerst tun?»                                                                                    | nennt selbst Training oder Vorbereitung **und** einen der beiden Knöpfe                                                                                                                 |
-| **CZ** | _Nur Donnerstag oder Freitag, direkt nach dem Öffnen des Beispielprofils:_ «Lies mir vor, was hier zuoberst steht. Was heisst das für dich?»                                                                           | sagt, dass eine Einheit von einem früheren Tag noch offen ist                                                                                                                           |
-| **C2** | «Du hast jetzt etwas Zeit und möchtest dich fit halten. Finde heraus, was für dich vorgesehen ist, mach es in Gedanken und halte fest, dass du fertig bist.»                                                           | die Einheit ist als erledigt gespeichert, egal auf welchem Weg                                                                                                                          |
-| **C3** | «Die nächste Einheit hast du nicht gemacht. Stattdessen hast du mit Arbeitskollegen in der Halle mehrere kurze Spiele gegen andere Gruppen gespielt, zusammen 40 Minuten. Dein Trainer soll das sehen. Halte es fest.» | eine andere Aktivität mit 40 Minuten ist statt einer Einheit gespeichert. «Fussball / Match» und «Privates Turnier» gelten beide. **Notieren, was gewählt wurde und ob gezögert wurde** |
-| **C4** | «Deine Figur soll bald neu eingekleidet werden. Finde heraus, was dir dafür noch fehlt.»                                                                                                                               | nennt die fehlenden Saisonpunkte                                                                                                                                                        |
-| **C5** | «Du fragst dich, was die anderen im Team diese Woche von dir sehen. Finde es heraus.»                                                                                                                                  | erkennt, dass man in der Rangliste nicht mitmacht und dort nicht erscheint                                                                                                              |
-| **C6** | «Ab jetzt kannst du nur noch zu Hause trainieren. Sorge dafür, dass die App das weiss.» Danach: «Woran merkst du, ob es geklappt hat?»                                                                                 | der Ort ist geändert und gespeichert, **und** die Person nennt die Bestätigung. Nur geändert: teilweise                                                                                 |
+| Nr.    | Aufgabe                                                                                                                                                                                                                    | Gelöst, wenn (nicht vorlesen)                                                                                                                                                           |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **C1** | «Ein Mitspieler schickt dir diese Seite. Schau sie kurz an, ohne etwas anzutippen. Wozu ist sie da, und was würdest du zuerst tun?»                                                                                        | nennt selbst Training oder Vorbereitung **und** «Meine Reise starten» oder «App direkt ausprobieren». «Trainer-Bereich» gilt nicht                                                      |
+| **CZ** | _Nur Donnerstag oder Freitag, direkt nach dem Öffnen des Beispielprofils:_ «Lies mir vor, was hier zuoberst steht. Was heisst das für dich?»                                                                               | sagt, dass eine Einheit von einem früheren Tag noch offen ist                                                                                                                           |
+| **C2** | «Du hast jetzt etwas Zeit und möchtest dich fit halten. Finde heraus, was für dich vorgesehen ist, mach es in Gedanken und halte fest, dass du fertig bist.»                                                               | die Einheit ist als erledigt gespeichert, egal auf welchem Weg                                                                                                                          |
+| **C3** | «Du merkst: Für die nächste Einheit hast du diese Woche keine Zeit. Was machst du?» Danach: «Jetzt hast du doch Zeit gefunden. Bring das wieder in Ordnung.»                                                               | die Einheit wurde ausgelassen **und** ist danach wieder offen. Nur eines von beiden: teilweise                                                                                          |
+| **C4** | «Diese Einheit hast du dann doch nicht gemacht. Stattdessen hast du mit Arbeitskollegen in der Halle mehrere kurze Spiele gegen andere Gruppen gespielt, zusammen 40 Minuten. Dein Trainer soll das sehen. Halte es fest.» | eine andere Aktivität mit 40 Minuten ist statt einer Einheit gespeichert. «Fussball / Match» und «Privates Turnier» gelten beide. **Notieren, was gewählt wurde und ob gezögert wurde** |
+| **C5** | «Du fragst dich, was die anderen im Team diese Woche von dir sehen. Finde es heraus.»                                                                                                                                      | erkennt, dass man in der Rangliste nicht mitmacht und dort nicht erscheint                                                                                                              |
+| **C6** | «Ab jetzt kannst du nur noch zu Hause trainieren. Sorge dafür, dass die App das weiss.» Danach: «Woran merkst du, ob es geklappt hat?»                                                                                     | der Ort ist geändert und gespeichert, **und** die Person nennt die Bestätigung. Nur geändert: teilweise                                                                                 |
 
-Vor C2 öffne ich selbst «App direkt ausprobieren» → «Flügel mit laufender Woche» und gebe das Handy zurück.
+Vor C2 öffne ich selbst «App direkt ausprobieren» → «Flügel mit laufender Woche» und gebe das Handy zurück. Die Reihenfolge C2, C3, C4 ist nötig, weil die Demo nur zwei offene Einheiten hat
+(automatisch durchgespielt am 30.12.2026). Hat jemand die Einheit nach C3 nicht wieder geöffnet, öffne ich sie selbst.
+
+**Aufgabenblatt:** Die Testperson erhält ein eigenes Blatt mit den Aufgaben, ohne Lösungen. Das Protokoll zeige ich nie. Der zweite Teil von C3 und C6 sowie CZ steht nicht darauf, ich lese ihn vor.
+
+**Wird die Zeit knapp** (nach 12 Minuten noch nicht bei C5), lasse ich weg: zuerst C5, dann C6. C1 bis C4 bleiben. Weggelassene Aufgaben zählen als N.
 
 ## Aufgaben für Trainer
 
@@ -81,6 +86,7 @@ _C und D setzen die Buchstaben A und B aus dem Nachtest fort._
 | 2     | Bereich nennen, zum Beispiel «Schau auf der Seite Heute»     | H         |
 | 3     | Lösung zeigen, damit es weitergehen kann                     | A         |
 
+- **Zögern (nur C4):** mehr als fünf Sekunden zwischen den beiden Fussball-Auswahlen, ein Wechsel der Auswahl oder eine Nachfrage dazu.
 - **Abbruch** nach drei Minuten oder auf Wunsch der Person.
 - **Fehler zählen:** **U** Umweg (falsche Seite, kehrt selbst zurück) · **F** falsche Eingabe oder falsches Ergebnis, das die Person bemerkt · **X** falsches Ergebnis, das sie **nicht** bemerkt.
 
@@ -111,23 +117,26 @@ Festgelegt am 30.12.2026. Von mir bestätigt am: 🔲 _[Datum vor dem ersten Tes
 
 | Ergebnis                                                                     | Folge                                                                 |
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| C3: mindestens zwei Spieler brauchen Hilfe oder lösen es nicht               | beide Knöpfe auf «Heute» werden wieder gleich stark                   |
-| C3: mindestens zwei Spieler zögern bei der Auswahl oder verstehen sie falsch | R2-3 gilt als nicht gelöst, beide Auswahlen werden zusammengelegt     |
+| C4: mindestens zwei Spieler brauchen Hilfe oder lösen es nicht               | beide Knöpfe auf «Heute» werden wieder gleich stark                   |
+| C4: mindestens zwei Spieler zögern bei der Auswahl oder verstehen sie falsch | R2-3 gilt als nicht gelöst, beide Auswahlen werden zusammengelegt     |
 | C6: jemand bemerkt die Bestätigung nicht                                     | R2-6 gilt als teilweise gelöst und bleibt als Grenze dokumentiert     |
 | Andere Aufgabe: mindestens zwei Personen brauchen Hilfe                      | nur Text oder Platz dieser Stelle verbessern, keine neue Funktion     |
 | Ein Fehler **X** (falsch gespeichert und nicht bemerkt)                      | wird unabhängig von der Anzahl als Befund mit hoher Priorität geprüft |
+
+**Testen nur zwei Spieler,** genügt für eine Folge eine Person, die eine Aufgabe nicht löst (T oder A), oder zwei mit Hinweis. Das Ergebnis heisst dann «Hinweis», nicht «Beleg».
 
 Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhindern. Alles andere kommt als Grenze ins README.
 
 ## Vergleich mit früheren Tests
 
-| Thema                                   | Vergleichbar?                                                                                                                                 |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| D2, D3, D4 mit dem Nachtest (B2 bis B4) | Ja, gleicher Wortlaut. Im Nachtest fehlen aber Zeiten und Hinweise, darum nur «gelöst» vergleichen. Ist es dieselbe Person, Lerneffekt nennen |
-| C1 mit A1 im Nachtest                   | Nur inhaltlich. Andere Startseite und andere Frage                                                                                            |
-| C3 mit S8 (Runde 2) und K2 (Folgetest)  | Nur ob der Eintrag gefunden wird. Andere Aufgabe, andere Personen, andere Version                                                             |
-| C2, C4, C5, C6                          | Nein, neu formuliert                                                                                                                          |
-| SUS                                     | Einzelwerte neben die früheren stellen, nicht zusammenrechnen, keine Verbesserung behaupten                                                   |
+| Thema                                                 | Vergleichbar?                                                                                                                                 |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| D2, D3, D4 mit dem Nachtest (B2 bis B4)               | Ja, gleicher Wortlaut. Im Nachtest fehlen aber Zeiten und Hinweise, darum nur «gelöst» vergleichen. Ist es dieselbe Person, Lerneffekt nennen |
+| C1 mit A1 im Nachtest                                 | Nur inhaltlich. Andere Startseite und andere Frage                                                                                            |
+| C4 mit S8 (Runde 2), K2 (Folgetest) und A3 (Nachtest) | Nur ob der Eintrag gefunden wird. Andere Aufgabe, andere Version                                                                              |
+| C3 mit S4 und S3 (Runde 1 und 2)                      | Nur «gelöst». Anderer Wortlaut, andere Personen                                                                                               |
+| C2, C5, C6                                            | Nein, neu formuliert                                                                                                                          |
+| SUS                                                   | Einzelwerte neben die früheren stellen, nicht zusammenrechnen, keine Verbesserung behaupten                                                   |
 
 ## Auswertung (leer bis zum Test)
 
@@ -156,7 +165,7 @@ Rohdaten in die [CSV-Vorlage](rohdaten/abschlusstest-30-vorlage.csv) eintragen u
 ## Checkliste
 
 - [ ] Auswertungsregeln bestätigen, Datum eintragen
-- [ ] Vorschau selbst einmal durchspielen, Commit notieren
+- [ ] Vorschau selbst einmal durchspielen und dabei die Zeit stoppen, Commit notieren. Über 15 Minuten: 20 Minuten ankündigen
 - [ ] Drucken: einmal Moderation, pro Person ein Blattsatz. Stoppuhr auf einem zweiten Gerät
 - [ ] Nach jeder Person: Protokoll sofort fertig ausfüllen, privates Fenster schliessen
 - [ ] Unterschriebene Blätter privat aufbewahren, nie ins Repository
