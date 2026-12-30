@@ -822,13 +822,15 @@ Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designents
 Ein Spieler (Z1, kannte die App nicht) und ein Trainer (TR-Z1, telefonisch) haben Paket 30 auf der Vorschau #59 benutzt, beide auf dem iPhone. **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Die Testbögen dienten als Leitfaden und wurden nicht ausgefüllt. **Alle Angaben sind nachträglich zusammengefasste Ergebnisse des Testleiters.** Alles Weitere:
 [Ergebnisse](usability/abschlusstest-30.md#ergebnisse) · [Angaben als CSV](usability/rohdaten/abschlusstest-30-antworten.csv).
 
-| Angabe             | Ergebnis                                                 | Einschränkung                                                 |
-| ------------------ | -------------------------------------------------------- | ------------------------------------------------------------- |
-| Aufgaben           | beide: alle gestellten Aufgaben ohne Hilfe abgeschlossen | Gesamtangabe pro Person, einzelne Aufgaben nicht dokumentiert |
-| Dauer der Aufgaben | je ungefähr 10 Minuten                                   | geschätzt, keine Einzelzeiten                                 |
-| Eindruck           | Z1: übersichtlich, verständlich. TR-Z1: sehr positiv     | Einzelfälle, sinngemäss                                       |
-| Befund             | Z-B1: Bedeutung des Haupttyps zuerst nicht ganz klar     | geringfügig, selbst gelöst                                    |
-| Wunsch             | Z-W1: Übungsvideos für unerfahrene Trainer               | zukünftige Erweiterung                                        |
-| SUS                | keiner                                                   | nicht erhoben, darum nichts berechnet oder geschätzt          |
+| Angabe             | Ergebnis                                                                                                      | Einschränkung                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Aufgaben TR-Z1     | D1 bis D4 ohne Hilfe                                                                                          | aus der Erinnerung des Testleiters                                                     |
+| Aufgaben Z1        | C2 und C3 selbstständig, C4 und C6 ausgeführt, C5 erst mit Erklärung verstanden, C1 nur teilweise überliefert | [offene Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben), keine Erfolgsquote |
+| Dauer der Aufgaben | je ungefähr 10 Minuten                                                                                        | geschätzt, keine Einzelzeiten                                                          |
+| Eindruck           | Z1: übersichtlich, verständlich. TR-Z1: sehr positiv                                                          | Einzelfälle, sinngemäss                                                                |
+| Befund             | Z-B1: Bedeutung des Haupttyps zuerst nicht ganz klar                                                          | geringfügig, selbst gelöst                                                             |
+| Befund             | Z-B2: Was andere in der Rangliste sehen, erst mit Erklärung verstanden                                        | offen, Schwere noch nicht vergeben                                                     |
+| Wunsch             | Z-W1: Übungsvideos für unerfahrene Trainer                                                                    | zukünftige Erweiterung                                                                 |
+| SUS                | keiner                                                                                                        | nicht erhoben, darum nichts berechnet oder geschätzt                                   |
 
-**Erkenntnis:** Die Orientierung war in früheren Runden das wiederkehrende Problem. Bei Z1 trat es nicht auf. Das passt zur Vereinfachung aus Paket 28 und 29, beweist sie aber nicht ([Grenzen](usability/abschlusstest-30.md#grenzen)).
+**Erkenntnis:** Die Orientierung war in früheren Runden das wiederkehrende Problem. Z1 fand den Aufbau übersichtlich, unklar blieben ein Begriff und die Sichtbarkeit in der Rangliste. Das passt zur Vereinfachung aus Paket 28 und 29, beweist sie aber nicht ([Grenzen](usability/abschlusstest-30.md#grenzen)).

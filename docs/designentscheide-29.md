@@ -14,13 +14,13 @@ bleiben · dezente Bewegung, die sich ausschalten lässt.
 
 **So ist zu unterscheiden:**
 
-| Ebene                           | Stand                                                                                                                                                                                   |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Beobachtet bei echten Personen  | Runde 1, Runde 2, Folgetest und [Nachtest](usability/nachtest.md#ergebnisse-29122026), alle mit **früheren** Fassungen                                                                  |
-| KI-gestützte Prüfung            | [Browserprüfung vom 28.12.2026](usability/ki-browserpruefung-preview59.md), kein Nutzertest                                                                                             |
-| Persönlicher Entscheid          | diese Seite                                                                                                                                                                             |
-| Umgesetzt und technisch geprüft | [Prüfbericht 29](testbericht-ardor-xi-29.md)                                                                                                                                            |
-| **Offen**                       | Zwei Personen haben die Fassung im [Abschlusstest](usability/abschlusstest-30.md#ergebnisse) benutzt, ohne Hilfe. Z1 nennt sie übersichtlich. Einzelfälle, die Wirkung ist nicht belegt |
+| Ebene                           | Stand                                                                                                                                                                                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Beobachtet bei echten Personen  | Runde 1, Runde 2, Folgetest und [Nachtest](usability/nachtest.md#ergebnisse-29122026), alle mit **früheren** Fassungen                                                                                                                          |
+| KI-gestützte Prüfung            | [Browserprüfung vom 28.12.2026](usability/ki-browserpruefung-preview59.md), kein Nutzertest                                                                                                                                                     |
+| Persönlicher Entscheid          | diese Seite                                                                                                                                                                                                                                     |
+| Umgesetzt und technisch geprüft | [Prüfbericht 29](testbericht-ardor-xi-29.md)                                                                                                                                                                                                    |
+| **Offen**                       | Zwei Personen haben die Fassung im [Abschlusstest](usability/abschlusstest-30.md#ergebnisse) benutzt. Z1 nennt sie übersichtlich, brauchte bei der Sichtbarkeit in der Rangliste aber eine Erklärung. Einzelfälle, die Wirkung ist nicht belegt |
 
 ## Verbesserungen im Einzelnen
 
@@ -48,7 +48,7 @@ bleiben · dezente Bewegung, die sich ausschalten lässt.
 | **Gestaltungsentscheidung**    | [PL] «Training starten» ist die Hauptaktion über die ganze Breite, «Andere Aktivität erfassen» steht direkt darunter. Der Tipp des Trainers steht in der Karte, «Warum diese Einheit?» öffnet sich auf Wunsch. **Bewusste Abweichung von Paket 28**, siehe [unten](#bewusste-abweichungen-und-risiken) |
 | **Umsetzung im Code**          | [`NaechsteAufgabe.svelte`](../src/lib/components/NaechsteAufgabe.svelte), [`Spielerkarte.svelte`](../src/lib/components/Spielerkarte.svelte)                                                                                                                                                           |
 | **Technische Nachprüfung**     | Beide Knöpfe sind in acht Bildschirmgrössen beim ersten Blick frei, auch mit breiter Schrift ([`startansicht.spec.js`](../tests/e2e/startansicht.spec.js))                                                                                                                                             |
-| **Verbleibende Einschränkung** | Ob «Andere Aktivität erfassen» weiterhin gefunden wird, ist nicht einzeln belegt: Z1 brauchte im [Abschlusstest](usability/abschlusstest-30.md#ergebnisse) laut Gesamtangabe keine Hilfe, C4 ist nicht dokumentiert                                                                                    |
+| **Verbleibende Einschränkung** | Ob «Andere Aktivität erfassen» weiterhin gefunden wird, ist nicht einzeln belegt: Z1 trug im [Abschlusstest](usability/abschlusstest-30.md#ergebnisse) eine andere Aktivität ein (C4), ob er zögerte, ist nicht festgehalten                                                                           |
 
 ![Heute: vorher zwei gleich starke Knöpfe, nachher «Training starten» als Hauptaktion und «Andere Aktivität erfassen» darunter](screenshots/ardor-xi-29/02-heute.webp)
 
@@ -218,7 +218,7 @@ bleiben · dezente Bewegung, die sich ausschalten lässt.
 
 1. **Eine Hauptaktion statt zwei gleicher Knöpfe.** T2 und E1 fanden den Eintrag für eine andere Aktivität früher nicht. Darum blieben die Knöpfe in Paket 28
    gleich stark. Ich habe mich jetzt trotzdem für eine klare Hauptaktion entschieden. Der zweite Knopf bleibt gleich breit, ohne Scrollen sichtbar und direkt
-   darunter. **Risiko:** Er könnte wieder übersehen werden. Aufgabe C4 im Abschlusstest sollte genau das prüfen. Ihr Ergebnis ist nicht einzeln dokumentiert.
+   darunter. **Risiko:** Er könnte wieder übersehen werden. Aufgabe C4 im Abschlusstest sollte genau das prüfen. Z1 trug die Aktivität ein, ob er dabei zögerte, ist nicht festgehalten.
 2. **Wappen in der App.** Der Präsident des FCWB hat die Nutzung auch für die öffentliche App erlaubt (meine Angabe, 29.12.2026). Es ist kein Vektorbild, die Datei ist auf 204 × 238 px
    verkleinert. Gegner haben ein neutrales Symbol.
 3. **Mannschaftsbild.** Es ist aus sieben vorhandenen, freigegebenen Figuren zusammengesetzt ([Skript](../scripts/ardor29-bilder.mjs)). Es wurde kein neues Bild erzeugt.

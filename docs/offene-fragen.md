@@ -377,5 +377,5 @@ entschieden.
 84. **Fehlende Angaben zum Nachtest.** _Geklärt am 29.12.2026 (ich): TR-N1 ist B3, alle vier sind mit der anonymen Verwendung einverstanden. Offen bleibt nur die getestete Version._
     - Kontext: Einverständnis des Trainers, getestete Version (vermutlich `2a0eea1`) und ob TR-N1 derselbe Trainer ist wie B3 aus Übung 9.
     - Vorschlag: alle drei kurz bestätigen. Stimmt der Trainer nicht zu, werden seine Aussagen entfernt.
-85. **Fehlende Angaben zum Abschlusstest.** _Geklärt am 30.12.2026 (ich): Testtag 30.12.2026, beide einverstanden, alle gestellten Aufgaben ohne Hilfe, mündlich durchgeführt._
-    - Nicht erhoben oder nicht dokumentiert sind Einzelergebnisse, Zeiten und SUS ([Liste](usability/abschlusstest-30.md#was-nicht-erhoben-wurde)). Sie bleiben eine Grenze.
+85. **Fehlende Angaben zum Abschlusstest.** _Geklärt am 30.12.2026 (ich): Testtag 30.12.2026, beide einverstanden, mündlich durchgeführt. Berichtigt am 30.12.2026: Der Trainer brauchte keine Hilfe, Z1 bei der Sichtbarkeit (C5) eine Erklärung._
+    - Nicht erhoben oder nicht dokumentiert sind Zeiten, SUS und einzelne Teilergebnisse ([Liste](usability/abschlusstest-30.md#was-nicht-erhoben-wurde)). Sie bleiben eine Grenze.

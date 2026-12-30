@@ -29,8 +29,8 @@ Zusammenstellung durch Claude Code, die Mockup-Bilder sind unverändert, nur am 
 **Gleich geblieben sind die Regeln:** Nur eine ausdrückliche Aktion ändert den Status. «Ausgelassen» bleibt neutral. Der Status steht immer mit Text
 und Farbe. Jede Aktion lässt sich sofort und später korrigieren.
 
-**Grenze:** Das neue Design hat noch niemand ausser mir geprüft. Ob die ganze Woche unter der ersten Karte noch gefunden wird, soll der
-[Nachtest](usability/nachtest.md) zeigen.
+**Grenze:** Die rechte Spalte zeigt den Stand vom 27.12.2026. Danach haben der [Nachtest](usability/nachtest.md#ergebnisse-29122026) und der [Abschlusstest](usability/abschlusstest-30.md#ergebnisse) die App mit
+Menschen geprüft, und Paket 28 bis 30 haben sie vereinfacht ([aktuelle Bilder](../README.md#341-entwurf-design)). Ob die ganze Woche unter der ersten Karte gefunden wird, wurde nicht eigens geprüft.
 
 ## 3. Weitere Vorher-Nachher-Vergleiche
 

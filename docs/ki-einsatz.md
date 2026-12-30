@@ -951,6 +951,16 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Nicht getan:** keine Codeänderung, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
 - **Was ich selbst geprüft habe:** 🔲 _[Änderungen lesen]_
 
+## Paket 31C: Schlussprüfung (30.12.2026, lokal)
+
+- **[PL] Auftrag:** Projekt nochmals streng gegen das Raster prüfen, freigegebene lokale Verbesserungen umsetzen. Keine neuen Funktionen, kein Push.
+- **[PL] Eigene Angaben:** Zum Abschlusstest habe ich je Aufgabe nachgetragen, was ich erinnere. Dabei zeigte sich, dass Z1 bei C5 eine Erklärung brauchte. Die Angaben hat ChatGPT/Codex mit mir gesammelt.
+- **[KI] Claude Code mit Claude Opus 5.6:** Aussagen zum Abschlusstest in README, Auswertung, Rohdaten, Issue Map und Befundketten berichtigt, die [Tabelle der fünf Entscheide](../README.md#von-der-information-zum-entscheid) aus vorhandenen Belegen zusammengestellt, die Abgrenzung in 4.2
+  mit den Vorlesungsunterlagen verglichen, Links und Vorlage geprüft.
+- **Fehler der KI:** «Alle Aufgaben ohne Hilfe» stand an vielen Stellen, obwohl nur eine Gesamtangabe vorlag. Und 4.2 stellte Methoden als zusätzlich dar, ohne zu sagen, dass die Vorlesung sie erwähnt. Beides ist berichtigt.
+- **Nicht getan:** keine Codeänderung, kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
+- **Was ich selbst geprüft habe:** 🔲 _[Tabelle der fünf Entscheide und Angaben zum Abschlusstest gegenlesen]_
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.

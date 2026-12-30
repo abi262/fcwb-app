@@ -149,21 +149,25 @@ Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhinder
 
 ## Ergebnisse
 
+> **Berichtigt am 30.12.2026.** Die erste Fassung dieser Seite sagte: «Laut Testleiter haben beide alle gestellten Aufgaben selbstständig und ohne Hilfe abgeschlossen.» Bei genauerem Nachfragen erinnerte ich mich, dass Z1 bei der Sichtbarkeit (C5) eine Erklärung
+> brauchte. Die pauschale Aussage gilt darum für Z1 nicht. Unten steht je Aufgabe, was ich erinnere und was offen bleibt. Es ist ein Gedächtnisprotokoll, keine Mitschrift.
+
 **Art der Evaluation:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung, durchgeführt am **30.12.2026** mit einem Spieler und einem Trainer. Beide benutzten Paket 30 auf dem eigenen iPhone über die Vorschau #59.
 
 > **Herkunft der Angaben:** nachträglich zusammengefasste Ergebnisse des Testleiters (ich, 30.12.2026). Ich bin auch der Entwickler der App. Die Testbögen dienten als Leitfaden, ich ging die Aufgaben mündlich durch. Aus Zeitgründen
 > wurden auch die Antworten nur mündlich besprochen. **Ausgefüllte Testbögen, ein Einzelprotokoll und Aufnahmen gibt es nicht.** Die Ergebnisse lassen sich darum nicht unabhängig nachprüfen.
 
-| Angabe                    | Z1 (Spieler)                                                                                              | TR-Z1 (Trainer)                                                           |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Person                    | Spieler                                                                                                   | Trainer                                                                   |
-| Kannte die App            | nein, noch nie gesehen                                                                                    | nicht dokumentiert. Eine frühere Teilnahme ist nicht gesichert zugeordnet |
-| Einverständnis            | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                                                         | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                         |
-| Ablauf                    | mündlich anhand des Testbogens                                                                            | mündlich anhand des Testbogens, **telefonisch**                           |
-| Dauer der Aufgaben        | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                                                | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                |
-| Eindruck (sinngemäss)     | übersichtlich, verständlich und gelungen. Würde die App selbst nutzen                                     | sehr positiv, auch zum Funktionsumfang                                    |
-| Unsicherheit oder Problem | Bedeutung des Haupttyps zuerst nicht ganz klar, nach dem Lesen der Erklärung in der App selbst verstanden | keine kritischen Probleme gemeldet                                        |
-| Wunsch                    | keiner gemeldet                                                                                           | Übungsvideos, vor allem als Hilfe für unerfahrene Trainer                 |
+| Angabe                    | Z1 (Spieler)                                                                                                                                                              | TR-Z1 (Trainer)                                                                                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Person                    | Spieler                                                                                                                                                                   | Trainer                                                                                                                                                                                                              |
+| Kannte die App            | nein, noch nie gesehen                                                                                                                                                    | nicht dokumentiert. Eine frühere Teilnahme ist nicht gesichert zugeordnet                                                                                                                                            |
+| Einverständnis            | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                                                                                                                         | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                                                                                                                                                                    |
+| Ablauf                    | mündlich anhand des Testbogens                                                                                                                                            | mündlich anhand des Testbogens, **telefonisch**                                                                                                                                                                      |
+| Dauer der Aufgaben        | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                                                                                                                | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                                                                                                                                                           |
+| Eindruck (sinngemäss)     | übersichtlich, verständlich und gelungen. Ihm gefielen der Anime-Stil und der Blick auf die nächsten Spiele. Würde die App regelmässig nutzen                             | sehr positiv, auch zum Funktionsumfang. Übersicht verständlich. Zieht die App persönlich SpielerPlus vor, kein systematischer Vergleich. Kann sich den Einsatz in einer weiteren Mannschaft vorstellen, keine Zusage |
+| Unsicherheit oder Problem | Bedeutung des Haupttyps zuerst nicht ganz klar, nach dem Lesen der Erklärung in der App selbst verstanden. Was andere von ihm sehen, verstand er erst mit einer Erklärung | keine kritischen Probleme gemeldet                                                                                                                                                                                   |
+| Beispiel aus dem Alltag   | Im Team gebe es verschiedene Vorstellungen, wie gepresst wird. Ob die App solche Absprachen verbessert, ist nicht getestet                                                | –                                                                                                                                                                                                                    |
+| Wunsch                    | keiner gemeldet                                                                                                                                                           | Übungsvideos, vor allem als Hilfe für unerfahrene Trainer                                                                                                                                                            |
 
 Die weiterführende Vision für die App habe ich beiden erst **nach** den Aufgaben erklärt. Die Aufgaben hat sie darum nicht beeinflusst. Ob Eindrücke und Wünsche vorher oder nachher geäussert wurden, ist nicht festgehalten.
 
@@ -171,19 +175,33 @@ _In meiner Meldung hiessen die Personen A1 und A2. Hier gelten die Codes aus dem
 
 ### Aufgaben
 
-**Laut Testleiter haben beide alle gestellten Aufgaben selbstständig und ohne Hilfe abgeschlossen.** Grundlage waren die Aufgabenblätter C1 bis C6 (Spieler) und D1 bis D4 (Trainer).
+Was ich als Testleiter erinnere. «Offen» heisst: nicht festgehalten, nicht misslungen.
 
-Das ist je **eine Gesamtangabe pro Person**. Die Ergebnisse der einzelnen Aufgaben sind **nicht dokumentiert**, darum steht hier keine Zahl gelöster Aufgaben. Umwege, Zögern und selbst korrigierte Fehler können vorgekommen sein.
+| Aufgabe                 | Erinnert                                                  | Offen                                                                                               |
+| ----------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **C1** Einstieg         | Z1 erkannte Fussball als Thema und den Anime-Stil         | Trainingszweck und erste Aktion. Das Kriterium ist darum nicht belegt                               |
+| **C2** Training         | Einheit gefunden und als erledigt markiert, selbstständig | –                                                                                                   |
+| **C3** Auslassen        | Einheit ausgelassen und rückgängig gemacht, selbstständig | –                                                                                                   |
+| **C4** Andere Aktivität | 40-minütige Ersatzaktivität eingetragen                   | welche Auswahl, ob gezögert                                                                         |
+| **C5** Sichtbarkeit     | mit einer Erklärung verstanden, was Mitspieler sehen      | Zeitpunkt und Art der Erklärung, und ob er selbst erkannte, dass er in der Rangliste nicht mitmacht |
+| **C6** Trainingsort     | auf Training zu Hause umgestellt                          | ob er die Bestätigung selbst nannte                                                                 |
+| **D1** Übersicht        | TR-Z1 erkannte den nächsten Schritt                       | welchen er nannte                                                                                   |
+| **D2** Planung          | Montag, 15 Minuten Passspiel, Platz eingeplant            | –                                                                                                   |
+| **D3** Änderung         | auf 20 Minuten geändert, danach gelöscht                  | –                                                                                                   |
+| **D4** Aufstellung      | einen Stürmer für das nächste Spiel aufgestellt           | –                                                                                                   |
+
+Der Trainer brauchte laut meiner Erinnerung bei keiner Aufgabe Hilfe. **Eine Erfolgsquote rechne ich nicht aus**, dafür sind zu viele Punkte offen. Umwege, Zögern und selbst korrigierte Fehler können vorgekommen sein.
 Einzelzeiten wurden **nicht gemessen**, SUS-Einzelantworten **nicht erhoben**. Es gibt darum keinen Median und keinen SUS-Wert. Die SUS-Werte früherer Runden bleiben davon getrennt. Alle Angaben: [CSV](rohdaten/abschlusstest-30-antworten.csv).
 
-| Regel von oben                             | Ergebnis                                                                                           |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| C4: Hilfe nötig oder nicht gelöst          | Laut Gesamtangabe nicht der Fall. Keine Folge, der Knopf bleibt, wie er ist                        |
-| C4: gezögert zwischen den Auswahlen (R2-3) | Nicht dokumentiert, auch nicht, was gewählt wurde. R2-3 bleibt unbestätigt                         |
-| C6: Bestätigung bemerkt (R2-6)             | Nicht dokumentiert. R2-6 bleibt unbestätigt                                                        |
-| CZ: Zeile «Nachholen» (R2-10)              | Nur für Donnerstag und Freitag vorgesehen. Der 30.12.2026 war ein Mittwoch, R2-10 bleibt ungeprüft |
-| Fehler **X**                               | Keiner gemeldet, aber nicht einzeln protokolliert                                                  |
-| Sprachregel                                | Ein Spieler und ein Trainer: beide Ergebnisse sind je ein **Einzelfall**                           |
+| Regel von oben                             | Ergebnis                                                                                                                                                                                                                                            |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C4: Hilfe nötig oder nicht gelöst          | Eintrag bestätigt. Ob Hilfe nötig war, ist nicht festgehalten. Keine Folge, der Knopf bleibt, wie er ist                                                                                                                                            |
+| C5: Hilfe nötig (Regel «Andere Aufgabe»)   | Erklärung nötig. Ob das ein Hinweis (H) oder eine gezeigte Lösung (A) war, ist offen. Bei einem Spieler ändert ein Hinweis nichts, eine nicht gelöste Aufgabe führt zu besserem Text oder Platz. Darum als Z-B2 offen, **mein Entscheid steht aus** |
+| C4: gezögert zwischen den Auswahlen (R2-3) | Nicht dokumentiert, auch nicht, was gewählt wurde. R2-3 bleibt unbestätigt                                                                                                                                                                          |
+| C6: Bestätigung bemerkt (R2-6)             | Ort umgestellt, Bestätigung nicht festgehalten. R2-6 bleibt unbestätigt                                                                                                                                                                             |
+| CZ: Zeile «Nachholen» (R2-10)              | Nur für Donnerstag und Freitag vorgesehen. Der 30.12.2026 war ein Mittwoch, R2-10 bleibt ungeprüft                                                                                                                                                  |
+| Fehler **X**                               | Keiner gemeldet, aber nicht einzeln protokolliert                                                                                                                                                                                                   |
+| Sprachregel                                | Ein Spieler und ein Trainer: beide Ergebnisse sind je ein **Einzelfall**                                                                                                                                                                            |
 
 Ein Vergleich einzelner Aufgaben mit dem Nachtest ist ohne Einzelprotokoll nicht möglich.
 
@@ -191,36 +209,37 @@ Ein Vergleich einzelner Aufgaben mit dem Nachtest ist ohne Einzelprotokoll nicht
 
 ### Abweichungen vom Plan
 
-| Geplant                                           | Tatsächlich                            | Folge für die Aussagekraft                                      |
-| ------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------- |
-| Protokoll pro Aufgabe mit Zeit, Hilfe und Fehlern | mündlich, nachträglich zusammengefasst | Erfolg nur als Gesamtangabe pro Person, keine Zeiten und Umwege |
-| SUS allein ausfüllen                              | keine auswertbaren Einzelantworten     | kein Vergleich mit früheren SUS-Werten                          |
-| Trainertest einzeln vor Ort                       | am Telefon                             | Umwege und Zögern sind kaum zu sehen                            |
-| Ziel fünf Personen, Minimum zwei                  | zwei Personen                          | Minimum erreicht, nur Einzelfälle                               |
+| Geplant                                           | Tatsächlich                            | Folge für die Aussagekraft                                         |
+| ------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| Protokoll pro Aufgabe mit Zeit, Hilfe und Fehlern | mündlich, nachträglich zusammengefasst | Angaben je Aufgabe nur aus der Erinnerung, keine Zeiten und Umwege |
+| SUS allein ausfüllen                              | keine auswertbaren Einzelantworten     | kein Vergleich mit früheren SUS-Werten                             |
+| Trainertest einzeln vor Ort                       | am Telefon                             | Umwege und Zögern sind kaum zu sehen                               |
+| Ziel fünf Personen, Minimum zwei                  | zwei Personen                          | Minimum erreicht, nur Einzelfälle                                  |
 
-**Zeitpunkt der Regeln:** Bestätigt habe ich sie am 30.12.2026, im Repository seit 16:53 Uhr. Die Uhrzeit der beiden Tests ist nicht dokumentiert, die Reihenfolge darum nicht belegt. Auf die Schlüsse hat das kaum Einfluss, weil keine Regel eine Änderung ausgelöst hat.
+**Zeitpunkt der Regeln:** Bestätigt habe ich sie am 30.12.2026, im Repository seit 16:53 Uhr. Die Uhrzeit der beiden Tests ist nicht dokumentiert, die Reihenfolge darum nicht belegt. Auf die Schlüsse hat das kaum Einfluss, weil bisher keine Regel eine Änderung ausgelöst hat (C5 ist noch offen).
 
 ### Befunde
 
 | Befund | Wer, Aufgabe                  | Beobachtung                                                                                                          | Schwere                                         | Folge                                                                                                                                                                                                                                                                                                                                   |
 | ------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Z-B1   | Z1, Stelle nicht festgehalten | Die Bedeutung des Haupttyps war zuerst nicht ganz klar. Die vorhandene Erklärung genügte, er verstand sie ohne Hilfe | geringfügig (meine Angabe), keine Zahl vergeben | Die vorhandene Erklärung bleibt für die Abgabe, wie sie ist. In der App heisst der Haupttyp «Spielertyp». Kommt der Befund wieder vor, gehört die Erklärung näher zum Begriff                                                                                                                                                           |
+| Z-B2   | Z1, C5                        | Was andere in der Rangliste von ihm sehen, verstand er erst mit einer Erklärung                                      | noch nicht vergeben                             | Offen. N3 hatte im Nachtest eine ähnliche Frage (N-B4), seither steht der eigene Status über den Plätzen. Vorschlag: zuerst mit einer Person ohne Erklärung nachprüfen, dann über den Text entscheiden                                                                                                                                  |
 | Z-W1   | TR-Z1, Nachbefragung          | Wunsch: Übungsvideos für unerfahrene Trainer. Kein Fehler der Bedienung                                              | keine, Idee                                     | Zukünftige Erweiterung im [Ausblick](../../README.md#7-anhang-optional). Den gleichen Bedarf nannte TR2, der Trainer der 1. Mannschaft. Vorbereitet sind Freigabe und Anzeige ([4.1.7](../../README.md#417-übungsbibliothek-mit-optionalen-videos-vorschau-paket-06)), es gibt aber erst drei Clips, nur lokal, mit offenen Bildrechten |
 
 ### Vergleich: Übersicht und Orientierung
 
 Nur qualitativ. Personen, Aufgaben und Versionen waren verschieden.
 
-| Runde              | Rückmeldung                                                                                                       | Fassung                        |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Runde 1            | P1 «wusste am Anfang nicht, wo was ist» (R1-2) und fand den Trainer-Bereich nur mit Hilfe (R1-1)                  | `usability-v1`                 |
-| Runde 2            | T2: Spielerwahl und Zahl der Übungen teilweise unklar (R2-14)                                                     | `usability-v2.1`               |
-| Folgetest          | F1 wünscht mehr Übersicht über die Funktionen, F5 wusste am Anfang nicht, wo beginnen (F-B1)                      | `c41e89c`                      |
-| Schriftliche Texte | T3 und T7 wünschen klarere Wege, die Übersicht auf «Heute» wurde aber gelobt                                      | nicht vollständig notiert      |
-| Nachtest           | N3 löst alle Aufgaben, will aber wissen, «was für was ist» (N-B5)                                                 | `2a0eea1`, vor Paket 28        |
-| **Abschlusstest**  | Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar war zuerst nur ein einzelner Begriff | `a880f5d`, mit Paket 28 bis 30 |
+| Runde              | Rückmeldung                                                                                                                                        | Fassung                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Runde 1            | P1 «wusste am Anfang nicht, wo was ist» (R1-2) und fand den Trainer-Bereich nur mit Hilfe (R1-1)                                                   | `usability-v1`                 |
+| Runde 2            | T2: Spielerwahl und Zahl der Übungen teilweise unklar (R2-14)                                                                                      | `usability-v2.1`               |
+| Folgetest          | F1 wünscht mehr Übersicht über die Funktionen, F5 wusste am Anfang nicht, wo beginnen (F-B1)                                                       | `c41e89c`                      |
+| Schriftliche Texte | T3 und T7 wünschen klarere Wege, die Übersicht auf «Heute» wurde aber gelobt                                                                       | nicht vollständig notiert      |
+| Nachtest           | N3 löst alle Aufgaben, will aber wissen, «was für was ist» (N-B5)                                                                                  | `2a0eea1`, vor Paket 28        |
+| **Abschlusstest**  | Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar waren ein Begriff (Z-B1) und die Sichtbarkeit in der Rangliste (Z-B2) | `a880f5d`, mit Paket 28 bis 30 |
 
-**Was sich sagen lässt:** Die Unsicherheit betrifft bei Z1 einen Begriff und nicht mehr den Aufbau der App. Das **passt** zum Ziel der Vereinfachung aus Paket 28 und 29. Die Rückmeldung zur Orientierung fällt bei der einzigen neuen
+**Was sich sagen lässt:** Die Unsicherheit betrifft bei Z1 einen Begriff und die Sichtbarkeit in der Rangliste, nicht den Aufbau der App. Das **passt** zum Ziel der Vereinfachung aus Paket 28 und 29. Die Rückmeldung zur Orientierung fällt bei der einzigen neuen
 Person positiv aus.
 
 **Was sich nicht sagen lässt:** dass die Vereinfachung die Ursache ist. Es gab keine Vergleichsgruppe, und keine Person hat beide Fassungen im gleichen Test verglichen. Auch frühere Personen lösten Aufgaben und lobten die Übersicht. Ein
@@ -233,7 +252,7 @@ Der Trainer meldete keine kritischen Probleme. Die beiden Vorbehalte aus dem Nac
 - **Zwei Personen**, je eine pro Rolle. Einzelfälle, keine Aussage über die Mannschaft oder andere Trainer.
 - **Nachträgliche Zusammenfassung:** Es gibt keine schriftlichen Antworten und kein Protokoll. Die Angaben beruhen auf meiner Erinnerung und sind nicht nachprüfbar.
 - **Testleiter und Entwickler sind dieselbe Person.** Das kann die Durchführung, die Antworten und die Zusammenfassung zu positiv färben.
-- **«Alles ohne Hilfe» zeigt keine Unterschiede.** Es sagt, dass zwei Personen ans Ziel kamen, nicht wie leicht das war.
+- **Erinnerung statt Protokoll:** Die Angaben je Aufgabe sagen, was am Ende geschah, nicht wie leicht es war. Die erste Zusammenfassung war zu günstig und musste berichtigt werden.
 - **Keine Messwerte:** Einzelzeiten, Umwege, Zögern und SUS fehlen. Die zehn Minuten sind eine Schätzung.
 - **Telefonischer Trainertest:** Umwege und Zögern sind am Telefon kaum zu sehen.
 - **Absicht ist nicht Nutzung:** «Würde ich nutzen» sagt nichts über den Gebrauch im Alltag.
@@ -242,8 +261,13 @@ Der Trainer meldete keine kritischen Probleme. Die beiden Vorbehalte aus dem Nac
 
 ### Was nicht erhoben wurde
 
-Diese Angaben sind nicht erhoben oder nicht dokumentiert. Sie werden nicht nachträglich ergänzt oder geschätzt: Ergebnis pro Aufgabe, Einzelzeiten, Umwege und Fehler, Auswahl und Zögern bei C4, SUS-Antworten, wörtliche Zitate,
+Diese Angaben sind nicht erhoben oder nicht dokumentiert. Sie werden nicht nachträglich ergänzt oder geschätzt: Einzelzeiten, Umwege und Fehler, die Punkte in der Spalte «Offen» [oben](#aufgaben), SUS-Antworten, wörtliche Zitate,
 Uhrzeit der Tests, Stelle, an der Z1 den Haupttyp sah.
+
+### Informelle Erprobung, nicht Teil des Abschlusstests
+
+Eine weitere Person **ohne Fussballerfahrung** probierte die Vorschau #59 aus. Laut meiner Angabe bediente sie die App selbstständig, bewertete sie positiv und fragte nach etwas Ähnlichem für ihr Volleyballteam. Mit der anonymen Verwendung ist sie einverstanden.
+Es gab keinen festgelegten Aufgabenablauf, und sie gehört nicht zur Zielgruppe. Darum zählt sie **nicht** als Testperson, hat keinen Code und fliesst in keine Kennzahl ein. Die einzelne Nachfrage steht nur im [Ausblick](../../README.md#7-anhang-optional).
 
 **Danach nachführen:** [Issue Map](issue-map.md) · [Befundketten](befundketten.md) · [README 3.5](../../README.md#35-validate) · Nachweismatrix.
 
