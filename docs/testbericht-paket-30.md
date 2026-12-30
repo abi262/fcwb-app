@@ -27,6 +27,9 @@ Der erste volle Lauf vor dem Commit hatte **518 bestandene und 7 fehlgeschlagene
 | Fehler beim Training auf dem iPhone nicht sichtbar                                         | **echter Mangel:** Safari setzt den Fokus, bleibt aber oben auf der Seite       | behoben für alle Formulare ([`formular.js`](../src/lib/formular.js)) |
 | Datenschutzhinweis, WebKit: ein Seitenwechsel unterbrach den nächsten                      | nicht wiederholbar, achtmal wiederholt und achtmal bestanden                    | keine Änderung                                                       |
 
+**Lauf vor dem Push (30.12.2026, nach der Einrichtung von `fcwbDB_demo`):** 524 bestanden, 17 übersprungen, **1 fehlgeschlagen**. Der Spielbericht-Test auf dem iPhone überschritt mit 31.5 Sekunden das Zeitlimit von 30 Sekunden, während drei Läufe
+gleichzeitig liefen. Ohne diese Last bestand er sechsmal von sechs, je in rund 9 Sekunden. Das Zeitlimit ist unverändert, und am Code der Seiten hatte sich seit dem Endstand oben nichts geändert.
+
 ## 3. Vorher und nachher gemessen
 
 | Thema                                              | Vorher (`fbf1f2f`)                                                                           | Nachher                                                                    | Bedingung                                                    |
