@@ -107,7 +107,7 @@ Dann füllt die Person den SUS allein aus ([Wortlaut](../usability-test.md#61-su
 
 ## Auswertungsregeln, vor dem Test festgelegt
 
-Festgelegt am 30.12.2026. Von mir bestätigt am: 30.12.2026, vor dem ersten Test. Danach werden sie nicht mehr geändert.
+Festgelegt am 30.12.2026. Von mir bestätigt am: 30.12.2026. Ob das vor dem ersten Test war, ist nicht belegt ([Zeitpunkt der Regeln](#abweichungen-vom-plan)). Danach werden sie nicht mehr geändert.
 
 1. **Aufgaben zählen**, nicht in Prozent: «3 von 4 ohne Hilfe, 1 mit Hinweis». O und H immer getrennt.
 2. **Zeiten:** alle Einzelwerte, der Median der gelösten Durchgänge erst ab drei Werten. Lautes Denken kostet Zeit, darum sind es keine Leistungswerte.
@@ -216,7 +216,7 @@ Ein Vergleich einzelner Aufgaben mit dem Nachtest ist ohne Einzelprotokoll nicht
 | Trainertest einzeln vor Ort                       | am Telefon                             | Umwege und Zögern sind kaum zu sehen                               |
 | Ziel fünf Personen, Minimum zwei                  | zwei Personen                          | Minimum erreicht, nur Einzelfälle                                  |
 
-**Zeitpunkt der Regeln:** Bestätigt habe ich sie am 30.12.2026, im Repository seit 16:53 Uhr. Die Uhrzeit der beiden Tests ist nicht dokumentiert, die Reihenfolge darum nicht belegt. Auf die Schlüsse hat das kaum Einfluss, weil bisher keine Regel eine Änderung ausgelöst hat (C5 ist noch offen).
+**Zeitpunkt der Regeln:** Der Regeltext steht unverändert schon im Commit `a880f5d` (30.12.2026, 15:45 Uhr), aus dem die getestete Vorschau vermutlich stammt. Bestätigt habe ich ihn am selben Tag. Die Uhrzeit der beiden Tests ist nicht dokumentiert, darum ist nicht belegt, ob die Bestätigung vorher kam. Auf die Schlüsse hat das kaum Einfluss, weil bisher keine Regel eine Änderung ausgelöst hat (C5 ist noch offen).
 
 ### Befunde
 
@@ -230,14 +230,14 @@ Ein Vergleich einzelner Aufgaben mit dem Nachtest ist ohne Einzelprotokoll nicht
 
 Nur qualitativ. Personen, Aufgaben und Versionen waren verschieden.
 
-| Runde              | Rückmeldung                                                                                                                                        | Fassung                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Runde 1            | P1 «wusste am Anfang nicht, wo was ist» (R1-2) und fand den Trainer-Bereich nur mit Hilfe (R1-1)                                                   | `usability-v1`                 |
-| Runde 2            | T2: Spielerwahl und Zahl der Übungen teilweise unklar (R2-14)                                                                                      | `usability-v2.1`               |
-| Folgetest          | F1 wünscht mehr Übersicht über die Funktionen, F5 wusste am Anfang nicht, wo beginnen (F-B1)                                                       | `c41e89c`                      |
-| Schriftliche Texte | T3 und T7 wünschen klarere Wege, die Übersicht auf «Heute» wurde aber gelobt                                                                       | nicht vollständig notiert      |
-| Nachtest           | N3 löst alle Aufgaben, will aber wissen, «was für was ist» (N-B5)                                                                                  | `2a0eea1`, vor Paket 28        |
-| **Abschlusstest**  | Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar waren ein Begriff (Z-B1) und die Sichtbarkeit in der Rangliste (Z-B2) | `a880f5d`, mit Paket 28 bis 30 |
+| Runde              | Rückmeldung                                                                                                                                        | Fassung                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Runde 1            | P1 «wusste am Anfang nicht, wo was ist» (R1-2) und fand den Trainer-Bereich nur mit Hilfe (R1-1)                                                   | `usability-v1`                               |
+| Runde 2            | T2: Spielerwahl und Zahl der Übungen teilweise unklar (R2-14)                                                                                      | `usability-v2.1` vorgesehen, nicht bestätigt |
+| Folgetest          | F1 wünscht mehr Übersicht über die Funktionen, F5 wusste am Anfang nicht, wo beginnen (F-B1)                                                       | `c41e89c`                                    |
+| Schriftliche Texte | T3 und T7 wünschen klarere Wege, die Übersicht auf «Heute» wurde aber gelobt                                                                       | nicht vollständig notiert                    |
+| Nachtest           | N3 löst alle Aufgaben, will aber wissen, «was für was ist» (N-B5)                                                                                  | `2a0eea1`, vor Paket 28                      |
+| **Abschlusstest**  | Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar waren ein Begriff (Z-B1) und die Sichtbarkeit in der Rangliste (Z-B2) | `a880f5d`, mit Paket 28 bis 30               |
 
 **Was sich sagen lässt:** Die Unsicherheit betrifft bei Z1 einen Begriff und die Sichtbarkeit in der Rangliste, nicht den Aufbau der App. Das **passt** zum Ziel der Vereinfachung aus Paket 28 und 29. Die Rückmeldung zur Orientierung fällt bei der einzigen neuen
 Person positiv aus.
