@@ -30,7 +30,7 @@ export const actions = {
 		if (!gueltig) return fail(400, { werte, fehler });
 		const ergebnis = await db.setzeErledigtMitDauer(params.id, minuten);
 		if (!ergebnis) {
-			if (!(await db.getEinheit(params.id))) {
+			if ((await db.getEinheit(params.id)) === null) {
 				error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
 			}
 			return fail(500, {

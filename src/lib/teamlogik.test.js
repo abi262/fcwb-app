@@ -39,6 +39,11 @@ describe('Aufgebot und Rückmeldung', () => {
 	it('verlangt Uhrzeit bei verspätet und Grund bei abwesend', () => {
 		expect(pruefeRueckmeldung(form({ antwort: 'dabei' })).gueltig).toBe(true);
 		expect(pruefeRueckmeldung(form({ antwort: 'vielleicht' })).gueltig).toBe(false);
+		// inherited names of every object are no valid choice
+		expect(pruefeRueckmeldung(form({ antwort: 'toString' })).gueltig).toBe(false);
+		expect(pruefeRueckmeldung(form({ antwort: 'abwesend', grund: 'constructor' })).gueltig).toBe(
+			false
+		);
 		expect(pruefeRueckmeldung(form({ antwort: 'verspaetet', uhrzeit: '25:00' })).gueltig).toBe(
 			false
 		);

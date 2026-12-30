@@ -1060,7 +1060,8 @@ async function ersetzePlanEinheit(einheit) {
 	}
 }
 
-// returns: unit or null (invalid id, not found or database error)
+// returns: unit, null (invalid id or not found) or undefined (database error). Both are falsy; pages use
+// ladeEinheit() in server/spieler.js, so an outage is not shown as "this unit does not exist".
 async function getEinheit(id) {
 	const objectId = toObjectId(id);
 	if (!objectId) return null;
@@ -1070,7 +1071,7 @@ async function getEinheit(id) {
 		return toPlain(einheit);
 	} catch (error) {
 		console.log(error.message);
-		return null;
+		return undefined;
 	}
 }
 

@@ -2,12 +2,12 @@ import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { einheitZuWerten, pruefeEinheit } from '#lib/validation.js';
 import { GELOESCHT_COOKIE } from '#lib/cookies.js';
-import { empfaengerName } from '#lib/server/spieler.js';
+import { empfaengerName, ladeEinheit } from '#lib/server/spieler.js';
 
 // Edit an existing unit (content only; the status is changed by the player)
 // ?loeschen=1 shows the confirmation step before deleting
 export async function load({ params, url }) {
-	const einheit = await db.getEinheit(params.id);
+	const einheit = await ladeEinheit(params.id);
 	if (!einheit) {
 		error(404, 'Diese Einheit gibt es nicht (mehr).');
 	}
@@ -41,7 +41,7 @@ export const actions = {
 
 	// Delete the unit (only reachable via the confirmation step). The id is checked on the server.
 	loeschen: async ({ params, cookies }) => {
-		const einheit = await db.getEinheit(params.id);
+		const einheit = await ladeEinheit(params.id);
 		if (!einheit) {
 			error(404, 'Diese Einheit gibt es nicht (mehr).');
 		}

@@ -28,7 +28,7 @@ export const actions = {
 
 		const ok = await db.setzeErsatz(params.id, ersatz);
 		if (!ok) {
-			if (!(await db.getEinheit(params.id))) {
+			if ((await db.getEinheit(params.id)) === null) {
 				error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
 			}
 			return fail(500, {

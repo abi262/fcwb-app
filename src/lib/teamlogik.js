@@ -72,7 +72,8 @@ export function darfAntworten(termin, spielerId) {
 /** Validate a reply from a form. returns: { gueltig, rueckmeldung?, fehler? } */
 export function pruefeRueckmeldung(daten) {
 	const antwort = String(daten.get('antwort') ?? '');
-	if (!(antwort in ANTWORTEN)) return { gueltig: false, fehler: 'Bitte wähle eine Antwort.' };
+	if (!Object.hasOwn(ANTWORTEN, antwort))
+		return { gueltig: false, fehler: 'Bitte wähle eine Antwort.' };
 	const rueckmeldung = { antwort, uhrzeit: null, grund: null };
 	if (antwort === 'verspaetet') {
 		const uhrzeit = String(daten.get('uhrzeit') ?? '');
@@ -83,7 +84,7 @@ export function pruefeRueckmeldung(daten) {
 	}
 	if (antwort === 'abwesend') {
 		const grund = String(daten.get('grund') ?? '');
-		if (!(grund in GRUENDE)) {
+		if (!Object.hasOwn(GRUENDE, grund)) {
 			return { gueltig: false, fehler: 'Bitte wähle einen Grund. Ihn sehen nur die Trainer.' };
 		}
 		rueckmeldung.grund = grund;

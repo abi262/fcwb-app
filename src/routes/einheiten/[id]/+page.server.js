@@ -41,7 +41,8 @@ async function setzeStatus(cookies, id, status, meldung) {
 	const ok = await db.updateStatus(id, status);
 	if (!ok) {
 		// Deleted in the meantime (e.g. by the trainer) or invalid id: say so instead of "try again"
-		if (!(await db.getEinheit(id))) {
+		// (null = not found; undefined = database error, then "try again" is right)
+		if ((await db.getEinheit(id)) === null) {
 			error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
 		}
 		return fail(500, {
@@ -70,11 +71,11 @@ export const actions = {
 		const ok = await db.setzeFeedback(params.id, feedback);
 		if (!ok) {
 			const einheit = await db.getEinheit(params.id);
-			if (!einheit) {
+			if (einheit === null) {
 				error(404, 'Diese Einheit gibt es nicht (mehr). Vielleicht hat sie der Trainer gelöscht.');
 			}
 			// e.g. set back to "offen" in another tab: feedback only for units that count as done
-			const nichtErledigt = !zaehltAlsErledigt(einheit.status);
+			const nichtErledigt = einheit && !zaehltAlsErledigt(einheit.status);
 			return fail(nichtErledigt ? 409 : 500, {
 				feedbackWerte: werte,
 				feedbackFehler: {},

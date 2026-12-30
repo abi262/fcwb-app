@@ -8,6 +8,7 @@ import {
 	einheitFuerSitzung,
 	einheitenDerWoche,
 	gewaehlterSpieler,
+	ladeEinheit,
 	planDieserWoche
 } from '#lib/server/spieler.js';
 import {
@@ -232,7 +233,7 @@ export const actions = {
 		const id = String(data.get('id') ?? '');
 		const tag = String(data.get('wochentag') ?? '');
 		const heute = heuteInZuerich();
-		const einheit = await db.getEinheit(id);
+		const einheit = await ladeEinheit(id);
 		if (!einheit) {
 			return fail(404, { fehler: 'Diese Einheit gibt es nicht mehr.' });
 		}
@@ -261,7 +262,7 @@ export const actions = {
 		const erlaubt = await einheitFuerSitzung(cookies, id);
 		const ok = erlaubt && (await db.updateStatus(id, STATUS.OFFEN));
 		if (!ok) {
-			if (!erlaubt || !(await db.getEinheit(id))) {
+			if (!erlaubt || (await db.getEinheit(id)) === null) {
 				return fail(404, {
 					fehler: 'Diese Einheit gibt es nicht mehr. Rückgängig machen ist nicht möglich.'
 				});

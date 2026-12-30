@@ -389,7 +389,7 @@ export const actions = {
 		const an = String(daten.get('an') ?? '');
 		const art = String(daten.get('art') ?? '');
 		const ids = ((await db.getSpielerListe()) ?? []).map((s) => s._id);
-		if (an === spieler._id || !ids.includes(an) || !(art in ANERKENNUNGEN)) {
+		if (an === spieler._id || !ids.includes(an) || !Object.hasOwn(ANERKENNUNGEN, art)) {
 			return fail(400, { fehler: 'Bitte wähle einen Mitspieler und eine Anerkennung.' });
 		}
 		if (!(await db.gibAnerkennung(spieler._id, an, art))) {

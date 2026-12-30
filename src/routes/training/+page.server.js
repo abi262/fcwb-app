@@ -42,8 +42,9 @@ function auswahlAus(werte, heute, profil) {
 	const ort = String(werte.get('ort') ?? '');
 	const material = werte.get('material') === 'ohne' ? 'ohne' : 'mit';
 	const tag = String(werte.get('tag') ?? heute);
-	if (!(kategorie in KATEGORIE_LABEL) || !DAUERN.includes(dauer) || !(ort in ORT_LABEL))
-		return null;
+	// hasOwn instead of "in": inherited names like "toString" are no valid choice
+	if (!Object.hasOwn(KATEGORIE_LABEL, kategorie) || !Object.hasOwn(ORT_LABEL, ort)) return null;
+	if (!DAUERN.includes(dauer)) return null;
 	if (!tage.includes(tag)) return null;
 	return { kategorie, dauer, ort, material, tag, position: profil?.position };
 }
@@ -209,7 +210,7 @@ export const actions = {
 		const daten = await request.formData();
 		const art = String(daten.get('art') ?? '');
 		const minuten = Number(daten.get('minuten'));
-		if (!(art in KATEGORIE_LABEL))
+		if (!Object.hasOwn(KATEGORIE_LABEL, art))
 			return fail(400, { freiFehler: 'Bitte wähle, was du trainiert hast.' });
 		if (!Number.isInteger(minuten) || minuten < 5 || minuten > 90) {
 			return fail(400, { freiFehler: 'Bitte gib die Minuten als ganze Zahl von 5 bis 90 ein.' });

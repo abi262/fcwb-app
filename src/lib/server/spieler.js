@@ -47,11 +47,19 @@ export async function gewaehlterSpieler(cookies, { profilNoetig = true } = {}) {
 	return spieler;
 }
 
+// One unit; a database error ends in 503 with a clear message instead of "not found"
+// returns: unit or null (invalid id or not found)
+export async function ladeEinheit(id) {
+	const einheit = await db.getEinheit(id);
+	if (einheit === undefined) error(503, DATEN_FEHLER);
+	return einheit;
+}
+
 // Unit for the player pages. Paket 21: units of a demo open only in the session of this demo, and a
 // demo session cannot change units of the shared sample players (also not with a known link).
 // returns: unit or null (not found or not allowed; both look the same from outside)
 export async function einheitFuerSitzung(cookies, id) {
-	const einheit = await db.getEinheit(id);
+	const einheit = await ladeEinheit(id);
 	if (!einheit) return null;
 	const aktivId = cookies.get(SPIELER_COOKIE) ?? null;
 	// Paket 30: never a unit of somebody else, also between the shared sample players
