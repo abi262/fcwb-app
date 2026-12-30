@@ -16,3 +16,11 @@
 
 [context.deploy-preview.environment]
   DB_NAME = "fcwbDB_preview"
+
+# Paket 30: the graded live app uses its own example database, separate from previews (fcwbDB_preview),
+# tests (fcwbDB_test) and the old live data (fcwbDB). The seed fills it only once, while it is empty.
+[context.production]
+  command = "node scripts/seed.js && npm run build"
+
+[context.production.environment]
+  DB_NAME = "fcwbDB_demo"

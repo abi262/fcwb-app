@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { istDeployPreview, istLokal, testDbProblem, verlangeTestDb } from './testdb-pruefung.js';
+import {
+	istDeployPreview,
+	istLokal,
+	istProduktionsDemo,
+	testDbProblem,
+	verlangeTestDb
+} from './testdb-pruefung.js';
 
 describe('test database check (Codex review P4)', () => {
 	it('accepts only a local MongoDB with the name fcwbDB_test', () => {
@@ -54,5 +60,14 @@ describe('test database check (Codex review P4)', () => {
 		expect(istDeployPreview({ ...env, CONTEXT: 'production' })).toBe(false);
 		expect(istDeployPreview({ ...env, DB_NAME: 'fcwbDB' })).toBe(false);
 		expect(istDeployPreview({ DB_NAME: 'fcwbDB_preview' })).toBe(false);
+	});
+
+	it('allows the first fill of the separate example database only in the production build', () => {
+		const env = { NETLIFY: 'true', CONTEXT: 'production', DB_NAME: 'fcwbDB_demo' };
+		expect(istProduktionsDemo(env)).toBe(true);
+		expect(istProduktionsDemo({ ...env, DB_NAME: 'fcwbDB' })).toBe(false);
+		expect(istProduktionsDemo({ ...env, DB_NAME: 'fcwbDB_preview' })).toBe(false);
+		expect(istProduktionsDemo({ ...env, CONTEXT: 'deploy-preview' })).toBe(false);
+		expect(istProduktionsDemo({ DB_NAME: 'fcwbDB_demo' })).toBe(false);
 	});
 });

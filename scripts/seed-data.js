@@ -70,3 +70,19 @@ export async function seedDatabase(uri, dbName, optionen = {}) {
 		await client.close();
 	}
 }
+
+/** The plan templates are written last and never changed by the app: if they exist, the first fill was complete */
+export async function sindBeispieldatenVollstaendig(db) {
+	return (await db.collection('planvorlagen').countDocuments({}, { limit: 1 })) > 0;
+}
+
+/** Read-only check for the production build: is the example database filled already? */
+export async function beispieldatenVollstaendig(uri, dbName) {
+	const client = new MongoClient(uri);
+	try {
+		await client.connect();
+		return await sindBeispieldatenVollstaendig(client.db(dbName));
+	} finally {
+		await client.close();
+	}
+}

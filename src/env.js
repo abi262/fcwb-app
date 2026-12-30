@@ -7,7 +7,7 @@ export const variables = defineEnvVars({
 	},
 	DB_NAME: {
 		description:
-			'Name of the MongoDB database. Default "fcwbDB" (live data). E2E tests use "fcwbDB_test", Netlify deploy previews "fcwbDB_preview".',
+			'Name of the MongoDB database. Default "fcwbDB" (live data). E2E tests use "fcwbDB_test", Netlify deploy previews "fcwbDB_preview", the production build "fcwbDB_demo" (netlify.toml).',
 		// Inlined at build time: Netlify passes variables from netlify.toml only to the build,
 		// not to the server function at runtime. So a deploy preview build never uses the live data.
 		static: true,

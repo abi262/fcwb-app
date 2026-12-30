@@ -9,6 +9,7 @@
 
 export const TEST_DB = 'fcwbDB_test';
 export const PREVIEW_DB = 'fcwbDB_preview';
+export const DEMO_DB = 'fcwbDB_demo';
 
 const LOKAL = /^mongodb:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[^?]*)?(\?.*)?$/;
 
@@ -30,6 +31,11 @@ export function testDbProblem(uri, name) {
 /** Is this the build of a Netlify deploy preview with its own preview database? */
 export function istDeployPreview(env) {
 	return env.NETLIFY === 'true' && env.CONTEXT === 'deploy-preview' && env.DB_NAME === PREVIEW_DB;
+}
+
+/** Is this the production build of Netlify with the separate example database? Never the old live data. */
+export function istProduktionsDemo(env) {
+	return env.NETLIFY === 'true' && env.CONTEXT === 'production' && env.DB_NAME === DEMO_DB;
 }
 
 /** Throws when the environment is not the local test database */
