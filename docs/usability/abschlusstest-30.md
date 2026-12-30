@@ -1,6 +1,6 @@
 # Abschlusstest ARDOR XI (Paket 30): Plan, Aufgaben und Regeln
 
-> **Durchgeführt mit zwei Personen**, einem Spieler (Z1) und einem Trainer (TR-Z1): [Ergebnisse](#ergebnisse). Die Tests fanden am 30.12.2026 mündlich statt, die Ergebnisse habe ich nachträglich zusammengefasst. Es gibt keine ausgefüllten Testbögen, keine Einzelzeiten und keinen SUS.
+> **Durchgeführt mit zwei Personen**, einem Spieler (Z1) und dem Trainer der 2. Mannschaft (TR-Z1): [Ergebnisse](#ergebnisse). Die Tests fanden am 30.12.2026 mündlich statt, die Ergebnisse habe ich nachträglich zusammengefasst. Es gibt keine ausgefüllten Testbögen, keine Einzelzeiten und keinen SUS.
 > Der Plan stammt von Claude Code (30.12.2026) und steht unverändert da, den Test habe ich selbst durchgeführt. Er ersetzt den nie durchgeführten [Kurztest](kurztest-29.md) und prüft zusätzlich die Änderungen aus Paket 30.
 >
 > **Zum Ausdrucken:** [Moderation](abschlusstest-30-moderation.pdf) (einmal) · [Spieler](abschlusstest-30-spieler.pdf) (pro Person) · [Trainer](abschlusstest-30-trainer.pdf) (pro Person)
@@ -160,7 +160,7 @@ Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhinder
 | Angabe                    | Z1 (Spieler)                                                                                                                                                              | TR-Z1 (Trainer)                                                                                                                                                                                                      |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Person                    | Spieler                                                                                                                                                                   | Trainer                                                                                                                                                                                                              |
-| Kannte die App            | nein, noch nie gesehen                                                                                                                                                    | nicht dokumentiert. Eine frühere Teilnahme ist nicht gesichert zugeordnet                                                                                                                                            |
+| Kannte die App            | nein, noch nie gesehen                                                                                                                                                    | ja, aus dem Nachtest (TR-N1)                                                                                                                                                                                         |
 | Einverständnis            | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                                                                                                                         | Ja, anonyme Verwendung (meine Angabe, 30.12.2026)                                                                                                                                                                    |
 | Ablauf                    | mündlich anhand des Testbogens                                                                                                                                            | mündlich anhand des Testbogens, **telefonisch**                                                                                                                                                                      |
 | Dauer der Aufgaben        | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                                                                                                                | ungefähr 10 Minuten, **geschätzt**, alle Aufgaben zusammen                                                                                                                                                           |
@@ -170,6 +170,8 @@ Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhinder
 | Wunsch                    | keiner gemeldet                                                                                                                                                           | Übungsvideos, vor allem als Hilfe für unerfahrene Trainer                                                                                                                                                            |
 
 Die weiterführende Vision für die App habe ich beiden erst **nach** den Aufgaben erklärt. Die Aufgaben hat sie darum nicht beeinflusst. Ob Eindrücke und Wünsche vorher oder nachher geäussert wurden, ist nicht festgehalten.
+
+**Ergänzt am 30.12.2026 (meine Angabe):** TR-Z1 ist der Trainer der 2. Mannschaft, also die gleiche Person wie TR-N1 im [Nachtest](nachtest.md) und B3 in der [Befragung](befragung-uebung9.md). Er zählt nur einmal. Der Trainer der 1. Mannschaft (TR2) machte keinen Aufgabentest, er gab eine schriftliche Rückmeldung.
 
 _In meiner Meldung hiessen die Personen A1 und A2. Hier gelten die Codes aus dem Plan, weil A1 bis A6 schon die Aufgaben im [Nachtest](nachtest.md) bezeichnen._
 
@@ -256,7 +258,7 @@ Der Trainer meldete keine kritischen Probleme. Die beiden Vorbehalte aus dem Nac
 - **Keine Messwerte:** Einzelzeiten, Umwege, Zögern und SUS fehlen. Die zehn Minuten sind eine Schätzung.
 - **Telefonischer Trainertest:** Umwege und Zögern sind am Telefon kaum zu sehen.
 - **Absicht ist nicht Nutzung:** «Würde ich nutzen» sagt nichts über den Gebrauch im Alltag.
-- **Lerneffekt** beim Trainer nicht auszuschliessen, weil nicht dokumentiert ist, ob er die App schon kannte.
+- **Lerneffekt** beim Trainer wahrscheinlich: Er löste schon im Nachtest vom 29.12.2026 ähnliche Aufgaben (TR-N1, D2 bis D4 mit gleichem Wortlaut).
 - **Nicht geprüft:** echter Screenreader, Android, längere Nutzung, Wirkung auf das Training.
 
 ### Was nicht erhoben wurde

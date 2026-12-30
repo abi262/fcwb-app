@@ -29,7 +29,7 @@ Kapitel 1–4 und die Commits. Die wichtigsten Entscheide mit öffentlichen Bele
 
 ## 1a. Informationsbeschaffung und ihr Einfluss
 
-Ergänzt am 27.12.2026. Die Rückmeldungen des Trainers der 2. Mannschaft (B3, im Nachtest TR-N1) zählen als **eine** Person. TR2 ist der Trainer der 1. Mannschaft. Details und Nachweise:
+Ergänzt am 27.12.2026. Die Rückmeldungen des Trainers der 2. Mannschaft (B3, im Nachtest TR-N1, im Abschlusstest TR-Z1) zählen als **eine** Person. TR2 ist der Trainer der 1. Mannschaft. Details und Nachweise:
 [Befragung und Rückmeldungen](usability/befragung-uebung9.md#von-der-quelle-zum-nachweis).
 
 | Zeitpunkt  | Quelle                                                                  | Neue Information                                                                                           | Einfluss auf das Produkt                                                                       |
@@ -192,7 +192,7 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 
 ## 3h. Abschlusstest mit Paket 30 (30.12.2026)
 
-- **[PL]** Ich habe den Test mit einem Spieler (Z1) und einem Trainer (TR-Z1) selbst durchgeführt. Die Regeln für die Auswertung habe ich am 30.12.2026 bestätigt.
+- **[PL]** Ich habe den Test mit einem Spieler (Z1) und dem Trainer der 2. Mannschaft (TR-Z1) selbst durchgeführt. Die Regeln für die Auswertung habe ich am 30.12.2026 bestätigt.
 - **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Aus Zeitgründen gibt es keine ausgefüllten Testbögen, die Ergebnisse habe ich nachträglich zusammengefasst.
 - **[UX]** Der Trainer löste seine vier Aufgaben laut meiner Erinnerung ohne Hilfe. Z1 erledigte und korrigierte selbstständig, brauchte aber eine Erklärung, um zu verstehen, was andere von ihm sehen. Er nennt die App übersichtlich und verständlich, auch der Haupttyp war zuerst unklar. _Berichtigt am 30.12.2026, vorher stand hier «alle Aufgaben ohne Hilfe»._ Der Trainer wünscht sich später Übungsvideos ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)).
 - **Der rote Faden:** Orientierung fehlte in Runde 1 (P1), im Folgetest (F1, F5) und im Nachtest (N3). Daraus entstand der Entscheid, zu vereinfachen statt auszubauen. Der erste neue Spieler danach nennt dieses Problem nicht mehr. Das ist ein

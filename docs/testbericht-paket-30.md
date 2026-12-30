@@ -96,3 +96,27 @@ Vier Prüfagenten suchten nochmals nach Fehlern, zwei betrafen den Code. Lokal a
 **Zu den 4 Fehlschlägen:** Zweimal fehlte meinem Testaufbau die Portangabe für den Live-Test (Aufbau, nicht App). Zwei iPhone-Tests überschritten bei voller Last das Zeitlimit von 30 s. Einer davon lief beim ersten Wiederholen nochmals ins Zeitlimit und bestand danach allein in 16 s.
 
 **Grenze:** Der ganze Lauf entstand kurz vor dem Hinweis «nicht mehr offen». Nach dieser kleinen Ergänzung liefen Unit-Tests, Build und die betroffenen Browsertests, nicht nochmals alle 550. Die CI prüft den vollständigen Stand erst nach einem Push.
+
+## 8. Nachtrag Termine und Wochenwechsel (30.12.2026)
+
+Zwei Schwächen aus dem Audit, nach Vorschlag der KI von der Projektleitung freigegeben. Lokal auf Windows, Datenbank nur `fcwbDB_test` in eigenen lokalen MongoDB-Instanzen. Kein Push, keine Live-Daten.
+
+| Schwäche                        | Vorher                                                                                                                         | Nachher                                                                        | Nachweis                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Termine von Spieler und Trainer | Spieler sahen Termine im Februar, der Trainer den 19.01.2027. An jedem Sonntag meldete «Heute» im Flügel-Profil einen Spieltag | beide Ansichten rechnen mit dem echten Datum, Spieltag nur am wirklichen Datum | [`kalender.test.js`](../src/lib/kalender.test.js), [`spielplan.spec.js`](../tests/e2e/spielplan.spec.js)                   |
+| Punkte über den Montag          | XP, Saisonpunkte und Serie aus dem Wochenplan fielen am Montag auf den Stand davor zurück                                      | frühere Wochen zählen weiter, abgeleitet aus den gespeicherten Einheiten       | [`wochenwechsel.test.js`](../src/lib/wochenwechsel.test.js), [`wochenwechsel.spec.js`](../tests/e2e/wochenwechsel.spec.js) |
+
+**Ausdrücklich getestet:** Jahreswechsel (Woche 53 auf Woche 1) · jede Einheit zählt in genau einer Woche · wieder geöffnet und neu erledigt zählt einmal · Rückgängig in der neuen Woche ändert keine frühere · ausgelassen gibt keine Punkte · leere Woche unterbricht die Serie · Pause gilt nur für ihre Woche · höchstens 40 Punkte pro Woche und 480 pro Saison · bestehende Profile.
+
+| Prüfung            | Ergebnis                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| Lint, svelte-check | ohne Fehler, 0 Warnungen                                                                         |
+| Unit-Tests         | 52 Dateien, 530 Tests bestanden (38 neu)                                                         |
+| Build              | ohne Fehler                                                                                      |
+| Browsertests       | 556 Läufe (6 neu), vier Teile gleichzeitig: 536 bestanden, 17 übersprungen, **3 fehlgeschlagen** |
+
+**Zu den 3 Fehlschlägen:** Alle in `demo.spec.js` auf dem iPhone-Profil, jedes Mal das Zeitlimit von 30 s, während mehrere Läufe gleichzeitig liefen. Die ganze Datei allein wiederholt: 11 von 11 bestanden, ohne Änderung am Code.
+
+**Angepasst:** Die Browsertests laufen neu mit einem festen Datum (`FCWB_SAISONTAG`, 17.02.2027), weil die Termine nicht mehr von der Profilwoche abhängen. Zwei bestehende Tests erwarten deshalb die richtigen Termine.
+
+**Grenzen:** Einen echten Montag hat niemand beobachtet, der Wechsel ist mit gesetztem Datum simuliert. Die Saisonwoche eines Profils zählt weiter seinen Verlauf. Die CI prüft diesen Stand erst nach einem Push.

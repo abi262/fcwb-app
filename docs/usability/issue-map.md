@@ -34,6 +34,7 @@ Die Zahl in Klammern ist der Schweregrad. «–» heisst: in diesem Schritt kein
 | TR-Z1 (Abschlusstest)        | –                                   | –                   | –                                       | –             | Z-W1 Wunsch         |
 
 - **Testaufbau, nicht App:** R2-1 (3, Testdaten nicht zurückgesetzt) und R2-16 (1, Zeitangabe im Aufgabenblatt).
+- **TR-N1 und TR-Z1** sind dieselbe Person, der Trainer der 2. Mannschaft.
 - **Z1 und TR-Z1:** mündlich, aus der Erinnerung der Testleitung. TR-Z1 brauchte laut dieser Erinnerung keine Hilfe, Z1 bei der Sichtbarkeit eine Erklärung (Z-B2). [Angaben je Aufgabe](abschlusstest-30.md#aufgaben). «–» heisst nur, dass nichts gemeldet wurde.
 - **N2** nannte keinen Befund, füllte aber auch keinen SUS-Bogen aus.
 - Dieselben Befunde wie T1 stehen auch im Expertenreview E1. Es ist dieselbe Person und zählt darum nicht doppelt.

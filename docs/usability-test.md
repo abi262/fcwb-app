@@ -826,7 +826,7 @@ Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designents
 
 ## 15. Abschlusstest (30.12.2026)
 
-Ein Spieler (Z1, kannte die App nicht) und ein Trainer (TR-Z1, telefonisch) haben Paket 30 auf der Vorschau #59 benutzt, beide auf dem iPhone. **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Die Testbögen dienten als Leitfaden und wurden nicht ausgefüllt. **Alle Angaben sind nachträglich zusammengefasste Ergebnisse des Testleiters.** Alles Weitere:
+Ein Spieler (Z1, kannte die App nicht) und der Trainer der 2. Mannschaft (TR-Z1, telefonisch, dieselbe Person wie TR-N1) haben Paket 30 auf der Vorschau #59 benutzt, beide auf dem iPhone. **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Die Testbögen dienten als Leitfaden und wurden nicht ausgefüllt. **Alle Angaben sind nachträglich zusammengefasste Ergebnisse des Testleiters.** Alles Weitere:
 [Ergebnisse](usability/abschlusstest-30.md#ergebnisse) · [Angaben als CSV](usability/rohdaten/abschlusstest-30-antworten.csv).
 
 | Angabe             | Ergebnis                                                                                                      | Einschränkung                                                                          |

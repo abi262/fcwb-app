@@ -59,13 +59,14 @@ npm run check        # svelte-check (types and Svelte warnings, must be 0)
 
 ```
 src/
-  env.js                       # declares DB_URI, DB_NAME (static, default fcwbDB), FCWB_HEUTE (tests only)
+  env.js                       # declares DB_URI, DB_NAME (static, default fcwbDB), FCWB_HEUTE and FCWB_SAISONTAG (tests only)
   app.html, app.css            # HTML shell, global styles (colours = mockup)
   lib/
     db.js                      # ALL database access (one function per operation)
     status.js                  # status constants, labels, weekdays, hervorhebungLabel() ("Heute" / "Nächste · …")
     formular.js                # attachment sperreBeimSenden(): lock the submit button while saving
-    server/heute.js            # today's weekday (Europe/Zurich, or FCWB_HEUTE in tests)
+    server/heute.js            # today's weekday (Europe/Zurich, or FCWB_HEUTE in tests), saisonTag() = date for games/trainings
+    wochenwechsel.js           # progress of earlier weeks, derived when a player is read; nothing is written back
     validation.js              # server-side validation of the unit form
     meldungen.js               # feedback messages ("Rückgängig" etc.), only shown if they match the status
     cookies.js                 # cookie names (short-lived delete message, set only by the delete action)
@@ -87,7 +88,7 @@ scripts/seed.js                # CLI: reset a database with the sample data
 scripts/seed-data.js           # sample data + seedDatabase() (used by seed.js, E2E tests, deploy previews)
 scripts/auswertung*.js         # usability evaluation (CLI, pure logic, Vitest tests with made-up example data)
 tests/e2e/                     # Playwright tests; fixtures.js resets fcwbDB_test before every test
-playwright.config.js           # iPhone 13 + Desktop Chrome, fixed weekday FCWB_HEUTE=Mi, production build
+playwright.config.js           # iPhone 13 + Desktop Chrome, fixed weekday FCWB_HEUTE=Mi and FCWB_SAISONTAG=2027-02-17, production build
 .github/workflows/ci.yml       # CI on every push/PR: lint, check, unit tests, build, E2E (MongoDB container)
 docs/ki-einsatz.md             # log of AI usage (basis for README chapter 6)
 docs/usability-test.md         # test plan and evaluation template for the usability test (SW14)

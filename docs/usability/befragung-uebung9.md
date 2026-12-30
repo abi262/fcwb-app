@@ -25,7 +25,7 @@ Vom Trainer stammen die Sprachnachrichten vom 22.11. und 08.12. Sie kamen erst n
 **Informelles Gespräch:** Vor dem 22. November habe ich mit dem Trainer informell über die Projektidee gesprochen (meine Angabe, 29.12.2026). Es gibt keine
 Notizen, und es war keine Befragung. Es zählt deshalb nicht als Quelle. Die Personas im README heissen Timo, Reto und Sandro. Das sind frei gewählte Pseudonyme.
 
-**Ergänzt am 29.12.2026 (meine Angaben):** B3 ist der Trainer der 2. Mannschaft und dieselbe Person wie TR-N1 im [Nachtest](nachtest.md). TR2 ist der Trainer
+**Ergänzt am 29.12.2026 (meine Angaben):** B3 ist der Trainer der 2. Mannschaft und dieselbe Person wie TR-N1 im [Nachtest](nachtest.md) und TR-Z1 im [Abschlusstest](abschlusstest-30.md). TR2 ist der Trainer
 der 1. Mannschaft, also eine andere Person. Ob B1 oder B2 später auch unter einem anderen Code (T, F oder N) vorkommen, ist nicht festgehalten. Die Codes
 dürfen darum nicht zusammengezählt werden.
 

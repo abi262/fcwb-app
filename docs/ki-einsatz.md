@@ -970,7 +970,23 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[KI] Claude Code mit Claude Opus 5.6:** vier Prüfagenten (dieselbe Art KI, keine unabhängigen Personen), danach zwei Codekorrekturen und die Berichtigung widersprüchlicher Stellen in der Doku. ChatGPT/Codex hat meine Angaben gesammelt und eine Stichprobe gemacht.
 - **Dabei gefunden:** Die Planseite eines Spielers schickte dem Browser des Trainers auch private Ziele und Rückblicke, angezeigt wurden sie nicht. Und ein veraltetes Formular konnte eine erledigte Einheit überschreiben. Beides ist behoben und mit Tests belegt ([Nachtrag im Prüfbericht](testbericht-paket-30.md#7-nachtrag-audit-30122026)).
 - **Fehler der KI:** Im README stand, private Rückblicke verliessen den Server nicht. Das stimmte für diese eine Seite nicht. Mehrere Stellen beschrieben noch einen alten Stand, zum Beispiel «nicht verlinkt» bei Seiten, die längst verlinkt sind.
-- **Offen gelassen, Lösungsvorschlag liegt vor:** Beim Wochenwechsel zählen Punkte aus dem Wochenplan nicht weiter, und Spieler- und Traineransicht nennen verschiedene nächste Termine.
+- **Zuerst offen gelassen, Lösungsvorschlag vorgelegt:** Beim Wochenwechsel zählten Punkte aus dem Wochenplan nicht weiter, und Spieler- und Traineransicht nannten verschiedene nächste Termine. Danach freigegeben und behoben, siehe [Termine und Wochenwechsel](#termine-und-wochenwechsel-30122026-lokal).
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
+
+### Termine und Wochenwechsel (30.12.2026, lokal)
+
+- **[PL] Auftrag:** Beide Lösungsvorschläge freigegeben: gleiche, echte Termine für Spieler und Trainer, und verdiente Punkte sollen über den Montag bleiben. Keine doppelten Punkte, vorher eine Sicherung, danach alle Prüfungen.
+- **[KI] Claude Code mit Claude Opus 5.6:** Ursache gefunden, umgesetzt, Tests geschrieben und ausgeführt. Frühere Wochen werden beim Lesen aus den gespeicherten Einheiten abgeleitet, statt sie am Montag umzuschreiben ([Entscheid](entscheide.md), [Nachtrag im Prüfbericht](testbericht-paket-30.md#8-nachtrag-termine-und-wochenwechsel-30122026)).
+- **Folge für bestehende Profile:** Wer in früheren Wochen Einheiten aus dem Plan erledigt hat, sieht diese XP und Punkte jetzt wieder. Gespeicherte Daten ändern sich dadurch nicht.
+- **Grenze:** Die Saisonwoche eines Profils zählt weiterhin seinen Verlauf, nicht den Kalender.
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
+
+### Expertenprüfung und Abgleich mit der Übung (30.12.2026, lokal)
+
+- **[PL] Auftrag:** eine ausdrücklich als KI-gestützt gekennzeichnete Expertenprüfung aus sechs Perspektiven, dazu die Evaluation an den Vorgaben der Übung messen. Keine erfundenen Testergebnisse.
+- **[PL] Eigene Angaben:** TR-Z1 war der Trainer der 2. Mannschaft. Den Satz zur Verantwortung nach dem Netlify-Vorfall in [README 6.3](../README.md#63-reflexion) hat die KI vorgeschlagen, ich habe ihn bestätigt. Das bezahlte Netlify-Abo ist nicht mehr aktiv.
+- **[KI] Claude Code mit Claude Opus 5.6:** Durchläufe im Browser, neun Befunde mit Nachprüfung ([Bericht](usability/ki-expertenpruefung-30.md)), Abgleich mit der Übung, nachträgliche [Zuordnung der Commits](issues/zuordnung-commits.md).
+- **Nicht getan:** kein Befund korrigiert, kein Test mit Menschen, kein Push.
 - **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)

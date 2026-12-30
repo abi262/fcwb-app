@@ -20,7 +20,7 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 | 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                                                         | empfohlen | Datenschutz, Organisation | 07.01.                      |
 | 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                           | **ja**    | Mindestanforderung        | 07.01.                      |
 | 7   | Trainer-Code und Co-Trainer-Code nur in die Texteingabe der Moodle-Abgabe schreiben, nie ins Repository                                                                                                                                          | **ja**    | Kernfunktion              | 08.01.                      |
-| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                                                             | **ja**    | Dokumentation und Video   | 08.01.                      |
+| 8   | Video aufnehmen, nach der Veröffentlichung                                                                                                                                                                                                       | **ja**    | Dokumentation und Video   | 08.01.                      |
 | 9   | ZIP auf GitHub herunterladen, prüfen und mit Video, URL und Code auf Moodle abgeben ([Vorgaben](#abgabe))                                                                                                                                        | **ja**    | Abgabe                    | 09.01., Frist 10.01., 23:59 |
 | 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                                                                  | empfohlen | Vorgehen, KI-Deklaration  | 08.01.                      |
 | 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. privat sichern (vorhanden, Frage 80)                                                | empfohlen | Evaluation, Vorgehen      | 08.01.                      |
@@ -54,7 +54,7 @@ Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die St
 
 1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 bestanden (`a880f5d`).
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`: Guthaben und Abrechnungsperiode ansehen (laut Netlify endet sie am 30.12.2026). Es braucht Guthaben für mindestens zwei Builds, und der Plan muss bis nach der Bewertung laufen.
-3. [ ] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` setzen (je mindestens 8 Zeichen, verschieden). `DB_NAME` steht in `netlify.toml`,
+3. [x] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` gesetzt (meine Angabe, 30.12.2026). Ob die Anmeldung damit klappt, zeigt erst der Test nach dem Produktions-Build. Vorgabe: je mindestens 8 Zeichen, verschieden. `DB_NAME` steht in `netlify.toml`,
        darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
 4. [ ] Prüfen, dass das Datenbankkonto in `DB_URI` auf die gewählte Datenbank lesen und schreiben darf (MongoDB Atlas, «Database Access»).
 5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
@@ -76,7 +76,7 @@ Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die St
 | Neuer Vorschau-Build eines PRs                                   | nein                        | lädt `fcwbDB_preview` neu, also auch die Live-App bei Weg B |
 
 **Rückweg:** In Netlify unter «Deploys» den vorherigen Production-Deploy wieder veröffentlichen.
-**Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. Es wurden
+**Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. **Nachtrag 30.12.2026:** Beide Trainer-Codes habe ich seither eingerichtet. Es wurden
 keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in Production auf `fcwbDB_preview` zugreifen darf.
 **Verworfen:** `fcwbDB` neu füllen (überschreibt Daten und bräuchte eine Lockerung der Seed-Sperre) und nur die Vorschau abgeben (die Live-Adresse und
 `main` blieben veraltet).
@@ -225,20 +225,20 @@ gepusht, nicht gemergt, nicht deployt.
 Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-16-quality` (ab `cdc3500`), nicht
 gepusht, nicht gemergt, nicht deployt.
 
-| Punkt                                                  | Status | Nachweis / was fehlt                                          |
-| ------------------------------------------------------ | ------ | ------------------------------------------------------------- |
-| Codex-Befunde P1–P8 behoben                            | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md), Abschnitt 1     |
-| Paket 16 P1 umgesetzt (B1–B7)                          | ✅     | README 4.1.17, [Designentscheide 16](designentscheide-16.md)  |
-| Paket 16 P2 (B8, B9, Planungsfelder)                   | 🔲     | [Offene Frage 61](offene-fragen.md)                           |
-| Tests inkl. paralleler Anfragen                        | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md)                  |
-| Screenshots als JPEG                                   | ✅     | `docs/screenshots/ardor-xi-16/` (Beispieldaten)               |
-| Wappen und Trikotbilder lokal, Build geprüft           | ✅     | `npm run build`, `npm run pruefe:repo`                        |
-| Schriftliche Freigabe Wappen, Rechte Trikotbilder      | 🔲     | [Offene Fragen 56, 57](offene-fragen.md)                      |
-| `CO_TRAINER_CODE` in Netlify                           | 🔲     | nur durch mich ([Offene Frage 58](offene-fragen.md))          |
-| Trainertest mit Menschen                               | 🔲     | [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md)     |
-| Issues für Paket 16                                    | 🔲     | Commits «issue pending» ([Offene Frage 62](offene-fragen.md)) |
-| KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                |
-| Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                     |
+| Punkt                                                  | Status | Nachweis / was fehlt                                                                   |
+| ------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------- |
+| Codex-Befunde P1–P8 behoben                            | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md), Abschnitt 1                              |
+| Paket 16 P1 umgesetzt (B1–B7)                          | ✅     | README 4.1.17, [Designentscheide 16](designentscheide-16.md)                           |
+| Paket 16 P2 (B8, B9, Planungsfelder)                   | 🔲     | [Offene Frage 61](offene-fragen.md)                                                    |
+| Tests inkl. paralleler Anfragen                        | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md)                                           |
+| Screenshots als JPEG                                   | ✅     | `docs/screenshots/ardor-xi-16/` (Beispieldaten)                                        |
+| Wappen und Trikotbilder lokal, Build geprüft           | ✅     | `npm run build`, `npm run pruefe:repo`                                                 |
+| Schriftliche Freigabe Wappen, Rechte Trikotbilder      | 🔲     | [Offene Fragen 56, 57](offene-fragen.md)                                               |
+| `CO_TRAINER_CODE` in Netlify                           | ⚠️     | eingerichtet (30.12.2026), nach dem Build prüfen ([Offene Frage 58](offene-fragen.md)) |
+| Trainertest mit Menschen                               | 🔲     | [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md)                              |
+| Issues für Paket 16                                    | 🔲     | Commits «issue pending» ([Offene Frage 62](offene-fragen.md))                          |
+| KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                                         |
+| Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                                              |
 
 ## Paket 17 · Lokaler Stand
 
@@ -337,7 +337,7 @@ Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals
 Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
 Die wichtigsten Beschriftungen sind am 30.12.2026 im Code von Paket 30 nachgesehen. Vor der Aufnahme einmal selbst durchspielen: Automatisiert durchgespielt wurde nur die Fassung vom 27.12.2026.
 
-**Vorbereitung:** Aufnahme von Montag bis Freitag, am Sonntag steht der Spieltag zuoberst. Beispieldaten frisch. Schon vorher als Trainer anmelden,
+**Vorbereitung:** Am einfachsten von Montag bis Freitag, am Wochenende heisst die Karte «Nachholen». Beispieldaten frisch. Schon vorher als Trainer anmelden,
 den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.
 
 | Zeit        | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
