@@ -185,3 +185,24 @@ test('Trainerseite ohne Trainer-Code ist gesperrt', async ({ page, baseURL, ohne
 	});
 	expect(antwort.status()).toBe(403);
 });
+
+test('Spieler und Trainer sehen dasselbe Spiel und dasselbe Teamtraining', async ({ page }) => {
+	await page.goto('/team');
+	await expect(page.getByRole('region', { name: 'Spiel dieser Woche' })).toContainText(
+		'FC Amriswil 3b'
+	);
+	await expect(
+		page.getByRole('heading', { name: 'Teamtraining Donnerstag, 18.02.2027' })
+	).toBeVisible();
+
+	await page.goto('/trainer');
+	await expect(page.getByText('Do, 18.02.2027')).toBeVisible();
+	await expect(
+		page.getByRole('heading', { name: /21\.02\.2027\s· 16:30\s· FC Amriswil 3b/ })
+	).toBeVisible();
+	for (const seite of ['/trainer/team', '/trainer/aufstellung', '/trainer/live']) {
+		await page.goto(seite);
+		await expect(page.locator('main')).toContainText('Amriswil 3b');
+		await expect(page.locator('select[name="spiel"]')).toHaveValue(SPIEL);
+	}
+});

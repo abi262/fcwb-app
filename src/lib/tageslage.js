@@ -18,8 +18,8 @@ import {
 	naechsteOffeneEinheit,
 	zaehltAlsErledigt
 } from '#lib/status.js';
-import { plusTage } from '#lib/planung.js';
-import { TRAININGSSTART, spieleInWoche } from '#lib/spielplan.js';
+import { montagVon, plusTage } from '#lib/planung.js';
+import { TRAININGSSTART, spielWoche, spieleInWoche } from '#lib/spielplan.js';
 
 /** Team trainings of the 2a (Paket 09: Tuesday and Thursday, 90 minutes, 19.30) */
 export const TEAMTRAINING_TAGE = ['Di', 'Do'];
@@ -33,6 +33,12 @@ export function naechstesTeamtraining(heuteIso, start = TRAININGSSTART) {
 		if (TEAMTRAINING_TAGE.includes(tag)) return { datum, tag, zeit: TEAMTRAINING_ZEIT };
 	}
 	return null;
+}
+
+/** Team trainings in the calendar week of a date: none before the first one of the season */
+export function teamTageDerWoche(heuteIso, start = TRAININGSSTART) {
+	const montag = montagVon(heuteIso);
+	return TEAMTRAINING_TAGE.filter((tag) => plusTage(montag, WOCHENTAGE.indexOf(tag)) >= start);
 }
 
 const KURZ = Object.fromEntries(Object.entries(WOCHENTAG_LANG).map(([k, v]) => [v, k]));
@@ -50,6 +56,10 @@ export function spieleTage(nr) {
 		wettbewerb: s.wettbewerb
 	}));
 }
+
+/** Games in the calendar week of a date. The real date decides, never the number of stored weeks: a sample
+ *  profile that starts in week 5 would otherwise announce a game weeks too early. */
+export const spieleDieserWoche = (heuteIso) => spieleTage(Math.max(0, spielWoche(heuteIso)));
 
 const MOTIVATION = {
 	pause: 'Pause ist Teil des Plans. Deine Serie bleibt geschützt.',

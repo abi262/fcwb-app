@@ -2,10 +2,9 @@ import db from '#lib/db.js';
 import { figurFuer } from '#lib/aussehen.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
-import { SPIELER_COOKIE } from '#lib/cookies.js';
-import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { datumInZuerich, positionText } from '#lib/planung.js';
-import { SPIELE, datumKurz } from '#lib/spielplan.js';
+import { saisonTag } from '#lib/server/heute.js';
+import { positionText } from '#lib/planung.js';
+import { SPIELE, aktuellesSpielId, datumKurz } from '#lib/spielplan.js';
 import {
 	FORMATIONEN,
 	STANDARD_FORMATION,
@@ -17,7 +16,7 @@ import {
 	wechsleFormation
 } from '#lib/aufstellung.js';
 import { ANTWORTEN } from '#lib/teamlogik.js';
-import { aktuellesSpielId, rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
+import { rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
 import { KONFLIKT, antwortBalken, revAus } from '#lib/trainerbereich.js';
 
 // Paket 16 (B5): tactics board. Formation, positions by tapping (links and buttons, so it works with the
@@ -30,15 +29,14 @@ const MELDUNGEN = {
 	veroeffentlicht: 'Aufstellung veröffentlicht. Die Spieler sehen sie jetzt unter «Team».'
 };
 
-async function spielVon(url, cookies) {
+function spielVon(url) {
 	const gewuenscht = url.searchParams.get('spiel');
 	if (gewuenscht && SPIELE.some((s) => s.id === gewuenscht)) return gewuenscht;
-	const spieler = await db.getSpieler(cookies.get(SPIELER_COOKIE) ?? '');
-	return aktuellesSpielId(aktuelleSaisonWoche(spieler), datumInZuerich()) ?? SPIELE[0].id;
+	return aktuellesSpielId(saisonTag()) ?? SPIELE[0].id;
 }
 
-export async function load({ url, cookies, locals }) {
-	const spielId = await spielVon(url, cookies);
+export async function load({ url, locals }) {
+	const spielId = spielVon(url);
 	const [termin, alleSpieler, aufstellung] = await Promise.all([
 		spielTermin(spielId),
 		db.getSpielerListe(),

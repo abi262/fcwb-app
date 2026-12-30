@@ -1,7 +1,7 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { STATUS, naechsteOffeneEinheit } from '#lib/status.js';
-import { heute as heuteInZuerich } from '#lib/server/heute.js';
+import { heute as heuteInZuerich, saisonTag } from '#lib/server/heute.js';
 import { meldungAusUrl } from '#lib/meldungen.js';
 import { fortschritt, belohnungFuer } from '#lib/belohnung.js';
 import {
@@ -20,15 +20,15 @@ import {
 	saisonWochen
 } from '#lib/kabine.js';
 import { datumInZuerich, montagVon, positionText } from '#lib/planung.js';
-import { datumKurz } from '#lib/spielplan.js';
+import { datumKurz, spielWoche } from '#lib/spielplan.js';
 import { eigenerStand } from '#lib/trainerbereich.js';
 import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SYSTEM, freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import {
-	TEAMTRAINING_TAGE,
-	spieleTage,
+	spieleDieserWoche,
 	tagesDetails,
 	tageslage,
+	teamTageDerWoche,
 	wochenStreifen
 } from '#lib/tageslage.js';
 import { OVR_VORSCHLAG, ovrSimulation } from '#lib/ovr.js';
@@ -97,9 +97,12 @@ export async function load({ url, cookies }) {
 	// ARDOR XI (A3): situation of the day from units, team trainings (only in the season) and games of
 	// the official schedule; a game day carries the call-up of this player if the trainer made one (A5)
 	const spiele = await Promise.all(
-		spieleTage(nr).map(async (s) => ({ ...s, aufgebot: await aufgebotFuer(s.id, spieler._id) }))
+		spieleDieserWoche(saisonTag()).map(async (s) => ({
+			...s,
+			aufgebot: await aufgebotFuer(s.id, spieler._id)
+		}))
 	);
-	const teamTage = nr ? TEAMTRAINING_TAGE : [];
+	const teamTage = teamTageDerWoche(saisonTag());
 	const tagesInfo = {
 		heute,
 		einheiten,
@@ -127,8 +130,8 @@ export async function load({ url, cookies }) {
 		// Paket 23: preview of one day, chosen with ?tag=Mi (works without JavaScript), never saved
 		tagesDetails: tagesDetails({
 			...tagesInfo,
-			montag: montagVon(datumInZuerich()),
-			schwerpunkt: (nr && freigegebeneTeamwoche(team, nr)?.titel) || null
+			montag: montagVon(saisonTag()),
+			schwerpunkt: freigegebeneTeamwoche(team, spielWoche(saisonTag()))?.titel ?? null
 		}),
 		tagWahl: WOCHENTAGE.includes(url.searchParams.get('tag')) ? url.searchParams.get('tag') : null,
 		tagLang: WOCHENTAG_LANG[heute] ?? '',

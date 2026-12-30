@@ -9,8 +9,9 @@ import { DATEN_FEHLER, einheitenDerWoche, planDieserWoche } from '#lib/server/sp
 import { datumInZuerich, positionText } from '#lib/planung.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { teamwochenUebersicht } from '#lib/teamwoche.js';
-import { SPIELE, naechstesSpiel, datumKurz } from '#lib/spielplan.js';
+import { SPIELE, aktuellesSpielId, datumKurz } from '#lib/spielplan.js';
 import { TEAMTRAINING_ZEIT, naechstesTeamtraining } from '#lib/tageslage.js';
+import { saisonTag } from '#lib/server/heute.js';
 import { rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
 import {
 	KONFLIKT,
@@ -30,8 +31,9 @@ const TEAMZIEL_MAX = 120;
 // Daten», never invented numbers). The roster and the units stay below, under the same address.
 async function dashboard(uebersicht, wochenNr) {
 	const heute = datumInZuerich();
-	const spiel = naechstesSpiel(heute);
-	const termin = spiel ? await spielTermin(spiel.id) : null;
+	const spieltag = saisonTag(); // games and team trainings: the same rule as for the players
+	const spielId = aktuellesSpielId(spieltag);
+	const termin = spielId ? await spielTermin(spielId) : null;
 	const [rueck, aufstellung, einsaetze, team, berichte] = await Promise.all([
 		termin ? rueckmeldungenFuer(termin, { trainer: true }) : null,
 		termin ? db.getAufstellung(termin.terminId) : null,
@@ -43,7 +45,7 @@ async function dashboard(uebersicht, wochenNr) {
 	const z = rueck?.zusammenfassung ?? null;
 	const kommende = einsaetze.filter((e) => e.datum >= heute);
 	const woche = teamwochenUebersicht(team).find((w) => w.nr === wochenNr) ?? null;
-	const training = naechstesTeamtraining(heute);
+	const training = naechstesTeamtraining(spieltag);
 	return {
 		zentrale: steuerzentrale({
 			termin,
@@ -51,19 +53,19 @@ async function dashboard(uebersicht, wochenNr) {
 			aufstellung,
 			einsaetze: kommende,
 			berichte,
-			vergangeneSpiele: SPIELE.filter((s) => s.datum < heute),
+			vergangeneSpiele: SPIELE.filter((s) => s.datum < spieltag),
 			kader: uebersicht.length,
 			woche: woche ? { nr: woche.nr, status: woche.statusLabel } : null,
 			training: training && {
 				wann: `${training.tag}, ${datumKurz(training.datum)}`,
-				zeit: `${tageBis(training.datum, heute)} · ${TEAMTRAINING_ZEIT} Uhr`
+				zeit: `${tageBis(training.datum, spieltag)} · ${TEAMTRAINING_ZEIT} Uhr`
 			}
 		}),
 		termin: termin
 			? {
 					terminId: termin.terminId,
 					gegner: termin.gegner,
-					bis: tageBis(termin.datum, heute),
+					bis: tageBis(termin.datum, spieltag),
 					text: `${datumKurz(termin.datum)} · ${termin.zeit} · ${termin.gegner}`,
 					aufgebot: termin.aufgebot?.length ?? 0
 				}

@@ -73,7 +73,7 @@
 		{#if t}
 			<SpielPlakat
 				spiel={t}
-				titel={data.spiele.length ? 'Spiel dieser Woche' : 'Nächstes Spiel'}
+				titel={data.spielDieseWoche ? 'Spiel dieser Woche' : 'Nächstes Spiel'}
 				id="spiele-titel"
 			>
 				{#if data.saison && data.saison.modus !== 'Aufbau'}

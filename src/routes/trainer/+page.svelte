@@ -73,7 +73,11 @@
 <!-- next match with the replies; the main action only on the overview -->
 {#snippet spielKarte(mitAktion)}
 	<section class="karte dashboard" aria-labelledby="termin-titel">
-		<p class="label-klein">Nächstes Spiel{d.termin?.bis ? ` · ${d.termin.bis}` : ''}</p>
+		<p class="label-klein">
+			{#if d.termin && !d.termin.bis}Spiel dieser Woche{:else}Nächstes Spiel{d.termin
+					? ` · ${d.termin.bis}`
+					: ''}{/if}
+		</p>
 		{#if d.termin}
 			<h2 id="termin-titel">{d.termin.text.replaceAll(' · ', '\u00a0· ')}</h2>
 			{#if d.balken}

@@ -4,7 +4,7 @@
 //  - the line-up only once the trainer published it,
 //  - never private goals, reviews, health details or the plan of another player.
 import db from '#lib/db.js';
-import { SPIELE, naechstesSpiel } from '#lib/spielplan.js';
+import { SPIELE } from '#lib/spielplan.js';
 import {
 	bestaetigungNoetig,
 	reaktionenZaehlen,
@@ -12,10 +12,7 @@ import {
 	umfrageErgebnis,
 	zusammenfassung
 } from '#lib/teamlogik.js';
-import { TEAMTRAINING_TAGE, TEAMTRAINING_ZEIT, spieleTage } from '#lib/tageslage.js';
-import { wochenDaten } from '#lib/saisonreise.js';
-import { plusTage } from '#lib/planung.js';
-import { WOCHENTAGE } from '#lib/status.js';
+import { naechstesTeamtraining } from '#lib/tageslage.js';
 
 /** Appointment of a game from the official schedule with the stored game day (call-up, changed time) */
 export async function spielTermin(spielId) {
@@ -67,27 +64,18 @@ export async function rueckmeldungenFuer(termin, { trainer = false, spielerId = 
 	};
 }
 
-/** Game of the current season week, otherwise the next game from today (official schedule) */
-export function aktuellesSpielId(nr, heuteIso) {
-	const dieseWoche = spieleTage(nr)[0];
-	return dieseWoche?.id ?? naechstesSpiel(heuteIso)?.id ?? null;
-}
-
-/** Next team training of season week nr from weekday heute (Tuesday or Thursday), or null */
-export function trainingTermin(nr, heute) {
-	if (!nr) return null;
-	const tag = TEAMTRAINING_TAGE.find((t) => WOCHENTAGE.indexOf(t) >= WOCHENTAGE.indexOf(heute));
-	if (!tag) return null;
-	const datum = plusTage(wochenDaten(nr).von, WOCHENTAGE.indexOf(tag));
-	return {
-		art: 'training',
-		terminId: `training-${datum}`,
-		datum,
-		tag,
-		zeit: TEAMTRAINING_ZEIT,
-		aufgebot: null,
-		version: 1
-	};
+/** Next team training from a date on, as an appointment: the same one the trainer sees */
+export function trainingTermin(heuteIso) {
+	const training = naechstesTeamtraining(heuteIso);
+	return (
+		training && {
+			art: 'training',
+			terminId: `training-${training.datum}`,
+			...training,
+			aufgebot: null,
+			version: 1
+		}
+	);
 }
 
 /** An announcement as a player sees it: counts of reactions and votes, the own choice, no names */

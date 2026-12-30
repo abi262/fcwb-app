@@ -6,28 +6,22 @@ import {
 	gewaehlterSpieler,
 	planDieserWoche
 } from '#lib/server/spieler.js';
-import { heute as heuteInZuerich } from '#lib/server/heute.js';
+import { heute as heuteInZuerich, saisonTag } from '#lib/server/heute.js';
+import { spielWoche } from '#lib/spielplan.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
 import { freigegebeneTeamwoche } from '#lib/teamwoche.js';
 import { etappen } from '#lib/saisonreise.js';
 import {
-	TEAMTRAINING_TAGE,
 	TEAMTRAINING_ZEIT,
 	pflichtStand,
-	spieleTage,
+	spieleDieserWoche,
 	tagesDetails,
+	teamTageDerWoche,
 	wochenStreifen
 } from '#lib/tageslage.js';
 import { aufgebotFuer } from '#lib/server/team.js';
 import { DAUERN, trainingVorschlag } from '#lib/generator.js';
-import {
-	KATEGORIE_LABEL,
-	ORT_KURZ,
-	ORT_LABEL,
-	datumInZuerich,
-	montagVon,
-	positionText
-} from '#lib/planung.js';
+import { KATEGORIE_LABEL, ORT_KURZ, ORT_LABEL, montagVon, positionText } from '#lib/planung.js';
 import { STATUS_LABEL, WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
 import { SELBST_EINGETRAGEN } from '#lib/rangliste.js';
 
@@ -66,7 +60,7 @@ async function grundlagen(cookies) {
 		einheiten,
 		uebungen,
 		nr,
-		spiele: spieleTage(nr),
+		spiele: spieleDieserWoche(saisonTag()),
 		heute: heuteInZuerich()
 	};
 }
@@ -76,7 +70,7 @@ const freiwilligeAnzahl = (einheiten) =>
 
 export async function load({ cookies, url }) {
 	const { spieler, team, einheiten, uebungen, nr, spiele, heute } = await grundlagen(cookies);
-	const teamTage = nr ? TEAMTRAINING_TAGE : [];
+	const teamTage = teamTageDerWoche(saisonTag());
 
 	const kalender = WOCHENTAGE.map((tag) => ({
 		tag,
@@ -130,8 +124,8 @@ export async function load({ cookies, url }) {
 		streifen: wochenStreifen(tagesInfo),
 		tagesDetails: tagesDetails({
 			...tagesInfo,
-			montag: montagVon(datumInZuerich()),
-			schwerpunkt: (nr && freigegebeneTeamwoche(team, nr)?.titel) || null
+			montag: montagVon(saisonTag()),
+			schwerpunkt: freigegebeneTeamwoche(team, spielWoche(saisonTag()))?.titel ?? null
 		}),
 		// the proposal form uses «tag» as well: there it is the day of the new unit
 		tagWahl: !auswahl && WOCHENTAGE.includes(tag) ? tag : null,

@@ -2,12 +2,13 @@ import db from '#lib/db.js';
 import { figurFuer } from '#lib/aussehen.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER, gewaehlterSpieler } from '#lib/server/spieler.js';
-import { heute as heuteInZuerich } from '#lib/server/heute.js';
+import { saisonTag } from '#lib/server/heute.js';
 import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { SYSTEM, freigegebeneTeamwoche, saisonInfo, spieleDerWoche } from '#lib/teamwoche.js';
+import { SYSTEM, freigegebeneTeamwoche, saisonInfo } from '#lib/teamwoche.js';
 import { POSITION_LABEL, datumInZuerich } from '#lib/planung.js';
 import { ROLLEN, spotsFuer, spotsVon } from '#lib/aufstellung.js';
-import { TEAM } from '#lib/spielplan.js';
+import { TEAM, aktuellesSpielId, spielWoche } from '#lib/spielplan.js';
+import { spieleDieserWoche } from '#lib/tageslage.js';
 import { OVR_VORSCHLAG, ovrSimulation, teamOvr } from '#lib/ovr.js';
 import {
 	ANERKENNUNGEN,
@@ -23,7 +24,6 @@ import {
 	statistik
 } from '#lib/teamlogik.js';
 import {
-	aktuellesSpielId,
 	ankuendigungFuer,
 	rueckmeldungenFuer,
 	spielTermin,
@@ -80,20 +80,20 @@ export async function load({ cookies, url, locals }) {
 	const gewaehlt = url.searchParams.get('bereich');
 	const bereich = BEREICHE.some((b) => b.id === gewaehlt) ? gewaehlt : 'uebersicht';
 	const nr = aktuelleSaisonWoche(spieler);
-	const heute = heuteInZuerich();
 	const position = spieler.profil?.position ?? null;
 	const trainer = Boolean(locals.trainer);
 	const namen = Object.fromEntries(alleSpieler.map((s) => [s._id, s.name]));
 	const figuren = Object.fromEntries(alleSpieler.map((s) => [s._id, figurFuer(s)]));
 
 	// game of the week (or the next game) with call-up and replies; the next team training
-	const spielId = aktuellesSpielId(nr, datumInZuerich());
+	const heute = saisonTag();
+	const spielId = aktuellesSpielId(heute);
 	const termin = spielId ? await spielTermin(spielId) : null;
 	const spielRueck = termin
 		? await rueckmeldungenFuer(termin, { trainer, spielerId: spieler._id })
 		: null;
 	const aufstellung = termin ? await db.getAufstellung(termin.terminId) : null;
-	const training = trainingTermin(nr, heute);
+	const training = trainingTermin(heute);
 	const trainingRueck = training
 		? await rueckmeldungenFuer(training, { trainer, spielerId: spieler._id })
 		: null;
@@ -118,8 +118,9 @@ export async function load({ cookies, url, locals }) {
 		system: SYSTEM,
 		nr,
 		teamwoche: nr ? freigegebeneTeamwoche(team, nr) : null,
-		saison: nr ? saisonInfo(nr) : null,
-		spiele: nr ? spieleDerWoche(nr).spiele : [],
+		// kind of week and heading of the game: from the calendar, like the game itself
+		saison: saisonInfo(spielWoche(heute)),
+		spielDieseWoche: spieleDieserWoche(heute).length > 0,
 		position: position ? { label: POSITION_LABEL[position], rolle: ROLLEN[position] } : null,
 		markiert: spotsFuer(position),
 		antworten: ANTWORTEN,
@@ -235,12 +236,11 @@ export async function load({ cookies, url, locals }) {
 const zurueck = (bereich, meldung) => redirect(303, `/team?bereich=${bereich}&meldung=${meldung}`);
 
 // The appointment named in a form: the game of the week or the next team training, nothing else
-async function terminAusFormular(daten, spieler) {
+async function terminAusFormular(daten) {
 	const terminId = String(daten.get('terminId') ?? '');
-	const nr = aktuelleSaisonWoche(spieler);
-	const spielId = aktuellesSpielId(nr, datumInZuerich());
+	const spielId = aktuellesSpielId(saisonTag());
 	if (spielId && terminId === spielId) return spielTermin(spielId);
-	const training = trainingTermin(nr, heuteInZuerich());
+	const training = trainingTermin(saisonTag());
 	if (training && terminId === training.terminId) return training;
 	return null;
 }
@@ -300,7 +300,7 @@ export const actions = {
 		const spieler = await gewaehlterSpieler(cookies);
 		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
-		const termin = await terminAusFormular(daten, spieler);
+		const termin = await terminAusFormular(daten);
 		if (!termin) return fail(404, { fehler: 'Diesen Termin gibt es nicht (mehr).' });
 		// only called-up players for a game; everyone for team training
 		if (!darfAntworten(termin, spieler._id)) {
@@ -320,7 +320,7 @@ export const actions = {
 	gelesen: async ({ request, cookies }) => {
 		const spieler = await gewaehlterSpieler(cookies);
 		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
-		const termin = await terminAusFormular(await request.formData(), spieler);
+		const termin = await terminAusFormular(await request.formData());
 		if (!termin || !darfAntworten(termin, spieler._id)) {
 			return fail(403, { fehler: 'Für dieses Spiel bist du nicht aufgeboten.' });
 		}
@@ -367,7 +367,7 @@ export const actions = {
 		const spieler = await gewaehlterSpieler(cookies);
 		if (spieler.demo) return fail(403, { fehler: DEMO_TEAM_HINWEIS });
 		const daten = await request.formData();
-		const termin = await terminAusFormular(daten, spieler);
+		const termin = await terminAusFormular(daten);
 		if (!termin || termin.art !== 'spiel') return fail(404, { fehler: 'Keine Abstimmung offen.' });
 		const fuer = String(daten.get('fuer') ?? '');
 		const kandidaten = termin.aufgebot ?? ((await db.getSpielerListe()) ?? []).map((s) => s._id);

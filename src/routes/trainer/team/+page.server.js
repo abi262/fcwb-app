@@ -1,10 +1,9 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
-import { SPIELER_COOKIE } from '#lib/cookies.js';
-import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { datumInZuerich, positionText } from '#lib/planung.js';
-import { SPIELE, datumKurz } from '#lib/spielplan.js';
+import { saisonTag } from '#lib/server/heute.js';
+import { positionText } from '#lib/planung.js';
+import { SPIELE, aktuellesSpielId, datumKurz } from '#lib/spielplan.js';
 import { spotsVon } from '#lib/aufstellung.js';
 import {
 	ANTWORTEN,
@@ -17,7 +16,7 @@ import {
 	pruefeSpielbericht,
 	pruefeZeitaenderung
 } from '#lib/teamlogik.js';
-import { aktuellesSpielId, rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
+import { rueckmeldungenFuer, spielTermin } from '#lib/server/team.js';
 import { KONFLIKT, antwortBalken, erinnerungsText, revAus } from '#lib/trainerbereich.js';
 
 // ARDOR XI (A5): trainer tools of the team area. Protected by hooks.server.js (/trainer/**: only with a
@@ -37,16 +36,15 @@ const MELDUNGEN = {
 	stimme: 'Trainerstimme gespeichert (zählt doppelt, eine Stimme für Trainer und Co-Trainer).'
 };
 
-async function gewaehltesSpiel(url, cookies) {
+function gewaehltesSpiel(url) {
 	const gewuenscht = url.searchParams.get('spiel');
 	if (gewuenscht && SPIELE.some((s) => s.id === gewuenscht)) return gewuenscht;
-	// default: the game the selected player sees this week, else the next game
-	const spieler = await db.getSpieler(cookies.get(SPIELER_COOKIE) ?? '');
-	return aktuellesSpielId(aktuelleSaisonWoche(spieler), datumInZuerich()) ?? SPIELE[0].id;
+	// default: the game the players see as well (this calendar week, else the next one)
+	return aktuellesSpielId(saisonTag()) ?? SPIELE[0].id;
 }
 
-export async function load({ url, cookies, locals }) {
-	const spielId = await gewaehltesSpiel(url, cookies);
+export async function load({ url, locals }) {
+	const spielId = gewaehltesSpiel(url);
 	const [termin, alleSpieler, aufstellung, berichte, live] = await Promise.all([
 		spielTermin(spielId),
 		db.getSpielerListe(),
@@ -88,7 +86,7 @@ export async function load({ url, cookies, locals }) {
 		vorschlagElf: Object.values(aufstellung?.veroeffentlicht?.spots ?? {}),
 		// Paket 29: a finished live game can be taken over instead of typing everything again
 		liveBeendet: live?.status === 'beendet',
-		vorbei: termin.datum <= datumInZuerich(),
+		vorbei: termin.datum <= saisonTag(),
 		trainerGestimmt,
 		// Paket 16 (B3): open replies with the prepared reminder (copy text, nothing is sent)
 		erinnerung: {

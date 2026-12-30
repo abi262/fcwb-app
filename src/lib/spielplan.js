@@ -147,6 +147,15 @@ export function naechstesSpiel(heute, spiele = SPIELE) {
 	return spiele.find((s) => s.datum >= heute) ?? null;
 }
 
+/** Game the team is dealing with: the next one of this calendar week, on the day after it still the same
+ *  (report, vote), otherwise the next one. Same rule for players and trainers.
+ *  returns: id or null after the last game week */
+export function aktuellesSpielId(heute) {
+	const dieseWoche = spieleInWoche(spielWoche(heute));
+	const spiel = naechstesSpiel(heute, dieseWoche) ?? dieseWoche.at(-1) ?? naechstesSpiel(heute);
+	return spiel?.id ?? null;
+}
+
 /** Everything the schedule page needs for today's date (Europe/Zurich, "YYYY-MM-DD") */
 export function spielplan(heute, start = TRAININGSSTART) {
 	const naechstes = naechstesSpiel(heute);

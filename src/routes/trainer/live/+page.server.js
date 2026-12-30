@@ -2,11 +2,9 @@ import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { randomUUID } from 'node:crypto';
 import { DATEN_FEHLER } from '#lib/server/spieler.js';
-import { SPIELER_COOKIE } from '#lib/cookies.js';
-import { aktuelleSaisonWoche } from '#lib/kabine.js';
-import { datumInZuerich } from '#lib/planung.js';
-import { SPIELE, datumKurz } from '#lib/spielplan.js';
-import { aktuellesSpielId, spielTermin } from '#lib/server/team.js';
+import { saisonTag } from '#lib/server/heute.js';
+import { SPIELE, aktuellesSpielId, datumKurz } from '#lib/spielplan.js';
+import { spielTermin } from '#lib/server/team.js';
 import { berichtNachKorrektur } from '#lib/teamlogik.js';
 import { KONFLIKT, revAus } from '#lib/trainerbereich.js';
 import {
@@ -40,11 +38,10 @@ const MELDUNGEN = {
 	startelf: 'Tatsächliche Startelf gespeichert. Die Einsatzminuten rechnen damit.'
 };
 
-async function spielVon(url, cookies) {
+function spielVon(url) {
 	const gewuenscht = url.searchParams.get('spiel');
 	if (gewuenscht && SPIELE.some((s) => s.id === gewuenscht)) return gewuenscht;
-	const spieler = await db.getSpieler(cookies.get(SPIELER_COOKIE) ?? '');
-	return aktuellesSpielId(aktuelleSaisonWoche(spieler), datumInZuerich()) ?? SPIELE[0].id;
+	return aktuellesSpielId(saisonTag()) ?? SPIELE[0].id;
 }
 
 /** Starting eleven of the PUBLISHED line-up (only complete with 11 players) */
@@ -53,8 +50,8 @@ const startelfVon = (aufstellung) => {
 	return ids.length === 11 ? ids : null;
 };
 
-export async function load({ url, cookies, locals }) {
-	const spielId = await spielVon(url, cookies);
+export async function load({ url, locals }) {
+	const spielId = spielVon(url);
 	const [termin, alleSpieler, live, aufstellung, berichte] = await Promise.all([
 		spielTermin(spielId),
 		db.getSpielerListe(),

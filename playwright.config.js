@@ -11,6 +11,8 @@ if (existsSync('.env.test')) process.loadEnvFile('.env.test'); // does not overw
 verlangeTestDb(process.env);
 // Fixed weekday, so "Heute" / "Nächste" can be tested on any day: Wednesday
 process.env.FCWB_HEUTE = 'Mi';
+// Fixed date for games and team trainings: Wednesday of the first game week (game on Sunday 21.02.2027)
+process.env.FCWB_SAISONTAG = '2027-02-17';
 // ARDOR XI (A2): trainer code of the test server only (no secret: it only opens the trainer area of the
 // server Playwright builds itself against the test database). Locally it may come from .env.test.
 process.env.TRAINER_CODE ||= 'e2e-trainer-code';

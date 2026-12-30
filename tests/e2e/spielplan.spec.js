@@ -17,7 +17,8 @@ test('schedule shows team, ten games, the Sunday games and the OFV ranking with 
 	await expect(woche('21.02.2027')).toHaveText('Woche 5');
 	await expect(woche('03.04.2027')).toHaveText('Woche 11');
 	await expect(woche('10.04.2027')).toHaveText('Woche 12');
-	await expect(page.getByText('Erstes Teamtraining am Dienstag, 19.01.2027.')).toBeVisible();
+	// the test server runs on 17.02.2027 (FCWB_SAISONTAG), the text before the season is in spielplan.test.js
+	await expect(page.getByText('Heute ist Saisonwoche 5 der Rückrunde.')).toBeVisible();
 	await expect(
 		page.getByRole('heading', { name: 'Tabelle: OFV-Stand nach 9 Spielen' })
 	).toBeVisible();
