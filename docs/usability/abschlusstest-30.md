@@ -21,9 +21,9 @@
 
 ## Wer
 
-- **Ziel: fünf Personen, Minimum drei.** Vier Spieler (Codes Z1 bis Z4) und ein Trainer (TR-Z1). Beim Minimum: zwei Spieler und ein Trainer.
+- **Ziel: fünf Personen, Minimum zwei.** Bis zu vier Spieler (Codes Z1 bis Z4) und ein Trainer (TR-Z1). Stand 30.12.2026: ein Spieler und ein Trainer sind organisiert, weitere gesucht.
 - Verschiedene Erfahrung ist wichtiger als die Anzahl. Pro Person ankreuzen: kennt die App / kennt sie nicht, trainiert viel / wenig allein.
-- Mindestens **eine Person, die die App nicht kennt**. Wer schon früher getestet hat, bekommt den Vermerk «kennt die App» und seinen früheren Code nur in meiner privaten Liste.
+- Möglichst **eine Person, die die App nicht kennt**. Fehlt sie, steht das als Grenze im Bericht. Wer schon früher getestet hat, bekommt den Vermerk «kennt die App» und seinen früheren Code nur in meiner privaten Liste.
 - Fehlt der Trainer der 2. Mannschaft, darf eine andere Person die Rolle spielen. Dann heisst es im Bericht «Person in der Trainerrolle», nicht «Trainer».
 - Simulierte Personen und KI-Rollen zählen nicht.
 
@@ -110,8 +110,8 @@ Dann füllt die Person den SUS allein aus ([Wortlaut](../usability-test.md#61-su
 Festgelegt am 30.12.2026. Von mir bestätigt am: 🔲 _[Datum vor dem ersten Test eintragen]_. Danach werden sie nicht mehr geändert.
 
 1. **Aufgaben zählen**, nicht in Prozent: «3 von 4 ohne Hilfe, 1 mit Hinweis». O und H immer getrennt.
-2. **Zeiten:** alle Einzelwerte und der Median der gelösten Durchgänge. Lautes Denken kostet Zeit, darum sind es keine Leistungswerte.
-3. **SUS:** ungerade Aussagen Antwort − 1, gerade 5 − Antwort, Summe × 2.5. Unvollständige Bögen zählen nicht. Spieler und Trainer getrennt.
+2. **Zeiten:** alle Einzelwerte, der Median der gelösten Durchgänge erst ab drei Werten. Lautes Denken kostet Zeit, darum sind es keine Leistungswerte.
+3. **SUS:** ungerade Aussagen Antwort − 1, gerade 5 − Antwort, Summe × 2.5. Unvollständige Bögen zählen nicht. Spieler und Trainer getrennt. Mittelwert erst ab zwei Bögen derselben Rolle, immer mit n.
 4. **Befunde** heissen Z-B1, Z-B2 und so weiter, mit Person, Aufgabe und Beobachtung. Den Schweregrad 0 bis 4 setze ich.
 5. **Schlechte Ergebnisse** kommen genauso in das README wie gute.
 
@@ -123,7 +123,16 @@ Festgelegt am 30.12.2026. Von mir bestätigt am: 🔲 _[Datum vor dem ersten Tes
 | Andere Aufgabe: mindestens zwei Personen brauchen Hilfe                      | nur Text oder Platz dieser Stelle verbessern, keine neue Funktion     |
 | Ein Fehler **X** (falsch gespeichert und nicht bemerkt)                      | wird unabhängig von der Anzahl als Befund mit hoher Priorität geprüft |
 
-**Testen nur zwei Spieler,** genügt für eine Folge eine Person, die eine Aufgabe nicht löst (T oder A), oder zwei mit Hinweis. Das Ergebnis heisst dann «Hinweis», nicht «Beleg».
+**Je nach Anzahl Spieler gilt:**
+
+| Spieler  | Wann die Folge aus der Tabelle eintritt                                                           | So heisst es im Bericht                     |
+| -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 1        | Aufgabe nicht gelöst (T oder A). Nur Hinweis oder Zögern: als Beobachtung notieren, nichts ändern | «Einzelfall», keine Aussage über die Gruppe |
+| 2        | eine Person löst die Aufgabe nicht, oder beide brauchen einen Hinweis                             | «Hinweis»                                   |
+| 3 oder 4 | wie in der Tabelle: mindestens zwei Spieler                                                       | «Tendenz»                                   |
+
+Die Zeilen zu C6 und Fehler X gelten immer. D1 bis D4 mit einem einzigen Trainer sind immer ein «Einzelfall». Kommen später weitere Personen dazu, zählt die Zeile zur Endzahl der Spieler. Die schon
+notierten Ergebnisse bleiben, und die Aufgaben ändern sich zwischen den Personen nicht.
 
 Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhindern. Alles andere kommt als Grenze ins README.
 
@@ -140,7 +149,9 @@ Nach dem 07.01.2027 werden nur noch Fehler behoben, die einen Workflow verhinder
 
 ## Auswertung (leer bis zum Test)
 
-Rohdaten in die [CSV-Vorlage](rohdaten/abschlusstest-30-vorlage.csv) eintragen und als `abschlusstest-30-antworten.csv` speichern.
+**Getestet:** 🔲 … Spieler, … Trainer, davon … kannten die App noch nicht. Commit: 🔲
+
+Eine Zeile pro Person und Aufgabe, darum passt die Vorlage für zwei bis fünf Personen. Rohdaten in die [CSV-Vorlage](rohdaten/abschlusstest-30-vorlage.csv) eintragen und als `abschlusstest-30-antworten.csv` speichern.
 
 | Aufgabe | O   | H   | T   | A   | Zeiten je Person | Median | Fehler U / F / X | Befunde |
 | ------- | --- | --- | --- | --- | ---------------- | ------ | ---------------- | ------- |

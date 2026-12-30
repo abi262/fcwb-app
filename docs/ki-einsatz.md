@@ -814,7 +814,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Ein Gesamtlauf der E2E-Tests lief teilweise gegen vergessene alte Testserver. Er wurde verworfen und wiederholt.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 26](testbericht-ardor-xi-26.md). Voller E2E-Lauf: 460 bestanden, 17 übersprungen, 1 fehlgeschlagen
   (zeitabhängiger Test, danach mehrfach bestanden). Drehbuch in der lokalen App durchgespielt.
-- **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 26 ansehen]_
+- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026).
 
 ## Paket 27: Qualitätskontrolle und Abgabevorbereitung (27.12.2026, lokal)
 
@@ -838,7 +838,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Fehler der KI und Korrektur:** Frühere automatische Prüfungen bemerkten nicht, dass Wörter im Trainerbereich mitten im Wort brachen («Mannsch-aft»).
   Erst die Durchsicht der Bilder zeigte es. Neu prüft das ein Test.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 27](testbericht-ardor-xi-27.md).
-- **Was ich selbst geprüft habe:** 🔲 _[Änderungen aus Paket 27 ansehen]_
+- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026).
 
 ## KI-gestützte Browserprüfung der Vorschau #59 (28./29.12.2026, lokal)
 
@@ -880,7 +880,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Ein neuer Test von Claude Code mass zwei bewegte Knöpfe nacheinander und schlug einmal zu Unrecht an. Er ist korrigiert.
 - **Grenze:** Dass die neue Fassung verständlicher ist, ist eine Annahme. Sie ist automatisiert geprüft, nicht mit Menschen.
 - **[TEST] Prüfung mit Beleg:** [Prüfbericht 28](testbericht-ardor-xi-28.md).
-- **Was ich selbst geprüft habe:** Bildschirme mit ChatGPT einzeln durchgesehen, Reflexion bestätigt (29.12.2026).
+- **Was ich selbst geprüft habe:** Bildschirme mit ChatGPT einzeln durchgesehen, Reflexion bestätigt (29.12.2026). Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026).
 
 ## Paket 29: Final Design (29.12.2026, lokal)
 
@@ -892,7 +892,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Regelverstoss der KI:** Ein eigenes Bildskript schrieb zuerst Beispieldaten in eine leere, neue lokale Testdatenbank, obwohl der Auftrag das ausschloss. Betroffen
   war nur `fcwbDB_test` in einem Wegwerf-Container. Der Teil ist entfernt.
 - **Testerwartungen:** An neue Texte und Wege angepasst, weil ich die Texte so entschieden habe. Der Prüfzweck blieb gleich, die Fälle stehen im [Prüfbericht 29](testbericht-ardor-xi-29.md).
-- **Was ich selbst geprüft habe:** 🔲 _[lokale Vorschau von Paket 29 ansehen]_
+- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026).
 
 ## Nachweise vervollständigen (29.12.2026, lokal)
 
@@ -926,7 +926,14 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
   Frage 80 zerstört. Beides ist korrigiert.
 - **Von den Agenten gefunden und korrigiert:** Der erste Plan für den Abschlusstest liess Auslassen und Korrigieren weg. Dazu mehrere zu günstige oder veraltete Aussagen zur Evaluation.
 - **Nicht getan:** kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
-- **Was ich selbst geprüft habe:** 🔲 _[Paket 30 ansehen, Entscheidungsregister und Befundketten gegenlesen]_
+- **Was ich selbst geprüft habe:** Änderungen gelesen und kontrolliert (meine Angabe, 30.12.2026). 🔲 _[Daten und Gründe im Entscheidungsregister bestätigen]_
+
+### Nachtrag vom 30.12.2026
+
+- **[PL] Entscheide und Angaben:** eigene Datenbank `fcwbDB_demo` für die Bewertung, Herkunft der Charaktere, Zuordnung der Sprachnachrichten, Stand der Testpersonen, Freigabe zum Push auf PR #59. Kein Merge, kein Produktionsdeployment.
+- **[KI] Claude Code mit Claude Opus 5.6:** Zuordnung vom 15.11. an der Originalabgabe zu Übung 9 geprüft, Einrichtung der Datenbank und eine nur lesende Namensprüfung vorbereitet, Auswertungsregeln auf zwei bis fünf Personen erweitert.
+- **Fehler der KI:** Die Unterlagen nannten die Trainerantwort «ohne Original», ohne den Übermittlungsweg aus der Abgabe zu nennen. Und die erste Fassung der Datenbankeinrichtung hätte eine nur halb gefüllte Datenbank für vollständig gehalten.
+- **Nicht ausgeführt:** Die Namensprüfung und der erste Produktions-Build. Beides braucht mich.
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

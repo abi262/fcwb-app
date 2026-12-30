@@ -14,8 +14,13 @@ Zitate. Aufnahmen, Namen und Chats bleiben privat und liegen nicht im Repository
 | 22.11.2026 | **B3** | Trainer der 2. Mannschaft                  | Rückmeldung zum Prototyp 1 |
 | 08.12.2026 | **B3** | derselbe Trainer, nicht nochmals gezählt   | Rückmeldung zum Prototyp 2 |
 
-**Offen:** Meine Zusammenfassung aus Übung 9 enthält auch Antworten des Trainers vom 15.11.2026. Dafür liegt kein Original vor. Die beiden späteren
-Nachrichten sind kein Ersatz. Diese Angaben sind unten mit **[Zusammenfassung]** markiert.
+**Am 15.11.2026 gibt es zwei verschiedene Quellen** (geprüft am 30.12.2026 an der Originalabgabe zu Übung 9, Kapitel 2, und von mir bestätigt):
+
+- Die **Sprachnachricht** vom 15.11. stammt vom Spieler **B2**, nicht vom Trainer.
+- Die Antworten des **Trainers** (B3) kamen laut Abgabe am selben Tag **per WhatsApp** auf meinen Fragebogen. Belegt sind sie durch meine Zusammenfassung in der Abgabe. Den Chat
+  selbst habe ich nicht vorgelegt, und ob es Text oder Ton war, steht dort nicht. Diese Angaben sind unten mit **[Zusammenfassung]** markiert.
+
+Vom Trainer stammen die Sprachnachrichten vom 22.11. und 08.12. Sie kamen erst nach der Bedarfserhebung.
 
 **Informelles Gespräch:** Vor dem 22. November habe ich mit dem Trainer informell über die Projektidee gesprochen (meine Angabe, 29.12.2026). Es gibt keine
 Notizen, und es war keine Befragung. Es zählt deshalb nicht als Quelle. Die Personas im README heissen Timo, Reto und Sandro. Das sind frei gewählte Pseudonyme.
@@ -32,7 +37,7 @@ dürfen darum nicht zusammengezählt werden.
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
 | **B1**, Führungsspieler   | Trainiert in der Pause momentan kaum, plant einen späteren Einstieg. Manche im Team haben aus seiner Sicht eher allgemeine Fitnessziele. | **Gemeinsam:** gemeinsames Ziel, früher Plan, Hinweise, etwas zum Abhaken            | Nachricht 13.11., 00:12–02:57 und 04:41–06:29 |
 | **B2**, regulärer Spieler | Trainiert gern allein, am ehesten abends: Joggen, Intervalle, bekannte Stabilisationsübungen. Will wieder fit werden.                    | **Selbstständig:** allein durchführbar, wenig Vorgaben. Beim Joggen kaum Tipps nötig | Nachricht 15.11., 00:04–01:30                 |
-| **B3**, Trainer           | Sieht nicht, wer geübt hat. Der Gruppenchat ist mühsam, nicht alle lesen mit.                                                            | **Überblick mit wenig Aufwand:** Nachweis, Übungen nach Position                     | **[Zusammenfassung]** 15.11., Original fehlt  |
+| **B3**, Trainer           | Sieht nicht, wer geübt hat. Der Gruppenchat ist mühsam, nicht alle lesen mit.                                                            | **Überblick mit wenig Aufwand:** Nachweis, Übungen nach Position                     | **[Zusammenfassung]** WhatsApp 15.11.         |
 
 **Spannung:** B1 möchte mehr gemeinsame Orientierung, B2 kommt allein gut zurecht. Daraus entstand die Gestaltungsfrage: _Wie gibt die App
 Orientierung und lässt trotzdem selbstständiges Training zu?_ Die Antwort ist ein gemeinsamer Wochenrahmen mit freien Möglichkeiten: verschieben,
@@ -48,13 +53,14 @@ Diese Angaben haben die App beeinflusst. In der Auswertung der Originale kommen 
 
 ### Von der Befragung zur Persona
 
-Die drei Proto-Personas entstanden **vor** der Befragung (Übung 8). Die Befragung hat sie geprüft und verändert.
+Die drei Proto-Personas stehen in Übung 9, Kapitel 1. Laut Abgabe beruhen sie auf Annahmen, die ich danach mit dem Fragebogen geprüft habe. Die abgegebene Fassung enthält bereits
+einzelne Angaben aus den Antworten.
 
 | Persona (Rolle) | Annahme oder Rolle                      | Was die Befragung ergab                                                                                         |
 | --------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Spieler         | weiss nicht, was er trainieren soll     | **Nur teilweise bestätigt.** B2 hat vertraute Übungen und trainiert gern allein. Nützlich sind Ablauf und Ziel. |
 | Führungsspieler | wünscht sich ein gemeinsames Ziel       | Bestätigt (B1). Neu: Er zweifelt, ob alle mitmachen. Zuerst sind ambitionierte Spieler angesprochen.            |
-| Trainer         | hat Wissen, aber keinen passenden Kanal | **[Zusammenfassung]** bestätigt, ohne Original                                                                  |
+| Trainer         | hat Wissen, aber keinen passenden Kanal | **[Zusammenfassung]** bestätigt                                                                                 |
 
 ## Teil 2: Rückmeldungen des Trainers zum Prototyp (B3)
 
@@ -122,6 +128,7 @@ Auswahl der Übungen rechnet mit einer Position, der Planvorschlag mit einem Sch
 
 - [x] Vier Sprachnachrichten den drei Personen zugeordnet (27.12.2026)
 - [ ] Sinngemässe Aussagen beim Anhören gegengeprüft
-- [ ] Originalnachweis der Trainerantwort vom 15.11.2026 gefunden, sonst bleibt der Vermerk **[Zusammenfassung]**
+- [x] Zuordnung vom 15.11.2026 geklärt: Sprachnachricht von B2, WhatsApp-Antwort von B3 (30.12.2026)
+- [ ] WhatsApp-Chat des Trainers vom 15.11.2026 angesehen, sonst bleibt der Vermerk **[Zusammenfassung]**
 - [ ] Fragen ergänzt, wie ich sie tatsächlich gestellt habe
 - [x] Keine Namen, Chatverläufe oder Audiodateien im Repository

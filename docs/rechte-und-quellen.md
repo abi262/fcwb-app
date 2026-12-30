@@ -25,6 +25,9 @@
   von der KI geprüft.
 - Persönliche Charaktere bleiben ausschliesslich lokal.
 
+**Entstehung der Charaktere (meine Angabe, 30.12.2026):** Die Konzepte stammen aus meinen eigenen gestalterischen Vorstellungen. Ich beschrieb Erscheinungsbild, Ausstrahlung, Farben, Trikots und
+gewünschte Wirkung, ChatGPT erzeugte die Bilder. Über mehrere Durchgänge beurteilte ich die Ergebnisse, verlangte Anpassungen und wählte die endgültigen Varianten.
+
 **Quelle zu den KI-Bildern:** OpenAI, [Nutzungsbedingungen für Europa](https://openai.com/de-DE/policies/eu-terms-of-use/), gültig auch für die Schweiz, Stand 16. Januar 2026, gelesen am 29.12.2026 von Claude Code. Für dieses Projekt wichtig:
 
 | Abschnitt                | Inhalt in eigenen Worten                                                                                  | Folge für das Projekt                                                                             |
@@ -60,15 +63,15 @@ genannt ([Designentscheide 22](designentscheide-22.md)). Figuren, Namen oder Log
 Stand 29.12.2026, geprüft von Claude Code auf die bekannten Vornamen. Texte, PDF und 404 Bilder mit Suche und Texterkennung, Skizzen und Protokolle von Auge. Generierte Figuren- und Trikotbilder
 wurden nicht einzeln gelesen. Eine Zuordnung von Pseudonymen zu Personen wird nirgends veröffentlicht.
 
-| Ort                                         | Ergebnis                                                                                                                                                 | Stand |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                       | ✅    |
-| Figma-Mockup                                | neun Vorkommen von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                    | ✅    |
-| Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text | ✅    |
-| Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                              | ✅    |
-| Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                | ✅    |
-| GitHub ausserhalb der aktuellen Dateien     | frühere Stände und ein Issue enthalten noch Vornamen. Der Verlauf bleibt nach meinem Entscheid unverändert                                               | ⚠️    |
-| Live-Datenbank                              | nicht geprüft, kein Zugriff durch die KI                                                                                                                 | 🔲    |
+| Ort                                         | Ergebnis                                                                                                                                                                                      | Stand |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                                                            | ✅    |
+| Figma-Mockup                                | neun Vorkommen von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                                         | ✅    |
+| Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text                                      | ✅    |
+| Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                                                                   | ✅    |
+| Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                                                     | ✅    |
+| GitHub ausserhalb der aktuellen Dateien     | frühere Stände und ein Issue enthalten noch Vornamen. Der Verlauf bleibt nach meinem Entscheid unverändert                                                                                    | ⚠️    |
+| Live-Datenbank `fcwbDB`                     | Meines Wissens keine echten Spielernamen mehr (meine Angabe, 30.12.2026). **Technisch nicht bestätigt.** [Prüfung vorbereitet](abgabe-checkliste.md#namen-in-der-alten-live-datenbank-prüfen) | 🔲    |
 
 ## Was noch offen ist
 

@@ -7,24 +7,24 @@
 ## Aktueller Stand (30.12.2026, Paket 30)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 29 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59) (`fbf1f2f`, CI bestanden), Paket 30 nur lokal.
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 30 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59). Push am 30.12.2026 von mir freigegeben, Merge noch nicht.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                                                         | Pflicht?                 | Betrifft                  | Bis                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------- | -------------------- |
-| 1   | Paket 30 ansehen und den Push auf PR #59 freigeben, CI abwarten                                                                                                                 | empfohlen                | Qualität, Bedienbarkeit   | 31.12.               |
-| 2   | Regeln im [Abschlusstest](usability/abschlusstest-30.md#auswertungsregeln-vor-dem-test-festgelegt) bestätigen, dann drei bis fünf Personen testen, Montag bis Freitag           | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit | 06.01.               |
-| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                          | empfohlen                | Bedienbarkeit             | 06.01.               |
-| 4   | Ergebnisse auswerten und eintragen lassen, auch schlechte                                                                                                                       | mit Nr. 2                | Evaluation                | 07.01.               |
-| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                        | empfohlen                | Datenschutz, Organisation | 07.01.               |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))          | **ja**                   | Mindestanforderung        | 07.01.               |
-| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                                  | **ja**                   | Kernfunktion              | 08.01.               |
-| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                            | **ja**                   | Dokumentation und Video   | 08.01.               |
-| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                               | **ja**                   | Abgabe                    | 09.01., Frist 10.01. |
-| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                 | empfohlen                | Vorgehen, KI-Deklaration  | 08.01.               |
-| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). Original der Trainerantwort vom 15.11. suchen (Frage 80) | empfohlen                | Evaluation, Vorgehen      | 08.01.               |
-| 12  | Namen in der alten Live-Datenbank `fcwbDB` prüfen                                                                                                                               | empfohlen                | Datenschutz               | 07.01.               |
+| Nr. | Aufgabe                                                                                                                                                                                                      | Pflicht?                 | Betrifft                  | Bis                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------- | -------------------- |
+| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                           | empfohlen                | Qualität, Bedienbarkeit   | 31.12.               |
+| 2   | Regeln im [Abschlusstest](usability/abschlusstest-30.md#auswertungsregeln-vor-dem-test-festgelegt) bestätigen, dann zwei bis fünf Personen testen, Montag bis Freitag. Organisiert: ein Spieler, ein Trainer | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit | 06.01.               |
+| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                       | empfohlen                | Bedienbarkeit             | 06.01.               |
+| 4   | Ergebnisse auswerten und eintragen lassen, auch schlechte                                                                                                                                                    | mit Nr. 2                | Evaluation                | 07.01.               |
+| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                     | empfohlen                | Datenschutz, Organisation | 07.01.               |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                       | **ja**                   | Mindestanforderung        | 07.01.               |
+| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                                                               | **ja**                   | Kernfunktion              | 08.01.               |
+| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                         | **ja**                   | Dokumentation und Video   | 08.01.               |
+| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                                                            | **ja**                   | Abgabe                    | 09.01., Frist 10.01. |
+| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                              | empfohlen                | Vorgehen, KI-Deklaration  | 08.01.               |
+| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. suchen (Frage 80)                               | empfohlen                | Evaluation, Vorgehen      | 08.01.               |
+| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                               | empfohlen                | Datenschutz               | 07.01.               |
 
 **Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23.
 
@@ -40,25 +40,26 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 | In `fcwbDB` fehlt der Beispielkader. Das Seed-Skript lehnt diese Datenbank ab               | Nur wenige Spieler, leere Rangliste und Aufstellung                                     | [seed.js](../scripts/seed.js)                           |
 | Der Trainer-Code ist nur für Vorschauen eingerichtet (in Netlify nachgesehen am 27.12.2026) | Trainer-Bereich bleibt geschlossen, Workflow C ist nicht prüfbar                        | [rolle.js](../src/lib/server/rolle.js)                  |
 
-**Zwei Wege, einen davon wähle ich 🔲.** Beide lassen die alte Datenbank `fcwbDB` unberührt.
+**Entschieden am 30.12.2026 (ich): Weg A, eigene Datenbank `fcwbDB_demo`.** Die Einrichtung liegt in [`netlify.toml`](../netlify.toml) und wirkt erst mit dem Merge. Die alte Datenbank `fcwbDB` bleibt unberührt. Weg B steht
+nur noch zum Vergleich da.
 
-|          | A: eigene Beispieldatenbank `fcwbDB_demo` (empfohlen)                                                           | B: Datenbank der Vorschau `fcwbDB_preview`                                         |
+|          | A: eigene Beispieldatenbank `fcwbDB_demo` (gewählt)                                                             | B: Datenbank der Vorschau `fcwbDB_preview`                                         |
 | -------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Trennung | Produktion, Vorschau und Tests haben je eine eigene Datenbank                                                   | Produktion und Vorschau teilen sich eine                                           |
 | Risiko   | Kleine Codeänderung: Der erste Produktions-Build füllt die leere Datenbank einmal, spätere Builds ändern nichts | **Jeder Vorschau-Build löscht die Daten der Live-App**, auch während der Bewertung |
-| Aufwand  | vorbereitete Änderung einspielen und auf PR #59 prüfen                                                          | keine Codeänderung                                                                 |
+| Aufwand  | eingebaut, vor dem Merge auf PR #59 prüfen                                                                      | keine Codeänderung                                                                 |
 | Geprüft  | Regeln mit Unit-Tests. Der erste Lauf auf Netlify ist **nicht** geprüft                                         | Datenbank läuft seit dem 22.12. in der Vorschau                                    |
 
 Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die Startseite, der Trainer-Bereich meldet aber einen Fehler (lokal geprüft am 30.12.2026).
 
-1. [ ] Weg wählen. Bei A zuerst die vorbereitete Änderung einspielen und auf PR #59 pushen, CI abwarten.
+1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 abwarten.
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`: Guthaben und Abrechnungsperiode ansehen (laut Netlify endet sie am 30.12.2026). Es braucht Guthaben für mindestens zwei Builds, und der Plan muss bis nach der Bewertung laufen.
-3. [ ] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` setzen (je mindestens 8 Zeichen, verschieden). Bei B zusätzlich `DB_NAME` = `fcwbDB_preview`. Bei A steht der Name in `netlify.toml`,
-       dann darf in Netlify **kein** anderes `DB_NAME` für Production stehen.
+3. [ ] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` setzen (je mindestens 8 Zeichen, verschieden). `DB_NAME` steht in `netlify.toml`,
+       darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
 4. [ ] Prüfen, dass das Datenbankkonto in `DB_URI` auf die gewählte Datenbank lesen und schreiben darf (MongoDB Atlas, «Database Access»).
 5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
 6. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
-7. [ ] Live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
+7. [ ] Im Build-Protokoll nachsehen: `Beispieldaten in "fcwbDB_demo" gespeichert`. Fehlt die Zeile oder bricht der Build ab, bleibt die alte Version online. Dann live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
        `/trainer` ohne Code gesperrt · mit Code offen · Workflow C: erfassen, ändern, löschen · Seite neu laden, Stand bleibt.
 8. [ ] Alte PRs #52, #37, #44 und #45 schliessen. Bei Weg B **danach keinen PR mehr bauen**.
 9. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
@@ -79,6 +80,20 @@ Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die St
 keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in Production auf `fcwbDB_preview` zugreifen darf.
 **Verworfen:** `fcwbDB` neu füllen (überschreibt Daten und bräuchte eine Lockerung der Seed-Sperre) und nur die Vorschau abgeben (die Live-Adresse und
 `main` blieben veraltet).
+
+### Namen in der alten Live-Datenbank prüfen
+
+Vorbereitet am 30.12.2026, **nicht ausgeführt**. [`namen-pruefung.js`](../scripts/namen-pruefung.js) liest nur und zeigt nur Zahlen, keine Namen, Texte oder Kennungen. Ich starte es selbst im Projektordner mit der `.env`:
+
+```powershell
+node --env-file=.env scripts/namen-pruefung.js --nur-lesen
+```
+
+1. [ ] «davon andere Namen» ist 0: Die Profile enthalten nur bekannte Beispielnamen. Ist die Zahl grösser, in MongoDB Atlas unter `fcwbDB` → `spieler` selbst nachsehen. Es kann auch ein harmloser Beispielname sein.
+2. [ ] Freiwillig auch die Texte prüfen: echte Namen in eine Datei **ausserhalb** des Projektordners schreiben, eine Zeile pro Name, und `--namen=C:/privat/namen.txt` anhängen. Die Datei danach löschen.
+3. [ ] Nur das Ergebnis eintragen, zum Beispiel «0 andere Namen», nie die Namen.
+
+Nach dem Merge benutzt die App `fcwbDB` nicht mehr. Ob ich die alte Datenbank dann lösche, entscheide ich nach der Bewertung.
 
 **ZIP prüfen (nach dem letzten Commit):**
 

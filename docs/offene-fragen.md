@@ -360,7 +360,7 @@ entschieden.
 79. **Umfang der Zustimmung zum Expertenbericht E1.** _Geklärt am 29.12.2026 (ich): Anonymisierte Veröffentlichung erlaubt. [Abschrift ohne Bilder und Metadaten](usability/experten-review-E1.md) aufgenommen._
     - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
     - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.
-80. **Originalnachweis der Trainerantwort vom 15.11.2026.** _Ergänzt am 29.12.2026 (ich): Vor dem 22. November gab es ein informelles Gespräch über die Projektidee. Ein Original der Antwort vom 15.11. ist es nicht, der Vermerk «Zusammenfassung» bleibt._
+80. **Originalnachweis der Trainerantwort vom 15.11.2026.** _Ergänzt am 29.12.2026 (ich): Vor dem 22. November gab es ein informelles Gespräch über die Projektidee. Ein Original der Antwort vom 15.11. ist es nicht, der Vermerk «Zusammenfassung» bleibt. Geklärt am 30.12.2026: Die Sprachnachricht vom 15.11. stammt vom Spieler B2. Die Trainerantwort kam laut Übung 9 per WhatsApp. Offen ist nur, ob der Chat noch vorhanden ist._
     - Kontext: Die vier Sprachnachrichten sind zugeordnet (B1, B2, zweimal B3). Die Antwort des Trainers aus Übung 9 steht nur in meiner Zusammenfassung.
     - Vorschlag: im Chat suchen. Sonst bleibt der Vermerk «Zusammenfassung» ([Befragung](usability/befragung-uebung9.md)).
 81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
