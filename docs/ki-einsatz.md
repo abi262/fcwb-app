@@ -956,7 +956,8 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[PL] Auftrag:** Projekt nochmals streng gegen das Raster prüfen, freigegebene lokale Verbesserungen umsetzen. Keine neuen Funktionen, kein Push.
 - **[PL] Eigene Angaben:** Zum Abschlusstest habe ich je Aufgabe nachgetragen, was ich erinnere. Dabei zeigte sich, dass Z1 bei C5 eine Erklärung brauchte. Die Angaben hat ChatGPT/Codex mit mir gesammelt.
 - **[KI] Claude Code mit Claude Opus 5.6:** Aussagen zum Abschlusstest in README, Auswertung, Rohdaten, Issue Map und Befundketten berichtigt, die [Tabelle der fünf Entscheide](../README.md#von-der-information-zum-entscheid) aus vorhandenen Belegen zusammengestellt, die Abgrenzung in 4.2
-  mit den Vorlesungsunterlagen verglichen, Links und Vorlage geprüft.
+  mit den Vorlesungsunterlagen verglichen, Links und Vorlage geprüft. Ein Review-Agent (dieselbe Art KI, keine unabhängige Person) las den Code.
+- **Dabei gefunden:** Die Anleitung zum lokalen Einrichten führte zu einer leeren App ohne Trainer-Bereich. Sie ist ergänzt, aber nicht auf einem frischen Computer ausprobiert. Drei Schwächen im Code liegen mir zur Entscheidung vor, geändert ist nichts.
 - **Fehler der KI:** «Alle Aufgaben ohne Hilfe» stand an vielen Stellen, obwohl nur eine Gesamtangabe vorlag. Und 4.2 stellte Methoden als zusätzlich dar, ohne zu sagen, dass die Vorlesung sie erwähnt. Beides ist berichtigt.
 - **Nicht getan:** keine Codeänderung, kein Test mit Menschen, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
 - **Was ich selbst geprüft habe:** 🔲 _[Tabelle der fünf Entscheide und Angaben zum Abschlusstest gegenlesen]_

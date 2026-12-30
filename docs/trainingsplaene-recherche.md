@@ -19,7 +19,7 @@
 - Das FIFA 11+ ist ein Aufwärmprogramm von rund 20 Minuten. Es hat drei Teile: Laufübungen am Anfang,
   Kraft-, Sprung- und Gleichgewichtsübungen in der Mitte (je in drei Schwierigkeitsstufen) und Laufübungen am
   Schluss. Es braucht nur Hütchen und einen Ball. ([FIFA 11+ Referenz-Manual](https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf),
-  von einem Verband veröffentlichte Kopie; Struktur auch beschrieben bei [Sadigursky et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/))
+  von einem Verband veröffentlichte Kopie, am 30.12.2026 nicht mehr abrufbar; Struktur auch beschrieben bei [Sadigursky et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/))
 - Wirkung: Eine systematische Übersicht mit sechs randomisierten Studien fand rund **30 % weniger Verletzungen**
   (relatives Risiko 0.70; die Studien unterschieden sich aber stark) ([Sadigursky et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/)).
   Eine Meta-Analyse im BJSM kam auf rund 39 % weniger Verletzungen (zweite Hand, zitiert in derselben Suche).

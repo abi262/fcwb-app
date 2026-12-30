@@ -98,7 +98,7 @@ Nach dem Merge benutzt die App `fcwbDB` nicht mehr. Ob ich die alte Datenbank da
 **ZIP prüfen (nach dem letzten Commit):**
 
 - [ ] Zuerst lokales `main` auf den Stand von GitHub bringen, dann `npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe`
-- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 46 MB (gemessen am 27.12.2026, vorher 104 MB)
+- [ ] Dateigrösse mit der Grenze auf Moodle vergleichen: rund 54 MB (Probe-ZIP vom 30.12.2026)
 - [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
 - [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
 - [ ] Commit-Nummer des ZIP stimmt mit dem Stand auf GitHub überein
