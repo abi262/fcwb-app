@@ -1,8 +1,8 @@
-# Issue Map nach Übung 14 (Usability Evaluation)
+# Issue Map nach der Übung «Usability Evaluation» (SW14)
 
 > **Nachträgliche Auswertung, erstellt am 29.12.2026.** Die Befunde stammen aus den Tests vom 16. bis 29.12.2026 und standen bisher nur in Tabellen. Hier sind
 > sie pro Person und Arbeitsschritt geordnet, wie es die Übung verlangt. Kein Befund und kein Schweregrad ist neu. Zusammengestellt von Claude Code aus dem
-> [Testplan](../usability-test.md) und dem [Nachtest](nachtest.md).
+> [Testplan](../usability-test.md) und dem [Nachtest](nachtest.md). Ergänzt am 30.12.2026 um Z1 und TR-Z1 aus dem [Abschlusstest](abschlusstest-30.md#ergebnisse).
 
 ## Arbeitsschritte
 
@@ -30,8 +30,11 @@ Die Zahl in Klammern ist der Schweregrad. «–» heisst: in diesem Schritt kein
 | N1 (Nachtest)                | –                                   | –                   | –                                       | N-B1          | –                   |
 | N3 (Nachtest)                | N-B5                                | –                   | –                                       | N-B4          | –                   |
 | TR-N1 (Nachtest)             | –                                   | –                   | –                                       | –             | N-B2, N-B3          |
+| Z1 (Abschlusstest)           | Z-B1 (geringfügig)                  | –                   | –                                       | –             | –                   |
+| TR-Z1 (Abschlusstest)        | –                                   | –                   | –                                       | –             | Z-W1 Wunsch         |
 
 - **Testaufbau, nicht App:** R2-1 (3, Testdaten nicht zurückgesetzt) und R2-16 (1, Zeitangabe im Aufgabenblatt).
+- **Z1 und TR-Z1:** Laut Testleiter schlossen beide alle gestellten Aufgaben ohne Hilfe ab (mündlich, nachträglich zusammengefasst). Einzelne Aufgaben sind nicht dokumentiert. «–» heisst nur, dass nichts gemeldet wurde.
 - **N2** nannte keinen Befund, füllte aber auch keinen SUS-Bogen aus.
 - Dieselben Befunde wie T1 stehen auch im Expertenreview E1. Es ist dieselbe Person und zählt darum nicht doppelt.
 
@@ -43,45 +46,47 @@ Schweregrade von Runde 1, Runde 2 und Folgetest sind bestätigt, die Werte zu N-
 
 ### Hohe Priorität
 
-| Issue | Was ist passiert?                                  | Handlungsempfehlung         | Stand                                                             | Mit Menschen nachgeprüft?                                                                                                                            |
-| ----- | -------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1-1  | Trainer-Bereich nur mit Hilfe gefunden             | Einstieg sichtbar machen    | umgesetzt ([4.1.4](../../README.md#414-korrekturen-nach-runde-1)) | ja, T1 tippte zuerst auf den neuen Link (n = 1)                                                                                                      |
-| R2-2  | Bestätigung unter der Liste nicht gesehen          | Meldung oben anzeigen       | umgesetzt (4.1.23)                                                | nein                                                                                                                                                 |
-| R2-5  | Ersetzte Einheit zeigt weiter die alte Übung       | echte Aktivität als Titel   | umgesetzt (4.1.23)                                                | nein                                                                                                                                                 |
-| R2-7  | Einrichten bei bestehendem Profil nicht auffindbar | fester Platz im Profil      | umgesetzt, «Trainingsprofil bearbeiten» im Reiter Profil          | nein                                                                                                                                                 |
-| R2-9  | Trainer-Kopf nennt den falschen Spieler            | neutralen Untertitel zeigen | umgesetzt                                                         | nein                                                                                                                                                 |
-| R2-12 | Eintrag für ein Turnier nicht gefunden             | sichtbarer Knopf            | umgesetzt (4.1.13, 4.1.23)                                        | Folgetest: 3 von 3 gelöst, eine Person mit Hinweis. In Paket 29 ist der Knopf wieder schwächer, das prüft C4 im [Abschlusstest](abschlusstest-30.md) |
+| Issue | Was ist passiert?                                  | Handlungsempfehlung         | Stand                                                             | Mit Menschen nachgeprüft?                                                                                                                                                                                                     |
+| ----- | -------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1-1  | Trainer-Bereich nur mit Hilfe gefunden             | Einstieg sichtbar machen    | umgesetzt ([4.1.4](../../README.md#414-korrekturen-nach-runde-1)) | ja, T1 tippte zuerst auf den neuen Link (n = 1)                                                                                                                                                                               |
+| R2-2  | Bestätigung unter der Liste nicht gesehen          | Meldung oben anzeigen       | umgesetzt (4.1.23)                                                | nein                                                                                                                                                                                                                          |
+| R2-5  | Ersetzte Einheit zeigt weiter die alte Übung       | echte Aktivität als Titel   | umgesetzt (4.1.23)                                                | nein                                                                                                                                                                                                                          |
+| R2-7  | Einrichten bei bestehendem Profil nicht auffindbar | fester Platz im Profil      | umgesetzt, «Trainingsprofil bearbeiten» im Reiter Profil          | nein                                                                                                                                                                                                                          |
+| R2-9  | Trainer-Kopf nennt den falschen Spieler            | neutralen Untertitel zeigen | umgesetzt                                                         | nein                                                                                                                                                                                                                          |
+| R2-12 | Eintrag für ein Turnier nicht gefunden             | sichtbarer Knopf            | umgesetzt (4.1.13, 4.1.23)                                        | Folgetest: 3 von 3 gelöst, eine Person mit Hinweis. In Paket 29 ist der Knopf wieder schwächer. [Abschlusstest](abschlusstest-30.md#ergebnisse): Z1 brauchte laut Gesamtangabe keine Hilfe, C4 ist nicht einzeln dokumentiert |
 
 ### Tiefe Priorität
 
-| Issue      | Was ist passiert?                                                 | Handlungsempfehlung                | Stand                                                                                             |
-| ---------- | ----------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
-| R1-2       | Beim Einrichten war unklar, wo was ist                            | Einleitung, «Frage 1 von 4»        | umgesetzt, bei T1 nur teilweise beurteilbar                                                       |
-| R1-3       | Text für eine andere Aktivität zu lang                            | «Andere Aktivität»                 | umgesetzt                                                                                         |
-| R2-3       | «Fussball / Match» und «Privates Turnier» schwer zu unterscheiden | zusammenlegen oder kurz erklären   | umgesetzt am 30.12.2026: je ein Beispiel darunter (4.1.28), nicht mit Menschen geprüft            |
-| R2-4       | Nach einem Turnier fragt die App «Wie war die Übung?»             | nur nach erledigten Übungen fragen | umgesetzt ([#53](https://github.com/abi262/fcwb-app/issues/53))                                   |
-| R2-6       | Keine Bestätigung nach dem Speichern des Trainingsprofils         | kurze Meldung                      | umgesetzt am 30.12.2026: Meldung oben auf «Heute» (4.1.28), nicht mit Menschen geprüft            |
-| R2-8       | Einheiten beim Trainer nicht anklickbar                           | direkt bearbeiten                  | **teilweise**: Einzelne Einheiten ja, Einheiten aus einem Plan nein                               |
-| R2-10      | «Nachholen · Montag» unklar                                       | verständlicher formulieren         | umgesetzt am 30.12.2026: «Nachholen · war am Montag geplant» (4.1.28), nicht mit Menschen geprüft |
-| R2-13      | Positionsfrage wirkt doppelt                                      | –                                  | lag am Testprofil                                                                                 |
-| R2-14      | Unklar, welcher Spieler und wie viele Übungen                     | Beispielprofile klar benennen      | umgesetzt (4.1.20)                                                                                |
-| R2-15      | Unklar, wie weit «Rückgängig» reicht                              | –                                  | **offen**, bewusst belassen: Es betrifft die letzte Aktion                                        |
-| F-B1       | Zweck und Einstieg unklar                                         | kurze Einführung                   | umgesetzt (4.1.20), Nachtest: Aufgabe erfüllt, N3 aber noch unsicher                              |
-| F-B2, F-B3 | Mühe beim nächsten Trikot, Hinweis bei Turnier und Rückgängig     | keine geplant                      | Ziel und fehlende Punkte seit Paket 29 zusammen sichtbar, nicht mit Menschen geprüft              |
-| N-B1       | Rangliste kann belasten                                           | freiwillig lassen                  | umgesetzt, eigener Status zuoberst                                                                |
-| N-B2, N-B3 | Kein Vorteil bei kurzen Infos, Nutzen nur mit allen               | keine Funktion                     | im Ausblick festgehalten                                                                          |
-| N-B4, N-B5 | Unklar, was die Liste zeigt und wofür was da ist                  | erklären und vereinfachen          | umgesetzt (4.1.26, 4.1.27), nicht mit Menschen geprüft                                            |
+| Issue      | Was ist passiert?                                                        | Handlungsempfehlung                                   | Stand                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| R1-2       | Beim Einrichten war unklar, wo was ist                                   | Einleitung, «Frage 1 von 4»                           | umgesetzt, bei T1 nur teilweise beurteilbar                                                                              |
+| R1-3       | Text für eine andere Aktivität zu lang                                   | «Andere Aktivität»                                    | umgesetzt                                                                                                                |
+| R2-3       | «Fussball / Match» und «Privates Turnier» schwer zu unterscheiden        | zusammenlegen oder kurz erklären                      | umgesetzt am 30.12.2026: je ein Beispiel darunter (4.1.28). Mit Menschen nicht belegt: C4 ist nicht einzeln dokumentiert |
+| R2-4       | Nach einem Turnier fragt die App «Wie war die Übung?»                    | nur nach erledigten Übungen fragen                    | umgesetzt ([#53](https://github.com/abi262/fcwb-app/issues/53))                                                          |
+| R2-6       | Keine Bestätigung nach dem Speichern des Trainingsprofils                | kurze Meldung                                         | umgesetzt am 30.12.2026: Meldung oben auf «Heute» (4.1.28). Mit Menschen nicht belegt: C6 ist nicht einzeln dokumentiert |
+| R2-8       | Einheiten beim Trainer nicht anklickbar                                  | direkt bearbeiten                                     | **teilweise**: Einzelne Einheiten ja, Einheiten aus einem Plan nein                                                      |
+| R2-10      | «Nachholen · Montag» unklar                                              | verständlicher formulieren                            | umgesetzt am 30.12.2026: «Nachholen · war am Montag geplant» (4.1.28), nicht mit Menschen geprüft                        |
+| R2-13      | Positionsfrage wirkt doppelt                                             | –                                                     | lag am Testprofil                                                                                                        |
+| R2-14      | Unklar, welcher Spieler und wie viele Übungen                            | Beispielprofile klar benennen                         | umgesetzt (4.1.20)                                                                                                       |
+| R2-15      | Unklar, wie weit «Rückgängig» reicht                                     | –                                                     | **offen**, bewusst belassen: Es betrifft die letzte Aktion                                                               |
+| F-B1       | Zweck und Einstieg unklar                                                | kurze Einführung                                      | umgesetzt (4.1.20), Nachtest: Aufgabe erfüllt, N3 aber noch unsicher                                                     |
+| F-B2, F-B3 | Mühe beim nächsten Trikot, Hinweis bei Turnier und Rückgängig            | keine geplant                                         | Ziel und fehlende Punkte seit Paket 29 zusammen sichtbar, nicht mit Menschen geprüft                                     |
+| N-B1       | Rangliste kann belasten                                                  | freiwillig lassen                                     | umgesetzt, eigener Status zuoberst                                                                                       |
+| N-B2, N-B3 | Kein Vorteil bei kurzen Infos, Nutzen nur mit allen                      | keine Funktion                                        | im Ausblick festgehalten                                                                                                 |
+| N-B4, N-B5 | Unklar, was die Liste zeigt und wofür was da ist                         | erklären und vereinfachen                             | umgesetzt (4.1.26, 4.1.27). N-B5: Z1 nennt die App übersichtlich (Einzelfall). N-B4: C5 ist nicht einzeln dokumentiert   |
+| Z-B1       | Bedeutung des Haupttyps (in der App «Spielertyp») zuerst nicht ganz klar | Erklärung näher zum Begriff, falls es wieder vorkommt | keine Änderung vor der Abgabe. Z1 verstand es nach dem Lesen der vorhandenen Erklärung selbst                            |
 
 ### Nichts ändern
 
-R2-11 (Auslassen ohne Grund ist gewollt) · F-B4 (Benachrichtigungen, im Ausblick) · R1-4 (Trainingstage frei wählen) · R1-5 (eigener Spieler, inzwischen als eigene Demo möglich, 4.1.20).
+Z-W1 (Übungsvideos für unerfahrene Trainer, zukünftige Erweiterung, auch von TR2 gewünscht) · R2-11 (Auslassen ohne Grund ist gewollt) · F-B4 (Benachrichtigungen, im Ausblick) · R1-4 (Trainingstage frei wählen) · R1-5 (eigener Spieler, inzwischen als eigene Demo möglich, 4.1.20).
 
 ## Bin ich auf dem richtigen Weg?
 
 Die Übung fragt, ob das Konzept grundsätzlich angepasst werden muss. Aus den Befunden:
 
-- **Der Kern trägt.** Erledigen und auslassen lösten P1, P2 und T1, teils mit Hinweis. Korrigieren lösten auch die drei beobachteten Personen des Folgetests. **Grenze:** Erledigen und Auslassen hat noch niemand
-  aus der 2. Mannschaft unter Beobachtung gemacht. Das holen C2 und C3 im [Abschlusstest](abschlusstest-30.md) nach.
+- **Der Kern trägt.** Erledigen und auslassen lösten P1, P2 und T1, teils mit Hinweis. Korrigieren lösten auch die drei beobachteten Personen des Folgetests. Im Abschlusstest standen C2 und C3 auf dem Aufgabenblatt, Z1 brauchte laut Gesamtangabe keine Hilfe. **Grenze:** einzeln nicht dokumentiert.
 - **Die Orientierung war das wiederkehrende Problem.** Einstieg, Trainer-Bereich und die Zuordnung der Funktionen tauchen in jeder Runde auf (R1-1, R1-2, R2-7, F-B1, N-B5). Darum wurde
   die Oberfläche in Paket 28 und 29 vereinfacht und nicht weiter ausgebaut.
-- **Offen bleibt**, ob diese Vereinfachung hilft. Das kann nur der [Abschlusstest](abschlusstest-30.md) zeigen. Alle wichtigen Ketten auf einen Blick: [Befundketten](befundketten.md).
+- **Erster Hinweis nach der Vereinfachung:** Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar war zuerst nur ein Begriff (Z-B1). Das passt zum Ziel von Paket 28 und 29, ist aber ein Einzelfall und kein
+  Nachweis der Wirkung ([Vergleich](abschlusstest-30.md#vergleich-übersicht-und-orientierung)).
+- Alle wichtigen Ketten auf einen Blick: [Befundketten](befundketten.md).

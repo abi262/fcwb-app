@@ -1,6 +1,6 @@
 # Abnahme Paket 24 und 25 und Prüfung auf dem Handy
 
-Für mich zum Abhaken. Leere Felder heissen: noch nicht geprüft.
+**Historisch (Paket 24 und 25), wird nicht mehr nachgeführt.** Leere Felder heissen: nicht einzeln geprüft.
 
 **Stand 27.12.2026:** Paket 24 und 25 in der lokalen Vorschau (`eb24e64`) von mir gesamthaft angenommen («passt so»). Die
 einzelnen Zeilen habe ich dabei nicht abgehakt.

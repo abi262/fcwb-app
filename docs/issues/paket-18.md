@@ -27,5 +27,5 @@
 
 - **Ziel:** Wirkung von «Heute», Ersatz-Einstieg und Ganzkörper mit Spielern prüfen.
 - **Akzeptanzkriterien:**
-  - Anzahl Personen: 🔲 _[von mir festzulegen]_; Zielgruppe, anonym (Codes), mit Einverständnis.
+  - Anzahl Personen: am Schluss fünf (F1 bis F5); Zielgruppe, anonym (Codes), mit Einverständnis.
   - Auswertung in `docs/usability-test.md`; Befunde als Issues.

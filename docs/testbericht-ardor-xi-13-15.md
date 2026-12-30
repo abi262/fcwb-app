@@ -31,18 +31,18 @@
 
 ## 3. Testläufe
 
-| Lauf                                   | Stand         | Ergebnis                                                                                 | Beleg                                               |
-| -------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Basislauf vor den Änderungen           | `1ebb6ba`     | Unit 255 bestanden; E2E 207 bestanden, 11 übersprungen, 0 fehlgeschlagen (8.9 min)       | [e2e-basis.log](tests-ardor-xi-13-15/e2e-basis.log) |
-| Erwachen-Specs                         | `bf0d161`     | 12 bestanden                                                                             | –                                                   |
-| Profil-Specs und betroffene alte Specs | vor `55e4692` | 1. Lauf 33 bestanden, 5 fehlgeschlagen (Testfehler, siehe F6–F8); danach 12/12 und 38/38 | –                                                   |
-| Kabine-Specs                           | vor `25e130f` | 1. Lauf 19 bestanden, 5 fehlgeschlagen (F9, F10); danach 24/24                           | –                                                   |
-| Verbindungs-Specs                      | vor `21fae92` | 1. Lauf 7 bestanden, 3 fehlgeschlagen (Testfehler F11); danach 10/10                     | –                                                   |
-| Voller Lauf (Regression)               | `21fae92`     | 250 bestanden, 11 übersprungen, 3 fehlgeschlagen (F12, F13)                              | –                                                   |
-| Querschnitt und Design                 | vor `5f15272` | 32 bestanden, 2 fehlgeschlagen (F14); danach 40/40                                       | –                                                   |
-| **Endlauf (voll)**                     | `5f15272`     | **265 bestanden, 11 übersprungen, 0 fehlgeschlagen (13.4 min)**                          | [e2e-final.log](tests-ardor-xi-13-15/e2e-final.log) |
-| Unit-Endlauf                           | `5f15272`     | 343 bestanden in 32 Dateien                                                              | –                                                   |
-| Lint / svelte-check                    | `5f15272`     | Prettier und ESLint sauber; 553 Dateien, 0 Fehler, 0 Warnungen                           | –                                                   |
+| Lauf                                   | Stand         | Ergebnis                                                                                 | Beleg                                       |
+| -------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Basislauf vor den Änderungen           | `1ebb6ba`     | Unit 255 bestanden; E2E 207 bestanden, 11 übersprungen, 0 fehlgeschlagen (8.9 min)       | Protokoll nur lokal (enthält Pfade des PCs) |
+| Erwachen-Specs                         | `bf0d161`     | 12 bestanden                                                                             | –                                           |
+| Profil-Specs und betroffene alte Specs | vor `55e4692` | 1. Lauf 33 bestanden, 5 fehlgeschlagen (Testfehler, siehe F6–F8); danach 12/12 und 38/38 | –                                           |
+| Kabine-Specs                           | vor `25e130f` | 1. Lauf 19 bestanden, 5 fehlgeschlagen (F9, F10); danach 24/24                           | –                                           |
+| Verbindungs-Specs                      | vor `21fae92` | 1. Lauf 7 bestanden, 3 fehlgeschlagen (Testfehler F11); danach 10/10                     | –                                           |
+| Voller Lauf (Regression)               | `21fae92`     | 250 bestanden, 11 übersprungen, 3 fehlgeschlagen (F12, F13)                              | –                                           |
+| Querschnitt und Design                 | vor `5f15272` | 32 bestanden, 2 fehlgeschlagen (F14); danach 40/40                                       | –                                           |
+| **Endlauf (voll)**                     | `5f15272`     | **265 bestanden, 11 übersprungen, 0 fehlgeschlagen (13.4 min)**                          | Protokoll nur lokal (enthält Pfade des PCs) |
+| Unit-Endlauf                           | `5f15272`     | 343 bestanden in 32 Dateien                                                              | –                                           |
+| Lint / svelte-check                    | `5f15272`     | Prettier und ESLint sauber; 553 Dateien, 0 Fehler, 0 Warnungen                           | –                                           |
 
 **Übersprungen (11, wie im Basislauf):** 10 Screenshot-Specs laufen nur mit `SCREENSHOTS=1`; 1 Tastatur-Test ist in WebKit
 übersprungen, weil Tab dort Links standardmässig auslässt (`startansicht-zusatz.spec.js`).

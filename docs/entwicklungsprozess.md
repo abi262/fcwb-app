@@ -171,14 +171,14 @@ ausserhalb des Repos). Es ist laut eigenem Vermerk noch mit den Originalnotizen 
 - **[PL] Persönliche Produktentscheidung des Projektverantwortlichen:** vereinfachen, wichtigste Aktionen hervorheben, Orientierung verbessern, visuelle
   Identität behalten ([Wortlaut](designentscheide-28.md#mein-entscheid)).
 - **[KI]** Claude Code hat die einzelnen Änderungen vorgeschlagen und umgesetzt.
-- **[TEST]** [Prüfbericht 28](testbericht-ardor-xi-28.md). **[UX]** Die neue Fassung ist noch nicht mit Menschen geprüft.
+- **[TEST]** [Prüfbericht 28](testbericht-ardor-xi-28.md). **[UX]** Erste Rückmeldungen: [Kapitel 3h](#3h-abschlusstest-mit-paket-30-30122026).
 
 ## 3f. Paket 29: Final Design (29.12.2026, auf PR #59)
 
 - **Auslöser:** [UX] N3, F1 und F5 zur Orientierung. [PL] Durchsicht aller Bildschirme von Paket 28 mit ChatGPT.
 - **[PL] Entscheid:** eine Hauptaktion pro Bildschirm, ein sichtbarer Spielertyp, Trainerbereich nach Aufgaben geordnet ([Designentscheide 29](designentscheide-29.md)).
 - **[KI]** Claude Code hat umgesetzt und geprüft. **[TEST]** [Prüfbericht 29](testbericht-ardor-xi-29.md).
-- **[UX]** Noch nicht mit Menschen geprüft. Vorbereitet: [Abschlusstest](usability/abschlusstest-30.md).
+- **[UX]** Erste Rückmeldungen: [Kapitel 3h](#3h-abschlusstest-mit-paket-30-30122026).
 
 ## 3g. Nachweise vervollständigen (29.12.2026, lokal)
 
@@ -189,6 +189,16 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README (Kapitel 6.1, tatsächlich erst bei der Schlusskontrolle behoben).
 - **An der App nur zwei Dinge:** kleinere Trikotbilder und eine Zeile auf der Startseite, die auf sehr schmalen Handys zu breit war. Die CI hatte das gemeldet, lokal war es wegen einer anderen Schrift nicht sichtbar.
 - **Offen geblieben:** ein Test mit Menschen, der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15. _Nachtrag 30.12.2026: R2-3, R2-6 und R2-10 sind mit Paket 30 umgesetzt, der Test heisst jetzt [Abschlusstest](usability/abschlusstest-30.md)._
+
+## 3h. Abschlusstest mit Paket 30 (30.12.2026)
+
+- **[PL]** Ich habe den Test mit einem Spieler (Z1) und einem Trainer (TR-Z1) selbst durchgeführt. Die Regeln für die Auswertung habe ich am 30.12.2026 bestätigt.
+- **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Aus Zeitgründen gibt es keine ausgefüllten Testbögen, die Ergebnisse habe ich nachträglich zusammengefasst.
+- **[UX]** Beide schlossen alle gestellten Aufgaben ohne Hilfe ab (Gesamtangabe). Z1 nennt die App übersichtlich und verständlich, unklar war zuerst nur der Haupttyp. Der Trainer wünscht sich später Übungsvideos ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)).
+- **Der rote Faden:** Orientierung fehlte in Runde 1 (P1), im Folgetest (F1, F5) und im Nachtest (N3). Daraus entstand der Entscheid, zu vereinfachen statt auszubauen. Der erste neue Spieler danach nennt dieses Problem nicht mehr. Das ist ein
+  Einzelfall und kein Beweis.
+- **[PL] Entscheid:** keine neuen Funktionen vor der Abgabe, Übungsvideos kommen in den Ausblick. Die Erklärung zum Haupttyp bleibt unverändert, weil sie genügte.
+- **Was ich beim nächsten Mal anders machen würde (Vorschlag der KI, 🔲 von mir zu bestätigen):** die Ergebnisse pro Aufgabe sofort notieren und den SUS vor dem Gespräch ausfüllen lassen. Ohne Protokoll fehlen Umwege, Zeiten und SUS.
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 

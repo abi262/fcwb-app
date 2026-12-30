@@ -241,7 +241,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Die E2E-Tests liefen nicht, weil Atlas aus dem WLAN nicht erreichbar ist. Sie müssen vor dem Push laufen (Frage 11).
   - Zweimal schrieb ein PowerShell-Befehl mit relativem Pfad in den falschen Worktree, weil .NET ein anderes Arbeitsverzeichnis hatte als die Shell. Beide Male bemerkt und mit `git restore` rückgängig gemacht; danach nur noch absolute Pfade.
   - Ein Commit auf Branch C enthielt den neuen Test an der falschen Stelle (Teil-Commit per Patch), weil eine Zeilennummer verschoben war. Beim Kontrollieren bemerkt und noch vor dem Push mit `--amend` korrigiert (nur lokal).
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen, z. B. Antworten auf docs/offene-fragen.md]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 16.12.2026 – Usability-Test Runde 1 (Peer-Test) auswerten (README 3.5, Issue #22)
@@ -255,8 +255,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Schweregrade nach der Skala aus der SW14-Übung vorgeschlagen, Beobachtungspunkte für Runde 2 und drei Issue-Entwürfe geschrieben ([offene-fragen.md](offene-fragen.md), Fragen 21–28);
   - README 3.5 nach Runde 1 und Runde 2 gegliedert.
 - **Gute Situation:** Das Skript meldete 100 % Erfolg, obwohl eine Person zweimal Hilfe brauchte. Der Agent bemerkte, dass «ja» im Testplan «ohne Hilfe» bedeutet, und weist deshalb beide Werte aus (14 von 14 gelöst, 12 von 14 ohne Hilfe).
-- **Schlechte Situation:** 🔲 _[von mir auszufüllen, falls mir beim Prüfen etwas auffällt]_
-- **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2). 🔲 _[weitere Entscheide von mir zu ergänzen]_
+- **Schlechte Situation:** nicht festgehalten.
+- **Was ich entschieden habe:** Die vorgeschlagenen Schweregrade bestätigt (Trainer-Bereich 3, Einrichten 2, Formulierung 2).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 16.12.2026 – Korrekturen nach Runde 1 und Vorbereitung Runde 2 (README 3.5 und 4.1.4)
@@ -269,7 +269,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Testplan, Moderationsleitfaden, Checkliste und Auswertungsskript angepasst, [Aufgabenblatt für Runde 2](usability/aufgabenblatt-runde2.pdf) erstellt (der QR-Code stammt vom Blatt aus Runde 1; der Agent hat ihn ausgelesen, er enthält die Live-Adresse).
 - **Gute Situation:** Beim Anschauen der neuen Screenshots fiel dem Agenten auf, dass die Profilseite breiter war als das Handy. Der Fehler war schon in `usability-v1`, und kein Test hatte ihn bemerkt. Er ist behoben und hat jetzt einen eigenen Test.
 - **Schlechte Situation:** Die erste Korrektur dieses Fehlers reichte nicht, «Mittelfeld/Zentrum» ragte noch aus dem Feld. Das sah der Agent erst auf dem nächsten Screenshot. Auch das PDF passte nach einer Änderung zuerst nicht mehr auf die A4-Seiten.
-- **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben. 🔲 _[weitere Entscheide von mir zu ergänzen]_
+- **Was ich entschieden habe:** Korrekturen vor Runde 2 statt danach, Plan freigegeben.
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 18.12.2026 – Runde 2: Reset der Testdaten, T1 und Experten-Review E1 (README 3.4.1 und 3.5)
@@ -293,7 +293,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Schlechte Situation:** In einem Prüfbefehl des Agenten stand versehentlich `npm run seed`. Das hätte die Live-Daten zurückgesetzt,
   während Runde 2 läuft. Die Sicherheitsprüfung von Claude Code hat den Befehl blockiert; der Agent hat ihn danach ohne den Seed
   wiederholt.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – Kabine und Trikot-Show aus Entwurf 04/06 (README 4.1.5, Issue #40)
@@ -313,7 +313,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
     (README 4.1.5).
 - **Gute Situation:** Im Browser-Test fiel auf, dass «Neu freigeschaltet» auch nach einer bewusst tieferen Trikotwahl erschien. Der
   Agent speichert seither den Rang beim Anlegen und zeigt den Hinweis nur nach einem echten Aufstieg.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – OFV-Spielplan und Übungsbibliothek (README 4.1.6 und 4.1.7, Issues #41 und #42)
@@ -324,7 +324,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Was die KI gemacht hat:** Termine und Regeln als reine Funktionen mit Unit-Tests, zwei getrennte Vorschau-Seiten und E2E-Tests.
   Statt die Videodateien beim Bauen zu suchen, prüft die Seite auf dem Server, ob die Datei erreichbar ist; so funktioniert es auch
   auf Netlify.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 19.12.2026 – Anpfiff-Vorschau nach Paket 06/07 (README 4.1.8–4.1.13, Arbeitspakete P1–P7)
@@ -352,7 +352,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Schwierige Situation:** Im ersten Gesamtlauf scheiterten drei Tests auf dem iPhone-Profil. Ursache war das Timing:
   Eingaben vor dem Laden der Seite gingen verloren, und Absendungen wurden abgebrochen. Der Agent hat die Tests angepasst
   (warten, bis die Seite bereit ist), nicht die App.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 20.12.2026 – Trainer-Update: Saisonstart, Punkteregel, Clips und Navigation unten (README 4.1.6–4.1.12)
@@ -373,7 +373,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
     die drei Aktionen der Einheit, den Timer und das Seitenende nicht überdeckt;
   - geprüft, dass die Netlify-Vorschau für Besucher ohne Login keinen Netlify-Hinweis enthält;
   - Wappen-Zustimmung und Clip-Freigabe so dokumentiert, wie ich sie berichtet habe; offene Entscheide getrennt aufgeführt.
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 20.12.2026 – Paket 08: Anpfiff-Fertigstellung (README 4.1.13)
@@ -396,7 +396,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - Fehler aus dem eigenen Testlauf behoben (leerer Wochenstand, zu breites Auswahlfeld bei 360 px, Wartezeiten in Tests).
 - **Testläufe der KI** (keine Usability-Ergebnisse): Unit 191/191, Lint und Prettier sauber, svelte-check 0 Fehler,
   Build ok, E2E 150 bestanden, 8 übersprungen (Screenshot-Skripte), 0 fehlgeschlagen (iPhone, Desktop, Pilot; 7,1 Min.).
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 - **Nachtrag Zahlen (20.12.2026, Paket 08.5):** Die 150 bestandenen E2E-Tests gehören zu `329c34e`. Nach dem Fix
   «vergangener Tag, heute vorausgewählt» (`ab0d22b`, ein neuer Test in zwei Browsern) waren es 152 / 8 / 0. Beide
@@ -406,8 +406,8 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 
 - **Tool / Modell:** Codex (OpenAI) in einer separaten Kopie des Projekts mit eigener lokaler Testdatenbank; das genaue
   Modell steht nicht im Bericht. Keine Änderung am Original-Repository.
-- **Mein Auftrag:** 🔲 _[von mir zu bestätigen; laut Entwurf unten: Vorschau technisch prüfen und Übergabe für Claude
-  Code vorbereiten]_
+- **Mein Auftrag:** Vorschau technisch prüfen und Übergabe für Claude Code vorbereiten (laut Entwurf unten, Wortlaut nicht einzeln
+  bestätigt)
 - **Was die KI gemacht hat** (nur belegte Tätigkeiten, Belege in
   [tests-paket-08-5/codex-review-08/](tests-paket-08-5/codex-review-08/Review.md)):
   - Playwright-Lauf auf `ab0d22b`: 152 bestanden, 8 übersprungen (Protokoll endet ohne Abschlusszeile).
@@ -423,7 +423,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   > «Ich habe das Play-Symbol auf der Trainingskarte als Hinweis auf ein Video verstanden. Die gelbe Hervorhebung passte
   > für mich nicht zum blauen Auftritt. Für die weitere Gestaltung bevorzuge ich die blaue Flamme mit dem Diamanten. Ich
   > habe Codex beauftragt, die Vorschau technisch zu prüfen und eine Übergabe für Claude Code vorzubereiten.»
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 20.12.2026 – Paket 08.5 (b): Umsetzung durch Claude Code (README 4.1.14)
@@ -445,7 +445,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
   - 16 neue Unit-Tests, angepasste und neue E2E-Tests, Screenshots vorher/nachher, Kontrastmessung, Analyse der
     Hintergrund-Protokolle.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht, Abschnitt 3](testbericht-paket-08-5.md#3-testläufe).
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 21.12.2026 – ARDOR XI: Heute, Training, Team (Pakete 10–12, README 4.1.15)
@@ -465,7 +465,7 @@ Laufend geführt: Was hat die KI gemacht, was habe ich selbst entschieden und ge
 - **Vorschläge der KI, noch nicht bestätigt:** OVR-Formel, Zusatzmission ohne Punkte, Gold nur für Rang SS, Texte der
   Missionen und Positionsrollen.
 - **Testläufe der KI** (keine Usability-Ergebnisse): siehe [Testbericht ARDOR XI](testbericht-ardor-xi.md).
-- **Was ich entschieden habe:** 🔲 _[von mir auszufüllen]_
+- **Was ich entschieden habe:** nicht einzeln festgehalten, ich trage nichts nachträglich ein. Dokumentierte Entscheide: [Entscheidungsregister](entscheide.md) und [offene Fragen](offene-fragen.md).
 - **Was ich selbst geprüft habe:** damals nicht festgehalten ([meine Angabe vom 27.12.2026](#schlusskontrolle-durch-mich-paket-24-und-25)).
 
 ### 21.12.2026 – ARDOR XI: Profil, Erwachen, Kabine (Pakete 13–15, README 4.1.16)
@@ -934,6 +934,22 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[KI] Claude Code mit Claude Opus 5.6:** Zuordnung vom 15.11. an der Originalabgabe zu Übung 9 geprüft, Einrichtung der Datenbank und eine nur lesende Namensprüfung vorbereitet, Auswertungsregeln auf zwei bis fünf Personen erweitert.
 - **Fehler der KI:** Die Unterlagen nannten die Trainerantwort «ohne Original», ohne den Übermittlungsweg aus der Abgabe zu nennen. Und die erste Fassung der Datenbankeinrichtung hätte eine nur halb gefüllte Datenbank für vollständig gehalten.
 - **Nicht ausgeführt:** Die Namensprüfung und der erste Produktions-Build. Beides braucht mich.
+
+### Abschlusstest auswerten (30.12.2026, lokal)
+
+- **[PL] Eigene Arbeit:** beide Tests organisiert und durchgeführt, Beobachtungen zusammengefasst, Z-B1 als geringfügig und die Übungsvideos als spätere Erweiterung eingestuft.
+- **[KI] Claude Code mit Claude Opus 5.6:** meine Zusammenfassung anonymisiert eingetragen, mit früheren Runden verglichen, Grenzen formuliert und nach fehlenden Angaben gefragt. Die KI war bei keinem Test dabei.
+- **Fehler der KI:** Die erste Fassung ging von ausgefüllten Testbögen aus. Es gibt keine, der Test war mündlich. Danach zählte sie «6 von 6» Aufgaben, obwohl nur eine Gesamtangabe vorliegt. Beides nach meinen Rückmeldungen am 30.12.2026 korrigiert.
+- **Nicht erfunden:** kein SUS, keine Einzelzeiten, keine Zitate. Der Erfolg der Aufgaben ist meine Gesamtangabe und so gekennzeichnet, der getestete Commit ist abgeleitet.
+- **Was ich selbst geprüft habe:** 🔲 _[Ergebnisse und Vergleich gegenlesen]_
+
+## Paket 31, Phase 1: Dokumentation vor der Abgabe (30.12.2026, lokal)
+
+- **[PL] Auftrag:** Aussagen zum Abschlusstest berichtigen, alle offenen Markierungen durchgehen, Abgabe vorbereiten. Keine neuen Funktionen, kein Push. Meine Angaben zum Test habe ich nachträglich zusammengefasst.
+- **[KI] Claude Code mit Claude Opus 5.6:** Markierungen geprüft. Belegtes eingetragen, nicht mehr Feststellbares als Grenze gekennzeichnet, offene persönliche Fragen gesammelt. [Prüfreihenfolge](pruefreihenfolge.md) geschrieben, Links und Vorlage geprüft.
+- **Fehler der KI:** siehe den Eintrag oben: Sie nahm ausgefüllte Testbögen an und schrieb danach zu genaue Aufgabenzahlen. Beides ist berichtigt.
+- **Nicht getan:** keine Codeänderung, kein Zugriff auf Live-Daten, keine Änderung auf GitHub.
+- **Was ich selbst geprüft habe:** 🔲 _[Änderungen lesen]_
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

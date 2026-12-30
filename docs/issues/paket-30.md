@@ -9,7 +9,7 @@ Nichts davon ist auf GitHub ausgeführt. Jeder Schritt braucht meine Freigabe.
 **Beschreibung:** _Nachträglich erstellt am …_ R2-3, R2-6 und R2-10 waren nach Paket 29 noch offen. Eine Schlussprüfung fand dazu Mängel bei Fehlermeldungen, Tastaturfokus, Zugriff auf fremde Einheiten und
 Datenbankverbindung. Nachweis: README 4.1.28 und [Prüfbericht 30](../testbericht-paket-30.md).
 
-- [ ] R2-3, R2-6 und R2-10 mit Menschen geprüft ([Abschlusstest](../usability/abschlusstest-30.md))
+- [ ] R2-3, R2-6 und R2-10 mit Menschen geprüft ([Abschlusstest](../usability/abschlusstest-30.md#ergebnisse): einzelne Aufgaben nicht dokumentiert, R2-10 ungeprüft)
 
 ## Issue #43: Beschreibung
 
@@ -28,6 +28,6 @@ Der Vorname des Trainers wird durch «der Trainer» ersetzt, sonst ändert sich 
 > - Pakete 28 und 29: einfachere Oberfläche und klare Hauptaktion nach dem Nachtest
 > - Paket 30: offene Befunde R2-3, R2-6 und R2-10, Absicherung von Zugriff und Datenbank
 >
-> Prüfungen: siehe CI und `docs/testbericht-paket-30.md`. Nicht mit Menschen geprüft: Pakete 28 bis 30.
+> Prüfungen: siehe CI und `docs/testbericht-paket-30.md`. Abschlusstest mit einem Spieler und einem Trainer, beide ohne Hilfe (Einzelfälle).
 
 **Kommentar beim Schliessen von #52, #37, #44 und #45:** «Inhalt ist in #59 enthalten oder überholt, siehe `docs/issues/bereinigungsplan.md`.»

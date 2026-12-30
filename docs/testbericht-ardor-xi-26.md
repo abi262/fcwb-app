@@ -49,7 +49,7 @@ Auf `ccde4ec` in der lokalen App durchgespielt: Workflow A mit Rückgängig (1 �
 (3 von 3), Rangliste ein und aus, Profil, Kabine, Saisonreise, Spielplan, Workflow C mit sechs Feldfehlern, Speichern, Bearbeiten und Löschen,
 Aufgebot speichern, Aufstellung mit Positionswahl, Formular des Spielberichts. Nicht von Hand ausgelöst: eine Person in die Aufstellung setzen und
 einen Spielbericht speichern; das prüfen die E2E-Tests. Korrigiert: Aufgebot als Vorbereitung und der Hinweis zur eigenen Demo
-([Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-29122026)).
+([Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-30122026)).
 
 ## 5. Netlify, nur gelesen
 

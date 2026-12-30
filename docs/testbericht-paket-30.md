@@ -48,4 +48,9 @@ Eine leere Datenbank wurde lokal geprüft: Startseite und Anmeldung funktioniere
 
 ## 5. Nicht geprüft
 
-Wirkung auf Menschen, echtes Handy, echter Screenreader, Live-App, CI und Netlify mit diesem Stand. Fünf KI-Agenten prüften Dozentensicht, Bedienung, Technik, Evaluation und Dokumentation. Das sind keine unabhängigen Personen.
+Echter Screenreader, Live-App und der erste Produktions-Build auf Netlify.
+
+**Nachtrag vom 30.12.2026:** Die CI auf `a880f5d` hat in zwei Läufen bestanden ([Push](https://github.com/abi262/fcwb-app/actions/runs/52773276685): 525 bestanden, [Pull Request](https://github.com/abi262/fcwb-app/actions/runs/52773283344): 524 bestanden und einer erst im zweiten Anlauf wegen
+des Zeitlimits, je 17 übersprungen). Auf der Vorschau #59 benutzten ein Spieler und ein Trainer Paket 30 auf echten iPhones, laut Testleiter alle gestellten Aufgaben ohne Hilfe abgeschlossen und keine kritischen Probleme gemeldet ([Abschlusstest](usability/abschlusstest-30.md#ergebnisse)). Das sind zwei Einzelfälle, keine
+technische Prüfung.
+Fünf KI-Agenten prüften Dozentensicht, Bedienung, Technik, Evaluation und Dokumentation. Das sind keine unabhängigen Personen.

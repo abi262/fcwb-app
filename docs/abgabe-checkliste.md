@@ -11,22 +11,22 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
-| Nr. | Aufgabe                                                                                                                                                                                                      | Pflicht?                 | Betrifft                  | Bis                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------- | -------------------- |
-| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                           | empfohlen                | Qualität, Bedienbarkeit   | 31.12.               |
-| 2   | Regeln im [Abschlusstest](usability/abschlusstest-30.md#auswertungsregeln-vor-dem-test-festgelegt) bestätigen, dann zwei bis fünf Personen testen, Montag bis Freitag. Organisiert: ein Spieler, ein Trainer | nein, wichtigster Gewinn | Evaluation, Bedienbarkeit | 06.01.               |
-| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                       | empfohlen                | Bedienbarkeit             | 06.01.               |
-| 4   | Ergebnisse auswerten und eintragen lassen, auch schlechte                                                                                                                                                    | mit Nr. 2                | Evaluation                | 07.01.               |
-| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                     | empfohlen                | Datenschutz, Organisation | 07.01.               |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                       | **ja**                   | Mindestanforderung        | 07.01.               |
-| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                                                               | **ja**                   | Kernfunktion              | 08.01.               |
-| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                         | **ja**                   | Dokumentation und Video   | 08.01.               |
-| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                                                            | **ja**                   | Abgabe                    | 09.01., Frist 10.01. |
-| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                              | empfohlen                | Vorgehen, KI-Deklaration  | 08.01.               |
-| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. suchen (Frage 80)                               | empfohlen                | Evaluation, Vorgehen      | 08.01.               |
-| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                               | empfohlen                | Datenschutz               | 07.01.               |
+| Nr. | Aufgabe                                                                                                                                                                                                               | Pflicht?  | Betrifft                  | Bis                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------- | -------------------- |
+| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                                    | empfohlen | Qualität, Bedienbarkeit   | 31.12.               |
+| 2   | ✅ Abschlusstest mit einem Spieler und einem Trainer durchgeführt ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)). Weitere Personen sind freiwillig                                                          | nein      | Evaluation, Bedienbarkeit | 06.01.               |
+| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                                | empfohlen | Bedienbarkeit             | 06.01.               |
+| 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, nachträglich zusammengefasst, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen | nein      | Evaluation, Datenschutz   | 02.01.               |
+| 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                              | empfohlen | Datenschutz, Organisation | 07.01.               |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                | **ja**    | Mindestanforderung        | 07.01.               |
+| 7   | Trainer-Code den Dozierenden vertraulich geben                                                                                                                                                                        | **ja**    | Kernfunktion              | 08.01.               |
+| 8   | Video aufnehmen, an einem Tag von Montag bis Freitag                                                                                                                                                                  | **ja**    | Dokumentation und Video   | 08.01.               |
+| 9   | ZIP erstellen, prüfen und abgeben                                                                                                                                                                                     | **ja**    | Abgabe                    | 09.01., Frist 10.01. |
+| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                                       | empfohlen | Vorgehen, KI-Deklaration  | 08.01.               |
+| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. suchen (Frage 80)                                        | empfohlen | Evaluation, Vorgehen      | 08.01.               |
+| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                                        | empfohlen | Datenschutz               | 07.01.               |
 
-**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23.
+**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23. Im Abschlusstest: Einzelprotokoll, Einzelzeiten und SUS.
 
 ## Veröffentlichung der Abgabeversion
 
@@ -52,7 +52,7 @@ nur noch zum Vergleich da.
 
 Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die Startseite, der Trainer-Bereich meldet aber einen Fehler (lokal geprüft am 30.12.2026).
 
-1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 abwarten.
+1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 bestanden (`a880f5d`).
 2. [ ] Netlify, Projekt `fcwb-rueckrunde`: Guthaben und Abrechnungsperiode ansehen (laut Netlify endet sie am 30.12.2026). Es braucht Guthaben für mindestens zwei Builds, und der Plan muss bis nach der Bewertung laufen.
 3. [ ] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` setzen (je mindestens 8 Zeichen, verschieden). `DB_NAME` steht in `netlify.toml`,
        darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
@@ -262,12 +262,11 @@ gepusht, nicht gemergt, nicht deployt.
 **ZIP erstellen** (vom finalen Stand auf `main`, ohne `node_modules`, `.env` und Build-Ordner):
 
 ```powershell
-git archive --format=zip --output=fcwb-app.zip main
+npm.cmd run zip-abgabe -- --ref main --ziel ../abgabe
 ```
 
-`git archive` nimmt nur versionierte Dateien, deshalb fehlen `.env` und `node_modules` automatisch. Alternative:
-auf GitHub «Code → Download ZIP». ZIP danach öffnen und prüfen, dass `README.md`, `src/` und `docs/` enthalten
-sind und keine `.env`.
+Das Skript packt nur Dateien, die in Git gespeichert sind, und prüft den Inhalt danach. Zuerst lokales `main` auf den Stand von GitHub bringen.
+Das ZIP danach in einen leeren Ordner entpacken und `README.md`, `src/` und `docs/` ansehen.
 
 <details>
 <summary><b>Erster Abgleich mit den Anforderungen vom 08.12.2026</b> (historisch)</summary>
@@ -329,27 +328,30 @@ Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals
 
 </details>
 
-## Video-Drehbuch (Stand 29.12.2026)
+## Video-Drehbuch (Stand 30.12.2026)
 
 Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
-Beschriftungen an Paket 29 angepasst. Vor der Aufnahme einmal selbst durchspielen: Automatisiert durchgespielt wurde nur die Fassung vom 27.12.2026.
+Die wichtigsten Beschriftungen sind am 30.12.2026 im Code von Paket 30 nachgesehen. Vor der Aufnahme einmal selbst durchspielen: Automatisiert durchgespielt wurde nur die Fassung vom 27.12.2026.
 
 **Vorbereitung:** Aufnahme von Montag bis Freitag, am Sonntag steht der Spieltag zuoberst. Beispieldaten frisch. Schon vorher als Trainer anmelden,
 den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.
 
-| Zeit      | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 0:00–0:25 | Startseite, «App direkt ausprobieren», «Flügel mit laufender Woche», Willkommen mit «Verstanden» schliessen                                                                  | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
-| 0:25–0:50 | «Heute»: nächste Einheit mit «Training starten», nächste Belohnung, Woche mit 1 von 3 erledigt, Teamziel                                                                     | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
-| 0:50–1:30 | **Workflow A:** «Einheit ansehen, verkürzen oder auslassen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                     | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
-| 1:30–1:55 | **Workflow B:** letzte offene Einheit, zuerst den Knopf «Andere Aktivität» zeigen, dann «Heute auslassen» oder «Auslassen», neutrale Meldung                                 | «Auslassen ist in Ordnung. Es zählt nicht als erledigt, aber es gibt keinen Tadel.»                                   |
-| 1:55–2:25 | Dieselbe Einheit «Wieder als offen markieren», dann «Andere Aktivität» eintragen und speichern                                                                               | «Habe ich stattdessen mit Kollegen gespielt, trage ich das ein. Es ersetzt die geplante Einheit und zählt.»           |
-| 2:25–2:55 | Team, «Rangliste der Woche», Regel und «Teilnahme verwalten» zeigen, «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                             | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
-| 2:55–3:25 | Profil mit Ganzkörperfigur, Kabine mit Trikotstufen                                                                                                                          | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»                                            |
-| 3:25–3:45 | Training › Saisonreise, Team › Spielplan                                                                                                                                     | «Hier sehe ich den Weg bis zum Saisonstart.»                                                                          |
-| 3:45–4:45 | **Workflow C:** Trainer › Planung, «+ Neue Einheit erfassen», leer speichern (sechs Fehler), ausfüllen, «Einheit speichern», bearbeiten, löschen mit «Ja, endgültig löschen» | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld, gelöscht wird erst nach einer Bestätigung.»           |
-| 4:45–5:10 | Trainer › Spieltag › Aufstellung: Position antippen, vorgeschlagene Person wählen. Danach Spielbericht                                                                       | «Auch Aufstellung und Spielbericht entstehen hier.»                                                                   |
-| 5:10–5:20 | «Heute»                                                                                                                                                                      | «Das ist ARDOR XI.»                                                                                                   |
+| Zeit        | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0:00–0:25   | Startseite, «App direkt ausprobieren», «Flügel mit laufender Woche», Willkommen mit «Verstanden» schliessen                                                                  | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
+| 0:25–0:50   | «Heute»: nächste Einheit mit «Training starten», nächste Belohnung, Woche mit 1 von 3 erledigt, Teamziel                                                                     | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
+| 0:50–1:30   | **Workflow A:** «Einheit ansehen, verkürzen oder auslassen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                     | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
+| 1:30–1:55   | **Workflow B:** letzte offene Einheit, zuerst den Knopf «Andere Aktivität» zeigen, dann «Heute auslassen» oder «Auslassen», neutrale Meldung                                 | «Auslassen ist in Ordnung. Es zählt nicht als erledigt, aber es gibt keinen Tadel.»                                   |
+| 1:55–2:25   | Dieselbe Einheit «Wieder als offen markieren», dann «Andere Aktivität» eintragen und speichern                                                                               | «Habe ich stattdessen mit Kollegen gespielt, trage ich das ein. Es ersetzt die geplante Einheit und zählt.»           |
+| 2:25–2:55   | Team, «Rangliste der Woche», Regel und «Teilnahme verwalten» zeigen, «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                             | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
+| 2:55–3:25   | Profil mit Ganzkörperfigur, Kabine mit Trikotstufen                                                                                                                          | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»                                            |
+| 3:25–3:45   | Training › Saisonreise, Team › Spielplan                                                                                                                                     | «Hier sehe ich den Weg bis zum Saisonstart.»                                                                          |
+| 3:45–4:45   | **Workflow C:** Trainer › Planung, «+ Neue Einheit erfassen», leer speichern (sechs Fehler), ausfüllen, «Einheit speichern», bearbeiten, löschen mit «Ja, endgültig löschen» | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld, gelöscht wird erst nach einer Bestätigung.»           |
+| 4:45–5:10   | Trainer › Spieltag › Aufstellung: Position antippen, vorgeschlagene Person wählen. Danach Spielbericht                                                                       | «Auch Aufstellung und Spielbericht entstehen hier.»                                                                   |
+| Zusatz 25 s | Profil «Neuer Spieler» über «Meine Reise starten»: Position, Training, Spielertyp                                                                                            | «Wer neu beginnt, richtet sich in wenigen Schritten ein.»                                                             |
+| Zusatz 25 s | «Heute» › Wochenabschluss: Wochenquiz beantworten, Wochenrückblick zeigen                                                                                                    | «Am Ende der Woche schaue ich kurz zurück.»                                                                           |
+| Zusatz 30 s | Trainer › Live und Organisation › Einsätze: nur ansehen                                                                                                                      | «Am Spieltag erfasst der Trainer Ereignisse und verteilt die Einsätze.»                                               |
+| 5:10–5:20   | «Heute»                                                                                                                                                                      | «Das ist ARDOR XI.»                                                                                                   |
 
 **Darauf achten:**
 
@@ -358,4 +360,5 @@ den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste S
   die man unter Training › «Heute eintragen» selbst erstellt.
 - Ein Profil unter «App direkt ausprobieren» startet eine eigene Demo. Was der Trainer erfasst, betrifft den gemeinsamen Beispielspieler und erscheint **nicht** in
   dieser Demo. Darum nicht sagen «der Spieler sieht das jetzt», und die neue Einheit nur im Trainer-Bereich zeigen.
-- Wird es zu lang, zuerst Saisonreise, Spielplan und Aufstellung kürzen. Alle drei Workflows bleiben.
+- Die drei Zusätze machen das Video vollständiger, sind aber keine Hauptwege. Mit ihnen dauert es rund 6:40 Minuten.
+- Wird es zu lang, zuerst die Zusätze, dann Saisonreise, Spielplan und Aufstellung kürzen. Alle drei Workflows bleiben.

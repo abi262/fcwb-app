@@ -277,8 +277,8 @@ Personen, die Hilfe brauchten, geteilt durch dieselbe Zahl. Ø Zeit nur über di
 | T5         |       |                 |                    |
 | **Ø**      |       |                 | _ (Spannweite _–_) |
 
-Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): 🔲 · nächstliegendes Adjektiv nach Bangor et al. (2009,
-Tabelle in 6.1): 🔲
+Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): – · nächstliegendes Adjektiv nach Bangor et al. (2009,
+Tabelle in 6.1): –. Diese Vorlage blieb leer, weil Runde 2 nicht fünf Personen erreichte. Vorhandene Werte: [Runde 2](#104-durchführung-runde-2) und Folgetest in Abschnitt 12
 
 ### 7.3 Kano-Ergebnis
 
@@ -288,17 +288,17 @@ T2](usability/auswertung-T2.md)). Die Zahlen zählen Personen je Kategorie, Einz
 in [Abschnitt 10.4](#104-durchführung-runde-2). Mit einer Person ist das nur ein Hinweis, keine Mehrheit. Die Folgerung
 bleibt offen, bis weitere Spieler den Fragebogen vollständig ausgefüllt haben. Das Ergebnis des Folgetests ARDOR XI mit fünf Spielern steht in [Abschnitt 12.4](#124-kano).
 
-| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 1) | Folgerung |
-| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | --------- |
-| K1 Level-System      | 1   | 0   | 0   | 0   | 0   | 0   | A (Begeisterung)  | 🔲        |
-| K2 Pläne n. Position | 0   | 0   | 1   | 0   | 0   | 0   | M (Basis)         | 🔲        |
-| K3 Feedback          | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
-| K4 Ersatz-Aktivität  | 0   | 0   | 1   | 0   | 0   | 0   | M                 | 🔲        |
-| K5 Taktik-Tipps      | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
-| K6 Wochenrückblick   | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
-| K7 Rangliste         | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
-| K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | 🔲        |
-| K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | 🔲        |
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 1) | Folgerung     |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | ------------- |
+| K1 Level-System      | 1   | 0   | 0   | 0   | 0   | 0   | A (Begeisterung)  | keine (n = 1) |
+| K2 Pläne n. Position | 0   | 0   | 1   | 0   | 0   | 0   | M (Basis)         | keine (n = 1) |
+| K3 Feedback          | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K4 Ersatz-Aktivität  | 0   | 0   | 1   | 0   | 0   | 0   | M                 | keine (n = 1) |
+| K5 Taktik-Tipps      | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K6 Wochenrückblick   | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K7 Rangliste         | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | keine (n = 1) |
 
 Gewählte Erweiterung nach dem Test: **Rangliste**, begründet mit dem Folgetest und nicht mit dieser Tabelle ([Abschnitt 12.4](#124-kano)).
 
@@ -573,7 +573,7 @@ S8 erwartete T1 hinter dem Link das Formular zum Eintragen der Aktivität; das s
 | K9 Reiter unten                    | 3 / 3                                | I (indifferent)  |
 
 **Schweregrade R2-1 bis R2-16 (nachträgliche Bewertung, 29.12.2026):** Ich habe die Werte nach der gemeinsamen Auswertung mit ChatGPT bestätigt.
-Sie wurden also **nicht** am Testtag vergeben. Skala und Faktoren stammen aus der Übung 14 (Usability Evaluation, Folie 16): Wie häufig tritt das
+Sie wurden also **nicht** am Testtag vergeben. Skala und Faktoren stammen aus der Übung «Usability Evaluation» (SW14, Folie 16): Wie häufig tritt das
 Problem auf? Wie schwierig ist es zu beheben oder zu umgehen? Lässt es sich einmalig beheben oder kommt es immer wieder? 0 = kein Problem ·
 1 = kosmetisch · 2 = klein, tiefe Priorität · 3 = gross, hohe Priorität · 4 = Katastrophe, kein Release möglich. Kein Befund erhielt eine 4. Die
 Kurzbegründungen hat Claude Code nach diesen Faktoren aus den dokumentierten Befunden formuliert.
@@ -665,7 +665,7 @@ Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene 
 
 - **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand `c41e89c`. Alle fünf Tests
   fanden am 23. oder 24.12.2026 statt, laut meiner Angabe nach dem Push. _Nachtrag 30.12.2026:_ Der Push war erst um 23:37 Uhr. Ein Test früher am 23.12. hätte
-  `adf7ffd` gezeigt. Den genauen Tag je Person habe ich nicht notiert. 🔲
+  `adf7ffd` gezeigt. Den genauen Tag je Person habe ich nicht notiert.
 - **Aufgaben:** K1 nächste Einheit finden und öffnen, K2 ein Turnier statt der Einheit eintragen, K3 diesen Eintrag
   rückgängig machen, K4 herausfinden, was fürs nächste Trikot fehlt ([Aufgabenblatt](aufgabenblatt-ardor-xi.md)).
 - **Mit Moderation (F3–F5):** Ich habe beobachtet und O/H/A/N notiert. Zeiten und Zitate habe ich nicht notiert. Die
@@ -776,16 +776,16 @@ Tabelle dieses Dokuments. [Methode, Befunde und Korrekturplan](usability/ki-brow
 >
 > **Als eigener Test nicht durchgeführt.** Im [Nachtest](#14-nachtest-29122026) vom 29.12.2026 wurden R1 und R3 als A6 geprüft, dazu die Fragen 1 und 2.
 > R2, R4, Frage 3 und das Kano-Paar bleiben offen. Grund für den Plan: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
-> ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Vorschlag der KI, von mir zu bestätigen 🔲.
+> ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Der Plan war ein Vorschlag der KI.
 
 **Wer:** mindestens drei Spieler, darunter jemand, der wenig trainiert. **Womit:** Beispielprofil, eigenes Handy.
 
-| Nr. | Aufgabe (nicht vorsagen, wo es steht)                                       | Gelöst, wenn                                      | Ergebnis |
-| --- | --------------------------------------------------------------------------- | ------------------------------------------------- | -------- |
-| R1  | «Finde heraus, wer diese Woche im Team am meisten Einheiten geschafft hat.» | Rangliste gefunden                                | 🔲       |
-| R2  | «Zwei haben Platz 1. Erkläre mir, warum.»                                   | Gleich viele Einheiten                            | 🔲       |
-| R3  | «Was sehen die anderen gerade von dir?»                                     | Erkennt, dass er nicht mitmacht                   | 🔲       |
-| R4  | «Entscheide selbst, ob du mitmachen willst.» Danach: «Ändere es wieder.»    | Beide Richtungen ohne Hilfe. Nein ist auch gelöst | 🔲       |
+| Nr. | Aufgabe (nicht vorsagen, wo es steht)                                       | Gelöst, wenn                                      | Ergebnis              |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------- | --------------------- |
+| R1  | «Finde heraus, wer diese Woche im Team am meisten Einheiten geschafft hat.» | Rangliste gefunden                                | nicht einzeln geprüft |
+| R2  | «Zwei haben Platz 1. Erkläre mir, warum.»                                   | Gleich viele Einheiten                            | nicht einzeln geprüft |
+| R3  | «Was sehen die anderen gerade von dir?»                                     | Erkennt, dass er nicht mitmacht                   | nicht einzeln geprüft |
+| R4  | «Entscheide selbst, ob du mitmachen willst.» Danach: «Ändere es wieder.»    | Beide Richtungen ohne Hilfe. Nein ist auch gelöst | nicht einzeln geprüft |
 
 **Danach neutral fragen, in dieser Reihenfolge:**
 
@@ -816,3 +816,19 @@ nützt nur, wenn alle mitmachen.
 
 **Grenzen:** kleine Stichprobe, zwei der drei Spieler kannten die App aus einem früheren Test (Lerneffekt möglich), ein telefonischer Test, zwei SUS, Wirkung des
 Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designentscheide-28.md) kamen danach und sind nur automatisiert geprüft.
+
+## 15. Abschlusstest (30.12.2026)
+
+Ein Spieler (Z1, kannte die App nicht) und ein Trainer (TR-Z1, telefonisch) haben Paket 30 auf der Vorschau #59 benutzt, beide auf dem iPhone. **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Die Testbögen dienten als Leitfaden und wurden nicht ausgefüllt. **Alle Angaben sind nachträglich zusammengefasste Ergebnisse des Testleiters.** Alles Weitere:
+[Ergebnisse](usability/abschlusstest-30.md#ergebnisse) · [Angaben als CSV](usability/rohdaten/abschlusstest-30-antworten.csv).
+
+| Angabe             | Ergebnis                                                 | Einschränkung                                                 |
+| ------------------ | -------------------------------------------------------- | ------------------------------------------------------------- |
+| Aufgaben           | beide: alle gestellten Aufgaben ohne Hilfe abgeschlossen | Gesamtangabe pro Person, einzelne Aufgaben nicht dokumentiert |
+| Dauer der Aufgaben | je ungefähr 10 Minuten                                   | geschätzt, keine Einzelzeiten                                 |
+| Eindruck           | Z1: übersichtlich, verständlich. TR-Z1: sehr positiv     | Einzelfälle, sinngemäss                                       |
+| Befund             | Z-B1: Bedeutung des Haupttyps zuerst nicht ganz klar     | geringfügig, selbst gelöst                                    |
+| Wunsch             | Z-W1: Übungsvideos für unerfahrene Trainer               | zukünftige Erweiterung                                        |
+| SUS                | keiner                                                   | nicht erhoben, darum nichts berechnet oder geschätzt          |
+
+**Erkenntnis:** Die Orientierung war in früheren Runden das wiederkehrende Problem. Bei Z1 trat es nicht auf. Das passt zur Vereinfachung aus Paket 28 und 29, beweist sie aber nicht ([Grenzen](usability/abschlusstest-30.md#grenzen)).

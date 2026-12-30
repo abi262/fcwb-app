@@ -80,7 +80,7 @@ Pro Person ein [Einzelprotokoll](kurztest-29-protokoll.md). Danach alle drei in 
 | 4       |     |     |     |     |                     |        |         |
 | 5       |     |     |     |     |                     |        |         |
 
-## Was die Ergebnisse auslösen (Vorschlag, von mir vor dem Test zu bestätigen 🔲)
+## Was die Ergebnisse auslösen (Vorschlag, der Test wurde nicht durchgeführt)
 
 - Brauchen zwei von drei Personen bei **Aufgabe 3** Hilfe, werden die beiden Knöpfe auf «Heute» wieder gleich stark.
 - Brauchen zwei Personen bei einer anderen Aufgabe Hilfe, wird nur der Text oder der Platz dieser Stelle verbessert. Keine neue Funktion.

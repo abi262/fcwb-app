@@ -131,4 +131,4 @@ und ist ungeprüft.
 2. «Beginne deinen Spielertyp, hör nach drei Fragen auf und mach danach weiter.» Danach: «Wie war die Anzahl Fragen?»
 3. «Erkläre mir anhand der Bilder, wie Hüftheben geht.» Beobachten: Füsse, Hüfte, Halten.
 
-Ergebnisse: 🔲 noch keine.
+Als eigene Nachprüfung nicht durchgeführt. Spätere Tests mit Menschen: [Nachtest](usability/nachtest.md) und [Abschlusstest](usability/abschlusstest-30.md#ergebnisse).

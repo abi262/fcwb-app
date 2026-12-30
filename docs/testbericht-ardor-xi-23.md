@@ -43,21 +43,21 @@ Training, Team und Profil laden ohne Fehler in der Konsole.
 
 ## 2. Prüfbereiche
 
-| Bereich             | Was geprüft wurde                                                                                                  | Art                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| Unit, Whitebox      | Spielminuten, Anfragen, Bilder, Steuerzentrale, Gutschriften                                                       | Vitest                   |
-| Integration         | Formular, Prüfung auf dem Server, Datenbank, neue Anzeige                                                          | E2E gegen MongoDB        |
-| Blackbox, Workflows | Spielbericht mit Rückwechsel, Ämtli anfragen, absagen, Ersatz                                                      | E2E                      |
-| Smoke, Regression   | Alle bisherigen E2E-Tests auf dem Schlussstand                                                                     | E2E                      |
-| Validierung, Fehler | Unmöglicher Wechsel wird abgelehnt, Eingaben bleiben stehen                                                        | Vitest, E2E              |
-| Berechtigungen      | Trainerbereiche bleiben ohne Anmeldung geschlossen                                                                 | E2E                      |
-| Datenschutz, Bilder | Keine lokalen Bilder in Build und Repository                                                                       | `build-schutz`, Skript   |
-| Barrierefreiheit    | axe mit Kontrast, Tastatur, reduzierte Bewegung                                                                    | E2E                      |
-| Breiten             | Trainerbereiche bei 320, 390, 430, 768 und 1280 px ohne seitliches Scrollen; die übrige App bei 360 px und Desktop | E2E                      |
-| Export              | PNG der Spielerkarte mit Emblem                                                                                    | E2E                      |
-| Leistung            | Neue Bilder: Trikots 21 bis 127 KB, Coach 159 KB, Köpfe 226 KB, Saisonkarte 322 KB. Kein neuer Lighthouse-Lauf     | gemessen                 |
-| Usability           | Nicht geprüft                                                                                                      | Nachtest mit Menschen 🔲 |
-| Sicherheit          | 57 defensive Prüfungen lokal (siehe Abschnitt 3)                                                                   | Skript, nur localhost    |
+| Bereich             | Was geprüft wurde                                                                                                  | Art                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Unit, Whitebox      | Spielminuten, Anfragen, Bilder, Steuerzentrale, Gutschriften                                                       | Vitest                                    |
+| Integration         | Formular, Prüfung auf dem Server, Datenbank, neue Anzeige                                                          | E2E gegen MongoDB                         |
+| Blackbox, Workflows | Spielbericht mit Rückwechsel, Ämtli anfragen, absagen, Ersatz                                                      | E2E                                       |
+| Smoke, Regression   | Alle bisherigen E2E-Tests auf dem Schlussstand                                                                     | E2E                                       |
+| Validierung, Fehler | Unmöglicher Wechsel wird abgelehnt, Eingaben bleiben stehen                                                        | Vitest, E2E                               |
+| Berechtigungen      | Trainerbereiche bleiben ohne Anmeldung geschlossen                                                                 | E2E                                       |
+| Datenschutz, Bilder | Keine lokalen Bilder in Build und Repository                                                                       | `build-schutz`, Skript                    |
+| Barrierefreiheit    | axe mit Kontrast, Tastatur, reduzierte Bewegung                                                                    | E2E                                       |
+| Breiten             | Trainerbereiche bei 320, 390, 430, 768 und 1280 px ohne seitliches Scrollen; die übrige App bei 360 px und Desktop | E2E                                       |
+| Export              | PNG der Spielerkarte mit Emblem                                                                                    | E2E                                       |
+| Leistung            | Neue Bilder: Trikots 21 bis 127 KB, Coach 159 KB, Köpfe 226 KB, Saisonkarte 322 KB. Kein neuer Lighthouse-Lauf     | gemessen                                  |
+| Usability           | Nicht geprüft                                                                                                      | später: [Nachtest](usability/nachtest.md) |
+| Sicherheit          | 57 defensive Prüfungen lokal (siehe Abschnitt 3)                                                                   | Skript, nur localhost                     |
 
 ## 3. Sicherheitsprüfung (defensiv, lokal)
 
@@ -113,5 +113,5 @@ Die Bilder zeigen die **öffentliche Fassung** mit Beispielspielern bei 390 px. 
 
 - Keine Prüfung mit Menschen, kein echtes iPhone oder Android-Gerät, kein neuer Lighthouse-Lauf.
 - Übungstexte und Zeichnungen hat noch kein Trainer geprüft.
-- Die Nutzungsrechte der KI-Bilder bestätigt die Projektleitung vor einer Veröffentlichung. 🔲
+- Die Nutzungsrechte der KI-Bilder hat die Projektleitung am 29.12.2026 bestätigt ([Rechteverzeichnis](rechte-und-quellen.md)).
 - Ein Teil des Stadions aus dem Originalbild bleibt hinter den Köpfen sichtbar.
