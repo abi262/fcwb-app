@@ -16,3 +16,6 @@ export const DEMO_COOKIE = 'fcwb_demo';
 export const QUIZ_COOKIE = 'fcwb_quiz_gutschrift';
 // Paket 23: the same for the weekly review
 export const RUECKBLICK_COOKIE = 'fcwb_rueckblick_gutschrift';
+
+// Paket 30 (R2-6): set for 60 seconds when the training profile was really saved, read and removed by «Heute»
+export const PROFIL_COOKIE = 'fcwb_profil_gespeichert';

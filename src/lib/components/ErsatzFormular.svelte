@@ -1,5 +1,5 @@
 <script>
-	import { ERSATZ_ART_LABEL } from '#lib/status.js';
+	import { ERSATZ_ART_BEISPIEL, ERSATZ_ART_LABEL } from '#lib/status.js';
 	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { XP_MAX_PRO_AKTIVITAET } from '#lib/belohnung.js';
 
@@ -38,7 +38,12 @@
 			{#each Object.entries(ERSATZ_ART_LABEL) as [wert, label] (wert)}
 				<label class="option">
 					<input type="radio" name="art" value={wert} checked={werte.art === wert} />
-					{label}
+					<span>
+						{label}
+						{#if ERSATZ_ART_BEISPIEL[wert]}
+							<small class="beispiel">{ERSATZ_ART_BEISPIEL[wert]}</small>
+						{/if}
+					</span>
 				</label>
 			{/each}
 		</div>
@@ -153,7 +158,13 @@
 		border: 2px solid var(--blau);
 		background: var(--blau-hell);
 	}
+	.beispiel {
+		display: block;
+		font-weight: 400;
+		color: var(--text-leise);
+	}
 	.option input {
+		flex: none; /* never smaller next to a long text */
 		width: 1.2rem;
 		height: 1.2rem;
 		margin: 0;

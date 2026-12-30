@@ -61,6 +61,8 @@
 			: null}
 		linkText="Wie war die Übung? Feedback geben"
 	/>
+{:else if data.profilMeldung}
+	<Meldung oben typ="erfolg" text={data.profilMeldung} schliessenHref="/" />
 {:else if data.missionMeldung}
 	<Meldung oben typ="erfolg" text={data.missionMeldung} schliessenHref="/" />
 {/if}

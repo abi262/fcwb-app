@@ -6,6 +6,7 @@ import { ardorDaten } from '#lib/server/ardorKarte.js';
 import { teamAnsicht } from '#lib/sichtbarkeit.js';
 import { effekteFuer, erwachenStatus, sichtbarkeitFuer } from '#lib/ardor.js';
 import { positionText } from '#lib/planung.js';
+import { PROFIL_COOKIE } from '#lib/cookies.js';
 import { zielVon } from '#lib/entwicklung.js';
 import { SPIELERTYP } from '#lib/spielerkarte.js';
 
@@ -75,6 +76,8 @@ export const actions = {
 				allgemein: 'Das Profil konnte nicht gespeichert werden. Bitte versuche es nochmals.'
 			});
 		}
+		// R2-6: «Heute» confirms the saved profile; a cookie keeps the address clean (finding G1)
+		cookies.set(PROFIL_COOKIE, '1', { path: '/', maxAge: 60, httpOnly: true, sameSite: 'lax' });
 		redirect(303, '/');
 	}
 };

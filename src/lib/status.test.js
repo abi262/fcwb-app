@@ -11,11 +11,11 @@ describe('hervorhebungLabel', () => {
 	});
 
 	it('says "Nachholen" when the planned day has passed', () => {
-		expect(hervorhebungLabel('Mo', 'Do')).toBe('Nachholen · Montag');
+		expect(hervorhebungLabel('Mo', 'Do')).toBe('Nachholen · war am Montag geplant');
 	});
 
 	it('handles Sunday as the last day of the week', () => {
-		expect(hervorhebungLabel('Fr', 'So')).toBe('Nachholen · Freitag');
+		expect(hervorhebungLabel('Fr', 'So')).toBe('Nachholen · war am Freitag geplant');
 		expect(hervorhebungLabel('So', 'Sa')).toBe('Nächste · Sonntag');
 	});
 });

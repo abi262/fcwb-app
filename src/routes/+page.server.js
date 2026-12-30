@@ -38,6 +38,7 @@ import { auraFuer, charakterInfo, effekteFuer } from '#lib/ardor.js';
 import { figurFuer } from '#lib/aussehen.js';
 import { einladung } from '#lib/erwachen.js';
 import { einfuehrungOffen, willkommenOffen } from '#lib/einfuehrung.js';
+import { PROFIL_COOKIE } from '#lib/cookies.js';
 import { passtZuZiel } from '#lib/entwicklung.js';
 import { uebungenNachId } from '#lib/server/ardorKarte.js';
 
@@ -58,6 +59,10 @@ export async function load({ url, cookies }) {
 			'Die Daten konnten gerade nicht geladen werden. Bitte versuche es in einem Moment nochmals.'
 		);
 	}
+
+	// R2-6: confirmation after the training profile was saved, shown once
+	const profilGespeichert = Boolean(cookies.get(PROFIL_COOKIE));
+	if (profilGespeichert) cookies.delete(PROFIL_COOKIE, { path: '/' });
 
 	// Highlight the next open unit. It is labelled "Heute" only if it is planned for today,
 	// otherwise "Nächste · <weekday>" (see README 3.4.1)
@@ -148,6 +153,7 @@ export async function load({ url, cookies }) {
 			url.searchParams.get('meldung') === 'mission' && spieler.missionen?.[woche]
 				? 'Mission abgehakt. Freiwillig und ohne Punkte.'
 				: null,
+		profilMeldung: profilGespeichert ? 'Trainingsprofil gespeichert.' : null,
 		spieler,
 		wochenabschluss: saisonwoche ? { ...saisonwoche, max: PUNKTE_PRO_WOCHE } : null,
 		// only the released team week, never a draft (README 4.1.9)

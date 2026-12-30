@@ -7,7 +7,7 @@
 	// The next open unit is highlighted (Paket 08.5, P085-03: night blue with an ice-blue edge and a
 	// crystal instead of the yellow card with a play triangle, which read as "play a video"):
 	// "Heute" if it is planned for today, otherwise "Nächste · Mittwoch" (later this week) or
-	// "Nachholen · Montag" (day already passed, as plain text without warning colours).
+	// "Nachholen · war am Montag geplant" (day already passed, as plain text without warning colours).
 	// A separate arrow on the right shows that the card leads to the details.
 	// Status = colour bar + icon + text (badge), never colour only (design "Trikot", README 4.1.3).
 	// frisch: the unit was just completed, the check mark pops once (success animation).

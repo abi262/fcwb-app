@@ -83,7 +83,7 @@ test('B3: overdue unit shows «Nachholen», a crystal and no play symbol; the ca
 	await startseite();
 	const karte = page.locator('a.einheit-karte.hervorgehoben');
 	await expect(karte).toHaveCount(1);
-	await expect(karte).toContainText('Nachholen · Montag');
+	await expect(karte).toContainText('Nachholen · war am Montag geplant');
 	await expect(karte.locator('.icon-naechste svg')).toHaveCount(1);
 	await expect(page.getByRole('button', { name: /abspielen|wiedergeben|play/i })).toHaveCount(0);
 	await karte.click();

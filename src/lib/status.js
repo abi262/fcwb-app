@@ -31,6 +31,12 @@ export const ERSATZ_ART_LABEL = {
 	andere: 'Etwas anderes'
 };
 
+// R2-3: one example each, because T1 and E1 could not tell the two football choices apart
+export const ERSATZ_ART_BEISPIEL = {
+	fussball: 'z. B. Spiel mit Kollegen',
+	turnier: 'z. B. Grümpelturnier'
+};
+
 // Short text of an own activity, e.g. "Gym, 60 Min." (free text for "andere");
 // trenner ' · ' for the overview: "Privates Turnier · 35 Min."
 export function ersatzText(ersatz, trenner = ', ') {
@@ -69,11 +75,13 @@ export function naechsteOffeneEinheit(einheiten, heute) {
 
 // Label of the highlighted (next open) unit in the weekly overview:
 // "Heute" only if it is planned for today's weekday, otherwise
-// "Nächste · Mittwoch" (later this week) or "Nachholen · Montag" (day already passed).
+// "Nächste · Mittwoch" (later this week) or "Nachholen · war am Montag geplant" (day already
+// passed; R2-10: «Nachholen · Montag» alone was not understood).
 export function hervorhebungLabel(wochentag, heute) {
 	if (wochentag === heute) return 'Heute';
+	const tag = WOCHENTAG_LANG[wochentag] ?? wochentag;
 	const vorbei = WOCHENTAGE.indexOf(wochentag) < WOCHENTAGE.indexOf(heute);
-	return `${vorbei ? 'Nachholen' : 'Nächste'} · ${WOCHENTAG_LANG[wochentag] ?? wochentag}`;
+	return vorbei ? `Nachholen · war am ${tag} geplant` : `Nächste · ${tag}`;
 }
 
 export const WOCHENTAG_LANG = {
