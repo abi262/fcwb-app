@@ -28,7 +28,7 @@
 	<Meldung oben text="Einstellung gespeichert." schliessenHref="/mehr" />
 {/if}
 
-<AppHeader titel="Mehr" />
+<AppHeader titel="Mehr" zurueckHref="/profil" zurueckText="Zum Profil" />
 
 <main class="inhalt">
 	<ul class="liste">
@@ -45,8 +45,8 @@
 	<section class="karte" aria-labelledby="einstellungen-titel">
 		<h2 id="einstellungen-titel">Ton und Bewegung</h2>
 		<p class="leise ohne-abstand">
-			Die App spielt keine Töne ab. Bewegungen sind kurz; hier schaltest du sie ganz aus. Eine
-			Einstellung «Bewegung reduzieren» im Handy gilt immer.
+			Die App spielt nie von selbst Töne ab. Bewegungen sind kurz; hier schaltest du sie ganz aus.
+			Eine Einstellung «Bewegung reduzieren» im Handy gilt immer.
 		</p>
 		<form method="POST" class="aktionen" {@attach sperreBeimSenden()}>
 			{#if data.ohneBewegung}

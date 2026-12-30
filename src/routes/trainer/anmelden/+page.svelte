@@ -1,7 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 </script>
@@ -45,7 +45,13 @@
 		{#if form?.fehler}
 			<Meldung typ="fehler" text={form.fehler} />
 		{/if}
-		<form method="POST" action="?/anmelden" class="karte formular" {@attach sperreBeimSenden()}>
+		<form
+			method="POST"
+			action="?/anmelden"
+			class="karte formular"
+			{@attach sperreBeimSenden()}
+			{@attach fokusAufFehler(form?.fehler ? 1 : 0)}
+		>
 			<input type="hidden" name="ziel" value={form?.ziel ?? data.ziel} />
 			<label for="code">Trainer-Code</label>
 			<input
@@ -55,6 +61,7 @@
 				autocomplete="current-password"
 				required
 				maxlength="200"
+				aria-invalid={form?.fehler ? 'true' : undefined}
 				aria-describedby={form?.fehler ? 'code-hinweis' : undefined}
 			/>
 			{#if form?.fehler}<p id="code-hinweis" class="sr-only">{form.fehler}</p>{/if}

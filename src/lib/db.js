@@ -1,6 +1,5 @@
 import { MongoClient, ObjectId } from 'mongodb'; // See https://www.mongodb.com/docs/drivers/node/current/quick-start/
 import { DB_URI, DB_NAME } from '$app/env/private';
-import { building } from '$app/env';
 import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
 import { beispielSammlungen, planvorlagen } from '#lib/server/beispieldaten.js';
 import { waehlerSchluessel } from '#lib/teamlogik.js';
@@ -13,9 +12,19 @@ const uri = (DB_URI ?? '')
 	.replace(/^(DB_URI\s*=\s*)+/i, '')
 	.trim();
 
-const client = new MongoClient(uri);
+const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
 
-if (!building) await client.connect();
+// Connect with the first request (hooks.server.js), not when the module loads: if the database cannot be
+// reached at that moment, the next request simply tries again instead of the app staying down until a restart.
+let verbindung = null;
+function verbinden() {
+	verbindung ??= client.connect().catch((error) => {
+		verbindung = null;
+		console.log(error.message);
+	});
+	return verbindung;
+}
+
 // select database: "fcwbDB" (live) by default, a separate one for tests and deploy previews
 const db = client.db(DB_NAME);
 
@@ -973,11 +982,30 @@ async function getEinheiten(spielerId, woche, mitOhneSpieler = false) {
 	}
 }
 
+// Unique per player, week and slot, so two server instances cannot create the same plan unit twice
+// (an upsert alone does not guarantee this). Only plan units have a slot. If the index cannot be created,
+// the app works as before.
+let planIndexBereit = null;
+function planIndex() {
+	planIndexBereit ??= db
+		.collection('einheiten')
+		.createIndex(
+			{ spielerId: 1, woche: 1, slot: 1 },
+			{ unique: true, partialFilterExpression: { slot: { $exists: true } } }
+		)
+		.catch((error) => {
+			planIndexBereit = null;
+			console.log(error.message);
+		});
+	return planIndexBereit;
+}
+
 // Create the units of a plan week once. Idempotent: one document per player, week and slot
 // (two page loads at the same time do not create duplicates).
 // returns: true if all units exist, otherwise false
 async function erzeugePlanEinheiten(einheiten) {
 	try {
+		await planIndex();
 		for (const einheit of einheiten) {
 			const { spielerId, woche, slot } = einheit;
 			await db
@@ -986,7 +1014,10 @@ async function erzeugePlanEinheiten(einheiten) {
 					{ spielerId, woche, slot },
 					{ $setOnInsert: { ...einheit, status: STATUS.OFFEN, erstelltAm: new Date() } },
 					{ upsert: true }
-				);
+				)
+				.catch((error) => {
+					if (error.code !== 11000) throw error; // another request was faster: the unit exists
+				});
 		}
 		return true;
 	} catch (error) {
@@ -1294,6 +1325,7 @@ const setzeDemoZurueck = (schluesselHash, { tag, heuteIso }) =>
 
 // export all functions so that they can be used in other files
 export default {
+	verbinden,
 	getRanglisteTeilnehmer,
 	getSpielerListe,
 	getSpieler,

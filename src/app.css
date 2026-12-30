@@ -397,6 +397,12 @@ a.karte {
 	margin: 0;
 }
 
+/* examples in empty fields: the browser default was only about 2.6:1 on this background */
+::placeholder {
+	color: var(--text-leise);
+	opacity: 1;
+}
+
 .leise {
 	color: var(--text-leise);
 	font-size: 0.9rem;

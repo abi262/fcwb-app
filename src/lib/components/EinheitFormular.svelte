@@ -295,4 +295,7 @@
 		color: var(--rot);
 		font-weight: 600;
 	}
+	label .leise {
+		white-space: nowrap;
+	}
 </style>

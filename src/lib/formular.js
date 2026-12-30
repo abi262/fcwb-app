@@ -51,7 +51,18 @@ export function fokusAufFehler(fehler, selektor = '[aria-invalid="true"]') {
 			feld?.getAttribute('role') === 'radiogroup' || feld?.tagName === 'FIELDSET'
 				? feld.querySelector('input, select, textarea')
 				: feld;
-		ziel?.focus();
+		if (!ziel) return;
+		ziel.focus();
+		// Safari keeps the page at the top when the focus is set while the page is still loading
+		const zeigen = () => {
+			const { top, bottom } = ziel.getBoundingClientRect();
+			if (document.activeElement === ziel && (top < 0 || bottom > window.innerHeight))
+				ziel.scrollIntoView({ block: 'center' });
+		};
+		if (document.readyState === 'complete') return zeigen();
+		const nachLaden = () => setTimeout(zeigen);
+		window.addEventListener('load', nachLaden, { once: true });
+		return () => window.removeEventListener('load', nachLaden);
 	};
 }
 

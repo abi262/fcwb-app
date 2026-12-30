@@ -12,7 +12,9 @@
 
 	let t = $derived(data.termin);
 	let live = $derived(data.live);
-	let art = $state('tor');
+	// after an error the form keeps what was entered (Paket 30)
+	let werte = $derived(form?.werte ?? {});
+	let art = $derived(form?.werte?.art ?? 'tor');
 
 	// the clock only shows the server time stamps; it never stores anything in the browser
 	let jetzt = $state(new Date());
@@ -201,33 +203,33 @@
 
 				{#if art === 'tor' || art === 'karte'}
 					<label for="ev-spieler">{art === 'tor' ? 'Torschütze' : 'Spieler'}</label>
-					<select id="ev-spieler" name="spieler">
+					<select id="ev-spieler" name="spieler" value={werte.spieler || ''}>
 						<option value="">{art === 'tor' ? 'Unbekannt' : 'Bitte wählen'}</option>
 						{#each data.aufgebot as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 					</select>
 				{/if}
 				{#if art === 'tor'}
 					<label for="ev-assist">Vorbereiter</label>
-					<select id="ev-assist" name="assist">
+					<select id="ev-assist" name="assist" value={werte.assist || ''}>
 						<option value="">Keiner</option>
 						{#each data.aufgebot as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 					</select>
 				{/if}
 				{#if art === 'wechsel'}
 					<label for="ev-raus">Raus</label>
-					<select id="ev-raus" name="raus">
+					<select id="ev-raus" name="raus" value={werte.raus || ''}>
 						<option value="">Bitte wählen</option>
 						{#each data.aufgebot as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 					</select>
 					<label for="ev-rein">Rein</label>
-					<select id="ev-rein" name="rein">
+					<select id="ev-rein" name="rein" value={werte.rein || ''}>
 						<option value="">Bitte wählen</option>
 						{#each data.aufgebot as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 					</select>
 				{/if}
 				{#if art === 'karte'}
 					<label for="ev-farbe">Karte</label>
-					<select id="ev-farbe" name="farbe">
+					<select id="ev-farbe" name="farbe" value={werte.farbe || undefined}>
 						{#each Object.entries(data.karten) as [id, label] (id)}
 							<option value={id}>{label}</option>
 						{/each}
@@ -235,7 +237,7 @@
 				{/if}
 				{#if art === 'tor' || art === 'gegentor' || art === 'standard'}
 					<label for="ev-standard">{art === 'standard' ? 'Standard' : 'Nach Standard'}</label>
-					<select id="ev-standard" name="standard">
+					<select id="ev-standard" name="standard" value={werte.standard || undefined}>
 						{#if art !== 'standard'}<option value="">Aus dem Spiel</option>{/if}
 						{#each Object.entries(data.standards) as [id, label] (id)}
 							<option value={id}>{label}</option>
@@ -244,15 +246,27 @@
 				{/if}
 				{#if art === 'standard'}
 					<label for="ev-fuer">Für</label>
-					<select id="ev-fuer" name="fuer">
+					<select id="ev-fuer" name="fuer" value={werte.fuer || undefined}>
 						<option value="fcwb">FCWB</option>
 						<option value="gegner">{t.gegner}</option>
 					</select>
 				{/if}
 				<label for="ev-text">{art === 'beobachtung' ? 'Beobachtung' : 'Notiz (freiwillig)'}</label>
-				<input id="ev-text" name="text" maxlength="140" autocomplete="off" />
+				<input
+					id="ev-text"
+					name="text"
+					value={werte.text ?? ''}
+					maxlength="140"
+					autocomplete="off"
+				/>
 				<label for="ev-minute">Minute (leer: aktuelle Spielminute)</label>
-				<input id="ev-minute" name="minute" inputmode="numeric" autocomplete="off" />
+				<input
+					id="ev-minute"
+					name="minute"
+					value={werte.minute ?? ''}
+					inputmode="numeric"
+					autocomplete="off"
+				/>
 				<button class="btn btn-primaer">Speichern</button>
 			</form>
 		</section>

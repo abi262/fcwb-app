@@ -4,8 +4,8 @@
 	import Hueftheben from '#lib/components/Hueftheben.svelte';
 	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Gesundheitshinweis from '#lib/components/Gesundheitshinweis.svelte';
-	import { onDestroy } from 'svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { onDestroy, tick } from 'svelte';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { laufzeitSekunden, trainierteMinuten, zeitText } from '#lib/timer.js';
 
 	let { data, form } = $props();
@@ -38,15 +38,24 @@
 	}
 	onDestroy(taktStoppen);
 
+	// the pressed button is replaced by the next one: the keyboard focus moves along with it
+	let knoepfe;
+	async function fokusMitnehmen() {
+		await tick();
+		knoepfe?.querySelector('button')?.focus();
+	}
+
 	function starten() {
 		startMs = Date.now();
 		jetztMs = startMs;
 		taktStarten();
+		fokusMitnehmen();
 	}
 	function pause() {
 		taktStoppen();
 		pauseSeitMs = Date.now();
 		jetztMs = pauseSeitMs;
+		fokusMitnehmen();
 	}
 	function fortsetzen() {
 		const nun = Date.now();
@@ -54,6 +63,7 @@
 		pauseSeitMs = null;
 		jetztMs = nun;
 		taktStarten();
+		fokusMitnehmen();
 	}
 
 	// Step by step (Paket 08, like the clickable prototype): the current step is shown big, the
@@ -68,7 +78,10 @@
 	let minutenFeld;
 
 	function beenden() {
-		if (pauseSeitMs !== null) fortsetzen();
+		if (pauseSeitMs !== null) {
+			pausiertMs += Date.now() - pauseSeitMs;
+			pauseSeitMs = null;
+		}
 		taktStoppen();
 		jetztMs = Date.now();
 		fertig = true;
@@ -120,7 +133,7 @@
 				Bereit. Der Timer zählt die geplanten {einheit.dauer} Minuten herunter.
 			{/if}
 		</p>
-		<div class="knoepfe">
+		<div class="knoepfe" bind:this={knoepfe}>
 			{#if startMs === null}
 				<button type="button" class="btn btn-primaer" onclick={starten}>Timer starten</button>
 			{:else if !fertig}
@@ -183,6 +196,7 @@
 		novalidate
 		class="karte eintragen"
 		{@attach sperreBeimSenden('Wird eingetragen …')}
+		{@attach fokusAufFehler(form?.fehler)}
 	>
 		<h2>Training eintragen</h2>
 		<div class="feld">
@@ -199,7 +213,7 @@
 				value={minutenWert}
 				oninput={(e) => (eingabe = e.currentTarget.value)}
 				aria-invalid={form?.fehler?.minuten ? 'true' : undefined}
-				aria-describedby={form?.fehler?.minuten ? 'minuten-fehler' : 'minuten-hilfe'}
+				aria-describedby={form?.fehler?.minuten ? 'minuten-fehler minuten-hilfe' : 'minuten-hilfe'}
 			/>
 			<p class="leise ohne-abstand" id="minuten-hilfe">
 				Nur die wirklich trainierten Minuten, ohne Pausen.
@@ -270,7 +284,7 @@
 	}
 	.schritt-knoepfe {
 		display: grid;
-		grid-template-columns: 1fr 2fr;
+		grid-template-columns: auto 1fr;
 		gap: 0.5rem;
 	}
 	.schritt-knoepfe .btn:disabled {

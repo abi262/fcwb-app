@@ -31,6 +31,14 @@
 		frei: { text: 'Frei', icon: 'ruhe' }
 	};
 
+	// closing the details removes the pressed button: the focus goes back to the day it belongs to
+	let formular;
+	function schliessen() {
+		const tag = gewaehlt;
+		gewaehlt = null;
+		formular?.querySelector(`button[value="${tag}"]`)?.focus();
+	}
+
 	const zustand = (t) => (t.erledigt ? ', erledigt' : t.ausgelassen ? ', ausgelassen' : '');
 </script>
 
@@ -40,7 +48,7 @@
 		{#if stand?.text}<p class="stand">{stand.text}</p>{/if}
 	</div>
 	<!-- GET form: without JavaScript the server shows the chosen day -->
-	<form method="GET" action={pfad}>
+	<form method="GET" action={pfad} bind:this={formular}>
 		<ol class="tage">
 			{#each tage as t (t.tag)}
 				<li>
@@ -133,7 +141,7 @@
 						{/each}
 					</ul>
 				{/if}
-				<button type="button" class="btn-link" onclick={() => (gewaehlt = null)}>
+				<button type="button" class="btn-link" onclick={schliessen}>
 					{d.heute ? 'Schliessen' : 'Zurück zu heute'}
 				</button>
 			</div>

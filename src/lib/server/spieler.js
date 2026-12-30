@@ -52,8 +52,11 @@ export async function gewaehlterSpieler(cookies, { profilNoetig = true } = {}) {
 // returns: unit or null (not found or not allowed; both look the same from outside)
 export async function einheitFuerSitzung(cookies, id) {
 	const einheit = await db.getEinheit(id);
-	if (!einheit || !db.demoAktiv) return einheit;
+	if (!einheit) return null;
 	const aktivId = cookies.get(SPIELER_COOKIE) ?? null;
+	// Paket 30: never a unit of somebody else, also between the shared sample players
+	if (einheit.spielerId && einheit.spielerId !== aktivId) return null;
+	if (!db.demoAktiv) return einheit;
 	const [besitzer, aktiv] = await Promise.all([
 		einheit.spielerId ? db.getSpieler(einheit.spielerId) : null,
 		aktivId ? db.getSpieler(aktivId) : null

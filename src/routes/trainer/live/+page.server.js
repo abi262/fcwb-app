@@ -194,6 +194,10 @@ async function ablaufPruefer(spielId) {
 		pruefeAblauf(live, ereignisse, elf, (id) => namen[id] ?? 'Ein Spieler');
 }
 
+const EREIGNIS_FELDER = 'art spieler assist raus rein farbe standard fuer text minute'.split(' ');
+const ereignisWerte = (daten) =>
+	Object.fromEntries(EREIGNIS_FELDER.map((f) => [f, String(daten.get(f) ?? '').slice(0, 140)]));
+
 export const actions = {
 	// Paket 23: snapshot of the players who really started (the published line-up is only the suggestion)
 	startelf: async ({ request }) => {
@@ -287,7 +291,7 @@ export const actions = {
 		if (f.fehler) return f.fehler;
 		const termin = await spielTermin(f.spielId);
 		const pruefe = await ablaufPruefer(f.spielId);
-		return ausfuehren(
+		const antwort = await ausfuehren(
 			{ formData: async () => f.daten },
 			(live) => {
 				const { ereignis, fehler } = pruefeLiveEreignis(
@@ -307,6 +311,8 @@ export const actions = {
 			},
 			'ereignis'
 		);
+		// only failures come back here (a success redirects): send the entries along, nobody types them twice
+		return fail(antwort.status, { ...antwort.data, werte: ereignisWerte(f.daten) });
 	},
 
 	korrigieren: ({ request }) =>

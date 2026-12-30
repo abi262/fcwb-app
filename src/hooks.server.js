@@ -7,6 +7,7 @@
 //   slip through (security review, Paket 23). Every response also carries the security headers below.
 // Players still choose themselves (README 4.1.2), so the player pages need no check here.
 import { redirect } from '@sveltejs/kit';
+import db from '#lib/db.js';
 import { dev } from '$app/environment';
 import { CO_TRAINER_CODE, TRAINER_CODE } from '$app/env/private';
 import {
@@ -79,6 +80,7 @@ export async function handle({ event, resolve }) {
 		redirect(303, `${ANMELDEN}?ziel=${encodeURIComponent(sicheresZiel(pfad))}`);
 	}
 
+	await db.verbinden();
 	const response = await resolve(event);
 	for (const [name, wert] of Object.entries(SCHUTZ_HEADER)) {
 		if (!response.headers.has(name)) response.headers.set(name, wert);
