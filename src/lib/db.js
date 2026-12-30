@@ -4,6 +4,8 @@ import { STATUS, STATUS_WERTE, WOCHENTAGE } from '#lib/status.js';
 import { beispielSammlungen, planvorlagen } from '#lib/server/beispieldaten.js';
 import { waehlerSchluessel } from '#lib/teamlogik.js';
 import { DEMO_MAX, demoDokumente, demoErlaubt } from '#lib/server/demo.js';
+import { datumInZuerich, isoWoche } from '#lib/planung.js';
+import { istDieseWoche, mitFrueherenWochen } from '#lib/wochenwechsel.js';
 
 // Clean up common copy/paste mistakes in the connection string (spaces, quotes, duplicated "DB_URI=")
 const uri = (DB_URI ?? '')
@@ -63,11 +65,28 @@ function sortByWeekday(a, b) {
 // Paket 21: players of an own demo never appear in the roster, call-up or statistics of the shared team
 const OHNE_DEMO = { demo: { $exists: false } };
 
+// Progress of finished weeks: read together with the player, so every page counts the same (never stored,
+// rules in wochenwechsel.js). Units without a player belong to the first player. Throws on database errors.
+async function mitWochen(liste) {
+	if (!liste.length) return liste;
+	const ids = liste.map((s) => s._id);
+	const [ersterId, einheiten] = await Promise.all([
+		getErsterSpielerId(),
+		db
+			.collection('einheiten')
+			.find({ $or: [{ spielerId: { $in: ids } }, { spielerId: { $exists: false } }] })
+			.toArray()
+	]);
+	const nachSpieler = Object.groupBy(einheiten, (e) => e.spielerId ?? ersterId);
+	const woche = isoWoche(datumInZuerich());
+	return liste.map((s) => mitFrueherenWochen(s, nachSpieler[s._id] ?? [], woche));
+}
+
 // returns: all players of the team (oldest first, without demos) or null on database error
 async function getSpielerListe() {
 	try {
 		const liste = await db.collection('spieler').find(OHNE_DEMO).sort({ _id: 1 }).toArray();
-		return liste.map(toPlain);
+		return await mitWochen(liste.map(toPlain));
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -79,7 +98,8 @@ async function getSpielerListe() {
 async function getRanglisteTeilnehmer() {
 	try {
 		const filter = { ...OHNE_DEMO, 'ardor.rangliste.an': true };
-		return (await db.collection('spieler').find(filter).sort({ _id: 1 }).toArray()).map(toPlain);
+		const liste = await db.collection('spieler').find(filter).sort({ _id: 1 }).toArray();
+		return await mitWochen(liste.map(toPlain));
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -91,7 +111,8 @@ async function getSpieler(id) {
 	const objectId = toObjectId(id);
 	if (!objectId) return null;
 	try {
-		return toPlain(await db.collection('spieler').findOne({ _id: objectId }));
+		const spieler = await db.collection('spieler').findOne({ _id: objectId });
+		return spieler ? (await mitWochen([toPlain(spieler)]))[0] : null;
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -963,7 +984,7 @@ async function starteLive(terminId, formularId, rolle) {
 */
 
 // Units of a player in the current week:
-//  - units planned by hand (no "woche", they are "this week" like before the plans existed)
+//  - units planned by hand (no "woche"): "this week" while open, afterwards in the week they were finished
 //  - units created from the plan for this ISO week (e.g. "2026-W50")
 // mitOhneSpieler: also units without a player (only for the first player, see getErsterSpielerId)
 // returns: array of units (sorted by weekday) or null on database error
@@ -975,7 +996,10 @@ async function getEinheiten(spielerId, woche, mitOhneSpieler = false) {
 	if (mitOhneSpieler) oder.push({ spielerId: { $exists: false }, woche: { $exists: false } });
 	try {
 		const einheiten = await db.collection('einheiten').find({ $or: oder }).toArray();
-		return einheiten.map(toPlain).sort(sortByWeekday);
+		return einheiten
+			.map(toPlain)
+			.filter((e) => istDieseWoche(e, woche))
+			.sort(sortByWeekday);
 	} catch (error) {
 		console.log(error.message);
 		return null;
@@ -1211,10 +1235,14 @@ async function setzeFeedback(id, feedback) {
 	}
 }
 
-// Pause week (injured/ill): the weekly streak pauses instead of breaking
+// Pause week (injured/ill): the weekly streak pauses instead of breaking. Stored per calendar week, so it
+// ends with the week; the earlier switch without a week is cleared.
 // returns: true if saved, otherwise false
 const setzePause = (spielerId, pause) =>
-	updateSpieler(spielerId, { pauseDieseWoche: Boolean(pause) });
+	updateSpieler(spielerId, {
+		[`pauseWochen.${isoWoche(datumInZuerich())}`]: Boolean(pause),
+		pauseDieseWoche: false
+	});
 
 // Delete a unit permanently (trainer area, after a confirmation step)
 // returns: true if exactly one unit was deleted, otherwise false

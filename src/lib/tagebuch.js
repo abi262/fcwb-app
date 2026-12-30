@@ -1,7 +1,7 @@
 // Training diary (Paket 08, "Verlauf" of the clickable prototype): minutes per season week 1–12 as bars
 // and the entries of the current week with their feedback. Computed from the data, nothing is saved.
-// Earlier weeks only exist as summaries (spieler.verlauf); their minutes are the counted XP
-// (1 minute = 1 XP, at most 90 per activity), the current week uses the real minutes.
+// Earlier weeks are summaries (spieler.verlauf): finished weeks carry their real minutes (wochenwechsel.js),
+// the sample history only its counted XP (1 minute = 1 XP, at most 90 per activity).
 import { SAISON_WOCHEN } from './kabine.js';
 import { BEWERTUNG_LABEL, STATUS, WOCHENTAG_LANG, ersatzText } from './status.js';
 

@@ -123,8 +123,8 @@ const anzahl = (wert) => Number(wert) || 0;
 /** Does the week bring the status points? One qualifying entry is enough.
  *  Mapping of the Paket 07 codes: completed = erledigt, replaced = ersetzt, paused = Pause-Woche.
  *  "skipped" (ausgelassen) and "offen" do not qualify (decision of 20.12.2026); a skipped unit
- *  neither adds nor removes points. The history (spieler.verlauf) only comes from the sample data
- *  and never had "ausgelassen", so the change does not recompute any earlier week. */
+ *  neither adds nor removes points. The stored history (spieler.verlauf) only comes from the sample
+ *  data and never had "ausgelassen", so the change does not recompute any earlier week. */
 export function wochenstatusErfasst(woche) {
 	if (!woche) return false;
 	return (
@@ -144,8 +144,8 @@ export function wochenPunkte(woche, abschluss = {}) {
 	return Math.min(summe, PUNKTE_PRO_WOCHE);
 }
 
-/** Season week of the current week: the prototype has no automatic week change (README 3.4.2),
- *  so earlier weeks are the entries in spieler.verlauf and the current week follows them.
+/** Season week of the current week: earlier weeks are the entries in spieler.verlauf (finished calendar
+ *  weeks are added when the player is read, wochenwechsel.js) and the current week follows them.
  *  returns: 1 … 12, or null when the 12 weeks are over */
 export function aktuelleSaisonWoche(spieler) {
 	const nr = (spieler?.verlauf?.length ?? 0) + 1;

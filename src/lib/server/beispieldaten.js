@@ -29,7 +29,7 @@ export const spieler = {
 		titel: 'Stabilität für Richtungswechsel',
 		tipp: 'Lieber langsam und sauber als schnell – das Knie bleibt über dem Fuss.'
 	},
-	// Earlier weeks (the prototype has no automatic week change, see README 3.4.2).
+	// Earlier weeks (weeks finished in the app are added when the player is read, see wochenwechsel.js).
 	// Chosen so that the demo shows a streak of 2 weeks and 235 XP (level 2): completing the
 	// Wednesday unit (15 min.) reaches level 3 "Im Spiel" and a 3-week streak.
 	verlauf: [

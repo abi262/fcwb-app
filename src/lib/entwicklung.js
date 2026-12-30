@@ -105,11 +105,13 @@ export function gewichteterWert(werte, position) {
 	return Math.round(summe / g.reduce((s, x) => s + x, 0));
 }
 
-/** Season weeks with their categories: earlier weeks from spieler.verlauf[].kategorien (only known in
- *  the sample data or once the app stores it), the current week from its units */
+/** Season weeks with their categories: earlier weeks from the units trained in them (wochenwechsel.js; the
+ *  sample history has none), the current week from its units */
 export function saisonKategorien(spieler, einheitenDieseWoche = [], uebungenNachId = {}) {
 	const frueher = (spieler?.verlauf ?? []).map((w) =>
-		Array.isArray(w.kategorien) ? w.kategorien.filter((k) => KATEGORIE_ATTRIBUTE[k]) : []
+		Array.isArray(w.kategorien)
+			? w.kategorien.filter((k) => KATEGORIE_ATTRIBUTE[k])
+			: kategorienDerWoche(w.trainiert, uebungenNachId)
 	);
 	return { frueher, aktuell: kategorienDerWoche(einheitenDieseWoche, uebungenNachId) };
 }
