@@ -1918,13 +1918,23 @@ Besonders wichtig sind mir private Spielerdaten, ein geschützter Trainerbereich
 | Bilder                | Charaktere fiktiv. Mein persönlicher Charakter bleibt lokal und getrennt                | Freigabe jeder abgebildeten Person                                                     |
 | Testdaten             | anonyme Codes, Originale mit Personenbezug ausserhalb des Repositorys                   | Aufbewahrung nur mit Zweck und Frist                                                   |
 
+**Was sich für mich am stärksten verändert hat**
+
+Anfangs wollte ich nur eine einfache App entwickeln, die funktioniert. Ich hätte nie erwartet, dass ich durch Interviews, Tests und Gespräche so viele eigene Ideen entwickeln und umsetzen kann. Besonders die Rückmeldungen, dass ich die App auch anderen Amateurvereinen anbieten könnte, haben mir gezeigt, wie viel wir in der Wirtschaftsinformatik lernen, um reale Probleme zu lösen und einen Mehrwert für die Gesellschaft zu schaffen.
+
+**Was mich in den Tests überrascht hat**
+
+Am meisten hat mich das positive Feedback überrascht. Anfangs dachte ich, dass die meisten gar keine Lust hätten, die App auszuprobieren. Besonders gefreut haben mich auch Rückmeldungen ausserhalb der Usability-Tests: Jemand aus der Vereinsleitung und Spieler der 1. Mannschaft möchten die App ihrem Team vorstellen. Ein Mitspieler, der auch Junioren trainiert, könnte sich sogar einen Einsatz im Juniorenbereich vorstellen.
+
+Diese informellen Rückmeldungen zählen in keiner Testauswertung. Sie zeigen Interesse, eine verbindliche Einführung ist nicht vereinbart.
+
 **Meine wichtigste Erkenntnis**
 
 Am schwierigsten war für mich, rechtzeitig herauszufinden, was Spieler und Trainer wirklich brauchen. Eine kurze Rückmeldung kann später eine ganze Designentscheidung erklären. Darin sehe ich den Wert von Informationen für die Wirtschaftsinformatik. Ich möchte künftig schon beim ersten Entwurf kurze Tests durchführen und festhalten, was ich beobachtet habe, welche Entscheidung daraus entstand und ob sie das Problem gelöst hat. So kann ich unnötige Daten weglassen und trotzdem später nachvollziehen, warum ich etwas geändert habe.
 
 Besonders stolz bin ich auf das Design und das Interesse aus beiden Mannschaften. Als nächsten Schritt möchte ich ARDOR XI im Trainingsalltag erproben. Erst dann kann ich einschätzen, ob die App dem Trainer tatsächlich Arbeit erspart und welche Funktionen Spieler über mehrere Wochen nutzen. Diese Erfahrung möchte ich auch auf mein persönliches Dashboard und ein späteres Start-up übertragen.
 
-_Inhaltliche Grundlage sind meine eigenen Erfahrungen und Antworten. ChatGPT und Claude Code haben beim Strukturieren und Formulieren geholfen. Von mir bestätigt am 29.12.2026._
+_Inhaltliche Grundlage sind meine eigenen Erfahrungen und Antworten. ChatGPT und Claude Code haben beim Strukturieren und Formulieren geholfen. Von mir bestätigt am 29.12.2026, der Schlusssatz zur Rangliste und die Abschnitte zur Veränderung und zur Überraschung am 30.12.2026._
 
 <details>
 <summary><b>Reflexion zum Mindestumfang (30.11.2026, unverändert)</b></summary>

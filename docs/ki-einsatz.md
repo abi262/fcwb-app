@@ -962,7 +962,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Fehler der KI:** «Alle Aufgaben ohne Hilfe» stand an vielen Stellen, obwohl nur eine Gesamtangabe vorlag. Und 4.2 stellte Methoden als zusätzlich dar, ohne zu sagen, dass die Vorlesung sie erwähnt. Beides ist berichtigt.
 - **Nicht getan:** keine neue Funktion, kein Test mit Menschen, kein Zugriff auf Live-Daten. Der Push auf PR #59 kam nach meiner Freigabe (30.12.2026), kein Merge.
 - **Was ich selbst geprüft habe:** Tabelle der fünf Entscheide, Entscheidungsregister, README Kapitel 3 und Abschlusstest gelesen, die Gründe der fünf Entscheide einzeln bestätigt (30.12.2026).
-- **[PL] Von mir ergänzt oder entschieden (30.12.2026, auf Fragen der KI):** Auswertungsregeln vor beiden Tests bestätigt, Z1 fragte bei C5 nach, Schwere 2 für Z-B2, Schweregrade N-B1 bis N-B5, Prioritäten US17 bis US32. Den neuen Schlusssatz zur Rangliste in der Reflexion 6.3 hat die KI formuliert, ich habe ihn übernommen.
+- **[PL] Von mir ergänzt oder entschieden (30.12.2026, auf Fragen der KI):** Auswertungsregeln vor beiden Tests bestätigt, Z1 fragte bei C5 nach, Schwere 2 für Z-B2, Schweregrade N-B1 bis N-B5, Prioritäten US17 bis US32. Den neuen Schlusssatz zur Rangliste in der Reflexion 6.3 hat die KI formuliert, ich habe ihn übernommen. Die Antworten zur grössten Veränderung und zur Überraschung in den Tests sind meine, geklärt mit Rückfragen von ChatGPT (Modell nicht festgehalten) und von mir bestätigt. Claude Code hat sie fast wörtlich eingetragen und die Personen allgemeiner beschrieben.
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 

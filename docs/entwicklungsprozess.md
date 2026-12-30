@@ -202,10 +202,11 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
-Die Antworten stammen von mir (27. und 29.12.2026), sprachlich mit KI bearbeitet. Leere Felder fülle ich selbst aus. Ausführlich:
+Die Antworten stammen von mir (27., 29. und 30.12.2026), sprachlich mit KI bearbeitet. Ausführlich:
 [README 6.3](../README.md#63-reflexion).
 
-- 🔲 Was hat sich vom Trainingstagebuch bis ARDOR XI für mich am stärksten verändert?
+- **Was hat sich vom Trainingstagebuch bis ARDOR XI für mich am stärksten verändert?** Zuerst wollte ich nur eine einfache App, die funktioniert. Durch Interviews,
+  Tests und Gespräche konnte ich viel mehr eigene Ideen entwickeln und umsetzen, als ich erwartet hätte.
 - **Was würde ich heute anders machen?** Früher mehr Informationen sammeln und regelmässig kurz testen. Dann wären die grossen Designänderungen gegen Ende
   kleiner geworden. Verbrauch, Kosten und Nutzungslimits kläre ich am Anfang.
 - **Wo hat die KI geholfen?** Beim Programmieren, bei Ideen, Bildern, Tests und Dokumentation.
@@ -214,4 +215,5 @@ Die Antworten stammen von mir (27. und 29.12.2026), sprachlich mit KI bearbeitet
   ([Verlauf](designentscheide-23.md)).
 - **Was nehme ich aus dem [Nachtest](usability/nachtest.md#erkenntnisse) mit?** Die App hat viele sinnvolle Funktionen, aber nicht alle wissen, wo sie
   anfangen sollen. Darum habe ich die Oberfläche vereinfachen lassen.
-- 🔲 Was hat mich im Test überrascht?
+- **Was hat mich in den Tests überrascht?** Das positive Feedback. Ich dachte anfangs, dass die meisten keine Lust hätten, die App auszuprobieren. Das Interesse aus dem
+  Verein kam informell, ausserhalb der Usability-Tests, und ist keine Zusage.
