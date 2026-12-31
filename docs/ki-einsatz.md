@@ -989,6 +989,14 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Nicht getan:** kein Befund korrigiert, kein Test mit Menschen, kein Push.
 - **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 30.12.2026).
 
+### Drei Befunde der Expertenprüfung korrigiert (31.12.2026, lokal)
+
+- **[PL] Entscheid:** KE-1, KE-2 und KE-4 korrigieren, die übrigen Befunde bleiben offen.
+- **[KI] Claude Code mit Claude Opus 5.6:** Korrekturen und Tests, Doku nachgeführt ([Stand der Korrekturen](usability/ki-expertenpruefung-30.md#stand-der-korrekturen)).
+- **Eigener Irrtum der KI:** Zuerst sollte ohne Zeitangabe immer der Trainingsort als Grund stehen. Ein neuer Unit-Test zeigte, dass das bei einem älteren Plan auch falsch wäre. Darum gibt es jetzt einen dritten Text.
+- **Nicht getan:** kein Test mit Menschen, kein Push.
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 31.12.2026).
+
 ## Schlusskontrolle durch mich (Paket 24 und 25)
 
 Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c67034e`, Vorschau #59), nicht für frühere Stände.

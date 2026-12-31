@@ -2,6 +2,7 @@
 
 > **Kein Usability-Test, keine Testpersonen.** Claude Code (Claude Opus 5.6) hat die App in sechs angenommenen Perspektiven bedient und nach festen Fragen und Heuristiken beurteilt. Es gibt hier **keine** SUS-Werte, Bearbeitungszeiten, Erfolgsquoten oder Zitate von Menschen.
 > Die KI hat an der App mitgearbeitet, sie ist also keine unabhängige Expertin. Die Schweregrade sind ihr Vorschlag, ich habe sie noch nicht bestätigt.
+> **Nachtrag 31.12.2026:** KE-1, KE-2 und KE-4 sind korrigiert. Die Tabelle zeigt den Stand vom 30.12., was sich geändert hat, steht unter [Stand der Korrekturen](#stand-der-korrekturen).
 
 ## Methode
 
@@ -48,7 +49,21 @@ _Links KE-1 auf «Heute», rechts KE-4 in der Trainer-Übersicht. Aufnahmen vom 
 
 ## Stand der Korrekturen
 
-**Noch nichts geändert.** Vorgeschlagen sind KE-1, KE-2 und KE-4: drei kleine Korrekturen an Text und Anzeige, ohne neue Funktion und ohne Änderung an gespeicherten Daten. KE-3, KE-5, KE-6 und KE-8 sind Ideen für später.
+Am 31.12.2026 nach meiner Freigabe lokal korrigiert: KE-1, KE-2 und KE-4. Nur Text und Anzeige, keine neue Funktion, keine Änderung an gespeicherten Daten.
+
+| Nr.      | Jetzt                                                                                                                                             | Abweichung vom Vorschlag                                                                                                                                                                                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **KE-1** | Die App nennt nur einen Grund, dessen Änderung die Lücke wirklich füllt: zuerst die Zeit, dann den Ort. Der Knopf führt zur passenden Einstellung | Dritter Fall ergänzt: Im älteren 10-Wochen-Plan «Antritt und Schnelligkeit» hilft im Niveau «Einstieg» teilweise weder mehr Zeit noch ein weiterer Ort (12 von 50 durchgerechneten Kombinationen aus Position und Woche). Dort steht «In deinem Plan fehlt diese Woche eine passende Übung.» |
+| **KE-2** | Die Karte zeigt den Hinweis der Einheit und nennt ihn gleich wie die Einheitsseite («Hinweis von Reto» oder «Hinweis zur Übung»)                  | keine. Der persönliche Tipp erscheint nur noch bei Einheiten ohne eigenen Hinweis                                                                                                                                                                                                            |
+| **KE-4** | Steht unten eine Kachel auf «Zu tun», heisst es «Was ansteht, siehst du in der Steuerzentrale bei «Zu tun».» Sonst bleibt der bisherige Satz      | Anderer Satz. «Keine offenen Antworten, Positionen oder Helfer» hätte ohne Aufgebot der Kachel «Aufstellung: 0 von 11» widersprochen                                                                                                                                                         |
+
+**Nachprüfung:** vier neue Browsertests ([`ki-expertenpruefung.spec.js`](../../tests/e2e/ki-expertenpruefung.spec.js)) auf beiden Browsern bestanden. Am Stand vor der Korrektur schlagen alle vier fehl (geprüft auf dem iPhone-Profil), drei wegen der Befunde, der vierte (zu wenig Zeit) nur wegen des neuen Wortlauts. Dazu sieben Unit-Tests. Ob Menschen die neuen Texte besser verstehen, ist nicht getestet.
+
+![Links «Für deinen Trainingsort fehlt diese Woche eine passende Übung» mit Knopf «Trainingsort ändern» (KE-1), in der Mitte der Hinweis zur gezeigten Einheit (KE-2), rechts der Verweis auf die Steuerzentrale (KE-4)](../screenshots/paket-31/ki-expertenpruefung-nachher.webp)
+
+_Nach der Korrektur, 31.12.2026: KE-1, KE-2 und KE-4. Testumgebung mit festem Datum im Februar 2027, erfundene Beispieldaten._
+
+KE-3, KE-5, KE-6 und KE-8 sind weiterhin offen, als Ideen für später.
 
 ## Bringt die Methode etwas Neues?
 

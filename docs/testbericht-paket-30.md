@@ -120,3 +120,25 @@ Zwei Schwächen aus dem Audit, nach Vorschlag der KI von der Projektleitung frei
 **Angepasst:** Die Browsertests laufen neu mit einem festen Datum (`FCWB_SAISONTAG`, 17.02.2027), weil die Termine nicht mehr von der Profilwoche abhängen. Ein bestehender Test (`spielplan.spec.js`) erwartet deshalb einen anderen Text. Der Text vor Saisonbeginn hat damit keinen automatischen Test mehr. Geprüft ist die Berechnung dahinter (Unit-Test), den Text selbst hat die KI im Browser am echten Datum gesehen.
 
 **Grenzen:** Einen echten Montag hat niemand beobachtet, der Wechsel ist mit gesetztem Datum simuliert. Die Saisonwoche eines Profils zählt weiter seinen Verlauf. Die CI prüft diesen Stand erst nach einem Push.
+
+## 9. Nachtrag Befunde der KI-Expertenprüfung (31.12.2026)
+
+Drei Befunde aus der [KI-gestützten Expertenprüfung](usability/ki-expertenpruefung-30.md), nach Freigabe der Projektleitung korrigiert. Lokal auf Windows, Datenbank nur `fcwbDB_test` in eigenen lokalen MongoDB-Instanzen. Kein Push, keine Live-Daten.
+
+| Befund | Vorher                                                   | Nachher                                                                  |
+| ------ | -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| KE-1   | Bei einer fehlenden Übung stand immer die Zeit als Grund | Zeit, Trainingsort oder Plan, je nachdem, was die Lücke wirklich erklärt |
+| KE-2   | Tipp des Trainers passte nicht zur gezeigten Einheit     | Hinweis der gezeigten Einheit                                            |
+| KE-4   | «nichts Weiteres offen» über Kacheln mit «Zu tun»        | Satz verweist auf die Kacheln                                            |
+
+| Prüfung            | Ergebnis                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Lint, svelte-check | ohne Fehler, 0 Warnungen                                                                                                     |
+| Unit-Tests         | 52 Dateien, 537 Tests bestanden (7 neu)                                                                                      |
+| Build              | ohne Fehler                                                                                                                  |
+| Gegenprobe         | Die vier neuen Browsertests schlagen am Stand `fff7b2a` alle fehl (iPhone-Profil), einer davon nur wegen des neuen Wortlauts |
+| Browsertests       | 564 Läufe (8 neu), vier Teile gleichzeitig: 547 bestanden, 17 übersprungen, 0 fehlgeschlagen                                 |
+
+**CI:** Der Stand davor (`fff7b2a`) hat in beiden Läufen bestanden. Die CI prüft diese Korrekturen erst nach einem Push.
+
+**Grenze:** Ob Menschen die neuen Texte besser verstehen, ist nicht getestet.
