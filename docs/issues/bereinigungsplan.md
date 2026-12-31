@@ -1,13 +1,13 @@
 # Bereinigungsplan für Issues und Pull Requests (29.12.2026)
 
 > **Nur ein Plan.** Nichts davon ist ausgeführt: kein Issue geschlossen, kein PR gemergt oder geschlossen, keine Git-Historie verändert. Jeder Schritt braucht meine Freigabe.
-> Stand auf GitHub am 29.12.2026: 14 offene und 27 geschlossene Issues, 5 offene und 15 gemergte PRs.
+> Stand auf GitHub am 29.12.2026: 14 offene und 27 geschlossene Issues, 5 offene und 15 gemergte PRs. Am 31.12.2026 nachgesehen: unverändert.
 
 ## Pull Requests
 
 | PR                                                | Inhalt                          | Enthalten in #59?                                                                                     | Vorschlag                                                                         | Wann                                 |
 | ------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------ |
-| [#59](https://github.com/abi262/fcwb-app/pull/59) | aktueller Stand bis Paket 30    | –                                                                                                     | mergen, ohne Squash und ohne Rebase                                               | nach Netlify-Variablen und grüner CI |
+| [#59](https://github.com/abi262/fcwb-app/pull/59) | aktueller Stand bis Paket 31    | –                                                                                                     | mergen, ohne Squash und ohne Rebase                                               | nach Netlify-Variablen und grüner CI |
 | [#52](https://github.com/abi262/fcwb-app/pull/52) | ARDOR XI, Pakete 10 bis 23      | ja, alle Commits                                                                                      | schliesst sich beim Merge von #59 vermutlich selbst, sonst schliessen mit Verweis | nach #59                             |
 | [#37](https://github.com/abi262/fcwb-app/pull/37) | sieben Beispielspieler (18.12.) | nein, überholt durch den Beispielkader von ARDOR XI                                                   | schliessen                                                                        | nach #59                             |
 | [#44](https://github.com/abi262/fcwb-app/pull/44) | Testablauf Runde 2              | Commits nein, das Dokument liegt aber im Stand von #59 ([Testablauf](../testablauf-runde2.md))        | schliessen                                                                        | nach #59                             |
@@ -32,15 +32,15 @@ Branches nicht löschen, solange die Bewertung läuft: Links in der Dokumentatio
 ## Fehlende Issues
 
 - **Paket 28 bis 30:** je ein Issue nachträglich anlegen, mit dem Vermerk «nachträglich erstellt am …» ([Entwurf 29](paket-29.md), [Entwurf 30](paket-30.md)). Nur sinnvoll, solange #59 offen ist.
-- **Pakete 08.5 bis 23:** keine Issues erfinden. Sie sind über [Entwürfe](ardor-xi.md), Prüfberichte und Pakete nachvollziehbar, das steht so im README.
+- **Pakete 07 bis 23:** keine Issues erfinden. Sie sind über [Entwürfe](ardor-xi.md), Prüfberichte und Pakete nachvollziehbar, das steht so im README.
 - **Offene Befunde als Issues:** nur noch R2-8 (Einheiten aus einem Plan nicht direkt bearbeitbar) aus der [Issue Map](../usability/issue-map.md). R2-3, R2-6 und R2-10 sind mit Paket 30 umgesetzt, dafür kein eigenes Issue mehr.
 
 ## Reihenfolge
 
-1. Freigabe für Push der lokalen Korrekturen, CI abwarten.
+1. ✅ Push der lokalen Korrekturen bis `62e1764`, CI bestanden (31.12.2026).
 2. Vornamen in #43 ersetzen, Titel und Beschreibung von #59 nachführen ([Text](paket-30.md#text-für-pr-59)), Issues für Paket 28 bis 30 und R2-8 anlegen.
 3. #59 mergen, Live-App prüfen.
 4. Issues mit Kommentar schliessen, danach #52, #37, #44 und #45.
 5. Zahlen in README 4.2.4 anpassen.
 
-**Wichtig:** Nach dem Merge keinen PR mehr bauen lassen. Ein neuer Vorschau-Build lädt die Beispieldatenbank neu.
+**Wichtig:** Nach dem Merge keinen PR mehr bauen lassen. Jeder Vorschau-Build kostet Credits und lädt die Datenbank der Vorschau neu. Die Live-App benutzt mit `fcwbDB_demo` eine eigene Datenbank und ist davon nicht betroffen.

@@ -994,7 +994,17 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **[PL] Entscheid:** KE-1, KE-2 und KE-4 korrigieren, die übrigen Befunde bleiben offen.
 - **[KI] Claude Code mit Claude Opus 5.6:** Korrekturen und Tests, Doku nachgeführt ([Stand der Korrekturen](usability/ki-expertenpruefung-30.md#stand-der-korrekturen)).
 - **Eigener Irrtum der KI:** Zuerst sollte ohne Zeitangabe immer der Trainingsort als Grund stehen. Ein neuer Unit-Test zeigte, dass das bei einem älteren Plan auch falsch wäre. Darum gibt es jetzt einen dritten Text.
-- **Nicht getan:** kein Test mit Menschen, kein Push.
+- **Nicht getan:** kein Test mit Menschen. Der Push auf PR #59 kam danach mit meiner Freigabe (31.12.2026), kein Merge.
+- **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 31.12.2026).
+
+### Paket 32: letzte Prüfung und Vorbereitung der Abgabe (31.12.2026, lokal)
+
+- **[PL] Auftrag:** Projekt nochmals wie ein strenger Dozent gegen Raster und Übungen prüfen, Eigenleistung und Rückmeldungen nachvollziehbarer darstellen, Veröffentlichung, Video und Abgabe vorbereiten. Keine neuen Funktionen, kein Push.
+- **[PL] Eigene Angaben:** Den mit KI erstellten Code habe ich über das ganze Projekt überwiegend selbst gelesen und geprüft, am gründlichsten wichtige Komponenten und Funktionen. Eine vollständige Code-Review war das nicht. Zum sichtbaren Spielertyp haben mich auch die Rückmeldungen zur Übersichtlichkeit geführt. Die Berechtigungen in Atlas sind geprüft, das Guthaben bei Netlify habe ich nachgesehen.
+- **[KI] Claude Code mit Claude Opus 5.6:** drei weitere Beispiele in der [Tabelle der Entscheide](../README.md#von-der-information-zum-entscheid) und fünf Zeilen im [Register](entscheide.md), alle aus vorhandenen Designentscheiden. Dazu [fünf Themen über alle Quellen](usability/befundketten.md#fünf-themen-über-alle-quellen), ein neues Bild von «Heute» und Berichtigungen.
+- **[KI] Gegenprüfung:** Ein zweiter Claude-Agent ohne Kenntnis der bisherigen Einschätzung las Vorgaben, README und Belege. Er ist dieselbe Art KI, also keine unabhängige Person. Er fand acht Stellen, die zu weit gingen oder veraltet waren, zum Beispiel eine zu breite Deutung der Aussage von N3 und eine falsche Zahl zu den ersten Unit-Tests. Alle acht sind an der Quelle nachgeprüft und berichtigt.
+- **Dabei gefunden:** Im README stand noch, die Erkenntnis zum Netlify-Vorfall sei nicht bestätigt, obwohl ich sie am 30.12. bestätigt hatte. Und das Hauptbild zeigte den Trainertipp aus der Zeit vor der Korrektur KE-2.
+- **Nicht getan:** nichts an der App geändert, kein Test mit Menschen.
 - **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 31.12.2026).
 
 ## Schlusskontrolle durch mich (Paket 24 und 25)
@@ -1006,7 +1016,7 @@ Bestätigt am 27.12.2026. Gilt für die Version mit Paket 24 und 25 (App-Code `c
   Charaktere, Trikots und Spielerkarte · Trainingsplanung und Trainerbereich · Aufstellung und Spielbericht · freiwillige Rangliste ·
   Navigation · Saisonreise.
 - **Eindruck:** Die aktuelle Version gefällt mir, besonders die Traineransicht.
-- **Code:** Einzelne wichtige Komponenten und Funktionen gelesen und mich bei Problemen damit befasst. Keine vollständige Code-Review.
+- **Code:** Einzelne wichtige Komponenten und Funktionen gelesen und mich bei Problemen damit befasst. Keine vollständige Code-Review. (Angabe vom 27.12. für diese Version. Meine spätere Angabe zum ganzen Projekt steht bei Paket 32.)
 - **Frühere Felder oben:** Wo «Was ich selbst geprüft habe» leer ist, habe ich es damals nicht festgehalten. Ich trage nichts nachträglich ein.
 
 ## Reflexion

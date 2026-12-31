@@ -4,10 +4,10 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Aktueller Stand (30.12.2026, Paket 30)
+## Aktueller Stand (31.12.2026, Paket 32)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Paket 30 liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59). Push am 30.12.2026 von mir freigegeben, Merge noch nicht.
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Die Abgabeversion liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), der Merge steht noch aus.
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
@@ -15,7 +15,7 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------- | --------------------------- |
 | 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                                                               | empfohlen | Qualität, Bedienbarkeit   | 31.12.                      |
 | 2   | ✅ Abschlusstest mit einem Spieler und einem Trainer durchgeführt ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)). Weitere Personen sind freiwillig                                                                                     | nein      | Evaluation, Bedienbarkeit | 06.01.                      |
-| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 15 Minuten                                                                                                                                                           | empfohlen | Bedienbarkeit             | 06.01.                      |
+| 3   | [Screenreader-Test](usability/screenreader-test.md) mit dem eigenen iPhone, 10 bis 15 Minuten                                                                                                                                                    | empfohlen | Bedienbarkeit             | 06.01.                      |
 | 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, aus der Erinnerung, am 30.12.2026 je Aufgabe berichtigt, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen | nein      | Evaluation, Datenschutz   | 02.01.                      |
 | 5   | Vornamen in Issue #43 ersetzen, [Bereinigungsplan](issues/bereinigungsplan.md) freigeben                                                                                                                                                         | empfohlen | Datenschutz, Organisation | 07.01.                      |
 | 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                           | **ja**    | Mindestanforderung        | 07.01.                      |
@@ -26,7 +26,7 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 | 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. privat sichern (vorhanden, Frage 80)                                                | empfohlen | Evaluation, Vorgehen      | 08.01.                      |
 | 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                                                                   | empfohlen | Datenschutz               | 07.01.                      |
 
-**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 08.5 bis 23. Im Abschlusstest: Protokoll, Einzelzeiten, SUS und die [offenen Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben).
+**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 07 bis 23. Im Abschlusstest: Protokoll, Einzelzeiten, SUS und die [offenen Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben).
 
 ## Veröffentlichung der Abgabeversion
 
@@ -53,10 +53,10 @@ nur noch zum Vergleich da.
 Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die Startseite, der Trainer-Bereich meldet aber einen Fehler (lokal geprüft am 30.12.2026).
 
 1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 bestanden (`a880f5d`).
-2. [ ] Netlify, Projekt `fcwb-rueckrunde`: Guthaben und Abrechnungsperiode ansehen (laut Netlify endet sie am 30.12.2026). Es braucht Guthaben für mindestens zwei Builds, und der Plan muss bis nach der Bewertung laufen.
+2. [x] Netlify, Projekt `fcwb-rueckrunde`: Guthaben angesehen, zuletzt 299 Credits (meine Angabe, 31.12.2026). Das bezahlte Abo ist nicht mehr aktiv. Direkt vor dem Merge nochmals ansehen: Es muss für den Produktions-Build und die Zeit bis nach der Bewertung reichen.
 3. [x] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` gesetzt (meine Angabe, 30.12.2026). Ob die Anmeldung damit klappt, zeigt erst der Test nach dem Produktions-Build. Vorgabe: je mindestens 8 Zeichen, verschieden. `DB_NAME` steht in `netlify.toml`,
        darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
-4. [ ] Prüfen, dass das Datenbankkonto in `DB_URI` auf die gewählte Datenbank lesen und schreiben darf (MongoDB Atlas, «Database Access»).
+4. [x] Berechtigungen des Datenbankkontos in MongoDB Atlas geprüft (meine Angabe, 31.12.2026). Den Beweis liefert erst der Produktions-Build, der `fcwbDB_demo` füllt.
 5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
 6. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
 7. [ ] Im Build-Protokoll nachsehen: `Beispieldaten in "fcwbDB_demo" gespeichert`. Fehlt die Zeile oder bricht der Build ab, bleibt die alte Version online. Dann live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
@@ -256,7 +256,7 @@ gepusht, nicht gemergt, nicht deployt.
 | GitHub-Repository (URL)   | Sourcecode und Projektdokumentation (.md, Moodle-Vorlage), Zugang für alle Dozierenden  | ✅     | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) (öffentlich) |
 | ZIP-Datei des Repositorys | auf GitHub über Code → Download ZIP                                                     | 🔲     | Anleitung unten                                                               |
 | Video (Datei)             | Kommentierter Walkthrough, Funktionalität **vollständig**; nicht über Vorgehen und Code | 🔲     | Gliederung unten                                                              |
-| Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | Ziel 6–7 Min.                                                                 |
+| Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | rund 5 bis 6 Min.                                                             |
 | Video: Sprache            | Hochdeutsch, Schweizerdeutsch oder Englisch, **selbst gesprochen** (keine KI-Audiospur) | 🔲     | Ich muss nicht zu sehen sein                                                  |
 | Frist                     | gemäss Moodle                                                                           | ✅     | Sonntag, 10.01.2027, 23:59 Uhr                                                |
 
@@ -335,7 +335,7 @@ Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals
 ## Video-Drehbuch (Stand 30.12.2026)
 
 Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
-Die wichtigsten Beschriftungen sind am 30.12.2026 im Code von Paket 30 nachgesehen. Vor der Aufnahme einmal selbst durchspielen: Automatisiert durchgespielt wurde nur die Fassung vom 27.12.2026.
+Die wichtigsten Beschriftungen sind am 30.12.2026 im Code von Paket 30 nachgesehen. Vor der Aufnahme einmal selbst durchspielen: Gefilmt wird eine gekürzte Fassung von rund 5:15 Minuten mit denselben Workflows. Ihre Klickwege liefen am 31.12.2026 auf dem Stand `62e1764` automatisch durch (iPhone-Ansicht, lokale Testdatenbank).
 
 **Vorbereitung:** Am einfachsten von Montag bis Freitag, am Wochenende heisst die Karte «Nachholen». Beispieldaten frisch. Schon vorher als Trainer anmelden,
 den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.

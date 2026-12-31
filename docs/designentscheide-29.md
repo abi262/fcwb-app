@@ -134,6 +134,8 @@ bleiben · dezente Bewegung, die sich ausschalten lässt.
 | **Technische Nachprüfung**     | Unit-Tests für die Regel, [`erwachen.spec.js`](../tests/e2e/erwachen.spec.js). Gespeicherte Figuren bleiben, auch ein früher unterbrochener Test lässt sich beenden                                                                 |
 | **Verbleibende Einschränkung** | Die zweite Neigung ist nur noch unter «Mehr zu deiner Aura» erwähnt                                                                                                                                                                 |
 
+_Nachtrag 31.12.2026 (meine Angabe): Auch die Rückmeldungen zur Übersichtlichkeit haben mich zu diesem Entscheid geführt. Ein einzelner Testbefund zum Nebentyp liegt nicht vor. Im [Abschlusstest](usability/abschlusstest-30.md#befunde) war Z1 der Begriff zuerst nicht ganz klar, die Erklärung in der App genügte (Z-B1)._
+
 ![Erwachen: vorher «Zwei Kräfte», nachher «Welcher Spielertyp steckt in dir?»](screenshots/ardor-xi-29/08-erwachen.webp)
 
 ### V9 Kabine: Figur gross, nächster Rang klar

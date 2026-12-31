@@ -18,7 +18,7 @@ Rund 20 Minuten. Spielerwege brauchen kein Login. Der Trainer-Code kommt getrenn
 
 **Gut zu wissen**
 
-- Ein Profil unter «App direkt ausprobieren» ist eine eigene Demo. Was der Trainer erfasst, erscheint dort nicht, sondern unter «Gemeinsame Beispielspieler» beim gewählten Namen.
+- Ein Profil unter «App direkt ausprobieren» ist eine eigene Demo. Was der Trainer erfasst, erscheint dort nicht, sondern unter «Gemeinsame Beispielspieler» beim Spieler, der im Trainerformular steht.
 - Die Beispieldaten altern. Ist die Rangliste leer, hilft im Trainer-Bereich «Testdaten zurücksetzen».
 - Alle Spieler in der App sind erfunden.
 - Nach Kriterium geordnet: [Nachweismatrix](nachweismatrix.md).

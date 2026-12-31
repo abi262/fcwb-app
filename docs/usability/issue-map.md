@@ -86,7 +86,7 @@ Z-W1 (Übungsvideos für unerfahrene Trainer, zukünftige Erweiterung, auch von 
 
 Die Übung fragt, ob das Konzept grundsätzlich angepasst werden muss. Aus den Befunden:
 
-- **Der Kern trägt.** Erledigen und auslassen lösten P1, P2 und T1, teils mit Hinweis. Korrigieren lösten auch die drei beobachteten Personen des Folgetests. Im Abschlusstest erledigte Z1 eine Einheit, liess eine aus und korrigierte das selbstständig (C2, C3). **Grenze:** aus der Erinnerung, ohne Protokoll.
+- **Der Kern trägt.** Erledigen und auslassen lösten P1, P2 und T1 ohne Hilfe. Korrigieren lösten auch die drei beobachteten Personen des Folgetests. Im Abschlusstest erledigte Z1 eine Einheit, liess eine aus und korrigierte das selbstständig (C2, C3). **Grenze:** aus der Erinnerung, ohne Protokoll.
 - **Die Orientierung war das wiederkehrende Problem.** Einstieg, Trainer-Bereich und die Zuordnung der Funktionen tauchen von Runde 1 bis zum Nachtest auf (R1-1, R1-2, R2-7, F-B1, N-B5). Darum wurde
   die Oberfläche in Paket 28 und 29 vereinfacht und nicht weiter ausgebaut.
 - **Erster Hinweis nach der Vereinfachung:** Z1 kannte die App nicht und nennt sie übersichtlich und verständlich. Unklar waren ein Begriff (Z-B1) und die Sichtbarkeit in der Rangliste (Z-B2). Das passt zum Ziel von Paket 28 und 29, ist aber ein Einzelfall und kein

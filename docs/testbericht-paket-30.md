@@ -139,6 +139,6 @@ Drei Befunde aus der [KI-gestützten Expertenprüfung](usability/ki-expertenprue
 | Gegenprobe         | Die vier neuen Browsertests schlagen am Stand `fff7b2a` alle fehl (iPhone-Profil), einer davon nur wegen des neuen Wortlauts |
 | Browsertests       | 564 Läufe (8 neu), vier Teile gleichzeitig: 547 bestanden, 17 übersprungen, 0 fehlgeschlagen                                 |
 
-**CI:** Der Stand davor (`fff7b2a`) hat in beiden Läufen bestanden. Die CI prüft diese Korrekturen erst nach einem Push.
+**CI:** Der Stand davor (`fff7b2a`) hat in beiden Läufen bestanden. Nach dem Push vom 31.12.2026 hat auch `62e1764` mit diesen Korrekturen bestanden ([Lauf](https://github.com/abi262/fcwb-app/actions/runs/52961593106), 23 Minuten).
 
 **Grenze:** Ob Menschen die neuen Texte besser verstehen, ist nicht getestet.
