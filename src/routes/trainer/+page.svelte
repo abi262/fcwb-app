@@ -155,7 +155,12 @@
 					{/each}
 				</ul>
 			{:else}
-				<p class="ohne-abstand">Im Moment ist nichts Weiteres offen.</p>
+				<!-- KE-4: never "nothing open" while a tile below says «Zu tun» -->
+				<p class="ohne-abstand">
+					{d.zentrale.some((k) => k.wichtig)
+						? 'Was ansteht, siehst du in der Steuerzentrale bei «Zu tun».'
+						: 'Im Moment ist nichts Weiteres offen.'}
+				</p>
 			{/if}
 		</section>
 

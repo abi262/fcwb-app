@@ -38,6 +38,28 @@
 			? 'Serie beginnt mit deiner nächsten aktiven Woche'
 			: `Serie: ${data.serie.wochen} ${data.serie.wochen === 1 ? 'Woche' : 'Wochen'}`
 	);
+
+	// KE-1: why a unit is missing this week and what the player can do (reason from planLuecken)
+	const LUECKE = {
+		zeit: {
+			titel: 'Für deine Zeit pro Einheit fehlt diese Woche eine passende Übung.',
+			rat: (trainer) =>
+				`Du kannst mehr Zeit in der Spielerkarte wählen, ${trainer} um eine kürzere Übung bitten`,
+			href: '/profil/karte',
+			knopf: 'Zeit in der Spielerkarte ändern'
+		},
+		ort: {
+			titel: 'Für deinen Trainingsort fehlt diese Woche eine passende Übung.',
+			rat: (trainer) =>
+				`Du kannst einen weiteren Ort wählen, ${trainer} um eine andere Übung bitten`,
+			href: '/profil?bearbeiten=1#trainingsprofil',
+			knopf: 'Trainingsort ändern'
+		},
+		plan: {
+			titel: 'In deinem Plan fehlt diese Woche eine passende Übung.',
+			rat: (trainer) => `Du kannst ${trainer} um eine andere Übung bitten`
+		}
+	};
 </script>
 
 <svelte:head>
@@ -171,16 +193,16 @@
 			</ul>
 		{/if}
 		{#if data.plan?.luecken}
-			<!-- Paket 08: nothing in the library fits time, place and level: a clear choice, no dead end -->
+			<!-- Paket 08: nothing in the library fits: a clear choice, no dead end. KE-1: with the real reason -->
+			{@const luecke = LUECKE[data.plan.lueckenGrund] ?? LUECKE.plan}
 			<div class="karte luecke" role="status">
-				<p class="ohne-abstand">
-					<strong>Für deine Zeit pro Einheit passt diese Woche keine Übung aus dem Plan.</strong>
-				</p>
+				<p class="ohne-abstand"><strong>{luecke.titel}</strong></p>
 				<p class="leise ohne-abstand">
-					Du kannst mehr Zeit in der Spielerkarte wählen, {data.team.trainer} um eine kürzere Übung bitten
-					oder einfach mit dem Team trainieren. Es entsteht kein Nachholdruck.
+					{luecke.rat(data.team.trainer)} oder einfach mit dem Team trainieren. Es entsteht kein Nachholdruck.
 				</p>
-				<a class="btn btn-sekundaer" href="/profil/karte">Zeit in der Spielerkarte ändern</a>
+				{#if luecke.href}
+					<a class="btn btn-sekundaer" href={luecke.href}>{luecke.knopf}</a>
+				{/if}
 			</div>
 		{/if}
 		{#if alleErledigt}

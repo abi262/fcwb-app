@@ -17,6 +17,19 @@ export const STATUS_LABEL = {
 	ersetzt: 'Ersetzt'
 };
 
+// Tip on the card of the next task (KE-2): the note of this unit, with the same label as on its page.
+// The personal focus tip is only used for a unit without its own note.
+export function tippZurEinheit(einheit, fokusTipp = '', trainer = 'Trainer') {
+	const hinweis = einheit?.hinweis?.trim();
+	if (hinweis) {
+		return {
+			label: einheit.herkunft === 'plan' ? 'Hinweis zur Übung' : `Hinweis von ${trainer}`,
+			text: hinweis
+		};
+	}
+	return fokusTipp ? { label: `Tipp von ${trainer}`, text: fokusTipp } : null;
+}
+
 // "Ersetzt" counts like "erledigt" in the weekly progress; "ausgelassen" never counts
 export function zaehltAlsErledigt(status) {
 	return status === STATUS.ERLEDIGT || status === STATUS.ERSETZT;

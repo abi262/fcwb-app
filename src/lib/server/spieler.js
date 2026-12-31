@@ -8,6 +8,7 @@ import {
 	einheitAusSlot,
 	isoWoche,
 	phaseFuerWoche,
+	planLuecken,
 	planProfil,
 	planWoche,
 	planWochenNr
@@ -100,8 +101,10 @@ export async function planDieserWoche(spieler, heute = datumInZuerich()) {
 				einheitAusSlot(s, profil, { spielerId: spieler._id, woche, reihenfolge: 10 + i })
 			);
 		if (!(await db.erzeugePlanEinheiten(einheiten))) info.fehler = true;
-		// a slot without a suitable exercise (e.g. too little time): the player gets a clear choice
-		info.plan.luecken = slots.filter((s) => !s.uebung && !s.freiwillig).length;
+		// a slot without a suitable exercise: the player gets the real reason and a clear choice (KE-1)
+		const luecken = planLuecken(slots, vorlage, profil, uebungen, nr, spieler.plan);
+		info.plan.luecken = luecken.anzahl;
+		info.plan.lueckenGrund = luecken.grund;
 		info.plan.hinweis = phase.hinweis ?? '';
 	}
 	return info;

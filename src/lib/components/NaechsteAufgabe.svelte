@@ -4,7 +4,7 @@
 	// the appointment, the tip of the trainer and the reason on demand. The next jersey moved to its own
 	// card (NaechsteBelohnung.svelte).
 	import Icon from './Icon.svelte';
-	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
+	import { WOCHENTAGE, WOCHENTAG_LANG, tippZurEinheit } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let {
@@ -16,6 +16,8 @@
 		trainer = 'Trainer',
 		zielHinweis = ''
 	} = $props();
+
+	let hinweis = $derived(tippZurEinheit(einheit, tipp, trainer));
 
 	// collision warning only (never an automatic change): team training on Tuesday and Thursday
 	const TEAMTAGE = ['Di', 'Do'];
@@ -101,8 +103,8 @@
 		</p>
 	{/if}
 
-	{#if tipp}
-		<p class="tipp"><strong>Tipp von {trainer}:</strong> {tipp}</p>
+	{#if hinweis}
+		<p class="tipp"><strong>{hinweis.label}:</strong> {hinweis.text}</p>
 	{/if}
 	{#if einheit.ziel || zielHinweis}
 		<details class="warum">
