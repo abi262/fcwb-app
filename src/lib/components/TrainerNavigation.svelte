@@ -200,7 +200,7 @@
 			right: 0;
 			border-bottom: 0;
 			border-top: 1px solid var(--rand-leicht);
-			padding-bottom: env(safe-area-inset-bottom);
+			padding-bottom: var(--nav-rand-unten);
 			box-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
 		}
 		/* width by label, not five equal columns: with a wide system font «Organisation» broke inside the word */

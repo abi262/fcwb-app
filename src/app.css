@@ -96,20 +96,27 @@
 	--nav-oben: 0px;
 	/* room for the iPhone home indicator below the last fixed bar */
 	--sicher-unten: env(safe-area-inset-bottom, 0px);
+	/* room below the last item of a navigation at the bottom: home indicator or Netlify badge */
+	--nav-rand-unten: env(safe-area-inset-bottom, 0px);
+}
+/* Finding L-1 (01.01.2027): on the free plan Netlify adds its badge (64 px high, bottom right) for every
+   visitor. It lay on top of «Team» and «Profil» and caught the taps. Only when it is on the page, the
+   navigation leaves room for it: the script tag is already in the HTML, the frame is the fallback. */
+:root:has(script[src*='/.netlify/scripts/hud'], #nl-badge-frame) {
+	--nav-rand-unten: max(64px, env(safe-area-inset-bottom, 0px));
 }
 
 /* Phone with the main navigation at the bottom (README 4.1.12): content and the sticky action bar
-   of a unit end above the bar, the bar itself leaves room for the iPhone home indicator.
-   The Netlify badge or drawer is only shown to logged-in team members (checked on 20.12.2026: the
-   HTML for visitors contains no Netlify script), so here the bar takes the place of --platz-unten. */
+   of a unit end above the bar, the bar itself leaves room for the iPhone home indicator and the
+   Netlify badge (--nav-rand-unten), so here the bar takes the place of --platz-unten. */
 @media (max-width: 767px) {
 	/* Paket 08.5 (B1a): when the keyboard moves the focus, the browser scrolls the element above the
 	   fixed bottom navigation instead of behind it */
 	html:has(.mit-navigation) {
-		scroll-padding-bottom: calc(var(--nav-hoehe) + env(safe-area-inset-bottom) + 0.5rem);
+		scroll-padding-bottom: calc(var(--nav-hoehe) + var(--nav-rand-unten) + 0.5rem);
 	}
 	.mit-navigation {
-		--nav-unten: calc(var(--nav-hoehe) + env(safe-area-inset-bottom));
+		--nav-unten: calc(var(--nav-hoehe) + var(--nav-rand-unten));
 		--platz-unten: 0px;
 		--sicher-unten: 0px;
 	}
