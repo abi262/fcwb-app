@@ -7,7 +7,7 @@
 ## Aktueller Stand (01.01.2027, Paket 32)
 
 Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind **historisch**, ausser
-«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Die Abgabeversion liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), der Merge steht noch aus.
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Die Abgabeversion ist seit dem 01.01.2027 mit [PR #59](https://github.com/abi262/fcwb-app/pull/59) auf `main` und [live](https://fcwb-rueckrunde.netlify.app).
 
 **Nur ich kann das erledigen, in dieser Reihenfolge:**
 
@@ -18,7 +18,7 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 | 3   | ✅ [Selbsttest mit VoiceOver](usability/screenreader-test.md#ergebnis) auf dem eigenen iPhone, fünf von fünf Aufgaben bestanden                                                                                                                            | empfohlen | Bedienbarkeit             | 06.01.                      |
 | 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, aus der Erinnerung, am 30.12.2026 je Aufgabe berichtigt, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen           | nein      | Evaluation, Datenschutz   | 02.01.                      |
 | 5   | ✅ Issue #43 ohne Vornamen, Titel und Beschreibung von PR #59 nachgeführt (01.01.2027). Der Bearbeitungsverlauf von #43 zeigt die alte Fassung noch. Offen: Issues und alte PRs nach dem Merge schliessen ([Bereinigungsplan](issues/bereinigungsplan.md)) | empfohlen | Datenschutz, Organisation | 07.01.                      |
-| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                                     | **ja**    | Mindestanforderung        | 07.01.                      |
+| 6   | ✅ [Veröffentlicht](#veröffentlichung-der-abgabeversion) am 01.01.2027, beide Trainer-Anmeldungen funktionieren. Offen: Workflow C live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                          | **ja**    | Mindestanforderung        | 07.01.                      |
 | 7   | Trainer-Code und Co-Trainer-Code nur in die Texteingabe der Moodle-Abgabe schreiben, nie ins Repository                                                                                                                                                    | **ja**    | Kernfunktion              | 08.01.                      |
 | 8   | Video aufnehmen, nach der Veröffentlichung                                                                                                                                                                                                                 | **ja**    | Dokumentation und Video   | 08.01.                      |
 | 9   | ZIP auf GitHub herunterladen, prüfen und mit Video, URL und Code auf Moodle abgeben ([Vorgaben](#abgabe))                                                                                                                                                  | **ja**    | Abgabe                    | 09.01., Frist 10.01., 23:59 |
@@ -30,7 +30,9 @@ Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-2912
 
 ## Veröffentlichung der Abgabeversion
 
-**Warum die Live-App alt ist:** Sie zeigt den Commit `d04f4d3` vom 20.12.2026. Netlify baut sie aus `main`, und die neuen Pakete liegen nur in den offenen PRs #52 und #59.
+**Erledigt am 01.01.2027:** Die Live-App zeigt `9b4322d` mit der Datenbank `fcwbDB_demo` ([Prüfbericht](testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027)). Der folgende Text beschreibt die Vorbereitung.
+
+**Warum die Live-App bis dahin alt war:** Sie zeigte den Commit `d04f4d3` vom 20.12.2026. Netlify baut sie aus `main`, und die neuen Pakete lagen nur in den PRs #52 und #59.
 
 **Warum ein Merge allein nicht genügt:**
 
@@ -57,12 +59,12 @@ Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die St
 3. [x] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` gesetzt (meine Angabe, 30.12.2026). Ob die Anmeldung damit klappt, zeigt erst der Test nach dem Produktions-Build. Vorgabe: je mindestens 8 Zeichen, verschieden. `DB_NAME` steht in `netlify.toml`,
        darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
 4. [x] Berechtigungen des Datenbankkontos in MongoDB Atlas geprüft (meine Angabe, 31.12.2026). Den Beweis liefert erst der Produktions-Build, der `fcwbDB_demo` füllt.
-5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
-6. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
-7. [ ] Im Build-Protokoll nachsehen: `Beispieldaten in "fcwbDB_demo" gespeichert`. Fehlt die Zeile oder bricht der Build ab, bleibt die alte Version online. Dann live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
+5. [x] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
+6. [x] (01.01.2027, `9b4322d`) PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
+7. [ ] **Stand 01.01.2027:** Datenbank gefüllt, Workflow A und B, Rangliste, Sperre und beide Anmeldungen geprüft, Workflow C offen. Im Build-Protokoll nachsehen: `Beispieldaten in "fcwbDB_demo" gespeichert`. Fehlt die Zeile oder bricht der Build ab, bleibt die alte Version online. Dann live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
        `/trainer` ohne Code gesperrt · mit Code offen · Workflow C: erfassen, ändern, löschen · Seite neu laden, Stand bleibt.
-8. [ ] Alte PRs #52, #37, #44 und #45 schliessen. Bei Weg B **danach keinen PR mehr bauen**.
-9. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
+8. [ ] Alte PRs #37, #44 und #45 schliessen (#52 ist mit #59 übernommen). Bei Weg B **danach keinen PR mehr bauen**.
+9. [x] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
 10. [ ] Kurz vor der Bewertung als Trainer «Testdaten zurücksetzen»: Die Beispieldaten altern, die Rangliste der Woche ist sonst leer.
 
 **Mögliche gegenseitige Beeinflussung, solange Personen testen oder bewerten:**

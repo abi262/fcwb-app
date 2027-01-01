@@ -146,3 +146,19 @@ Drei Befunde aus der [KI-gestützten Expertenprüfung](usability/ki-expertenprue
 **Nachtrag vom 01.01.2027:** Auf `e907386` (nur Dokumentation) bestand der [Push-Lauf](https://github.com/abi262/fcwb-app/actions/runs/53002245186). Der [Pull-Request-Lauf](https://github.com/abi262/fcwb-app/actions/runs/53002255452) brach nach 45 Minuten ab: Die Installation der Testbrowser brauchte 33 Minuten, für die E2E-Tests blieben 12. Der Neustart bestand in 35 Minuten, mit gleichem Commit und ohne Änderung am Code. Ob im ersten Versuch bis zum Abbruch ein Test fehlschlug, lässt sich nicht sagen, das Protokoll fehlt.
 
 **Grenze:** Ob Menschen die neuen Texte besser verstehen, ist nicht getestet.
+
+## 10. Nachtrag: Veröffentlichung (01.01.2027)
+
+PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
+
+| Prüfung                                                           | Ergebnis                                                                                                                               | Durch                            |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Erster Produktions-Build                                          | Datenbank `fcwbDB_demo` eingerichtet                                                                                                   | ich                              |
+| Zweiter Build, gleicher Commit (19:50 Uhr)                        | nötig, weil ein geänderter Co-Trainer-Code erst mit einem neuen Deploy gilt. Protokoll: «enthält schon Beispieldaten, nichts geändert» | Claude Code, von mir freigegeben |
+| Workflow A mit «Rückgängig», Workflow B, wieder öffnen, neu laden | bestanden, mit einer eigenen Demo-Kopie im iPhone-Profil (Chromium)                                                                    | Claude Code                      |
+| Rangliste, Kabine, `/trainer` ohne Anmeldung gesperrt             | bestanden                                                                                                                              | Claude Code                      |
+| Anmeldung mit Trainer-Code und mit Co-Trainer-Code                | beide funktionieren                                                                                                                    | ich                              |
+
+**Beobachtet:** Die beiden Codes waren zuerst gleich. Die App ignoriert einen gleichen Co-Trainer-Code absichtlich, darum gab es die zweite Rolle bis zum zweiten Build nicht.
+
+**Noch nicht live geprüft:** Workflow C und eine neue Messung mit Lighthouse.

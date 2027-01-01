@@ -39,8 +39,8 @@ Branches nicht löschen, solange die Bewertung läuft: Links in der Dokumentatio
 
 1. ✅ Push der lokalen Korrekturen bis `62e1764`, CI bestanden (31.12.2026).
 2. ✅ Vorname in #43 ersetzt, Titel und Beschreibung von #59 nachgeführt (01.01.2027). Offen und freiwillig: Issues für Paket 28 bis 30 und R2-8.
-3. #59 mergen, Live-App prüfen.
-4. Issues mit Kommentar schliessen, danach #52, #37, #44 und #45.
-5. Zahlen in README 4.2.4 anpassen.
+3. ✅ #59 gemergt, Live-App veröffentlicht (01.01.2027). #52 bis #58, #60 und #61 sind damit erledigt.
+4. Issues mit Kommentar schliessen, danach #37, #44 und #45. Offen sind #30, #33, #36, #38, #39 und #43 (bleibt offen).
+5. Zahlen in README 4.2.4 anpassen (Stand 01.01.2027 eingetragen).
 
 **Wichtig:** Nach dem Merge keinen PR mehr bauen lassen. Jeder Vorschau-Build kostet Credits und lädt die Datenbank der Vorschau neu. Die Live-App benutzt mit `fcwbDB_demo` eine eigene Datenbank und ist davon nicht betroffen.

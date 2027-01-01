@@ -2,11 +2,9 @@
 
 > **Stand 01.01.2027 (Paket 32):**
 >
-> - **Vorgesehene Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.28. Veröffentlicht ist sie noch nicht. 🔲 _[nach dem Merge anpassen]_
->   Die [Vorschau #59](https://deploy-preview-59--fcwb-rueckrunde.netlify.app/) zeigt den Stand von PR #59, mit den Korrekturen vom 31.12.2026.
-> - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt noch einen älteren Stand von
->   Dezember 2026. Was vor der Umstellung nötig ist, steht in der
->   [Abgabe-Checkliste](docs/abgabe-checkliste.md#veröffentlichung-der-abgabeversion). 🔲 _[nach der Veröffentlichung anpassen]_
+> - **Abgabeversion:** ARDOR XI mit den Kapiteln 4.1.1 bis 4.1.28, mit [PR #59](https://github.com/abi262/fcwb-app/pull/59) am 01.01.2027 in `main` übernommen.
+> - **Veröffentlicht:** [fcwb-rueckrunde.netlify.app](https://fcwb-rueckrunde.netlify.app) zeigt diese Version seit dem 01.01.2027 (Commit `9b4322d`). Spätere Commits ändern nur die Dokumentation.
+>   Was live geprüft ist, steht im [Prüfbericht](docs/testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027).
 > - Datierte Angaben weiter unten («Stand …») beschreiben den damaligen Zustand. Evaluationen gelten für die jeweils genannte Version.
 >
 > **Schnellzugang für die Bewertung:** [Das Wichtigste in 2 Minuten](#das-wichtigste-in-2-minuten) · [Bewertungsnavigation](#bewertungsnavigation)
@@ -392,7 +390,7 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
   - Löschen: Action `loeschen` in [`trainer/[id]/bearbeiten/+page.server.js`](src/routes/trainer/%5Bid%5D/bearbeiten/+page.server.js) prüft serverseitig, ob die Einheit existiert, und ruft `db.deleteEinheit(id)` auf.
   - Hilfsmodule: [`status.js`](src/lib/status.js) (Status, Wochentage, Beschriftung «Heute»/«Nächste»), [`validation.js`](src/lib/validation.js) (Validierung), [`meldungen.js`](src/lib/meldungen.js) (Texte der Meldungen), [`formular.js`](src/lib/formular.js) (Button beim Speichern sperren), [`server/heute.js`](src/lib/server/heute.js) (heutiger Wochentag in Europe/Zurich).
   - Kein globaler State/Stores nötig: Die Daten kommen bei jedem Seitenaufruf frisch vom Server.
-- **Daten & Schnittstellen:** MongoDB-Datenbank `fcwbDB`, alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
+- **Daten & Schnittstellen:** MongoDB, live mit der Datenbank `fcwbDB_demo` ([Übersicht der Datenbanken](#342-umsetzung-technik)), alle Zugriffe gebündelt in [`src/lib/db.js`](src/lib/db.js).
 
   | Collection     | Inhalt                                                                                                                                                                                                                                                                                                  |
   | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -410,10 +408,10 @@ Lange Verläufe und frühere Testläufe sind eingeklappt. Ein Klick auf das Drei
 
   | Datenbank        | Verwendet von                                           | Inhalt                                                                             |
   | ---------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-  | `fcwbDB`         | Live-App (Standard)                                     | Beispieldaten eines älteren Stands, keine echten Trainingsdaten                    |
+  | `fcwbDB`         | Standard ohne `DB_NAME`                                 | frühere Live-Daten bis 01.01.2027, Beispieldaten eines älteren Stands              |
   | `fcwbDB_test`    | E2E-Tests (lokale MongoDB, in CI ein MongoDB-Container) | vor jedem Test neu mit Beispieldaten                                               |
   | `fcwbDB_preview` | Netlify Deploy Previews                                 | bei jedem Preview-Build neu mit Beispieldaten                                      |
-  | `fcwbDB_demo`    | Produktion der Abgabeversion, **erst nach dem Merge**   | erster Produktions-Build füllt sie mit Beispieldaten, spätere Builds ändern nichts |
+  | `fcwbDB_demo`    | Live-App seit dem 01.01.2027                            | erster Produktions-Build füllt sie mit Beispieldaten, spätere Builds ändern nichts |
 
   ```mermaid
   erDiagram
@@ -1766,9 +1764,9 @@ Dazu kommen sieben Erweiterungen ausserhalb der App: Unit-Tests, E2E-Tests mit C
 
   | Baustein             | So habe ich es gemacht                                                                                                        | Beleg                                                                                              |
   | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-  | Issues               | Seit 04.12.2026 pro Arbeitspaket oder Befund eines, zum Beispiel R1-1 als [#26](https://github.com/abi262/fcwb-app/issues/26) | 41 Issues, 27 geschlossen (31.12.2026)                                                             |
+  | Issues               | Seit 04.12.2026 pro Arbeitspaket oder Befund eines, zum Beispiel R1-1 als [#26](https://github.com/abi262/fcwb-app/issues/26) | 41 Issues, 35 geschlossen (01.01.2027)                                                             |
   | Commits              | Schema `feat:`, `fix:`, `test:`, `docs:`, seit dem 04.12. mit Issue-Nummer, falls vorhanden                                   | 168 von 345 Commits nennen ein Issue (Stand `62e1764`)                                             |
-  | Pull Requests        | Feature-Branch, Vorschau von Netlify, Merge nur durch mich                                                                    | 15 gemergt, 5 offen                                                                                |
+  | Pull Requests        | Feature-Branch, Vorschau von Netlify, Merge nur durch mich                                                                    | 17 gemergt, 3 offen (01.01.2027)                                                                   |
   | Automatische Prüfung | Lint, Check, Unit-Tests, Build und E2E bei jedem Push                                                                         | [ci.yml](.github/workflows/ci.yml), [Läufe](https://github.com/abi262/fcwb-app/actions)            |
   | Versionen für Tests  | Tags für die getesteten Stände                                                                                                | `usability-v1`, `usability-v2`, `usability-v2.1`                                                   |
   | Pakete 06 bis 32     | Auftrag, Umsetzung, Prüfbericht, Entscheide                                                                                   | [Designentscheide 29](docs/designentscheide-29.md), [Prüfbericht 30](docs/testbericht-paket-30.md) |
