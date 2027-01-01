@@ -1005,7 +1005,7 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 
 ### Veröffentlichung (01.01.2027)
 
-- **[PL] Durchgeführt:** PR #59 gemergt, Trainer-Codes in Netlify gesetzt, Anmeldung mit beiden Rollen auf der Live-App getestet. Codes sieht keine KI.
+- **[PL] Durchgeführt:** PR #59 gemergt, Trainer-Codes in Netlify gesetzt, Anmeldung mit beiden Rollen und Workflow C auf der Live-App getestet. Codes sieht keine KI.
 - **[KI] Claude Code mit Claude Opus 5.6:** einen Production-Deploy mit meiner Freigabe ausgelöst, Build-Protokoll und Live-App geprüft ([Prüfbericht](testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027)), diese Angaben nachgeführt.
 
 ### Paket 32: letzte Prüfung und Vorbereitung der Abgabe (31.12.2026, lokal)

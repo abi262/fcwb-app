@@ -158,7 +158,8 @@ PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
 | Workflow A mit «Rückgängig», Workflow B, wieder öffnen, neu laden | bestanden, mit einer eigenen Demo-Kopie im iPhone-Profil (Chromium)                                                                    | Claude Code                      |
 | Rangliste, Kabine, `/trainer` ohne Anmeldung gesperrt             | bestanden                                                                                                                              | Claude Code                      |
 | Anmeldung mit Trainer-Code und mit Co-Trainer-Code                | beide funktionieren                                                                                                                    | ich                              |
+| Workflow C als Trainer: Einheit erfassen, ändern und löschen      | funktioniert                                                                                                                           | ich                              |
 
 **Beobachtet:** Die beiden Codes waren zuerst gleich. Die App ignoriert einen gleichen Co-Trainer-Code absichtlich, darum gab es die zweite Rolle bis zum zweiten Build nicht.
 
-**Noch nicht live geprüft:** Workflow C und eine neue Messung mit Lighthouse.
+**Noch nicht live geprüft:** eine neue Messung mit Lighthouse.
