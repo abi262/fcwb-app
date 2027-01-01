@@ -168,7 +168,7 @@ PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
 - Keine Fehler in der Browserkonsole. Eine unbekannte Adresse liefert richtig den Status 404 mit der eigenen Fehlerseite.
 - Chromium zeigt eine harmlose Warnung: Der Schutz-Header nennt mit `browsing-topics` eine Funktion, die dieser Browser nicht kennt. Das hat keine Wirkung und bleibt vor der Abgabe unverändert.
 
-**Befund L-1, offen (Schwere 3, nur auf dem Handy):** Netlify blendet unten rechts das Abzeichen «Powered by Netlify» ein. Unter 768 px Breite liegt es über der unteren Navigation und fängt die Klicks ab.
+**Befund L-1, im Code behoben am 01.01.2027 (Schwere 3, nur auf dem Handy):** Netlify blendet unten rechts das Abzeichen «Powered by Netlify» ein. Unter 768 px Breite liegt es über der unteren Navigation und fängt die Klicks ab.
 
 | Breite         | «Team»   | «Profil»                     | Trainer-Bereich auf der Startseite            |
 | -------------- | -------- | ---------------------------- | --------------------------------------------- |
@@ -179,7 +179,12 @@ PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
 - **Ursache:** Auf dem Gratis-Plan zeigt Netlify das Abzeichen allen Besuchern ([Netlify](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/)). Am 20.12.2026 fehlte es bei Besuchern noch. Der Code rechnet deshalb auf dem Handy nicht mehr damit ([app.css](../src/app.css)).
 - **Warum kein Test es meldete:** Das Abzeichen kommt erst von Netlify dazu. Lokal, in der CI und mit axe ist es nicht da. Die erste Live-Prüfung durch Claude Code öffnete die Rangliste über die Adresse, nicht über «Team».
 - **Nicht betroffen:** die Workflows A und B auf «Heute» und die geprüften Seiten auf dem Computer.
-- **Auswege:** [Offene Frage 86](offene-fragen.md).
+- **Entscheid:** Das Abzeichen wurde nach einem Versuch in den Netlify-Einstellungen weiter ausgeliefert (geprüft um 20:57 und 21:18). Darum schafft jetzt der Code Platz ([Frage 86](offene-fragen.md)).
+- **Korrektur:** Unter beiden Navigationen bleiben auf dem Handy 64 px frei, aber nur solange das Abzeichen auf der Seite ist ([app.css](../src/app.css)). Es bleibt sichtbar und wird nicht versteckt.
+- **Neuer Test:** [netlify-abzeichen.spec.js](../tests/e2e/netlify-abzeichen.spec.js) bildet das Abzeichen in Grösse und Lage nach, sechs Tests je Browser. Ohne die Korrektur scheitern auf dem iPhone-Profil fünf davon, mit ihr bestehen alle. Der sechste (Knöpfe einer Einheit) besteht auch ohne sie.
+- **Mit dem echten Abzeichen:** Die neuen Regeln wurden nur im eigenen Browser auf die Live-Seite gelegt. «Team» und «Profil» reagierten bei 360 px (Chromium) und 390 px (WebKit).
+- **Alle Browsertests (lokal, `fcwbDB_test`, vier Teile gleichzeitig):** 576 Läufe (12 neu), 556 bestanden, 17 übersprungen, 3 fehlgeschlagen. Zweimal `trainer16-live.spec.js` (je Browser einmal): Das Startskript für die vier Teile gab dem Test den falschen Port, die App lehnte die fremde Herkunft richtig mit 403 ab. Einmal `paket29.spec.js` (WebKit): Seitenaufruf unter Last unterbrochen. Mit richtigem Port einzeln wiederholt, ohne zweiten Anlauf: 18 von 18 bestanden. Dazu Lint, svelte-check und 537 Unit-Tests ohne Fehler.
+- **Noch offen:** Die Korrektur wirkt live erst nach dem Merge von PR #62 und dem nächsten Production-Build. Danach auf einem echten Handy nachprüfen.
 
 **Lighthouse auf der Live-App:** Accessibility und SEO 100, Best Practices 96 bis 100, Performance je nach Bremse 63 bis 80 oder 72 bis 97 ([Messung 10](lighthouse/README.md#messung-10--veröffentlichte-app-01012027)).
 

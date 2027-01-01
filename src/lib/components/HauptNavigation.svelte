@@ -2,7 +2,7 @@
 	// Main navigation (README 4.1.12). On the phone (below 768 px) fixed at the bottom of the screen like
 	// in the clickable prototype, with icon, visible label and the active item marked; on the desktop at
 	// the top and sticky. The space below the content and the sticky action bar of a unit sit above it
-	// (--nav-unten in app.css), the iPhone home indicator below it (safe-area-inset-bottom).
+	// (--nav-unten in app.css), the iPhone home indicator or the Netlify badge below it (--nav-rand-unten).
 	// ARDOR XI (A1, brief of 21.12.2026): Heute · Training · Team · Profil. The earlier pages stay at their
 	// URLs and belong to one of the four areas: Verlauf, Kabine and the settings ("Mehr") to Profil,
 	// the exercise library to Training, the schedule to Team.
@@ -119,7 +119,7 @@
 			z-index: 5;
 			border-bottom: 0;
 			border-top: 1px solid var(--rand-leicht);
-			padding-bottom: env(safe-area-inset-bottom);
+			padding-bottom: var(--nav-rand-unten);
 			box-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
 		}
 		ul {

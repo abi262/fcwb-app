@@ -205,7 +205,7 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **[PL]** PR #59 gemergt, beide Trainer-Anmeldungen und Workflow C auf der Live-App selbst geprüft.
 - **[TEST]** Claude Code prüfte die Spieleransicht live mit einer eigenen Demo-Kopie, danach sieben öffentliche Seiten mit Lighthouse ([Messung 10](lighthouse/README.md#messung-10--veröffentlichte-app-01012027)).
 - **Zwei Schritte statt einem:** Der Co-Trainer-Code war zuerst gleich wie der Trainer-Code, und die App ignoriert einen gleichen Code absichtlich. Nach der Änderung brauchte es einen zweiten Build, weil geänderte Werte bei Netlify erst mit einem neuen Deploy gelten.
-- **Seither:** keine Änderung an der App, nur Dokumentation. Offen sind das [Netlify-Abzeichen auf dem Handy](offene-fragen.md) (Frage 86), Video und Abgabe.
+- **Seither eine Korrektur an der App:** Das Abzeichen von Netlify verdeckte auf dem Handy «Team» und «Profil». Die Navigation lässt jetzt Platz dafür ([Frage 86](offene-fragen.md), [Befund L-1](testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027)). Sonst nur Dokumentation. Offen sind Video und Abgabe.
 
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
