@@ -379,3 +379,9 @@ entschieden.
     - Vorschlag: alle drei kurz bestätigen. Stimmt der Trainer nicht zu, werden seine Aussagen entfernt.
 85. **Fehlende Angaben zum Abschlusstest.** _Geklärt am 30.12.2026 (ich): Testtag 30.12.2026, beide einverstanden, mündlich durchgeführt. Berichtigt am 30.12.2026: Der Trainer brauchte keine Hilfe, Z1 bei der Sichtbarkeit (C5) eine Erklärung._
     - Nicht erhoben oder nicht dokumentiert sind Zeiten, SUS und einzelne Teilergebnisse ([Liste](usability/abschlusstest-30.md#was-nicht-erhoben-wurde)). Sie bleiben eine Grenze.
+86. **Netlify-Abzeichen verdeckt «Team» und «Profil» auf dem Handy (L-1, 01.01.2027).** _Offen, vor dem Video entscheiden._
+    - Kontext: Nur auf der Live-App und nur unter 768 px Breite ([Prüfbericht](testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027)). Früherer Entscheid von mir: das Abzeichen nicht verstecken, sondern Platz schaffen.
+    - Weg 1: in Netlify unter Project configuration › General › «Powered by Netlify badge» ausschalten. Kostenlos und ohne neuen Build, laut Netlify aber nur bei Teams möglich, die vor dem 30.10.2026 erstellt wurden.
+    - Weg 2: auf dem Handy 64 px Platz unter beiden Navigationen schaffen. Kleine CSS-Änderung an drei Stellen, braucht CI und einen Production-Build. Im Browser an der Live-Seite ausprobiert, nicht gespeichert: «Team» und «Profil» waren bei 320 bis 767 px frei.
+    - Weg 3: bezahlter Netlify-Plan. Kostet Geld.
+    - Vorschlag: zuerst Weg 1 versuchen, sonst Weg 2. Bleibt es, den Hinweis ins README und in den Moodle-Text aufnehmen.

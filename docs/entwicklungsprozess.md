@@ -200,6 +200,13 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **[PL] Entscheid:** keine neuen Funktionen vor der Abgabe, Übungsvideos kommen in den Ausblick. Die Erklärung zum Haupttyp bleibt unverändert, weil sie genügte.
 - **Was ich beim nächsten Mal anders machen würde (Vorschlag der KI, von mir bestätigt am 30.12.2026):** die Ergebnisse pro Aufgabe sofort notieren und den SUS vor dem Gespräch ausfüllen lassen. Ohne Protokoll fehlen Umwege, Zeiten und SUS.
 
+## 3i. Veröffentlichung (01.01.2027)
+
+- **[PL]** PR #59 gemergt, beide Trainer-Anmeldungen und Workflow C auf der Live-App selbst geprüft.
+- **[TEST]** Claude Code prüfte die Spieleransicht live mit einer eigenen Demo-Kopie, danach sieben öffentliche Seiten mit Lighthouse ([Messung 10](lighthouse/README.md#messung-10--veröffentlichte-app-01012027)).
+- **Zwei Schritte statt einem:** Der Co-Trainer-Code war zuerst gleich wie der Trainer-Code, und die App ignoriert einen gleichen Code absichtlich. Nach der Änderung brauchte es einen zweiten Build, weil geänderte Werte bei Netlify erst mit einem neuen Deploy gelten.
+- **Seither:** keine Änderung an der App, nur Dokumentation. Offen sind das [Netlify-Abzeichen auf dem Handy](offene-fragen.md) (Frage 86), Video und Abgabe.
+
 ## 4. Persönliche Reflexion (für die Projektleitung)
 
 Die Antworten stammen von mir (27., 29. und 30.12.2026), sprachlich mit KI bearbeitet. Ausführlich:

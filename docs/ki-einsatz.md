@@ -1007,6 +1007,8 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 
 - **[PL] Durchgeführt:** PR #59 gemergt, Trainer-Codes in Netlify gesetzt, Anmeldung mit beiden Rollen und Workflow C auf der Live-App getestet. Codes sieht keine KI.
 - **[KI] Claude Code mit Claude Opus 5.6:** einen Production-Deploy mit meiner Freigabe ausgelöst, Build-Protokoll und Live-App geprüft ([Prüfbericht](testbericht-paket-30.md#10-nachtrag-veröffentlichung-01012027)), diese Angaben nachgeführt.
+- **[KI] Abschlusskontrolle am gleichen Abend, auf meinen Auftrag:** README gegen die Vorlage verglichen (alle Kapitel und Felder vorhanden, Reihenfolge stimmt), Links geprüft, Lighthouse auf öffentlichen Seiten gemessen, offene Issues und PRs mit `main` verglichen. Nur gelesen, auf GitHub und in der App nichts geändert.
+- **Dabei gefunden:** Lighthouse wertete die Performance zu tief, weil der Messcomputer langsam ist. Darum sind beide Messreihen mit Bedingungen dokumentiert, nicht nur die bessere. Auf den Bildern der Live-Seiten sah der Agent ausserdem, dass das Netlify-Abzeichen auf dem Handy «Team» und «Profil» verdeckt. Keine automatische Prüfung hatte das gemeldet, auch seine eigene erste Live-Prüfung nicht ([Frage 86](offene-fragen.md)).
 
 ### Paket 32: letzte Prüfung und Vorbereitung der Abgabe (31.12.2026, lokal)
 

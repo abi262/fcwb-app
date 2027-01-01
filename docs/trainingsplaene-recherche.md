@@ -18,7 +18,7 @@
 
 - Das FIFA 11+ ist ein Aufwärmprogramm von rund 20 Minuten. Es hat drei Teile: Laufübungen am Anfang,
   Kraft-, Sprung- und Gleichgewichtsübungen in der Mitte (je in drei Schwierigkeitsstufen) und Laufübungen am
-  Schluss. Es braucht nur Hütchen und einen Ball. ([FIFA 11+ Referenz-Manual](https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf),
+  Schluss. Es braucht nur Hütchen und einen Ball. ([FIFA 11+ Referenz-Manual](https://www.footballwest.com.au/sites/fw/files/2020-12/FIFA-11Ref-low-res.pdf), am 01.01.2027 nicht mehr abrufbar,
   von einem Verband veröffentlichte Kopie, am 30.12.2026 nicht mehr abrufbar; Struktur auch beschrieben bei [Sadigursky et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/), darauf verweist seither auch die App)
 - Wirkung: Eine systematische Übersicht mit sechs randomisierten Studien fand rund **30 % weniger Verletzungen**
   (relatives Risiko 0.70; die Studien unterschieden sich aber stark) ([Sadigursky et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5704377/)).
@@ -33,7 +33,7 @@
 - **Copenhagen-Adduktion** (Innenseite Oberschenkel, Leiste): In einer cluster-randomisierten Studie mit
   652 Spielern aus 35 Teams hatten die Spieler mit dem Adduktoren-Programm **41 % weniger Leistenprobleme**.
   Das Programm hat drei Stufen und geht bei Schmerzen eine Stufe zurück ([Harøy et al. 2019, BJSM](https://doi.org/10.1136/bjsports-2017-098937);
-  Studienregister [ISRCTN98514933](https://www.isrctn.com/ISRCTN98514933)).
+  Studienregister [ISRCTN98514933](https://www.isrctn.com/ISRCTN98514933), am 01.01.2027 nicht abrufbar).
 - **Folgerung:** Beide Übungen brauchen kaum Material (Partner oder Sofa, Bank) und eignen sich für Zuhause.
   Einstieg mit der leichten Stufe, Steigerung nur ohne Schmerzen.
 

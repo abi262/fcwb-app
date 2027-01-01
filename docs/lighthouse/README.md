@@ -4,7 +4,7 @@ Werkzeug: Lighthouse 12 (Kommandozeile, Chromium, **mobile Emulation**: Moto G P
 Befehl: `npx lighthouse <URL> --only-categories=performance,accessibility,best-practices,seo`.
 Die HTML-Berichte in diesem Ordner lassen sich direkt im Browser öffnen.
 
-> Neuste Messung: [Messung 5, Paket 28 (29.12.2026)](#messung-5--paket-28-lokaler-build-29122026).
+> Neuste Messung: [Messung 10, veröffentlichte App (01.01.2027)](#messung-10--veröffentlichte-app-01012027). Ab Messung 4 mit Lighthouse 13.
 
 ## Messung 1 – Live-App vor den Verbesserungen (04.12.2026)
 
@@ -201,3 +201,32 @@ Lighthouse 13.7.0, Standardwerte für Handys, `fcwbDB_test`, Endstand `40458fb`.
 
 Beim Formular liegt Paket 30 im Median tiefer (70 statt 81). Darum habe ich die Rechenzeit der Seiten im Browser zusätzlich direkt gemessen, elfmal abwechselnd: Neue Einheit 78 ms vorher und 76 ms nachher,
 Training 90 und 91 ms. **Die App ist also weder schneller noch langsamer geworden**, der Unterschied stammt aus der schwankenden Sperrzeit (10 bis 7820 ms). Aussagekräftig wird erst eine Messung auf der Live-App.
+
+## Messung 10 – veröffentlichte App (01.01.2027)
+
+**Bedingungen:** `https://fcwb-rueckrunde.netlify.app`, Commit `9b4322d`, 01.01.2027 ab 20:20 Uhr. Lighthouse 13.7.0, Chromium ohne Fenster, mobile Ansicht, simuliertes langsames 4G. Jeder Lauf mit leerem Cache, alle nacheinander. Gemessen von Claude Code.
+
+**Nur öffentliche Seiten, ohne Datenänderung:** Die Seiten lassen sich ohne Anmeldung und ohne Spielerwahl öffnen. «Heute», Rangliste, Kabine eines Spielers und der Trainer-Bereich sind **nicht** live gemessen, weil dafür ein Profil oder eine Anmeldung nötig ist.
+
+**Zwei Messreihen:** Lighthouse meldete in der ersten Reihe selbst, dass dieser Computer langsamer ist als vorausgesetzt (`benchmarkIndex` 574 bis 904). Das entspricht laut [Anleitung](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#calibrating-the-cpu-slowdown) bereits ungefähr einem mittleren Handy. Die übliche vierfache Bremse kommt dann zusätzlich dazu. Darum gibt es eine zweite Reihe ohne diese zusätzliche Bremse (`--throttling.cpuSlowdownMultiplier=1`).
+
+| Seite                     | Performance, Standard (4×) | Performance, angepasst (1×) | Accessibility | Best Practices | SEO | LCP (Standard) | Sperrzeit (4× / 1×) |
+| ------------------------- | -------------------------- | --------------------------- | ------------- | -------------- | --- | -------------- | ------------------- |
+| Startseite `/wer-bist-du` | 80, 70, 73                 | 91, 92, 72                  | 100           | 96             | 100 | 2.3 s          | 953 / 212 ms        |
+| Trainer-Anmeldung         | 73, 66, 66                 | 88, 89, 87                  | 100           | 100            | 100 | 2.1 s          | 1861 / 300 ms       |
+| Übungsbibliothek          | 66, 66, 68                 | 88, 93, 93                  | 100           | 100            | 100 | 1.2 s          | 2329 / 183 ms       |
+| Hilfe                     | 70                         | 85                          | 100           | 100            | 100 | 1.1 s          | 3005 / 497 ms       |
+| Mehr                      | 67                         | 92                          | 100           | 100            | 100 | 1.1 s          | 5476 / 233 ms       |
+| Trikotübersicht           | 63                         | 87                          | 100           | 100            | 100 | 2.1 s          | 2455 / 286 ms       |
+| Spielplan                 | 67                         | 97                          | 100           | 100            | 100 | 1.1 s          | 4114 / 121 ms       |
+
+Bei drei Läufen stehen LCP und Sperrzeit als Median. Die Seiten verschieben sich beim Laden kaum (CLS höchstens 0.004).
+
+**Einordnung:**
+
+- **Accessibility und SEO:** in allen Läufen 100. Das ist eine automatische Prüfung und ersetzt den [VoiceOver-Test](../usability/screenreader-test.md#ergebnis) nicht.
+- **Best Practices 96 auf der Startseite:** Ein Bild ist für scharfe Bildschirme etwas zu klein. Das war schon in Messung 4 so und bleibt, weil es der Bedienung nicht schadet.
+- **Performance:** Standard 63 bis 80, angepasst 72 bis 97. Den Unterschied macht die Sperrzeit, also die Rechenleistung. Der grösste Teil der Rechenzeit liess sich in der geprüften Messdatei (Übungsbibliothek, erster Lauf) keiner Datei der App zuordnen.
+- **Grenze:** Die angepassten Werte sind mit den früheren Messungen nicht direkt vergleichbar. Die Messungen 1 bis 3 liefen mit Lighthouse 12 und einer kleineren App. Ein Test auf einem echten Handy unter langsamem Netz fehlt.
+
+Berichte: [Startseite, Standard](live-2027-01-01-start.html) · [Startseite, angepasst](live-2027-01-01-start-angepasst.html).

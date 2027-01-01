@@ -153,7 +153,7 @@ PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
 
 | Prüfung                                                           | Ergebnis                                                                                                                               | Durch                            |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Erster Produktions-Build                                          | Datenbank `fcwbDB_demo` eingerichtet                                                                                                   | ich                              |
+| Erster Produktions-Build                                          | Datenbank `fcwbDB_demo` eingerichtet. Protokoll: 16 Spieler, 1 Teamziel, 12 Einheiten, 25 Übungen, 4 Planvorlagen                      | ich                              |
 | Zweiter Build, gleicher Commit (19:50 Uhr)                        | nötig, weil ein geänderter Co-Trainer-Code erst mit einem neuen Deploy gilt. Protokoll: «enthält schon Beispieldaten, nichts geändert» | Claude Code, von mir freigegeben |
 | Workflow A mit «Rückgängig», Workflow B, wieder öffnen, neu laden | bestanden, mit einer eigenen Demo-Kopie im iPhone-Profil (Chromium)                                                                    | Claude Code                      |
 | Rangliste, Kabine, `/trainer` ohne Anmeldung gesperrt             | bestanden                                                                                                                              | Claude Code                      |
@@ -162,4 +162,25 @@ PR #59 habe ich gemergt, die Live-App zeigt den Commit `9b4322d`.
 
 **Beobachtet:** Die beiden Codes waren zuerst gleich. Die App ignoriert einen gleichen Co-Trainer-Code absichtlich, darum gab es die zweite Rolle bis zum zweiten Build nicht.
 
-**Noch nicht live geprüft:** eine neue Messung mit Lighthouse.
+**Öffentliche Seiten zusätzlich geprüft (01.01.2027, Claude Code):** acht Adressen und eine Fehlerseite, je bei 360 px und 1280 px in Chromium und bei 390 px in WebKit, ohne Anmeldung und ohne ein Formular abzusenden.
+
+- Ausser dem Befund L-1 unten keine Darstellungsfehler: kein Querscrollen, kein fehlendes Bild, jede Seite mit genau einer Hauptüberschrift, axe bei 360 px ohne Befund.
+- Keine Fehler in der Browserkonsole. Eine unbekannte Adresse liefert richtig den Status 404 mit der eigenen Fehlerseite.
+- Chromium zeigt eine harmlose Warnung: Der Schutz-Header nennt mit `browsing-topics` eine Funktion, die dieser Browser nicht kennt. Das hat keine Wirkung und bleibt vor der Abgabe unverändert.
+
+**Befund L-1, offen (Schwere 3, nur auf dem Handy):** Netlify blendet unten rechts das Abzeichen «Powered by Netlify» ein. Unter 768 px Breite liegt es über der unteren Navigation und fängt die Klicks ab.
+
+| Breite         | «Team»   | «Profil»                     | Trainer-Bereich auf der Startseite            |
+| -------------- | -------- | ---------------------------- | --------------------------------------------- |
+| 360 und 390 px | verdeckt | ganz oder fast ganz verdeckt | zuerst verdeckt, nach dem Scrollen erreichbar |
+| 767 px         | frei     | grösstenteils verdeckt       | nicht geprüft                                 |
+| 1280 px        | frei     | frei                         | frei                                          |
+
+- **Ursache:** Auf dem Gratis-Plan zeigt Netlify das Abzeichen allen Besuchern ([Netlify](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/)). Am 20.12.2026 fehlte es bei Besuchern noch. Der Code rechnet deshalb auf dem Handy nicht mehr damit ([app.css](../src/app.css)).
+- **Warum kein Test es meldete:** Das Abzeichen kommt erst von Netlify dazu. Lokal, in der CI und mit axe ist es nicht da. Die erste Live-Prüfung durch Claude Code öffnete die Rangliste über die Adresse, nicht über «Team».
+- **Nicht betroffen:** die Workflows A und B auf «Heute» und die geprüften Seiten auf dem Computer.
+- **Auswege:** [Offene Frage 86](offene-fragen.md).
+
+**Lighthouse auf der Live-App:** Accessibility und SEO 100, Best Practices 96 bis 100, Performance je nach Bremse 63 bis 80 oder 72 bis 97 ([Messung 10](lighthouse/README.md#messung-10--veröffentlichte-app-01012027)).
+
+**Nicht live geprüft:** automatische Browsertests laufen absichtlich nicht gegen die Produktionsdaten, sondern in der CI. Seiten hinter der Anmeldung sind live nicht mit Lighthouse gemessen.

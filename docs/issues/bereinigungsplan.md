@@ -2,6 +2,22 @@
 
 > **Nur ein Plan.** Nichts davon ist ausgeführt: kein Issue geschlossen, kein PR gemergt oder geschlossen, keine Git-Historie verändert. Jeder Schritt braucht meine Freigabe.
 > Stand auf GitHub am 29.12.2026: 14 offene und 27 geschlossene Issues, 5 offene und 15 gemergte PRs. Am 31.12.2026 nachgesehen: unverändert.
+> **Stand am 01.01.2027, nach dem Merge von #59:** 6 offene und 35 geschlossene Issues, 17 gemergte PRs, offen #37, #44, #45 und #62 (nur Dokumentation). Was noch zu tun ist, steht direkt darunter. Die zwei Tabellen danach zeigen den Plan **vor** dem Merge.
+
+## Was jetzt noch offen ist (nachgeprüft am 01.01.2027)
+
+| Eintrag                                                                                                  | Nachgeprüft                                                                                                | Vorschlag                         |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| [#30](https://github.com/abi262/fcwb-app/issues/30), [#33](https://github.com/abi262/fcwb-app/issues/33) | Testplan, Auswertung T1 und Expertenreview E1 liegen auf `main`, der Tag `usability-v2` besteht            | schliessen als erledigt           |
+| [#38](https://github.com/abi262/fcwb-app/issues/38), [#39](https://github.com/abi262/fcwb-app/issues/39) | [Testablauf](../testablauf-runde2.md) und [Auswertung T2](../usability/auswertung-T2.md) liegen auf `main` | schliessen als erledigt           |
+| [#36](https://github.com/abi262/fcwb-app/issues/36)                                                      | durch den Beispielkader von ARDOR XI überholt                                                              | schliessen als «not planned»      |
+| [#43](https://github.com/abi262/fcwb-app/issues/43)                                                      | persönliche Zugänge sind nicht umgesetzt                                                                   | offen lassen, gehört zum Ausblick |
+| PR [#44](https://github.com/abi262/fcwb-app/pull/44)                                                     | Commits nicht auf `main`, der Testablauf ist dort aber Zeile für Zeile gleich                              | schliessen                        |
+| PR [#45](https://github.com/abi262/fcwb-app/pull/45)                                                     | Commits nicht auf `main`, Auswertung und `resultate.json` sind dort aber gleich                            | schliessen                        |
+| PR [#37](https://github.com/abi262/fcwb-app/pull/37)                                                     | nicht übernommen, ersetzt durch den Beispielkader                                                          | schliessen                        |
+| PR [#52](https://github.com/abi262/fcwb-app/pull/52)                                                     | alle Commits auf `main`, GitHub zeigt «merged»                                                             | nichts zu tun                     |
+
+Vor dem Merge von #59 waren 14 Issues offen. #53 bis #58, #60 und #61 sind seither geschlossen.
 
 ## Pull Requests
 
