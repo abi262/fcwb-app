@@ -1011,6 +1011,14 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Dabei gefunden:** Lighthouse wertete die Performance zu tief, weil der Messcomputer langsam ist. Darum sind beide Messreihen mit Bedingungen dokumentiert, nicht nur die bessere. Auf den Bildern der Live-Seiten sah der Agent ausserdem, dass das Netlify-Abzeichen auf dem Handy «Team» und «Profil» verdeckt. Keine automatische Prüfung hatte das gemeldet, auch seine eigene erste Live-Prüfung nicht ([Frage 86](offene-fragen.md)).
 - **[PL] Entscheid, [KI] Umsetzung:** Nach dem Versuch in den Netlify-Einstellungen war das Abzeichen live noch da. Ich gab die CSS-Korrektur frei, Claude Code setzte sie mit sechs neuen Tests um.
 
+### Abgabevideo (01.01.2027)
+
+- **[PL] Eigene Arbeit:** alle 15 Sprachaufnahmen selbst auf Hochdeutsch gesprochen. Im Video gibt es keine KI-Stimme.
+- **[KI] Codex (OpenAI, Modell nicht festgehalten):** Bildschirme der lokal laufenden App mit Beispieldaten im Browser aufgenommen und per Skript zum Video zusammengesetzt. Scrollen und Tippmarkierung sind dabei ergänzt. Dazu Schnitt, Abgleich von Bild und Ton, Lautstärke und weniger Störgeräusche.
+- **Nicht festgehalten:** welche Sätze des Sprechtexts von mir und welche von der KI stammen. Ausgangspunkt war das [Drehbuch](abgabe-checkliste.md#video-drehbuch-stand-30122026) mit Satzvorschlägen von Claude Code.
+- **[KI] Gegenprüfung durch Claude Code (Claude Opus 5.6):** Datei ganz dekodiert, Standbilder alle 4 Sekunden und die Abläufe mit den Vorgaben verglichen ([Ergebnis](abgabe-checkliste.md#geprüftes-video)). Den Ton konnte der Agent nur messen, nicht anhören.
+- Das Video wird auf Moodle abgegeben und liegt nicht im Repository.
+
 ### Paket 32: letzte Prüfung und Vorbereitung der Abgabe (31.12.2026, lokal)
 
 - **[PL] Auftrag:** Projekt nochmals wie ein strenger Dozent gegen Raster und Übungen prüfen, Eigenleistung und Rückmeldungen nachvollziehbarer darstellen, Veröffentlichung, Video und Abgabe vorbereiten. Keine neuen Funktionen, kein Push.
