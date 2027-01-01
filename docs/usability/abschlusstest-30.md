@@ -259,7 +259,7 @@ Der Trainer meldete keine kritischen Probleme. Die beiden Vorbehalte aus dem Nac
 - **Telefonischer Trainertest:** Umwege und Zögern sind am Telefon kaum zu sehen.
 - **Absicht ist nicht Nutzung:** «Würde ich nutzen» sagt nichts über den Gebrauch im Alltag.
 - **Lerneffekt** beim Trainer wahrscheinlich: Er löste schon im Nachtest vom 29.12.2026 ähnliche Aufgaben (TR-N1, D2 bis D4 mit gleichem Wortlaut).
-- **Nicht geprüft:** echter Screenreader, Android, längere Nutzung, Wirkung auf das Training.
+- **In diesem Test nicht geprüft:** echter Screenreader (später als [Selbsttest](screenreader-test.md#ergebnis) gemacht), Android, längere Nutzung, Wirkung auf das Training.
 
 ### Was nicht erhoben wurde
 

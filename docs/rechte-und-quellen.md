@@ -63,18 +63,18 @@ genannt ([Designentscheide 22](designentscheide-22.md)). Figuren, Namen oder Log
 Stand 29.12.2026, geprüft von Claude Code auf die bekannten Vornamen. Texte, PDF und 404 Bilder mit Suche und Texterkennung, Skizzen und Protokolle von Auge. Generierte Figuren- und Trikotbilder
 wurden nicht einzeln gelesen. Eine Zuordnung von Pseudonymen zu Personen wird nirgends veröffentlicht.
 
-| Ort                                         | Ergebnis                                                                                                                                                                                      | Stand |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                                                            | ✅    |
-| Figma-Mockup                                | neun Vorkommen von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                                         | ✅    |
-| Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text                                      | ✅    |
-| Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                                                                   | ✅    |
-| Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                                                     | ✅    |
-| GitHub ausserhalb der aktuellen Dateien     | frühere Stände und ein Issue enthalten noch Vornamen. Der Verlauf bleibt nach meinem Entscheid unverändert                                                                                    | ⚠️    |
-| Live-Datenbank `fcwbDB`                     | Meines Wissens keine echten Spielernamen mehr (meine Angabe, 30.12.2026). **Technisch nicht bestätigt.** [Prüfung vorbereitet](abgabe-checkliste.md#namen-in-der-alten-live-datenbank-prüfen) | 🔲    |
+| Ort                                         | Ergebnis                                                                                                                                                                                       | Stand |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| Texte, Code, Beispieldaten, PDF             | nur mein eigener Name als Verfasser und Testleiter                                                                                                                                             | ✅    |
+| Figma-Mockup                                | neun Vorkommen von mir ersetzt, danach in allen sechs Bildschirmen und in den Ebenennamen nachgeprüft: nur Pseudonyme                                                                          | ✅    |
+| Mockup-Bilder in `docs/screenshots/mockup/` | mit der Figma-Datei verglichen: gleicher Inhalt, gleiche Pseudonyme. Die Bilder sind ältere Aufnahmen mit überdeckten Stellen, Figma zeigt normalen Text                                       | ✅    |
+| Übrige Screenshots und Lighthouse-Berichte  | nur mein eigener Vorname in älteren Bildern                                                                                                                                                    | ✅    |
+| Handskizzen (README 3.2)                    | Vornamen auf drei Fotos am 29.12.2026 deckend überdeckt, auch wo sie durch das Papier schimmerten. Sonst unverändert, Originale nur lokal                                                      | ✅    |
+| GitHub ausserhalb der aktuellen Dateien     | frühere Stände und der Bearbeitungsverlauf von Issue #43 enthalten noch Vornamen. Der Text des Issues ist seit dem 01.01.2027 ohne Namen. Der Verlauf bleibt nach meinem Entscheid unverändert | ⚠️    |
+| Live-Datenbank `fcwbDB`                     | Meines Wissens keine echten Spielernamen mehr (meine Angabe, 30.12.2026). **Technisch nicht bestätigt.** [Prüfung vorbereitet](abgabe-checkliste.md#namen-in-der-alten-live-datenbank-prüfen)  | 🔲    |
 
 ## Was noch offen ist
 
-| Nr. | Aufgabe                                                                       | Wer           |
-| --- | ----------------------------------------------------------------------------- | ------------- |
-| 1   | Vornamen im betroffenen Issue und in der Live-Datenbank ersetzen, falls nötig | ich gebe frei |
+| Nr. | Aufgabe                                                                          | Wer           |
+| --- | -------------------------------------------------------------------------------- | ------------- |
+| 1   | Issue: ✅ ersetzt (01.01.2027). Alte Live-Datenbank prüfen, falls nötig ersetzen | ich gebe frei |

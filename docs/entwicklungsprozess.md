@@ -188,7 +188,7 @@ Vor der Abgabe habe ich keine neuen Funktionen mehr verlangt, sondern geprüft, 
 - **Ergänzt:** [Issue Map](usability/issue-map.md) (nachträglich), README 4.2.4 bis 4.2.6, [Personas](personas.md), [Übungsabgleich](uebungsabgleich.md).
 - **Berichtigt:** eine unbelegte Aussage zum [Datenbanktreiber](sicherheit-datenbanktreiber.md) und eine defekte Tabellenzeile im README (Kapitel 6.1, tatsächlich erst bei der Schlusskontrolle behoben).
 - **An der App nur zwei Dinge:** kleinere Trikotbilder und eine Zeile auf der Startseite, die auf sehr schmalen Handys zu breit war. Die CI hatte das gemeldet, lokal war es wegen einer anderen Schrift nicht sichtbar.
-- **Offen geblieben:** ein Test mit Menschen, der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15. _Nachtrag 30.12.2026: R2-3, R2-6 und R2-10 sind mit Paket 30 umgesetzt, der Test heisst jetzt [Abschlusstest](usability/abschlusstest-30.md)._
+- **Offen geblieben:** ein Test mit Menschen, der [Screenreader-Test](usability/screenreader-test.md) und die Befunde R2-3, R2-6, R2-10 und R2-15. _Nachtrag 30.12.2026: R2-3, R2-6 und R2-10 sind mit Paket 30 umgesetzt, der Test heisst jetzt [Abschlusstest](usability/abschlusstest-30.md). Nachtrag 01.01.2027: Den Screenreader-Test habe ich als [Selbsttest mit VoiceOver](usability/screenreader-test.md#ergebnis) gemacht._
 
 ## 3h. Abschlusstest mit Paket 30 (30.12.2026)
 

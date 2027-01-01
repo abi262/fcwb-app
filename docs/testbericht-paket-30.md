@@ -50,6 +50,8 @@ Eine leere Datenbank wurde lokal geprüft: Startseite und Anmeldung funktioniere
 
 Echter Screenreader, Live-App und der erste Produktions-Build auf Netlify.
 
+**Nachtrag vom 01.01.2027:** Den Screenreader habe ich inzwischen in einem [Selbsttest mit VoiceOver](usability/screenreader-test.md#ergebnis) geprüft, fünf Aufgaben auf einem iPhone. Live-App und Produktions-Build sind weiterhin offen.
+
 **Nachtrag vom 30.12.2026:** Die CI auf `a880f5d` hat in zwei Läufen bestanden ([Push](https://github.com/abi262/fcwb-app/actions/runs/52773276685): 525 bestanden, [Pull Request](https://github.com/abi262/fcwb-app/actions/runs/52773283344): 524 bestanden und einer erst im zweiten Anlauf wegen
 des Zeitlimits, je 17 übersprungen). Auf der Vorschau #59 benutzten ein Spieler und ein Trainer Paket 30 auf echten iPhones, laut Testleiter ohne kritische Probleme. Der Spieler brauchte bei der Sichtbarkeit in der Rangliste eine Erklärung ([Abschlusstest](usability/abschlusstest-30.md#ergebnisse)). Das sind zwei Einzelfälle, keine
 technische Prüfung.
@@ -140,5 +142,7 @@ Drei Befunde aus der [KI-gestützten Expertenprüfung](usability/ki-expertenprue
 | Browsertests       | 564 Läufe (8 neu), vier Teile gleichzeitig: 547 bestanden, 17 übersprungen, 0 fehlgeschlagen                                 |
 
 **CI:** Der Stand davor (`fff7b2a`) hat in beiden Läufen bestanden. Nach dem Push vom 31.12.2026 hat auch `62e1764` mit diesen Korrekturen bestanden ([Lauf](https://github.com/abi262/fcwb-app/actions/runs/52961593106), 23 Minuten).
+
+**Nachtrag vom 01.01.2027:** Auf `e907386` (nur Dokumentation) bestand der [Push-Lauf](https://github.com/abi262/fcwb-app/actions/runs/53002245186). Der [Pull-Request-Lauf](https://github.com/abi262/fcwb-app/actions/runs/53002255452) brach nach 45 Minuten ab: Die Installation der Testbrowser brauchte 33 Minuten, für die E2E-Tests blieben 12. Der Neustart bestand in 35 Minuten, mit gleichem Commit und ohne Änderung am Code. Ob im ersten Versuch bis zum Abbruch ein Test fehlschlug, lässt sich nicht sagen, das Protokoll fehlt.
 
 **Grenze:** Ob Menschen die neuen Texte besser verstehen, ist nicht getestet.

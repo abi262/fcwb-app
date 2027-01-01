@@ -997,6 +997,12 @@ Schema nach dem Entscheidregister (07): Datum · Anlass · Quelle · eigener Ent
 - **Nicht getan:** kein Test mit Menschen. Der Push auf PR #59 kam danach mit meiner Freigabe (31.12.2026), kein Merge.
 - **Was ich selbst geprüft habe:** nicht separat bestätigt (Stand 31.12.2026).
 
+### Selbsttest mit VoiceOver (mitgeteilt am 01.01.2027)
+
+- **[PL] Durchgeführt:** Ich habe die Vorschau von PR #59 selbst mit VoiceOver auf meinem iPhone bedient, fünf Aufgaben, rund 15 Minuten. Alle bestanden ([Protokoll](usability/screenreader-test.md#ergebnis)).
+- **[KI] Claude Code mit Claude Opus 5.6:** Kurzanleitung mit den fünf Aufgaben, Eintrag meiner Angaben in die Dokumentation. Den Test habe ich persönlich durchgeführt.
+- **[KI] Codex, in meinem Auftrag (Stand 01.01.2027):** Moodle-Vorgaben nachgesehen, Vornamen in Issue #43 ersetzt, Titel, Beschreibung und Issue-Verknüpfungen von PR #59 nachgeführt. Claude Code hat die PR-Beschreibung danach mit Git und den Prüfberichten verglichen und den abgebrochenen CI-Lauf mit meiner Freigabe neu gestartet.
+
 ### Paket 32: letzte Prüfung und Vorbereitung der Abgabe (31.12.2026, lokal)
 
 - **[PL] Auftrag:** Projekt nochmals wie ein strenger Dozent gegen Raster und Übungen prüfen, Eigenleistung und Rückmeldungen nachvollziehbarer darstellen, Veröffentlichung, Video und Abgabe vorbereiten. Keine neuen Funktionen, kein Push.
