@@ -1,28 +1,23 @@
 import { defineConfig, devices } from '@playwright/test';
 import { existsSync } from 'node:fs';
+import { verlangeTestDb } from './scripts/testdb-pruefung.js';
 
 // --- Test database (never the live data) ---------------------------------------------------
-// Locally the connection string comes from .env.test (if present) or .env.
-// In GitHub Actions it is set by the workflow (local MongoDB container).
-for (const datei of ['.env.test', '.env']) {
-	if (existsSync(datei)) process.loadEnvFile(datei); // does not overwrite variables already set
-}
-process.env.DB_NAME ||= 'fcwbDB_test';
-// Paket 08.5: with FCWB_NUR_LOKAL=1 (e.g. in .env.test) only a MongoDB on this computer is accepted,
-// so a missing or wrong setting can never fall back to the cloud cluster
-if (
-	process.env.FCWB_NUR_LOKAL === '1' &&
-	!/^mongodb:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(process.env.DB_URI ?? '')
-) {
-	throw new Error('FCWB_NUR_LOKAL=1: DB_URI must point to a MongoDB on 127.0.0.1.');
-}
-if (!process.env.DB_NAME.endsWith('_test')) {
-	throw new Error(
-		`E2E tests only run against a database ending in "_test" (got "${process.env.DB_NAME}").`
-	);
-}
+// Codex review P4: locally the settings come ONLY from .env.test (never from .env, which may point to
+// Atlas). In GitHub Actions the workflow sets them (local MongoDB container, fcwbDB_test).
+// Only a MongoDB on this computer and exactly the database fcwbDB_test are accepted; anything else stops
+// before the first test (no fallback).
+if (existsSync('.env.test')) process.loadEnvFile('.env.test'); // does not overwrite variables already set
+verlangeTestDb(process.env);
 // Fixed weekday, so "Heute" / "Nächste" can be tested on any day: Wednesday
 process.env.FCWB_HEUTE = 'Mi';
+// Fixed date for games and team trainings: Wednesday of the first game week (game on Sunday 21.02.2027)
+process.env.FCWB_SAISONTAG = '2027-02-17';
+// ARDOR XI (A2): trainer code of the test server only (no secret: it only opens the trainer area of the
+// server Playwright builds itself against the test database). Locally it may come from .env.test.
+process.env.TRAINER_CODE ||= 'e2e-trainer-code';
+// Paket 16 (B1): second code for the co-trainer, same rights (test server only, no secret)
+process.env.CO_TRAINER_CODE ||= 'e2e-co-trainer-code';
 
 const PORT = 4173;
 const CI = !!process.env.CI;
@@ -41,7 +36,10 @@ export default defineConfig({
 		baseURL: `http://localhost:${PORT}`,
 		locale: 'de-CH',
 		timezoneId: 'Europe/Zurich',
-		trace: 'retain-on-failure',
+		// Paket 28: the film strip of the trace cost about a third of the run time in WebKit (22 s instead of 12 s
+		// for one test) and pushed long tests over the limit under load. Steps, page snapshots, network and the
+		// screenshot of a failure are still recorded.
+		trace: { mode: 'retain-on-failure', screenshots: false },
 		screenshot: 'only-on-failure'
 	},
 	projects: [

@@ -7,6 +7,7 @@ import {
 	montagVon,
 	passendeUebungen,
 	phaseFuerWoche,
+	planLuecken,
 	planWoche,
 	planWochenNr,
 	vorlageVorschlagen
@@ -23,6 +24,50 @@ const profil = (extra = {}) => ({
 	niveau: 'mittel',
 	fokus: 'gemischt',
 	...extra
+});
+
+describe('planLuecken: the real reason for an empty slot (KE-1)', () => {
+	const grundFuer = (vorlage, p, nr) =>
+		planLuecken(planWoche(vorlage, p, uebungen, nr), vorlage, p, uebungen, nr);
+	const wochen = (vorlage, p) =>
+		Array.from({ length: vorlage.wochen }, (_, i) => grundFuer(vorlage, p, i + 1));
+
+	it('names the place, never the time, if no time was set', () => {
+		for (const vorlage of vorlagen) {
+			const gruende = wochen(vorlage, profil({ orte: ['draussen'] })).map((l) => l.grund);
+			expect(gruende).not.toContain('zeit');
+		}
+		expect(wochen(gemischt, profil({ orte: ['draussen'] })).map((l) => l.grund)).toContain('ort');
+	});
+
+	it('has no gap in the suggested plans at home or with a second place', () => {
+		const saison = vorlagen.filter((v) => v.saisonplan === true);
+		expect(saison.length).toBeGreaterThan(0);
+		for (const vorlage of saison) {
+			for (const orte of [['zuhause'], ['zuhause', 'draussen']]) {
+				for (const l of wochen(vorlage, profil({ orte }))) {
+					expect(l).toEqual({ anzahl: 0, grund: null });
+				}
+			}
+		}
+	});
+
+	it('names neither time nor place if changing them does not help', () => {
+		const alle = profil({ orte: ['gym', 'zuhause', 'draussen'], niveau: 'einstieg' });
+		expect(wochen(antritt, alle).map((l) => l.grund)).toContain('plan');
+		expect(wochen(antritt, alle).map((l) => l.grund)).not.toContain('ort');
+	});
+
+	it('names the time only if more time would fill a gap', () => {
+		const saison = vorlagen.filter((v) => v.saisonplan === true);
+		const knapp = saison.flatMap((v) => wochen(v, profil({ zeit: 5 })));
+		expect(knapp.map((l) => l.grund)).toContain('zeit');
+		expect(knapp.map((l) => l.grund)).not.toContain('ort');
+		// enough time, but only outside: the place is the reason
+		const draussen = saison.flatMap((v) => wochen(v, profil({ orte: ['draussen'], zeit: 120 })));
+		expect(draussen.map((l) => l.grund)).toContain('ort');
+		expect(draussen.map((l) => l.grund)).not.toContain('zeit');
+	});
 });
 
 describe('Übungsbibliothek (data/uebungen.json)', () => {

@@ -1,5 +1,35 @@
 import { describe, it, expect } from 'vitest';
-import { heutigerWochentag, hervorhebungLabel, naechsteOffeneEinheit } from '#lib/status.js';
+import {
+	heutigerWochentag,
+	hervorhebungLabel,
+	naechsteOffeneEinheit,
+	tippZurEinheit
+} from '#lib/status.js';
+
+describe('tippZurEinheit (KE-2)', () => {
+	const fokus = 'Lieber langsam und sauber als schnell.';
+
+	it('shows the note of the unit, not the focus tip', () => {
+		expect(tippZurEinheit({ hinweis: 'Maximal schnell.' }, fokus, 'Reto')).toEqual({
+			label: 'Hinweis von Reto',
+			text: 'Maximal schnell.'
+		});
+	});
+
+	it('does not name the trainer for a note from the exercise library', () => {
+		expect(tippZurEinheit({ hinweis: 'Ruhig.', herkunft: 'plan' }, fokus, 'Reto').label).toBe(
+			'Hinweis zur Übung'
+		);
+	});
+
+	it('uses the focus tip only without an own note, and nothing without both', () => {
+		expect(tippZurEinheit({ hinweis: ' ' }, fokus, 'Reto')).toEqual({
+			label: 'Tipp von Reto',
+			text: fokus
+		});
+		expect(tippZurEinheit({}, '')).toBeNull();
+	});
+});
 
 describe('hervorhebungLabel', () => {
 	it('says "Heute" only on the planned weekday', () => {
@@ -11,11 +41,11 @@ describe('hervorhebungLabel', () => {
 	});
 
 	it('says "Nachholen" when the planned day has passed', () => {
-		expect(hervorhebungLabel('Mo', 'Do')).toBe('Nachholen · Montag');
+		expect(hervorhebungLabel('Mo', 'Do')).toBe('Nachholen · war am Montag geplant');
 	});
 
 	it('handles Sunday as the last day of the week', () => {
-		expect(hervorhebungLabel('Fr', 'So')).toBe('Nachholen · Freitag');
+		expect(hervorhebungLabel('Fr', 'So')).toBe('Nachholen · war am Freitag geplant');
 		expect(hervorhebungLabel('So', 'Sa')).toBe('Nächste · Sonntag');
 	});
 });

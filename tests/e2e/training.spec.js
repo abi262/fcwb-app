@@ -19,7 +19,7 @@ test('start, pause, finish early and enter the actual minutes once', async ({
 
 	await page.getByRole('link', { name: 'Mit Timer trainieren' }).click();
 	await expect(page.getByText(/Bereit\./)).toBeVisible();
-	await page.getByRole('button', { name: 'Training starten' }).click();
+	await page.getByRole('button', { name: 'Timer starten' }).click();
 	await expect(page.getByRole('status')).toHaveText('Läuft.');
 	await page.getByRole('button', { name: 'Pause' }).click();
 	await expect(page.getByRole('status')).toContainText('Pausiert');

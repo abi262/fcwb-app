@@ -1,6 +1,12 @@
 import db from '#lib/db.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { pruefeEinheit } from '#lib/validation.js';
+import { empfaengerName } from '#lib/server/spieler.js';
+
+// K4: the form says who gets the unit (a single unit always belongs to the first player)
+export async function load() {
+	return { fuer: await empfaengerName() };
+}
 
 export const actions = {
 	// Create a new unit (status "offen")

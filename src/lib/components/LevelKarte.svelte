@@ -87,8 +87,8 @@
 		flex: none;
 		border-radius: var(--radius);
 		border: 1px solid var(--kante);
-		background: linear-gradient(160deg, #1f5fd6, var(--fokus-verlauf));
-		box-shadow: 0 0 14px rgb(72 217 255 / 0.25);
+		background: linear-gradient(160deg, var(--blau-dunkel), var(--fokus-verlauf));
+		box-shadow: 0 0 14px color-mix(in srgb, var(--kante) 25%, transparent);
 		color: var(--auf-farbe);
 		font-size: 1.25rem;
 		font-weight: 900;

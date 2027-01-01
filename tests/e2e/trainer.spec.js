@@ -1,5 +1,5 @@
 // Workflow C: the trainer creates and edits a unit (with server-side validation)
-import { test, expect } from './fixtures.js';
+import { test, expect, TEST_SPIELER } from './fixtures.js';
 
 // Wait until Svelte has taken over the page (hydration). On the slower WebKit/iPhone,
 // text typed before that is reset (finding from the first test run, see docs/ki-einsatz.md).
@@ -37,6 +37,7 @@ test('Fehleingaben bleiben erhalten', async ({ page }) => {
 test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 	await startseite();
 	await page.getByRole('link', { name: 'Trainer-Bereich' }).click();
+	await page.getByRole('link', { name: 'Planung', exact: true }).click();
 	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
 	await page.waitForLoadState('networkidle');
 
@@ -69,12 +70,12 @@ test('Neue Einheit erfassen und bearbeiten', async ({ page, startseite }) => {
 	await expect(page.getByText('Samstag · 15 Min. · Zuhause')).toBeVisible();
 
 	// The new unit also appears in the player's weekly overview
-	await page.getByRole('link', { name: 'Zur Wochenübersicht' }).click();
+	await page.getByRole('link', { name: 'Zur Spieleransicht' }).click();
 	await expect(page.getByRole('link', { name: /Koordinationsleiter/ })).toBeVisible();
 });
 
 test('Einheit löschen nur nach Bestätigung', async ({ page }) => {
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=planung');
 	await page.getByRole('link', { name: /Bearbeiten.*Antritt und Sprint/ }).click();
 	await page.getByRole('link', { name: 'Einheit löschen …' }).click();
 	await expect(page.getByRole('heading', { name: /wirklich löschen\?/ })).toBeVisible();
@@ -85,4 +86,19 @@ test('Einheit löschen nur nach Bestätigung', async ({ page }) => {
 		'Die Einheit «Antritt und Sprint» wurde gelöscht.'
 	);
 	await expect(page.getByText('Antritt und Sprint', { exact: true })).toHaveCount(0);
+});
+
+test('K4: das Formular sagt beim Erfassen und Bearbeiten, für wen die Einheit gilt', async ({
+	page
+}) => {
+	await page.goto('/trainer?bereich=planung');
+	await expect(page.getByText(`Einzeln geplant für ${TEST_SPIELER}`)).toBeVisible();
+	await page.getByRole('link', { name: '+ Neue Einheit erfassen' }).click();
+	await expect(page.getByText(`Diese Einheit gilt für ${TEST_SPIELER}.`)).toBeVisible();
+	await page.goto('/trainer?bereich=planung');
+	await page
+		.getByRole('link', { name: /^Bearbeiten/ })
+		.first()
+		.click();
+	await expect(page.getByText(`Diese Einheit gilt für ${TEST_SPIELER}.`)).toBeVisible();
 });

@@ -1,12 +1,16 @@
 <script>
 	import { STATUS_LABEL } from '#lib/status.js';
 
+	// P4 (#56): icon AND text for every status
+	const ZEICHEN = { offen: '○', erledigt: '✓', ersetzt: '⇄', ausgelassen: '–' };
+
 	// Status is always shown with text AND colour (not colour only)
 	let { status, pfeil = false } = $props();
 </script>
 
 <span class="badge badge-{status}">
-	{STATUS_LABEL[status] ?? status}{#if pfeil}<span aria-hidden="true"> ›</span>{/if}
+	<span aria-hidden="true">{ZEICHEN[status] ?? ''}</span>
+	<span>{STATUS_LABEL[status] ?? status}</span>{#if pfeil}<span aria-hidden="true"> ›</span>{/if}
 </span>
 
 <style>
@@ -18,6 +22,7 @@
 		font-weight: 600;
 		max-width: 100%;
 		hyphens: auto;
+		hyphenate-limit-chars: 12 6 6;
 	}
 	.badge-offen {
 		background: var(--blau-hell);
@@ -27,11 +32,11 @@
 		background: var(--gruen-hell);
 		color: var(--gruen);
 	}
-	/* "Ersetzt" counts like "erledigt": same green, dashed border, text tells the difference */
+	/* "Ersetzt" counts like "erledigt": own colour, icon and text tell the difference */
 	.badge-ersetzt {
-		background: var(--gruen-hell);
-		color: var(--gruen);
-		outline: 1px dashed var(--gruen);
+		background: var(--ersetzt-hell);
+		color: var(--ersetzt);
+		outline: 1px dashed var(--ersetzt);
 		outline-offset: -1px;
 	}
 	.badge-ausgelassen {

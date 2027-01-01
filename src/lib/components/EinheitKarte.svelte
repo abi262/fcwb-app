@@ -7,21 +7,25 @@
 	// The next open unit is highlighted (Paket 08.5, P085-03: night blue with an ice-blue edge and a
 	// crystal instead of the yellow card with a play triangle, which read as "play a video"):
 	// "Heute" if it is planned for today, otherwise "Nächste · Mittwoch" (later this week) or
-	// "Nachholen · Montag" (day already passed, as plain text without warning colours).
+	// "Nachholen · war am Montag geplant" (day already passed, as plain text without warning colours).
 	// A separate arrow on the right shows that the card leads to the details.
 	// Status = colour bar + icon + text (badge), never colour only (design "Trikot", README 4.1.3).
 	// frisch: the unit was just completed, the check mark pops once (success animation).
 	let { einheit, istNaechste = false, heute = '', frisch = false } = $props();
 
 	let tag = $derived(WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag);
+	// P4 (#56): after an own activity the card shows what was really done; the plan is only the addition
+	let eigene = $derived(einheit.status === STATUS.ERSETZT && Boolean(einheit.ersatz));
 	let icon = $derived(
-		einheit.status === STATUS.ERLEDIGT || einheit.status === STATUS.ERSETZT
+		einheit.status === STATUS.ERLEDIGT
 			? 'erledigt'
-			: einheit.status === STATUS.AUSGELASSEN
-				? 'ausgelassen'
-				: istNaechste
-					? 'naechste'
-					: 'offen'
+			: einheit.status === STATUS.ERSETZT
+				? 'ersetzt'
+				: einheit.status === STATUS.AUSGELASSEN
+					? 'ausgelassen'
+					: istNaechste
+						? 'naechste'
+						: 'offen'
 	);
 </script>
 
@@ -34,6 +38,17 @@
 		{#if icon === 'erledigt'}
 			<svg viewBox="0 0 24 24" width="18" height="18">
 				<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" />
+			</svg>
+		{:else if icon === 'ersetzt'}
+			<svg viewBox="0 0 24 24" width="18" height="18">
+				<path
+					d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
 			</svg>
 		{:else if icon === 'ausgelassen'}
 			<svg viewBox="0 0 24 24" width="18" height="18">
@@ -55,19 +70,18 @@
 	</span>
 	<span class="text">
 		<span class="kopf">
-			<span class="titel">{einheit.titel}</span>
+			<span class="titel">{eigene ? ersatzText(einheit.ersatz) : einheit.titel}</span>
 			<StatusBadge status={einheit.status} />
 		</span>
 		<span class="details">
-			{#if einheit.status === STATUS.ERSETZT && einheit.ersatz}
-				<!-- Paket 08 / T2 in Runde 2: the own activity is visible in the overview -->
-				<strong class="ersatz">Ersetzt · {ersatzText(einheit.ersatz, ' · ')}</strong>
+			{#if eigene}
+				{tag} · statt «{einheit.titel}»
 			{:else if istNaechste}
 				<strong class="label">{hervorhebungLabel(einheit.wochentag, heute)}</strong>
 			{:else}
 				{tag}
 			{/if}
-			{#if !(einheit.status === STATUS.ERSETZT && einheit.ersatz)}
+			{#if !eigene}
 				· {einheit.dauer} Min. · {einheit.ort}{#if einheit.freiwillig}
 					· <span class="freiwillig">freiwillig</span>{/if}
 			{/if}
@@ -112,7 +126,7 @@
 			box-shadow var(--dauer-kurz) ease,
 			transform var(--dauer-kurz) ease;
 	}
-	/* colour bar on the left: blue = offen, green = erledigt/ersetzt, grey = ausgelassen, ice = next */
+	/* colour bar on the left: blue = offen, green = erledigt, violet = ersetzt, grey = ausgelassen, ice = next */
 	.einheit-karte::before {
 		content: '';
 		position: absolute;
@@ -120,8 +134,10 @@
 		width: 6px;
 		background: var(--blau);
 	}
-	.status-erledigt::before,
 	.status-ersetzt::before {
+		background: var(--ersetzt);
+	}
+	.status-erledigt::before {
 		background: var(--gruen-flaeche);
 	}
 	.status-ausgelassen::before {
@@ -142,11 +158,11 @@
 	.einheit-karte.hervorgehoben {
 		border: 1px solid var(--kante);
 		background:
-			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 40%),
+			linear-gradient(135deg, color-mix(in srgb, var(--kante) 10%, transparent), transparent 40%),
 			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 		box-shadow:
 			var(--schatten-hoch),
-			0 0 18px rgb(72 217 255 / 0.16);
+			0 0 18px color-mix(in srgb, var(--kante) 16%, transparent);
 	}
 	.einheit-karte.hervorgehoben::before {
 		background: var(--kante);
@@ -181,8 +197,12 @@
 		color: var(--akzent-text);
 	}
 	.icon-naechste {
-		background: rgb(7 15 32 / 0.55);
-		box-shadow: inset 0 0 0 1px rgb(72 217 255 / 0.35);
+		background: color-mix(in srgb, var(--hintergrund) 55%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kante) 35%, transparent);
+	}
+	.icon-ersetzt {
+		background: var(--ersetzt-hell);
+		color: var(--ersetzt);
 	}
 	.icon-erledigt {
 		background: var(--gruen-hell);
@@ -231,9 +251,6 @@
 	}
 	.label {
 		color: var(--text);
-	}
-	.ersatz {
-		color: var(--gruen);
 	}
 	.freiwillig {
 		color: var(--akzent-text);

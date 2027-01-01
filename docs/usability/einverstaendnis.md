@@ -2,6 +2,7 @@
 
 > Zum Ausdrucken. Die unterschriebenen Blätter bleiben auf Papier bei mir und werden **nicht** ins Repository
 > gestellt oder eingescannt. Im Repository erscheinen die Testpersonen nur als T1–T5.
+> Für den [Abschlusstest](abschlusstest-30.md) gilt die Fassung auf Seite 1 seiner Druckvorlagen.
 
 **Projekt:** Prototyp «FCWB Rückrunde», Modul Prototyping, ZHAW, HS 2026
 **Durchgeführt von:** Abilasan (Projektverantwortlicher)

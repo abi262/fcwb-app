@@ -1,0 +1,622 @@
+/* Entwurf «Laser-Cyan» (Phase 2). Nur Entwurf, wird von der App nicht geladen.
+   Idee: Die HUD-Rahmen sind Spielfeldlinien. Der Viertelkreis der Eckfahne markiert genau EINE Karte
+   pro Seite (die nächste Aufgabe), der Mittelkreis trägt das Radar. Alles andere bleibt ruhig. */
+:root {
+	color-scheme: dark;
+	--bg: #02273a;
+	--surface: #003b4b;
+	--border: #00606f; /* nur Zierlinie, 1.68:1 auf --surface */
+	--accent: #14b7c5;
+	--glow: #0bd4e4;
+	--text: #e6fcff;
+	/* Ersatz- und Zusatzwerte, siehe README.md (Kontrasttabelle) */
+	--linie: #3aa6b4; /* Rand von Knöpfen, Feldern und Auswahl: mind. 3:1 */
+	--leise: #a9d3db;
+	--auf-accent: #02273a;
+	--erledigt: #8be8ae;
+	--ersetzt: #cdbbff;
+	--ausgelassen: #c5d6db;
+	--fehler: #ffa59b;
+	--nav: 60px;
+	--badge: 0px;
+	--titel:
+		'DIN Condensed', 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow',
+		sans-serif;
+}
+.mit-badge {
+	--badge: 64px;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	overflow-wrap: anywhere;
+	font:
+		400 16px/1.5 system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+}
+.app {
+	max-width: 480px;
+	margin: 0 auto;
+	padding: 0 16px calc(var(--nav) + var(--badge) + 32px);
+}
+.mit-aktionen .app {
+	padding-bottom: calc(var(--nav) + var(--badge) + 132px);
+}
+h1,
+h2,
+h3,
+.zahl {
+	font-family: var(--titel);
+	font-weight: 700;
+	line-height: 1.1;
+	margin: 0;
+}
+h1 {
+	font-size: 32px;
+}
+h2 {
+	font-size: 24px;
+	margin: 32px 0 12px;
+}
+h3 {
+	font-size: 20px;
+}
+p {
+	margin: 0 0 8px;
+}
+a {
+	color: var(--glow);
+}
+.leise {
+	color: var(--leise);
+}
+.klein {
+	font-size: 14px;
+	line-height: 1.45;
+}
+:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 2px;
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+svg.i {
+	width: 20px;
+	height: 20px;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.kopf {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 20px 0 16px;
+}
+.kopf p {
+	margin: 4px 0 0;
+}
+.kopf .knopf {
+	flex: none;
+}
+.legende {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 8px 0;
+}
+.legende .status:not([class*='ton-']) {
+	color: var(--leise);
+}
+
+/* Meldung: immer erstes Element, bleibt beim Scrollen oben stehen */
+.meldung {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	margin: 0 -16px;
+	padding: 10px 16px;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 4px 10px;
+	align-items: center;
+	background: var(--surface);
+	border-bottom: 2px solid var(--ton);
+	box-shadow: 0 6px 16px rgb(0 20 30 / 0.55);
+}
+.meldung > svg {
+	color: var(--ton);
+}
+.meldung p {
+	margin: 0;
+	line-height: 1.35;
+}
+.meldung .zu {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	color: var(--text);
+	background: none;
+	border: 0;
+}
+.meldung .zeile {
+	grid-column: 2 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.ton-erledigt {
+	--ton: var(--erledigt);
+}
+.ton-ersetzt {
+	--ton: var(--ersetzt);
+}
+.ton-ausgelassen {
+	--ton: var(--ausgelassen);
+}
+.ton-offen {
+	--ton: var(--glow);
+}
+.ton-fehler {
+	--ton: var(--fehler);
+}
+
+.knopf {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 8px 16px;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	color: var(--text);
+	background: transparent;
+	border: 1.5px solid var(--linie);
+	border-radius: 6px;
+}
+.knopf.voll {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--auf-accent);
+}
+.knopf.breit {
+	width: 100%;
+}
+.knopf.schmal {
+	min-height: 44px;
+	padding: 6px 12px;
+	font-size: 15px;
+}
+
+/* Die eine hervorgehobene Karte: Eckfahnen-Viertelkreise */
+.feld {
+	position: relative;
+	padding: 20px 18px 18px;
+	background: var(--surface);
+	border: 1.5px solid var(--glow);
+	box-shadow: 0 0 18px rgb(11 212 228 / 0.22);
+}
+.feld::before,
+.feld::after {
+	content: '';
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	border: 1.5px solid var(--glow);
+	pointer-events: none;
+}
+.feld::before {
+	top: -1.5px;
+	right: -1.5px;
+	border-radius: 0 0 0 22px;
+}
+.feld::after {
+	bottom: -1.5px;
+	left: -1.5px;
+	border-radius: 0 22px 0 0;
+}
+.feld h2 {
+	margin: 0 20px 4px 0;
+	font-size: 28px;
+}
+.paar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--border);
+}
+.liste > li {
+	border-bottom: 1px solid var(--border);
+}
+.eintrag {
+	display: grid;
+	grid-template-columns: 34px 1fr auto;
+	gap: 4px 10px;
+	align-items: center;
+	min-height: 64px;
+	padding: 10px 0;
+	color: var(--text);
+	text-decoration: none;
+}
+.eintrag strong {
+	display: block;
+	line-height: 1.3;
+}
+.tag {
+	font-family: var(--titel);
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--leise);
+}
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--ton);
+}
+.status svg {
+	width: 17px;
+	height: 17px;
+}
+.xp {
+	font-family: var(--titel);
+	font-size: 18px;
+	font-weight: 700;
+	white-space: nowrap;
+	text-align: right;
+}
+
+.balken {
+	height: 8px;
+	background: var(--bg);
+	border: 1px solid var(--linie);
+}
+.balken i {
+	display: block;
+	height: 100%;
+	background: var(--glow);
+}
+.stand {
+	display: grid;
+	gap: 6px;
+	margin: 20px 0 0;
+}
+.stand div:first-child {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	align-items: baseline;
+}
+
+.woche {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: center;
+	font-size: 13px;
+}
+.woche li {
+	padding: 6px 0;
+	border: 1px solid var(--border);
+	display: grid;
+	justify-items: center;
+	gap: 3px;
+}
+.woche li.heute {
+	border: 2px solid var(--glow);
+}
+.woche svg {
+	color: var(--ton, var(--leise));
+}
+
+.offen-entscheid {
+	margin: 12px 0;
+	padding: 10px 12px;
+	border: 1.5px dashed var(--linie);
+	color: var(--leise);
+	font-size: 14px;
+}
+.offen-entscheid strong {
+	color: var(--text);
+}
+
+/* Unterer Stapel: Badge (falls sichtbar) < Reiter < Aktionsleiste */
+.reiter {
+	position: fixed;
+	z-index: 5;
+	left: 0;
+	right: 0;
+	bottom: var(--badge);
+	height: var(--nav);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	max-width: 480px;
+	margin: 0 auto;
+	background: var(--bg);
+	border-top: 1px solid var(--linie);
+}
+.reiter a {
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: 2px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--leise);
+	text-decoration: none;
+	border-top: 3px solid transparent;
+}
+.reiter a[aria-current] {
+	color: var(--glow);
+	border-top-color: var(--glow);
+}
+.aktionen {
+	position: fixed;
+	z-index: 5;
+	left: 0;
+	right: 0;
+	bottom: calc(var(--badge) + var(--nav));
+	max-width: 480px;
+	margin: 0 auto;
+	padding: 10px 12px;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	background: var(--surface);
+	border-top: 1px solid var(--linie);
+}
+.aktionen .knopf {
+	flex-direction: column;
+	gap: 4px;
+	min-height: 76px;
+	padding: 8px 4px;
+	font-size: 14px;
+	overflow-wrap: normal;
+}
+.badge-platz {
+	display: none;
+}
+.mit-badge .badge-platz {
+	position: fixed;
+	z-index: 6;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 64px;
+	max-width: 480px;
+	margin: 0 auto;
+	padding: 8px 12px;
+	display: flex;
+	justify-content: flex-end;
+	background: var(--bg);
+}
+.badge-platz span {
+	display: grid;
+	place-items: center;
+	padding: 0 14px;
+	background: #fff;
+	color: #1a1a1a;
+	font-size: 13px;
+}
+
+.karte {
+	display: grid;
+	grid-template-columns: 100%;
+	justify-items: center;
+	text-align: center;
+}
+.radar {
+	width: 100%;
+	max-width: 340px;
+	height: auto;
+}
+.werte {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px 14px;
+	margin: 0;
+	text-align: left;
+}
+.werte div {
+	border-top: 1px solid var(--border);
+	padding-top: 4px;
+}
+.werte dt {
+	font-size: 14px;
+	color: var(--leise);
+}
+.werte dd {
+	margin: 0;
+	font-family: var(--titel);
+	font-size: 22px;
+	font-weight: 700;
+}
+.raenge {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.raenge li {
+	display: grid;
+	grid-template-columns: 24px 1fr auto;
+	gap: 10px;
+	align-items: center;
+	min-height: 40px;
+	color: var(--leise);
+}
+.raenge li.jetzt {
+	color: var(--text);
+	font-weight: 700;
+}
+.raenge li.jetzt svg {
+	color: var(--glow);
+}
+.zeile {
+	display: grid;
+	grid-template-columns: 24px 1fr auto;
+	gap: 12px;
+	align-items: center;
+	min-height: 56px;
+	padding: 8px 0;
+	color: var(--text);
+	text-decoration: none;
+}
+.zeile > svg:first-child {
+	color: var(--glow);
+}
+.zeile span span {
+	display: block;
+}
+.schalter {
+	width: 52px;
+	height: 30px;
+	border: 2px solid var(--linie);
+	border-radius: 15px;
+	padding: 3px;
+}
+.schalter i {
+	display: block;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--glow);
+	margin-left: auto;
+}
+
+.rang {
+	display: grid;
+	grid-template-columns: 30px 1fr auto;
+	gap: 10px;
+	align-items: center;
+	min-height: 52px;
+}
+.rang .zahl {
+	font-size: 22px;
+}
+.rang.ich {
+	background: var(--surface);
+	margin: 0 -10px;
+	padding: 0 10px;
+	border-left: 3px solid var(--glow);
+}
+
+/* Rückrunden-Weg */
+.weg {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+.weg::before {
+	content: '';
+	position: absolute;
+	left: 15px;
+	top: 16px;
+	bottom: 16px;
+	width: 2px;
+	background: var(--border);
+}
+.weg li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 32px 1fr;
+	gap: 14px;
+	padding: 10px 0;
+}
+.weg .punkt {
+	position: relative;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--bg);
+	border: 2px solid var(--linie);
+	display: grid;
+	place-items: center;
+	font-family: var(--titel);
+	font-weight: 700;
+}
+.weg .fertig .punkt {
+	color: var(--erledigt);
+	border-color: var(--erledigt);
+}
+.weg .pause .punkt {
+	color: var(--ausgelassen);
+	border-color: var(--ausgelassen);
+}
+.weg .jetzt .punkt {
+	background: var(--accent);
+	color: var(--auf-accent);
+	border-color: var(--accent);
+}
+.weg p {
+	margin: 0;
+}
+.schilder {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 0;
+	list-style: none;
+}
+.weg .schilder li {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 9px;
+	border: 1px solid var(--linie);
+	font-size: 14px;
+	color: var(--ton);
+}
+.schilder svg {
+	width: 16px;
+	height: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.meldung {
+		animation: rein 0.25s ease-out;
+	}
+	@keyframes rein {
+		from {
+			transform: translateY(-100%);
+		}
+	}
+}
+.schalter.aus i {
+	margin-left: 0;
+	background: var(--leise);
+}

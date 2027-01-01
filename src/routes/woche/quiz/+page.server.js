@@ -1,7 +1,13 @@
 import db from '#lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { gewaehlterSpieler, DATEN_FEHLER } from '#lib/server/spieler.js';
-import { aktuelleSaisonWoche, PUNKTE } from '#lib/kabine.js';
+import {
+	gewaehlterSpieler,
+	einheitenDerWoche,
+	planDieserWoche,
+	DATEN_FEHLER
+} from '#lib/server/spieler.js';
+import { QUIZ_COOKIE } from '#lib/cookies.js';
+import { aktuelleSaisonWoche, PUNKTE, wochenGutschrift } from '#lib/kabine.js';
 import {
 	QUIZ_QUELLE,
 	pruefeQuiz,
@@ -18,8 +24,24 @@ export async function load({ url, cookies }) {
 	const nr = aktuelleSaisonWoche(spieler);
 	const gespeichert = nr ? (spieler.saison?.quiz?.[nr] ?? null) : null;
 	const art = url.searchParams.get('meldung');
+	// Paket 21: feedback right after the FIRST saving only. The cookie is set by the action and removed
+	// here, so a reload, the back button or a typed URL never looks like new points.
+	let gutschrift = null;
+	if (cookies.get(QUIZ_COOKIE)) {
+		cookies.delete(QUIZ_COOKIE, { path: '/woche/quiz' });
+		if (gespeichert) {
+			const { woche } = await planDieserWoche(spieler);
+			gutschrift = wochenGutschrift(
+				spieler,
+				(await einheitenDerWoche(spieler, woche)) ?? [],
+				'quiz',
+				nr
+			);
+		}
+	}
 	return {
 		nr,
+		gutschrift,
 		punkte: PUNKTE.quiz,
 		quelle: QUIZ_QUELLE,
 		quiz: nr && !gespeichert ? quizFuerWoche(nr) : null,
@@ -59,6 +81,14 @@ export const actions = {
 				fehler: {
 					allgemein: 'Das Quiz konnte nicht gespeichert werden. Bitte versuche es nochmals.'
 				}
+			});
+		}
+		if (ergebnis === 'gespeichert') {
+			cookies.set(QUIZ_COOKIE, '1', {
+				path: '/woche/quiz',
+				maxAge: 60,
+				httpOnly: true,
+				sameSite: 'lax'
 			});
 		}
 		redirect(303, `/woche/quiz?meldung=${ergebnis}`);

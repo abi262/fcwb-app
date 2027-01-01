@@ -1,6 +1,6 @@
 <script>
-	import { ERSATZ_ART_LABEL } from '#lib/status.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { ERSATZ_ART_BEISPIEL, ERSATZ_ART_LABEL } from '#lib/status.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { XP_MAX_PRO_AKTIVITAET } from '#lib/belohnung.js';
 
 	// Own activity instead of the planned unit (README 4.1.1). Validation on the server
@@ -10,13 +10,6 @@
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
 
 	// Same pattern as EinheitFormular: focus the first invalid field after an error
-	let formular;
-	$effect(() => {
-		if (!hatFehler) return;
-		// a radio group cannot take the focus itself: focus its first option
-		const feld = formular?.querySelector('[aria-invalid="true"]');
-		(feld?.getAttribute('role') === 'radiogroup' ? feld.querySelector('input') : feld)?.focus();
-	});
 </script>
 
 <form
@@ -24,7 +17,7 @@
 	action="?/ersetzen"
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler)}
 	{@attach sperreBeimSenden()}
 >
 	{#if hatFehler}
@@ -45,7 +38,12 @@
 			{#each Object.entries(ERSATZ_ART_LABEL) as [wert, label] (wert)}
 				<label class="option">
 					<input type="radio" name="art" value={wert} checked={werte.art === wert} />
-					{label}
+					<span>
+						{label}
+						{#if ERSATZ_ART_BEISPIEL[wert]}
+							<small class="beispiel">{ERSATZ_ART_BEISPIEL[wert]}</small>
+						{/if}
+					</span>
 				</label>
 			{/each}
 		</div>
@@ -160,7 +158,13 @@
 		border: 2px solid var(--blau);
 		background: var(--blau-hell);
 	}
+	.beispiel {
+		display: block;
+		font-weight: 400;
+		color: var(--text-leise);
+	}
 	.option input {
+		flex: none; /* never smaller next to a long text */
 		width: 1.2rem;
 		height: 1.2rem;
 		margin: 0;

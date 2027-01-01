@@ -1,4 +1,5 @@
-/* Global styles – mobile first. Anpfiff preview: dark FCWB blue (Paket 06 design), since Paket 08
+/* Global styles – mobile first. P3 (#55): colours «Laser-Cyan», contrast table in docs/entwurf/README.md.
+   Earlier steps: Anpfiff preview: dark FCWB blue (Paket 06 design), since Paket 08
    aligned with the clickable prototype Anpfiff.html: night-blue background with a light glow at the
    top, cards with a soft gradient, ice-blue accent, italic condensed capitals for titles */
 
@@ -7,46 +8,56 @@
    Dark scheme (README 4.1.12): the names stay, their role is fixed:
    - "-hell" colours are tinted surfaces, the plain colour is the text or line on them
    - --weiss is the card and field surface, --auf-farbe the text on coloured buttons and the header
-   - --akzent-text is the colour of links and accent text (light blue, readable on dark blue) */
+   - --akzent-text is the colour of links and accent text (cyan, readable on the dark petrol) */
 :root {
 	color-scheme: dark; /* native controls (select, number field, scrollbars) in dark */
-	--blau: #1a56dc; /* FCWB blue: header and primary action (white text 6.2:1) */
-	--blau-dunkel: #1347b8; /* surfaces only (hover, gradients) */
-	--blau-tief: #0c2250; /* end of the header gradient */
-	--blau-hell: #123261; /* selected option, info surface, chips */
-	--akzent-text: #8fe3ff; /* links and accent text ("ice" of the prototype, a bit softer) */
-	--eis: #6bebff; /* highlights: progress bars, active tab, small labels */
+	--blau: #14b7c5; /* accent: primary buttons, selected fields; text on it only --auf-akzent (6.4:1) */
+	--blau-dunkel: #005766; /* surfaces only (gradients) */
+	--blau-tief: #00303f; /* dark end of the header gradient */
+	--blau-hell: #004b5a; /* selected option, info surface, chips */
+	--akzent-text: #0bd4e4; /* links and accent text (6.7:1 on cards) */
+	--rasen: #0c4a34; /* pitch: mown stripes, edge */
+	--rasen-hell: #0f563c;
+	--rasen-rand: #2f7a59;
+	--gold: #ffd257; /* accents of places 1 to 3, never the only sign */
+	--silber: #d5e3ea;
+	--bronze: #e9a876;
+	--eis: #0bd4e4; /* highlights: progress bars, active tab, small labels */
 	/* Paket 08.5: yellow only for real warnings, gold only for rare rewards (badges, a new jersey);
 	   the next task and other highlights use ice blue (--kante) */
 	--gelb: #f2c200; /* warnings; gold edge of rare rewards */
 	--gelb-hell: #3a3113; /* surface of real warnings only */
 	--gold-flaeche: rgb(242 194 0 / 0.07); /* rare reward: a trace of gold on night blue, no brown */
 	--auf-gelb: #1a1a1a; /* text on yellow */
-	--gruen: #7fd99a; /* status "erledigt": text and lines */
-	--gruen-hell: #143a26;
+	--gruen: #8be8ae; /* status "erledigt": text and lines */
+	--gruen-hell: #0a4539;
 	--gruen-flaeche: #2e7d32; /* green surface with white text or icon */
-	--grau-status: #b8c2cf; /* status "ausgelassen" */
-	--grau-status-hell: #27344b;
-	--rot: #ff9a90; /* errors: text and lines */
-	--rot-hell: #481c1c;
+	--grau-status: #c5d6db; /* status "ausgelassen" */
+	--grau-status-hell: #1c4754;
+	--rot: #ffa59b; /* errors: text and lines */
+	--rot-hell: #4a2329;
 	--rot-knopf: #b3261e; /* red button with white text */
-	--text: #f4f8ff;
-	--text-leise: #aec1db;
-	--rand: #385276;
-	--rand-leicht: #263955;
+	--text: #e6fcff;
+	--text-leise: #a9d3db;
+	--rand: #3aa6b4; /* edge of fields and buttons: 4.2:1 on cards */
+	--rand-leicht: #00606f; /* decoration only (1.7:1), never the only edge of a control */
 	/* Paket 08.5 (design draft of the project owner, ARDOR XI as inspiration): night blue, surface,
 	   focus gradient, a fine ice-blue edge for the one highlighted card */
-	--hintergrund: #070f20;
-	--flaeche: #112544;
-	--fokus-verlauf: #123967;
-	--kante: #48d9ff;
-	--weiss: #112544; /* surface of cards and fields */
-	--karte-verlauf: linear-gradient(140deg, #112544, #0a1830);
-	--karte-akzent: linear-gradient(120deg, #0e305c, #0b1831);
-	--knopf-verlauf: linear-gradient(114deg, #154ad9, #0b5fd6);
-	--balken-verlauf: linear-gradient(90deg, #2366ff, #42ebff);
+	--hintergrund: #02273a;
+	--flaeche: #003b4b;
+	--fokus-verlauf: #00505f;
+	--kante: #0bd4e4;
+	--weiss: #003b4b; /* surface of cards and fields */
+	--karte-verlauf: linear-gradient(140deg, #003b4b, #023142);
+	--karte-akzent: linear-gradient(120deg, #00505f, #023142);
+	--knopf-verlauf: linear-gradient(#14b7c5, #14b7c5);
+	--balken-verlauf: linear-gradient(90deg, #14b7c5, #0bd4e4);
 	--titel-schrift: italic 900 1em/1.05 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
-	--auf-farbe: #ffffff;
+	--auf-farbe: #ffffff; /* text on dark and green or red surfaces */
+	--auf-akzent: #02273a; /* text on the cyan accent; white has only 2.4:1 there */
+	--flaeche-tief: #02303f; /* inner surface on a card */
+	--ersetzt: #cdbbff; /* status "ersetzt": text and lines */
+	--ersetzt-hell: #2b3560;
 
 	/* spacing scale (4 px steps) */
 	--abstand-1: 0.25rem;
@@ -81,6 +92,8 @@
 	/* height of the main navigation: on the phone it is fixed at the bottom (see below) */
 	--nav-hoehe: 3.5rem;
 	--nav-unten: 0px;
+	/* height of the navigation at the top (desktop only): page messages stick below it */
+	--nav-oben: 0px;
 	/* room for the iPhone home indicator below the last fixed bar */
 	--sicher-unten: env(safe-area-inset-bottom, 0px);
 }
@@ -100,6 +113,20 @@
 		--platz-unten: 0px;
 		--sicher-unten: 0px;
 	}
+}
+
+@media (min-width: 768px) {
+	.mit-navigation {
+		--nav-oben: var(
+			--nav-gemessen,
+			49px
+		); /* real height from navHoehe.js, larger with large text */
+	}
+}
+
+/* a page message sticks to the top (P1, #53): focused elements and anchors stop below it */
+html:has(.meldung.oben) {
+	scroll-padding-top: 10rem;
 }
 
 * {
@@ -126,7 +153,7 @@ body {
 	line-height: 1.5;
 	color: var(--text);
 	background:
-		radial-gradient(ellipse at 76% -20%, #133365, transparent 58%) no-repeat,
+		radial-gradient(ellipse at 76% -20%, #00505f, transparent 58%) no-repeat,
 		var(--hintergrund);
 	min-height: 100dvh;
 }
@@ -139,6 +166,8 @@ h3 {
 	line-height: 1.25;
 	margin: 0;
 	hyphens: auto;
+	/* only long words, never «EIN-SATZ» or «RICH-TUNGSWECHSEL» */
+	hyphenate-limit-chars: 12 6 6;
 	overflow-wrap: anywhere;
 }
 
@@ -148,6 +177,12 @@ h2 {
 	font: var(--titel-schrift);
 	text-transform: uppercase;
 	letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
 }
 
 h1 {
@@ -203,7 +238,44 @@ a {
 /* highlighted card (next task, own position) */
 .karte-akzent {
 	background: var(--karte-akzent);
-	border-color: #2262ad;
+	border-color: var(--rand);
+}
+
+/* Paket 22: one feedback for all cards that are links, on every tab (edge on hover, press on tap) */
+a.karte {
+	transition:
+		border-color var(--dauer-kurz) ease,
+		transform var(--dauer-kurz) ease;
+}
+@media (hover: hover) {
+	a.karte:hover {
+		border-color: var(--kante);
+	}
+}
+
+/* Paket 22: short, uniform motion. Cards settle by a few pixels when a page opens and bars fill once.
+   Only transform is animated: text keeps its full contrast and can be read and tapped at once. */
+@media (prefers-reduced-motion: no-preference) {
+	.app:not(.ohne-bewegung) a.karte:active {
+		transform: scale(0.985);
+	}
+	.app:not(.ohne-bewegung) .inhalt > .karte {
+		animation: ankommen 0.28s ease-out;
+	}
+	.app:not(.ohne-bewegung) .balken i {
+		transform-origin: left;
+		animation: fuellen 0.6s ease-out;
+	}
+}
+@keyframes ankommen {
+	from {
+		transform: translateY(8px);
+	}
+}
+@keyframes fuellen {
+	from {
+		transform: scaleX(0);
+	}
 }
 
 .label-klein {
@@ -231,7 +303,7 @@ a {
 /* thin progress bar: <div class="balken"><i style="width: 40%"></i></div> */
 .balken {
 	height: 6px;
-	background: #253854;
+	background: var(--hintergrund);
 	border-radius: 20px;
 	overflow: hidden;
 }
@@ -293,16 +365,15 @@ a {
 
 .btn-primaer {
 	background: var(--knopf-verlauf);
-	border-color: #457bff;
-	color: var(--auf-farbe);
-	box-shadow: 0 6px 26px rgb(0 93 255 / 0.13);
+	border-color: var(--blau);
+	color: var(--auf-akzent);
 }
 
 /* Paket 08.5: hover only on devices with a mouse; on phones a tapped button kept the hover look
    (dark surface with ice edge) and looked "pressed" or disabled */
 @media (hover: hover) {
 	.btn-primaer:hover {
-		background: linear-gradient(114deg, #1d58f0, #1170ea);
+		background: var(--eis);
 		border-color: var(--eis);
 	}
 	.btn-sekundaer:hover {
@@ -311,8 +382,8 @@ a {
 }
 
 .btn-sekundaer {
-	background: #132644;
-	border: 1px solid #304869;
+	background: var(--flaeche-tief);
+	border: 1px solid var(--rand);
 	color: var(--akzent-text);
 }
 
@@ -324,6 +395,12 @@ a {
 
 .aktionen form {
 	margin: 0;
+}
+
+/* examples in empty fields: the browser default was only about 2.6:1 on this background */
+::placeholder {
+	color: var(--text-leise);
+	opacity: 1;
 }
 
 .leise {

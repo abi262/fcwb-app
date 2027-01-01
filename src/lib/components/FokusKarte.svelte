@@ -9,7 +9,7 @@
 	{#if plan}
 		<p class="plan">
 			{#if plan.phase}
-				Trainingsplan: Woche {plan.nr} von {plan.wochen} · {plan.phase}
+				Dein Trainingsplan: Woche {plan.nr} von {plan.wochen} · {plan.phase}
 			{:else if plan.nr < 1}
 				Trainingsplan startet bald
 			{:else}

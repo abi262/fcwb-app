@@ -1,6 +1,7 @@
 import db from '#lib/db.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { gewaehlterSpieler } from '#lib/server/spieler.js';
+import { figurFuer } from '#lib/aussehen.js';
 import { karteZuWerten, pruefeSpielerkarte } from '#lib/spielerkarte.js';
 
 // Player card (Spieler-Scan part 2, README 4.1.11): optional, after the profile
@@ -9,6 +10,7 @@ export async function load({ cookies, url }) {
 	const karte = spieler.karte ?? null;
 	return {
 		name: spieler.name,
+		figurId: figurFuer(spieler),
 		karte,
 		werte: karteZuWerten(karte, spieler.profil.position),
 		// message only if a card is really saved (the URL alone proves nothing)

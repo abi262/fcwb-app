@@ -11,14 +11,21 @@ test('next task on the first screen with time, place, material, reason and point
 	await startseite();
 	const karte = page.getByRole('region', { name: 'Stabilität für Richtungswechsel' }).first();
 	// Paket 08.5: week and position in the head, minutes and place below the title
-	await expect(karte).toContainText('Woche 5 · Flügel');
+	await expect(karte).toContainText('Saisonwoche 5 · Flügel');
 	await expect(karte).toContainText('15 Min. · Zuhause');
 	await expect(karte).toContainText('Termin: Mittwoch (heute)');
-	await expect(karte).toContainText('Warum:');
-	await expect(karte).toContainText('Material:');
-	await expect(karte).toContainText(/\d+ von \d+ Punkten bis /);
+	await expect(karte).toContainText('Material: Matte');
+	// Paket 29: the reason opens on demand, the way to the next jersey is an own card
+	await page.waitForLoadState('networkidle');
+	const grund = karte.getByText(/^Knie und Hüfte stabilisieren/);
+	await expect(grund).toBeHidden();
+	await karte.getByText('Warum diese Einheit?').click();
+	await expect(grund).toBeVisible();
+	await expect(page.getByRole('link', { name: /Nächste Belohnung/ })).toContainText(
+		/Noch \d+ Saisonpunkte bis «.+».*\d+ von \d+ Punkten/s
+	);
 	// visible without scrolling on the phone (iphone project) and on the desktop
-	await expect(page.getByRole('link', { name: 'Einheit ansehen →' })).toBeInViewport();
+	await expect(page.getByRole('link', { name: 'Training starten →' })).toBeInViewport();
 });
 
 test('the appointment can be moved to a later day, never into the past', async ({
@@ -101,14 +108,18 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	startseite
 }) => {
 	await startseite();
-	await page.getByRole('link', { name: 'Andere Aktivität', exact: true }).click();
+	await page.getByRole('link', { name: 'Andere Aktivität erfassen' }).click();
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('radio', { name: 'Privates Turnier' }).check();
 	await page.getByLabel(/Dauer/).fill('35');
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
 	await expect(page).toHaveURL(/\/\?meldung=ersetzt/);
 	await page.reload();
-	await expect(page.getByText('Ersetzt · Privates Turnier · 35 Min.')).toHaveCount(1);
+	const eigene = page.getByRole('link', { name: /Privates Turnier, 35 Min\./ });
+	await expect(eigene).toHaveCount(1);
+	// P4 (#56): the own activity is the title, the planned unit only the addition
+	await expect(eigene).toContainText('statt «Stabilität für Richtungswechsel»');
+	await expect(eigene).toContainText('Ersetzt');
 
 	// undo on the unit restores the original
 	await page
@@ -119,7 +130,7 @@ test('tournament as own activity: visible exactly once in the overview after rel
 	// also exactly once on the detail page
 	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Wieder als offen markieren' }).click();
-	await expect(page.getByText('Ersetzt · Privates Turnier')).toHaveCount(0);
+	await expect(page.getByText('Privates Turnier, 35 Min.')).toHaveCount(0);
 	await expect(page.getByText('15 Min. · Zuhause', { exact: true })).toBeVisible();
 });
 

@@ -1,19 +1,26 @@
 <script>
 	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Form to create or edit a unit. Validation happens on the server (see #lib/validation.js);
 	// error messages are shown below the fields, entered values are kept.
-	let { werte, fehler = {}, action, submitText, abbrechenHref = '/trainer' } = $props();
+	// fuer: name of the player who gets the unit (K4), null if unknown
+	let {
+		werte,
+		fehler = {},
+		action,
+		submitText,
+		abbrechenHref = '/trainer',
+		fuer = null
+	} = $props();
 
+	let optionalOffen = $derived(
+		Boolean(werte.material || werte.hinweis || fehler.material || fehler.hinweis)
+	);
 	let hatFehler = $derived(Object.keys(fehler).length > 0);
 
 	// After a validation error, put the focus on the first invalid field, so the user
 	// (and a screen reader) lands directly where something has to be fixed (finding of 30.11.)
-	let formular;
-	$effect(() => {
-		if (hatFehler) formular?.querySelector('[aria-invalid="true"]')?.focus();
-	});
 </script>
 
 <form
@@ -21,13 +28,17 @@
 	{action}
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(fehler)}
 	{@attach sperreBeimSenden()}
 >
 	{#if hatFehler}
 		<p class="fehler-zusammenfassung" role="alert">
 			Bitte prüfe die markierten Felder ({Object.keys(fehler).length}).
 		</p>
+	{/if}
+
+	{#if fuer}
+		<p class="fuer">Diese Einheit gilt für <strong>{fuer}</strong>.</p>
 	{/if}
 
 	<div class="feld">
@@ -96,21 +107,6 @@
 	</div>
 
 	<div class="feld">
-		<label for="material">Material <span class="leise">(optional)</span></label>
-		<input
-			id="material"
-			name="material"
-			type="text"
-			value={werte.material}
-			maxlength="60"
-			placeholder="z. B. Matte"
-			aria-invalid={fehler.material ? 'true' : undefined}
-			aria-describedby={fehler.material ? 'material-fehler' : undefined}
-		/>
-		{#if fehler.material}<p class="fehler" id="material-fehler">{fehler.material}</p>{/if}
-	</div>
-
-	<div class="feld">
 		<label for="ziel">Ziel der Einheit <span class="pflicht">*</span></label>
 		<textarea
 			id="ziel"
@@ -149,19 +145,40 @@
 		{/each}
 	</fieldset>
 
-	<div class="feld">
-		<label for="hinweis">Hinweis des Trainers <span class="leise">(optional)</span></label>
-		<textarea
-			id="hinweis"
-			name="hinweis"
-			rows="2"
-			maxlength="200"
-			placeholder="Worauf soll der Spieler achten?"
-			aria-invalid={fehler.hinweis ? 'true' : undefined}
-			aria-describedby={fehler.hinweis ? 'hinweis-fehler' : undefined}>{werte.hinweis}</textarea
-		>
-		{#if fehler.hinweis}<p class="fehler" id="hinweis-fehler">{fehler.hinweis}</p>{/if}
-	</div>
+	<!-- Paket 28: optional fields on demand; open when something is entered or wrong -->
+	<details class="optional" open={optionalOffen}>
+		<summary>Material und Hinweis ergänzen <span class="leise">(optional)</span></summary>
+		<div class="optional-felder">
+			<div class="feld">
+				<label for="material">Material <span class="leise">(optional)</span></label>
+				<input
+					id="material"
+					name="material"
+					type="text"
+					value={werte.material}
+					maxlength="60"
+					placeholder="z. B. Matte"
+					aria-invalid={fehler.material ? 'true' : undefined}
+					aria-describedby={fehler.material ? 'material-fehler' : undefined}
+				/>
+				{#if fehler.material}<p class="fehler" id="material-fehler">{fehler.material}</p>{/if}
+			</div>
+
+			<div class="feld">
+				<label for="hinweis">Hinweis des Trainers <span class="leise">(optional)</span></label>
+				<textarea
+					id="hinweis"
+					name="hinweis"
+					rows="2"
+					maxlength="200"
+					placeholder="Worauf soll der Spieler achten?"
+					aria-invalid={fehler.hinweis ? 'true' : undefined}
+					aria-describedby={fehler.hinweis ? 'hinweis-fehler' : undefined}>{werte.hinweis}</textarea
+				>
+				{#if fehler.hinweis}<p class="fehler" id="hinweis-fehler">{fehler.hinweis}</p>{/if}
+			</div>
+		</div>
+	</details>
 
 	<p class="leise"><span class="pflicht">*</span> Pflichtfeld</p>
 
@@ -172,6 +189,30 @@
 </form>
 
 <style>
+	.optional summary::after {
+		content: '+';
+	}
+	.optional[open] summary::after {
+		content: '−';
+	}
+	.optional summary {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 48px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.optional-felder {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-top: 0.4rem;
+	}
+	.fuer {
+		margin: 0;
+	}
 	.formular {
 		display: flex;
 		flex-direction: column;
@@ -253,5 +294,8 @@
 		border-radius: var(--radius);
 		color: var(--rot);
 		font-weight: 600;
+	}
+	label .leise {
+		white-space: nowrap;
 	}
 </style>

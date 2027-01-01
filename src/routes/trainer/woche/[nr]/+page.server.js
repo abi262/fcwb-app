@@ -15,6 +15,7 @@ import {
 	vorlage,
 	vorschlaege
 } from '#lib/teamwoche.js';
+import { KONFLIKT, revAus } from '#lib/trainerbereich.js';
 
 function nrAus(params) {
 	const nr = teamWochenNr(params.nr);
@@ -23,7 +24,7 @@ function nrAus(params) {
 }
 
 // Trainer: edit the draft of a team week (README 4.1.9)
-export async function load({ params }) {
+export async function load({ params, locals }) {
 	const nr = nrAus(params);
 	const team = await db.getTeam();
 	if (!team) error(503, DATEN_FEHLER);
@@ -40,6 +41,10 @@ export async function load({ params }) {
 		status,
 		statusLabel: TEAMWOCHE_STATUS_LABEL[status],
 		werte: teamwocheZuWerten(aktuell),
+		// Paket 16: version of the draft (409 if the other trainer saved in the meantime) and who saved it
+		rev: team.wochen?.[nr]?.entwurf?.rev ?? 0,
+		von: team.wochen?.[nr]?.entwurf?.von ?? null,
+		rolle: locals.trainer?.name ?? null,
 		// proposals to choose from (Paket 08); "gleich" marks the one already in the form
 		vorschlaege: vorschlaege(nr).map((v) => ({
 			...v,
@@ -51,12 +56,20 @@ export async function load({ params }) {
 export const actions = {
 	// Copy a proposal into the draft and show the preview. Never a release: players keep seeing the
 	// released version until the trainer releases again (README 4.1.9).
-	vorschlag: async ({ params, request }) => {
+	vorschlag: async ({ params, request, locals }) => {
 		const nr = nrAus(params);
-		const id = String((await request.formData()).get('vorschlag') ?? '');
+		const daten = await request.formData();
+		const id = String(daten.get('vorschlag') ?? '');
 		const gewaehlt = vorschlaege(nr).find((v) => v.id === id);
 		if (!gewaehlt) return fail(400, { allgemein: 'Diesen Vorschlag gibt es nicht.' });
-		if (!(await db.speichereTeamwocheEntwurf(nr, gewaehlt.inhalt))) {
+		const ergebnis = await db.speichereTeamwocheMitVersion(
+			nr,
+			gewaehlt.inhalt,
+			revAus(daten),
+			locals.trainer?.rolle ?? null
+		);
+		if (ergebnis === 'konflikt') return fail(409, { allgemein: KONFLIKT });
+		if (!ergebnis) {
 			return fail(500, {
 				allgemein: 'Der Vorschlag konnte nicht übernommen werden. Bitte versuche es nochmals.'
 			});
@@ -64,11 +77,20 @@ export const actions = {
 		redirect(303, `/trainer/woche/${nr}/vorschau`);
 	},
 	// Save the draft and go to the player preview (nothing is visible to players yet)
-	speichern: async ({ params, request }) => {
+	speichern: async ({ params, request, locals }) => {
 		const nr = nrAus(params);
-		const { gueltig, werte, fehler, inhalt } = pruefeTeamwoche(await request.formData(), nr);
+		const daten = await request.formData();
+		const { gueltig, werte, fehler, inhalt } = pruefeTeamwoche(daten, nr);
 		if (!gueltig) return fail(400, { werte, fehler });
-		if (!(await db.speichereTeamwocheEntwurf(nr, inhalt))) {
+		const ergebnis = await db.speichereTeamwocheMitVersion(
+			nr,
+			inhalt,
+			revAus(daten),
+			locals.trainer?.rolle ?? null
+		);
+		// entered values stay in the form
+		if (ergebnis === 'konflikt') return fail(409, { werte, fehler: {}, allgemein: KONFLIKT });
+		if (!ergebnis) {
 			return fail(500, {
 				werte,
 				fehler: {},

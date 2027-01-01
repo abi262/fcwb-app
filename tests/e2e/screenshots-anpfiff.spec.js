@@ -79,7 +79,7 @@ test('Screenshots der Anpfiff-Vorschau bei 360 px und am Desktop', async ({ page
 	await page.getByRole('button', { name: 'Aktivität eintragen' }).click();
 	await page.waitForURL(/meldung=ersetzt/);
 	await page.goto('/');
-	await page.getByText('Ersetzt · Privates Turnier · 35 Min.').scrollIntoViewIfNeeded();
+	await page.getByText('Privates Turnier, 35 Min.').scrollIntoViewIfNeeded();
 	await foto('20-ersetzt-turnier', false);
 
 	await page.setViewportSize({ width: 1280, height: 800 });

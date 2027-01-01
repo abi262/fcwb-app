@@ -13,6 +13,21 @@ export const POSITION_LABEL = {
 	sturm: 'Sturm'
 };
 
+// Paket 21: optional role of a defender (profil.unterrolle). Older profiles have none and stay valid.
+// Only a label and an order of suggestions: no other training rules, no weights.
+export const UNTERROLLE_LABEL = { innen: 'Innen', aussen: 'Aussen', flexibel: 'Flexibel' };
+const UNTERROLLE_TEXT = {
+	innen: 'Innenverteidigung',
+	aussen: 'Aussenverteidigung',
+	flexibel: 'Verteidigung (flexibel)'
+};
+
+/** Position of a profile as text, with the role of a defender when it is known; null without position */
+export function positionText(profil) {
+	const label = POSITION_LABEL[profil?.position] ?? null;
+	return (profil?.position === 'verteidigung' && UNTERROLLE_TEXT[profil.unterrolle]) || label;
+}
+
 export const ORT_LABEL = { gym: 'Gym (Abo)', zuhause: 'Zuhause', draussen: 'Draussen' };
 
 // Short labels for a unit ("Ort" field of a unit)
@@ -167,6 +182,20 @@ export function planWoche(vorlage, profil, uebungen, wocheNr, plan = {}) {
 	return [...geplant, ...extras].sort(
 		(a, b) => WOCHENTAGE.indexOf(a.wochentag) - WOCHENTAGE.indexOf(b.wochentag)
 	);
+}
+
+// Weekly slots that stay empty although they are not voluntary, and what the player can change (KE-1).
+// A reason is only named if changing it fills at least one gap: first the time per unit, then the
+// places. "plan": neither helps (e.g. the old plan "antritt" for beginners).
+// returns: { anzahl, grund: 'zeit' | 'ort' | 'plan' | null }
+export function planLuecken(slots, vorlage, profil, uebungen, wocheNr, plan = {}) {
+	const zaehle = (liste) => liste.filter((s) => !s.uebung && !s.freiwillig).length;
+	const anzahl = zaehle(slots);
+	if (!anzahl) return { anzahl: 0, grund: null };
+	const hilft = (aenderung) =>
+		zaehle(planWoche(vorlage, { ...profil, ...aenderung }, uebungen, wocheNr, plan)) < anzahl;
+	if (profil.zeit && hilft({ zeit: null })) return { anzahl, grund: 'zeit' };
+	return { anzahl, grund: hilft({ orte: Object.keys(ORT_LABEL) }) ? 'ort' : 'plan' };
 }
 
 // Turn a planned slot into a unit document (same fields as a unit planned by hand)

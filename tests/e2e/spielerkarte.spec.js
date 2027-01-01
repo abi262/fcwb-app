@@ -38,7 +38,8 @@ test('fill in the card with a seal, it stays after a reload', async ({ page, sta
 	await expect(page.getByRole('radio', { name: '30 Min.' })).toBeChecked();
 
 	// the profile position is unchanged, the hint on the overview is gone
-	await page.goto('/profil');
+	// Paket 19: the questionnaire is folded; the direct link opens it
+	await page.goto('/profil?bearbeiten=1');
 	await expect(page.getByRole('radio', { name: 'Flügel' })).toBeChecked();
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: /Spielerkarte ergänzen/ })).toHaveCount(0);

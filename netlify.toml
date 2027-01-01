@@ -1,9 +1,10 @@
-# Netlify build settings (the MongoDB connection string DB_URI is set in the Netlify UI, never here)
+# Netlify build settings (secrets are set in the Netlify UI, never here: DB_URI, and for deploy previews only
+# TRAINER_CODE and CO_TRAINER_CODE, see docs/anleitung-trainerzugang.md)
 [build]
   command = "npm run build"
   publish = "build"
   # Save build credits: skip the build if only documentation changed (exit code 0 = skip).
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src static scripts package.json package-lock.json vite.config.js netlify.toml"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src static data scripts package.json package-lock.json vite.config.js netlify.toml"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -15,3 +16,11 @@
 
 [context.deploy-preview.environment]
   DB_NAME = "fcwbDB_preview"
+
+# Paket 30: the graded live app uses its own example database, separate from previews (fcwbDB_preview),
+# tests (fcwbDB_test) and the old live data (fcwbDB). The seed fills it only once, while it is empty.
+[context.production]
+  command = "node scripts/seed.js && npm run build"
+
+[context.production.environment]
+  DB_NAME = "fcwbDB_demo"

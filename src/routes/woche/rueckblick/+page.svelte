@@ -1,6 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import AuswahlFragen from '#lib/components/AuswahlFragen.svelte';
+	import Gutschrift from '#lib/components/Gutschrift.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
 
 	let { data, form } = $props();
@@ -10,16 +11,20 @@
 	<title>Wochenrückblick · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben typ="info" text={data.meldung} schliessenHref="/woche/rueckblick" />
+{/if}
+
 <AppHeader
 	titel="Wochenrückblick"
-	untertitel={data.nr ? `Woche ${data.nr} von 12` : 'Saison abgeschlossen'}
+	untertitel={data.nr ? `Saisonwoche ${data.nr} von 12` : 'Saison abgeschlossen'}
 	zurueckHref="/"
 	zurueckText="Zur Woche"
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung typ="info" text={data.meldung} schliessenHref="/woche/rueckblick" />
+	{#if data.gutschrift}
+		<Gutschrift titel="Wochenrückblick gespeichert!" g={data.gutschrift} was="Der Rückblick" />
 	{/if}
 
 	{#if data.gespeichert}

@@ -10,7 +10,7 @@
 > **Zwei Runden:** Runde 1 (Peer-Test mit zwei Mitstudierenden, 16.12.2026, Version `usability-v1`) ist durchgeführt und in
 > [Abschnitt 9](#9-runde-1--peer-test-16122026) ausgewertet. Danach habe ich die drei Befunde korrigiert (README 4.1.4).
 > Die Abschnitte 1–7 beschreiben **Runde 2** (17.–20.12.2026, Version `usability-v2`) mit Spielern der 2. Mannschaft und dem
-> Trainer; deren Resultate sind noch offen. Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
+> Trainer; Resultate: [Abschnitt 10](#10-runde-2--wirken-die-korrekturen) und [Abschnitt 12](#12-folgetest-ardor-xi-dezember-2026). Was Runde 2 besonders prüft, steht in [Abschnitt 10](#10-runde-2--wirken-die-korrekturen).
 >
 > Zum Ausdrucken für Runde 2: ein PDF pro Person, [Spieler (5 Seiten)](usability/aufgabenblatt-runde2.pdf) und [Trainer (4 Seiten)](usability/aufgabenblatt-runde2-trainer.pdf).
 
@@ -56,13 +56,13 @@ wer die Kurzversion gemacht hat.
 
 **Stichprobe (nach dem Test ausfüllen, ohne Namen)**
 
-| Testperson | Rolle | Position | Gerät/Browser | Schon am Mockup-Test (Übung 10) dabei? | Version (lang/kurz) |
-| ---------- | ----- | -------- | ------------- | -------------------------------------- | ------------------- |
-| T1         |       |          |               | ja / nein                              |                     |
-| T2         |       |          |               | ja / nein                              |                     |
-| T3         |       |          |               | ja / nein                              |                     |
-| T4         |       |          |               | ja / nein                              |                     |
-| T5         |       |          |               | ja / nein                              |                     |
+| Testperson | Rolle   | Position          | Gerät/Browser   | Schon am Mockup-Test (Übung 10) dabei? | Version (lang/kurz)                     |
+| ---------- | ------- | ----------------- | --------------- | -------------------------------------- | --------------------------------------- |
+| T1         |         |                   |                 | ja / nein                              |                                         |
+| T2         | Spieler | Aussenverteidiger | nicht bestätigt | nicht erfasst                          | nicht erfasst (unmoderiert, siehe 10.4) |
+| T3         |         |                   |                 | ja / nein                              |                                         |
+| T4         |         |                   |                 | ja / nein                              |                                         |
+| T5         |         |                   |                 | ja / nein                              |                                         |
 
 ## 3. Vorbereitung (vor **jeder** Testperson)
 
@@ -277,24 +277,30 @@ Personen, die Hilfe brauchten, geteilt durch dieselbe Zahl. Ø Zeit nur über di
 | T5         |       |                 |                    |
 | **Ø**      |       |                 | _ (Spannweite _–_) |
 
-Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): 🔲 · nächstliegendes Adjektiv nach Bangor et al. (2009,
-Tabelle in 6.1): 🔲
+Einordnung des Mittelwerts: Vergleich mit 68 (Sauro 2011): – · nächstliegendes Adjektiv nach Bangor et al. (2009,
+Tabelle in 6.1): –. Diese Vorlage blieb leer, weil Runde 2 nicht fünf Personen erreichte. Vorhandene Werte: [Runde 2](#104-durchführung-runde-2) und Folgetest in Abschnitt 12
 
 ### 7.3 Kano-Ergebnis
 
-| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie | Folgerung |
-| -------------------- | --- | --- | --- | --- | --- | --- | --------- | --------- |
-| K1 Level-System      |     |     |     |     |     |     |           |           |
-| K2 Pläne n. Position |     |     |     |     |     |     |           |           |
-| K3 Feedback          |     |     |     |     |     |     |           |           |
-| K4 Ersatz-Aktivität  |     |     |     |     |     |     |           |           |
-| K5 Taktik-Tipps      |     |     |     |     |     |     |           |           |
-| K6 Wochenrückblick   |     |     |     |     |     |     |           |           |
-| K7 Rangliste         |     |     |     |     |     |     |           |           |
-| K8 Bonus-Training    |     |     |     |     |     |     |           |           |
-| K9 Reiter unten      |     |     |     |     |     |     |           |           |
+Stand 24.12.2026: Vollständig auswertbar ist nur **T1** (Runde 2, Spieler), also **n = 1**. Von T2 liegen nur die
+funktionalen Antworten vor, die Gegenfragen fehlen; ohne beide Antworten gibt es keine Kategorie ([Nachweis
+T2](usability/auswertung-T2.md)). Die Zahlen zählen Personen je Kategorie, Einzelwerte
+in [Abschnitt 10.4](#104-durchführung-runde-2). Mit einer Person ist das nur ein Hinweis, keine Mehrheit. Die Folgerung
+bleibt offen, bis weitere Spieler den Fragebogen vollständig ausgefüllt haben. Das Ergebnis des Folgetests ARDOR XI mit fünf Spielern steht in [Abschnitt 12.4](#124-kano).
 
-Gewählte Erweiterung nach dem Test (mit Begründung aus dieser Tabelle): 🔲
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 1) | Folgerung     |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | ------------- |
+| K1 Level-System      | 1   | 0   | 0   | 0   | 0   | 0   | A (Begeisterung)  | keine (n = 1) |
+| K2 Pläne n. Position | 0   | 0   | 1   | 0   | 0   | 0   | M (Basis)         | keine (n = 1) |
+| K3 Feedback          | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K4 Ersatz-Aktivität  | 0   | 0   | 1   | 0   | 0   | 0   | M                 | keine (n = 1) |
+| K5 Taktik-Tipps      | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K6 Wochenrückblick   | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K7 Rangliste         | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K8 Bonus-Training    | 1   | 0   | 0   | 0   | 0   | 0   | A                 | keine (n = 1) |
+| K9 Reiter unten      | 0   | 0   | 0   | 1   | 0   | 0   | I (indifferent)   | keine (n = 1) |
+
+Gewählte Erweiterung nach dem Test: **Rangliste**, begründet mit dem Folgetest und nicht mit dieser Tabelle ([Abschnitt 12.4](#124-kano)).
 
 ### 7.4 Befunde
 
@@ -363,6 +369,13 @@ draussen. Die App zeigt dir, was ansteht, und du hältst fest, was du gemacht ha
 
 Rohdaten: [Protokoll P1](usability/rohdaten/peer-P1-protokoll.png) · [Protokoll P2](usability/rohdaten/peer-P2-protokoll.png)
 (ein Name ist unkenntlich gemacht). Die Zitate sind hier sprachlich leicht geglättet, der Originalwortlaut steht in den Bildern.
+
+**Herkunft der Bilder:** Erhebung und Aufnahme stammen von mir (meine Angabe, 30.12.2026). Die Bilder zeigen das digital ausgefüllte Formular. Danach liefen beide Dateien
+über Claude: In ihren Metadaten steht, dass Claude sie ausgegeben hat und dabei erstellt oder verändert haben kann. Einzelne Bearbeitungsschritte nennen sie nicht.
+
+- **Sichtbar:** Bei P2 ist ein Name weichgezeichnet. Bei P1 fehlt der Kopf des Formulars.
+- **Nicht belegt:** wer den Namen unkenntlich gemacht hat, womit das geschah und ob P1 dabei zugeschnitten wurde. Als Claude Code die Dateien am 16.12.2026 ins Repository aufnahm, sahen sie schon so aus.
+- **Grenze:** Unbearbeitete Fassungen liessen sich in den Projektordnern nicht finden (gesucht am 30.12.2026).
 
 **P1** (Zeiten nicht notiert)
 
@@ -496,12 +509,16 @@ Spieler anlegen kann?
 | S12 Trainer-Bereich | 1 / 2                      | 1 / 1 (T1)                 | Hinweis ja: T1 tippte zuerst auf «Trainer-Bereich» im Kopf                                                                 |
 
 **Grenzen des Vergleichs:** Andere Personen (Mitstudierende statt Zielgruppe), sehr kleine Gruppen, und S11 beginnt in Runde 2 anders als in
-Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis. Stand 18.12.2026: erst eine Person (T1) in
-Runde 2, mit den Einschränkungen aus 10.4.
+Runde 1 (echter erster Start). Eine Verbesserung ist deshalb ein Hinweis, kein Beweis. Stand 19.12.2026: T1 und T2 in Runde 2, mit den
+Einschränkungen aus 10.4. T2 fehlt in dieser Tabelle: Er testete unmoderiert, Erfolg und Hilfe sind nicht erfasst. Seine schriftliche
+Rückmeldung zu S8 (Eintrag nicht gefunden) spricht aber gegen ein «wirkt» bei S8.
 
 ### 10.4 Durchführung Runde 2
 
-**Stand:** 18.12.2026, erst T1 getestet. Weitere Personen folgen bis 20.12.; die Auswertung über alle Personen kommt danach.
+Ablauf pro Person zum Abhaken, mit den Stolpersteinen aus dem Prüflauf: [testablauf-runde2.md](testablauf-runde2.md).
+
+**Stand:** 19.12.2026, T1 (moderiert) und T2 (unmoderiert) getestet. Weitere Personen kamen in Runde 2 nicht dazu. Fünf andere testeten im
+[Folgetest](#12-folgetest-ardor-xi-dezember-2026).
 
 **Stichprobe und Ablauf T1**
 
@@ -562,22 +579,52 @@ S8 erwartete T1 hinter dem Link das Formular zum Eintragen der Aktivität; das s
 | K8 Bonus-Training selbst auswählen | 1 / 3                                | A                |
 | K9 Reiter unten                    | 3 / 3                                | I (indifferent)  |
 
-**Befunde aus T1** (mit der Nummer im Experten-Review E1, Abschnitt 11). Schweregrad 🔲: wird nach Runde 2 über alle Personen
-festgelegt.
+**Schweregrade R2-1 bis R2-16 (nachträgliche Bewertung, 29.12.2026):** Ich habe die Werte nach der gemeinsamen Auswertung mit ChatGPT bestätigt.
+Sie wurden also **nicht** am Testtag vergeben. Skala und Faktoren stammen aus der Übung «Usability Evaluation» (SW14, Folie 16): Wie häufig tritt das
+Problem auf? Wie schwierig ist es zu beheben oder zu umgehen? Lässt es sich einmalig beheben oder kommt es immer wieder? 0 = kein Problem ·
+1 = kosmetisch · 2 = klein, tiefe Priorität · 3 = gross, hohe Priorität · 4 = Katastrophe, kein Release möglich. Kein Befund erhielt eine 4. Die
+Kurzbegründungen hat Claude Code nach diesen Faktoren aus den dokumentierten Befunden formuliert.
 
-| Nr.   | Befund                                                                           | Quelle        | E1                                                                                         |
-| ----- | -------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |
-| R2-1  | Testdaten vor dem Test nicht zurückgesetzt                                       | T1, E1        | Top 1 (umgesetzt in `usability-v2.1`, [#32](https://github.com/abi262/fcwb-app/issues/32)) |
-| R2-2  | Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt            | T1, E1        | #4, #8, #21                                                                                |
-| R2-3  | «Fussball/Match» und «Privates Turnier» unklar                                   | T1, E1        | #16                                                                                        |
-| R2-4  | Nach einer anderen Aktivität fragt die App «Wie war die Übung?»                  | T1, E1        | #21                                                                                        |
-| R2-5  | Ersetzte Einheit zeigt weiter die geplante Übung statt der Aktivität             | T1 (Idee), E1 | #20                                                                                        |
-| R2-6  | Keine Rückmeldung nach dem Speichern des Profils                                 | T1, E1        | #26                                                                                        |
-| R2-7  | Einrichten für ein bestehendes Profil nicht auffindbar                           | T1, E1        | #1                                                                                         |
-| R2-8  | Trainer: Einheiten unter «Diese Woche» nicht anklickbar, Ersetzen nur weit unten | T1, E1        | #30                                                                                        |
-| R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        |
-| R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         |
-| R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        |
+**App oder Testaufbau:** R2-1 und R2-16 betreffen nur den Test. R2-13 liegt eher am Testprofil, R2-14 an Aufgabenblatt und App. Ihr Schweregrad sagt
+darum wenig über die Qualität der App. Die Bewertungen von E1 (Abschnitt 11) sind unverändert und nicht mit diesen Werten verrechnet.
+
+**Befunde aus T1** (mit der Nummer im Experten-Review E1, Abschnitt 11):
+
+| Nr.   | Befund                                                                           | Quelle        | E1                                                                                         | Schwere (0–4) | Betrifft   | Kurze Begründung                                                                        |
+| ----- | -------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ | ------------- | ---------- | --------------------------------------------------------------------------------------- |
+| R2-1  | Testdaten vor dem Test nicht zurückgesetzt                                       | T1, E1        | Top 1 (umgesetzt in `usability-v2.1`, [#32](https://github.com/abi262/fcwb-app/issues/32)) | **3**         | Testaufbau | verfälschte S1, S2 und S11 von Anfang an, T1 konnte es nicht selbst beheben             |
+| R2-2  | Bestätigungen unter der Wochenliste, teils vom Netlify-Badge verdeckt            | T1, E1        | #4, #8, #21                                                                                | **3**         | App        | tritt bei jedem Statuswechsel auf, wichtige Rückmeldung bleibt unbemerkt                |
+| R2-3  | «Fussball/Match» und «Privates Turnier» unklar                                   | T1, E1        | #16                                                                                        | **2**         | App        | kostet einen Moment Überlegen, der Eintrag gelingt trotzdem                             |
+| R2-4  | Nach einer anderen Aktivität fragt die App «Wie war die Übung?»                  | T1, E1        | #21                                                                                        | **2**         | App        | falsche Frage nach jeder anderen Aktivität, verwirrt, hält aber nicht auf               |
+| R2-5  | Ersetzte Einheit zeigt weiter die geplante Übung statt der Aktivität             | T1 (Idee), E1 | #20                                                                                        | **3**         | App        | bleibt nach jedem Ersetzen falsch sichtbar und lässt sich vom Spieler nicht korrigieren |
+| R2-6  | Keine Rückmeldung nach dem Speichern des Profils                                 | T1, E1        | #26                                                                                        | **2**         | App        | unklar, ob gespeichert wurde. Durch erneutes Öffnen prüfbar                             |
+| R2-7  | Einrichten für ein bestehendes Profil nicht auffindbar                           | T1, E1        | #1                                                                                         | **3**         | App        | ohne Hinweis kein Weg zum Ziel, eine wichtige Funktion bleibt unentdeckt                |
+| R2-8  | Trainer: Einheiten unter «Diese Woche» nicht anklickbar, Ersetzen nur weit unten | T1, E1        | #30                                                                                        | **2**         | App        | Umweg über die Liste weiter unten möglich, aber jedes Mal nötig                         |
+| R2-9  | Trainer-Kopf zeigt «Einheiten für Abilasan» bei einem anderen Spieler            | T1, E1        | #27                                                                                        | **3**         | App        | kann dazu führen, dass der Trainer für den falschen Spieler plant                       |
+| R2-10 | «Nachholen · Montag» unklar                                                      | T1, E1        | #9                                                                                         | **2**         | App        | Begriff wird falsch oder gar nicht verstanden, die Aufgabe bleibt lösbar                |
+| R2-11 | Auslassen ohne Grund (Idee)                                                      | T1, E1        | #12                                                                                        | **0**         | Idee       | kein Usability-Problem. Auslassen ohne Begründung ist so gewollt (Workflow B)           |
+
+**T2** (Details: [Nachweis T2](usability/auswertung-T2.md))
+
+- **Durchführung:** T2 ist ein Aussenverteidiger aus unserer Mannschaft. Er führte den Test selbstständig zu Hause durch. Ich war
+  nicht dabei und habe den Test weder moderiert noch live beobachtet. Für die Auswertung standen mir seine Antworten im SUS-Fragebogen,
+  der teilweise ausgefüllte Kano-Fragebogen und seine schriftlichen Kommentare im Aufgabenblatt zur Verfügung.
+- **Nicht bestätigt:** Version (auf dem Fragebogen steht `usability-v2`, geplant war `usability-v2.1`), Gerät, Browser, genaues Datum
+  und ob die Testdaten zurückgesetzt waren. Für S11 wählte T2 wie vorgegeben das Testprofil «Stürmer Test».
+- **Protokoll:** Das Testleiterprotokoll ist leer. Erfolg, Hilfe und Zeit sind nicht erfasst; T2 zählt deshalb weder als Erfolg noch
+  als Misserfolg in den Quoten.
+- **SUS T2:** Antworten 4, 1, 4, 1, 3, 2, 4, 1, 4, 1 → Rohsumme 33 von 40, **SUS 82.5**. Mittelwert T1 und T2: **80.0 (n = 2)**,
+  mit `npm run auswertung` nachgerechnet.
+- **Kano T2:** nur die neun funktionalen Antworten (1, 1, 3, 2, 1, 1, 1, 2, 1), alle Gegenfragen fehlen. Keine Kategorie bestimmt.
+- **Befunde aus T2** (Selbstauskunft, Schweregrade nachträglich wie bei T1):
+
+| Nr.   | Befund                                                                                   | Quelle | Bezug                    | Schwere (0–4) | Betrifft           | Kurze Begründung                                                           |
+| ----- | ---------------------------------------------------------------------------------------- | ------ | ------------------------ | ------------- | ------------------ | -------------------------------------------------------------------------- |
+| R2-12 | Ort zum Eintragen des Turniers nicht gefunden (S8), von T2 als wichtig markiert          | T2     | E1 #11; T1 fand den Link | **3**         | App                | T2 fand den Weg nicht, eine Kernaufgabe blieb ungelöst                     |
+| R2-13 | Positionsfrage wirkte nach Wahl des Testprofils «Stürmer Test» doppelt (S11)             | T2     | evtl. Testaufbau         | **1**         | eher Testaufbau    | nur beim Testprofil beobachtet, beantwortbar, keine Folgen                 |
+| R2-14 | Welcher Spieler zu wählen ist und wie viele Übungen zu bearbeiten sind, teilweise unklar | T2     | Aufgabenblatt und App    | **2**         | Testaufbau und App | Unsicherheit am Anfang, betrifft Aufgabenblatt und Spielerwahl             |
+| R2-15 | Unklar, ob mehrere Aktionen rückgängig gemacht werden können (S3)                        | T2     | –                        | **2**         | App                | Unsicherheit beim Korrigieren, die einzelne Aktion lässt sich zurücknehmen |
+| R2-16 | Zeitangabe für Test und Fragebögen im Aufgabenblatt unklar zugeordnet                    | T2     | Testunterlagen           | **1**         | Testaufbau         | nur in den Unterlagen, ohne Einfluss auf die Bedienung                     |
 
 ## 11. Experten-Review E1 (17.12.2026)
 
@@ -604,5 +651,193 @@ zählt nicht in die Erfolgsquoten, den SUS oder den Kano. E1 ist dieselbe Person
 - **Einordnung:** Ein einzelner Experte findet viele, aber nicht alle Probleme, und bewertet sie aus seiner Sicht. Die Befunde
   ergänzen den Test mit der Zielgruppe; was davon umgesetzt wird, entscheide ich nach Runde 2 zusammen mit den Resultaten aller
   Testpersonen und dem Kano ([offene-fragen.md](offene-fragen.md), Abschnitt G).
-- **Nachweis:** 🔲 _[PDF des Reviews als `docs/usability/rohdaten/experten-review-E1.pdf`, sobald E1 der Veröffentlichung
-  zugestimmt hat; sonst bleibt es bei dieser Zusammenfassung]_
+- **Nachweis:** [Anonymisierte Abschrift aller 34 Befunde](usability/experten-review-E1.md), mit Zustimmung von E1 (meine Angabe, 29.12.2026). Das Original-PDF liegt
+  nicht im Repository.
+
+## 12. Folgetest ARDOR XI (Dezember 2026)
+
+Fünf Spieler haben ARDOR XI getestet: drei zusammen mit mir (moderiert), zwei allein. Alle füllten danach denselben
+Fragebogen in Microsoft Forms aus (Einverständnis, Aufgaben, SUS, Kano, offene Fragen). In dieser Doku heissen sie
+**F1–F5**; im Formular wählten sie die Codes P1–P5. Diese Codes sind nicht dieselben Personen wie P1 und P2 aus Runde 1.
+
+### 12.1 Stichprobe und Ablauf
+
+| Person | Code im Formular | Testart        | Gerät  | Datum      | Fragebogen ausgefüllt in |
+| ------ | ---------------- | -------------- | ------ | ---------- | ------------------------ |
+| F1     | P1               | allein         | iPhone | 23./24.12. | 5:56 Min.                |
+| F2     | P2               | allein         | iPhone | 23./24.12. | 4:56 Min.                |
+| F3     | P3               | mit Moderation | iPhone | 23./24.12. | 2:56 Min.                |
+| F4     | P4               | mit Moderation | iPhone | 23./24.12. | 1:33 Min.                |
+| F5     | P5               | mit Moderation | iPhone | 23./24.12. | 2:10 Min.                |
+
+- **Version:** Netlify-Vorschau von PR #52 (`deploy-preview-52`), Stand `c41e89c`. Alle fünf Tests
+  fanden am 23. oder 24.12.2026 statt, laut meiner Angabe nach dem Push. _Nachtrag 30.12.2026:_ Der Push war erst um 23:37 Uhr. Ein Test früher am 23.12. hätte
+  `adf7ffd` gezeigt. Den genauen Tag je Person habe ich nicht notiert.
+- **Aufgaben:** K1 nächste Einheit finden und öffnen, K2 ein Turnier statt der Einheit eintragen, K3 diesen Eintrag
+  rückgängig machen, K4 herausfinden, was fürs nächste Trikot fehlt ([Aufgabenblatt](aufgabenblatt-ardor-xi.md)).
+- **Mit Moderation (F3–F5):** Ich habe beobachtet und O/H/A/N notiert. Zeiten und Zitate habe ich nicht notiert. Die
+  drei Hinweise waren laut meinen Angaben nur Ermutigungen, ohne einen Ort in der App zu zeigen; gezählt sind sie
+  trotzdem als H.
+- **Allein (F1, F2):** Die Personen lasen die Aufgaben im Fragebogen und schätzten selbst ein, ob es geklappt hat. Das
+  ist eine **Selbstauskunft**, keine Beobachtung.
+- **Einverständnis:** Frage 1 im Fragebogen (alle fünf «Ja») und per WhatsApp. Einen unterschriebenen Bogen gibt es nicht.
+- **Rohdaten:** Nur die Antworten, ohne Zeitstempel und Kontofelder, Codes als F1–F5:
+  [rohdaten/folgetest-ardor-xi-antworten.csv](usability/rohdaten/folgetest-ardor-xi-antworten.csv). Die
+  Excel-Auswertung bleibt ausserhalb des Repositorys.
+
+### 12.2 Aufgaben
+
+Beobachtet (F3–F5): O = ohne Hilfe · H = mit Hinweis · A = abgebrochen · N = nicht gemacht. Selbstauskunft im
+Fragebogen: ✓ = «ohne Mühe» · (✓) = «mit Mühe» · – = «nicht ausprobiert».
+
+| Aufgabe            | F1 (allein) | F2 (allein) | F3 beob. / selbst | F4 beob. / selbst | F5 beob. / selbst | Erfolg beob. (O+H)  | Ohne Hilfe beob. (O) |
+| ------------------ | ----------- | ----------- | ----------------- | ----------------- | ----------------- | ------------------- | -------------------- |
+| K1 Nächste Einheit | ✓           | ✓           | O / ✓             | O / ✓             | O / ✓             | 3 / 3               | 3 / 3                |
+| K2 Turnier         | ✓           | (✓)         | O / ✓             | O / ✓             | H / ✓             | 3 / 3               | 2 / 3                |
+| K3 Rückgängig      | ✓           | –           | O / ✓             | O / (✓)           | H / ✓             | 3 / 3               | 2 / 3                |
+| K4 Nächstes Trikot | (✓)         | –           | H / ✓             | O / (✓)           | O / ✓             | 3 / 3               | 2 / 3                |
+| **Total**          |             |             |                   |                   |                   | **12 / 12 (100 %)** | **9 / 12 (75 %)**    |
+
+Beobachtung und Selbstauskunft stimmen nicht immer überein: F5 gab überall «ohne Mühe» an, brauchte bei K2 und K3 aber
+einen Hinweis. F4 gab bei K3 und K4 «mit Mühe» an und löste beide ohne Hilfe.
+
+### 12.3 SUS
+
+| Person | Testart        | Rohsumme (0–40) | SUS                          |
+| ------ | -------------- | --------------- | ---------------------------- |
+| F1     | allein         | 27              | 67.5                         |
+| F2     | allein         | 26              | 65.0                         |
+| F3     | mit Moderation | 33              | 82.5                         |
+| F4     | mit Moderation | 30              | 75.0                         |
+| F5     | mit Moderation | 40              | 100.0                        |
+| **Ø**  |                |                 | **78.0** (Spannweite 65–100) |
+
+Mit Moderation Ø 85.8, allein Ø 66.3. Der Mittelwert 78 liegt 10 Punkte über dem Vergleichswert 68 (Sauro 2011);
+nächstliegendes Adjektiv nach Bangor et al. (2009): «Good». Mit fünf Personen ist das nur eine Tendenz.
+**Einschränkung:** F4 und F5 füllten den Bogen sehr schnell aus (1:33 und 2:10 Min. für 41 Fragen). F5 gab bei allen
+zehn Aussagen den Extremwert in Richtung «gut» (SUS 100), F4 abwechselnd 4 und 2. Der hohe Wert der moderierten Gruppe
+stammt vor allem von diesen beiden Bogen.
+
+### 12.4 Kano
+
+Auswertung nach Berger et al. (1993), Personen je Kategorie, n = 5 (alle mit beiden Antworten). Kategorie = häufigste
+Nennung; bei Gleichstand «unentschieden».
+
+| Funktion             | A   | O   | M   | I   | R   | Q   | Kategorie (n = 5) | Folgerung            |
+| -------------------- | --- | --- | --- | --- | --- | --- | ----------------- | -------------------- |
+| K1 Level-System      | 0   | 3   | 0   | 2   | 0   | 0   | O (Leistung)      | –                    |
+| K2 Pläne n. Position | 1   | 2   | 1   | 1   | 0   | 0   | O                 | –                    |
+| K3 Feedback          | 0   | 2   | 0   | 3   | 0   | 0   | I (indifferent)   | –                    |
+| K4 Andere Aktivität  | 0   | 3   | 2   | 0   | 0   | 0   | O                 | –                    |
+| K5 Taktik-Tipps      | 1   | 2   | 0   | 2   | 0   | 0   | unentschieden O/I | –                    |
+| K6 Wochenrückblick   | 2   | 2   | 0   | 1   | 0   | 0   | unentschieden A/O | –                    |
+| K7 Rangliste         | 3   | 1   | 0   | 1   | 0   | 0   | A (Begeisterung)  | gewählte Erweiterung |
+| K8 Bonus-Training    | 2   | 1   | 0   | 2   | 0   | 0   | unentschieden A/I | –                    |
+| K9 Reiter unten      | 1   | 3   | 1   | 0   | 0   | 0   | O                 | –                    |
+
+- F4 gab bei allen neun Funktionen dasselbe Antwortpaar («würde mich freuen» / «würde mich stören» = O). Ohne F4 wären
+  K1, K2 und K4 unentschieden; das O-Ergebnis ist also wenig stabil.
+- Das Ergebnis von T1 aus Runde 2 (Abschnitt 7.3, n = 1) ist hier nicht eingerechnet, weil es eine ältere Version und
+  einen anderen Ablauf betraf.
+
+Gewählte Erweiterung (Entscheid 24.12.2026): **Rangliste.** Sie ist das einzige klare Begeisterungsmerkmal (3 von 5
+Personen). Für die übrigen Funktionen ist keine Folgerung festgelegt.
+
+### 12.5 Offene Antworten und Befunde
+
+- Figur, Trikots und Saisonreise: 3 × «motivierend» (F1, F3, F4), 2 × «egal» (F2, F5), 0 × «eher Druck».
+- Unter der Woche öffnen: F2 und F5 «ja»; F5 wünscht sich dafür Benachrichtigungen.
+- Als Erstes ändern: F1 wünscht eine bessere Übersicht über die Funktionen oder eine kurze Erklärung, F5 wusste am
+  Anfang nicht, wo beginnen und wofür die App ist. F2 «weiss nicht», F3 und F4 ohne Antwort.
+
+| Nr.  | Befund                                                    | Betroffene                    | Belegt durch                          | Schwere | Massnahme                                                                | Issue |
+| ---- | --------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------- | ------------------------------------------------------------------------ | ----- |
+| F-B1 | Zweck und Einstieg der App beim ersten Öffnen unklar      | F1, F5                        | offene Antworten                      | gering  | kurze Einführung beim ersten Start: wofür die App ist und wo man beginnt | #     |
+| F-B2 | K4 (nächstes Trikot) am häufigsten mit Mühe oder Hinweis  | F1, F3, F4; F2 nicht versucht | Beobachtung F3, Selbstauskunft F1, F4 | mittel  | keine geplant                                                            | #     |
+| F-B3 | K2 und K3 (Turnier eintragen, rückgängig) nur mit Hinweis | F5 (beob.), F2 (selbst)       | Beobachtung, Selbstauskunft           | gering  | keine geplant                                                            | #     |
+| F-B4 | Wunsch nach Benachrichtigungen                            | F5                            | offene Antwort                        | mittel  | keine geplant                                                            | #     |
+
+Schwere und Massnahmen: mein Entscheid vom 24.12.2026. F-B1 ist seit dem 27.12.2026 auch für Beispielprofile umgesetzt; im [Nachtest](usability/nachtest.md) vom 29.12.2026 erfüllten alle drei Spieler die Aufgabe dazu.
+
+### 12.6 Informelle Rückmeldung eines weiteren Spielers
+
+Kein Test: keine Aufgaben, keine Beobachtung nach Protokoll, kein SUS und kein Kano. Die Rückmeldung zählt in keiner Kennzahl.
+
+- **Person:** Stürmer. Er war keine bisherige Testperson (meine Angabe, 29.12.2026). Er zeigte grosses Interesse und möchte die App persönlich kennenlernen
+  und nutzen.
+- **Rückmeldung (sinngemäss):** allgemein begeistert; die entdeckten Funktionen fand er sehr cool. Er bat mich, ihm die App bei Gelegenheit
+  genauer zu erklären.
+- **[Hypothese]** Die App erschliesst sich noch nicht ganz von selbst. Das würde zu F-B1 passen. Prüfen liesse es sich mit einem Erststart
+  ohne Erklärung.
+- **Einfluss auf die Gestaltung:** Positive Rückmeldungen zu Level, Gamification und Anime-Stil haben meine Gestaltung insgesamt beeinflusst. Ob
+  sie langfristig motivieren, ist nicht geprüft.
+
+### 12.7 KI-gestützte Browserprüfung (28.12.2026), kein Test mit Menschen
+
+Eine KI hat die Vorschau #59 aus fünf simulierten Rollen bedient. Sie zählt nicht zur Stichprobe. Erfolg, SUS und Aussagen daraus stehen in keiner
+Tabelle dieses Dokuments. [Methode, Befunde und Korrekturplan](usability/ki-browserpruefung-preview59.md)
+
+## 13. Nachprüfung der Rangliste (Plan, 26.12.2026)
+
+> **Zusammengefasst im [Nachtest](usability/nachtest.md)** (27.12.2026); dort gilt der kürzere Ablauf.
+>
+> **Als eigener Test nicht durchgeführt.** Im [Nachtest](#14-nachtest-29122026) vom 29.12.2026 wurden R1 und R3 als A6 geprüft, dazu die Fragen 1 und 2.
+> R2, R4, Frage 3 und das Kano-Paar bleiben offen. Grund für den Plan: Der Kano fragte nach einer Idee, nicht nach der gebauten Rangliste
+> ([Entscheidweg](designentscheide-25.md#1-vom-entscheid-dagegen-zur-umsetzung)). Der Plan war ein Vorschlag der KI.
+
+**Wer:** mindestens drei Spieler, darunter jemand, der wenig trainiert. **Womit:** Beispielprofil, eigenes Handy.
+
+| Nr. | Aufgabe (nicht vorsagen, wo es steht)                                       | Gelöst, wenn                                      | Ergebnis              |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------- | --------------------- |
+| R1  | «Finde heraus, wer diese Woche im Team am meisten Einheiten geschafft hat.» | Rangliste gefunden                                | nicht einzeln geprüft |
+| R2  | «Zwei haben Platz 1. Erkläre mir, warum.»                                   | Gleich viele Einheiten                            | nicht einzeln geprüft |
+| R3  | «Was sehen die anderen gerade von dir?»                                     | Erkennt, dass er nicht mitmacht                   | nicht einzeln geprüft |
+| R4  | «Entscheide selbst, ob du mitmachen willst.» Danach: «Ändere es wieder.»    | Beide Richtungen ohne Hilfe. Nein ist auch gelöst | nicht einzeln geprüft |
+
+**Danach neutral fragen, in dieser Reihenfolge:**
+
+1. «Was löst diese Seite bei dir aus?»
+2. «Stell dir vor, du hast diese Woche nichts geschafft. Wie wirkt die Seite dann?»
+3. «Würdest du mitmachen? Warum, warum nicht?»
+4. Kano-Paar: «Wie fühlst du dich, wenn es diese Rangliste gibt?» und «… wenn es sie nicht gibt?»
+
+**Entscheidregel, vor dem Test festgelegt:** Nennt jemand von sich aus Druck, Scham oder «dann mache ich nicht mehr mit», überarbeite ich die
+Darstellung oder nehme die Rangliste heraus. Die Zahl der Teilnehmenden allein ist kein Erfolg.
+
+## 14. Nachtest (29.12.2026)
+
+Drei Spieler (N1 erster Kontakt, N2 trainiert wenig, N3 ambitioniert, telefonisch) und der Trainer der 2. Mannschaft (TR-N1, dieselbe Person wie B3) haben die
+Vorschau #59 getestet. Alle Angaben, Belege und Vergleiche: [Nachtest, Ergebnisse](usability/nachtest.md#ergebnisse-29122026) ·
+[Antworten als CSV](usability/rohdaten/nachtest-antworten.csv).
+
+| Kennzahl        | Ergebnis                                                 | Einschränkung                                                                          |
+| --------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Spieleraufgaben | 18 von 18 erfüllt                                        | nachträglich von mir bestätigt, Einzelprotokoll und Zeiten fehlen                      |
+| Traineraufgaben | 3 von 3 erfüllt (planen, ändern und löschen, aufstellen) | ebenso; Aufgabe zur Übersicht nicht gestellt                                           |
+| SUS             | N1 75, N3 87.5, Ø 81.25                                  | n = 2, nicht mit anderen Runden verrechnet, kein Nachweis einer Verbesserung           |
+| Rangliste       | 3 von 3 finden sie gut                                   | N1 fühlt sich ohne Fortschritt «nicht so gut», N3 weiss nicht ganz, was angezeigt wird |
+
+**Wichtigste Erkenntnisse:** Dieselbe Rangliste spornt N2 und N3 an und kann N1 belasten, darum bleibt sie freiwillig. N3 löst alle Aufgaben und will trotzdem
+wissen, «was für was ist»: Aufgabenerfolg und Orientierung sind nicht dasselbe. Für den Trainer ersetzt die App den Chat bei einfachen Infos nicht, und sie
+nützt nur, wenn alle mitmachen.
+
+**Grenzen:** kleine Stichprobe, zwei der drei Spieler kannten die App aus einem früheren Test (Lerneffekt möglich), ein telefonischer Test, zwei SUS, Wirkung des
+Designs nicht gefragt. K1 bis K4 und die Vereinfachung aus [Paket 28](designentscheide-28.md) kamen danach und waren zu diesem Zeitpunkt nur automatisiert geprüft. Der Abschlusstest (Abschnitt 15) gibt dazu einen ersten Hinweis, keinen Nachweis.
+
+## 15. Abschlusstest (30.12.2026)
+
+Ein Spieler (Z1, kannte die App nicht) und der Trainer der 2. Mannschaft (TR-Z1, telefonisch, dieselbe Person wie TR-N1) haben Paket 30 auf der Vorschau #59 benutzt, beide auf dem iPhone. **Art:** mündliche, aufgabenbasierte Usability-Evaluation mit qualitativer Nachbefragung. Die Testbögen dienten als Leitfaden und wurden nicht ausgefüllt. **Alle Angaben sind nachträglich zusammengefasste Ergebnisse des Testleiters.** Alles Weitere:
+[Ergebnisse](usability/abschlusstest-30.md#ergebnisse) · [Angaben als CSV](usability/rohdaten/abschlusstest-30-antworten.csv).
+
+| Angabe             | Ergebnis                                                                                                      | Einschränkung                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Aufgaben TR-Z1     | D1 bis D4 ohne Hilfe                                                                                          | aus der Erinnerung des Testleiters                                                     |
+| Aufgaben Z1        | C2 und C3 selbstständig, C4 und C6 ausgeführt, C5 erst mit Erklärung verstanden, C1 nur teilweise überliefert | [offene Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben), keine Erfolgsquote |
+| Dauer der Aufgaben | je ungefähr 10 Minuten                                                                                        | geschätzt, keine Einzelzeiten                                                          |
+| Eindruck           | Z1: übersichtlich, verständlich. TR-Z1: sehr positiv                                                          | Einzelfälle, sinngemäss                                                                |
+| Befund             | Z-B1: Bedeutung des Haupttyps zuerst nicht ganz klar                                                          | geringfügig, selbst gelöst                                                             |
+| Befund             | Z-B2: Was andere in der Rangliste sehen, erst mit Erklärung verstanden                                        | offen, Schwere 2 (klein)                                                               |
+| Wunsch             | Z-W1: Übungsvideos für unerfahrene Trainer                                                                    | zukünftige Erweiterung                                                                 |
+| SUS                | keiner                                                                                                        | nicht erhoben, darum nichts berechnet oder geschätzt                                   |
+
+**Erkenntnis:** Die Orientierung war in früheren Runden das wiederkehrende Problem. Z1 fand den Aufbau übersichtlich, unklar blieben ein Begriff und die Sichtbarkeit in der Rangliste. Das passt zur Vereinfachung aus Paket 28 und 29, beweist sie aber nicht ([Grenzen](usability/abschlusstest-30.md#grenzen)).

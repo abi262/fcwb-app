@@ -1,6 +1,6 @@
 // Extension 4.1.2: the trainer assigns a plan, adapts a week, the player trains with it
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, SPIELER_IDS } from './fixtures.js';
+import { test, expect, SPIELER_IDS, gemeinsameSpieler } from './fixtures.js';
 
 const VERTEIDIGER = `/trainer/spieler/${SPIELER_IDS.verteidiger}`;
 const TORWART = `/trainer/spieler/${SPIELER_IDS.torwart}`;
@@ -12,7 +12,7 @@ async function keineAxeFehler(page) {
 
 // saison: keep the suggestion (12-week season plan, Paket 08); otherwise choose the old 10-week plan
 async function planZuweisen(page, { saison = false } = {}) {
-	await page.goto('/trainer');
+	await page.goto('/trainer?bereich=mannschaft');
 	await page.getByRole('link', { name: /Verteidiger Test/ }).click();
 	await expect(page.getByText('Kein Trainingsplan')).toHaveCount(0);
 	await page.waitForLoadState('networkidle');
@@ -39,6 +39,7 @@ test('Saisonplan über 12 Wochen: eine Pflichteinheit, eine freiwillig, Spielwoc
 
 	// The player: one compulsory unit counts for the week, the second is voluntary
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Verteidiger Test' }).click();
 	await expect(page.getByText('Trainingsplan: Woche 1 von 12 · Einstieg')).toBeVisible();
@@ -78,6 +79,7 @@ test('Trainer weist einen Plan zu, tauscht eine Übung, der Spieler trainiert da
 
 	// The player sees the exchanged exercise in this week and completes it
 	await page.goto('/wer-bist-du');
+	await gemeinsameSpieler(page);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Verteidiger Test' }).click();
 	await expect(page.getByText('Trainingsplan: Woche 1 von 10 · Grundlage')).toBeVisible();

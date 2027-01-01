@@ -1,5 +1,5 @@
 <script>
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	// Single-choice questions in one form (weekly quiz and weekly review, README 4.1.8).
 	// Same pattern as ProfilFormular: validation on the server, errors below each question,
@@ -15,12 +15,6 @@
 	} = $props();
 
 	let anzahlFehler = $derived(Object.keys(fehler).filter((k) => k !== 'allgemein').length);
-
-	let formular;
-	$effect(() => {
-		if (!anzahlFehler) return;
-		formular?.querySelector('[aria-invalid="true"] input')?.focus();
-	});
 </script>
 
 <form
@@ -28,7 +22,7 @@
 	{action}
 	novalidate
 	class="formular"
-	bind:this={formular}
+	{@attach fokusAufFehler(anzahlFehler, '[aria-invalid="true"] input')}
 	{@attach sperreBeimSenden(sperrText)}
 >
 	{#if fehler.allgemein}

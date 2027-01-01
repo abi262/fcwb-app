@@ -1,7 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 	import { KATEGORIE_LABEL, NIVEAU_LABEL, ORT_KURZ } from '#lib/planung.js';
 	import { WOCHENTAG_LANG } from '#lib/status.js';
 
@@ -14,16 +14,15 @@
 	const EXTRA_TAGE = ['Di', 'Do', 'Sa'];
 
 	// Focus the first invalid group after an error (same pattern as the other forms)
-	let formular;
-	$effect(() => {
-		if (Object.keys(fehler).length === 0) return;
-		formular?.querySelector('[aria-invalid="true"] input')?.focus();
-	});
 </script>
 
 <svelte:head>
 	<title>Woche {data.nr} anpassen · {data.spieler.name} · FCWB Rückrunde</title>
 </svelte:head>
+
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
 
 <AppHeader
 	titel={`Woche ${data.nr} anpassen`}
@@ -33,10 +32,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	<section class="karte" aria-labelledby="geplant-titel">
 		<h2 id="geplant-titel">Geplant · {data.slots[0]?.phase}</h2>
 		<ul class="geplant">
@@ -81,7 +76,7 @@
 		action="?/uebernehmen"
 		novalidate
 		class="formular"
-		bind:this={formular}
+		{@attach fokusAufFehler(fehler, '[aria-invalid="true"] input')}
 		{@attach sperreBeimSenden()}
 	>
 		{#if Object.keys(fehler).length > 0}

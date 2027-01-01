@@ -5,9 +5,11 @@
 
 	let { data } = $props();
 
+	// ARDOR XI (A1): this page is reached from Profil; Team and Training are in the main navigation
 	const BEREICHE = [
-		{ href: '/team', titel: 'Team', text: '4-3-3, Schwerpunkt der Woche und deine Rolle' },
+		{ href: '/hilfe', titel: 'Wo finde ich was?', text: 'Alle Bereiche und Zahlen kurz erklärt' },
 		{ href: '/kabine', titel: 'Kabine', text: 'Saisonpunkte, Trikots und dein Wochenabschluss' },
+		{ href: '/fortschritt', titel: 'Verlauf', text: 'Deine Wochen, XP und Serie' },
 		{
 			href: '/team/spielplan',
 			titel: 'Spielplan',
@@ -22,13 +24,13 @@
 	<title>Mehr · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Mehr" />
+{#if data.gespeichert}
+	<Meldung oben text="Einstellung gespeichert." schliessenHref="/mehr" />
+{/if}
+
+<AppHeader titel="Mehr" zurueckHref="/profil" zurueckText="Zum Profil" />
 
 <main class="inhalt">
-	{#if data.gespeichert}
-		<Meldung text="Einstellung gespeichert." schliessenHref="/mehr" />
-	{/if}
-
 	<ul class="liste">
 		{#each BEREICHE as b (b.href)}
 			<li>
@@ -43,8 +45,8 @@
 	<section class="karte" aria-labelledby="einstellungen-titel">
 		<h2 id="einstellungen-titel">Ton und Bewegung</h2>
 		<p class="leise ohne-abstand">
-			Die App spielt keine Töne ab. Bewegungen sind kurz; hier schaltest du sie ganz aus. Eine
-			Einstellung «Bewegung reduzieren» im Handy gilt immer.
+			Die App spielt nie von selbst Töne ab. Bewegungen sind kurz; hier schaltest du sie ganz aus.
+			Eine Einstellung «Bewegung reduzieren» im Handy gilt immer.
 		</p>
 		<form method="POST" class="aktionen" {@attach sperreBeimSenden()}>
 			{#if data.ohneBewegung}

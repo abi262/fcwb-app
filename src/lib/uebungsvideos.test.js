@@ -7,6 +7,7 @@ import {
 	url,
 	videoFuer,
 	videoHinweis,
+	vorhandeneDateien,
 	zuPruefen
 } from './uebungsvideos.js';
 
@@ -96,5 +97,19 @@ describe('video only if released and present', () => {
 		expect(b.every((u) => u.video === null && u.kurztext && u.hinweis === 'Video folgt.')).toBe(
 			true
 		);
+	});
+});
+
+describe('clips in a build (local folder removed by the build protection)', () => {
+	it('reports no clip and asks nothing when the local folder is not served', async () => {
+		const liste = mitFreigaben({ wandliegestuetz: true });
+		let anfragen = 0;
+		const fetch = async () => {
+			anfragen++;
+			return { ok: true };
+		};
+		expect(await vorhandeneDateien(fetch, liste, { lokal: false })).toEqual([]);
+		expect(anfragen).toBe(0);
+		expect((await vorhandeneDateien(fetch, liste)).length).toBeGreaterThan(0);
 	});
 });

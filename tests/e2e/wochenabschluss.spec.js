@@ -17,7 +17,7 @@ test('quiz: missing answer is refused, then submitted with explanations and 10 p
 	startseite
 }) => {
 	await startseite();
-	await expect(abschluss(page)).toContainText('Woche 5');
+	await expect(abschluss(page)).toContainText('Saisonwoche 5');
 	await expect(abschluss(page)).toContainText('20 von 40');
 
 	// links come after the units
@@ -95,7 +95,7 @@ test('review: both choices give 10 points, also without a weekly status', async 
 	// goalkeeper sample player: no history, nothing done yet in season week 1
 	await context.addCookies([{ name: 'fcwb_spieler', value: SPIELER_IDS.torwart, url: baseURL }]);
 	await page.goto('/');
-	await expect(abschluss(page)).toContainText('Woche 1');
+	await expect(abschluss(page)).toContainText('Saisonwoche 1');
 	await expect(abschluss(page)).toContainText('Noch kein Wochenstatus');
 	await expect(abschluss(page)).toContainText('0 von 40');
 
@@ -108,6 +108,10 @@ test('review: both choices give 10 points, also without a weekly status', async 
 	await page.getByRole('radio', { name: 'Ruhe einplanen' }).check();
 	await page.getByRole('button', { name: 'Rückblick speichern' }).click();
 	await expect(page.getByRole('status')).toContainText('Rückblick gespeichert.');
+	// Paket 23: the earned points are said once, not again after a reload
+	await expect(page.getByText('+10 Saisonpunkte')).toBeVisible();
+	await page.reload();
+	await expect(page.getByText('+10 Saisonpunkte')).toHaveCount(0);
 	await expect(page.getByText('Ruhe einplanen')).toBeVisible();
 
 	await page.goto('/');

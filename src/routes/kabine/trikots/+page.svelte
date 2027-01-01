@@ -1,6 +1,9 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import CharakterFigur from '#lib/components/CharakterFigur.svelte';
 	import TrikotKarte from '#lib/components/TrikotKarte.svelte';
+
+	import { sperreBeimSenden } from '#lib/formular.js';
 
 	let { data } = $props();
 </script>
@@ -11,7 +14,7 @@
 
 <AppHeader
 	titel="Trikot-Show"
-	untertitel="Acht Trikots von Heimblau bis Götterkrone"
+	untertitel="Acht Trikots von Ursprung bis Apotheosis"
 	zurueckHref="/kabine"
 	zurueckText="Zur Kabine"
 />
@@ -34,11 +37,41 @@
 		</ul>
 	</nav>
 
-	<section aria-labelledby="show-titel">
+	<!-- Paket 29: the own figure in this kit first, with the condition; looking unlocks nothing -->
+	<section class="karte anprobe" aria-labelledby="show-titel">
+		<div class="spiegel" style:--rangfarbe={data.rang.farbe}>
+			<CharakterFigur
+				figur={data.figur}
+				kit={data.kit}
+				aura={{ haupt: data.rang.farbe }}
+				beschreibung="Vorschau: deine Figur im Trikot {data.rang.name}"
+			/>
+		</div>
 		<h2 id="show-titel">{data.rang.id} · {data.rang.name}</h2>
 		<p class="lore">{data.rang.lore}</p>
-		<p class="leise">Freischaltung ab {data.rang.ab} Saisonpunkten.</p>
+		{#if data.stand?.angelegt}
+			<p><strong>Du trägst dieses Trikot.</strong></p>
+		{:else if data.stand?.frei}
+			<p><strong>Freigeschaltet.</strong></p>
+			<form method="POST" action="/kabine?/anlegen" {@attach sperreBeimSenden('Wird angelegt …')}>
+				<input type="hidden" name="rang" value={data.rang.id} />
+				<button class="btn btn-primaer">Jetzt anlegen</button>
+			</form>
+		{:else}
+			<p>
+				<strong>
+					Freischaltung ab {data.rang.ab} Saisonpunkten.{#if data.stand}&nbsp;Dir fehlen noch
+						{data.stand.fehlen}.{/if}
+				</strong>
+			</p>
+			<p class="leise">
+				Saisonpunkte gibt es für Wochenstatus, Quiz und Rückblick. Nur eine Vorschau.
+			</p>
+		{/if}
+	</section>
 
+	<section aria-labelledby="vergleich-titel">
+		<h2 id="vergleich-titel">Im Vergleich</h2>
 		{#if data.vorig}
 			<div class="vergleich">
 				<div>
@@ -57,7 +90,7 @@
 		{#if data.rang.torwartKit}
 			<div class="torwart">
 				<p class="label-klein">Torwart-Variante</p>
-				<TrikotKarte rang={data.rang} bild={data.rang.torwartKit} hinweis="Gleiche Stufe" />
+				<TrikotKarte rang={data.rang} kit="TW-{data.rang.id}" hinweis="Gleiche Stufe" />
 			</div>
 		{/if}
 	</section>
@@ -106,6 +139,19 @@
 	.vergleich .label-klein,
 	.torwart .label-klein {
 		margin: 0 0 0.3rem;
+	}
+	.anprobe {
+		display: grid;
+		gap: 0.6rem;
+		text-align: center;
+	}
+	.anprobe h2,
+	.anprobe p {
+		margin: 0;
+	}
+	.spiegel {
+		width: min(100%, 300px);
+		margin: 0 auto;
 	}
 	.torwart {
 		margin-top: 0.75rem;

@@ -9,7 +9,7 @@
 		KATEGORIE_LABEL,
 		NIVEAU_LABEL,
 		ORT_KURZ,
-		POSITION_LABEL
+		positionText
 	} from '#lib/planung.js';
 	import { WOCHENTAG_LANG } from '#lib/status.js';
 
@@ -28,27 +28,27 @@
 	<title>Trainingsplan {data.spieler.name} · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref={`/trainer/spieler/${data.spieler._id}`} />
+{/if}
+{#if fehler.allgemein}
+	<Meldung oben typ="fehler" text={fehler.allgemein} />
+{/if}
+
 <AppHeader
 	titel={data.spieler.name}
 	untertitel="Trainingsplan"
-	zurueckHref="/trainer"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckHref="/trainer?bereich=mannschaft"
+	zurueckText="Zur Mannschaft"
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref={`/trainer/spieler/${data.spieler._id}`} />
-	{/if}
-	{#if fehler.allgemein}
-		<Meldung typ="fehler" text={fehler.allgemein} />
-	{/if}
-
 	<section class="karte" aria-labelledby="profil-titel">
 		<h2 id="profil-titel">Profil</h2>
 		{#if profil}
 			<dl class="profil">
 				<dt>Position</dt>
-				<dd>{POSITION_LABEL[profil.position]}</dd>
+				<dd>{positionText(profil)}</dd>
 				<dt>Trainingsort</dt>
 				<dd>{profil.orte.map((o) => ORT_KURZ[o]).join(', ')}</dd>
 				<dt>Niveau</dt>

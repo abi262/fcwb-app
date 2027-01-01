@@ -55,12 +55,12 @@ und Auslassen, Turnier genau einmal» (iPhone- und Desktop-Profil). Letzter Gesa
 Dateien fehlen wie in der CI: Text und «Video folgt.») und Unit-Tests in `src/lib/uebungsvideos.test.js`.
 
 **Offen:** Die Clips sehen nur Spieler, deren App die Dateien hat. Für die Netlify-Vorschau müssten sie ins
-öffentliche Repo; das ist eine Entscheidung (Bildrechte, Freigabe durch Aaron), keine technische Frage.
+öffentliche Repo; das ist eine Entscheidung (Bildrechte, Freigabe durch Reto), keine technische Frage.
 
 ## Für den Folgetest
 
 - **Aufgabe S8, Turnier statt Übung (zu B1):** Beobachten, ob T2 bzw. die nächste Testperson den Knopf «Andere
   Aktivität eintragen» ohne Hilfe findet und wie lange es dauert.
-- **Übungsbibliothek (zu B2):** Erst prüfen, wenn Aaron mindestens einen Clip freigegeben hat.
+- **Übungsbibliothek (zu B2):** Erst prüfen, wenn Reto mindestens einen Clip freigegeben hat.
 
 Ergebnisse hier **nicht** eintragen, sondern in `docs/usability-test.md`.

@@ -4,7 +4,149 @@
 > Bewertungsraster). Massgeblich bleiben Moodle und die Kleinklasse. Status: ✅ erfüllt · ⚠️ teilweise / prüfen ·
 > 🔲 offen. Nachweise verweisen auf das [README](../README.md).
 
-## Offene Punkte (Stand 08.12.2026)
+## Aktueller Stand (01.01.2027, Paket 32)
+
+Bewertung je Kriterium: [Nachweismatrix](nachweismatrix.md#bewertungsmatrix-29122026). **Das ist die einzige gültige Aufgabenliste.** Alle weiteren Abschnitte sind **historisch**, ausser
+«Veröffentlichung», «Abgabe» und «Video-Drehbuch». Die Abgabeversion liegt auf [PR #59](https://github.com/abi262/fcwb-app/pull/59), der Merge steht noch aus.
+
+**Nur ich kann das erledigen, in dieser Reihenfolge:**
+
+| Nr. | Aufgabe                                                                                                                                                                                                                                                    | Pflicht?  | Betrifft                  | Bis                         |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------- | --------------------------- |
+| 1   | ✅ Paket 30 angesehen und Push auf PR #59 freigegeben (30.12.2026). Vorschau auf dem Handy ansehen                                                                                                                                                         | empfohlen | Qualität, Bedienbarkeit   | 31.12.                      |
+| 2   | ✅ Abschlusstest mit einem Spieler und einem Trainer durchgeführt ([Ergebnisse](usability/abschlusstest-30.md#ergebnisse)). Weitere Personen sind freiwillig                                                                                               | nein      | Evaluation, Bedienbarkeit | 06.01.                      |
+| 3   | ✅ [Selbsttest mit VoiceOver](usability/screenreader-test.md#ergebnis) auf dem eigenen iPhone, fünf von fünf Aufgaben bestanden                                                                                                                            | empfohlen | Bedienbarkeit             | 06.01.                      |
+| 4   | ✅ Ergebnisse des Abschlusstests eingetragen (mündlich, aus der Erinnerung, am 30.12.2026 je Aufgabe berichtigt, Einverständnis liegt vor). Fehlendes ist als [nicht erhoben](usability/abschlusstest-30.md#was-nicht-erhoben-wurde) ausgewiesen           | nein      | Evaluation, Datenschutz   | 02.01.                      |
+| 5   | ✅ Issue #43 ohne Vornamen, Titel und Beschreibung von PR #59 nachgeführt (01.01.2027). Der Bearbeitungsverlauf von #43 zeigt die alte Fassung noch. Offen: Issues und alte PRs nach dem Merge schliessen ([Bereinigungsplan](issues/bereinigungsplan.md)) | empfohlen | Datenschutz, Organisation | 07.01.                      |
+| 6   | [Veröffentlichung](#veröffentlichung-der-abgabeversion) durchführen und live prüfen, dabei die Form von `DB_URI` ansehen ([Bewertung](sicherheit-datenbanktreiber.md))                                                                                     | **ja**    | Mindestanforderung        | 07.01.                      |
+| 7   | Trainer-Code und Co-Trainer-Code nur in die Texteingabe der Moodle-Abgabe schreiben, nie ins Repository                                                                                                                                                    | **ja**    | Kernfunktion              | 08.01.                      |
+| 8   | Video aufnehmen, nach der Veröffentlichung                                                                                                                                                                                                                 | **ja**    | Dokumentation und Video   | 08.01.                      |
+| 9   | ZIP auf GitHub herunterladen, prüfen und mit Video, URL und Code auf Moodle abgeben ([Vorgaben](#abgabe))                                                                                                                                                  | **ja**    | Abgabe                    | 09.01., Frist 10.01., 23:59 |
+| 10  | Offene 🔲 im README, [KI-Logbuch](ki-einsatz.md) und [Entscheidungsregister](entscheide.md) lesen und bestätigen oder streichen                                                                                                                            | empfohlen | Vorgehen, KI-Deklaration  | 08.01.                      |
+| 11  | Bestätigen, dass im Nachtest alle die Vorschau #59 benutzten, und Testtage des Folgetests nachsehen (Zeiten in Forms). WhatsApp-Chat des Trainers vom 15.11. privat sichern (vorhanden, Frage 80)                                                          | empfohlen | Evaluation, Vorgehen      | 08.01.                      |
+| 12  | [Namen in der alten Live-Datenbank](#namen-in-der-alten-live-datenbank-prüfen) `fcwbDB` prüfen                                                                                                                                                             | empfohlen | Datenschutz               | 07.01.                      |
+
+**Nicht nachholbar, als Grenze dokumentiert:** SUS von N2, Zeiten und Hinweise pro Aufgabe im Nachtest, Issues zum richtigen Zeitpunkt für die Pakete 07 bis 23. Im Abschlusstest: Protokoll, Einzelzeiten, SUS und die [offenen Punkte je Aufgabe](usability/abschlusstest-30.md#aufgaben).
+
+## Veröffentlichung der Abgabeversion
+
+**Warum die Live-App alt ist:** Sie zeigt den Commit `d04f4d3` vom 20.12.2026. Netlify baut sie aus `main`, und die neuen Pakete liegen nur in den offenen PRs #52 und #59.
+
+**Warum ein Merge allein nicht genügt:**
+
+| Hindernis                                                                                   | Folge nach einem blossen Merge                                                          | Codestelle                                              |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Die Live-App benutzt `fcwbDB`. Eigene Demos sind dort gesperrt                              | «Meine Reise starten» fehlt, auch die Beispielprofile lassen sich nicht als Demo öffnen | `demoErlaubt()` in [demo.js](../src/lib/server/demo.js) |
+| In `fcwbDB` fehlt der Beispielkader. Das Seed-Skript lehnt diese Datenbank ab               | Nur wenige Spieler, leere Rangliste und Aufstellung                                     | [seed.js](../scripts/seed.js)                           |
+| Der Trainer-Code ist nur für Vorschauen eingerichtet (in Netlify nachgesehen am 27.12.2026) | Trainer-Bereich bleibt geschlossen, Workflow C ist nicht prüfbar                        | [rolle.js](../src/lib/server/rolle.js)                  |
+
+**Entschieden am 30.12.2026 (ich): Weg A, eigene Datenbank `fcwbDB_demo`.** Die Einrichtung liegt in [`netlify.toml`](../netlify.toml) und wirkt erst mit dem Merge. Die alte Datenbank `fcwbDB` bleibt unberührt. Weg B steht
+nur noch zum Vergleich da.
+
+|          | A: eigene Beispieldatenbank `fcwbDB_demo` (gewählt)                                                             | B: Datenbank der Vorschau `fcwbDB_preview`                                         |
+| -------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Trennung | Produktion, Vorschau und Tests haben je eine eigene Datenbank                                                   | Produktion und Vorschau teilen sich eine                                           |
+| Risiko   | Kleine Codeänderung: Der erste Produktions-Build füllt die leere Datenbank einmal, spätere Builds ändern nichts | **Jeder Vorschau-Build löscht die Daten der Live-App**, auch während der Bewertung |
+| Aufwand  | eingebaut, vor dem Merge auf PR #59 prüfen                                                                      | keine Codeänderung                                                                 |
+| Geprüft  | Regeln mit Unit-Tests. Der erste Lauf auf Netlify ist **nicht** geprüft                                         | Datenbank läuft seit dem 22.12. in der Vorschau                                    |
+
+Nur `DB_NAME` zu ändern genügt für A nicht: Eine leere Datenbank zeigt die Startseite, der Trainer-Bereich meldet aber einen Fehler (lokal geprüft am 30.12.2026).
+
+1. [x] Weg A gewählt und eingebaut (30.12.2026). CI auf PR #59 bestanden (`a880f5d`).
+2. [x] Netlify, Projekt `fcwb-rueckrunde`: Guthaben angesehen, zuletzt 299 Credits (meine Angabe, 31.12.2026). Das bezahlte Abo ist nicht mehr aktiv. Direkt vor dem Merge nochmals ansehen: Es muss für den Produktions-Build und die Zeit bis nach der Bewertung reichen.
+3. [x] **Environment variables**, Kontext **Production**: `TRAINER_CODE` und `CO_TRAINER_CODE` gesetzt (meine Angabe, 30.12.2026). Ob die Anmeldung damit klappt, zeigt erst der Test nach dem Produktions-Build. Vorgabe: je mindestens 8 Zeichen, verschieden. `DB_NAME` steht in `netlify.toml`,
+       darum in Netlify **kein** anderes `DB_NAME` für Production setzen.
+4. [x] Berechtigungen des Datenbankkontos in MongoDB Atlas geprüft (meine Angabe, 31.12.2026). Den Beweis liefert erst der Produktions-Build, der `fcwbDB_demo` füllt.
+5. [ ] Den heutigen Production-Deploy notieren (Commit `d04f4d3`), das ist der Rückweg.
+6. [ ] PR #59 mergen, ohne Squash und ohne Rebase. Erst nach Schritt 3, weil `DB_NAME` beim Build fest eingesetzt wird.
+7. [ ] Im Build-Protokoll nachsehen: `Beispieldaten in "fcwbDB_demo" gespeichert`. Fehlt die Zeile oder bricht der Build ab, bleibt die alte Version online. Dann live prüfen, in einem privaten Fenster auf dem Handy: Startseite mit «Meine Reise starten» · Beispielprofil öffnen · Workflow A mit «Rückgängig» · Workflow B · `/team/rangliste` mit Namen ·
+       `/trainer` ohne Code gesperrt · mit Code offen · Workflow C: erfassen, ändern, löschen · Seite neu laden, Stand bleibt.
+8. [ ] Alte PRs #52, #37, #44 und #45 schliessen. Bei Weg B **danach keinen PR mehr bauen**.
+9. [ ] README anpassen (Versionen, Testzugänge). Reine Doku-Änderungen lösen keinen Netlify-Build aus.
+10. [ ] Kurz vor der Bewertung als Trainer «Testdaten zurücksetzen»: Die Beispieldaten altern, die Rangliste der Woche ist sonst leer.
+
+**Mögliche gegenseitige Beeinflussung, solange Personen testen oder bewerten:**
+
+| Was                                                              | Getrennt pro Person?        | Folge                                                       |
+| ---------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------- |
+| Beispielprofil und eigene Demo: Status, Trikot, eigene Einheiten | ja, eigene Kopie für 7 Tage | keine Beeinflussung                                         |
+| «Gemeinsame Beispielspieler»                                     | nein                        | nicht für Tests verwenden                                   |
+| Trainer: Einheiten, Aufgebot, Aufstellung, Teamziel              | nein                        | nur eine Person gleichzeitig als Trainer                    |
+| «Testdaten zurücksetzen»                                         | nein                        | wirkt auf alle gemeinsamen Daten, laufende Demos bleiben    |
+| Neuer Vorschau-Build eines PRs                                   | nein                        | lädt `fcwbDB_preview` neu, also auch die Live-App bei Weg B |
+
+**Rückweg:** In Netlify unter «Deploys» den vorherigen Production-Deploy wieder veröffentlichen.
+**Am 27.12.2026 nur lesend geprüft:** In Production ist nur `DB_URI` gesetzt. `DB_NAME`, `TRAINER_CODE` und `CO_TRAINER_CODE` fehlen dort. **Nachtrag 30.12.2026:** Beide Trainer-Codes habe ich seither eingerichtet. Es wurden
+keine Werte angezeigt und nichts geändert. **Nicht geprüft:** ob `DB_URI` in Production auf `fcwbDB_preview` zugreifen darf.
+**Verworfen:** `fcwbDB` neu füllen (überschreibt Daten und bräuchte eine Lockerung der Seed-Sperre) und nur die Vorschau abgeben (die Live-Adresse und
+`main` blieben veraltet).
+
+### Namen in der alten Live-Datenbank prüfen
+
+Vorbereitet am 30.12.2026, **nicht ausgeführt**. [`namen-pruefung.js`](../scripts/namen-pruefung.js) liest nur und zeigt nur Zahlen, keine Namen, Texte oder Kennungen. Ich starte es selbst im Projektordner mit der `.env`:
+
+```powershell
+node --env-file=.env scripts/namen-pruefung.js --nur-lesen
+```
+
+1. [ ] «davon andere Namen» ist 0: Die Profile enthalten nur bekannte Beispielnamen. Ist die Zahl grösser, in MongoDB Atlas unter `fcwbDB` → `spieler` selbst nachsehen. Es kann auch ein harmloser Beispielname sein.
+2. [ ] Freiwillig auch die Texte prüfen: echte Namen in eine Datei **ausserhalb** des Projektordners schreiben, eine Zeile pro Name, und `--namen=C:/privat/namen.txt` anhängen. Die Datei danach löschen.
+3. [ ] Nur das Ergebnis eintragen, zum Beispiel «0 andere Namen», nie die Namen.
+
+Nach dem Merge benutzt die App `fcwbDB` nicht mehr. Ob ich die alte Datenbank dann lösche, entscheide ich nach der Bewertung.
+
+**ZIP prüfen (nach dem letzten Commit):**
+
+- [ ] Auf GitHub den Branch `main` wählen, dann **Code → Download ZIP**. Die Datei nicht selbst packen und nicht verändern
+- [ ] ZIP in einen leeren Ordner entpacken. Darin liegt ein Ordner `fcwb-app-main`, `README.md` steht direkt in diesem Ordner
+- [ ] Dateigrösse ansehen: Moodle erlaubt höchstens 1 GB pro Datei und fünf Dateien, eine Einschränkung der Endungen ist nicht sichtbar (nachgesehen, Stand 01.01.2027). Das Probe-ZIP vom 30.12.2026 hatte rund 54 MB
+- [ ] README, `src/`, `docs/` und `package-lock.json` sind drin
+- [ ] Keine `.env`, kein `node_modules`, keine Bilder aus `static/lokal`
+- [ ] Letzter Commit auf GitHub notiert, danach nichts mehr auf `main` geändert
+- [ ] Links und Bilder im README in einem privaten Browserfenster auf GitHub angesehen
+
+<details>
+<summary><b>Historische Zwischenstände vom 08. bis 22.12.2026</b> (nicht mehr gültig)</summary>
+
+## Stand 22.12.2026, Paket 23 (historisch)
+
+Der aktuelle Abgleich mit dem Bewertungsraster steht in der [Nachweismatrix](nachweismatrix.md). Die Abschnitte
+darunter sind **historische Zwischenstände** und werden nicht mehr nachgeführt.
+
+| Punkt                                                                       | Status                                            | Wo / wer                                                                                            |
+| --------------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Paket 18 lokal umgesetzt und geprüft                                        | ✅                                                | [Prüfbericht 18](testbericht-ardor-xi-18.md)                                                        |
+| Lokaler Commit Paket 18                                                     | ✅                                                | `ff06e33`                                                                                           |
+| Paket 19 (Endkontrolle) lokal umgesetzt und geprüft                         | ✅                                                | [Prüfbericht 19](testbericht-ardor-xi-19.md)                                                        |
+| README 4.1.x und 4.2.x exakt nach Schema der Vorlage                        | ✅                                                | Paket 19, Skriptprüfung im [Prüfbericht 19](testbericht-ardor-xi-19.md)                             |
+| Paket 21 (Feinschliff vor der Evaluation) lokal umgesetzt und geprüft       | ✅                                                | [Prüfbericht 21](testbericht-ardor-xi-21.md)                                                        |
+| Paket 22 (Rückmeldungen, Startseite) lokal umgesetzt und geprüft            | ✅                                                | [Prüfbericht 22](testbericht-ardor-xi-22.md), nicht gepusht                                         |
+| Startbild: Werkzeug, Datum und fiktive Figur bestätigt                      | ✅                                                | [KI-Logbuch](ki-einsatz.md)                                                                         |
+| Startbild: Eingaben, Werkzeug und Varianten A–D dokumentiert                | ✅                                                | [KI-Logbuch](ki-einsatz.md), [Designentscheide 22](designentscheide-22.md)                          |
+| Persönliche Begründung für Variante D bestätigt                             | ✅                                                | [Designentscheide 22](designentscheide-22.md#startbild-vier-varianten-und-auswahl)                  |
+| Paket 23: Nachtest mit Spieler und Trainer, Feedbacktabelle ergänzen        | 🔲                                                | ich ([Nachtest: Plan und Druckvorlage](usability/nachtest.md))                                      |
+| Paket 23: Nutzungsrechte der KI-Bilder vor dem Push bestätigen              | ✅                                                | ich ([Offene Frage 70](offene-fragen.md))                                                           |
+| Paket 23: Übungstexte und acht Zeichnungen fachlich prüfen                  | 🔲                                                | Trainer ([Offene Frage 68](offene-fragen.md))                                                       |
+| Hüftheben: Haltung in den drei Zeichnungen prüfen                           | 🔲                                                | Trainer                                                                                             |
+| Nachprüfung Paket 22 mit 2–3 Personen                                       | 🔲                                                | ich ([drei Fragen](designentscheide-22.md#kurze-nachprüfung-23-personen))                           |
+| Trainer-Codes in Netlify gesetzt und neu gebaut (nur Deploy Previews)       | ✅                                                | 22.12.2026, `adf7ffd`, mit eigener Freigabe                                                         |
+| Trainer- und Co-Trainer-Zugang technisch geprüft (lokal, Netlify-Bundle)    | ✅                                                | [Prüfbericht 21, 4a](testbericht-ardor-xi-21.md)                                                    |
+| Anmeldung beider Rollen in der Vorschau geprüft                             | ✅                                                | automatisiert, [Testbericht 4a](testbericht-ardor-xi-21.md)                                         |
+| Digitaler Fragebogen: Word-Import, Excel-Auswertung, WhatsApp-Text erstellt | ✅                                                | lokal im Paket-21-Ordner, nicht im Repository                                                       |
+| Fragebogen in Microsoft Forms anlegen und Link prüfen                       | 🔲                                                | ich                                                                                                 |
+| Trainer-Code: Weg zu den Dozierenden festlegen (README Testzugänge)         | 🔲                                                | ich                                                                                                 |
+| Bildwerkzeug und Datum der Porträts und Ganzkörperfiguren bestätigen        | ✅ ChatGPT (29.12.2026), Datum nicht festgehalten | ich (README 6.1)                                                                                    |
+| Push von Paket 21 nach `feat/ardor-xi` (Vorschau #52)                       | ✅                                                | `9972699`, mit eigener Freigabe                                                                     |
+| Merge und Deployment der Live-App                                           | 🔲                                                | ich, nur nach eigener Freigabe                                                                      |
+| Abgegebene Version festlegen (Live-Stand Runde 2 oder ARDOR XI)             | 🔲                                                | ich                                                                                                 |
+| Folgetest mit Spielern durchführen und auswerten                            | 🔲                                                | ich; Vorlagen im Übergabepaket 18 und [Aufgabenblätter](aufgabenblatt-ardor-xi.md)                  |
+| Persönliche Felder im KI-Logbuch, Reflexion 6.3                             | 🔲                                                | ich                                                                                                 |
+| Inspiration «Life Reset» (Entwicklungsprozess, Station 2) selbst prüfen     | 🔲                                                | ich ([Fragen in der Nachweismatrix](nachweismatrix.md#fragen-an-mich-nur-ich-kann-sie-beantworten)) |
+| Issues aus [Entwürfen](issues/paket-18.md) anlegen                          | 🔲                                                | ich                                                                                                 |
+| Video (5–10 Min., selbst gesprochen, alle Workflows)                        | 🔲                                                | ich                                                                                                 |
+| Finales ZIP aus dem abgegebenen Commit (`git archive`)                      | 🔲                                                | nach dem letzten Test                                                                               |
+
+## Offene Punkte (Stand 08.12.2026, historisch)
 
 | Punkt                                                                            | Wann                 | Wo                                                             |
 | -------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |
@@ -42,26 +184,96 @@ Bewertung durch Dozierende**. ✅ erfüllt · ⚠️ teilweise · 🔲 offen. De
 | Mindestanforderung: Online-App              | ✅     | Live-App; Deploy Preview #49 zeigt `ab0d22b` (ohne 08.5)                                                                         | 08.5 erst nach Freigabe pushen                                                |
 | Mindestanforderung: KI transparent          | ⚠️     | README 6.1 (Codex ergänzt), [ki-einsatz.md](ki-einsatz.md)                                                                       | Bestätigung der Entwürfe und 🔲-Felder durch mich                             |
 
+## Stand nach ARDOR XI (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Der Stand ist nur lokal (`feat/ardor-xi`, nicht gepusht, nicht
+deployt). Die Runde-2-Version bleibt unverändert (Tag `runde2-abgabe`, `main`).
+
+| Punkt                                | Status | Nachweis / was fehlt                                                               |
+| ------------------------------------ | ------ | ---------------------------------------------------------------------------------- |
+| Pakete 10–12 umgesetzt               | ✅     | README 4.1.15, [Designentscheide](designentscheide-ardor-xi.md)                    |
+| Tests                                | ✅     | [Testbericht ARDOR XI](testbericht-ardor-xi.md)                                    |
+| Vorher/Nachher-Screenshots           | ✅     | `docs/screenshots/ardor-xi/` (ohne Personenbilder)                                 |
+| Usability-Test mit Menschen          | 🔲     | [Aufgabenblatt ARDOR XI](aufgabenblatt-ardor-xi.md), inkl. Frage zu den Ranglisten |
+| Trainer bestätigt OVR, Mission, Gold | 🔲     | [Offene Fragen 42](offene-fragen.md)                                               |
+| Trainer-Code im Netlify-UI           | 🔲     | durch mich, vor einem Push ([Offene Fragen 43](offene-fragen.md))                  |
+| Issues A0–A7                         | 🔲     | Entwürfe in [docs/issues/ardor-xi.md](issues/ardor-xi.md), Commits «issue pending» |
+| KI-Logbuch: persönliche Felder       | 🔲     | nur durch mich                                                                     |
+| Push, PR, Merge, Deployment          | 🔲     | erst nach meiner Freigabe                                                          |
+
+## Stand nach ARDOR XI · Pakete 13–15 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-13-15` (ab `feat/ardor-xi`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                   | Status | Nachweis / was fehlt                                                              |
+| ------------------------------------------------------- | ------ | --------------------------------------------------------------------------------- |
+| Pakete 13–15 umgesetzt                                  | ✅     | README 4.1.16, [Designentscheide 13–15](designentscheide-13-15.md)                |
+| Entwicklungsprozess dokumentiert                        | ✅     | [Entwicklungsprozess](entwicklungsprozess.md); Reflexionsfelder 🔲 nur durch mich |
+| Tests                                                   | ✅     | [Testbericht 13–15](testbericht-ardor-xi-13-15.md)                                |
+| Vorher/Nachher-Screenshots                              | ✅     | `docs/screenshots/ardor-xi-13-15/` (Beispieldaten, nur gezeichnete Figuren)       |
+| Lokale Bilder nicht im Repo und nicht im Build          | ✅     | `.gitignore`, `scripts/build-schutz.js` mit Test                                  |
+| Usability-Test mit Menschen                             | 🔲     | [Aufgabenblatt 13–15](aufgabenblatt-ardor-xi-13-15.md)                            |
+| Trainer bestätigt Gewichte, Kategorien, Captain-Vergabe | 🔲     | [Offene Fragen 47–49](offene-fragen.md)                                           |
+| Bildrechte für spätere Veröffentlichung                 | ✅     | [Offene Frage 53](offene-fragen.md)                                               |
+| Issues für 13–15                                        | 🔲     | Commits «issue pending» ([Offene Frage 54](offene-fragen.md))                     |
+| KI-Logbuch: persönliche Felder                          | 🔲     | nur durch mich                                                                    |
+| Push, PR, Merge, Deployment                             | 🔲     | erst nach meiner Freigabe                                                         |
+
+## Stand nach Codex-Review und Paket 16 (21.12.2026)
+
+Einschätzung von Claude Code, **keine Note**. Nur lokal auf `feat/ardor-xi-16-quality` (ab `cdc3500`), nicht
+gepusht, nicht gemergt, nicht deployt.
+
+| Punkt                                                  | Status | Nachweis / was fehlt                                                                   |
+| ------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------- |
+| Codex-Befunde P1–P8 behoben                            | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md), Abschnitt 1                              |
+| Paket 16 P1 umgesetzt (B1–B7)                          | ✅     | README 4.1.17, [Designentscheide 16](designentscheide-16.md)                           |
+| Paket 16 P2 (B8, B9, Planungsfelder)                   | 🔲     | [Offene Frage 61](offene-fragen.md)                                                    |
+| Tests inkl. paralleler Anfragen                        | ✅     | [Testbericht 16](testbericht-ardor-xi-16.md)                                           |
+| Screenshots als JPEG                                   | ✅     | `docs/screenshots/ardor-xi-16/` (Beispieldaten)                                        |
+| Wappen und Trikotbilder lokal, Build geprüft           | ✅     | `npm run build`, `npm run pruefe:repo`                                                 |
+| Schriftliche Freigabe Wappen, Rechte Trikotbilder      | 🔲     | [Offene Fragen 56, 57](offene-fragen.md)                                               |
+| `CO_TRAINER_CODE` in Netlify                           | ⚠️     | eingerichtet (30.12.2026), nach dem Build prüfen ([Offene Frage 58](offene-fragen.md)) |
+| Trainertest mit Menschen                               | 🔲     | [Aufgabenblatt Trainertest](aufgabenblatt-ardor-xi-16.md)                              |
+| Issues für Paket 16                                    | 🔲     | Commits «issue pending» ([Offene Frage 62](offene-fragen.md))                          |
+| KI-Logbuch und Entwicklungsprozess: persönliche Felder | 🔲     | nur durch mich                                                                         |
+| Push, PR, Merge, Deployment                            | 🔲     | erst nach meiner Freigabe                                                              |
+
+## Paket 17 · Lokaler Stand
+
+- [x] [Gestaltung und Bildherkunft](designentscheide-17.md) sowie [technische Prüfungen](testbericht-ardor-xi-17.md) dokumentiert.
+- [ ] Persönliche Bewertung im KI-Log und Reflexion ergänzen. Bildnutzung für die Abgabe prüfen.
+- [x] Vollständige E2E-Prüfung vor dem Push (321 bestanden, 11 übersprungen, Exit 0).
+- [ ] Veröffentlichung prüfen, Vorschau auf echtem Handy und Folgetest mit Versionsangabe.
+
+</details>
+
 ## Abgabe
 
 | Bestandteil               | Anforderung                                                                             | Status | Nachweis / Hinweis                                                            |
 | ------------------------- | --------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------- |
 | GitHub-Repository (URL)   | Sourcecode und Projektdokumentation (.md, Moodle-Vorlage), Zugang für alle Dozierenden  | ✅     | [github.com/abi262/fcwb-app](https://github.com/abi262/fcwb-app) (öffentlich) |
-| ZIP-Datei des Repositorys | wie oben                                                                                | 🔲     | Anleitung unten                                                               |
+| ZIP-Datei des Repositorys | auf GitHub über Code → Download ZIP                                                     | 🔲     | Anleitung unten                                                               |
 | Video (Datei)             | Kommentierter Walkthrough, Funktionalität **vollständig**; nicht über Vorgehen und Code | 🔲     | Gliederung unten                                                              |
-| Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | Ziel 6–7 Min.                                                                 |
+| Video: Dauer              | ca. 5 Min., max. 10 Min.                                                                | 🔲     | rund 5 bis 6 Min.                                                             |
 | Video: Sprache            | Hochdeutsch, Schweizerdeutsch oder Englisch, **selbst gesprochen** (keine KI-Audiospur) | 🔲     | Ich muss nicht zu sehen sein                                                  |
-| Frist                     | gemäss Moodle                                                                           | 🔲     | 10.01.2027                                                                    |
+| Frist                     | gemäss Moodle                                                                           | ✅     | Sonntag, 10.01.2027, 23:59 Uhr                                                |
 
-**ZIP erstellen** (vom finalen Stand auf `main`, ohne `node_modules`, `.env` und Build-Ordner):
+**Vorgaben aus Moodle** (von mir nachgesehen und bestätigt am 30.12.2026):
 
-```powershell
-git archive --format=zip --output=fcwb-app.zip main
-```
+- [ ] **Datei 1:** Repository als ZIP, heruntergeladen über GitHub → Code → Download ZIP ([Prüfliste](#namen-in-der-alten-live-datenbank-prüfen) unter «ZIP prüfen»)
+- [ ] **Datei 2:** Video mit der Präsentation des Prototyps
+- [ ] **Texteingabe:** URL des Repositorys und die Testzugänge, die nicht im README stehen (Trainer-Code, Co-Trainer-Code). Die Codes stehen nur dort
+- [x] Offizielle Dokumentationsvorlage verwendet, Kapitelstruktur unverändert (per Skript mit der Vorlage verglichen)
+- [x] `README.md` liegt im obersten Ordner des Repositorys
+- [x] Repository öffentlich. Falls ich es je auf privat stelle: Zugang für `mmeisterhans` und `bkuehnis` einrichten
+- [ ] Nach dem Hochladen beide Dateien auf Moodle nochmals herunterladen und öffnen
 
-`git archive` nimmt nur versionierte Dateien, deshalb fehlen `.env` und `node_modules` automatisch. Alternative:
-auf GitHub «Code → Download ZIP». ZIP danach öffnen und prüfen, dass `README.md`, `src/` und `docs/` enthalten
-sind und keine `.env`.
+Das eigene Skript `npm.cmd run zip-abgabe` ist nur noch eine Probe vor dem Merge. Abgegeben wird die Datei von GitHub.
+
+<details>
+<summary><b>Erster Abgleich mit den Anforderungen vom 08.12.2026</b> (historisch)</summary>
 
 ## Rahmen & Tools
 
@@ -118,26 +330,39 @@ sind und keine `.env`.
 zum Mindestumfang · Umsetzung · Nachweise · Bezug zur Evaluation. Nachweis wenn möglich als erläuterter
 Screenshot, bei Code mit Codestellen. Vor der Abgabe für 4.1.1–4.2.3 nochmals prüfen: 🔲
 
-## Video-Gliederung (Stichworte, kein Sprechtext)
+</details>
 
-Ziel ca. 6–7 Min. (Vorgabe ca. 5, max. 10). Aufnahme auf Handy-Grösse (Browser im iPhone-Format oder echtes
-Handy), vorher `npm run seed` und Spielerauswahl zurücksetzen. **Nur Funktionalität**, kein Code, kein Vorgehen.
+## Video-Drehbuch (Stand 30.12.2026)
 
-| Nr. | Teil                          | Inhalt (Stichworte)                                                                                                                                             | Dauer        |
-| --- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 1   | Einstieg                      | Wozu die App (Winterpause, 2. Mannschaft); Startbildschirm «Wer bist du?»                                                                                       | 0:30         |
-| 2   | Einrichten                    | «Stürmer Test» wählen → Profil mit einem Fehler absenden → Meldung → korrekt speichern → eigene Woche                                                           | 0:45         |
-| 3   | Wochenübersicht               | Wechsel zu Abilasan; Fokus mit Trainer-Tipp, «x von n», hervorgehobene Karte mit Kristall «Heute»/«Nächste» (seit 08.5 blau statt gelb), Status-Icons, Teamziel | 0:40         |
-| 4   | Workflow A                    | Einheit öffnen (Dauer, Ort, Schritte) → erledigt → Pokal, XP, Levelaufstieg → «Rückgängig» → nochmals erledigt → später «Wieder als offen»                      | 1:00         |
-| 5   | Workflow B                    | Andere Einheit → «Auslassen» → neutrale Meldung, Wochenstand bleibt, keine XP → «Rückgängig»                                                                    | 0:30         |
-| 6   | Eigene Aktivität und Feedback | Freitag: Turnier eintragen (Status «Ersetzt») → Feedback «zu schwer» mit Kommentar                                                                              | 0:45         |
-| 7   | Fortschritt                   | Level-Karte, «Mein Fortschritt»: Abzeichen, Serie, Pause-Woche                                                                                                  | 0:30         |
-| 8   | Workflow C (Trainer)          | Trainer-Bereich: Liste mit Status, Ersatz und Feedback → neue Einheit leer absenden (Fehler) → speichern → bearbeiten → löschen mit Bestätigung                 | 1:00         |
-| 9   | Trainingsplan (Trainer)       | «Verteidiger Test» → Vorlage zuweisen → 10 Wochen → Woche anpassen: Übung suchen und ersetzen → Plan entfernen (Bestätigung)                                    | 0:50         |
-| 10  | Spieler mit Plan              | Torwart: Woche n von 10, Plan-Übung mit «Basierend auf …» und Gesundheitshinweis                                                                                | 0:20         |
-| 11  | Fehlerfall und Schluss        | Unbekannte Adresse → deutsche Fehlerseite; kurzer Schluss (was die App leistet)                                                                                 | 0:20         |
-|     | **Summe**                     |                                                                                                                                                                 | **ca. 7:10** |
+Vorgabe: etwa 5 Minuten, höchstens 10, selbst gesprochen, nur Funktionen. Kein Code und kein Vorgehen. Die Sätze sind Vorschläge.
+Die wichtigsten Beschriftungen sind am 30.12.2026 im Code von Paket 30 nachgesehen. Vor der Aufnahme einmal selbst durchspielen: Gefilmt wird eine gekürzte Fassung von rund 5:15 Minuten mit denselben Workflows. Ihre Klickwege liefen am 31.12.2026 auf dem Stand `62e1764` automatisch durch (iPhone-Ansicht, lokale Testdatenbank).
 
-Falls zu lang: Teil 10 und 11 kürzen oder streichen, Teil 6 nur Ersatz zeigen. Je nach Ergebnis des
-Usability-Tests die umgesetzten Verbesserungen und die gewählte Erweiterung einbauen. Vor der Aufnahme prüfen,
-dass alle drei Workflows (A, B, C) vorkommen.
+**Vorbereitung:** Am einfachsten von Montag bis Freitag, am Wochenende heisst die Karte «Nachholen». Beispieldaten frisch. Schon vorher als Trainer anmelden,
+den Code **nie** im Bild eintippen. Als Trainer ein Aufgebot für das nächste Spiel speichern, sonst ist die Aufstellung leer. Fenster in Handybreite oder iPhone-Aufnahme, Mitteilungen aus. Ablauf einmal proben.
+
+| Zeit        | Zeigen (Beschriftung wie in der App)                                                                                                                                         | Sagen (Vorschlag)                                                                                                     |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0:00–0:25   | Startseite, «App direkt ausprobieren», «Flügel mit laufender Woche», Willkommen mit «Verstanden» schliessen                                                                  | «ARDOR XI hilft uns Spielern der 2. Mannschaft, in der Winterpause selbst zu trainieren. Alle Spieler sind erfunden.» |
+| 0:25–0:50   | «Heute»: nächste Einheit mit «Training starten», nächste Belohnung, Woche mit 1 von 3 erledigt, Teamziel                                                                     | «Ich sehe sofort, was als Nächstes ansteht.»                                                                          |
+| 0:50–1:30   | **Workflow A:** «Einheit ansehen, verkürzen oder auslassen», Schritte, «Erledigt» (2 von 3), «Rückgängig» (1 von 3), nochmals «Erledigt»                                     | «Ein Fehler lässt sich sofort korrigieren.»                                                                           |
+| 1:30–1:55   | **Workflow B:** letzte offene Einheit, zuerst den Knopf «Andere Aktivität» zeigen, dann «Heute auslassen» oder «Auslassen», neutrale Meldung                                 | «Auslassen ist in Ordnung. Es zählt nicht als erledigt, aber es gibt keinen Tadel.»                                   |
+| 1:55–2:25   | Dieselbe Einheit «Wieder als offen markieren», dann «Andere Aktivität» eintragen und speichern                                                                               | «Habe ich stattdessen mit Kollegen gespielt, trage ich das ein. Es ersetzt die geplante Einheit und zählt.»           |
+| 2:25–2:55   | Team, «Rangliste der Woche», Regel und «Teilnahme verwalten» zeigen, «In der Rangliste mitmachen», danach «Nicht mehr mitmachen»                                             | «Die Rangliste ist freiwillig und am Anfang aus. Sie zählt nur Einheiten aus dem Wochenplan.»                         |
+| 2:55–3:25   | Profil mit Ganzkörperfigur, Kabine mit Trikotstufen                                                                                                                          | «Mit Saisonpunkten schalte ich Trikots frei. Sie ändern nur das Aussehen.»                                            |
+| 3:25–3:45   | Training › Saisonreise, Team › Spielplan                                                                                                                                     | «Hier sehe ich den Weg bis zum Saisonstart.»                                                                          |
+| 3:45–4:45   | **Workflow C:** Trainer › Planung, «+ Neue Einheit erfassen», leer speichern (sechs Fehler), ausfüllen, «Einheit speichern», bearbeiten, löschen mit «Ja, endgültig löschen» | «Der Trainer plant die Einheiten. Fehler stehen direkt am Feld, gelöscht wird erst nach einer Bestätigung.»           |
+| 4:45–5:10   | Trainer › Spieltag › Aufstellung: Position antippen, vorgeschlagene Person wählen. Danach Spielbericht                                                                       | «Auch Aufstellung und Spielbericht entstehen hier.»                                                                   |
+| Zusatz 25 s | Profil «Neuer Spieler» über «Meine Reise starten»: Position, Training, Spielertyp                                                                                            | «Wer neu beginnt, richtet sich in wenigen Schritten ein.»                                                             |
+| Zusatz 25 s | «Heute» › Wochenabschluss: Wochenquiz beantworten, Wochenrückblick zeigen                                                                                                    | «Am Ende der Woche schaue ich kurz zurück.»                                                                           |
+| Zusatz 30 s | Trainer › Live und Organisation › Einsätze: nur ansehen                                                                                                                      | «Am Spieltag erfasst der Trainer Ereignisse und verteilt die Einsätze.»                                               |
+| 5:10–5:20   | «Heute»                                                                                                                                                                      | «Das ist ARDOR XI.»                                                                                                   |
+
+**Darauf achten:**
+
+- Nach dem Auslassen steht auf der Seite nur «Wieder als offen markieren». «Andere Aktivität» erscheint erst danach wieder.
+- **Nicht sagen**, eine andere Aktivität erhöhe die Rangliste nicht: Ersetzt sie eine geplante Einheit, zählt sie. Nicht gezählt werden nur Trainings,
+  die man unter Training › «Heute eintragen» selbst erstellt.
+- Ein Profil unter «App direkt ausprobieren» startet eine eigene Demo. Was der Trainer erfasst, betrifft den gemeinsamen Beispielspieler und erscheint **nicht** in
+  dieser Demo. Darum nicht sagen «der Spieler sieht das jetzt», und die neue Einheit nur im Trainer-Bereich zeigen.
+- Die drei Zusätze machen das Video vollständiger, sind aber keine Hauptwege. Mit ihnen dauert es rund 6:40 Minuten.
+- Wird es zu lang, zuerst die Zusätze, dann Saisonreise, Spielplan und Aufstellung kürzen. Alle drei Workflows bleiben.

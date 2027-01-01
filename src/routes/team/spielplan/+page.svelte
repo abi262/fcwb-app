@@ -14,8 +14,8 @@
 <AppHeader
 	titel="Spielplan"
 	untertitel="{data.team.name} · {data.team.liga}"
-	zurueckHref="/"
-	zurueckText="Zur Wochenübersicht"
+	zurueckHref="/team"
+	zurueckText="Zum Team"
 />
 
 <main class="inhalt">
@@ -23,7 +23,7 @@
 		<h2 id="woche-titel">Wo stehen wir?</h2>
 		<p class="ohne-abstand">
 			{#if data.aktuelleWoche}
-				Heute ist <strong>Trainingswoche {data.aktuelleWoche}</strong> der Rückrunde.
+				Heute ist <strong>Saisonwoche {data.aktuelleWoche}</strong> der Rückrunde.
 			{:else}
 				Die Rückrunde hat noch nicht begonnen. Erstes Teamtraining am
 				{wochentagVon(data.trainingsstart)}, {datumKurz(data.trainingsstart)}.
@@ -49,7 +49,7 @@
 				<li class="karte spiel" class:vorbei={s.vorbei} class:naechstes={s.id === data.naechstesId}>
 					<p class="wann">
 						<span>{s.wochentag}, {datumKurz(s.datum)} · {s.zeit} Uhr</span>
-						<span class="leise">Woche {s.woche}</span>
+						<span class="leise">Woche&nbsp;{s.woche}</span>
 					</p>
 					<p class="gegner">{s.ort === 'Heim' ? 'Heim gegen' : 'Auswärts bei'} {s.gegner}</p>
 					<p class="details">
@@ -148,6 +148,17 @@
 		justify-content: space-between;
 		gap: 0.5rem;
 		font-weight: 700;
+	}
+	.wann {
+		flex-wrap: wrap;
+	}
+	.wann span:first-child {
+		flex: 1 1 10rem;
+	}
+	/* «Woche 11» stays in one piece */
+	.wann span:last-child {
+		flex: none;
+		overflow-wrap: normal;
 	}
 	.gegner {
 		overflow-wrap: anywhere;

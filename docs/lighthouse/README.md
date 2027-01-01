@@ -4,6 +4,8 @@ Werkzeug: Lighthouse 12 (Kommandozeile, Chromium, **mobile Emulation**: Moto G P
 Befehl: `npx lighthouse <URL> --only-categories=performance,accessibility,best-practices,seo`.
 Die HTML-Berichte in diesem Ordner lassen sich direkt im Browser öffnen.
 
+> Neuste Messung: [Messung 5, Paket 28 (29.12.2026)](#messung-5--paket-28-lokaler-build-29122026).
+
 ## Messung 1 – Live-App vor den Verbesserungen (04.12.2026)
 
 | Seite                   | Performance | Accessibility | Best Practices | SEO | Bericht                                                        |
@@ -76,3 +78,126 @@ Kennzahlen Einstieg und Formular: First Contentful Paint 1.0 s, Largest Contentf
 
 Accessibility, Best Practices und SEO sind in allen Läufen 100. Der Badge gehört nicht zur App und wird auf der
 Live-Seite nur angezeigt, solange Netlify ihn einblendet. Ich ändere deshalb nichts am Code.
+
+## Messung 4 – ARDOR XI, lokaler Build (27.12.2026)
+
+Commit `9acce9f`, Lighthouse 13.7.0, mobil simuliert, Produktions-Build auf meinem PC mit Beispieldaten aus `fcwbDB_test`. **Keine Messung der
+Live-App:** Dort läuft noch der Stand vom 20.12.2026, und die Vorschau lässt sich nicht messen (HTTP 401). «Heute» dreimal gemessen (59, 61, 61),
+die anderen Seiten einmal.
+
+| Seite                                                        | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ------------------------------------------------------------ | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/` ([Bericht](lokal-2026-12-27-heute.html))           | 61          | 100           | 100            | 100 | 2.9 s | 9730 ms |
+| Einheit                                                      | 73          | 100           | 100            | 100 | 1.1 s | 1140 ms |
+| Training                                                     | 100         | 100           | 100            | 100 | 1.1 s | 10 ms   |
+| Rangliste                                                    | 68          | 100           | 100            | 100 | 0.9 s | 4620 ms |
+| Kabine ([Bericht](lokal-2026-12-27-kabine.html))             | 50          | 100           | 100            | 100 | 3.9 s | 9760 ms |
+| Trainer-Übersicht ([Bericht](lokal-2026-12-27-trainer.html)) | 97          | 100           | 100            | 100 | 2.6 s | 10 ms   |
+| Formular `/trainer/neu`                                      | 70          | 100           | 100            | 100 | 0.9 s | 3370 ms |
+| Einstieg `/wer-bist-du`                                      | 70          | 100           | 96             | 100 | 2.6 s | 1610 ms |
+
+LCP = Largest Contentful Paint, TBT = Total Blocking Time. Cumulative Layout Shift ist überall 0.
+
+**Warum die Performance so schwankt:** Fast der ganze Abzug kommt von TBT. In der Aufzeichnung von «Heute» dauert eine einzige Aufgabe im
+Hauptthread 2.8 s, verbraucht dort aber **keine Rechenzeit** (0 ms CPU). Zur gleichen Zeit wartet auch der Zeichen-Thread, und der Grafikprozess
+ist beschäftigt. Der Browser wartet also, statt Code der App auszuführen; Lighthouse rechnet die Wartezeit danach für ein langsames Handy hoch.
+Dafür sprechen auch das schlichte Formular mit 3370 ms und «Training», das in einem früheren Lauf 66 und jetzt 100 erreichte. Mit echter vierfacher
+Drosselung in Playwright dauerte die längste Aufgabe auf «Heute» rund 0.4 bis 0.6 s.
+
+Das spricht für einen Einfluss der Messumgebung. **Bewiesen ist es nicht.** Ohne Animationen und ohne Figuren blieb der Wert ähnlich.
+
+**Sicher bestätigt:** Grosse Figurenbilder kosten Zeit (LCP 2.9 s auf «Heute», 3.9 s in der Kabine; empfohlen sind höchstens 2.5 s). Kleinere
+Bildvarianten wären der nächste Schritt. Nicht umgesetzt, weil das kurz vor der Abgabe viele Bilder und Tests betrifft. Auf
+`/wer-bist-du` ist ein Bild für scharfe Bildschirme etwas zu klein (Best Practices 96).
+
+**Offen:** nach der Veröffentlichung dieselben Seiten auf der Live-App messen.
+
+## Messung 5 – Paket 28, lokaler Build (29.12.2026)
+
+Gleiches Vorgehen wie Messung 4, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_test`. «Heute» dreimal gemessen (62, 62, 64), die anderen Seiten einmal.
+
+| Seite                   | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ----------------------- | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/`               | 62          | 100           | 100            | 100 | 2.8 s | 6090 ms |
+| Einheit                 | 69          | 100           | 100            | 100 | 1.1 s | 3510 ms |
+| Training                | 95          | 100           | 100            | 100 | 1.1 s | 260 ms  |
+| Rangliste               | 75          | 100           | 100            | 100 | 0.9 s | 1320 ms |
+| Kabine                  | 58          | 100           | 100            | 100 | 3.8 s | 3080 ms |
+| Trainer-Übersicht       | 64          | 100           | 100            | 100 | 2.5 s | 4290 ms |
+| Formular `/trainer/neu` | 73          | 100           | 100            | 100 | 0.9 s | 1750 ms |
+| Einstieg `/wer-bist-du` | 74          | 100           | 96             | 100 | 2.6 s | 1030 ms |
+
+**Einordnung:** Paket 28 ändert Reihenfolge und Texte, nicht die Bilder. Die Unterschiede zu Messung 4 gehen in beide Richtungen (Trainer-Übersicht 97 → 64, Rangliste 68 → 75) und
+stammen wieder fast ganz aus TBT. Mit je einem Lauf lässt sich daraus weder eine Verbesserung noch eine Verschlechterung ableiten.
+
+## Messung 6 – Paket 29, lokaler Build (29.12.2026)
+
+Gleiches Vorgehen wie Messung 5, Lighthouse 13.7.0, Beispieldaten aus `fcwbDB_test`. «Heute» dreimal gemessen (71, 95, 96), die anderen Seiten einmal.
+
+| Seite                   | Performance | Accessibility | Best Practices | SEO | LCP   | TBT     |
+| ----------------------- | ----------- | ------------- | -------------- | --- | ----- | ------- |
+| Heute `/`, erster Lauf  | 71          | 100           | 100            | 100 | 1.1 s | 2260 ms |
+| Einheit                 | 100         | 100           | 100            | 100 | 1.1 s | 50 ms   |
+| Training                | 97          | 100           | 100            | 100 | 2.6 s | 30 ms   |
+| Rangliste               | 100         | 100           | 100            | 100 | 1.1 s | 0 ms    |
+| Kabine                  | 69          | 100           | 100            | 100 | 3.9 s | 780 ms  |
+| Trainer-Übersicht       | 96          | 100           | 100            | 100 | 2.7 s | 0 ms    |
+| Formular `/trainer/neu` | 100         | 100           | 100            | 100 | 0.9 s | 0 ms    |
+| Einstieg `/wer-bist-du` | 96          | 100           | 96             | 100 | 2.7 s | 20 ms   |
+
+**Einordnung:** Die Werte sind höher als bei Messung 5. Das ist **kein Beweis für eine schnellere App**: Der Unterschied steckt fast ganz in TBT, das auf diesem PC stark schwankt, wie die drei
+Läufe von «Heute» zeigen. Stabil ist der Befund zur Kabine: Die grosse Figur braucht 3.9 s bis zur vollen Anzeige, empfohlen sind höchstens 2.5 s.
+
+## Messung 7 – Kabine mit kleineren Trikotbildern (29.12.2026, lokal)
+
+**Änderung:** Die Trikotvorschauen sind höchstens 202 px breit, geladen wurden 640 px. Neu gibt es Kopien mit 480 px ([Skript](../../scripts/kits-verkleinern.js)). Die grosse Ansicht benutzt weiter das Original.
+
+| Kabine                                                            | vorher                    | nachher          |
+| ----------------------------------------------------------------- | ------------------------- | ---------------- |
+| Übertragene Datenmenge (Lighthouse)                               | 769 KB                    | 607 KB (−21 %)   |
+| LCP in Lighthouse, mobil simuliert                                | 3.85 bis 3.86 s (5 Läufe) | 3.63 s (2 Läufe) |
+| Figur vollständig geladen, gedrosselt auf 1.6 Mbit/s (je 3 Läufe) | 3.91 bis 3.99 s           | 3.48 bis 3.52 s  |
+| LCP im selben gedrosselten Versuch                                | 2.96 bis 3.01 s           | 2.85 bis 2.91 s  |
+
+**Qualität:** Alte und neue Bilder nebeneinander bei dreifacher Pixeldichte verglichen, kein sichtbarer Unterschied (Prüfung durch die KI).
+
+**Einordnung:** Eine kleine, wiederholbare Verbesserung. Der empfohlene Wert von 2.5 s ist **weiterhin nicht erreicht**. Die Gesamtnote «Performance» schwankte zwischen 64 und 89 und sagt hier nichts aus.
+Eine höhere Ladepriorität für die Figur brachte nichts und wurde wieder entfernt.
+
+## Messung 8 – Kabine, zwei Versuche ohne Übernahme (30.12.2026, lokal)
+
+Gleiche Bedingungen für alle Varianten: Produktions-Build, Chromium, 390 px Breite, gedrosselt auf 1.6 Mbit/s mit 150 ms Verzögerung, abwechselnd gemessen.
+
+| Versuch                                      | LCP vorher      | LCP nachher     | Entscheid |
+| -------------------------------------------- | --------------- | --------------- | --------- |
+| Figur zusätzlich in 704 px, Pixeldichte 1.75 | 2.85 bis 2.90 s | 2.51 bis 2.57 s | verworfen |
+| dasselbe, Pixeldichte 3 (übliche iPhones)    | 2.94 s          | 2.76 bis 2.86 s | verworfen |
+| Trikotkarten mit tieferer Ladepriorität      | 2.81 bis 2.96 s | 2.80 bis 2.93 s | verworfen |
+
+**Warum verworfen:** Die kleineren Figuren wären 88 zusätzliche Dateien (4.3 MB) und helfen auf Handys mit hoher Pixeldichte kaum, weil diese weiter das grosse Bild laden. Die Ladepriorität wirkt nicht messbar.
+Der empfohlene Wert von 2.5 s ist in der Kabine **weiterhin nicht erreicht**. Die Kabine liegt ausserhalb der Workflows A bis C.
+
+## Messung 9 – Paket 30, lokaler Build (30.12.2026)
+
+Lighthouse 13.7.0, Standardwerte für Handys, `fcwbDB_test`, Endstand `40458fb`.
+
+| Seite             | Performance | Accessibility | Best Practices | SEO | LCP   |
+| ----------------- | ----------- | ------------- | -------------- | --- | ----- |
+| Heute (dreimal)   | 72, 72, 68  | 100           | 100            | 100 | 1.1 s |
+| Einheit           | 83          | 100           | 100            | 100 | 1.1 s |
+| Training          | 65          | 100           | 100            | 100 | 2.6 s |
+| Rangliste         | 73          | 100           | 100            | 100 | 1.1 s |
+| Kabine            | 72          | 100           | 100            | 100 | 3.7 s |
+| Trainer-Übersicht | 67          | 100           | 100            | 100 | 2.7 s |
+| Neue Einheit      | 70          | 100           | 100            | 100 | 0.9 s |
+| Startseite        | 75          | 100           | 96             | 100 | 2.7 s |
+
+**Einordnung:** Die Performance war an diesem Tag auf diesem Computer durchgehend tief und schwankte stark, auch mit dem unveränderten Stand von Paket 29. Fünfmal gemessen:
+
+| Seite        | Paket 29           | Paket 30            | LCP beide |
+| ------------ | ------------------ | ------------------- | --------- |
+| Neue Einheit | 90, 93, 72, 70, 81 | 70, 70, 71, 70, 100 | 0.9 s     |
+| Training     | 71, 67, 68, 67, 67 | 65, 65, 66, 67, 75  | 2.6 s     |
+
+Beim Formular liegt Paket 30 im Median tiefer (70 statt 81). Darum habe ich die Rechenzeit der Seiten im Browser zusätzlich direkt gemessen, elfmal abwechselnd: Neue Einheit 78 ms vorher und 76 ms nachher,
+Training 90 und 91 ms. **Die App ist also weder schneller noch langsamer geworden**, der Unterschied stammt aus der schwankenden Sperrzeit (10 bis 7820 ms). Aussagekräftig wird erst eine Messung auf der Live-App.

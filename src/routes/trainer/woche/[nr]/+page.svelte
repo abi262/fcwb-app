@@ -1,23 +1,22 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import Meldung from '#lib/components/Meldung.svelte';
-	import { sperreBeimSenden } from '#lib/formular.js';
+	import { fokusAufFehler, sperreBeimSenden } from '#lib/formular.js';
 
 	let { data, form } = $props();
 
 	let werte = $derived(form?.werte ?? data.werte);
 	let fehler = $derived(form?.fehler ?? {});
 	let anzahlFehler = $derived(Object.keys(fehler).length);
-
-	let formular;
-	$effect(() => {
-		if (anzahlFehler) formular?.querySelector('[aria-invalid="true"]')?.focus();
-	});
 </script>
 
 <svelte:head>
 	<title>Teamwoche {data.nr} bearbeiten · FCWB Rückrunde</title>
 </svelte:head>
+
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
 
 <AppHeader
 	titel="Woche {data.nr} planen"
@@ -27,10 +26,6 @@
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	<section class="karte kopf">
 		<p class="label-klein">
 			Woche {data.nr} · {data.vorlage.titel} · Belastung {data.vorlage.belastung}
@@ -54,6 +49,9 @@
 	<!-- Paket 08: proposals to choose from; copying creates a draft and shows the preview -->
 	<section class="karte vorschlaege" aria-labelledby="vorschlaege-titel">
 		<h2 id="vorschlaege-titel">Vorschläge</h2>
+		<p class="ohne-abstand">
+			<span class="chip">KI-Vorlage, fachlich nicht freigegeben</span>
+		</p>
 		<p class="leise ohne-abstand">
 			Vorläufige Entwürfe. Übernehmen ersetzt nur deinen Entwurf. Spieler sehen ihn erst nach deiner
 			Freigabe.
@@ -74,6 +72,7 @@
 				</ul>
 				{#if !v.gleich}
 					<form method="POST" action="?/vorschlag" {@attach sperreBeimSenden()}>
+						<input type="hidden" name="rev" value={data.rev} />
 						<input type="hidden" name="vorschlag" value={v.id} />
 						<button type="submit" class="btn btn-sekundaer">
 							«{v.label}» in den Entwurf übernehmen
@@ -89,9 +88,10 @@
 		action="?/speichern"
 		novalidate
 		class="formular"
-		bind:this={formular}
+		{@attach fokusAufFehler(fehler)}
 		{@attach sperreBeimSenden()}
 	>
+		<input type="hidden" name="rev" value={data.rev} />
 		{#if anzahlFehler}
 			<p class="fehler-zusammenfassung" role="alert">
 				Bitte prüfe die markierten Felder ({anzahlFehler}).

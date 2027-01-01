@@ -5,9 +5,9 @@ priorisiert: **1 = vor jeder Nutzung mit echten Spielern klären**, 2 = vor dem 
 Entscheiden muss der Projektinhaber, bei fachlichen Punkten mit dem Trainer. Der Assistent hat diese Punkte bewusst
 nicht entschieden (Entscheid E6: offene Punkte dokumentieren, nicht umsetzen).
 
-## Nachtrag 20.12.2026 · Aaron-Update
+## Nachtrag 20.12.2026 · Trainer-Update
 
-Aarons neuere Entscheide aus dem Trainergespräch (wie Abi sie in `07-App-Entwurf/Aaron-Update` festgehalten hat) gehen
+Retos neuere Entscheide aus dem Trainergespräch (wie Abi sie in `07-App-Entwurf/Trainer-Update` festgehalten hat) gehen
 Paket 07 vor. Umgesetzt auf `feat/anpfiff-vorschau`:
 
 - **Saisonstart Montag, 18.01.2027**, Training Dienstag und Donnerstag je 90 Minuten (erstes Training 19.01.). Spiele
@@ -16,15 +16,15 @@ Paket 07 vor. Umgesetzt auf `feat/anpfiff-vorschau`:
 - **«Ausgelassen» gibt 0 Statuspunkte und zieht nie Punkte ab.** Erledigt, Ersatz oder Pause geben 20, höchstens einmal
   pro Woche; Quiz und Rückblick je 10. Höchstens 480, Ranggrenzen unverändert. Keine rückwirkende Neuberechnung nötig:
   Die Punkte werden laufend berechnet, der gespeicherte Verlauf enthält keine ausgelassenen Wochen. Erledigt Punkt 5.
-- **Clips:** Aaron beurteilt alle drei als gut, sie sind als fachlich freigegeben für die Vorschau eingetragen.
+- **Clips:** Reto beurteilt alle drei als gut, sie sind als fachlich freigegeben für die Vorschau eingetragen.
 - **Wappen:** Zustimmung des Präsidenten laut Abi. Die KI-generierten Trikot- und Figurenbilder bleiben ein eigener Entscheid (Punkt 4).
 - **Navigation am Handy unten** wie im Prototyp, am Desktop oben. Erledigt Punkt 7 (siehe dort).
 
 Neu offen, je ein eigener Entscheid:
 
-- Thema und Einheiten von **Woche 1**; Einheiten der **Spielwochen 11 und 12** (prüft Aaron).
-- **Selbsttest alle zwei Wochen:** nur ein Vorschlag, bis Aaron eine Übung auswählt; Testresultate geben keine Saisonpunkte.
-- **Welche Fortschrittswerte der Trainer sieht** (Aaron möchte Wochenfokus und Fortschritt sehen; vor dem Teampilot
+- Thema und Einheiten von **Woche 1**; Einheiten der **Spielwochen 11 und 12** (prüft Reto).
+- **Selbsttest alle zwei Wochen:** nur ein Vorschlag, bis Reto eine Übung auswählt; Testresultate geben keine Saisonpunkte.
+- **Welche Fortschrittswerte der Trainer sieht** (Reto möchte Wochenfokus und Fortschritt sehen; vor dem Teampilot
   klären). Private Notizen und Rückblicke bleiben privat.
 - **Echter Einsatz mit der Mannschaft** (heute nur Vorschau mit Beispieldaten).
 
@@ -51,8 +51,8 @@ Neu offen, je ein eigener Entscheid:
    Startseite und die Wochennummern im Spielplan (Trainingsspiel Woche 6, erstes Meisterschaftsspiel Woche 12). Ist der
    Start anders, verschiebt sich alles. Den Start und die 12 Wochenschwerpunkte (4-3-3, Dienstag/Donnerstag) muss der
    Trainer bestätigen.
-3. **Freigaben von Videos und Wappen.** Stand 20.12.2026: Aaron hat die drei Clips fachlich freigegeben, der Präsident
-   hat laut Abi dem Wappen zugestimmt. Ursprünglicher Stand: Die drei Clips sind Entwürfe. Aaron gibt sie einzeln frei, das ist technisch
+3. **Freigaben von Videos und Wappen.** Stand 20.12.2026: Reto hat die drei Clips fachlich freigegeben, der Präsident
+   hat laut Abi dem Wappen zugestimmt. Ursprünglicher Stand: Die drei Clips sind Entwürfe. Reto gibt sie einzeln frei, das ist technisch
    umgesetzt. Die Dateien liegen nur lokal und nicht im Repository (E3). Offen ist:
    - Dürfen die Clips öffentlich ins Repository und auf Netlify?
    - Die freigegebene Wappendatei des Vereins (SVG oder transparentes PNG) fehlt noch.
@@ -62,7 +62,7 @@ Neu offen, je ein eigener Entscheid:
 
 ## Priorität 2 · vor dem nächsten Test
 
-5. ~~**Widerspruch Paket 07 ↔ bisherige Regel «Ausgelassen wird nie belohnt».**~~ Erledigt am 20.12.2026: Aaron
+5. ~~**Widerspruch Paket 07 ↔ bisherige Regel «Ausgelassen wird nie belohnt».**~~ Erledigt am 20.12.2026: Reto
    entscheidet 0 Statuspunkte für «Ausgelassen», ohne Abzug (Nachtrag oben). Früherer Stand: Paket 07 gibt 20 Saisonpunkte für einen
    erfassten Wochenstatus, auch für «Ausgelassen». Umgesetzt ist es so:
    - Die Punkte gibt es für ehrliches Erfassen.

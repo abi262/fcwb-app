@@ -1,5 +1,7 @@
 <script>
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import Hueftheben from '#lib/components/Hueftheben.svelte';
+	import { HUEFTHEBEN } from '#lib/uebungsvideos.js';
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
@@ -10,20 +12,21 @@
 	<title>Übungsvideos freigeben · Trainer-Bereich · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if data.meldung}
+	<Meldung oben text={data.meldung} schliessenHref="/trainer/videos" />
+{/if}
+{#if form?.fehler}
+	<Meldung oben typ="fehler" text={form.fehler} />
+{/if}
+
 <AppHeader
 	titel="Übungsvideos"
 	untertitel="Einzeln prüfen und freigeben"
-	zurueckHref="/trainer"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckHref="/trainer?bereich=planung"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">
-	{#if data.meldung}
-		<Meldung text={data.meldung} schliessenHref="/trainer/videos" />
-	{/if}
-	{#if form?.fehler}
-		<Meldung typ="fehler" text={form.fehler} />
-	{/if}
 	<p class="leise ohne-abstand">
 		Schau dir jeden Clip an, bevor du ihn freigibst. Die Spieler sehen ein Video nur, wenn es
 		freigegeben ist und die Datei vorhanden ist. Die Textanleitung sehen sie immer.
@@ -39,6 +42,13 @@
 						? 'vorhanden'
 						: 'fehlt'}
 				</p>
+				{#if c.id === HUEFTHEBEN.clip}
+					<!-- so the trainer sees and checks exactly what the players see -->
+					<details>
+						<summary>Bildfolge der Spieler ansehen</summary>
+						<Hueftheben />
+					</details>
+				{/if}
 				{#if c.video && !c.freigegeben}
 					<a class="leise" href={`/videos/uebungen/${c.id}.mp4`} target="_blank" rel="noopener">
 						Clip ansehen (neues Fenster)
@@ -80,5 +90,13 @@
 	}
 	h2 {
 		margin: 0;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--akzent-text);
+		font-weight: 700;
+		cursor: pointer;
 	}
 </style>

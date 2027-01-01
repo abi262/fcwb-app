@@ -1,7 +1,7 @@
 # Checkliste Testtag (Usability-Test Runde 2, 17.–20.12.2026)
 
 > Zum Ausdrucken. Gehört zu [docs/usability-test.md](../usability-test.md) und dem
-> [Moderationsleitfaden](moderationsleitfaden.md). Datum und Ort des Testtags: 🔲
+> [Moderationsleitfaden](moderationsleitfaden.md). Kurzfassung pro Person: [Testablauf Runde 2](../testablauf-runde2.md). Vorlage für Runde 2, durchgeführt vom 17. bis 20.12.2026
 
 ## Am Vortag
 

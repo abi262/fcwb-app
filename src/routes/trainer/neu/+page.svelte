@@ -4,7 +4,7 @@
 	import Meldung from '#lib/components/Meldung.svelte';
 	import { LEERE_WERTE } from '#lib/validation.js';
 
-	let { form } = $props();
+	let { data, form } = $props();
 
 	// After a validation error the server sends back the entered values and the errors
 	let werte = $derived(form?.werte ?? LEERE_WERTE);
@@ -15,12 +15,22 @@
 	<title>Neue Einheit erfassen · FCWB Rückrunde</title>
 </svelte:head>
 
-<AppHeader titel="Neue Einheit erfassen" zurueckHref="/trainer" zurueckText="Zum Trainer-Bereich" />
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
+<AppHeader
+	titel="Neue Einheit erfassen"
+	zurueckHref="/trainer?bereich=planung"
+	zurueckText="Zur Planung"
+/>
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
-	<EinheitFormular {werte} {fehler} action="?/erfassen" submitText="Einheit speichern" />
+	<EinheitFormular
+		{werte}
+		{fehler}
+		fuer={data.fuer}
+		action="?/erfassen"
+		submitText="Einheit speichern"
+	/>
 </main>

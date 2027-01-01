@@ -7,21 +7,24 @@ test('team page: 4-3-3, role of the own position, no draft, game of the week', a
 	startseite
 }) => {
 	await startseite();
+	// ARDOR XI (A1): Team is a tab of the main navigation now (before: «Mehr» → Team)
 	await page
 		.getByRole('navigation', { name: 'Hauptnavigation' })
-		.getByRole('link', { name: 'Mehr' })
+		.getByRole('link', { name: 'Team' })
 		.click();
-	await page.getByRole('link', { name: /^Team/ }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Team' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: '4-3-3', exact: true })).toBeVisible();
 	// the test player plays on the wing
-	await expect(page.getByText('Für dich · Flügel')).toBeVisible();
+	await expect(page.getByText('Deine Rolle im 4-3-3 · Flügel')).toBeVisible();
 	// week 5 is not released in the sample data: no draft content for players
 	await expect(
-		page.getByText('Teamwoche 5: Aaron hat den Schwerpunkt noch nicht freigegeben.')
+		page.getByText('Teamwoche 5: Reto hat den Schwerpunkt noch nicht freigegeben.')
 	).toBeVisible();
 	await expect(page.getByText('Rückpass als gemeinsames Pressingsignal')).toHaveCount(0);
-	await expect(page.getByText(/Diese Woche:.*Trainingsspiel: Sonntag, 21\.02\.2027/)).toBeVisible();
+	// Paket 29: the game of the week is a poster
+	const spiel = page.getByRole('region', { name: 'Spiel dieser Woche' });
+	await expect(spiel).toContainText('Trainingsspiel');
+	await expect(spiel).toContainText(/Sonntag, 21\.02\.2027/);
 	await expect(page.getByText('Spielwoche · Erholung als Standard')).toBeVisible();
 
 	const ergebnis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

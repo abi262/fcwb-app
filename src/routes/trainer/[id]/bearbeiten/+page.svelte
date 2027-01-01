@@ -15,18 +15,18 @@
 	<title>Einheit bearbeiten · FCWB Rückrunde</title>
 </svelte:head>
 
+{#if form?.allgemein}
+	<Meldung oben typ="fehler" text={form.allgemein} />
+{/if}
+
 <AppHeader
 	titel="Einheit bearbeiten"
 	untertitel={data.einheit.titel}
-	zurueckHref="/trainer"
-	zurueckText="Zum Trainer-Bereich"
+	zurueckHref="/trainer?bereich=planung"
+	zurueckText="Zur Planung"
 />
 
 <main class="inhalt">
-	{#if form?.allgemein}
-		<Meldung typ="fehler" text={form.allgemein} />
-	{/if}
-
 	{#if data.loeschenBestaetigen}
 		<!-- Confirmation step: deleting cannot be undone -->
 		<section class="karte loeschen-bestaetigen" aria-labelledby="loeschen-titel">
@@ -42,7 +42,13 @@
 			</div>
 		</section>
 	{:else}
-		<EinheitFormular {werte} {fehler} action="?/speichern" submitText="Änderungen speichern" />
+		<EinheitFormular
+			{werte}
+			{fehler}
+			fuer={data.fuer}
+			action="?/speichern"
+			submitText="Änderungen speichern"
+		/>
 
 		<section class="loeschen-bereich" aria-labelledby="loeschen-bereich-titel">
 			<h2 id="loeschen-bereich-titel">Einheit entfernen</h2>

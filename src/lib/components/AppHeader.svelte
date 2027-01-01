@@ -1,9 +1,12 @@
 <script>
-	// Blue header on every page (design variant "Trikot": jersey stripes and the club crest).
+	// Blue header on every page (design variant "Trikot": jersey stripes). Paket 23: ARDOR XI logo everywhere,
+	// the club crest only on the team page. Paket 29: team picture of the eight fictional figures there.
 	// Optional back link ("← Zur Wochenübersicht"). ueberlappend: extra space at the bottom,
 	// so the first card of the weekly overview can overlap the header.
 	// aktionHref/aktionText: optional link next to the title, visible without scrolling
 	// (finding R1-1: the trainer area was hard to find at the bottom of the page).
+	import ArdorMarke from './ArdorMarke.svelte';
+	import Vereinsabzeichen from './Vereinsabzeichen.svelte';
 	let {
 		titel,
 		untertitel = '',
@@ -16,13 +19,17 @@
 </script>
 
 <header class="app-header" class:ueberlappend>
-	<div class="header-inhalt">
+	<div class="header-inhalt" class:team={titel === 'Team'}>
+		{#if titel === 'Team'}<img
+				class="banner"
+				src="/ardor29/team.webp"
+				alt=""
+				width="1200"
+				height="640"
+			/>{/if}
 		<p class="marke">
-			<!-- Crest used with the club's permission; decorative, the text names the club.
-			     Since 4.1.5 the PNG delivered by the club contact (whole crest, original aspect ratio);
-			     the former static/fcwb-logo.jpg stays in the repository as the original. -->
-			<img class="logo" src="/fcwb/vereinswappen.png" alt="" width="40" height="40" />
-			<span>FCWB · 2. Mannschaft · Rückrunde</span>
+			<ArdorMarke verein="FCWB · 2. Mannschaft · Rückrunde" />
+			{#if titel === 'Team'}<Vereinsabzeichen groesse={36} />{/if}
 		</p>
 		{#if zurueckHref}
 			<a class="zurueck" href={zurueckHref}>← {zurueckText}</a>
@@ -44,13 +51,57 @@
 </header>
 
 <style>
+	/* team picture between two dark areas, so logo, title and text keep their contrast */
+	.team {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		min-height: 236px;
+		background: var(--hintergrund);
+		overflow: hidden;
+	}
+	.team .marke {
+		justify-content: space-between;
+	}
+	.team h1 {
+		margin-top: auto;
+	}
+	.team .marke,
+	.team h1,
+	.team .unterzeile {
+		position: relative;
+		text-shadow: 0 2px 4px var(--hintergrund);
+	}
+	.team::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(
+			var(--hintergrund) 12%,
+			transparent 38% 52%,
+			color-mix(in srgb, var(--hintergrund) 88%, transparent) 78%,
+			var(--hintergrund)
+		);
+	}
+	.banner {
+		position: absolute;
+		inset: 2.6rem 0 auto;
+		z-index: -1;
+		width: 100%;
+		height: 190px;
+		object-fit: cover;
+		object-position: 50% 12%;
+		pointer-events: none;
+	}
 	.app-header {
 		color: var(--auf-farbe);
-		/* jersey stripes on the FCWB blue: dark stripes (light ones would lower the contrast of the
-		   white text below 4.5:1); the lightest spot is the FCWB blue itself (4.66:1) */
+		/* jersey stripes: dark stripes (light ones would lower the contrast of the
+		   white text below 4.5:1); the lightest spot is --blau-dunkel (white 8:1) */
 		background:
 			repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.1) 0 14px, transparent 14px 34px),
-			linear-gradient(160deg, var(--blau) 0%, var(--blau-tief) 78%);
+			linear-gradient(160deg, var(--blau-dunkel) 0%, var(--blau-tief) 78%);
 		border-bottom: 1px solid var(--rand-leicht);
 	}
 	.header-inhalt {
@@ -66,16 +117,6 @@
 		align-items: center;
 		gap: var(--abstand-2);
 		margin: 0 0 var(--abstand-2);
-		font-size: 0.75rem;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-	.logo {
-		width: 40px;
-		height: 40px;
-		object-fit: contain;
-		flex: none;
 	}
 	.zurueck {
 		display: inline-flex;
@@ -106,7 +147,7 @@
 		padding: 0 var(--abstand-3);
 		border: 1px solid rgb(255 255 255 / 0.7);
 		border-radius: var(--radius-rund);
-		background: rgb(7 15 32 / 0.25);
+		background: color-mix(in srgb, var(--hintergrund) 25%, transparent);
 		color: var(--auf-farbe);
 		font-size: 0.9rem;
 		font-weight: 700;
@@ -115,7 +156,7 @@
 	.aktion:hover {
 		text-decoration: underline;
 	}
-	/* On the blue header the dark blue focus ring would be invisible: use white */
+	/* On the header the focus ring is white */
 	.aktion:focus-visible,
 	.zurueck:focus-visible {
 		outline-color: var(--auf-farbe);

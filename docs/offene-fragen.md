@@ -13,7 +13,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 3. **Kap. 6 insgesamt freigeben.**
    - Kontext: Der Agent hat 6.1 und 6.2 aus Logbuch und Git-Verlauf ergänzt (Tabelle «Anteil der KI / Mein Anteil» pro Erweiterung, Handlungsspielraum, Eingriffe, Sitzung vom 09.12.). 6.3 ist unverändert.
    - Vorschlag: Lesen und Formulierungen anpassen; 6.3 nach dem Test um die Erfahrungen ab 04.12. ergänzen (Agent mit Terminal, Plan-Modus, Issues/PRs).
-4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.**
+4. **Skizzen-Fotos (Kap. 3.2): Vornamen der Mitstudierenden sichtbar.** _Entschieden am 29.12.2026 (ich): Vornamen auf drei Fotos überdeckt, Originale nur lokal._
    - Kontext: Auf den Fotos aus Übung 9 stehen die Vornamen der Personen, die beim Dot-Voting Punkte gegeben haben. Der Auftrag lautete, den Inhalt der Abgabe nicht zu verändern; deshalb sind die Fotos unverändert.
    - Vorschlag: Entweder so lassen (Vornamen, eigene Abgabe) oder die zwei Stellen überdecken; das kann der Agent mit dem bestehenden Skript machen.
 5. **Template-Abweichung: eigenes Unterkapitel 3.4.3 «Setup, Tests und Qualitätssicherung».**
@@ -97,7 +97,7 @@ Gesammelt vom KI-Agenten in der selbstständigen Sitzung vom 09.12.2026, währen
 24. **Fehlende Angaben zum Ablauf.**
     - Kontext: Nicht bekannt sind das Gerät, die Art der Hilfe bei S11 und S12, ob vor jeder Person geseedet wurde und der Gesamteindruck (Feld leer).
     - Vorschlag: Falls ich mich sicher erinnere, in Abschnitt 9.1 bzw. 9.2 ergänzen; sonst «nicht notiert» lassen. Am wichtigsten ist, wobei P1 bei S11 Hilfe brauchte.
-25. **Protokollbilder: Herkunft und Beschriftung.**
+25. ~~**Protokollbilder: Herkunft und Beschriftung.**~~ Beantwortet am 30.12.2026: Ich habe die Protokolle selbst erhoben und aufgenommen. Was belegt ist und was nicht, steht in [Abschnitt 9.2](usability-test.md#92-protokolle).
     - Kontext: Die zwei PNG sind Bilder des digital ausgefüllten Protokolls. Bei P2 ist ein Name unkenntlich gemacht. In den Metadaten steht, dass die Dateien über Claude ausgegeben und möglicherweise bearbeitet wurden. Auf dem Bild von P2 steht zudem die Überschrift «Protokoll Testperson 1», bei P1 fehlt der Kopf.
     - Vorschlag: Die unbearbeiteten Originale privat aufbewahren (nicht im Repo), falls jemand die Nachweise prüfen will. Kurz bestätigen, dass ausser dem Namen nichts geändert wurde und P1/P2 richtig zugeordnet sind.
 26. ~~**Issue-Entwürfe für die Befunde ab «mittel».**~~ Erledigt am 16.12.2026: angelegt als [#26](https://github.com/abi262/fcwb-app/issues/26), [#27](https://github.com/abi262/fcwb-app/issues/27) und [#28](https://github.com/abi262/fcwb-app/issues/28), umgesetzt auf `fix/korrekturen-runde1` (R1-1 als Link in der Kopfzeile, R1-3 als «Andere Aktivität»).
@@ -201,3 +201,181 @@ entschieden.
     - Kontext: Die E2E-Tests liefen bisher gegen `fcwbDB_test` auf dem Atlas-Cluster der Live-Datenbank. Seit 08.5 läuft
       lokal eine eigene MongoDB (Entscheid E1), geschützt durch `FCWB_NUR_LOKAL=1` in `.env.test`.
     - Vorschlag: So beibehalten und im README 3.4.3 als Standard beschreiben (ist ergänzt).
+
+## I) ARDOR XI (21.12.2026)
+
+42. **OVR-Formel, Zusatzmission und Gold-Regel bestätigen.**
+    - Kontext: Vorerst als Vorschlag umgesetzt (dein Entscheid vom 21.12.). Schalter `OVR_VORSCHLAG` in
+      `src/lib/ovr.js`; Mission ohne Punkte in `src/lib/mission.js`; Gold nur für Rang SS (`rahmenFarbe`).
+    - Vorschlag: Dem Trainer vorlegen; bei Ablehnung OVR ausblenden (`OVR_VORSCHLAG = false`).
+43. **Trainer-Code für eine spätere Netlify-Vorschau.**
+    - Kontext: Ohne `TRAINER_CODE` (mindestens 8 Zeichen) ist der Trainer-Bereich gesperrt und die Anmeldung meldet
+      «nicht eingerichtet». Der Code gehört nie ins Repository.
+    - Vorschlag: Vor einem Push den Code selbst im Netlify-UI als Umgebungsvariable setzen.
+44. **Historische Dokumente mit «Abilasan» als Beispielspieler.**
+    - Kontext: README und Seed nennen jetzt «Flügel Test». Testprotokolle, Aufgabenblätter und das Logbuch von Runde 1
+      und 2 beschreiben den damaligen Stand und sind unverändert.
+    - Vorschlag: So lassen (sie dokumentieren die getestete Version). Live zeigt die App erst nach deinem `npm run seed`
+      den neuen Namen.
+45. **Issues A0–A7.**
+    - Kontext: Die GitHub-CLI ist nicht angemeldet; Entwürfe in `docs/issues/ardor-xi.md`, Commits mit «issue pending».
+    - Vorschlag: Issues anlegen und die Nummern im PR nennen.
+46. **Rückmeldungen neben SpielerPlus.**
+    - Kontext: Paket 09 sah SpielerPlus als verbindlich vor. In der App steht deshalb «Vorschau: Verbindlich bleibt
+      SpielerPlus».
+    - Vorschlag: Mit dem Trainer klären, ob die App später SpielerPlus ersetzen oder nur ergänzen soll.
+
+## J) ARDOR XI · Pakete 13–15 (21.12.2026)
+
+47. **Gewichte für Torwart, Verteidigung und Sturm.**
+    - Kontext: Paket 13 nennt Gewichte nur für Flügel und Mittelfeld; die übrigen sind ein KI-Vorschlag und in der App
+      als «Vorschlag» markiert (src/lib/entwicklung.js).
+    - Vorschlag: Mit dem Trainer bestätigen oder anpassen.
+48. **Zuordnung Übungskategorie → Attribut.**
+    - Kontext: Ausdauer → Ausdauer; Antritt → Tempo, Agilität; Kraft/Rumpf → Kraft, Stabilität; Prävention →
+      Stabilität, Reaktion (KI-Vorschlag).
+    - Vorschlag: Mit dem Trainer prüfen.
+49. **Wer vergibt Captain und weitere Sondereditionen?**
+    - Kontext: Nur Captain ist über die Schnittstelle für Paket 16 vergebbar; alle anderen bleiben Vorschau.
+    - Vorschlag: Im Trainerbereich (Paket 16) entscheiden.
+50. **Wie oft braucht es die eigene Wahl bei Gleichstand?**
+    - Kontext: Rechnerisch in 15.56 % (Haupttyp) bzw. 22.05 % (Nebentyp) aller Kombinationen; echte Antworten sind
+      nicht gleich verteilt.
+    - Vorschlag: Im Usability-Test beobachten (Aufgabenblatt P5).
+51. **Enter vor dem vollständigen Laden besiegelt den Pakt per Klick.**
+    - Kontext: Bevor JavaScript geladen ist, sendet der Knopf ohne Halten («klick»); das ist die gewollte Alternative
+      ohne JavaScript, wird aber als «klick» statt «tastatur» gespeichert.
+    - Vorschlag: So lassen; die Art des Siegels hat keine Folgen.
+52. **OVR beim Saisonwechsel.**
+    - Kontext: Übertrag von OVR und Attributen ist offen (saisonUebergang() nennt ihn als offen).
+    - Vorschlag: Vor der nächsten Saison mit dem Trainer entscheiden.
+53. **Bildrechte für eine spätere Veröffentlichung.** _Geklärt am 29.12.2026 (ich): siehe Fragen 56 und 70. Personalisierte Figuren bleiben ausschliesslich lokal._
+    - Kontext: Personalisierte Figuren, Logo, Karte und Wappen sind lokal; öffentlich nur gezeichnete SVG-Figuren.
+    - Vorschlag: Vor einer Veröffentlichung Freigaben einzeln schriftlich festhalten.
+54. **Issues für die Pakete 13–15.**
+    - Kontext: Commits tragen «issue pending», weil die GitHub-CLI nicht angemeldet ist.
+    - Vorschlag: Issues anlegen und im PR nennen.
+55. **Übungsclips in einem Build.**
+    - Kontext: Die Clips liegen im git-ignorierten Ordner static/videos/. Seit dem Build-Schutz (Pakete 13–15)
+      fehlt dieser Ordner in jedem Build von `npm run build`; die App zeigt dort deshalb überall «Video folgt.».
+      Mit `npm run dev` erscheinen die Clips lokal weiterhin. Auf Netlify war das schon vorher so (Ordner nicht im
+      Repo). Seit Paket 16 kopiert der Build nur eine öffentliche Kopie von static/ ohne lokale Ordner.
+    - Vorschlag: Erst wenn Trainer und gefilmte Person die Veröffentlichung freigeben, die Clips in einen öffentlichen
+      Ordner verschieben und `videos` aus scripts/build-schutz.js streichen.
+    - (Text am 21.12.2026 repariert: Eine frühere Fassung enthielt durch einen Schreibfehler der KI Steuerzeichen.)
+
+## Paket 16 · Trainerbereich und Codex-Review (21.12.2026)
+
+56. **Schriftliche Freigabe für das Vereinswappen.** _Geklärt am 29.12.2026 (ich): Die Zustimmung des Präsidenten umfasst die öffentliche App, die angepassten Wappen auf den Trikots und die Veröffentlichung im GitHub-Repository._
+    - Kontext: Laut Projektleitung hat der Präsident der App mündlich zugestimmt. Ob das auch die öffentliche
+      Verwendung im Repository und auf Netlify abdeckt, ist nicht schriftlich bestätigt. Deshalb liegt das Wappen
+      seit Paket 16 nur lokal (static/lokal/fcwb/); öffentliche Builds zeigen ein neutrales SVG-Abzeichen «FCWB».
+      Die Git-Historie enthält die früheren Fassungen weiterhin (bewusst nicht umgeschrieben).
+    - **Nachtrag 27.12.2026 (meine Angabe):** Der Präsident hat mir die Nutzung per Chat erlaubt. Der Chat bleibt privat, die KI hat ihn nicht
+      gesehen. Noch zu klären ist der Umfang: öffentliche Website, öffentliches Repository mit Verlauf und alten Screenshots (Frage 59),
+      veränderte Darstellung auf den Trikots E und D, Dauer nach der Abgabe.
+    - Vorschlag: kurz nachfragen: «Gilt deine Erlaubnis auch für die öffentliche Website, das öffentliche GitHub-Repository mit den bisherigen
+      Bildern und das leicht veränderte Wappen auf den Trikots, auch nach der Abgabe?» Bis dahin bleibt das neutrale Abzeichen.
+57. **Rechte an den Trikotbildern.** _Geklärt am 29.12.2026 (ich): eigenes ChatGPT-Konto, eigene Vorlagen, angepasstes Wappen vom Präsidenten erlaubt._
+    - Kontext: Acht Trikot- und zwei Torwartbilder (KI-generiert, Herkunft nicht dokumentiert) liegen seit Paket 16
+      nur lokal; öffentlich zeichnet die App die Trikots als SVG-Figur.
+    - Vorschlag: Herkunft und Nutzungsrechte klären, erst dann wieder öffentlich verwenden.
+58. **CO_TRAINER_CODE in Netlify.**
+    - Kontext: Ohne gesetzten Code gibt es nur den Trainer. Setzen kann ihn nur die Projektleitung.
+    - Vorschlag: Vor dem Trainertest in Netlify (und lokal in .env) einen eigenen Code setzen, nicht denselben wie
+      TRAINER_CODE.
+59. **Lighthouse-Berichte und ältere Screenshots mit dem Wappen.** _Geklärt am 29.12.2026 (ich): durch Frage 56 abgedeckt, die Dateien bleiben._
+    - Kontext: Die Berichte in docs/lighthouse/ enthalten Bildschirmfotos mit dem Wappen als eingebettete Bilder.
+      `npm run pruefe:repo` meldet sie als dokumentierte Ausnahme, bricht aber nicht ab. Auch die Screenshots in
+      docs/screenshots/ (runde1, vorher, anpfiff, paket-08-5, ardor-xi) zeigen das Wappen im Kopf. Die Screenshots
+      der Pakete 13–15 sind seit Paket 16 neu aufgenommen (JPEG, neutrales Abzeichen); die alten PNG liegen lokal
+      ausserhalb des Repos.
+    - Vorschlag: Mit Punkt 56 entscheiden; bei fehlender Freigabe Berichte und Screenshots neu erzeugen.
+60. **Fachliche Freigabe der Trainingsvorlagen und Ersatzvorschläge.**
+    - Kontext: Vorschläge der Teamwochen sind als «KI-Vorlage, fachlich nicht freigegeben» markiert. Die Reihenfolge
+      der Ersatzvorschläge (Stammposition vor positionsfremd vor eingesetzt) ist ein KI-Vorschlag.
+    - Vorschlag: Im Trainertest mit dem Trainer prüfen.
+61. **Nicht umgesetzt aus Paket 16 (P2/P3).**
+    - Zusätzliche Planungsfelder (Intensität, Spieleranzahl, Material, Aufbau, Coaching, einfacher/schwerer) und
+      kombinierbare Philosophien; eigene Formation, Laufwege; Spielerentwicklung und gezieltes Feedback (B8);
+      Druck-CSS, CSV- und PNG-Export (B9); echte Benachrichtigungen, persönliche Zugänge, weitere Teams.
+    - Vorschlag: Nach dem Trainertest priorisieren.
+62. **Issues für Paket 16.**
+    - Kontext: Commits tragen «issue pending». Branch `feat/ardor-xi-16-quality` ist lokal, nicht gepusht.
+    - Vorschlag: Issues anlegen und im PR nennen.
+63. **Abwehrrollen (Paket 21).**
+    - Kontext: «Innen», «Aussen» und «Flexibel» ordnen nur die Ersatzvorschläge. Trainingsregeln je Rolle fehlen.
+    - Vorschlag: Mit dem Trainer klären, ob sich das Training unterscheiden soll.
+64. **Wissens-XP für das Quiz (Paket 21).**
+    - Kontext: Das Quiz gibt 10 Saisonpunkte, aber keine XP. XP bleiben an Trainingsminuten gebunden.
+    - Vorschlag: Erst nach den Nutzertests entscheiden.
+65. **Anmeldefrist für Helfereinsätze (Paket 21).**
+    - Kontext: Die App zeigt nur die Tage bis zum Einsatz, keine eigene Frist.
+    - Vorschlag: Im Trainertest fragen, ob eine Frist nötig ist.
+66. **Weitere Übungen in Bildern (Paket 22).**
+    - Kontext: Hüftheben ist das Muster. Der Trainer hat die Haltung noch nicht geprüft.
+    - Vorschlag: Nach seiner Prüfung zwei bis drei weitere Übungen wählen, die TR2 nennt.
+67. **Neun Fragen als Voreinstellung (Paket 22).**
+    - Kontext: Neun Fragen sind vorausgewählt und etwas weniger gleichmässig als zwölf.
+    - Vorschlag: Nach der Nachprüfung entscheiden, ob es dabei bleibt.
+68. **Übungstexte und Zeichnungen (Paket 23).**
+    - Kontext: Aufbau, Fehler und Varianten zu 25 Übungen sind ein KI-Entwurf. Zwei Videoquellen sind geöffnet, aber
+      nicht fachlich geprüft.
+    - Vorschlag: Der Trainer prüft zuerst die acht Übungen mit Zeichnung.
+69. **Trainingseinheit mit Phasen planen (Paket 23).**
+    - Kontext: Eine Einheit mit Einleitung, Hauptteil und Ausklang lässt sich nicht als Ganzes planen.
+    - Vorschlag: Im Trainertest fragen, ob das fehlt, bevor etwas gebaut wird.
+70. **Nutzungsrechte der KI-Bilder (Paket 23).** _Geklärt am 29.12.2026 (ich): alle KI-Bilder mit meinem eigenen ChatGPT-Konto, Vorlagen nur eigene Beschreibungen und eigenes Bildmaterial. [Rechteverzeichnis](rechte-und-quellen.md)._
+    - Kontext: Trikots, Coach, Karte und Logo sind ohne Vereinswappen zur Veröffentlichung vorbereitet.
+    - Vorschlag: Ich bestätige die Rechte vor dem Push schriftlich.
+71. **MongoDB-Treiber aktualisieren (Paket 23, Sicherheit).** _Nachtrag 29.12.2026: Die Aussage «ohne SRV» unten war nicht belegt. Neue [Bewertung mit Möglichkeiten](sicherheit-datenbanktreiber.md). Offen: Womit beginnt `DB_URI` in Netlify?_
+    - Kontext: `npm audit` meldet eine kritische Lücke im Treiber `mongodb` 6.22 (SRV- und OIDC-Umleitung). Hier
+      nicht ausnutzbar, weil die Verbindung ein fester Adress-String ohne SRV und OIDC ist. Der Fix ist ein grosser
+      Versionssprung auf 8.0 (neue Abhängigkeit, mögliche Anpassungen).
+    - Vorschlag: Vor der Abgabe prüfen, ob der Sprung auf 8.0 ohne Aufwand geht; sonst das Restrisiko dokumentieren.
+72. **Content-Security-Policy ohne «unsafe-inline» (Paket 23, Sicherheit).**
+    - Kontext: Die gesetzte CSP erlaubt noch Inline-Skripte, weil SvelteKit sein Start-Skript inline einfügt. Mit
+      «nonce» liesse sich das schliessen.
+    - Vorschlag: Nach der Abgabe prüfen, ob sich die CSP auf nonce umstellen lässt, ohne die App zu brechen.
+
+73. **Rangliste aus dem Wochenplan umsetzen?** ✅ Entschieden und umgesetzt am 26.12.2026 als Paket 25 ([README 4.1.25](../README.md)).
+    - Kontext: Nach dem Kano ist sie die gewählte Erweiterung, in der App stehen aber nur Beispieldaten. Die Regeln sind entschieden.
+    - Vorschlag: ja, als eigenes kleines Paket vor dem Video. Sonst im README bei «noch nicht umgesetzt» belassen.
+74. **Levelnamen Junior bis Clubikone umsetzen (Paket 24)?**
+    - Kontext: Entschieden am 25.12.2026. Ein Kommentar in `src/lib/belohnung.js` begründet die heutigen Namen: Sie sollen nicht wie ein
+      Entscheid über die Aufstellung wirken. «Stammspieler» könnte genau das tun.
+    - Vorschlag: vor der Umsetzung kurz mit dem Trainer klären.
+75. **Rangliste mit echten Namen (Paket 25)?** _Entschieden am 27.12.2026 (ich): Echte Namen erst, wenn sich jede Person persönlich anmelden kann. Bis dahin nur Beispieldaten._
+    - Kontext: Ohne Login beweist die Einstellung nicht, wer zugestimmt hat.
+    - Vorschlag: nein, erst mit Login.
+76. **Zahl oder Anteil in der Rangliste (Paket 25)?** _Entschieden am 27.12.2026 (ich): Die Anzahl geschaffter Einheiten bleibt. Dass Pläne mit verschiedenem Umfang nur eingeschränkt vergleichbar sind, steht als bekannte Grenze in README 4.1.25._
+    - Kontext: Gezählt wird die Anzahl, wie beauftragt. Wer weniger Einheiten im Plan hat, kann weniger sammeln.
+    - Vorschlag: Anzahl behalten, weil sie leicht zu verstehen ist, und in der Nachprüfung fragen, ob es fair wirkt.
+77. **Erfundene Ranglisten im Reiter Statistik behalten (Paket 25)?** _Entschieden am 27.12.2026 (ich): Entfernt. Die freiwillige Rangliste der Woche und die Spielstatistik aus bestätigten Berichten bleiben._
+    - Kontext: Saisonpunkte, Entwicklung, OVR und Konstanz sind weiter als Beispiel beschriftet. Neben der echten Liste könnten sie verwirren.
+    - Vorschlag: vor dem Video entfernen. Nicht selbst entfernt, weil nicht beauftragt.
+78. **Namen der Personas (Paket 27, Datenschutz).** _Entschieden am 29.12.2026 (ich): Pseudonyme Timo, Reto und Sandro. In Texten, Beispieldaten und Screenshots des Repositorys ersetzt. Figma-Mockup am 29.12.2026 von mir ersetzt und nachgeprüft. Skizzenfotos am selben Tag überdeckt. Offen: ein Issue und die Live-Datenbank ([Stand](rechte-und-quellen.md#datenschutz-echte-namen)). Der Git-Verlauf wird nicht umgeschrieben._
+    - Kontext: Die Proto-Personas trugen ursprünglich echte Vornamen. Diese standen im README, im Mockup und in der App. Aussagen eines Mitspielers sind seit Paket 27 ohne Namen formuliert, die neue Auswertung nutzt B1 bis B3.
+    - Vorschlag: Die drei Personen kurz um Erlaubnis bitten. Sonst vor der Abgabe erfundene Namen verwenden.
+79. **Umfang der Zustimmung zum Expertenbericht E1.** _Geklärt am 29.12.2026 (ich): Anonymisierte Veröffentlichung erlaubt. [Abschrift ohne Bilder und Metadaten](usability/experten-review-E1.md) aufgenommen._
+    - Kontext: Das PDF liegt nicht im Repository, nur die Auswertung ohne Namen ([Abschnitt 11](usability-test.md#11-experten-review-e1-17122026)).
+    - Vorschlag: Ohne schriftliche Zustimmung bleibt es so. Für die Bewertung genügt die Auswertung.
+80. **Originalnachweis der Trainerantwort vom 15.11.2026.** _Ergänzt am 29.12.2026 (ich): Vor dem 22. November gab es ein informelles Gespräch über die Projektidee. Ein Original der Antwort vom 15.11. ist es nicht, der Vermerk «Zusammenfassung» bleibt. Geklärt am 30.12.2026: Die Sprachnachricht vom 15.11. stammt vom Spieler B2. Die Trainerantwort kam laut Übung 9 per WhatsApp. Der Chat ist noch vorhanden (meine Angabe, 30.12.2026), er bleibt privat. Damit erledigt._
+    - Kontext: Die vier Sprachnachrichten sind zugeordnet (B1, B2, zweimal B3). Die Antwort des Trainers aus Übung 9 steht nur in meiner Zusammenfassung.
+    - Vorschlag: im Chat suchen. Sonst bleibt der Vermerk «Zusammenfassung» ([Befragung](usability/befragung-uebung9.md)).
+81. **Zwei Positionen oder zwei Schwerpunkte im Profil?** _Zurückgestellt (27.12.2026): keine neuen Funktionen vor der Abgabe._
+    - Kontext: Wunsch des Trainers vom 08.12.2026. Heute sind nur die Trainingsorte mehrfach wählbar.
+    - Vorschlag: im Trainertest nachfragen, welche Variante gemeint ist, danach Hauptposition plus freiwillige zweite Position.
+82. **Korrekturen aus der KI-Browserprüfung vor dem Nachtest umsetzen?** _Entschieden am 29.12.2026 (ich): K1 bis K4 umgesetzt, nach dem Nachtest._
+    - Kontext: Vier kleine Änderungen (Einstieg, Rangliste, Aufstellung, Formular) sind geplant, nichts ist umgesetzt
+      ([Korrekturplan](usability/ki-browserpruefung-preview59.md#korrekturplan)).
+    - Vorschlag: ja, vor der ersten Testperson, mit einem gemeinsamen Push. K5 (XP und Saisonpunkte) erst nach dem Nachtest entscheiden.
+83. **Rangliste nach dem Nachtest so behalten?** _Entschieden am 29.12.2026 (ich): ja, freiwillig und am Anfang aus._
+    - Kontext: N2 motiviert sie, N1 fühlt sich ohne Fortschritt «nicht so gut» ([Erkenntnisse](usability/nachtest.md#erkenntnisse)). Dem Wortlaut nach ist die
+      Entscheidregel nicht erfüllt.
+    - Vorschlag: behalten, freiwillig und am Anfang aus. Keine weitere Funktion vor der Abgabe.
+84. **Fehlende Angaben zum Nachtest.** _Geklärt am 29.12.2026 (ich): TR-N1 ist B3, alle vier sind mit der anonymen Verwendung einverstanden. Offen bleibt nur die getestete Version._
+    - Kontext: Einverständnis des Trainers, getestete Version (vermutlich `2a0eea1`) und ob TR-N1 derselbe Trainer ist wie B3 aus Übung 9.
+    - Vorschlag: alle drei kurz bestätigen. Stimmt der Trainer nicht zu, werden seine Aussagen entfernt.
+85. **Fehlende Angaben zum Abschlusstest.** _Geklärt am 30.12.2026 (ich): Testtag 30.12.2026, beide einverstanden, mündlich durchgeführt. Berichtigt am 30.12.2026: Der Trainer brauchte keine Hilfe, Z1 bei der Sichtbarkeit (C5) eine Erklärung._
+    - Nicht erhoben oder nicht dokumentiert sind Zeiten, SUS und einzelne Teilergebnisse ([Liste](usability/abschlusstest-30.md#was-nicht-erhoben-wurde)). Sie bleiben eine Grenze.

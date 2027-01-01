@@ -2,14 +2,25 @@
 	// Reward for the unit just completed (README 4.1.1): XP, level-up and new badges.
 	// Shown in the top card of the weekly overview, so it is visible right after the action
 	// without scrolling (design "Trikot", 4.1.3; before it was at the top of the level card).
-	// belohnung: { xp, aufstieg: { nr, name } | null, abzeichen: [names] }
+	// belohnung: { xp, saisonpunkte, aufstieg: { nr, name } | null, abzeichen: [names] }
+	// ARDOR XI (A3): the celebration can be skipped (it then shrinks to one line); with reduced motion
+	// (system or switch in «Einstellungen») there is no animation anyway
 	let { belohnung } = $props();
+	let kurz = $state(false);
 </script>
 
-<section class="belohnung" class:aufstieg={belohnung.aufstieg} aria-label="Belohnung">
+<section class="belohnung" class:aufstieg={belohnung.aufstieg} class:kurz aria-label="Belohnung">
 	<span class="pokal" aria-hidden="true">🏆</span>
-	<div>
+	<div class="inhalt-belohnung">
 		<p class="bonus">+{belohnung.xp} XP für dein Training</p>
+		{#if belohnung.saisonpunkte}
+			<p class="saison">+{belohnung.saisonpunkte} Saisonpunkte: Deine Woche zählt.</p>
+		{/if}
+		{#if !kurz}
+			<button type="button" class="ueberspringen" onclick={() => (kurz = true)}>
+				Überspringen
+			</button>
+		{/if}
 		{#if belohnung.aufstieg}
 			<p class="feier">
 				Wow, du bist aufgestiegen! Jetzt Level {belohnung.aufstieg.nr} «{belohnung.aufstieg.name}»
@@ -22,6 +33,9 @@
 </section>
 
 <style>
+	.saison {
+		font-weight: 700;
+	}
 	.belohnung {
 		display: flex;
 		align-items: center;
@@ -40,6 +54,32 @@
 	}
 	.bonus {
 		font-weight: 800;
+	}
+	.inhalt-belohnung {
+		flex: 1;
+		min-width: 0;
+	}
+	.ueberspringen {
+		float: right;
+		min-height: 44px;
+		margin: -0.4rem -0.4rem 0 0.5rem;
+		padding: 0 0.6rem;
+		border: 0;
+		background: none;
+		color: var(--akzent-text);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.kurz .feier,
+	.kurz .abzeichen {
+		font-size: 0.85rem;
+	}
+	.kurz,
+	.kurz .pokal {
+		animation: none !important;
 	}
 	.feier {
 		font-weight: 800;

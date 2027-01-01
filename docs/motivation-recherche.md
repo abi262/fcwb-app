@@ -9,8 +9,8 @@
 
 - Nach Übung 9 habe ich Punkte und Team-Fortschritt in Prozent bewusst weggelassen (README 3.3): Ein Häkchen
   sollte nicht als Leistung oder als Beitrag zum Aufstieg gelesen werden.
-- Mein Mitspieler Subi meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben.
-  Maximo gab mir am 04.12.2026 die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre. Das sind
+- Ein Mitspieler meinte, ein Punktesystem könnte für die Motivation gut sein, damit wir dranbleiben.
+  Am 04.12.2026 erhielt ich die Rückmeldung, dass ein Kommentar des Spielers zur Übung gut wäre. Das sind
   zwei einzelne Rückmeldungen, keine systematische Befragung.
 - Statos und LifeUp sind mir auf Instagram in den Vorschlägen aufgefallen; ich habe sie danach als Benchmark
   angeschaut (Abschnitt 2.7).
@@ -90,7 +90,10 @@ Ranglisten motivieren oft die Besten und demotivieren die tiefer Platzierten
 2013); die Befunde sind gemischt und hängen von Persönlichkeit und Darstellung ab.
 
 **Folgerung:** Keine Rangliste und kein Vergleich zwischen Spielern. Das passt auch zum Fairness-Motiv aus den
-Befragungen («jeder soll die Chance haben, Stammspieler zu werden», README 3.1).
+Befragungen (sinngemäss: jeder soll Stammspieler werden können, README 3.1).
+
+_Nachtrag 26.12.2026: Nach dem Kano im Folgetest geändert. Diese Bedenken bestimmen die Regeln der freiwilligen Rangliste
+([Designentscheide 25](designentscheide-25.md))._
 
 ### 2.7 Apps mit Levels (Benchmark)
 

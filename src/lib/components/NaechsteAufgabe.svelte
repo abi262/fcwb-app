@@ -1,16 +1,23 @@
 <script>
-	// Paket 08: the next task on the first screen (like the "Private Quest" card of the clickable
-	// prototype). Paket 08.5 (P085-01, finding B1 of the Codex review): new order, so both actions are
-	// visible above the bottom navigation before any scrolling, also at 360 × 640:
-	//   week · position → title → minutes and place → «Einheit ansehen» / «Andere Aktivität»
-	//   → appointment as one line with «Termin ändern» (the choice opens on demand) → reason, material
-	//   → points to the next jersey.
-	// Space for a player figure next to the head is kept free for later (decision E3: not yet).
-	import Kristall from './Kristall.svelte';
-	import { WOCHENTAGE, WOCHENTAG_LANG } from '#lib/status.js';
+	// The next task on the first screen (Paket 08, P085-01: the actions are visible before any scrolling,
+	// also at 360 × 640). Paket 29: title and facts, one dominant action, the own activity below it, then
+	// the appointment, the tip of the trainer and the reason on demand. The next jersey moved to its own
+	// card (NaechsteBelohnung.svelte).
+	import Icon from './Icon.svelte';
+	import { WOCHENTAGE, WOCHENTAG_LANG, tippZurEinheit } from '#lib/status.js';
 	import { sperreBeimSenden } from '#lib/formular.js';
 
-	let { einheit, position = '', kabine = null, heute = '', woche = null } = $props();
+	let {
+		einheit,
+		position = '',
+		heute = '',
+		woche = null,
+		tipp = '',
+		trainer = 'Trainer',
+		zielHinweis = ''
+	} = $props();
+
+	let hinweis = $derived(tippZurEinheit(einheit, tipp, trainer));
 
 	// collision warning only (never an automatic change): team training on Tuesday and Thursday
 	const TEAMTAGE = ['Di', 'Do'];
@@ -24,32 +31,32 @@
 		(WOCHENTAG_LANG[einheit.wochentag] ?? einheit.wochentag) +
 			(einheit.wochentag === heute ? ' (heute)' : '')
 	);
-	// progress to the next jersey in percent of the way from the current to the next rank
-	let fortschritt = $derived(
-		kabine?.naechster
-			? Math.round(
-					((kabine.punkte - kabine.rang.ab) / (kabine.naechster.rang.ab - kabine.rang.ab)) * 100
-				)
-			: 100
-	);
 </script>
 
 <section class="karte aufgabe" aria-labelledby="aufgabe-titel">
-	<div class="kopf">
-		<Kristall groesse={30} />
-		<div class="kopf-text">
-			<p class="label-klein">
-				{woche ? `Woche ${woche}` : 'Diese Woche'}{#if position}&nbsp;· {position}{/if}
-				{#if einheit.freiwillig}· freiwillig{/if}
-			</p>
-			<h2 id="aufgabe-titel">{einheit.titel}</h2>
-			<p class="meta">{einheit.dauer} Min. · {einheit.ort}</p>
-		</div>
-	</div>
+	<p class="label-klein">
+		{einheit.wochentag === heute ? 'Heute' : 'Als Nächstes'}{#if woche}&nbsp;· Saisonwoche {woche}{/if}{#if position}&nbsp;·
+			{position}{/if}{#if einheit.freiwillig}&nbsp;· freiwillig{/if}
+	</p>
+	<h2 id="aufgabe-titel">{einheit.titel}</h2>
+	<ul class="fakten">
+		<li><Icon name="uhr" groesse={17} /><span>{einheit.dauer} Min. · {einheit.ort}</span></li>
+		<li>
+			<Icon name="training" groesse={17} />
+			<span><span class="sr-only">Material:</span> {einheit.material}</span>
+		</li>
+	</ul>
 
 	<div class="aktionen">
-		<a class="btn btn-primaer" href={`/einheiten/${einheit._id}`}>Einheit ansehen →</a>
-		<a class="btn btn-sekundaer" href={`/einheiten/${einheit._id}/ersatz`}>Andere Aktivität</a>
+		<!-- Paket 29, decision of the project owner: one dominant action. It opens the timer page of this
+		     unit; navigation only, the status changes there with «Eintragen» -->
+		<a class="btn btn-primaer start" href={`/einheiten/${einheit._id}/training`}>
+			Training starten&nbsp;→
+		</a>
+		<!-- the own activity stays a full button right below (T2 overlooked it in Runde 2, #54) -->
+		<a class="btn btn-sekundaer" href={`/einheiten/${einheit._id}/ersatz`}>
+			Andere Aktivität erfassen
+		</a>
 	</div>
 
 	<!-- the appointment stays one visible line; the choice opens on demand (and right away if the
@@ -96,33 +103,20 @@
 		</p>
 	{/if}
 
-	{#if einheit.ziel}
-		<p class="warum"><strong>Warum:</strong> {einheit.ziel}</p>
+	{#if hinweis}
+		<p class="tipp"><strong>{hinweis.label}:</strong> {hinweis.text}</p>
 	{/if}
-	<p class="material"><strong>Material:</strong> {einheit.material}</p>
-	<p class="leise klein">
-		Keine Zeit? In der Einheit kannst du sie auslassen. Es entsteht kein Nachholdruck.
-	</p>
-
-	{#if kabine}
-		<a class="spielerkarte" href="/kabine">
-			<span class="label-klein">Meine Kabine</span>
-			{#if kabine.naechster}
-				<strong>
-					{kabine.punkte} von {kabine.naechster.rang.ab} Punkten bis {kabine.naechster.rang.name}
-				</strong>
-				<span class="balken" aria-hidden="true"><i style:width="{fortschritt}%"></i></span>
-				<span class="leise">
-					Noch {kabine.naechster.fehlen} Punkte bis Rang {kabine.naechster.rang.id} · jetzt Rang
-					{kabine.rang.id}
-					«{kabine.rang.name}»
-				</span>
-			{:else}
-				<strong>{kabine.punkte} Saisonpunkte</strong>
-				<span class="leise">Höchster Rang {kabine.rang.id} «{kabine.rang.name}»</span>
-			{/if}
-		</a>
+	{#if einheit.ziel || zielHinweis}
+		<details class="warum">
+			<summary>Warum diese Einheit?</summary>
+			{#if einheit.ziel}<p>{einheit.ziel}</p>{/if}
+			{#if zielHinweis}<p>Passt zu deinem Ziel «{zielHinweis}».</p>{/if}
+		</details>
 	{/if}
+	<!-- the unit page has the instructions, the pictures and «Auslassen» -->
+	<a class="ansehen" href={`/einheiten/${einheit._id}`}>
+		Einheit ansehen, verkürzen oder auslassen
+	</a>
 </section>
 
 <style>
@@ -132,57 +126,66 @@
 		flex-direction: column;
 		gap: 0.6rem;
 		background:
-			linear-gradient(135deg, rgb(72 217 255 / 0.1), transparent 38%),
+			linear-gradient(135deg, color-mix(in srgb, var(--kante) 10%, transparent), transparent 38%),
 			linear-gradient(160deg, var(--fokus-verlauf), var(--flaeche));
 		border: 1px solid var(--kante);
 		box-shadow:
 			var(--schatten-hoch),
-			0 0 0 1px rgb(72 217 255 / 0.12),
-			0 0 24px rgb(72 217 255 / 0.12);
+			0 0 0 1px color-mix(in srgb, var(--kante) 12%, transparent),
+			0 0 24px color-mix(in srgb, var(--kante) 12%, transparent);
 	}
 	.aufgabe p,
 	h2 {
 		margin: 0;
 	}
-	.kopf {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.75rem;
-	}
-	.kopf :global(.kristall) {
-		margin-top: 0.15rem;
-	}
-	.kopf-text {
-		min-width: 0;
-	}
-	.kopf .label-klein {
-		margin-bottom: 0.15rem;
+	.label-klein {
+		color: var(--eis);
 	}
 	h2 {
-		font-size: 1.35rem;
+		font-size: 1.45rem;
 		overflow-wrap: anywhere;
 	}
-	.meta {
-		margin-top: 0.15rem;
+	.fakten {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.15rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		color: var(--text-leise);
 	}
-	/* side by side (about 3 : 2) on a phone; with large text settings each action gets its own row
-	   instead of running out of the card (B1a) */
+	.fakten li {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+	.fakten :global(svg) {
+		flex: none;
+		color: var(--eis);
+	}
 	.aktionen {
 		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
+		flex-direction: column;
 		gap: 0.5rem;
 	}
-	.aktionen .btn:first-child {
-		flex: 3 1 9.5em;
-	}
-	.aktionen .btn:last-child {
-		flex: 2 1 6.5em;
-	}
 	.aktionen .btn {
+		min-height: 46px;
+		padding-block: 0.4rem;
 		text-align: center;
-		padding: 0.6rem 0.5rem;
+	}
+	.aktionen .start {
+		min-height: 54px;
+		font-size: 1.15rem;
+		font-weight: 800;
+	}
+	@media (max-height: 700px) {
+		.aufgabe {
+			gap: 0.4rem;
+		}
+		.aktionen .start {
+			min-height: 48px;
+		}
 	}
 	.termin {
 		border-top: 1px solid var(--rand-leicht);
@@ -256,39 +259,34 @@
 		font-weight: 600;
 		font-size: var(--schrift-klein);
 	}
-	.warum,
-	.material {
-		color: var(--text-leise);
+	.tipp {
+		padding-left: 0.7rem;
+		border-left: 3px solid var(--eis);
+		font-size: 0.95rem;
 	}
-	.warum strong,
-	.material strong {
-		color: var(--text);
+	.warum summary {
+		justify-content: flex-start;
+		color: var(--akzent-text);
+		font-weight: 700;
+	}
+	.warum summary::before {
+		content: '+';
+		width: 0.7rem;
+	}
+	.warum[open] summary::before {
+		content: '−';
+	}
+	.warum p {
+		margin-bottom: 0.3rem;
+		color: var(--text-leise);
 	}
 	.klein {
 		font-size: var(--schrift-klein);
 	}
-	.spielerkarte {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		margin-top: 0.15rem;
-		padding: 0.75rem;
-		border: 1px solid var(--rand-leicht);
-		border-radius: var(--radius);
-		background: rgb(7 15 32 / 0.55);
-		color: var(--text);
-		text-decoration: none;
-	}
-	.spielerkarte .label-klein {
-		margin: 0;
-	}
-	.spielerkarte:hover strong {
-		text-decoration: underline;
-	}
-	.spielerkarte .balken {
-		display: block;
-	}
-	.spielerkarte .balken i {
-		transition: width var(--dauer-mittel) ease;
+	.ansehen {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: -0.4rem;
 	}
 </style>

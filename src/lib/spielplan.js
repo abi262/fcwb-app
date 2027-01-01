@@ -27,7 +27,7 @@ export const TABELLE = {
 	tore: '15:18'
 };
 
-// Season start confirmed by the trainer (Aaron update, 20.12.2026): week 1 starts on Monday 18 January
+// Season start confirmed by the trainer (trainer update, 20.12.2026): week 1 starts on Monday 18 January
 // 2027, the first team training is on Tuesday 19 January (Tuesday and Thursday, 90 minutes each).
 // So the training game on 21 February falls in week 5 and the first league game on 3 April in week 11.
 export const SAISONSTART = '2027-01-18';
@@ -145,6 +145,15 @@ export function spieleInWoche(nr, start = TRAININGSSTART, spiele = SPIELE) {
 /** Next game on or after today, or null after the last game */
 export function naechstesSpiel(heute, spiele = SPIELE) {
 	return spiele.find((s) => s.datum >= heute) ?? null;
+}
+
+/** Game the team is dealing with: the next one of this calendar week, on the day after it still the same
+ *  (report, vote), otherwise the next one. Same rule for players and trainers.
+ *  returns: id or null after the last game week */
+export function aktuellesSpielId(heute) {
+	const dieseWoche = spieleInWoche(spielWoche(heute));
+	const spiel = naechstesSpiel(heute, dieseWoche) ?? dieseWoche.at(-1) ?? naechstesSpiel(heute);
+	return spiel?.id ?? null;
 }
 
 /** Everything the schedule page needs for today's date (Europe/Zurich, "YYYY-MM-DD") */
